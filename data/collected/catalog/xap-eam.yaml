@@ -1,0 +1,240 @@
+# Process catalog -- cross-application flows, Octave EAM and Oracle procurement and payables (XAP-EAM).
+# Proposed 2026-10-17 from docs/EAM_Oracle_Procurement_Integration.md. Not a vendor guide: every step is a design
+# proposal, not a documented behaviour of either product. Option A (receive only in Oracle) and Option B (receive in
+# Octave against a pushed purchase order) are both modelled so they can be compared; neither is decided. Decisions
+# A6 and the 2026-10-17 follow-ups are recorded in docs/BACKLOG.md. Added 2026-11-08 (Entra identity spec, section 6):
+# XAP-EAM-WRK-01, the employees and organizations Octave work orders need, sent from Oracle HCM over OIC.
+# Oracle and Octave functions are cited by their catalog ids in the step notes.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-EAM
+  name: Octave EAM and Oracle procurement
+  product: Cross-application (Octave Attune EAM and Oracle Fusion Cloud)
+  title: Procurement and payables for Octave EAM work orders
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/EAM_Oracle_Procurement_Integration.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/EAM_Oracle_Procurement_Integration.md
+  version_note: >-
+    Proposal, 2026-10-17. Flows are drawn from the integration proposal and cite the Octave and Oracle catalog ids
+    they replace or call. Event names, payloads, latency and Octave's ability to accept pushed purchase orders,
+    receipts and vouchers are unconfirmed. Unreviewed.
+
+refs:
+  proposal:
+    title: Octave EAM and Oracle - procurement and payables integration (proposal)
+    release: not-applicable
+    url: docs/EAM_Oracle_Procurement_Integration.md
+  octave_help:
+    title: Octave Attune EAM Help 12.4, Purchasing management and Materials
+    release: 12.4
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1259692
+  oracle_proc:
+    title: Using Procurement, Oracle Fusion Cloud SCM
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/procurement/index.html
+  oracle_rcv:
+    title: Using Receiving, Oracle Fusion Cloud SCM
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/index.html
+  oracle_pay:
+    title: Using Payables Invoice to Pay, Oracle Fusion Cloud Financials
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/financials/index.html
+  oracle_ghr:
+    title: Using Global Human Resources, Oracle Fusion Cloud HCM
+    release: unversioned
+    url: https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/using-global-human-resources.pdf
+  oic:
+    title: "Oracle Integration Cloud: integrations and adapters (documented capability)"
+    release: unrecorded
+    url: https://docs.oracle.com/en/cloud/paas/application-integration/index.html
+  octave_catalog:
+    title: Octave EAM catalog ATN-EAM (employees and departments are not cataloged there; to confirm)
+    release: "12.4"
+    url: data/collected/catalog/atn-eam.yaml
+  xap_ukg:
+    title: XAP-UKG-WRK-01, the Oracle HCM to UKG worker feed this flow is modelled on
+    release: not-applicable
+    url: data/collected/catalog/xap-ukg.yaml
+
+areas:
+- id: XAP-EAM-OPA
+  name: Option A, receive only in Oracle
+  chapter: 1
+  processes:
+  - id: XAP-EAM-OPA-01
+    name: "Option A: requisition to paid invoice, received in Oracle"
+    node_type: process
+    primary_role: EAM_PLANNER
+    relevance: review
+    relevance_note: "Proposal. Option A of docs/EAM_Oracle_Procurement_Integration.md (current design). Undecided against Option B."
+    status: l4-draft
+    notes: >-
+      Octave raises the requisition and Oracle does everything after it. Receipts and paid invoice lines are pushed to
+      Octave. Replaces the Octave rows ATN-EAM-MAT-15 to 19 and ATN-EAM-PUR-01 to 08 for purchased parts. Unreviewed.
+    steps:
+      - {id: S01, name: "A work order needs a part, or stock falls below its reorder point", type: startEvent, lane: EAM_PLANNER, ref: octave_help, next: [S02]}
+      - {id: S02, name: "Octave raises a requisition from the work order or from low stock, recording the work order and activity", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         notes: "Octave: ATN-EAM-MAT-13 Generate requisitions from low stock, ATN-EAM-MAT-14 Create requisitions. Octave no longer approves it (ATN-EAM-MAT-15 is replaced).", next: [S03]}
+      - {id: S03, name: "Oracle Integration Cloud reads the Octave requisition and loads it to the Oracle requisition import, with the work order in the line flexfield", type: serviceTask, lane: SYS_IT, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-08 Import Requisitions (file-based data import template). Channel decided 2026-10-17: Octave REST, Connector Grid or Databridge through OIC.", next: [S04]}
+      - {id: S04, name: "Oracle imports the requisitions; the profile options copy the requisition line flexfield to the purchase order line", type: serviceTask, lane: SYS_PO, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-08; flexfield copy profile options PO_COPY_REQ_LINE_DFF_TO_PO. Which flexfield segment holds the work order is not decided (question ATN-EAM-PRX-Q1).", next: [S05]}
+      - {id: S05, name: "Import errors?", type: exclusiveGateway, lane: SYS_PO, ref: oracle_proc, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Review the rejected records, correct them and reload", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-08 step to review import results and correct rejected records.", next: [S03]}
+      - {id: S07, name: "Approve the requisition once, in Oracle", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-14 Approve Requisitions. Decided 2026-10-17: approve once, in Oracle.", next: [S08]}
+      - {id: S08, name: "Approved?", type: exclusiveGateway, lane: PROC_APP_ADMIN, ref: oracle_proc, next: [{to: S09, label: "Rejected"}, {to: S10, label: "Approved"}]}
+      - {id: S09, name: "Oracle Integration Cloud tells Octave the requisition was rejected or canceled", type: serviceTask, lane: SYS_IT, ref: proposal,
+         notes: "Oracle: PRO-REQ-12 Cancel Requisitions. Octave status display is open (question ATN-EAM-PRX-Q3).", next: [E02]}
+      - {id: S10, name: "How is the item to be sourced?", type: exclusiveGateway, lane: PROC_APP_ADMIN, ref: oracle_proc, next: [{to: S13, label: "Direct purchase order"}, {to: S11, label: "Quotation"}, {to: S12, label: "Existing agreement"}]}
+      - {id: S11, name: "Run the negotiation, evaluate the responses and award it", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-SRC-01 Negotiations, PRO-SRC-05 Evaluate Negotiation, PRO-SRC-08 Award Negotiation. Replaces Octave ATN-EAM-PUR-08.", next: [S13]}
+      - {id: S12, name: "Release the order against the supplier agreement", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-AGR-02 Create Supplier Agreement to PRO-AGR-06. Replaces Octave ATN-EAM-PUR-06.", next: [S13]}
+      - {id: S13, name: "Process the requisition lines into a purchase order, approve it and send it to the supplier", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-18 Process Requisition Lines, PRO-PO-02 Create Purchase Order, PRO-PO-03 Approve, PRO-PO-04 Dispatch. Replaces Octave ATN-EAM-PUR-03.", next: [S14]}
+      - {id: S14, name: "On approval of the purchase order, Oracle Integration Cloud sends its number, supplier, expected date and status to the Octave requisition line", type: serviceTask, lane: SYS_IT, ref: oracle_proc,
+         notes: "Oracle: PRO-PO-06 Manage Purchase Order Life Cycle. The event name and payload are not confirmed (docs/EAM_Oracle_Procurement_Integration.md, 7.1). Question ATN-EAM-PRX-Q4.", next: [S15]}
+      - {id: S15, name: "The supplier delivers the parts", type: userTask, lane: SUPPLIER, ref: oracle_rcv, next: [S16]}
+      - {id: S16, name: "Storeroom staff receive the goods in Oracle self-service receiving", type: userTask, lane: INVENTORY_USER, ref: oracle_rcv,
+         notes: "Oracle: RCG-SSR-02 Receive Item, RCG-RSR-07 Receive Using the Responsive Self-Service Receiving Application. Decided 2026-10-17. Replaces Octave ATN-EAM-MAT-19.", next: [S17]}
+      - {id: S17, name: "Received in full and accepted?", type: exclusiveGateway, lane: INVENTORY_USER, ref: oracle_rcv, next: [{to: S19, label: "Yes"}, {to: S18, label: "Partial, rejected or damaged"}]}
+      - {id: S18, name: "Record the partial receipt, return or exception", type: userTask, lane: INVENTORY_USER, ref: oracle_rcv,
+         notes: "Oracle: RCG-RET-01 Returns, RCG-EXC-01 Receipt Exceptions, RCG-INS-01 Receipt Line Inspections.", next: [S19]}
+      - {id: S19, name: "On the receipt event, Oracle Integration Cloud pushes the receipt (quantity, purchase order line, work order) to Octave", type: serviceTask, lane: SYS_IT, ref: oracle_rcv,
+         notes: "Oracle: RCG-INT-01 External System Receipt Integration Processes; Create Receiving Receipt Event is documented as subscribable. Latency target not set (question ATN-EAM-PRX-Q7).", next: [S20]}
+      - {id: S20, name: "Octave adds the quantity to store stock, updates the work order part and marks the requisition fulfilled", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         notes: "Octave: ATN-EAM-MAT-19 Receive parts is replaced by this push. Receipt key and corrections: question ATN-EAM-PRX-Q5.", next: [S21]}
+      - {id: S21, name: "The supplier sends the invoice", type: userTask, lane: SUPPLIER, ref: oracle_pay, next: [S22]}
+      - {id: S22, name: "Enter the invoice and match it to the purchase order and the receipt", type: userTask, lane: AP_SPEC, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-01 Enter and Match Invoices. Replaces Octave ATN-EAM-PUR-07.", next: [S23]}
+      - {id: S23, name: "Validate the invoice: matching, tax, distributions and holds", type: serviceTask, lane: SYS_AP, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-08 Validate Invoices and Manage Holds.", next: [S24]}
+      - {id: S24, name: "Within tolerance and no holds?", type: exclusiveGateway, lane: SYS_AP, ref: oracle_pay, next: [{to: S26, label: "Yes"}, {to: S25, label: "No"}]}
+      - {id: S25, name: "Correct the invoice or the order, or resolve the hold", type: userTask, lane: AP_SPEC, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-08.", next: [S23]}
+      - {id: S26, name: "Approve the invoice", type: userTask, lane: INV_APPROVER, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-14 Approve Invoices.", next: [S27]}
+      - {id: S27, name: "Create the accounting and pay the supplier", type: serviceTask, lane: SYS_AP, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-15 Create Accounting for Supplier Invoices, I2P-PAY-01 Run Payment Process Requests. A void or reissue (I2P-PAY-03) must send a reversing allocation.", next: [S28]}
+      - {id: S28, name: "Does the purchase order line name an Octave work order?", type: exclusiveGateway, lane: SYS_AP, ref: proposal, next: [{to: S29, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S29, name: "On payment, Oracle Integration Cloud pushes the paid invoice line (net of recoverable tax, with allocated freight) to Octave", type: serviceTask, lane: SYS_IT, ref: oracle_pay,
+         notes: "Oracle: Payables Payment Created event is documented; whether it means the payment is issued is not confirmed. Closest Oracle costing row: I2P-INV-11. Decided 2026-10-17: option A for work order cost; question ATN-EAM-PRX-Q8.", next: [S30]}
+      - {id: S30, name: "Octave books the cost against the work order and activity as an invoice allocation", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         notes: "Octave: ATN-EAM-PUR-07 allocation step, now fed by the push instead of keyed.", next: [E01]}
+      - {id: E01, name: "Part received, supplier paid and cost on the work order", type: endEvent, lane: SYS_EAM, ref: proposal}
+      - {id: E02, name: "Requisition not fulfilled", type: endEvent, lane: SYS_IT, ref: proposal}
+
+- id: XAP-EAM-OPB
+  name: Option B, receive in Octave against a pushed purchase order
+  chapter: 2
+  processes:
+  - id: XAP-EAM-OPB-01
+    name: "Option B: requisition to paid invoice, received in Octave"
+    node_type: process
+    primary_role: EAM_PLANNER
+    relevance: review
+    relevance_note: "Proposal. Option B of docs/EAM_Oracle_Procurement_Integration.md, section 8. Undecided against Option A; fails if Oracle Inventory holds the stock record (question ATN-EAM-PRX-Q13)."
+    status: l4-draft
+    notes: >-
+      Oracle creates the purchase order and pushes it to Octave. Staff receive in Octave and Octave pushes the
+      receipt to Oracle. Oracle pays and pushes the voucher to Octave, which allocates the cost and marks it paid.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "A work order needs a part, or stock falls below its reorder point", type: startEvent, lane: EAM_PLANNER, ref: octave_help, next: [S02]}
+      - {id: S02, name: "Octave raises a requisition from the work order or from low stock, recording the work order and activity", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         notes: "Octave: ATN-EAM-MAT-13 Generate requisitions from low stock, ATN-EAM-MAT-14 Create requisitions. Octave no longer approves it (ATN-EAM-MAT-15 is replaced).", next: [S03]}
+      - {id: S03, name: "Oracle Integration Cloud reads the Octave requisition and loads it to the Oracle requisition import, with the work order in the line flexfield", type: serviceTask, lane: SYS_IT, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-08 Import Requisitions (file-based data import template). Channel decided 2026-10-17: Octave REST, Connector Grid or Databridge through OIC.", next: [S04]}
+      - {id: S04, name: "Oracle imports the requisitions; the profile options copy the requisition line flexfield to the purchase order line", type: serviceTask, lane: SYS_PO, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-08; flexfield copy profile options PO_COPY_REQ_LINE_DFF_TO_PO. Which flexfield segment holds the work order is not decided (question ATN-EAM-PRX-Q1).", next: [S05]}
+      - {id: S05, name: "Import errors?", type: exclusiveGateway, lane: SYS_PO, ref: oracle_proc, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Review the rejected records, correct them and reload", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-08 step to review import results and correct rejected records.", next: [S03]}
+      - {id: S07, name: "Approve the requisition once, in Oracle", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-14 Approve Requisitions. Decided 2026-10-17: approve once, in Oracle.", next: [S08]}
+      - {id: S08, name: "Approved?", type: exclusiveGateway, lane: PROC_APP_ADMIN, ref: oracle_proc, next: [{to: S09, label: "Rejected"}, {to: S10, label: "Approved"}]}
+      - {id: S09, name: "Oracle Integration Cloud tells Octave the requisition was rejected or canceled", type: serviceTask, lane: SYS_IT, ref: proposal,
+         notes: "Oracle: PRO-REQ-12 Cancel Requisitions. Octave status display is open (question ATN-EAM-PRX-Q3).", next: [E02]}
+      - {id: S10, name: "How is the item to be sourced?", type: exclusiveGateway, lane: PROC_APP_ADMIN, ref: oracle_proc, next: [{to: S13, label: "Direct purchase order"}, {to: S11, label: "Quotation"}, {to: S12, label: "Existing agreement"}]}
+      - {id: S11, name: "Run the negotiation, evaluate the responses and award it", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-SRC-01 Negotiations, PRO-SRC-05 Evaluate Negotiation, PRO-SRC-08 Award Negotiation. Replaces Octave ATN-EAM-PUR-08.", next: [S13]}
+      - {id: S12, name: "Release the order against the supplier agreement", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-AGR-02 Create Supplier Agreement to PRO-AGR-06. Replaces Octave ATN-EAM-PUR-06.", next: [S13]}
+      - {id: S13, name: "Process the requisition lines into a purchase order, approve it and send it to the supplier", type: userTask, lane: PROC_APP_ADMIN, ref: oracle_proc,
+         notes: "Oracle: PRO-REQ-18 Process Requisition Lines, PRO-PO-02 Create Purchase Order, PRO-PO-03 Approve, PRO-PO-04 Dispatch. Replaces Octave ATN-EAM-PUR-03.", next: [S14]}
+      - {id: S14, name: "Oracle Integration Cloud creates the purchase order in Octave from the Oracle order (supplier, lines, quantities, prices, work order)", type: serviceTask, lane: SYS_IT, ref: proposal,
+         notes: "Oracle: PRO-PO-04 Dispatch Purchase Order starts the push. Whether Octave web services can create purchase orders is not confirmed (A1).", next: [S15]}
+      - {id: S15, name: "Is the order changed or canceled before delivery?", type: exclusiveGateway, lane: SYS_PO, ref: oracle_proc, next: [{to: S16, label: "Yes"}, {to: S17, label: "No"}]}
+      - {id: S16, name: "Oracle Integration Cloud sends the change order or cancellation to the Octave copy", type: serviceTask, lane: SYS_IT, ref: oracle_proc,
+         notes: "Oracle: PRO-PO-05 Amend Purchase Order. The Octave copy must not be edited.", next: [S17]}
+      - {id: S17, name: "The supplier delivers the parts", type: userTask, lane: SUPPLIER, ref: oracle_rcv, next: [S18]}
+      - {id: S18, name: "Storeroom staff receive the parts in Octave against the purchase order", type: userTask, lane: EAM_STOREKEEPER, ref: octave_help,
+         notes: "Octave: ATN-EAM-MAT-19 Receive parts stays. Stock is added in Octave when received.", next: [S19]}
+      - {id: S19, name: "Received in full and accepted?", type: exclusiveGateway, lane: EAM_STOREKEEPER, ref: octave_help, next: [{to: S21, label: "Yes"}, {to: S20, label: "Partial, rejected or damaged"}]}
+      - {id: S20, name: "Record the partial receipt, return or exception in Octave", type: userTask, lane: EAM_STOREKEEPER, ref: octave_help, next: [S21]}
+      - {id: S21, name: "Oracle Integration Cloud pushes the receipt to Oracle through the receiving REST API or receiving interface", type: serviceTask, lane: SYS_IT, ref: oracle_rcv,
+         notes: "Oracle: RCG-INT-03 Receiving Transaction Interface; Receiving Receipt Requests REST API and receiving file import are documented as inbound paths.", next: [S22]}
+      - {id: S22, name: "Oracle creates the receipt against the purchase order line", type: serviceTask, lane: SYS_PO, ref: oracle_rcv,
+         notes: "Oracle: RCG-EXP-01 Receipt Creation, RCG-DLV-01 Receipt Deliveries. Returns: RCG-RET-01.", next: [S23]}
+      - {id: S23, name: "Receipt accepted by Oracle?", type: exclusiveGateway, lane: SYS_PO, ref: oracle_rcv, next: [{to: S25, label: "Yes"}, {to: S24, label: "No"}]}
+      - {id: S24, name: "Return the error to Octave so the storeroom can correct the receipt", type: serviceTask, lane: SYS_IT, ref: oracle_rcv,
+         notes: "Receipt exceptions: RCG-EXC-01. Error handling and monitoring: question ATN-EAM-IT-Q7.", next: [S18]}
+      - {id: S25, name: "The supplier sends the invoice", type: userTask, lane: SUPPLIER, ref: oracle_pay, next: [S26]}
+      - {id: S26, name: "Enter the invoice and match it to the purchase order and the receipt", type: userTask, lane: AP_SPEC, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-01 Enter and Match Invoices.", next: [S27]}
+      - {id: S27, name: "Validate the invoice: matching, tax, distributions and holds", type: serviceTask, lane: SYS_AP, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-08.", next: [S28]}
+      - {id: S28, name: "Within tolerance and no holds?", type: exclusiveGateway, lane: SYS_AP, ref: oracle_pay, next: [{to: S30, label: "Yes"}, {to: S29, label: "No"}]}
+      - {id: S29, name: "Correct the invoice or the order, or resolve the hold", type: userTask, lane: AP_SPEC, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-08.", next: [S27]}
+      - {id: S30, name: "Approve the invoice", type: userTask, lane: INV_APPROVER, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-14 Approve Invoices.", next: [S31]}
+      - {id: S31, name: "Oracle Integration Cloud pushes the approved invoice voucher to Octave, with the lines that name a work order", type: serviceTask, lane: SYS_IT, ref: oracle_pay,
+         notes: "Oracle: Payables Invoice Approved event is documented. Whether Octave can create invoice vouchers is not confirmed (A1).", next: [S32]}
+      - {id: S32, name: "Octave records the voucher and allocates the cost to the work order and activity", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         notes: "Octave: ATN-EAM-PUR-07 allocation step, kept as a read-only record. Octave voucher statuses read were Unfinished, Cancelled and approved.", next: [S33]}
+      - {id: S33, name: "Create the accounting and pay the supplier", type: serviceTask, lane: SYS_AP, ref: oracle_pay,
+         notes: "Oracle: I2P-INV-15 Create Accounting for Supplier Invoices, I2P-PAY-01 Run Payment Process Requests, I2P-PAY-03 for void or reissue.", next: [S34]}
+      - {id: S34, name: "On payment, Oracle Integration Cloud tells Octave the voucher is paid", type: serviceTask, lane: SYS_IT, ref: oracle_pay,
+         notes: "Oracle: Payables Payment Created and Payment Voided events are documented; a void must reverse the Octave status.", next: [S35]}
+      - {id: S35, name: "Octave marks the voucher paid", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         notes: "No Paid status was seen in the Octave help; a status or field may be needed.", next: [E01]}
+      - {id: E01, name: "Part received, supplier paid and cost on the work order", type: endEvent, lane: SYS_EAM, ref: proposal}
+      - {id: E02, name: "Requisition not fulfilled", type: endEvent, lane: SYS_IT, ref: proposal}
+
+- id: XAP-EAM-WRK
+  name: Workforce and organization data for work orders
+  chapter: 3
+  processes:
+  - id: XAP-EAM-WRK-01
+    name: "Send employee and organization changes from Oracle HCM to Octave EAM"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Proposal (owner, 2026-11-08: Octave EAM work orders need employees and organizations from Oracle). Design only; modelled on XAP-UKG-WRK-01."
+    status: l4-draft
+    notes: >-
+      Octave EAM work orders name employees (labour, assigned to, requested by) and organizations (department, cost
+      centre), taken from Oracle HCM, the system of record. OIC extracts the changes on a schedule or by event and maps
+      them to Octave employee and department records. A terminated employee is end-dated, never deleted, so closed work
+      orders keep their history. A direct OIC feed, like UKG's, until the MDS publication is decided (Entra spec open
+      question 2). Unreviewed.
+    steps:
+      - {id: S01, name: "A worker, assignment or organization changes in Oracle HCM", type: startEvent, lane: HR_SPEC, ref: oracle_ghr, notes: "Oracle: GHR-LCY-03 Hire an Employee, GHR-EMP-04 Manage Assignments, GHR-LCY-09 Transfer a Worker Locally, GHR-LCY-15 Terminate a Work Relationship, GHR-ORG-03 departments, GHR-ORG-04 departments and cost centres.", next: [S02]}
+      - {id: S02, name: "Complete the employment or organization transaction in Oracle HCM", type: userTask, lane: HR_SPEC, ref: oracle_ghr, notes: "Oracle HCM stays the system of record for workers and organizations.", next: [S03]}
+      - {id: S03, name: "Extract the changed workers, assignments, departments and cost centres, on a schedule or by event", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end). The schedule or event is not decided.", next: [S04]}
+      - {id: S04, name: "Map them to Octave employee and department records", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC. The Octave interface (web services or Databridge) is not chosen; modelled on XAP-UKG-WRK-01.", next: [S05]}
+      - {id: S05, name: "Is the record a create, an update or an end-date?", type: exclusiveGateway, lane: SYS_IT, ref: xap_ukg, next: [{to: S06, label: "Create"}, {to: S07, label: "Update"}, {to: S08, label: "End-date"}]}
+      - {id: S06, name: "Create the employee or department record in Octave", type: serviceTask, lane: SYS_EAM, ref: octave_catalog, next: [S09]}
+      - {id: S07, name: "Update the employee or department record in Octave", type: serviceTask, lane: SYS_EAM, ref: octave_catalog, next: [S09]}
+      - {id: S08, name: "End-date the employee or department in Octave, never delete it", type: serviceTask, lane: SYS_EAM, ref: octave_catalog, notes: "Closed work orders keep their labour, assigned-to and requested-by history.", next: [S09]}
+      - {id: S09, name: "Did Octave reject the record?", type: exclusiveGateway, lane: SYS_EAM, ref: octave_catalog, next: [{to: S10, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S10, name: "Work the rejected record from the integration support queue and resend it", type: userTask, lane: SUPPORT_ANALYST, ref: proposal, notes: "The queue of the Integration support group (GRP:INTEGRATION, itsm_requests.yaml).", next: [S04]}
+      - {id: E01, name: "Octave holds the current employees and departments for work orders", type: endEvent, lane: SYS_EAM, ref: octave_catalog}

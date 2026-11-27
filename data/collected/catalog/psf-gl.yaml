@@ -1,0 +1,414 @@
+# Process catalog -- Oracle PeopleSoft General Ledger (PSF-GL). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its general ledger processes map to
+# the replacement processes in Oracle General Ledger (GLG) and Subledger Accounting (SLA).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 56; two pages cited from
+# Update Image 57 and one from Update Image 54 where that release was the one that loaded), not from the business's
+# configuration: no current-state document has been supplied. Every process is l4-draft with relevance review until
+# the business confirms it.
+# Allocations are drafted but have no equivalent in the mapped Oracle catalogs (GLG holds no allocation process), so
+# most of their steps map to nothing.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-GL
+  name: PeopleSoft General Ledger (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 General Ledger (legacy)
+  title: Journal entry to posted ledger, subsystem journals, allocations, period close and trial balance in PeopleSoft General Ledger
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 56"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, General Ledger and Application Fundamentals
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (General Ledger and Application
+    Fundamentals, Update Image 56, with Create/Update Journal Entries from Update Image 57 and Creating Standard
+    Journal Entries from Update Image 54). The business's PeopleSoft image, ledger groups, journal sources, whether
+    journal approval (Approval Framework) and Commitment Control budget checking are used, suspense or recycle edit
+    options, subsystems feeding Journal Generator, allocation steps, closing rules and which close engine (GLPCLOSE or
+    GL_YC) is used are not confirmed. The approval pages fetched do not describe the approver's deny or push back
+    actions, the Journal Generator pages fetched do not describe its request page or summarisation, and the
+    allocation output journals' edit and post options are not described, so these are modelled thinly. Unposting,
+    journal reversal, consolidations, summary ledgers, average daily balance and open item reconciliation set-up are
+    not modelled. Allocations have no equivalent in the mapped Oracle catalogs. Unreviewed.
+
+refs:
+  gl_journal_entry:
+    title: "PeopleSoft General Ledger: Creating Journal Entries (Create/Update Journal Entries - Header, Lines, Totals, Errors, Approval)"
+    release: "9.2 Update Image 57"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.057/peoplesoft-general-ledger/creating-journal-entries.html
+  gl_journal_processing:
+    title: "PeopleSoft General Ledger: Journal Processing (Journal Edit GL_JEDIT, Journal Post GL_JP, recycle and suspense)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/journal-processing.html
+  gl_journal_editing:
+    title: "PeopleSoft General Ledger: Journal Editing (Edit Journals Request, Edit and Budget Check, Edit and Error Report)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/journal-editing.html
+  gl_posting:
+    title: "PeopleSoft General Ledger: Posting Journals (Maintain Process Date, Mark Journals for Posting, Post Journals Request, Message Log)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/posting-journals.html
+  gl_approval:
+    title: "PeopleSoft General Ledger: Understanding the Journal Entry Approval Process (Approval Framework, Virtual Approver)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/understanding-journal-entry-approval-process.html
+  gl_approval_workflow:
+    title: "PeopleSoft General Ledger: Journal Entry Approval Using PeopleSoft Workflow"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/journal-entry-approval-using-peoplesoft-workflow.html
+  gl_suspense:
+    title: "PeopleSoft General Ledger: Correcting Journal Errors (Journal Suspense Correction and related pages)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/correcting-journal-errors.html
+  gl_sje_define:
+    title: "PeopleSoft General Ledger: Define Standard Journals Page (SJE types, status, model journal, schedule)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/define-standard-journals-page.html
+  gl_sje_create:
+    title: "PeopleSoft General Ledger: Creating Standard Journal Entries (SJEs), Create Standard Journals Request (GL_SJE), Review Standard Journals"
+    release: "9.2 Update Image 54"
+    url: https://docs.oracle.com/cd/G35227_01/fscm92pbr54/eng/fscm/fglr/CreatingStandardJournalEntriesSJEs-9f4bb8.html
+  af_jgen:
+    title: "PeopleSoft Application Fundamentals: Understanding the Journal Generator (FS_JGEN)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/application-fundamentals/understanding-journal-generator.html
+  af_jgen_convert:
+    title: "PeopleSoft Application Fundamentals: Convert Accounting Entries to PeopleSoft Journals"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/application-fundamentals/convert-accounting-entries-peoplesoft-journals.html
+  af_alloc_group:
+    title: "PeopleSoft Application Fundamentals: Defining the Allocation Group (ALLOC_GROUP)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/application-fundamentals/defining-allocation-group.html
+  af_alloc_request:
+    title: "PeopleSoft Application Fundamentals: Running an Allocation Request (ALLOC_REQUEST)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/application-fundamentals/running-allocation-request.html
+  af_open_periods:
+    title: "PeopleSoft Application Fundamentals: Open Periods (Open Period Update, Open Periods Mass Update, lag days)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/application-fundamentals/open-periods.html
+  gl_close_run:
+    title: "PeopleSoft General Ledger: Running the Close Process (Ledger Close Request, GLPCLOSE, GL_YC, undo close)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/running-close-process.html
+  gl_year_end:
+    title: "PeopleSoft General Ledger: Performing Year End Closing Procedures (ChartField value sets, closing rules, closing request)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/performing-year-end-closing-procedures.html
+  gl_reports:
+    title: "PeopleSoft General Ledger: General Ledger Reports A to Z"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-general-ledger/general-ledger-reports-z.html
+  replacement:
+    title: GLG, Oracle General Ledger (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/glg.yaml
+  replacement_sla:
+    title: SLA, Oracle Subledger Accounting (the replacement for Journal Generator)
+    release: not-applicable
+    url: data/collected/catalog/sla.yaml
+
+areas:
+- id: PSF-GL-JNL
+  name: Journals
+  chapter: 1
+  processes:
+  - id: PSF-GL-JNL-01
+    name: "Enter, edit, approve and post a journal"
+    node_type: process
+    primary_role: GL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Journal sources, whether approval and Commitment Control budget checking are used, and the recycle or suspense edit option are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GLG-JNL-01, GLG-JNL-03, GLG-JNL-04, GLG-JNL-12]
+    notes: >-
+      Accounting enters the journal header and lines on Create/Update Journal Entries, runs Journal Edit (GL_JEDIT),
+      budget checks it where Commitment Control is used, submits it for approval where approval is enabled (approved
+      journals are marked to post automatically), otherwise marks it for posting, and Journal Post (GL_JP) posts it
+      to the ledgers. In the replacement a journal batch is entered, validated on save, sent for approval with
+      Request Approval and posted from the batch; there is no separate mark-for-posting step. PeopleBooks pages
+      fetched do not describe the approver's deny or push back actions. Unreviewed.
+    steps:
+      - {id: S01, name: "A business event needs a journal in the general ledger", type: startEvent, lane: GL_MGR, ref: gl_journal_entry,
+         maps_to: [GLG-JNL-01/S01], next: [S02]}
+      - {id: S02, name: "Enter the header on Create/Update Journal Entries - Header (JOURNAL_ENTRY1): business unit, journal ID NEXT, date, ledger group, source, journal class, adjusting entry", type: userTask, lane: GL_MGR, ref: gl_journal_entry,
+         maps_to: [GLG-JNL-01/S01], next: [S03]}
+      - {id: S03, name: "Enter the debit and credit lines on the Lines page (JOURNAL_ENTRY2_IE)", type: userTask, lane: GL_MGR, ref: gl_journal_entry,
+         maps_to: [GLG-JNL-01/S02], next: [S04]}
+      - {id: S04, name: "Edit Journal: Journal Edit (GL_JEDIT) checks ChartFields, that debits equal credits, and generates interunit and intraunit balancing lines", type: serviceTask, lane: SYS_PEOPLESOFT, ref: gl_journal_processing,
+         maps_to: [GLG-JNL-01/S03], next: [S05]}
+      - {id: S05, name: "Edit errors?", type: exclusiveGateway, lane: GL_MGR, ref: gl_journal_processing,
+         maps_to: [GLG-JNL-03/S01], next: [{to: S06, label: "Yes, recycled"}, {to: S07, label: "No, journal valid"}]}
+      - {id: S06, name: "Review the errors on Journal Entry - Errors (JOURNAL_ENTRY_E_IC), correct the lines and edit again", type: userTask, lane: GL_MGR, ref: gl_journal_entry,
+         maps_to: [GLG-JNL-03/S02, GLG-JNL-03/S03], notes: "Journals edited with the suspense option post to suspense instead; see PSF-GL-JNL-02.", next: [S04]}
+      - {id: S07, name: "Budget Check Journal: the Commitment Control Budget Processor checks the journal against budgets", type: serviceTask, lane: SYS_PEOPLESOFT, ref: gl_journal_entry,
+         maps_to: [], notes: "Only where Commitment Control is used (not confirmed). No equivalent in the mapped replacement steps; Oracle budgetary control is outside GLG-JNL.", next: [S08]}
+      - {id: S08, name: "Journal approval required?", type: exclusiveGateway, lane: GL_MGR, ref: gl_approval,
+         maps_to: [GLG-JNL-01/S04], next: [{to: S09, label: "Yes"}, {to: S11, label: "No"}]}
+      - {id: S09, name: "Submit Journal: starts edit and approval through workflow (the Approval Framework is the default method)", type: userTask, lane: GL_MGR, ref: gl_journal_entry,
+         maps_to: [GLG-JNL-01/S05], notes: "An online journal that needs approval cannot be posted.", next: [S10]}
+      - {id: S10, name: "Approver reviews and approves the journal; the approved journal is marked to post automatically", type: userTask, lane: APPROVER, ref: gl_approval,
+         maps_to: [GLG-JNL-04/S03, GLG-JNL-04/S04], notes: "The PeopleBooks pages fetched do not describe deny or push back, so rejection is not modelled.", next: [S12]}
+      - {id: S11, name: "Mark Journals for Posting (JOURNAL_POST_MARK): select the journals to include in the posting request", type: userTask, lane: GL_MGR, ref: gl_posting,
+         maps_to: [GLG-JNL-12/S02, GLG-JNL-12/S03, GLG-JNL-12/S04], notes: "Oracle has no separate mark step; the journal is selected and posted from Manage Journals.", next: [S12]}
+      - {id: S12, name: "Run Post Journals Request (JOURNAL_POST_REQ) using the business unit process date (Maintain Process Date, GL_BU_PROCESS_DT)", type: userTask, lane: GL_MGR, ref: gl_posting,
+         maps_to: [GLG-JNL-12/S05], next: [S13]}
+      - {id: S13, name: "Journal Post (GL_JP) posts the valid journal lines to the target ledgers and sets the status to posted", type: serviceTask, lane: SYS_PEOPLESOFT, ref: gl_journal_processing,
+         maps_to: [GLG-JNL-01/S06, GLG-JNL-12/S06], next: [S14]}
+      - {id: S14, name: "Check the posting in Process Monitor and the Message Log (PMN_BAT_MSGLOG)", type: userTask, lane: GL_MGR, ref: gl_posting,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle posting status is checked on the journal batch.", next: [E01]}
+      - {id: E01, name: "Journal posted", type: endEvent, lane: GL_MGR, ref: gl_journal_processing,
+         maps_to: [GLG-JNL-01/E01, GLG-JNL-12/E01]}
+
+  - id: PSF-GL-JNL-02
+    name: "Correct journals posted to suspense"
+    node_type: process
+    primary_role: GL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether the business edits journals with the suspense option at all is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GLG-JNL-03, GLG-JNL-01]
+    notes: >-
+      Where Journal Edit uses the suspense option, journals with invalid ChartFields or unbalanced amounts post to
+      suspense accounts. Accounting corrects them on Journal Suspense Correction, which creates a correction journal
+      with correction lines and reversing suspense lines, and posts it. In the replacement suspense posting can be
+      enabled on the ledger, but correction is an ordinary corrective journal; there is no suspense correction page or
+      cross reference. Unreviewed.
+    steps:
+      - {id: S01, name: "A journal with ChartField or balance errors was posted to suspense", type: startEvent, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [GLG-JNL-03/S01], next: [S02]}
+      - {id: S02, name: "Corrected on the suspense correction page or by a new journal entry?", type: exclusiveGateway, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [GLG-JNL-03/S02], next: [{to: S03, label: "Suspense correction page"}, {to: S08, label: "New journal entry"}]}
+      - {id: S03, name: "Open the suspense journal on Journal Suspense Correction (JRNL_SUSP_CORR) and review each line's errors (JRNL_SUSP_ERRS)", type: userTask, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [GLG-JNL-03/S02], next: [S04]}
+      - {id: S04, name: "Correct the ChartField values on Journal ChartField Errors (JRNL_SUSP_CFE_SEC) or globally on Change ChartField Values (JRNL_SUSP_CF_SEC)", type: userTask, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [GLG-JNL-03/S03], next: [S05]}
+      - {id: S05, name: "Set the reversal timing of the correction on Journal Suspense Correction Reversal (JRNL_SUSP_CORR_RVR)", type: userTask, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; an Oracle corrective journal carries its own reversal period if needed.", next: [S06]}
+      - {id: S06, name: "Save the correction journal: edit and amount correction lines plus reversing suspense lines", type: serviceTask, lane: SYS_PEOPLESOFT, ref: gl_suspense,
+         maps_to: [GLG-JNL-01/S02], next: [S07]}
+      - {id: S07, name: "Edit and post the correction journal (Journal Post GL_JP), as in PSF-GL-JNL-01", type: userTask, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [GLG-JNL-01/S06], notes: "A correction journal cannot be unposted directly; unposting the suspense journal unposts both.", next: [S10]}
+      - {id: S08, name: "Enter a new journal to correct the suspense amounts, as in PSF-GL-JNL-01", type: userTask, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [GLG-JNL-03/S03], next: [S09]}
+      - {id: S09, name: "Update Suspense Reconciliation Status (JRNL_SUS_UPD) to Corrected Using Journal Entry", type: userTask, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [], notes: "Retired: Oracle tracks no suspense reconciliation status.", next: [S10]}
+      - {id: S10, name: "Review the link between suspense and correction journals on Review Suspense Cross Reference (JRNL_SUS_CROSS_REF) and the Journal Suspense Activity report (GLS7015)", type: userTask, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [], notes: "Retired: no suspense cross reference in the replacement.", next: [E01]}
+      - {id: E01, name: "Suspense cleared", type: endEvent, lane: GL_MGR, ref: gl_suspense,
+         maps_to: [GLG-JNL-03/E01]}
+
+  - id: PSF-GL-JNL-03
+    name: "Create standard journals: template, recurring and spread"
+    node_type: process
+    primary_role: GL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which standard journal entries (SJEs) exist and how often GL_SJE runs are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GLG-CLS-03, GLG-JNL-01]
+    notes: >-
+      Accounting builds a model journal, defines a standard journal entry (SJE) of type Template, Recurring, Spread or
+      Spread-Day on Define Standard Journals, and the Create Standard Journals process (GL_SJE) generates the
+      journals on the schedule or across the periods; they are then edited and posted. The mapped replacement only
+      has a generic recurring or one-off period-end adjustment (GLG-CLS-03); Oracle recurring journal definitions and
+      their generation are not in the mapped catalog, so several steps map to nothing. Unreviewed.
+    steps:
+      - {id: S01, name: "A repeating or spread entry is needed (for example rent, a lease or an annual fee)", type: startEvent, lane: GL_MGR, ref: gl_sje_define,
+         maps_to: [GLG-CLS-03/S01], next: [S02]}
+      - {id: S02, name: "Create the model journal on the Journal Entry pages (status SJE Model, Valid or Posted; SJE Model for Spread)", type: userTask, lane: GL_MGR, ref: gl_sje_create,
+         maps_to: [GLG-CLS-03/S02], next: [S03]}
+      - {id: S03, name: "Template or recurring, or spread?", type: exclusiveGateway, lane: GL_MGR, ref: gl_sje_define,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; SJE types are not modelled in GLG.", next: [{to: S04, label: "Template or Recurring"}, {to: S05, label: "Spread or Spread-Day"}]}
+      - {id: S04, name: "Define the processing schedule on the Schedules page", type: userTask, lane: GL_MGR, ref: gl_sje_create,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle recurring journal schedules are not in the mapped catalog.", next: [S05]}
+      - {id: S05, name: "Define the SJE on Define Standard Journals (SJE_STNDRD_JRNL): type, model journal, dates or periods, journal day, creation lead days, allow lines to be modified", type: userTask, lane: GL_MGR, ref: gl_sje_define,
+         maps_to: [GLG-CLS-03/S02], next: [S06]}
+      - {id: S06, name: "Run Create Standard Journals Request (SJE_BATCH_REQ): GL_SJE generates the journals due", type: serviceTask, lane: SYS_PEOPLESOFT, ref: gl_sje_create,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle's generation of recurring journals is not in the mapped catalog.", next: [S07]}
+      - {id: S07, name: "Review Standard Journals (SJE_JRNL_INQ): Active, Error or Completed, Spread control totals (SJE_TOTALS_SEC), Standard Journals report (GLS7001)", type: userTask, lane: GL_MGR, ref: gl_sje_create,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps.", next: [S08]}
+      - {id: S08, name: "SJE in error?", type: exclusiveGateway, lane: GL_MGR, ref: gl_sje_define,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps.", next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S09, name: "Fix the model journal or the SJE and run GL_SJE again", type: userTask, lane: GL_MGR, ref: gl_sje_define,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps.", next: [S06]}
+      - {id: S10, name: "Edit and post the generated journals (Journal Edit, then Journal Post), as in PSF-GL-JNL-01", type: userTask, lane: GL_MGR, ref: gl_sje_create,
+         maps_to: [GLG-CLS-03/S03, GLG-JNL-01/S06], notes: "PeopleBooks says to run Journal Edit after GL_SJE to obtain the journal IDs; lines can be changed only if Allow Lines to be Modified is set.", next: [E01]}
+      - {id: E01, name: "Standard journals posted", type: endEvent, lane: GL_MGR, ref: gl_sje_create,
+         maps_to: [GLG-CLS-03/E01]}
+
+- id: PSF-GL-SUB
+  name: Subsystem journals
+  chapter: 2
+  processes:
+  - id: PSF-GL-SUB-01
+    name: "Create general ledger journals from subsystem accounting entries with Journal Generator"
+    node_type: process
+    primary_role: FIN_INTEG
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which subsystems and external systems feed Journal Generator and whether it edits and posts are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [SLA-ACC-01, SLA-ACC-03, SLA-ACC-05, GLG-INT-06]
+    notes: >-
+      Subsystems (for example Payables, Purchasing, Contracts, Cash Management, and Payroll in another database)
+      create accounting entries; non-PeopleSoft systems load the generic accounting entry table PS_JGEN_ACCT_ENTRY.
+      Journal Generator (FS_JGEN) turns the entries into journals for the GL business units, ledger groups and
+      ledgers, and can run Journal Edit and Budget Check (GL_JEDIT2) and Journal Post (GL_JP). In the replacement
+      Subledger Accounting creates the journal entries in each subledger (Create Accounting) and transfers and posts
+      them. The PeopleBooks pages fetched do not describe the request page, the template or summarisation. Unreviewed.
+    steps:
+      - {id: S01, name: "Subsystem accounting entries are ready for the general ledger", type: startEvent, lane: FIN_INTEG, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-01/S01], next: [S02]}
+      - {id: S02, name: "PeopleSoft subsystem or non-PeopleSoft source?", type: exclusiveGateway, lane: FIN_INTEG, ref: af_jgen,
+         maps_to: [SLA-ACC-01/S02], next: [{to: S04, label: "PeopleSoft subsystem"}, {to: S03, label: "Non-PeopleSoft system"}]}
+      - {id: S03, name: "Load the external entries into PS_JGEN_ACCT_ENTRY under the GENERIC accounting entry definition and Journal Generator template", type: userTask, lane: FIN_INTEG, ref: af_jgen,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; external sources reach Oracle through journal import, not Subledger Accounting.", next: [S04]}
+      - {id: S04, name: "Run Journal Generator (FS_JGEN) for the accounting entry definition (JRNL_GEN_ACCTG_DEF), choosing whether to edit and post", type: userTask, lane: FIN_INTEG, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-01/S02, SLA-ACC-01/S03, SLA-ACC-01/S04, SLA-ACC-01/S05], next: [S05]}
+      - {id: S05, name: "Journal Generator creates the journals for the GL business units, ledger groups and ledgers", type: serviceTask, lane: SYS_PEOPLESOFT, ref: af_jgen,
+         maps_to: [SLA-ACC-01/S06, SLA-ACC-03/S03], notes: "In Oracle the journal entries are created by Create Accounting in the subledger, then transferred.", next: [S06]}
+      - {id: S06, name: "Edit and post from Journal Generator?", type: exclusiveGateway, lane: FIN_INTEG, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-03/S04], next: [{to: S07, label: "Yes"}, {to: S08, label: "No, later"}]}
+      - {id: S07, name: "Journal Edit and Budget Check (GL_JEDIT2) and Journal Post (GL_JP) run from Journal Generator", type: serviceTask, lane: SYS_PEOPLESOFT, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-03/S05], next: [S09]}
+      - {id: S08, name: "Run Journal Edit and Journal Post later as separate processes, as in PSF-GL-JNL-01", type: userTask, lane: GL_MGR, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-03/S05], next: [S09]}
+      - {id: S09, name: "Edit errors?", type: exclusiveGateway, lane: GL_MGR, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-01/S07], next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+      - {id: S10, name: "Open the journal from the Journal Entry Errors page and correct it", type: userTask, lane: GL_MGR, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-05/S02, SLA-ACC-05/S03, SLA-ACC-05/S04], notes: "In Oracle the cause is corrected in the subledger or the accounting rules and Create Accounting is resubmitted.", next: [S08]}
+      - {id: S11, name: "Review the generated journals by source", type: userTask, lane: GL_MGR, ref: af_jgen_convert,
+         maps_to: [GLG-INT-06/S03, GLG-INT-06/S04], next: [E01]}
+      - {id: E01, name: "Subsystem journals posted", type: endEvent, lane: GL_MGR, ref: af_jgen_convert,
+         maps_to: [SLA-ACC-03/E02]}
+
+- id: PSF-GL-ALC
+  name: Allocations
+  chapter: 3
+  processes:
+  - id: PSF-GL-ALC-01
+    name: "Define and run allocations"
+    node_type: process
+    primary_role: GL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether the business runs allocations, and which pools, bases and targets, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GLG-CLS-03]
+    notes: >-
+      Accounting defines allocation steps (pool, basis, target, offset), sequences them in an allocation group so that
+      each step's target can feed the next, and runs the Allocation Request, optionally as a dry run with a
+      calculation log only, then with output, which creates journals and ledger entries. A failed step can be
+      restarted from that step. The mapped Oracle catalogs hold no allocation process (Oracle General Ledger
+      allocations are not modelled in GLG), so only the start, the output and the end map, to the generic period-end
+      adjustment GLG-CLS-03. The PeopleBooks pages fetched do not describe how the output journals are edited and
+      posted. Unreviewed.
+    steps:
+      - {id: S01, name: "Balances or costs must be allocated for the period", type: startEvent, lane: GL_MGR, ref: af_alloc_group,
+         maps_to: [GLG-CLS-03/S01], next: [S02]}
+      - {id: S02, name: "Define the allocation steps in the Allocation Step component (ALLOCATIONS): pool, basis, target, offset and processing options", type: userTask, lane: GL_MGR, ref: af_alloc_group,
+         maps_to: [], notes: "No equivalent in the mapped replacement catalogs: Oracle allocation rules are not modelled.", next: [S03]}
+      - {id: S03, name: "Define the allocation group (ALLOC_GROUP): sequence the steps and set Continue for steps that may fail", type: userTask, lane: GL_MGR, ref: af_alloc_group,
+         maps_to: [], notes: "No equivalent in the mapped replacement catalogs: Oracle rule sets are not modelled.", next: [S04]}
+      - {id: S04, name: "Enter the Allocation Request (ALLOC_REQUEST): unit, allocation group, request date option and output option", type: userTask, lane: GL_MGR, ref: af_alloc_request,
+         maps_to: [], notes: "No equivalent in the mapped replacement catalogs: Oracle allocation generation is not modelled.", next: [S05]}
+      - {id: S05, name: "Dry run or create output?", type: exclusiveGateway, lane: GL_MGR, ref: af_alloc_request,
+         maps_to: [], notes: "No equivalent in the mapped replacement catalogs.", next: [{to: S06, label: "Create Calc Log - No Output"}, {to: S07, label: "Create output"}]}
+      - {id: S06, name: "Review the calculation log of the dry run and adjust the steps if needed", type: userTask, lane: GL_MGR, ref: af_alloc_request,
+         maps_to: [], notes: "No equivalent in the mapped replacement catalogs.", next: [S04]}
+      - {id: S07, name: "The Allocations process runs the group's steps in sequence and creates journals and ledger entries", type: serviceTask, lane: SYS_PEOPLESOFT, ref: af_alloc_request,
+         maps_to: [GLG-CLS-03/S02], next: [S08]}
+      - {id: S08, name: "Did a step fail?", type: exclusiveGateway, lane: GL_MGR, ref: af_alloc_request,
+         maps_to: [], notes: "No equivalent in the mapped replacement catalogs.", next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S09, name: "Correct the cause and run the request again from the Start Step that failed", type: userTask, lane: GL_MGR, ref: af_alloc_request,
+         maps_to: [], notes: "No equivalent in the mapped replacement catalogs.", next: [S07]}
+      - {id: S10, name: "Review the allocation journals and post them through journal processing where they are not already posted (not confirmed)", type: userTask, lane: GL_MGR, ref: af_alloc_group,
+         maps_to: [GLG-CLS-03/S03], next: [E01]}
+      - {id: E01, name: "Allocations recorded in the ledger", type: endEvent, lane: GL_MGR, ref: af_alloc_request,
+         maps_to: [GLG-CLS-03/E01]}
+
+- id: PSF-GL-CLS
+  name: Period close and reporting
+  chapter: 4
+  processes:
+  - id: PSF-GL-CLS-01
+    name: "Close the period: open periods, interim and year-end close"
+    node_type: process
+    primary_role: GL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Closing rules, whether interim closes are run and which close engine (GLPCLOSE or GL_YC) is used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GLG-CLS-01, GLG-CLS-04, GLG-CLS-06, GLG-CLS-08]
+    notes: >-
+      Open periods are kept by business unit and ledger group on Open Period Update or Open Periods Mass Update;
+      closing a period in General Ledger closes it for the associated applications, which can have their own ranges
+      by lag days. Adjusting entries post to adjustment periods. Interim and year-end closes run from the Ledger Close
+      Request with closing rules that move P&L to retained earnings and, at year end, roll balances forward; Undo
+      reverses a close but does not reopen periods. In the replacement periods are opened and closed on Manage
+      Accounting Periods, and opening the first period of a new year carries balances forward to retained earnings
+      without closing rules. Unreviewed.
+    steps:
+      - {id: S01, name: "The period end is reached", type: startEvent, lane: GL_MGR, ref: af_open_periods,
+         maps_to: [GLG-CLS-01/S01], next: [S02]}
+      - {id: S02, name: "Post the period's remaining and adjusting journals; adjusting entries post to adjustment periods (901 to 912, 998) through Mark Journals for Posting", type: userTask, lane: GL_MGR, ref: gl_posting,
+         maps_to: [GLG-CLS-08/S03, GLG-CLS-08/S04], next: [S03]}
+      - {id: S03, name: "Period close only, interim close or year-end close?", type: exclusiveGateway, lane: GL_MGR, ref: gl_close_run,
+         maps_to: [GLG-CLS-01/S02], next: [{to: S09, label: "Period close only"}, {to: S05, label: "Interim close"}, {to: S04, label: "Year-end close"}]}
+      - {id: S04, name: "Define ChartField value sets and closing rules (Closing Rules - Closing Options, CLOSE_DEFN1): P&L to retained earnings, P&L reversal, net or separate balances, close open periods, create journals", type: userTask, lane: GL_MGR, ref: gl_year_end,
+         maps_to: [], notes: "Retired: Oracle has no closing rules; the retained earnings account is set on the ledger.", next: [S05]}
+      - {id: S05, name: "Run the Ledger Close Request (CLOSE_REQUEST): Close, fiscal year, closing group, ledger group, as-of date, business units, rules to execute (CLOSE_REQ_STEP_SEC), optionally check only", type: userTask, lane: GL_MGR, ref: gl_close_run,
+         maps_to: [GLG-CLS-01/S03], next: [S06]}
+      - {id: S06, name: "GLPCLOSE (interim and year end) or GL_YC (year end only) validates the rules and calculates retained earnings and, at year end, balance forward", type: serviceTask, lane: SYS_PEOPLESOFT, ref: gl_close_run,
+         maps_to: [GLG-CLS-06/S05], notes: "In Oracle opening the first period of the new year carries balances forward; there is no interim close.", next: [S07]}
+      - {id: S07, name: "Close results correct?", type: exclusiveGateway, lane: GL_MGR, ref: gl_close_run,
+         maps_to: [GLG-CLS-01/S04], next: [{to: S08, label: "No"}, {to: S09, label: "Yes"}]}
+      - {id: S08, name: "Run the Ledger Close Request as Undo (year end or interim) and correct the rules or journals", type: userTask, lane: GL_MGR, ref: gl_close_run,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle has no close to undo. A year-end close can also be rerun without undo.", next: [S05]}
+      - {id: S09, name: "Close the period on Open Period Update or Open Periods Mass Update, or by the closing rule's close open periods option", type: userTask, lane: GL_MGR, ref: af_open_periods,
+         maps_to: [GLG-CLS-01/S04, GLG-CLS-04/S08, GLG-CLS-04/S09], notes: "Closing the General Ledger period closes it for the associated applications too.", next: [S10]}
+      - {id: S10, name: "Open the next period for the business unit and ledger group on Open Period Update", type: userTask, lane: GL_MGR, ref: af_open_periods,
+         maps_to: [GLG-CLS-06/S03, GLG-CLS-06/S04, GLG-CLS-06/S05], notes: "A closed period is reopened the same way to post late journals; undo close does not reopen it.", next: [E01]}
+      - {id: E01, name: "Period closed", type: endEvent, lane: GL_MGR, ref: af_open_periods,
+         maps_to: [GLG-CLS-01/E01, GLG-CLS-04/E01]}
+
+  - id: PSF-GL-CLS-02
+    name: "Report and reconcile ledger balances and the trial balance"
+    node_type: process
+    primary_role: GL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which reports the business runs and whether open item accounting is used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GLG-CLS-02, GLG-CLS-09]
+    notes: >-
+      Accounting runs the delivered General Ledger reports to check and reconcile the period: Trial Balance
+      (GLS7012), Ledger Activity (GLS7002), Ledger Summary (GLS7003), Journal Entry Detail (FIN2001), Journal Edit
+      Errors (GLS7011), Journal Line/Accounting Entry Reconciliation (GLS8012), Open Item Listing (GLS3000) and, after
+      the close, Closing Trial Balance (GLS1003) and Journal Closing Status (GLS1004). PeopleBooks lists the reports
+      but gives no order; the order here is a drafting assumption. In the replacement the trial balance and account
+      analysis are standard reports submitted from Scheduled Processes. Unreviewed.
+    steps:
+      - {id: S01, name: "The period's ledger balances need review", type: startEvent, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-02/S01], next: [S02]}
+      - {id: S02, name: "Run the Trial Balance report (GLS7012)", type: userTask, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-09/S12], next: [S03]}
+      - {id: S03, name: "Run Ledger Activity (GLS7002) and Ledger Summary (GLS7003) for the balances and journal line activity", type: userTask, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-02/S01, GLG-CLS-09/S12], next: [S04]}
+      - {id: S04, name: "Run Journal Entry Detail (FIN2001) and Journal Edit Errors (GLS7011)", type: userTask, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-09/S12], next: [S05]}
+      - {id: S05, name: "Compare journal lines with subsystem accounting entries (Journal Line/Accounting Entry Reconciliation, GLS8012)", type: userTask, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-02/S02], next: [S06]}
+      - {id: S06, name: "List open items for open item accounts (Open Item Listing, GLS3000)", type: userTask, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-02/S02], notes: "Only where open item accounting is used (not confirmed).", next: [S07]}
+      - {id: S07, name: "Variances or errors found?", type: exclusiveGateway, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-02/S02], next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Investigate and correct with a journal, as in PSF-GL-JNL-01, then rerun the reports", type: userTask, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-02/S03], next: [S02]}
+      - {id: S09, name: "After the close, run Closing Trial Balance (GLS1003) and Journal Closing Status (GLS1004)", type: userTask, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-09/S12, GLG-CLS-09/S17], next: [E01]}
+      - {id: E01, name: "Ledger balances reconciled and reported", type: endEvent, lane: GL_MGR, ref: gl_reports,
+         maps_to: [GLG-CLS-02/E01, GLG-CLS-09/E01]}

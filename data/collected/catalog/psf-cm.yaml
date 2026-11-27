@@ -1,0 +1,314 @@
+# Process catalog -- Oracle PeopleSoft Cash Management (PSF-CM). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its cash management and banking
+# processes map to the replacement processes in Oracle Cash Management (C2C, area C2C-CSH) and Subledger Accounting
+# (SLA).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 56; two Banks Setup and
+# Processing pages cited from Update Image 57 and one Cash Management page from Update Image 41 where that release
+# was the one that loaded), not from the business's configuration: no current-state document has been supplied.
+# Bank statements and reconciliation are documented in PeopleSoft Banks Setup and Processing, which Cash Management
+# uses. Every process is l4-draft with relevance review until the business confirms it.
+# Deal management, netting, investment pools, in-house banking, cash sweeps set-up and bank fee analysis are not
+# modelled.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-CM
+  name: PeopleSoft Cash Management (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Cash Management (legacy)
+  title: Bank statement to reconciled account, bank transfers, cash forecast and treasury accounting in PeopleSoft Cash Management
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 56"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, Cash Management and Banks Setup and Processing
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (Cash Management and Banks Setup and
+    Processing, Update Image 56, with Managing Reconciliation Methods and Processing Bank Statement Accounting from
+    Update Image 57 and Cash Forecasting Presentation and Results from Update Image 41). The business's PeopleSoft
+    image, banks and bank accounts, statement file formats and how they reach PeopleSoft (Financial Gateway or not),
+    reconciliation method per account, reconciliation rules, whether bank statement accounting and Book to Bank
+    reconciliation are used, transfer templates, approval set-up and cash forecast worksheets are not confirmed. The
+    pages fetched do not describe the step that moves a statement from the staging tables to the application tables,
+    the transfer approval workflow in detail, or the Cash Forecast set-up pages, so these are modelled thinly. Deal
+    management, netting, investment pools, in-house banking, cash sweeps and bank fee analysis are not modelled.
+    Unreviewed.
+
+refs:
+  bk_import:
+    title: "PeopleSoft Banks Setup and Processing: Importing Bank Statements (Import Bank Statements BSP_IMPORT, IMPORT_FILE)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-banks-setup-and-processing/importing-bank-statements.html
+  bk_recon_methods:
+    title: "PeopleSoft Banks Setup and Processing: Managing Reconciliation Methods and Statements (automatic, semi-manual and manual reconciliation, statement status)"
+    release: "9.2 Update Image 57"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.057/peoplesoft-banks-setup-and-processing/managing-reconciliation-methods-statements.html
+  bk_recon_exceptions:
+    title: "PeopleSoft Banks Setup and Processing: Processing Reconciliation Errors and Exceptions (forced reconciliation, balancing transactions)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-banks-setup-and-processing/processing-reconciliation-errors-exceptions.html
+  bk_stmt_accounting:
+    title: "PeopleSoft Banks Setup and Processing: Processing Bank Statement Accounting (TR_STMTACCTG)"
+    release: "9.2 Update Image 57"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.057/peoplesoft-banks-setup-and-processing/processing-bank-statement-accounting.html
+  bk_book_to_bank:
+    title: "PeopleSoft Banks Setup and Processing: Performing Book to Bank Reconciliation (TR_BTB_CALC)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-banks-setup-and-processing/performing-book-bank-reconciliation.html
+  cm_funds_transfer:
+    title: "PeopleSoft Cash Management: Understanding the Funds Transfer Process (templates, bank account transfers, EFTs, Settlement Manager, Financial Gateway)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-cash-management/understanding-funds-transfer-process.html
+  cm_bank_transfer_fluid:
+    title: "PeopleSoft Cash Management: Working with Bank Transfers on the PeopleSoft Fluid User Interface (Bank Transfer Center, Bank Account Transfer)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-cash-management/working-bank-transfers-peoplesoft-fluid-user-interface.html
+  cm_forecast:
+    title: "PeopleSoft Cash Management: Understanding Cash Forecasting"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-cash-management/understanding-cash-forecasting.html
+  cm_forecast_results:
+    title: "PeopleSoft Cash Management: Working with Cash Forecasting Presentation and Results (TR_CSH_FCST, Cash Forecasting Results)"
+    release: "9.2 Update Image 41"
+    url: https://docs.oracle.com/cd/F46511_01/fscm92pbr41/eng/fscm/ftcm/WorkingWithCashForecastingPresentationAndResults.html
+  cm_accounting:
+    title: "PeopleSoft Cash Management: Processing Accounting Entries (Automated Accounting, Accounting Entries, View/Approve Entries, Journal Generator)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-cash-management/processing-accounting-entries.html
+  replacement:
+    title: C2C-CSH, Oracle Cash Management in the Order to Cash and Procure to Pay catalog (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/c2c.yaml
+  replacement_sla:
+    title: SLA, Oracle Subledger Accounting (the replacement for Journal Generator)
+    release: not-applicable
+    url: data/collected/catalog/sla.yaml
+
+areas:
+- id: PSF-CM-BST
+  name: Bank statements and reconciliation
+  chapter: 1
+  processes:
+  - id: PSF-CM-BST-01
+    name: "Import or enter bank statements"
+    node_type: process
+    primary_role: CASH_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Statement layouts, import type (file, FTP or HTTP) and which accounts have no electronic statement are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-CSH-02, C2C-CSH-19]
+    notes: >-
+      Cash management imports the bank's statement file on Import Bank Statements (BSP_IMPORT), which runs the Bank
+      Statement Import process (IMPORT_FILE) into the bank statement staging tables in the PSBD1 or PSBD2 layout, or,
+      for a bank that provides no electronic file, enters the statement online. The step that moves the statement
+      from staging to the application tables is not described in the pages fetched; the statement status (Loading,
+      Load Failed, Ready) is shown on the Automatic Reconciliation page. In the replacement statements are retrieved
+      or loaded with Load and Import Bank Statement, or created manually. Unreviewed.
+    steps:
+      - {id: S01, name: "The bank's statement is available", type: startEvent, lane: BANK, ref: bk_import,
+         maps_to: [C2C-CSH-02/S01], next: [S02]}
+      - {id: S02, name: "Electronic statement file from the bank?", type: exclusiveGateway, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-02/S02], next: [{to: S03, label: "Yes"}, {to: S07, label: "No, paper statement"}]}
+      - {id: S03, name: "Enter the request on Import Bank Statements (BSP_IMPORT): import type File, FTP or HTTP, file path and name, statement type, layout PSBD1 or PSBD2, post-process file action", type: userTask, lane: CASH_MGR, ref: bk_import,
+         maps_to: [C2C-CSH-02/S03, C2C-CSH-02/S07], next: [S04]}
+      - {id: S04, name: "Bank Statement Import (IMPORT_FILE) loads each file that matches an accepted layout into the bank statement staging tables", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bk_import,
+         maps_to: [C2C-CSH-02/S10], next: [S05]}
+      - {id: S05, name: "Statement loaded?", type: exclusiveGateway, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-02/S11], next: [{to: S06, label: "No, Load Failed"}, {to: E01, label: "Yes"}]}
+      - {id: S06, name: "Correct the file or the request and import again as a new request (changing the file name and rerunning the same request can load duplicates)", type: userTask, lane: CASH_MGR, ref: bk_import,
+         maps_to: [C2C-CSH-02/S12], next: [S04]}
+      - {id: S07, name: "Enter the statement online on Bank Balance Entry (BANK_BALANCE_ENTRY) and Bank Transaction Entry (BNK_STMT_ENTRY)", type: userTask, lane: CASH_MGR, ref: bk_book_to_bank,
+         maps_to: [C2C-CSH-19/S06, C2C-CSH-19/S09], next: [E01]}
+      - {id: E01, name: "Statement loaded: to PSF-CM-BST-02 reconciliation", type: endEvent, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-02/E01, C2C-CSH-19/E01]}
+
+  - id: PSF-CM-BST-02
+    name: "Reconcile bank statements: automatic, exceptions, semi-manual and manual"
+    node_type: process
+    primary_role: CASH_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Reconciliation methods per bank account, reconciliation rules, and whether bank statement accounting and Book to Bank reconciliation are used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-CSH-04, C2C-CSH-21, C2C-CSH-18]
+    notes: >-
+      Cash management runs Automatic Reconciliation, which matches statement lines one to one with Payables,
+      Receivables, Treasury and external transactions by reconciliation rules. Unmatched items become exceptions,
+      worked on the Automatic Reconciliation Exceptions page: reconciled to a likely match, forced to reconcile for
+      unpaired items such as fees and interest (which creates the offsetting transaction for accounting), or matched
+      on Semi-Manual Reconciliation. Accounts without an electronic file are reconciled manually. Bank Statement
+      Accounting then accounts for bank-originated items, and Book to Bank reconciliation compares the statement
+      balance with the ledger balance. In the replacement Autoreconciliation uses reconciliation rule sets and can
+      create external transactions by transaction creation rules; there is no book to bank confirmation. Unreviewed.
+    steps:
+      - {id: S01, name: "A bank statement is loaded", type: startEvent, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/S01], next: [S02]}
+      - {id: S02, name: "Reconciliation method of the external account?", type: exclusiveGateway, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/S02], next: [{to: S03, label: "Automatic"}, {to: S11, label: "Manual, no electronic file"}]}
+      - {id: S03, name: "Select the statements on Automatic Reconciliation (BNK_RCN_CYC_STSA) and Run Recon", type: userTask, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/S04, C2C-CSH-21/S05, C2C-CSH-21/S08], next: [S04]}
+      - {id: S04, name: "The Bank Reconciliation process matches statement lines one to one with system transactions by the reconciliation rules", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/S05], next: [S05]}
+      - {id: S05, name: "Statement status Complete, or Ready with exceptions?", type: exclusiveGateway, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/S09], next: [{to: S06, label: "Ready, exceptions remain"}, {to: S12, label: "Complete"}]}
+      - {id: S06, name: "Run the Auto Recon Errors (FSX3002) and Auto Recon Exceptions (FSX3001) reports and review the Automatic Reconciliation Exceptions page (BNK_RCN_VUE_UNR)", type: userTask, lane: CASH_MGR, ref: bk_recon_exceptions,
+         maps_to: [C2C-CSH-04/S08], notes: "Exceptions can also be routed to a worklist (Route Reconciliation Exception, TR_AE_RUNCNTL); not modelled.", next: [S07]}
+      - {id: S07, name: "How is the exception resolved?", type: exclusiveGateway, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/S09], next: [{to: S08, label: "One-to-one match found"}, {to: S09, label: "Unpaired item such as a fee or interest"}, {to: S10, label: "One-to-many or many-to-many"}]}
+      - {id: S08, name: "Reconcile the exception to its match on the Automatic Reconciliation Exceptions page", type: userTask, lane: CASH_MGR, ref: bk_recon_exceptions,
+         maps_to: [C2C-CSH-04/S10], next: [S12]}
+      - {id: S09, name: "Force reconcile: the system creates the offsetting external transaction, or a balancing transaction for unlike amounts, flagged for Automated Accounting", type: userTask, lane: CASH_MGR, ref: bk_recon_exceptions,
+         maps_to: [C2C-CSH-04/S06, C2C-CSH-04/S07], notes: "In Oracle bank charges and interest are created as external transactions by transaction creation rules during Autoreconciliation.", next: [S12]}
+      - {id: S10, name: "Match the remaining items on Semi-Manual Reconciliation (BNK_RCN_SEMI_MAN); totals must be equal for many-to-one and many-to-many", type: userTask, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/S10, C2C-CSH-18/S08, C2C-CSH-18/S09], next: [S12]}
+      - {id: S11, name: "Reconcile the transactions on Manual Reconciliation (BNK_RCN_MAN_GEN) with a reconciliation date; Account Register report (FSX4004)", type: userTask, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-18/S08, C2C-CSH-18/S09], next: [S13]}
+      - {id: S12, name: "Run Bank Statement Accounting (TR_STMTACCTG_REQ, TR_STMTACCTG) for bank-originated items; items matching only the default template go to review (RR) with an unreconciled external transaction", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bk_stmt_accounting,
+         maps_to: [C2C-CSH-04/S07], notes: "Only where Cash Management bank statement accounting is implemented (not confirmed).", next: [S13]}
+      - {id: S13, name: "Book to Bank reconciliation: Select Book to Bank Statements (BNK_BTB_STMT_SEL, TR_BTB_CALC), review the details (BNK_BTB_HDR), run the report (TRC4090) and Confirm", type: userTask, lane: CASH_MGR, ref: bk_book_to_bank,
+         maps_to: [C2C-CSH-04/S11], notes: "Whether the business uses Book to Bank is not confirmed. Oracle has no book to bank confirmation; reviewed statements are marked Reviewed.", next: [E01]}
+      - {id: E01, name: "Bank statement reconciled", type: endEvent, lane: CASH_MGR, ref: bk_recon_methods,
+         maps_to: [C2C-CSH-04/E01]}
+
+- id: PSF-CM-TRF
+  name: Funds transfers
+  chapter: 2
+  processes:
+  - id: PSF-CM-TRF-01
+    name: "Transfer funds: bank account transfers and EFTs"
+    node_type: process
+    primary_role: CASH_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Transfer templates, approval set-up and whether settlements go through Financial Gateway or Pay Cycle Manager are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-CSH-07, C2C-CSH-17]
+    notes: >-
+      Cash management moves money between the business's own bank accounts (bank account transfer, internal or
+      external) or pays a third party by EFT, usually from an approved transfer template. Transfers are selected and
+      approved for settlement in Settlement Manager and dispatched through Financial Gateway or picked up by Pay Cycle
+      Manager. Bank account transfers are accounted automatically; EFTs only when the request has an accounting
+      template. In the replacement bank account transfers and ad hoc payments are entered on Transfer Funds or Create
+      Ad Hoc Payment, approved where approval is enabled and settled through Payments; there are no transfer
+      templates. Prenotification EFTs are not modelled. Unreviewed.
+    steps:
+      - {id: S01, name: "Funds must move between the business's bank accounts or to a third party", type: startEvent, lane: CASH_MGR, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S01, C2C-CSH-07/S20], next: [S02]}
+      - {id: S02, name: "Repetitive transfer from a template, or freeform?", type: exclusiveGateway, lane: CASH_MGR, ref: cm_funds_transfer,
+         maps_to: [], notes: "Retired: Oracle has no transfer templates.", next: [{to: S03, label: "Template needed"}, {to: S05, label: "Existing template or freeform"}]}
+      - {id: S03, name: "Create the transfer template on Enter Transfer Templates - Origin (bank account transfer or EFT; standard, repetitive, drawdown or prenotification)", type: userTask, lane: CASH_MGR, ref: cm_funds_transfer,
+         maps_to: [], notes: "Retired: Oracle has no transfer templates.", next: [S04]}
+      - {id: S04, name: "Approve the new or changed template on Approve Transfer Templates", type: userTask, lane: APPROVER, ref: cm_funds_transfer,
+         maps_to: [], notes: "Retired: Oracle has no transfer templates.", next: [S05]}
+      - {id: S05, name: "Bank account transfer or EFT to a third party?", type: exclusiveGateway, lane: CASH_MGR, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S14], next: [{to: S06, label: "Bank account transfer"}, {to: S07, label: "EFT"}]}
+      - {id: S06, name: "Add the transfer from the Bank Transfer Center on Bank Account Transfer (TR_BAX_SUMMARY_FL): business unit, internal or external, template, originating and destination banks, ChartFields; Submit", type: userTask, lane: CASH_MGR, ref: cm_bank_transfer_fluid,
+         maps_to: [C2C-CSH-07/S21, C2C-CSH-17/S02, C2C-CSH-17/S03], next: [S08]}
+      - {id: S07, name: "Create the EFT request from the template or freeform, with an accounting template if it is to be accounted", type: userTask, lane: CASH_MGR, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S02], next: [S08]}
+      - {id: S08, name: "Select and approve the transfer for settlement in Settlement Manager (Select Settlements, Approve Settlements)", type: userTask, lane: APPROVER, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S04, C2C-CSH-07/S05], next: [S09]}
+      - {id: S09, name: "Approved?", type: exclusiveGateway, lane: APPROVER, ref: cm_bank_transfer_fluid,
+         maps_to: [C2C-CSH-07/S06], notes: "PeopleBooks lists denied as a transfer status but the pages fetched do not describe the denial steps.", next: [{to: S10, label: "Yes"}, {to: E02, label: "No, denied"}]}
+      - {id: S10, name: "Settle through Financial Gateway or Pay Cycle Manager (Settle Through on External Accounts - Payment Methods)?", type: exclusiveGateway, lane: CASH_MGR, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S08], next: [{to: S11, label: "Financial Gateway"}, {to: S12, label: "Pay Cycle Manager"}]}
+      - {id: S11, name: "Financial Gateway dispatches the settlement to the bank and receives status updates until paid", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S09], next: [S13]}
+      - {id: S12, name: "The settlement is picked up later by Pay Cycle Manager", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S09], next: [S13]}
+      - {id: S13, name: "Accounting events are created: automatically for bank account transfers, for EFTs only with an accounting template (to PSF-CM-ACC-01)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/S13, C2C-CSH-07/S16], next: [E01]}
+      - {id: E01, name: "Transfer settled", type: endEvent, lane: CASH_MGR, ref: cm_funds_transfer,
+         maps_to: [C2C-CSH-07/E01, C2C-CSH-17/E01]}
+      - {id: E02, name: "Transfer denied", type: endEvent, lane: APPROVER, ref: cm_bank_transfer_fluid,
+         maps_to: [C2C-CSH-07/E02]}
+
+- id: PSF-CM-POS
+  name: Cash position and forecasting
+  chapter: 3
+  processes:
+  - id: PSF-CM-POS-01
+    name: "Calculate and review the cash forecast"
+    node_type: process
+    primary_role: CASH_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Worksheets, position sources, dimensions and whether cash forecasting is used at all are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-CSH-05, C2C-CSH-25]
+    notes: >-
+      Cash management configures the cash forecast (worksheet definition, position sources, dimensions and rules),
+      imports forecast data from other sources by CSV or XML where needed, runs the Cash Forecast process
+      (TR_CSH_FCST) and reviews the Cash Forecasting Results by bank, bank account, currency or business unit with
+      drill down to the source transactions, adds manual positions, checks variances between source sets and locks
+      the results. Follow-up actions are a funds transfer or a cash sweep. The set-up pages were not fetched, so set-up
+      is one step. In the replacement Cash Position Data Extraction loads a cube reviewed in Smart View; there are no
+      manual position entries, variance alerts, result locking or cash sweeps. Unreviewed.
+    steps:
+      - {id: S01, name: "A cash position and forecast are needed", type: startEvent, lane: CASH_MGR, ref: cm_forecast,
+         maps_to: [C2C-CSH-05/S01], next: [S02]}
+      - {id: S02, name: "Configure the cash forecast: worksheet definition, position sources, dimensions and forecast rules", type: userTask, lane: CASH_MGR, ref: cm_forecast,
+         maps_to: [C2C-CSH-05/S02, C2C-CSH-05/S03], next: [S03]}
+      - {id: S03, name: "Forecast data from sources outside PeopleSoft?", type: exclusiveGateway, lane: CASH_MGR, ref: cm_forecast,
+         maps_to: [C2C-CSH-05/S04], next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Import the forecast data through the CSV or XML file interface", type: userTask, lane: CASH_MGR, ref: cm_forecast,
+         maps_to: [C2C-CSH-05/S05], next: [S05]}
+      - {id: S05, name: "Run the Cash Forecast from Schedule Cash Forecast (Cash Forecast Calculations, TR_CSH_FCST)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_forecast_results,
+         maps_to: [C2C-CSH-05/S06, C2C-CSH-05/S07], next: [S06]}
+      - {id: S06, name: "Open Cash Forecasting Results (CSH_FCST_RESULTS) with a saved search (CSH_FCST_SAVE_SP) and view the results by bank, bank account, business unit or currency", type: userTask, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [C2C-CSH-05/S10, C2C-CSH-25/S02, C2C-CSH-25/S03], next: [S07]}
+      - {id: S07, name: "Drill down from an amount to the line item details and the source transactions", type: userTask, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [C2C-CSH-05/S10], next: [S08]}
+      - {id: S08, name: "Add manual positions (Enter Manual Positions)", type: userTask, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [C2C-CSH-05/S05], notes: "Oracle has no manual position entry; amounts from outside are loaded with the Cash Position Data Import.", next: [S09]}
+      - {id: S09, name: "Review variances between source sets against the normal, warning and alert thresholds, and lock the day's results", type: userTask, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [], notes: "Retired: Oracle cash positioning has no variance alerts or result locking.", next: [S10]}
+      - {id: S10, name: "Action needed on the position?", type: exclusiveGateway, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps.", next: [{to: E02, label: "Transfer funds"}, {to: S11, label: "Cash sweep"}, {to: E01, label: "None"}]}
+      - {id: S11, name: "Execute a cash sweep (CSH_SWEEP_REQ) and run the cash forecast again", type: userTask, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [], notes: "Retired: Oracle Cash Management has no cash sweeps.", next: [S05]}
+      - {id: E01, name: "Cash position reviewed", type: endEvent, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [C2C-CSH-05/E01, C2C-CSH-25/E01]}
+      - {id: E02, name: "Funds to be transferred: to PSF-CM-TRF-01", type: endEvent, lane: CASH_MGR, ref: cm_forecast_results,
+         maps_to: [C2C-CSH-05/E01]}
+
+- id: PSF-CM-ACC
+  name: Treasury accounting
+  chapter: 4
+  processes:
+  - id: PSF-CM-ACC-01
+    name: "Create treasury accounting entries and send them to the general ledger"
+    node_type: process
+    primary_role: CASH_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Accounting templates and how often Automated Accounting and Journal Generator run are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-CSH-31, SLA-ACC-03, SLA-ACC-05]
+    notes: >-
+      Treasury accounting events from bank transfers, EFTs, forced reconciliations and bank statement accounting are
+      turned into accounting entries by Automated Accounting. Entries with ChartField combination errors are created in
+      Error status, corrected on the Accounting Entries page and set to Provisional, and entries are made Final on
+      View/Approve Entries; Journal Generator then creates the general ledger journals (PSF-GL-SUB-01). In the
+      replacement Create Accounting for Cash Management creates the subledger journal entries and transfers them to
+      General Ledger; there is no provisional or final approval of entries. Unreviewed.
+    steps:
+      - {id: S01, name: "Treasury accounting events are waiting (transfers, EFTs, forced reconciliations, bank statement accounting)", type: startEvent, lane: CASH_MGR, ref: cm_accounting,
+         maps_to: [C2C-CSH-31/S01], next: [S02]}
+      - {id: S02, name: "Run Automated Accounting (TRA_ACCTG_REQ): business unit, combo template, accounting events end date or fiscal year and period", type: userTask, lane: CASH_MGR, ref: cm_accounting,
+         maps_to: [C2C-CSH-31/S05, C2C-CSH-31/S06], next: [S03]}
+      - {id: S03, name: "Automated Accounting creates the accounting entries, in Error status where ChartField combinations fail", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_accounting,
+         maps_to: [C2C-CSH-31/S08], next: [S04]}
+      - {id: S04, name: "Entries in error?", type: exclusiveGateway, lane: CASH_MGR, ref: cm_accounting,
+         maps_to: [C2C-CSH-31/S09], next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Correct the ChartField combination errors on the Accounting Entries page and change the status from Error to Provisional", type: userTask, lane: CASH_MGR, ref: cm_accounting,
+         maps_to: [SLA-ACC-05/S02, SLA-ACC-05/S03, SLA-ACC-05/S04], notes: "Automated Accounting does not need to be run again.", next: [S06]}
+      - {id: S06, name: "Change the entries from Provisional to Final on View/Approve Entries", type: userTask, lane: CASH_MGR, ref: cm_accounting,
+         maps_to: [], notes: "Retired: Oracle Create Accounting in Final mode has no separate approval of accounting entries.", next: [S07]}
+      - {id: S07, name: "Review the entries for statement items on BSP Accounting Events (TRA_EVENT_CAL_2)", type: userTask, lane: CASH_MGR, ref: bk_recon_exceptions,
+         maps_to: [C2C-CSH-31/S09, C2C-CSH-31/S10], next: [S08]}
+      - {id: S08, name: "Journal Generator (FSPGJGEN) picks up the Final entries and creates the general ledger journals (PSF-GL-SUB-01)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_accounting,
+         maps_to: [SLA-ACC-03/S03], next: [E01]}
+      - {id: E01, name: "Treasury accounting sent to the general ledger", type: endEvent, lane: CASH_MGR, ref: cm_accounting,
+         maps_to: [C2C-CSH-31/E01, SLA-ACC-03/E02]}

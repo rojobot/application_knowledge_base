@@ -1,0 +1,207 @@
+# Process catalog -- PeopleSoft Talent Acquisition Manager (PS-REC). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM 9.2 is being replaced by Oracle Fusion Cloud HCM. Its recruiting processes map to
+# the replacement processes in Oracle Recruiting (REC, data/collected/catalog/rec.yaml).
+# Drafted from Oracle's public PeopleSoft HCM 9.2 PeopleBooks, not from the business's configuration: no current-state
+# document has been supplied, and whether Talent Acquisition Manager is licensed and in use is to confirm. Every
+# process is l4-draft with relevance review until the business confirms it.
+#
+# Steps map to the run-time flows REC already holds from Using Recruiting (G34440-08: areas REC-JRE, REC-JRP,
+# REC-PRQ, REC-CAN, REC-CIN, REC-JOF, REC-HSJ, REC-CUJ), re-mapped 2026-11-12. A legacy step maps only to a
+# replacement step that does the same business action; maps_to is empty only where Oracle has no equivalent (the
+# notes say why). Recruiter and recruitment administrator have no lane of their own: they use HR_SPEC.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-REC
+  name: PeopleSoft Talent Acquisition Manager (legacy)
+  product: Oracle PeopleSoft HCM 9.2 Talent Acquisition Manager (legacy)
+  title: Job opening to hire request in PeopleSoft Talent Acquisition Manager
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: PeopleSoft HCM 9.2 PeopleBooks, Talent Acquisition Manager
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks (image 51 pages). Whether the module is in use,
+    which approvals are switched on in the Recruiting Installation, the screening levels and the posting
+    destinations are not confirmed for this business. Unreviewed.
+
+refs:
+  tam_overview:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Talent Acquisition Manager Overview"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/herm/TalentAcquisitionManagerOverview-e36a3e.html
+  tam_toc:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Talent Acquisition Manager contents (creating job openings and job postings, interviewing applicants, making job offers)"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/herm.html
+  approve_jo:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Approving Job Openings"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/herm/ApprovingJobOpenings-e36903.html
+  screening:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Understanding the Screening Process"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/herm/UnderstandingtheScreeningProcess-947bff.html
+  approve_offer:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Approving Job Offers"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/herm/ApprovingJobOffers-e36838.html
+  hiring:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Hiring Applicants (Prepare for Hire, Manage Hires)"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/herm/HiringApplicants-e36817.html
+  replacement:
+    title: REC, Oracle Recruiting (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/rec.yaml
+
+areas:
+- id: PS-REC-JOB
+  name: Job openings
+  chapter: 1
+  processes:
+  - id: PS-REC-JOB-01
+    name: "Create, approve and post a job opening"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Whether job opening approval is switched on is not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [REC-JRE-01, REC-JRE-03, REC-JRP-01]
+    notes: >-
+      A recruiter or hiring manager creates a job opening, the delivered JobOpening approval process routes it to the
+      hiring manager's supervisor and then the recruiter, and the open job opening is posted. Approval applies only
+      when it is selected in the Recruiting Installation; an approver can also push back to the previous step, and an
+      administrator can override.
+      In the replacement a recruiter or hiring manager creates a job requisition and submits it; when approval is
+      enabled it goes to the hiring manager's first-level and then second-level manager (not the recruiter), then to
+      Job Formatting, and the recruiter posts it on career sites (REC-JRE-01, REC-JRE-03, REC-JRP-01). Setup:
+      REC-JOR-03, REC-JOR-20, REC-JOR-21. Unreviewed.
+    steps:
+      - {id: S01, name: "A hiring manager or recruiter needs to fill one or more openings", type: startEvent, lane: LINE_MGR, ref: tam_overview,
+         maps_to: [REC-JRE-01/S00, REC-JRE-03/S00], next: [S02]}
+      - {id: S02, name: "Create the job opening: job code or position number, target openings, salary plan and grade, and the recruiting team", type: userTask, lane: HR_SPEC, ref: approve_jo,
+         maps_to: [REC-JRE-01/S01, REC-JRE-01/S02, REC-JRE-01/S03, REC-JRE-03/S01, REC-JRE-03/S02, REC-JRE-03/S03, REC-JRE-03/S04, REC-JRE-03/S05, REC-JRE-03/S06, REC-JRE-03/S07, REC-JRE-03/S08], notes: "Fields named in Approving Job Openings as those that restart approval when changed. Who creates job openings here is to confirm; Oracle also lets the hiring manager start and the recruiter complete (REC-JRE-01 S04, S05).", next: [S03]}
+      - {id: S03, name: "Submit: the job opening becomes Pending Approval and the JobOpening approval process notifies the first approver", type: serviceTask, lane: SYS_PEOPLESOFT, ref: approve_jo,
+         maps_to: [REC-JRE-03/S09, REC-JRE-01/S06], notes: "Oracle sets Approval - Pending when approval is enabled; routing is set up in REC-JOR-20 and REC-JOR-21.", next: [S04]}
+      - {id: S04, name: "Approve, push back or deny as the primary hiring manager's supervisor (skipped when the job opening has no hiring manager)", type: userTask, lane: LINE_MGR, ref: approve_jo,
+         maps_to: [REC-JRE-03/S10], notes: "Oracle's first approver is the hiring manager's first-level manager.", next: [S05]}
+      - {id: S05, name: "Approve, push back or deny as the recruiter, or as the Recruiting Solutions approval administrator when no recruiter is assigned", type: userTask, lane: HR_SPEC, ref: approve_jo,
+         maps_to: [REC-JRE-03/S10], notes: "Oracle's second approver is the hiring manager's second-level manager, not the recruiter.", next: [S06]}
+      - {id: S06, name: "Job opening approved?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: approve_jo,
+         maps_to: [REC-JRE-01/S06], next: [{to: S07, label: "Denied"}, {to: S08, label: "Final approval"}]}
+      - {id: S07, name: "Set the job opening to Denied, stop the approval and notify the requester, who may change and resubmit it", type: serviceTask, lane: SYS_PEOPLESOFT, ref: approve_jo,
+         maps_to: [], notes: "Using Recruiting lists an Approval - Rejected state but describes no rejection flow, so the REC run-time flows have no rejection step.", next: [E02]}
+      - {id: S08, name: "Set the job opening status to Open", type: serviceTask, lane: SYS_PEOPLESOFT, ref: approve_jo,
+         maps_to: [REC-JRE-03/S11, REC-JRE-03/S12, REC-JRE-03/S13], notes: "An approved Oracle requisition goes to Job Formatting - In Progress, where the employer and organization descriptions and media are entered; it reaches the Open phase on posting or Open for Sourcing.", next: [S09]}
+      - {id: S09, name: "Create the job postings for the open job opening and post them to their destinations", type: userTask, lane: HR_SPEC, ref: tam_toc,
+         maps_to: [REC-JRE-01/S07, REC-JRP-01/S01, REC-JRP-01/S02, REC-JRP-01/S03, REC-JRP-01/S04, REC-JRP-01/S05, REC-JRP-01/S06, REC-JRP-01/S07, REC-JRP-01/S08, REC-JRP-01/S09, REC-JRP-01/S11, REC-JRP-01/S12], notes: "PeopleBooks topics Creating Job Postings and Managing External Job Postings. Which sites are posting destinations here is not recorded. Oracle posts to the internal and external career sites on a schedule (Open - Posted or Open - Scheduled).", next: [E01]}
+      - {id: E01, name: "Job opening open and posted", type: endEvent, lane: HR_SPEC, ref: tam_overview,
+         maps_to: [REC-JRE-01/E01, REC-JRP-01/E01]}
+      - {id: E02, name: "Job opening denied", type: endEvent, lane: SYS_PEOPLESOFT, ref: approve_jo,
+         maps_to: [], notes: "No rejection end in the REC run-time flows (see S07)."}
+
+- id: PS-REC-APP
+  name: Applicants
+  chapter: 2
+  processes:
+  - id: PS-REC-APP-01
+    name: "Screen, route and interview applicants"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Screening levels, routing and interview evaluations in use are not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [REC-CUJ-02, REC-PRQ-01, REC-PRQ-05, REC-CAN-03, REC-CAN-04, REC-CIN-12, REC-CIN-18]
+    notes: >-
+      The recruiter runs the screening levels, reviews and applies the results, routes applicants for feedback,
+      and schedules and finalizes interviews. PeopleBooks describes screening in detail; routing and interviews are
+      taken from the Talent Acquisition Manager contents only, so their steps are kept at that level. The US federal
+      priority placement and ranking steps are not modelled.
+      In the replacement candidates answer the requisition's prescreening questionnaire when they apply, recruiters
+      sort by the overall score and move job applications through the phases and states of the candidate selection
+      process, schedule interviews and collect feedback with interview questionnaires. Setup: REC-CSP-01,
+      REC-PQQ-01, REC-CAI-02, REC-IFQ-01. Unreviewed.
+    steps:
+      - {id: S01, name: "Applications arrive for the posted job opening", type: startEvent, lane: NEW_WORKER, ref: tam_overview,
+         maps_to: [REC-CUJ-02/S04], notes: "REC holds only the internal candidate's apply step (Current Jobs); external applications on the career site have no run-time flow in REC.", next: [S02]}
+      - {id: S02, name: "Review the screening levels for the job opening and update their criteria and processing rules if needed", type: userTask, lane: HR_SPEC, ref: screening,
+         maps_to: [REC-PRQ-01/S02, REC-PRQ-01/S03], notes: "Oracle screens with the requisition's prescreening and disqualification questions.", next: [S03]}
+      - {id: S03, name: "Run the screening levels: each applicant gets a pass or fail result and an overall score", type: serviceTask, lane: SYS_PEOPLESOFT, ref: screening,
+         maps_to: [], notes: "No separate run in Oracle: prescreening answers are scored as candidates apply.", next: [S04]}
+      - {id: S04, name: "Review the results and how each score was figured; change criteria and rerun as needed", type: userTask, lane: HR_SPEC, ref: screening,
+         maps_to: [REC-PRQ-05/S01, REC-PRQ-05/S02, REC-PRQ-05/S03, REC-PRQ-05/S04], next: [S05]}
+      - {id: S05, name: "Apply the screening results: dispositions of all applicants with unapplied results are updated by the screening level rules", type: serviceTask, lane: SYS_PEOPLESOFT, ref: screening,
+         maps_to: [REC-CAN-03/S01, REC-CAN-03/S02, REC-CAN-03/S03, REC-CAN-03/S04, REC-CAN-03/S06], notes: "Oracle has no bulk apply of results: the recruiter moves the selected job applications to a phase and state.", next: [S06]}
+      - {id: S06, name: "Route applicants to others, such as the hiring manager, for feedback on the next recruiting steps", type: userTask, lane: HR_SPEC, ref: screening,
+         maps_to: [REC-CIN-18/S01, REC-CIN-18/S02, REC-CIN-18/S04], notes: "Oracle's Collect Feedback action sends a feedback request to the hiring team or other respondents.", next: [S07]}
+      - {id: S07, name: "Schedule and manage interviews", type: userTask, lane: HR_SPEC, ref: tam_toc,
+         maps_to: [REC-CIN-12/S01, REC-CIN-12/S02, REC-CIN-12/S03, REC-CIN-12/S04, REC-CIN-12/S05, REC-CIN-12/S06, REC-CIN-12/S07, REC-CIN-12/S08], notes: "Candidates can also be invited to schedule their own interviews (REC-CIN-13).", next: [S08]}
+      - {id: S08, name: "Complete the interview evaluations", type: userTask, lane: LINE_MGR, ref: tam_toc,
+         maps_to: [REC-CIN-18/S05, REC-CIN-18/S08, REC-CIN-18/S09], notes: "Interviewers may be others than the hiring manager. In Oracle respondents complete the interview feedback questionnaire from the notification; REC-CIN-18 ends at the request, so the response itself has no step.", next: [S09]}
+      - {id: S09, name: "Finalize the interviews and send evaluation reminders", type: userTask, lane: HR_SPEC, ref: tam_toc,
+         maps_to: [], notes: "No equivalent in the REC run-time flows: feedback requests carry an expiration date (REC-CIN-18 S07) but no finalize or reminder step is described.", next: [S10]}
+      - {id: S10, name: "Make the applicant an offer?", type: exclusiveGateway, lane: HR_SPEC, ref: tam_overview,
+         maps_to: [REC-CAN-04/S05], notes: "In Oracle the recruiter moves the application to the Offer phase or to a rejected state.", next: [{to: E01, label: "Yes"}, {to: E02, label: "No, reject"}]}
+      - {id: E01, name: "Applicant selected for an offer: to PS-REC-OFR-01", type: endEvent, lane: HR_SPEC, ref: tam_overview,
+         maps_to: [REC-CAN-04/E01]}
+      - {id: E02, name: "Applicant rejected", type: endEvent, lane: HR_SPEC, ref: approve_offer,
+         maps_to: [REC-CAN-03/E01], notes: "Reject is the applicant disposition named in Approving Job Offers; in Oracle a move to a rejected state."}
+
+- id: PS-REC-OFR
+  name: Offers and hire
+  chapter: 3
+  processes:
+  - id: PS-REC-OFR-01
+    name: "Make a job offer and prepare the applicant for hire"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Whether offer approval and works council approval are switched on is not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [REC-JOF-06, REC-JOF-14, REC-JOF-16, REC-JOF-19, REC-JOF-23, REC-HSJ-03, REC-JOO-29]
+    notes: >-
+      The recruiter prepares the job offer, the delivered JobOffer approval process routes it to the hiring manager's
+      supervisor and a recruiter (and a works council spokesperson where one is set), the offer is extended and,
+      once accepted, the recruiter prepares the applicant for hire. The hire request goes to Workforce Administration
+      (Manage Hires), where the HR administrator completes personal and job data. Offer approval applies only when
+      selected in the Recruiting Installation.
+      In the replacement the recruiter creates the offer and submits it, approvers approve it (Offer - Approved), it
+      is extended (Offer - Extended) and the candidate accepts or declines; on acceptance the application moves to the
+      HR phase, a pending worker is created from the offer for external candidates (REC-HSJ-03) and the HR specialist
+      converts it to a worker; internal candidates are processed into a new assignment (REC-JOO-29). Setup:
+      REC-JOO-01, REC-JOO-15, REC-JOO-35. Unreviewed.
+    steps:
+      - {id: S01, name: "An applicant is selected for an offer", type: startEvent, lane: HR_SPEC, ref: approve_offer,
+         maps_to: [REC-JOF-06/S00], next: [S02]}
+      - {id: S02, name: "Prepare the job offer on the Prepare Job Offer page and submit it for approval", type: userTask, lane: HR_SPEC, ref: approve_offer,
+         maps_to: [REC-JOF-06/S01, REC-JOF-06/S02, REC-JOF-06/S03, REC-JOF-06/S04, REC-JOF-06/S05], notes: "An offer not tied to a job opening needs a hiring manager and a recruiter. In Oracle the offer starts as Offer - Draft and needs an offer letter before submission.", next: [S03]}
+      - {id: S03, name: "Approve, push back or deny as the primary hiring manager's supervisor, then as a recruiter on the job opening (and the works council spokesperson where set)", type: userTask, lane: LINE_MGR, ref: approve_offer,
+         maps_to: [REC-JOF-14/S04, REC-JOF-14/S05], notes: "The second step is the recruiter (HR_SPEC lane) or the Recruiting Solutions approval administrator; shown in one step because it repeats S04 of PS-REC-JOB-01. Oracle approvers come from the offer approval rules (setup REC-JOO-15, REC-JOO-17).", next: [S04]}
+      - {id: S04, name: "Offer approved?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: approve_offer,
+         maps_to: [REC-JOF-14/S06], next: [{to: E02, label: "Denied"}, {to: S05, label: "Final approval"}]}
+      - {id: S05, name: "Set the offer status to Extend and the applicant's disposition to Offer", type: serviceTask, lane: SYS_PEOPLESOFT, ref: approve_offer,
+         maps_to: [REC-JOF-14/S03, REC-JOF-16/S02, REC-JOF-16/S03, REC-JOF-16/S04, REC-JOF-16/S06, REC-JOF-16/S07], notes: "In Oracle approval gives Offer - Approved; the Extend Offer action (or automatic extension) checks openings, notifies the candidate and sets Offer - Extended.", next: [S06]}
+      - {id: S06, name: "Offer accepted by the applicant?", type: exclusiveGateway, lane: NEW_WORKER, ref: tam_toc,
+         maps_to: [REC-JOF-19/S01, REC-JOF-19/S02, REC-JOF-19/S03], notes: "PeopleBooks topic Accepting and Rejecting Offers; the recruiter records the response. In Oracle the candidate can also respond online with a light e-signature.", next: [{to: E03, label: "Rejected"}, {to: S07, label: "Accepted"}]}
+      - {id: S07, name: "Prepare for Hire: type of hire, start date, verify the employee ID, optional offer letter and hire comments, and Submit Request to HR", type: userTask, lane: HR_SPEC, ref: hiring,
+         maps_to: [REC-JOF-23/S04, REC-JOO-29/S02], notes: "Available only when the disposition is Offer Accepted (or later). In Oracle the application moves to the HR phase by auto-progression or a Move; internal candidates move automatically and Quick Process Offer handles them.", next: [S08]}
+      - {id: S08, name: "Set the disposition to Ready to Hire, send the HIRE_REQUEST message and list the applicant on Manage Hires for the HR administrator", type: serviceTask, lane: SYS_PEOPLESOFT, ref: hiring,
+         maps_to: [REC-HSJ-03/S01, REC-HSJ-03/S03], notes: "No message in Oracle: entering the HR phase creates the pending worker or pending work relationship from the offer automatically.", next: [S09]}
+      - {id: S09, name: "Complete the hire from Manage Hires: set up personal data and job data", type: userTask, lane: HR_SPEC, ref: hiring,
+         maps_to: [REC-HSJ-03/S08, REC-JOO-29/S03, REC-JOO-29/S04], notes: "Workforce Administration hire; the hire itself is in the PeopleSoft HR legacy catalog if one is drafted. In Oracle the HR specialist converts the pending worker to a worker.", next: [S10]}
+      - {id: S10, name: "Return POST_HIRE_REQUEST: record the employee ID, set the disposition to Hired, reject the applicant's other applications and reduce the available openings, closing the job opening when none remain", type: serviceTask, lane: SYS_PEOPLESOFT, ref: hiring,
+         maps_to: [REC-JOF-23/S05, REC-JOF-23/S06, REC-HSJ-03/S09], notes: "In Oracle other active applications become Withdrawn by Candidate and the requisition's hire count rises when the offer is accepted; the status becomes HR - Processed when the worker is created.", next: [E01]}
+      - {id: E01, name: "Applicant hired", type: endEvent, lane: SYS_PEOPLESOFT, ref: hiring,
+         maps_to: [REC-HSJ-03/E01, REC-JOO-29/E01, REC-JOO-29/E02, REC-JOO-29/E03]}
+      - {id: E02, name: "Offer denied", type: endEvent, lane: SYS_PEOPLESOFT, ref: approve_offer,
+         maps_to: [REC-JOF-14/E01]}
+      - {id: E03, name: "Offer rejected by the applicant", type: endEvent, lane: HR_SPEC, ref: tam_toc,
+         maps_to: [REC-JOF-19/E02]}

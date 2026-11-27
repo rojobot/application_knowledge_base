@@ -1,0 +1,554 @@
+# One run: facts -> questionnaires -> answer workbooks -> fit-gap workbooks -> run report + context packs.
+#   cd local/generator && python run_discovery.py --config ../../data/collected/discovery.yaml
+facts: facts/shared_facts.yaml
+fact_state: facts/.fact_state.json
+roles: roles/oracle_roles.yaml
+catalogs:
+  - catalog: catalog/c2c.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/C2C/ERP_C2C_fit_gap.xlsx
+  - catalog: catalog/i2p.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/I2P/ERP_I2P_fit_gap.xlsx
+  # Configuration processes (setup), kept apart from the transactional catalogs. Added 2026-10-04.
+  - catalog: catalog/cfg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/CFG/ERP_CFG_fit_gap.xlsx
+  # HCM Track A (core HR), added in GHR Wave 0. The HRS questionnaire module is NOT registered
+  # under modules: yet -- run_discovery.py requires the question YAML to exist, and Wave 7 builds it.
+  # Planned HCM catalogs, IDs reserved, not yet built:
+  #   Track B payroll  PYC and PCS: built as skeletons in Sprint 0, registered below
+  #   Track F absence  ABS (Absence Management)   -- q prefix LVE, module AB
+  #   Track F time     TLB (Time and Labor)       -- q prefix TIM, module TM
+  #   Track C          BEN (Using Benefits), CMP (Using Compensation)
+  #   Track D          REC (Using Recruiting)
+  #   Track E          TPR (Enhanced Talent Profiles), PRF (Performance Management)
+  #   Deferred to phase 2, IDs reserved: GOL (Goal Management), CAR (Career Development),
+  #                                      TSR (Talent Review and Succession Management)
+  # ABS and TLB each need a MULTI-BOOK source set, as PYC does: their "Using" guides are shells
+  # (fauam 40pp, fautl 54pp) and the process substance is in the Implementing guides
+  # (faiam 192pp, faitl 310pp), plus faaac Administering Absences for Canada (32pp) for ABS.
+  - catalog: catalog/glg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/GLG/ERP_GLG_fit_gap.xlsx
+  - catalog: catalog/ast.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/AST/ERP_AST_fit_gap.xlsx
+  - catalog: catalog/pro.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/PRO/SCM_PRO_fit_gap.xlsx
+  - catalog: catalog/rcg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/RCG/SCM_RCG_fit_gap.xlsx
+  - catalog: catalog/ivm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/IVM/SCM_IVM_fit_gap.xlsx
+  - catalog: catalog/mnt.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/MNT/SCM_MNT_fit_gap.xlsx
+  - catalog: catalog/pmd.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/PMD/SCM_PMD_fit_gap.xlsx
+  - catalog: catalog/scc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SCC/SCM_SCC_fit_gap.xlsx
+  - catalog: catalog/rpl.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/RPL/SCM_RPL_fit_gap.xlsx
+  - catalog: catalog/prj.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/PRJ/ERP_PRJ_fit_gap.xlsx
+  - catalog: catalog/grm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/GRM/ERP_GRM_fit_gap.xlsx
+  - catalog: catalog/sla.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/SLA/ERP_SLA_fit_gap.xlsx
+  - catalog: catalog/ghr.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/GHR/HCM_GHR_fit_gap.xlsx
+  # HCM Track B payroll, added in Sprint 0 (2026-10-03): skeletons only, no L4 yet. The PRL
+  # questionnaire module is registered under modules: in Sprint 9, not before.
+  - catalog: catalog/pyc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/PYC/HCM_PYC_fit_gap.xlsx
+  - catalog: catalog/pcs.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/PCS/HCM_PCS_fit_gap.xlsx
+  # Pilot-wave skeleton catalogs built 2026-10-05 by generator/build_guide_skeleton.py (L1-L3 only, no questions yet).
+  - catalog: catalog/tax.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/TAX/ERP_TAX_fit_gap.xlsx
+  - catalog: catalog/exp.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/EXP/ERP_EXP_fit_gap.xlsx
+  - catalog: catalog/rvm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/RVM/ERP_RVM_fit_gap.xlsx
+  - catalog: catalog/lsa.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/LSA/ERP_LSA_fit_gap.xlsx
+  - catalog: catalog/jvm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/JVM/ERP_JVM_fit_gap.xlsx
+  - catalog: catalog/ahb.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/AHB/ERP_AHB_fit_gap.xlsx
+  - catalog: catalog/fps.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/FPS/ERP_FPS_fit_gap.xlsx
+  - catalog: catalog/fam.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/FAM/ERP_FAM_fit_gap.xlsx
+  - catalog: catalog/fem.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/FEM/ERP_FEM_fit_gap.xlsx
+  - catalog: catalog/fap.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/FAP/ERP_FAP_fit_gap.xlsx
+  - catalog: catalog/omg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/OMG/SCM_OMG_fit_gap.xlsx
+  - catalog: catalog/shp.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SHP/SCM_SHP_fit_gap.xlsx
+  - catalog: catalog/slg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SLG/SCM_SLG_fit_gap.xlsx
+  - catalog: catalog/spl.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SPL/SCM_SPL_fit_gap.xlsx
+  - catalog: catalog/dmg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/DMG/SCM_DMG_fit_gap.xlsx
+  - catalog: catalog/sop.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SOP/SCM_SOP_fit_gap.xlsx
+  - catalog: catalog/opr.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/OPR/SCM_OPR_fit_gap.xlsx
+  - catalog: catalog/blm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/BLM/SCM_BLM_fit_gap.xlsx
+  - catalog: catalog/mfg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/MFG/SCM_MFG_fit_gap.xlsx
+  - catalog: catalog/psc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/PSC/SCM_PSC_fit_gap.xlsx
+  - catalog: catalog/qmg.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/QMG/SCM_QMG_fit_gap.xlsx
+  - catalog: catalog/pdv.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/PDV/SCM_PDV_fit_gap.xlsx
+  - catalog: catalog/inn.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/INN/SCM_INN_fit_gap.xlsx
+  - catalog: catalog/prm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/PRM/SCM_PRM_fit_gap.xlsx
+  - catalog: catalog/scl.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SCL/SCM_SCL_fit_gap.xlsx
+  - catalog: catalog/dcl.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/DCL/SCM_DCL_fit_gap.xlsx
+  - catalog: catalog/ccm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/CCM/SCM_CCM_fit_gap.xlsx
+  - catalog: catalog/suc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SUC/SCM_SUC_fit_gap.xlsx
+  - catalog: catalog/fdc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/FDC/SCM_FDC_fit_gap.xlsx
+  - catalog: catalog/esr.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/ESR/SCM_ESR_fit_gap.xlsx
+  - catalog: catalog/psr.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/PSR/PSR/PSR_PSR_fit_gap.xlsx
+  - catalog: catalog/ben.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/BEN/HCM_BEN_fit_gap.xlsx
+  - catalog: catalog/cmp.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/CMP/HCM_CMP_fit_gap.xlsx
+  - catalog: catalog/rec.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/REC/HCM_REC_fit_gap.xlsx
+  - catalog: catalog/tpr.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/TPR/HCM_TPR_fit_gap.xlsx
+  - catalog: catalog/prf.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/PRF/HCM_PRF_fit_gap.xlsx
+  - catalog: catalog/abs.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/ABS/HCM_ABS_fit_gap.xlsx
+  - catalog: catalog/tlb.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/TLB/HCM_TLB_fit_gap.xlsx
+  - catalog: catalog/gol.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/GOL/HCM_GOL_fit_gap.xlsx
+  - catalog: catalog/car.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/CAR/HCM_CAR_fit_gap.xlsx
+  - catalog: catalog/tsr.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/TSR/HCM_TSR_fit_gap.xlsx
+  - catalog: catalog/fus.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/FUS/ERP_FUS_fit_gap.xlsx
+  - catalog: catalog/far.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/FAR/ERP_FAR_fit_gap.xlsx
+  # Gap-close wave (2026-10-06): skeleton catalogs for Oracle guides that had none (Module_Scope_by_Pillar.md),
+  # plus ISC, HAP and HDL added to scope by the business the same day. L1-L3 only, no questions yet.
+  - catalog: catalog/pjc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/PJC/ERP_PJC_fit_gap.xlsx
+  - catalog: catalog/pjb.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/PJB/ERP_PJB_fit_gap.xlsx
+  - catalog: catalog/cct.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/CCT/ERP_CCT_fit_gap.xlsx
+  - catalog: catalog/pem.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/PEM/ERP_PEM_fit_gap.xlsx
+  - catalog: catalog/ppr.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/ERP/PPR/ERP_PPR_fit_gap.xlsx
+  - catalog: catalog/plc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/PLC/SCM_PLC_fit_gap.xlsx
+  - catalog: catalog/dns.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/DNS/SCM_DNS_fit_gap.xlsx
+  - catalog: catalog/sco.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/SCO/SCM_SCO_fit_gap.xlsx
+  - catalog: catalog/fos.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/FOS/SCM_FOS_fit_gap.xlsx
+  - catalog: catalog/crv.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/CRV/SCM_CRV_fit_gap.xlsx
+  - catalog: catalog/pri.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/SCM/PRI/SCM_PRI_fit_gap.xlsx
+  - catalog: catalog/lrn.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/LRN/HCM_LRN_fit_gap.xlsx
+  - catalog: catalog/dsk.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/DSK/HCM_DSK_fit_gap.xlsx
+  - catalog: catalog/hdk.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/HDK/HCM_HDK_fit_gap.xlsx
+  - catalog: catalog/whs.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/WHS/HCM_WHS_fit_gap.xlsx
+  - catalog: catalog/wel.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/WEL/HCM_WEL_fit_gap.xlsx
+  - catalog: catalog/vol.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/VOL/HCM_VOL_fit_gap.xlsx
+  - catalog: catalog/wfs.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/WFS/HCM_WFS_fit_gap.xlsx
+  - catalog: catalog/opi.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/OPI/HCM_OPI_fit_gap.xlsx
+  - catalog: catalog/rmc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/XCT/RMC/XCT_RMC_fit_gap.xlsx
+  - catalog: catalog/cdp.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/PSR/CDP/PSR_CDP_fit_gap.xlsx
+  - catalog: catalog/pzn.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/PSR/PZN/PSR_PZN_fit_gap.xlsx
+  - catalog: catalog/pff.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/PSR/PFF/PSR_PFF_fit_gap.xlsx
+  - catalog: catalog/isc.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/XCT/ISC/XCT_ISC_fit_gap.xlsx
+  - catalog: catalog/hap.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/HAP/HCM_HAP_fit_gap.xlsx
+  - catalog: catalog/hdl.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/HDL/HCM_HDL_fit_gap.xlsx
+  # Support and platform guides uploaded 2026-10-20 (skeletons only).
+  - catalog: catalog/ffm.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/FFM/HCM_FFM_fit_gap.xlsx
+  - catalog: catalog/hex.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/HEX/HCM_HEX_fit_gap.xlsx
+  - catalog: catalog/hin.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/HIN/HCM_HIN_fit_gap.xlsx
+  - catalog: catalog/tmb.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/TMB/HCM_TMB_fit_gap.xlsx
+  - catalog: catalog/swp.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/HCM/SWP/HCM_SWP_fit_gap.xlsx
+  - catalog: catalog/arp.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/XCT/ARP/XCT_ARP_fit_gap.xlsx
+  - catalog: catalog/spb.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/XCT/SPB/XCT_SPB_fit_gap.xlsx
+  - catalog: catalog/vbs.yaml
+    fit_gap: ../../dist/web/output/by_application/OFC/XCT/VBS/XCT_VBS_fit_gap.xlsx
+  # REX's own business process. Not an Oracle guide.
+  - catalog: catalog/evd.yaml
+    fit_gap: ../../dist/web/output/by_application/REX/BPR/EVD/BPR_EVD_fit_gap.xlsx
+  # Octave Attune EAM (Help 12.4). Registered 2026-10-15. The questionnaire module (prefix ATN-EAM) is not registered under
+  # modules: yet; it follows the source downloads and the question-to-catalog links.
+  - catalog: catalog/atn-eam.yaml
+    fit_gap: ../../dist/web/output/by_application/EAM/AMO/ATN-EAM/AMO_ATN-EAM_fit_gap.xlsx
+  # POSSE PLS. Wave 0 registered 2026-10-17. No questionnaire yet.
+  - catalog: catalog/pos-pls.yaml
+    fit_gap: ../../dist/web/output/by_application/POSSE/PPLB/POS-PLS/PPLB_POS-PLS_fit_gap.xlsx
+  # UKG Pro WFM. Skeleton registered 2026-10-17 from public help titles. No questionnaire yet.
+  - catalog: catalog/ukg-wfm.yaml
+    fit_gap: ../../dist/web/output/by_application/UKG/WFM/UKG-WFM/WFM_UKG-WFM_fit_gap.xlsx
+  # INTERIM: Octave EAM and the legacy NetSuite (procurement, blanket releases, journals) until Oracle goes live. Registered 2026-11-11. No questionnaire.
+  - catalog: catalog/xap-nsi.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/INT/XAP-NSI/INT_XAP-NSI_fit_gap.xlsx
+  # Monthly integration attestation, one per cross-application process (owner 2026-11-12). GENERATED by
+  # local/generator/gen_attestations.py. No questionnaire.
+  - catalog: catalog/xap-att.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/ATT/XAP-ATT/ATT_XAP-ATT_fit_gap.xlsx
+  # LEGACY: Oracle NetSuite procurement with Basware, mapped to XAP-EAM. Registered 2026-11-11. No questionnaire.
+  - catalog: catalog/ns-pro.yaml
+    fit_gap: ../../dist/web/output/by_application/NETSUITE/NSP/NS-PRO/NSP_NS-PRO_fit_gap.xlsx
+  # LEGACY: Oracle PeopleSoft HCM 9.2, mapped to Oracle Fusion Cloud HCM (time and absence to UKG, decision A5).
+  # Registered 2026-11-12. Drafted from PeopleSoft HCM 9.2 PeopleBooks. No questionnaire.
+  - catalog: catalog/ps-hr.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-HR/PSH_PS-HR_fit_gap.xlsx
+  - catalog: catalog/ps-ess.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-ESS/PSH_PS-ESS_fit_gap.xlsx
+  - catalog: catalog/ps-pay.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-PAY/PSH_PS-PAY_fit_gap.xlsx
+  - catalog: catalog/ps-ben.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-BEN/PSH_PS-BEN_fit_gap.xlsx
+  - catalog: catalog/ps-abs.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-ABS/PSH_PS-ABS_fit_gap.xlsx
+  - catalog: catalog/ps-tl.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-TL/PSH_PS-TL_fit_gap.xlsx
+  - catalog: catalog/ps-rec.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-REC/PSH_PS-REC_fit_gap.xlsx
+  - catalog: catalog/ps-epf.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-EPF/PSH_PS-EPF_fit_gap.xlsx
+  - catalog: catalog/ps-cmp.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-CMP/PSH_PS-CMP_fit_gap.xlsx
+  - catalog: catalog/ps-lrn.yaml
+    fit_gap: ../../dist/web/output/by_application/PEOPLESOFT/PSH/PS-LRN/PSH_PS-LRN_fit_gap.xlsx
+  # LEGACY: Oracle PeopleSoft FSCM 9.2, mapped to Oracle Fusion Cloud Financials, Procurement and Supply Chain
+  # (purchasing and eProcurement directly to Oracle Procurement, not XAP-EAM). Registered 2026-11-13. Drafted from
+  # PeopleSoft FSCM 9.2 PeopleBooks. No questionnaire.
+  - catalog: catalog/psf-gl.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-GL/PSF_PSF-GL_fit_gap.xlsx
+  - catalog: catalog/psf-ap.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-AP/PSF_PSF-AP_fit_gap.xlsx
+  - catalog: catalog/psf-ar.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-AR/PSF_PSF-AR_fit_gap.xlsx
+  - catalog: catalog/psf-am.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-AM/PSF_PSF-AM_fit_gap.xlsx
+  - catalog: catalog/psf-po.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-PO/PSF_PSF-PO_fit_gap.xlsx
+  - catalog: catalog/psf-ep.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-EP/PSF_PSF-EP_fit_gap.xlsx
+  - catalog: catalog/psf-in.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-IN/PSF_PSF-IN_fit_gap.xlsx
+  - catalog: catalog/psf-bi.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-BI/PSF_PSF-BI_fit_gap.xlsx
+  - catalog: catalog/psf-cm.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-CM/PSF_PSF-CM_fit_gap.xlsx
+  - catalog: catalog/psf-ex.yaml
+    fit_gap: ../../dist/web/output/by_application/PSFIN/PSF/PSF-EX/PSF_PSF-EX_fit_gap.xlsx
+  # Cross-application flows, Octave EAM and Oracle procurement (Options A and B). Proposal registered 2026-10-17. No questionnaire.
+  - catalog: catalog/xap-eam.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/PEP/XAP-EAM/PEP_XAP-EAM_fit_gap.xlsx
+  # Dynamics 365 Commerce, Octave EAM and POSSE as subledgers of the Oracle General Ledger, and the amended Month End Close. Proposal registered 2026-10-19. No questionnaire.
+  - catalog: catalog/xap-fin.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/FCL/XAP-FIN/FCL_XAP-FIN_fit_gap.xlsx
+  # UKG Pro WFM and Oracle HCM and payroll (workers, time, absence). Proposal registered 2026-10-19. No questionnaire.
+  - catalog: catalog/xap-ukg.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/HRP/XAP-UKG/HRP_XAP-UKG_fit_gap.xlsx
+  # Dynamics 365 cases and Octave EAM service requests. Proposal registered 2026-10-19. No questionnaire.
+  - catalog: catalog/xap-svc.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/SRQ/XAP-SVC/SRQ_XAP-SVC_fit_gap.xlsx
+  # Microsoft Fabric reporting, MDM and Purview control. Proposal and skeleton registered 2026-11-07. No questionnaire.
+  - catalog: catalog/xap-rpt.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/RPT/XAP-RPT/RPT_XAP-RPT_fit_gap.xlsx
+  # Projects from Oracle to the portfolio tool (PPM) and Azure DevOps. Sample use registered 2026-11-08. No questionnaire.
+  - catalog: catalog/xap-ppm.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/PJD/XAP-PPM/PJD_XAP-PPM_fit_gap.xlsx
+  # Identity, sign-on and access through Microsoft Entra ID (ISC-01). Design registered 2026-11-08. No questionnaire.
+  - catalog: catalog/xap-iam.yaml
+    fit_gap: ../../dist/web/output/by_application/XAP/IAM/XAP-IAM/IAM_XAP-IAM_fit_gap.xlsx
+  - catalog: catalog/fab-ana.yaml
+    fit_gap: ../../dist/web/output/by_application/FABRIC/ANA/FAB-ANA/ANA_FAB-ANA_fit_gap.xlsx
+  - catalog: catalog/pur-gov.yaml
+    fit_gap: ../../dist/web/output/by_application/FABRIC/GOV/PUR-GOV/GOV_PUR-GOV_fit_gap.xlsx
+  # ITSM use case (ITIL-18, 2026-11-08): the ITIL practices that use the catalog as CMDB content. No questionnaire.
+  - catalog: catalog/itsm-svm.yaml
+    fit_gap: ../../dist/web/output/by_application/ITSM/SVM/ITSM-SVM/SVM_ITSM-SVM_fit_gap.xlsx
+  # Dynamics 365 CRM and Commerce. Skeletons registered 2026-10-17 from Microsoft Learn outlines. No questionnaire yet.
+  - catalog: catalog/d365-sal.yaml
+    fit_gap: ../../dist/web/output/by_application/D365/CRM/D365-SAL/CRM_D365-SAL_fit_gap.xlsx
+  - catalog: catalog/d365-svc.yaml
+    fit_gap: ../../dist/web/output/by_application/D365/CRM/D365-SVC/CRM_D365-SVC_fit_gap.xlsx
+  - catalog: catalog/d365-fld.yaml
+    fit_gap: ../../dist/web/output/by_application/D365/CRM/D365-FLD/CRM_D365-FLD_fit_gap.xlsx
+  - catalog: catalog/d365-cij.yaml
+    fit_gap: ../../dist/web/output/by_application/D365/CRM/D365-CIJ/CRM_D365-CIJ_fit_gap.xlsx
+  - catalog: catalog/d365-cid.yaml
+    fit_gap: ../../dist/web/output/by_application/D365/CRM/D365-CID/CRM_D365-CID_fit_gap.xlsx
+  - catalog: catalog/d365-cvo.yaml
+    fit_gap: ../../dist/web/output/by_application/D365/CRM/D365-CVO/CRM_D365-CVO_fit_gap.xlsx
+  - catalog: catalog/d365-com.yaml
+    fit_gap: ../../dist/web/output/by_application/D365/COM/D365-COM/COM_D365-COM_fit_gap.xlsx
+questionnaire_out: questionnaires
+# Base URL of the published ArchiMate model (TBC). The context pack links each process as <base>/<process ID>,
+# e.g. https://enterprisearchitecture.client.example/v1/C2C-BIL-01. Leave empty to omit links.
+archimate_link_base: ""
+answers_dir: answers
+report: answers/run_report.md
+modules:
+  - prefix: RCV
+    questions: questionnaires/rcv_questions.yaml
+    prefill: prefill/netsuite_prefill_RCV.yaml
+  - prefix: APY
+    questions: questionnaires/apy_questions.yaml
+    prefill: prefill/netsuite_prefill_APY.yaml
+  - prefix: SHARED
+    questions: questionnaires/shr_questions.yaml
+  - prefix: FIN
+    questions: questionnaires/fin_questions.yaml
+  - prefix: INV
+    questions: questionnaires/inv_questions.yaml
+  - prefix: PRC
+    questions: questionnaires/prc_questions.yaml
+  - prefix: MNT
+    questions: questionnaires/mnt_questions.yaml
+  - prefix: PMD
+    questions: questionnaires/pmd_questions.yaml
+  - prefix: SCC
+    questions: questionnaires/scc_questions.yaml
+  - prefix: PRJ
+    questions: questionnaires/prj_questions.yaml
+  - prefix: GRM
+    questions: questionnaires/grm_questions.yaml
+  - prefix: GL
+    questions: questionnaires/gl_questions.yaml
+  # HCM Track A, added in GHR Wave 7. No prefill: the legacy HR system is PeopleSoft, not the interim
+  # NetSuite, so prefill must come from PeopleSoft extracts as prefill/peoplesoft_prefill_HRS.yaml.
+  - prefix: HRS
+    questions: questionnaires/hrs_questions.yaml
+  # HCM Track B payroll, added in Sprint 9 (2026-10-04). No prefill: the current payroll system and provider are not
+  # documented (fact pr_legacy_payroll), so prefill must come from legacy payroll extracts once supplied.
+  - prefix: PRL
+    questions: questionnaires/prl_questions.yaml
+  - prefix: TAX
+    questions: questionnaires/tax_questions.yaml
+  - prefix: EXP
+    questions: questionnaires/exp_questions.yaml
+  - prefix: RVM
+    questions: questionnaires/rvm_questions.yaml
+  - prefix: LSA
+    questions: questionnaires/lsa_questions.yaml
+  - prefix: JVM
+    questions: questionnaires/jvm_questions.yaml
+  - prefix: AHB
+    questions: questionnaires/ahb_questions.yaml
+  - prefix: FPS
+    questions: questionnaires/fps_questions.yaml
+  - prefix: FAM
+    questions: questionnaires/fam_questions.yaml
+  - prefix: FEM
+    questions: questionnaires/fem_questions.yaml
+  - prefix: FAP
+    questions: questionnaires/fap_questions.yaml
+  - prefix: OMG
+    questions: questionnaires/omg_questions.yaml
+  - prefix: SHP
+    questions: questionnaires/shp_questions.yaml
+  - prefix: SLG
+    questions: questionnaires/slg_questions.yaml
+  - prefix: SPL
+    questions: questionnaires/spl_questions.yaml
+  - prefix: DMG
+    questions: questionnaires/dmg_questions.yaml
+  - prefix: SOP
+    questions: questionnaires/sop_questions.yaml
+  - prefix: OPR
+    questions: questionnaires/opr_questions.yaml
+  - prefix: BLM
+    questions: questionnaires/blm_questions.yaml
+  - prefix: MFG
+    questions: questionnaires/mfg_questions.yaml
+  - prefix: PSC
+    questions: questionnaires/psc_questions.yaml
+  - prefix: QMG
+    questions: questionnaires/qmg_questions.yaml
+  - prefix: PDV
+    questions: questionnaires/pdv_questions.yaml
+  - prefix: INN
+    questions: questionnaires/inn_questions.yaml
+  - prefix: PRM
+    questions: questionnaires/prm_questions.yaml
+  - prefix: SCL
+    questions: questionnaires/scl_questions.yaml
+  - prefix: DCL
+    questions: questionnaires/dcl_questions.yaml
+  - prefix: CCM
+    questions: questionnaires/ccm_questions.yaml
+  - prefix: SUC
+    questions: questionnaires/suc_questions.yaml
+  - prefix: FDC
+    questions: questionnaires/fdc_questions.yaml
+  - prefix: ESR
+    questions: questionnaires/esr_questions.yaml
+  - prefix: BEN
+    questions: questionnaires/ben_questions.yaml
+  - prefix: CMP
+    questions: questionnaires/cmp_questions.yaml
+  - prefix: REC
+    questions: questionnaires/rec_questions.yaml
+  - prefix: TPR
+    questions: questionnaires/tpr_questions.yaml
+  - prefix: PRF
+    questions: questionnaires/prf_questions.yaml
+  - prefix: ABS
+    questions: questionnaires/abs_questions.yaml
+  - prefix: TLB
+    questions: questionnaires/tlb_questions.yaml
+  - prefix: GOL
+    questions: questionnaires/gol_questions.yaml
+  - prefix: CAR
+    questions: questionnaires/car_questions.yaml
+  - prefix: TSR
+    questions: questionnaires/tsr_questions.yaml
+  - prefix: PSR
+    questions: questionnaires/psr_questions.yaml
+  - prefix: FUS
+    questions: questionnaires/fus_questions.yaml
+  - prefix: FAR
+    questions: questionnaires/far_questions.yaml
+  # Gap-close wave and business scope additions (2026-10-06): drafted from the guide chapter titles, not yet issued.
+  - prefix: PJC
+    questions: questionnaires/pjc_questions.yaml
+  - prefix: PJB
+    questions: questionnaires/pjb_questions.yaml
+  - prefix: CCT
+    questions: questionnaires/cct_questions.yaml
+  - prefix: PEM
+    questions: questionnaires/pem_questions.yaml
+  - prefix: PPR
+    questions: questionnaires/ppr_questions.yaml
+  - prefix: PLC
+    questions: questionnaires/plc_questions.yaml
+  - prefix: DNS
+    questions: questionnaires/dns_questions.yaml
+  - prefix: SCO
+    questions: questionnaires/sco_questions.yaml
+  - prefix: FOS
+    questions: questionnaires/fos_questions.yaml
+  - prefix: CRV
+    questions: questionnaires/crv_questions.yaml
+  - prefix: PRI
+    questions: questionnaires/pri_questions.yaml
+  - prefix: LRN
+    questions: questionnaires/lrn_questions.yaml
+  - prefix: DSK
+    questions: questionnaires/dsk_questions.yaml
+  - prefix: HDK
+    questions: questionnaires/hdk_questions.yaml
+  - prefix: WHS
+    questions: questionnaires/whs_questions.yaml
+  - prefix: WEL
+    questions: questionnaires/wel_questions.yaml
+  - prefix: VOL
+    questions: questionnaires/vol_questions.yaml
+  - prefix: WFS
+    questions: questionnaires/wfs_questions.yaml
+  - prefix: OPI
+    questions: questionnaires/opi_questions.yaml
+  - prefix: RMC
+    questions: questionnaires/rmc_questions.yaml
+  - prefix: CDP
+    questions: questionnaires/cdp_questions.yaml
+  - prefix: PZN
+    questions: questionnaires/pzn_questions.yaml
+  - prefix: PFF
+    questions: questionnaires/pff_questions.yaml
+  - prefix: ISC
+    questions: questionnaires/isc_questions.yaml
+  - prefix: HAP
+    questions: questionnaires/hap_questions.yaml
+  - prefix: HDL
+    questions: questionnaires/hdl_questions.yaml
+  # Octave Attune EAM meeting questionnaire, registered 2026-10-15. The prefix equals the catalog ID ATN-EAM, so the questions
+  # file is atn-eam_questions.yaml. No prefill: nothing is extracted from Octave yet. Not part of the Finance and Procurement
+  # workbook below.
+  - prefix: ATN-EAM
+    questions: questionnaires/atn-eam_questions.yaml
+  - prefix: GHR
+    questions: questionnaires/ghr_questions.yaml
+  - prefix: PYC
+    questions: questionnaires/pyc_questions.yaml
+  - prefix: PCS
+    questions: questionnaires/pcs_questions.yaml
+  - prefix: FFM
+    questions: questionnaires/ffm_questions.yaml
+  - prefix: HEX
+    questions: questionnaires/hex_questions.yaml
+  - prefix: HIN
+    questions: questionnaires/hin_questions.yaml
+  - prefix: TMB
+    questions: questionnaires/tmb_questions.yaml
+  - prefix: SWP
+    questions: questionnaires/swp_questions.yaml
+# Consolidated questionnaire workbook (the team's Excel layout), regenerated every run.
+questionnaire_workbook:
+  out: questionnaires/Finance_Procurement_Questionnaire.xlsx
+  sheets:
+    - {name: "00 Shared", questions: questionnaires/shr_questions.yaml, answers: answers/SHARED_answers.xlsx}
+    - {name: "01 Finance", questions: questionnaires/fin_questions.yaml}
+    - {name: "07 General Ledger", questions: questionnaires/gl_questions.yaml}
+    - {name: "02 Inventory", questions: questionnaires/inv_questions.yaml}
+    - {name: "03 Project", questions: questionnaires/prj_questions.yaml}
+    - {name: "08 Grants", questions: questionnaires/grm_questions.yaml}
+    - {name: "04 Receivables", questions: questionnaires/rcv_questions.yaml, answers: answers/RCV_answers.xlsx}
+    - {name: "05 Procurement", questions: questionnaires/prc_questions.yaml}
+    - {name: "06 Payables", questions: questionnaires/apy_questions.yaml, answers: answers/APY_answers.xlsx}
+# Policy requirements register (target-state rules from business policy documents).
+policy_register:
+  source: policy/policy_requirements.yaml
+  out: ../../dist/web/output/by_application/OFC/_shared/Policy_Requirements_Register.xlsx
+# Confirmation packs for fact owners (regenerated each run).
+session_packs:
+  - title: "Shared facts confirmation — Finance / General Ledger (before the AR workshop)"
+    owners: [GL, Finance]
+    out: answers/Facts_Confirmation_Finance_GL.md
+  - title: "Payroll facts confirmation — Payroll (before the payroll workshops)"
+    owners: [Payroll]
+    out: answers/Facts_Confirmation_Payroll.md

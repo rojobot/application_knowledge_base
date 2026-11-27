@@ -1,0 +1,819 @@
+# Shared actor library for ERP process catalogs.
+# Reused across guides (Credit to Cash, Invoice to Pay, Procure to Pay, ...).
+# kind: role    = human job role -> BPMN lane, ArchiMate BusinessRole
+#       system  = application     -> BPMN lane (automated steps), ArchiMate ApplicationComponent
+#       external = party outside the business -> BPMN lane, ArchiMate BusinessActor
+# oracle_predefined: true means Oracle ships a predefined job role of this name.
+#   Names are as understood at build time -- VERIFY in your pod's Security Console
+#   before using them in role-mapping workshops.
+# source: where the role is named in Oracle docs, if it is.
+
+roles:
+  AR_SPEC:
+    name: Accounts Receivable Specialist
+    kind: role
+    oracle_predefined: true
+  AR_MGR:
+    name: Accounts Receivable Manager
+    kind: role
+    oracle_predefined: true
+    source: "Using Receivables Credit to Cash 26B p.30 (ORA_AR_ACCOUNTS_RECEIVABLE_MANAGER_JOB)"
+  BILL_SPEC:
+    name: Billing Specialist
+    kind: role
+    oracle_predefined: true
+  BILL_MGR:
+    name: Billing Manager
+    kind: role
+    oracle_predefined: true
+  AR_APPROVER:
+    name: AR Transaction Approver
+    kind: role
+    oracle_predefined: false
+    note: "Custom job role holding Approve / Force Approve Receivables Transaction privileges"
+    source: "Using Receivables Credit to Cash 26B p.30"
+  COLL_AGENT:
+    name: Collections Agent
+    kind: role
+    oracle_predefined: true
+  COLL_MGR:
+    name: Collections Manager
+    kind: role
+    oracle_predefined: true
+  CREDIT_ANALYST:
+    name: Credit Analyst
+    kind: role
+    oracle_predefined: true
+  CREDIT_MGR:
+    name: Credit Manager
+    kind: role
+    oracle_predefined: true
+  CASH_MGR:
+    name: Cash Manager
+    kind: role
+    oracle_predefined: true
+  GL_MGR:
+    name: General Accounting Manager
+    kind: role
+    oracle_predefined: true
+  FIN_INTEG:
+    name: Financial Integration Specialist
+    kind: role
+    oracle_predefined: true
+  CUSTOMER:
+    name: Customer
+    kind: external
+  BANK:
+    name: Bank
+    kind: external
+  PAY_PROC:
+    name: Payment Processor
+    kind: external
+  UPSTREAM:
+    name: Upstream Billing System
+    kind: external
+    note: "Any non-Oracle source system feeding AutoInvoice"
+  SYS_AR:
+    name: Oracle Receivables
+    kind: system
+  SYS_PAY:
+    name: Oracle Payments
+    kind: system
+  SYS_CE:
+    name: Oracle Cash Management
+    kind: system
+  SYS_CRM:
+    name: Oracle Channel Revenue Management
+    kind: system
+  SYS_COLL:
+    name: Oracle Advanced Collections
+    kind: system
+  SYS_CREDIT:
+    name: Oracle Advanced Credit Management
+    kind: system
+  SYS_SLA:
+    name: Oracle Subledger Accounting
+    kind: system
+  SYS_GL:
+    name: Oracle General Ledger
+    kind: system
+  SYS_BM:
+    name: Oracle Bill Management
+    kind: system
+  EXT_PORTAL:
+    name: External Delivery Channel
+    kind: external
+    note: "Supplier portal, e-invoicing network or custom delivery channel outside Oracle"
+  AP_SPEC:
+    name: Accounts Payable Specialist
+    kind: role
+    oracle_predefined: true
+    source: "Using Payables Invoice to Pay 26B p.23 (AP_ACCOUNTS_PAYABLE_SPECIALIST_JOB)"
+  AP_SUPV:
+    name: Accounts Payable Supervisor
+    kind: role
+    oracle_predefined: true
+    source: "Using Payables Invoice to Pay 26B p.23 (AP_ACCOUNTS_PAYABLE_SUPERVISOR_JOB)"
+  AP_MGR:
+    name: Accounts Payable Manager
+    kind: role
+    oracle_predefined: true
+  INV_APPROVER:
+    name: Invoice Approver
+    kind: role
+    oracle_predefined: false
+    note: "Business approver per approval rules (department, amount, project); not a predefined job role"
+  SUPPLIER:
+    name: Supplier
+    kind: external
+  SYS_AP:
+    name: Oracle Payables
+    kind: system
+  SYS_FIN:
+    name: Oracle Financials Core
+    kind: system
+    note: "Shared financial-processing system used for project accounting, cost posting, and accounting control flows"
+  SYS_IDR:
+    name: Oracle Intelligent Document Recognition
+    kind: system
+  SYS_PO:
+    name: Oracle Purchasing
+    kind: system
+  SYS_PROJ:
+    name: Oracle Project Financial Management
+    kind: system
+    note: "Project structure, task, budget, and project workflow processing"
+  SYS_FA:
+    name: Oracle Fixed Assets
+    kind: system
+    note: "Asset capitalization, depreciation, and fixed-asset accounting"
+  SYS_SEC:
+    name: Oracle Identity and Access Management
+    kind: system
+    note: "Role provisioning, security validation, and SoD controls"
+  SYS_IT:
+    name: Oracle Integration and Data Exchange
+    kind: system
+    note: "Interfaces, synchronization, and integration monitoring for enterprise transactions"
+  SYS_DATA:
+    name: Oracle Data Management Services
+    kind: system
+    note: "Bulk data load, migration validation, and data quality processing"
+  SYS_HR:
+    name: Oracle Human Resources
+    kind: system
+    note: "Time, resource, and HCM-driven project staffing integrations"
+
+  # --- Oracle HCM Global Human Resources (GHR). Added in GHR Wave 0.
+  # Predefined names are as printed in Using Global Human Resources (G34740-15, unversioned).
+  # VERIFY every code in the pod's Security Console before role-mapping workshops.
+  HR_SPEC:
+    name: Human Resource Specialist
+    kind: role
+    oracle_predefined: true
+    note: "The main transactional HR role: person records, hire, employment changes, document records"
+    source: "Using Global Human Resources G34740-15 p.1 (My Client Groups quick actions)"
+  HR_ANALYST:
+    name: Human Resource Analyst
+    kind: role
+    oracle_predefined: true
+    note: "Read-mostly HR role; workforce structures enquiry and reporting"
+  HR_MGR:
+    name: Human Resource Manager
+    kind: role
+    oracle_predefined: true
+  HR_VP:
+    name: Human Resource VP
+    kind: role
+    oracle_predefined: true
+    note: "Top of the HR approval chain in Oracle's shipped approval rules; the business equivalent is to be confirmed"
+  LINE_MGR:
+    name: Line Manager
+    kind: role
+    oracle_predefined: true
+    note: "Abstract role. Acts on direct reports via My Team; distinct from the same person's HR access"
+    source: "Using Global Human Resources G34740-15 p.2 (My Team tab)"
+  EMPLOYEE:
+    name: Employee
+    kind: role
+    oracle_predefined: true
+    note: "Abstract role. Employee self-service: personal information, contacts, document records"
+  CONTINGENT_WKR:
+    name: Contingent Worker
+    kind: role
+    oracle_predefined: true
+    note: "Abstract role for non-employee workers; limited self-service"
+  POS_APPROVER:
+    name: Position Approver
+    kind: role
+    oracle_predefined: false
+    note: "Custom role holding position approval privileges; expected to carry FTE establishment control (GHR-JOB-08)"
+    source: "Using Global Human Resources G34740-15 p.102 (How You Route Position Approvals)"
+  IT_SEC_MGR:
+    name: IT Security Manager
+    kind: role
+    oracle_predefined: true
+    note: "Owns role provisioning rules and the Security Console (GHR-USR)"
+  PAYROLL_MGR:
+    name: Payroll Manager
+    kind: role
+    oracle_predefined: true
+    note: "Named here for the HR-to-payroll handoffs; owns the PYC and PCS catalogs in Track B"
+  UNION_REP:
+    name: Union Representative
+    kind: external
+    note: "Bargaining agent. Not an Oracle user; appears where a collective agreement step is external to the system"
+  NEW_WORKER:
+    name: New Hire or Candidate
+    kind: external
+    note: "Person before a work relationship exists; becomes EMPLOYEE or CONTINGENT_WKR on hire"
+  SYS_HCM:
+    name: Oracle Global Human Resources
+    kind: system
+  SYS_BPM:
+    name: Oracle HCM Approvals
+    kind: system
+    note: "Approval Management / BPM worklist; routes employment and position transactions"
+  SYS_IDM:
+    name: Oracle Identity and Security Console
+    kind: system
+    note: "User account creation, role provisioning and deprovisioning in Oracle Fusion (the Security Console). Microsoft Entra ID is the identity provider (ISC-01, 2026-11-08): Oracle sign-in is federated with Entra ID (SYS_ENTRA) and Oracle users are provisioned from it by SCIM; whether roles come from Entra groups is open (Entra identity spec, open question 1)"
+  SYS_TALEO:
+    name: Oracle Taleo Recruiting Cloud Service
+    kind: system
+    note: "Legacy recruiting application that receives HCM work structures and workers and returns candidates (HCM Integrations, p.5). Business use unconfirmed; Oracle Recruiting (REC) is the cataloged recruiting product."
+  SYS_HDL:
+    name: Oracle HCM Data Loader and Spreadsheet Loaders
+    kind: system
+    note: "HDL, HSDL and the workforce structures / mass update spreadsheets"
+  SYS_PYR:
+    name: Oracle Global Payroll
+    kind: system
+    note: "SYS_PAY is already Oracle Payments, so payroll takes SYS_PYR"
+  SYS_OTBI:
+    name: Oracle Transactional Business Intelligence
+    kind: system
+  APP_IMPL:
+    name: Application Implementation Consultant
+    kind: role
+    oracle_predefined: true
+    note: "Runs the setup task lists and the rapid implementation workbooks (CFG catalog). Verify the job role name in the Security Console"
+  FIN_APP_ADMIN:
+    name: Financial Application Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns chart of accounts, ledger, calendar and security setup (CFG-ENT). Verify the job role name in the Security Console"
+  TAX_ADMIN:
+    name: Tax Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns tax regimes, rates, rules and registrations (CFG-TAX). Verify the job role name in the Security Console"
+  PROC_APP_ADMIN:
+    name: Procurement Application Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns procurement, supplier and approval configuration (CFG-APR, CFG-SUP). Verify the job role name in the Security Console"
+  PROJ_MANAGER:
+    name: Project Manager
+    kind: role
+    oracle_predefined: true
+    note: "Owns project planning, structure, budget, and governance controls for execution"
+  GRANT_ADMIN:
+    name: Grants Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Manages grant awards, funding, sponsored projects, and award performance"
+  GRANT_DEPT_ADMIN:
+    name: Grants Department Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Administers grants and award activities for an assigned department"
+  PRINCIPAL_INVESTIGATOR:
+    name: Principal Investigator
+    kind: role
+    oracle_predefined: true
+    note: "Provides project and award oversight for sponsored work"
+  CERTIFYING_OFFICIAL:
+    name: Grant Reporting Certifying Official
+    kind: role
+    oracle_predefined: false
+    note: "Authorized official who certifies sponsor reports; Client assignment and delegation must be confirmed"
+  HR_APP_ADMIN:
+    name: Human Resources Application Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns HR and time/resource configuration affecting project staffing and labor tracking"
+  FIXED_ASSET_ADMIN:
+    name: Fixed Asset Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns asset capitalization, CIP, and fixed-asset accounting setup and controls"
+  SECURITY_ADMIN:
+    name: Security Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns role design, SoD controls, and security assignments across project users"
+  IT_APP_ADMIN:
+    name: IT Application Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns interfaces, integration design, and application configuration handoffs"
+  DATA_ADMIN:
+    name: Data Administrator
+    kind: role
+    oracle_predefined: true
+    note: "Owns data migration, conversion mapping, and data quality validation for project data"
+  SCHEDULER:
+    name: Scheduler
+    kind: role
+    oracle_predefined: false
+    note: "Builds, generates and publishes workforce schedules. Named in Workforce Scheduling 'Notifications and Alerts' and 'Schedule Generation'. Verify the job role name in the Security Console"
+  SCHEDULE_MGR:
+    name: Schedule Manager
+    kind: role
+    oracle_predefined: false
+    note: "Receives schedule generation, validation and publish notices and approves schedules. Named in Workforce Scheduling. Verify the job role name in the Security Console"
+  DISCOVERY_ANALYST:
+    name: Discovery analyst
+    kind: role
+    oracle_predefined: false
+    note: "REX project role from the design spec. Not an Oracle job role."
+  SCOPE_OWNER:
+    name: Scope owner
+    kind: role
+    oracle_predefined: false
+    note: "REX project role. Sets program scope. Not an Oracle job role."
+  REX:
+    name: REX
+    kind: system
+    oracle_predefined: false
+    note: "Assigns the release scope number. Not an Oracle application role."
+  AISINO_GT:
+    name: Aisino Golden Tax
+    kind: external
+    oracle_predefined: false
+    note: "China VAT invoicing system named in Using Financials for Asia/Pacific. Not an Oracle job role."
+    source: "Using Financials for Asia/Pacific 26D p.1"
+  PROD_SCHEDULER:
+    name: Production Scheduler
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Production Scheduling. Needs View Production Schedule (MSC_VIEW_PRODUCTION_SCHEDULE_PRIV). Not the workforce Scheduler role."
+    source: "Using Production Scheduling 26C p.2"
+  PROJ_APP_ADMIN:
+    name: Project Application Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Project Performance Reporting. Schedules Update Project Performance Data and enables Maintain Project Performance Data. Not the Project Administrator."
+    source: "Using Project Performance Reporting 26D p.7"
+  PROJ_ADMIN:
+    name: Project Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Project Performance Reporting. Submits Update Project Performance Data from Project Financial Management. Not the Project Application Administrator."
+    source: "Using Project Performance Reporting 26D p.8"
+  PROGRAM_MANAGER:
+    name: Program Manager
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Project Performance Reporting. Creates, publishes, and analyzes programs. Not the project manager role."
+    source: "Using Project Performance Reporting 26D p.38"
+  PROGRAM_STAKEHOLDER:
+    name: Program Stakeholder
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Project Performance Reporting. Views published program reports and adds comments. Not a program manager."
+    source: "Using Project Performance Reporting 26D p.38"
+  CHANNEL_OPS_ADMIN:
+    name: Operational Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Deductions and Settlement. Creates program types and imports channel sales data. Not the procurement application administrator."
+    source: "Using Deductions and Settlement 26D p.16"
+  CHANNEL_SALES_MGR:
+    name: Channel Sales Manager
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Deductions and Settlement. Negotiates and activates customer programs."
+    source: "Using Deductions and Settlement 26D p.16"
+  CHANNEL_CLAIM_ANALYST:
+    name: Channel Claim Analyst
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Deductions and Settlement. Investigates and settles promotional claims against program accruals. The guide also calls this person a customer analyst on the receipt."
+    source: "Using Deductions and Settlement 26D p.17"
+  CHANNEL_MGR:
+    name: Customer Channel Manager
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Deductions and Settlement. Defines special price agreement programs. Not the channel sales manager."
+    source: "Using Deductions and Settlement 26D p.26"
+  CHANNEL_APPROVER:
+    name: Customer Channel Approver
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Deductions and Settlement. Activates special price agreement programs."
+    source: "Using Deductions and Settlement 26D p.27"
+  CLAIM_APPROVER:
+    name: Claim Approver
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Deductions and Settlement. Approves or rejects a customer claim when the analyst cannot approve it. Not the customer channel approver."
+    source: "Using Deductions and Settlement 26D p.56"
+  DISTRIBUTOR:
+    name: Distributor
+    kind: external
+    oracle_predefined: false
+    note: "Named in Using Deductions and Settlement. Requests a special price and shares indirect sales data. Not the bill-to customer role."
+    source: "Using Deductions and Settlement 26D p.27"
+  SCM_OPS:
+    name: SCM Operations User
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Fiscal Document Capture. Uploads fiscal-document XML and runs Import Brazil Electronic Documents. Not the fiscal document specialist."
+    source: "Using Fiscal Document Capture 26D p.6"
+  FISCAL_DOC_SPEC:
+    name: Fiscal Document Specialist
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Fiscal Document Capture. Manages tolerances and captures and validates fiscal documents. The guide also calls this person an FDC user when running Import Electronic Fiscal Documents."
+    source: "Using Fiscal Document Capture 26D p.7"
+  CUSTOMS_BROKER:
+    name: Customs Broker
+    kind: external
+    oracle_predefined: false
+    note: "Named in Using Fiscal Document Capture. Receives an import shipment and creates the import fiscal document NF1."
+    source: "Using Fiscal Document Capture 26D p.47"
+  ORDER_MGMT_SPEC:
+    name: Order Management Specialist
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Fiscal Document Capture. Creates the RMA for goods returned to the Brazil inventory organization."
+    source: "Using Fiscal Document Capture 26D p.53"
+  SUPPLY_PLANNER:
+    name: Supply Chain Planner
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Manages supply plans and releases order forecasts. Not the production scheduler."
+    source: "Using Supply Chain Collaboration 26D p.6"
+  SCC_PLANNER:
+    name: Supply Chain Collaboration Planner
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Reviews order forecasts, supplier commits, and exceptions, and can update commits for a supplier."
+    source: "Using Supply Chain Collaboration 26D p.6"
+  SUPPLIER_DEMAND_PLANNER:
+    name: Supplier Demand Planner
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Reviews order forecasts and commits supply through the Supplier Portal, collaboration messaging, or web services."
+    source: "Using Supply Chain Collaboration 26D p.6"
+  SCM_APP_ADMIN:
+    name: Supply Chain Application Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Manages the collaboration network, plans, planners, aggregation schedules, and B2B messages. Not the procurement application administrator."
+    source: "Using Supply Chain Collaboration 26D p.6"
+  SCM_INTEG_SPEC:
+    name: Supply Chain Integration Specialist
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Runs Export Collaboration Order Forecasts."
+    source: "Using Supply Chain Collaboration 26D p.6"
+  SCM_OPS_MGR:
+    name: Supply Chain Operations Manager
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. An original equipment manufacturer user who reviews contract-manufacturing production reports and supply orders in jeopardy."
+    source: "Using Supply Chain Collaboration 26D p.8"
+  SUPPLIER_INV_MGR:
+    name: Supplier Inventory Manager
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. A contract manufacturer or supplier user who uploads production reports and fulfills vendor-managed inventory replenishment."
+    source: "Using Supply Chain Collaboration 26D p.7"
+  VMI_ANALYST:
+    name: Vendor-Managed Inventory Analyst
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Reviews replenishment requests and the replenishment life cycle."
+    source: "Using Supply Chain Collaboration 26D p.14"
+  INVENTORY_USER:
+    name: Inventory Management User
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Receives a vendor-managed inventory shipment and delivers it to the deliver-to location."
+    source: "Using Supply Chain Collaboration 26D p.11"
+  B2B_ADMIN:
+    name: B2B Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Collaboration. Investigates failed and undelivered collaboration messages and reprocesses them."
+    source: "Using Supply Chain Collaboration 26D p.15"
+  CUST_DEMAND_PLANNER:
+    name: Customer Demand Planner
+    kind: role
+    oracle_predefined: true
+    note: "Named in Using Demand Collaboration. The predefined job role a customer collaborator needs before using the Demand Collaboration work area."
+    source: "Using Demand Collaboration 26D p.11"
+  DEMAND_PLANNER:
+    name: Enterprise Demand Planner
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Demand Collaboration. Factors customer demand and consumption history into the demand planning decision."
+    source: "Using Demand Collaboration 26D p.3"
+  LEARNING_ADMIN:
+    name: Learning Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Learning. Can withdraw a learner from required enrollments and from learning with the No Offerings Selected status."
+    source: "Using Learning p.87"
+  PUBLIC_USER:
+    name: Public User
+    kind: external
+    oracle_predefined: false
+    note: "Named in Implementing Your Financials Framework. A person registered in the permitting and licensing application who can be invited to manage a deposit account."
+    source: "Implementing Your Financials Framework 26D p.17"
+  SUPPLY_CHAIN_MGR:
+    name: Supply Chain Manager
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Supply Chain Orchestration. Views all production reports that Supply Chain Orchestration is tracking, and can resubmit or upload them."
+    source: "Using Supply Chain Orchestration 26D p.87"
+  ESTIMATE_APPROVER:
+    name: Estimate Approver
+    kind: role
+    oracle_predefined: false
+    note: "Named in Using Service Logistics. The approver configured in the approval rules. Opens the service estimate notification and selects Approve or Reject."
+    source: "Using Service Logistics 26D p.66"
+  # Octave Attune EAM (catalog ATN-EAM). Analyst proposals for workshop validation, not vendor statements: the Help names fields such
+  # as Buyer, Originator and Default Approver but no predefined job roles. Moved here from eam_atn_roles.yaml on registration, 2026-10-15.
+  EAM_BUYER:
+    name: Buyer
+    kind: role
+    oracle_predefined: false
+    note: "Buyer field on purchase orders, blanket orders and RFQs; needs purchasing limit permissions (Attune EAM Help 12.4, Purchasing management)"
+  EAM_APPROVER:
+    name: Purchasing Approver
+    kind: role
+    oracle_predefined: false
+    note: "Default Approver field and approval limits on purchase orders and invoice vouchers; approval limits are per user"
+  EAM_STOREKEEPER:
+    name: Storeroom User
+    kind: role
+    oracle_predefined: false
+    note: "Storeroom and maintenance personnel who receive, issue, transfer and count parts (Attune EAM Help 12.4, Materials Management); the Help names no job title"
+  EAM_REQUESTER:
+    name: Requester
+    kind: role
+    oracle_predefined: false
+    note: "Originator or requested-by employee on requisitions and pick tickets"
+  EAM_ASSET_MGR:
+    name: Asset / Equipment Manager
+    kind: role
+    oracle_predefined: false
+    note: "Maintains equipment records, evaluations, rankings and inventories (Attune EAM Help 12.4, Asset Management); the Help names no job title"
+  EAM_PLANNER:
+    name: Maintenance Planner / Supervisor
+    kind: role
+    oracle_predefined: false
+    note: "Plans, schedules and supervises work orders and PM schedules (Attune EAM Help 12.4, Work management); the Help names supervisors as a setup code but no job title for planning"
+  EAM_TECHNICIAN:
+    name: Technician / Mechanic
+    kind: role
+    oracle_predefined: false
+    note: "Performs work, books labor and issues parts; the Help refers to mechanics (Mechanic's Workbench) and employees"
+  EAM_SYS_ADMIN:
+    name: System Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Configures screens, imports and exports, workflows and install parameters (Attune EAM Help 12.4, Interface configuration)"
+  EAM_CALL_AGENT:
+    name: Call Center Agent
+    kind: role
+    oracle_predefined: false
+    note: "Answers customer requests and records them (Attune EAM Help 12.4, Call Center); the Help calls them call center employees"
+  EAM_PROJECT_MGR:
+    name: Project Manager
+    kind: role
+    oracle_predefined: false
+    note: "Maintains projects, campaigns and estimates (Attune EAM Help 12.4, Project management); the Help names no job title"
+  EAM_FLEET_USER:
+    name: Fleet User
+    kind: role
+    oracle_predefined: false
+    note: "Issues and returns motor pool vehicles and handles fleet bills (Attune EAM Help 12.4, Fleet management); the Help names no job title"
+  EAM_CUSTOMER:
+    name: Customer
+    kind: external
+  EAM_USER:
+    name: Attune EAM User
+    kind: role
+    oracle_predefined: false
+    note: "Generic user with screen permissions for the form; the Help does not name a job role for this task"
+  D365_USER:
+    name: Dynamics 365 user
+    kind: role
+    oracle_predefined: false
+    note: "Signed-in user of the Dynamics 365 app. The Learn article does not name a job role for the procedure."
+  SYS_D365:
+    name: Dynamics 365 Commerce
+    kind: system
+    note: "Commerce headquarters and the Commerce scheduler (statement posting, distribution schedule, order synchronization)"
+  SYS_UKG:
+    name: UKG Pro WFM
+    kind: system
+    note: "UKG Pro Workforce Management (time, attendance, scheduling, absence)"
+  UKG_USER:
+    name: UKG user (manager or timekeeper)
+    kind: role
+    oracle_predefined: false
+    note: "Approves timecards and time off requests in UKG. UKG help names screens, not job roles; the company's roles are unconfirmed (UKG scope proposal)"
+  UKG_ADMIN:
+    name: UKG system administrator
+    kind: role
+    oracle_predefined: false
+    note: "Owns UKG setup, imports and business structure. The company's UKG system administrator is not yet named (A5)"
+  POSSE_USER:
+    name: POSSE user
+    kind: role
+    oracle_predefined: false
+    note: "Staff user of POSSE. No POSSE guide is published, so no job role is named (XAP-FIN proposal)"
+  SYS_POSSE:
+    name: POSSE
+    kind: system
+    note: "Computronix POSSE Enterprise Platform (permitting, licensing, bylaw); fee and payment records"
+  EAM_SUPPLIER:
+    name: Supplier
+    kind: external
+  SYS_EAM:
+    name: Octave Attune EAM
+    kind: system
+  SYS_FABRIC:
+    name: Microsoft Fabric
+    kind: system
+    note: "Microsoft Fabric reporting platform and MDM hub (OneLake, lakehouses, pipelines, semantic models, Power BI). Proposal 2026-11-07"
+  SYS_PURVIEW:
+    name: Microsoft Purview
+    kind: system
+    note: "Control layer over Fabric: Unified Catalog, lineage, sensitivity labels, DLP, access policies, data quality, audit. Proposal 2026-11-07"
+  FABRIC_ADMIN:
+    name: Fabric administrator
+    kind: role
+    oracle_predefined: false
+    note: "Owns Fabric capacity, workspaces, deployment pipelines and access. Not yet named"
+  DATA_ENG:
+    name: Data engineer
+    kind: role
+    oracle_predefined: false
+    note: "Owns Bronze and Silver, feeds, mappings, data-quality rules and the master-data outbound feeds. Not yet named"
+  BI_DEV:
+    name: BI developer
+    kind: role
+    oracle_predefined: false
+    note: "Owns the Gold semantic models and builds reports and dashboards. Not yet named"
+  REPORT_OWNER:
+    name: Report owner (business)
+    kind: role
+    oracle_predefined: false
+    note: "Business owner of a report's content; states measures, validates figures and signs off. Named per report (open question 7)"
+  DATA_STEWARD:
+    name: Master data steward
+    kind: role
+    oracle_predefined: false
+    note: "Decides matches, conflicts and rejected records for a master-data domain. One per domain, TBD (open question 8)"
+  DATA_GOV:
+    name: Data governance lead
+    kind: role
+    oracle_predefined: false
+    note: "Owns Purview policies: classification, sensitivity labels, DLP, access governance, quality scorecards and audit. Not yet named"
+  EAM_INTEGRATOR:
+    name: Integration Developer
+    kind: role
+    oracle_predefined: false
+    note: "Builds and maintains interfaces to Octave through web services, Databridge and utilities (Hexagon web services and Databridge books); the books name no job title"
+  EXPENSE_AUDITOR:
+    name: Expense Auditor
+    kind: role
+    oracle_predefined: false
+    note: "Audits expense reports and cash advance requests before payment. Named in the Navigator step guides (Expenses > Auditing)."
+  REV_ACCT:
+    name: Revenue Accountant
+    kind: role
+    oracle_predefined: false
+    note: "Manages revenue contracts and revenue recognition in Revenue Management. Role named from the Navigator step guides; confirm the Oracle job role."
+  RESOURCE_MGR:
+    name: Resource Manager
+    kind: role
+    oracle_predefined: false
+    note: "Manages project resource pools, requests, assignments and utilization. Role named from the Navigator step guides (Resource Analysis to Utilization); confirm the Oracle job role."
+  BUYER:
+    name: Buyer
+    kind: role
+    oracle_predefined: false
+    note: "Procurement agent who creates and manages purchase orders, agreements, negotiations and supplier records. Role named from the Navigator step guides; confirm the Oracle job role."
+  CONTRACT_ADMIN:
+    name: Contract Administrator
+    kind: role
+    oracle_predefined: false
+    note: "Authors, approves and maintains procurement contracts, clauses and terms. Role named from the Navigator step guides; confirm the Oracle job role."
+  APPROVER:
+    name: Approver
+    kind: role
+    oracle_predefined: false
+    note: "Business approver acting from a worklist notification (requisitions, purchase orders, negotiations, contracts)."
+  PRODUCTION_SUP:
+    name: Production Supervisor
+    kind: role
+    oracle_predefined: false
+    note: "Releases and executes production work orders and reports progress. Role named from the Navigator step guides; confirm the Oracle job role."
+  SERVICE_DESK:
+    name: Service desk agent
+    kind: role
+    oracle_predefined: false
+    note: "Logs, classifies, prioritises and assigns ITSM tickets; works the fulfilment queue (ITIL-18, 2026-11-08). Not yet named"
+  SUPPORT_ANALYST:
+    name: Application support analyst
+    kind: role
+    oracle_predefined: false
+    note: "Member of an application support group; diagnoses and resolves incidents and maintains the CMDB import (ITIL-18, 2026-11-08). Not yet named"
+  PROBLEM_MGR:
+    name: Problem manager
+    kind: role
+    oracle_predefined: false
+    note: "Owns problems: root cause and known errors (ITIL-18, 2026-11-08). Not yet named"
+  CHANGE_MGR:
+    name: Change manager
+    kind: role
+    oracle_predefined: false
+    note: "Owns change enablement: assessment by change type, CAB and ECAB (ITIL-18, 2026-11-08). Not yet named"
+  DEVOPS_ENG:
+    name: DevOps engineer
+    kind: role
+    oracle_predefined: false
+    note: "Delivers changes in Azure DevOps: work item, branch, pull request, pipeline, deployment (ITIL-18, 2026-11-08). Not yet named"
+  PROCESS_OWNER:
+    name: Process owner
+    kind: role
+    oracle_predefined: false
+    note: "Answers questions about a catalog process; the process's owner role in the CMDB (ITIL-18, 2026-11-08). Named per process when owners are assigned"
+  SYS_ITSM:
+    name: ITSM (ticketing system)
+    kind: system
+    note: "The ticketing system that owns the CMDB and the ITIL workflows; not yet chosen (ITIL-18, 2026-11-08)"
+  SYS_BPH:
+    name: Business Process Hub
+    kind: system
+    note: "The Hub site: the catalog, the Request button and its guided questions; sends the request to the ITSM and shows the configuration once it is live (use case UC-16, owner, 2026-11-14)"
+  SYS_FUSION_MCP:
+    name: Oracle Fusion Cloud MCP server
+    kind: system
+    note: "An MCP (Model Context Protocol) server that the Azure DevOps pipeline calls to make an approved configuration change in Oracle Fusion Cloud, first in Test. Design proposal: one MCP server per application, the ITSM orchestrating (owner, 2026-11-14); for Oracle it would wrap the FSCR setup skills (REST, data loader). Not yet built (UC-16, SVR-06)"
+  SYS_ADO:
+    name: Azure DevOps
+    kind: system
+    note: "Azure Boards, Repos and Pipelines: changes (ITIL-18) and each project's scope as work items; the ADO application (Projects spec, 2026-11-08)"
+  PMO_ANALYST:
+    name: PMO analyst
+    kind: role
+    oracle_predefined: false
+    note: "Keeps each project's business process scope in the portfolio tool (PPM) as Hub catalog IDs; rolls up delivery status (Projects spec, 2026-11-08). Not yet named"
+  SYS_PPM:
+    name: PPM (project portfolio tool)
+    kind: system
+    note: "The project portfolio tool, called PPM until a product is chosen: portfolio entries, scope baselines, status roll-up (Projects spec, 2026-11-08)"
+  SYS_ENTRA:
+    name: Microsoft Entra ID
+    kind: system
+    note: "The identity provider for every application (ISC-01, 2026-11-08): users, groups, sign-in, Conditional Access, MFA, provisioning to applications, access packages, access reviews and External ID guests. Cloud-only; formerly Azure Active Directory"
+  SYS_APPS:
+    name: Application signed in to
+    kind: system
+    note: "Whichever application the user signs in to through Entra ID (XAP-IAM): it redirects to Entra ID, accepts the token and maps the user to its own roles (Entra identity spec, 2026-11-08)"
+  # Legacy applications (2026-11-11): the systems and roles of the processes they replace.
+  SYS_NETSUITE:
+    name: Oracle NetSuite (legacy)
+    kind: system
+    note: "Legacy ERP being replaced by Oracle Fusion Cloud (and Octave EAM for work order needs). Its processes map to the replacement processes (NS-PRO)."
+  SYS_PEOPLESOFT:
+    name: Oracle PeopleSoft HCM and FSCM 9.2 (legacy)
+    kind: system
+    note: "Legacy HR, payroll and self-service being replaced by Oracle Fusion Cloud HCM (time by UKG), and legacy financials and supply chain (FSCM) being replaced by Oracle Fusion Cloud. Its processes map to the replacement processes (PS-* catalogs, 2026-11-12; PSF-* catalogs, 2026-11-13)."
+  SYS_BASWARE:
+    name: Basware (legacy)
+    kind: system
+    note: "Legacy invoice capture and matching for NetSuite: scans or receives vendor invoices, matches them to NetSuite purchase orders and receipts, routes approval and transfers the vendor bill to NetSuite. Replaced by Oracle Payables (XAP-EAM)."
+  NS_REQUESTER:
+    name: Requester
+    kind: role
+    oracle_predefined: false
+    note: "Employee who asks for goods or services through a NetSuite purchase requisition (legacy, NS-PRO)."
+  NS_RECEIVER:
+    name: Receiver
+    kind: role
+    oracle_predefined: false
+    note: "Storeroom staff or the requester, who records an item receipt against a NetSuite purchase order (legacy, NS-PRO)."
+  SYS_AIS:
+    name: Azure Integration Services
+    kind: system
+    note: "The Microsoft integration hub (API Management, Logic Apps, Service Bus, Event Grid, Data Factory) for connections with no Oracle Fusion Cloud end (app_connections.yaml). Carries the interim Octave EAM and NetSuite integration (XAP-NSI, 2026-11-11)."

@@ -1,0 +1,547 @@
+# Process catalog -- Financials for EMEA (FEM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FEM
+  name: Financials for EMEA
+  product: Oracle Fusion Cloud Financials
+  title: Using Financials for EMEA
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/faugf/using-financials-for-emea.pdf
+  source_part_no: G59673-01
+  source_file: faugf_26d_using-financials-for-emea.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/faugf/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/fem_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FEM-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: FEM-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: FEM-GEL
+  name: General Ledger
+  chapter: 1
+  page: 1
+  processes:
+  - id: FEM-GEL-01
+    name: Reporting
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guide describes two distinct reporting paths: General Ledger Journal and Balance Reports (pages 3–5) and the General Ledger Trial Balance Report (pages 6–8). Each has its own set of parameters. The process ends at page 8 as per instructions."
+    steps:
+      - {id: S01, name: Select report type, type: startEvent, lane: GL_MGR, page: 1, next: [{to: S02, label: Journal and Balance}, {to: S03, label: Trial Balance}]}
+      - {id: S02, name: Configure Journal and Balance parameters, type: userTask, lane: GL_MGR, page: 4, notes: "Common: Data Access Set, Ledger, From/To Period. Specific: Posting Status (Error, Posted, Unposted), Journal Source, Currency Type (default Total), Balance Type (default Actual).", next: [S04]}
+      - {id: S03, name: Configure Trial Balance parameters, type: userTask, lane: GL_MGR, page: 7, notes: "Common: Data Access Set, Ledger, From/To Period. Specific: Filter Conditions, Currency Type (default Total), Account Level (blank or 1-10), Top-Level Parent Account, Account Class, Account Delimiter, Zero Beginning of Year Balance, Trial Balance Type (default Detail), Page Number Format.", next: [S05]}
+      - {id: S04, name: Run General Ledger Journal and Balance Report, type: userTask, lane: GL_MGR, page: 5, notes: "Schedule via Navigator Scheduled Processes. For multi-currency: run one currency at a time or enter company/balancing segment.", next: [E01]}
+      - {id: S05, name: Run General Ledger Trial Balance Report, type: userTask, lane: GL_MGR, page: 8, notes: Schedule via Navigator Scheduled Processes., next: [E02]}
+      - {id: E01, name: Journal and Balance report complete, type: endEvent, lane: GL_MGR, page: 5}
+      - {id: E02, name: Trial Balance report complete, type: endEvent, lane: GL_MGR, page: 8}
+  - id: FEM-GEL-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FEM-SUA
+  name: Subledger Accounting
+  chapter: 2
+  page: 9
+  processes:
+  - id: FEM-SUA-01
+    name: Reporting
+    page: 9
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guide lists five categories of reports (Account Analysis, Journal, Third-Party Detail and Balances, General Ledger Journal and Balances, Trial Balance) with specific report names for each. Each category has a corresponding section detailing its purpose and parameters; the process groups these into one configuration step per category as they share the common task of selecting which report to run."
+    steps:
+      - {id: S01, name: Select report category, type: startEvent, lane: SYS_FIN, page: 9, next: [S02]}
+      - {id: S02, name: "Which report category to configure?", type: exclusiveGateway, lane: SYS_FIN, page: 9, next: [{to: S03, label: Account Analysis Reports}, {to: S04, label: Journal Reports}, {to: S05, label: Third-Party Detail and Balances Reports}, {to: S06, label: General Ledger Journal and Balances Report}, {to: S07, label: Trial Balance Report}]}
+      - {id: S03, name: Configure Account Analysis Reports, type: userTask, lane: SYS_FIN, page: 10, notes: "Reports: General Ledger and Subledger Account Analysis Report; General Ledger and Subledger Accounting by Journal Lines Report; Account Analysis by Legal Entity Report. Parameters include Ledger, Legal Entity, From/To Period, Flexfield Filter Conditions, Include Legal Entity Information, Balance Type, Display Tax Rate Code, Document Sequence Name, Accounting Sequence Name, Posting Status, Journal Entry Status, Third-Party Type (optional), Journal Source, and for legal entity reports: Include Zero Amount Lines and Report Heading.", next: [E01]}
+      - {id: S04, name: Configure Journal Reports, type: userTask, lane: SYS_FIN, page: 15, notes: "Reports: Daily Journals Report; Subledger Detail Journal Report; Journal Ledger Report. Parameters for Daily/Subledger Detail include Posting Status (Error, Posted, Unposted), Journal Entry Status, Third-Party Name, and Summarization Level (Detail or Summary). Parameter Show Account Recapitulation is also available.", next: [E01]}
+      - {id: S05, name: Configure Third-Party Detail and Balances Reports, type: userTask, lane: SYS_FIN, page: 19, notes: "Reports: Third-Party Balances Summary Report; Third-Party Detail and Balances Report; Third-Party Account Balance Report; Journals and Third-Party Report. Parameters include Report Heading (Ledger, Legal Entity, or Statutory Header for Italy), Journal Entry Source, Third-Party Type, Third-Party Name, Event class, and Group by Period.", next: [E01]}
+      - {id: S06, name: Configure General Ledger Journal and Balances Report, type: userTask, lane: SYS_FIN, page: 10, notes: "Reports: General Ledger Journal Entry Report; General Ledger Journal and Balance Report.", next: [E01]}
+      - {id: S07, name: Configure Trial Balance Report, type: userTask, lane: SYS_FIN, page: 10, notes: "Report: General Ledger Trial Balance Report.", next: [E01]}
+      - {id: E01, name: Reporting configuration complete, type: endEvent, lane: SYS_FIN, page: 23}
+- id: FEM-REC
+  name: Receivables
+  chapter: 3
+  page: 25
+  processes:
+  - id: FEM-REC-01
+    name: Reporting
+    page: 25
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guide does not state how to manually unreconcile receipts before reversal; that step is excluded from the flow."
+    steps:
+      - {id: S00, name: "Start: Reporting", type: startEvent, lane: FIN_APP_ADMIN, page: 25, next: [S01]}
+      - {id: S01, name: Map ISO rejection codes to reversal categories, type: userTask, lane: FIN_APP_ADMIN, page: 25, notes: Use the Manage Reversal Reason to Category Mappings setup task. This mapping is used by the Automatic Receipts Reversal process to determine which category applies when a bank cannot process an automatic remittance., next: [S02]}
+      - {id: S02, name: Retrieve funds capture acknowledgments, type: serviceTask, lane: SYS_PAY, page: 25, app_service: Payments Reversal Intake, notes: The Retrieve Funds Capture Acknowledgments process in Payments processes the pain message and sends information on rejected receipts to Receivables., next: [S03]}
+      - {id: S03, name: Check for reversal mapping, type: exclusiveGateway, lane: SYS_AR, page: 25, next: [{to: S04, label: Mapping exists}, {to: S05, label: No mapping}]}
+      - {id: S04, name: Reverse the receipt, type: serviceTask, lane: SYS_AR, page: 25, app_service: Automatic Receipts Reversal, notes: The Automatic Receipts Reversal process reverses the receipt using the mapped reversal category., next: [S06]}
+      - {id: S05, name: Set status to Confirmed, type: serviceTask, lane: SYS_AR, page: 25, app_service: Automatic Receipts Reversal, notes: "When no mapping exists for the rejection code, the receipt status is set to Confirmed instead of being reversed.", next: [S06]}
+      - {id: S06, name: Generate Reversal Status Report, type: serviceTask, lane: SYS_AR, page: 25, app_service: Reversal Status Reporting, notes: The report is generated automatically after the Automatic Receipts Reversal process completes. It shows reversed receipts with reasons and failed reversals., next: [E01]}
+      - {id: E01, name: Reversal status report available, type: endEvent, lane: SYS_AR, page: 25}
+  - id: FEM-REC-02
+    name: Netting
+    page: 27
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section includes three distinct procedures: Create Netting Agreements (manual setup), Import Neting Agreements (batch upload via FBDI), and the Settlement lifecycle (create, review/modify in ADFdi, submit). The process combines these into a single flow where the user chooses the creation method first. Configuration details for each option are moved to notes."
+    steps:
+      - {id: S01, name: Choose how to create netting agreements, type: startEvent, lane: AR_SPEC, page: 28, next: [{to: S02, label: "Manual Entry (Create Netting Agreements page)"}, {to: S04, label: "FBDI Import (Import Neting Agreements)"}]}
+      - {id: S02, name: Enter agreement details on the Create Netting Agreements page, type: userTask, lane: AR_SPEC, page: 28, notes: "Set Legal Entity, Agreement Name, Trading Partner Reference, Start/End Dates. Set Neting Bank Account (must be active), Neting Order Rule (Due Date, Ascending Amount, Descending Amount, or Transaction date), Neting Balance Rule (Net when Payables greater than Receivables or Net Always). Optionally assign a Neting Group and set Allow early settlement discount.", next: [S03]}
+      - {id: S03, name: "Configure Pay Groups, Invoice Types, Transaction Types, and Partners", type: userTask, lane: AR_SPEC, page: 29, notes: "Pay Groups: All, Only Include, or Only Exclude. Payables Invoice Types: Standard (default), Credit Memo, Debit Memo. Receivables Transaction Types: All, Only Include, or Only Exclude. Trading Partners: Select Supplier(s) and Customer(s); leave Site blank to include all sites.", next: [S05]}
+      - {id: S04, name: Prepare the FBDI spreadsheet and generate CSV, type: userTask, lane: AR_SPEC, page: 33, notes: "Use the Neting Agreements Import template. Enter required info for AGREEMENT, PAYABLES_INV_TYPE, SUPPLIER, and CUSTOMER records (PAY_GROUP and RECEIVABLES_TRX_TYPE are optional). Click Generate CSV File on the Instructions tab.", next: [S05]}
+      - {id: S05, name: "Import and load the agreement file(s)", type: userTask, lane: AR_SPEC, page: 34, notes: "For FBDI: Use File Import to upload the .zip (fin/payables/import), then run Load Interface File for Import. Select Import Neting Agreements as the import process.", next: [S06]}
+      - {id: S06, name: Run the Import Neting Agreements process, type: userTask, lane: AR_SPEC, page: 34, notes: "Schedule a new process: select Import Neting Agreements. Optionally filter by legal entity or agreement name.", next: [S07]}
+      - {id: S07, name: Configure Letter preferences and save, type: userTask, lane: AR_SPEC, page: 31, notes: "Set Generate Neting Letter (default on), Send Letters by E-Mail, Recipient Address (defaults from Supplier site), Language, To Email, From Email/Name, and Reply-to E-Mail. Saving runs validation on third party entities.", next: [S08]}
+      - {id: S08, name: Create a settlement for one or more agreements, type: userTask, lane: AR_SPEC, page: 37, notes: "Select Legal Entity. Choose agreement scope: All Agreements (by legal entity), Neting Group (specific group), or Specific Agreement. Set Settlement Date, Settlement Name, Settle Without Review (default No), Transaction Due Date, Accounting Date, and Conversion Rate Type.", next: [S09]}
+      - {id: S09, name: Review settlement in ADFdi spreadsheet, type: userTask, lane: AR_SPEC, page: 38, notes: "Download Settlement to Spreadsheet. Open the file and connect via the Neting Toolbar. Review Payables/Receivables tabs (Rank, Status, Amounts). If changes are made, click Upload Settlement.", next: [S10]}
+      - {id: S10, name: Submit the settlement for processing, type: userTask, lane: AR_SPEC, page: 40, notes: Search in Manage Neting Settlements. Select row and click Submit Settlement. Status changes from Selected to Clearing while payments/receipts are created., next: [E01]}
+      - {id: E01, name: "Settlement submitted; status becomes Settled", type: endEvent, lane: SYS_AR, page: 42}
+- id: FEM-ASS
+  name: Assets
+  chapter: 4
+  page: 57
+  processes:
+  - id: FEM-ASS-01
+    name: Asset Register Report
+    page: 57
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guide does not state a specific sequence of actions; it lists report parameters, FAQ answers, and two layout options (Asset Register or Asset Register - Retirements). The flow is modeled as the user choosing which layout to generate."
+    steps:
+      - {id: S00, name: "Start: Asset Register Report", type: startEvent, lane: FIXED_ASSET_ADMIN, page: 58, next: [S01]}
+      - {id: S01, name: Select report layout, type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, page: 58, next: [{to: S02, label: Asset Register}, {to: S03, label: Asset Register - Retirements}]}
+      - {id: S02, name: Generate Asset Register layout, type: userTask, lane: FIXED_ASSET_ADMIN, page: 58, notes: "Produces detailed information about active assets (not fully retired in previous fiscal years), including account details, financial data (initial/final values, revaluation, depreciation, net book value), and transaction info ordered by number.", next: [E01]}
+      - {id: S03, name: Generate Asset Register - Retirements layout, type: userTask, lane: FIXED_ASSET_ADMIN, page: 58, notes: Optional layout showing assets retired during the given period with retirement date and amounts at time of retirement., next: [E01]}
+      - {id: E01, name: Report ready for use, type: endEvent, lane: FIXED_ASSET_ADMIN, page: 58}
+- id: FEM-TAX
+  name: Tax
+  chapter: 5
+  page: 61
+  processes:
+  - id: FEM-TAX-01
+    name: Reporting
+    page: 61
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guide lists several predefined reports (Tax Register, Financial Tax Register, etc.) but does not provide a unique procedure for each; instead it provides one common five-step process to run any of them from Scheduled Processes. The section also describes the system's internal data preparation via the Tax Reporting Ledger and various reporting features like flexible levels and date ranges which are consumed by the report generation rather than configured as separate steps."
+    steps:
+      - {id: S00, name: "Start: Reporting", type: startEvent, lane: TAX_ADMIN, page: 65, next: [S01]}
+      - {id: S01, name: Navigate to Scheduled Processes, type: userTask, lane: TAX_ADMIN, page: 65, next: [S02]}
+      - {id: S02, name: Select the report to run, type: userTask, lane: TAX_ADMIN, page: 65, notes: "Choose from predefined reports such as Tax Register, Financial Tax Register, Tax Reconciliation Report, Tax Reconciliation by Taxable Account Report, Tax Audit Trail Report, Interim Tax Register, Tax Allocations Listing Report, Tax Allocation Exception Report, Tax Box Return Preparation Report, or Sales Tax Report", next: [S03]}
+      - {id: S03, name: Enter report parameters, type: userTask, lane: TAX_ADMIN, page: 65, notes: "Parameters vary by report; common options include Reporting Level (Ledger, Legal Entity, Tax Registration Number), Reporting Context, Tax Point Date, Currency, and Accounting Status. Some reports also use Print Sequence Number or specific filters like State and Exemption Status", next: [S04]}
+      - {id: S04, name: Select process options and schedule, type: userTask, lane: TAX_ADMIN, page: 65, next: [S05]}
+      - {id: S05, name: Submit the job, type: userTask, lane: TAX_ADMIN, page: 65, next: [S06]}
+      - {id: S06, name: System extracts and prepares tax data, type: serviceTask, lane: SYS_FIN, page: 66, app_service: Tax Reporting Ledger, notes: "The Tax Reporting Ledger extracts transaction details from Oracle Fusion Receivables, Payables, and the tax repository to create XML data files and data models for presentation", next: [E01]}
+      - {id: E01, name: Report generated via Oracle Analytics Publisher, type: endEvent, lane: SYS_FIN, page: 70}
+  - id: FEM-TAX-02
+    name: FAQs for Tax Reporting
+    page: 92
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+  - id: FEM-TAX-03
+    name: Tax Box Allocations
+    page: 92
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guide specifies that the Tax Allocation Process must only be run after the Tax Reporting Selection Process has been executed for the period."
+    steps:
+      - {id: S00, name: "Start: Tax Box Allocations", type: startEvent, lane: TAX_ADMIN, page: 97, next: [S01]}
+      - {id: S01, name: Run the Tax Reporting Selection Process, type: userTask, lane: TAX_ADMIN, page: 97, next: [S02]}
+      - {id: S02, name: Run the Tax Allocation Process, type: userTask, lane: TAX_ADMIN, page: 97, next: [S03]}
+      - {id: S03, name: Run the Tax Allocation Exceptions Report and verify errors, type: userTask, lane: TAX_ADMIN, page: 97, notes: "If there are errors or incorrectly allocated tax box numbers, run the Tax Allocation Process again with the Reallocate parameter set to Yes.", next: [S04]}
+      - {id: S04, name: Run the Tax Allocations Listing Report and verify assignments, type: userTask, lane: TAX_ADMIN, page: 97, next: [S05]}
+      - {id: S05, name: Run the Tax Final Reporting Process, type: userTask, lane: TAX_ADMIN, page: 97, next: [S06]}
+      - {id: S06, name: "Run the Tax Box Return Preparation Report (Optional)", type: userTask, lane: TAX_ADMIN, page: 97, next: [E01]}
+      - {id: E01, name: Tax Box Allocation process complete, type: endEvent, lane: TAX_ADMIN, page: 97}
+  - id: FEM-TAX-04
+    name: FAQs for Tax Box Allocations
+    page: 98
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+- id: FEM-COS
+  name: Country Specific
+  chapter: 6
+  page: 99
+  processes:
+  - id: FEM-COS-01
+    name: Reporting
+    page: 99
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section 'European Union' starting on page 113 is excluded per instructions. The process modeled follows the steps in 'How Tax Reporting is Processed' (pages 106-107) and the specific turnover reporting flow for Italy/Spain."
+    steps:
+      - {id: S01, name: Start tax reporting process, type: startEvent, lane: TAX_ADMIN, page: 99, next: [S02]}
+      - {id: S02, name: Select tax transactions, type: userTask, lane: TAX_ADMIN, page: 107, notes: "Run Tax Reporting Selection Process. Parameters: Reporting Level (ledger, legal entity, or tax registration number), Source (input/output tax). Only accounted transactions can be marked.", next: [S03]}
+      - {id: S03, name: Generate preliminary reports, type: userTask, lane: TAX_ADMIN, page: 107, notes: Run tax reports for an open period. Use these to verify and correct data before final submission., next: [S04]}
+      - {id: S04, name: Submit Tax Final Reporting Process, type: userTask, lane: TAX_ADMIN, page: 108, notes: Mark all tax transactions as finally reported. This closes the tax reporting period and prevents double reporting., next: [S05]}
+      - {id: S05, name: Generate final reports, type: userTask, lane: TAX_ADMIN, page: 108, next: [S06]}
+      - {id: S06, name: Print final reports, type: userTask, lane: TAX_ADMIN, page: 108, notes: "Can be printed multiple times. Search by reporting identifier, tax calendar period, or report name.", next: [E01]}
+      - {id: E01, name: End of tax reporting process, type: endEvent, lane: TAX_ADMIN, page: 108}
+  - id: FEM-COS-02
+    name: European Union
+    page: 113
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section contains four distinct, independent processes: Sales Listing Report for European Union (setup and run), Printing Commercial Documents for EMEA (setup and print), Generating the Standard Audit File for Tax (SAF-T) Extract (setup and run), and Tax Point Date Adjustment (setup and process). Per rule 6, these are modeled as a single start event followed by an exclusive gateway with one branch per independent task."
+    steps:
+      - {id: S01, name: Start European Union tax processes, type: startEvent, lane: FIN_APP_ADMIN, page: 113, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 113, next: [{to: S03, label: Sales Listing Report}, {to: S04, label: Print Commercial Documents}, {to: S05, label: Generate SAF-T Extract}, {to: S06, label: Tax Point Date Adjustment}]}
+      - {id: S03, name: Setup and run Sales Listing Report, type: userTask, lane: FIN_APP_ADMIN, page: 113, notes: "Includes setting up Legal Reporting Unit Tax Profile (TRN), Tax Reporting Types/Codes, and running the report with required parameters.", next: [E01]}
+      - {id: S04, name: Setup and print Commercial Documents, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: "Includes security privilege assignment, tax reporting type/code setup, transaction type layout mapping, and running the Print Commercial Documents for EMEA process.", next: [E02]}
+      - {id: S05, name: Setup and run SAF-T Extract, type: userTask, lane: FIN_APP_ADMIN, page: 119, notes: "Includes security privilege assignment, TRN setup for legal entities/third parties, GL account hierarchy classification, tax reporting type/code mapping, and running the Generate SAF-T Data Extract process.", next: [E03]}
+      - {id: S06, name: Setup and run Tax Point Date Adjustment, type: userTask, lane: FIN_APP_ADMIN, page: 125, notes: "Includes security privilege assignment, tax reporting type code setup (ORA-prefixed), document fiscal classification mapping, and running the Process Tax Point Date Adjustments process via manual entry or bulk import.", next: [E04]}
+      - {id: E01, name: Sales Listing Report ready, type: endEvent, lane: FIN_APP_ADMIN, page: 125}
+      - {id: E02, name: Commercial Documents printed, type: endEvent, lane: FIN_APP_ADMIN, page: 117}
+      - {id: E03, name: SAF-T Extract generated, type: endEvent, lane: FIN_APP_ADMIN, page: 122}
+      - {id: E04, name: Tax Point Date Adjustment complete, type: endEvent, lane: FIN_APP_ADMIN, page: 132}
+  - id: FEM-COS-03
+    name: France
+    page: 127
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The process is split into three distinct paths based on the 'Extract Type' parameter: Payables Invoice, Life Cycle Refused, and Life Cycle Collected. Each path has specific eligibility rules (e.g., tax point basis must be Payment for Collected; a Refused hold is required for Refused). The system automatically updates the Extract Status GDF to Submitted upon success."
+    steps:
+      - {id: S01, name: Start extraction process, type: startEvent, lane: SYS_PAY, page: 133, next: [S02]}
+      - {id: S02, name: Select Extract Type parameter, type: userTask, lane: SYS_PAY, page: 156, notes: "Options: Extract Payables invoices; Extract life cycle status Refused; Extract life cycle status Collected.", next: [{to: S03, label: Extract Payables invoices}, {to: S04, label: Extract life cycle status Refused}, {to: S05, label: Extract life cycle status Collected}]}
+      - {id: S03, name: Validate Payables Invoice eligibility, type: serviceTask, lane: SYS_PAY, page: 156, app_service: Payables Extraction Engine, notes: "Requires: Self-billing GDF = Yes OR source ERS; must be accounted; must have VAT tax line.", next: [S06]}
+      - {id: S04, name: Validate Refused eligibility, type: serviceTask, lane: SYS_PAY, page: 156, app_service: Payables Extraction Engine, notes: "Extracts invoices with a non-released 'Refused' user-defined hold.", next: [S07]}
+      - {id: S05, name: Validate Collected eligibility, type: serviceTask, lane: SYS_PAY, page: 156, app_service: Payables Extraction Engine, notes: "Extracts receipt applications with tax point basis = Payment.", next: [S08]}
+      - {id: S06, name: Generate Payables Invoice extract, type: serviceTask, lane: SYS_PAY, page: 148, app_service: Payables Extraction Engine, notes: "Triggers child process to generate XML; CMK transforms to UBL 2.1 and sends to PDP.", next: [S09]}
+      - {id: S07, name: Generate Refused extract, type: serviceTask, lane: SYS_PAY, page: 148, app_service: Payables Extraction Engine, notes: "Triggers child process; output is a XML file.", next: [S09]}
+      - {id: S08, name: Generate Collected extract, type: serviceTask, lane: SYS_PAY, page: 148, app_service: Payables Extraction Engine, notes: "Triggers child process; output is in CDAR format.", next: [S09]}
+      - {id: S09, name: Update Extract Status to Submitted, type: serviceTask, lane: SYS_PAY, page: 148, app_service: Payables Extraction Engine, notes: Automatically updates the GDF status upon successful completion., next: [E01]}
+      - {id: E01, name: "Success: Extract generated and status updated", type: endEvent, lane: SYS_PAY, page: 148}
+  - id: FEM-COS-04
+    name: Germany
+    page: 154
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The setup section includes seven steps covering payment reason codes, default country, supplier/customer types, master data assignments, GDF configuration, installment payment reasons, and core structure verification."
+    steps:
+      - {id: S00, name: "Start: Germany", type: startEvent, lane: FIN_APP_ADMIN, page: 156, next: [S01]}
+      - {id: S01, name: Define payment reason codes, type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "Create payment reason codes for incoming/outgoing payments reported on the Z4 Report in Setup and Maintenance > Manage Payment Codes.", next: [S02]}
+      - {id: S02, name: Set default country for Z5A report, type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "In Setup and Maintenance > Manage Receivables System Options, set the default country to Germany for each relevant business unit.", next: [S03]}
+      - {id: S03, name: Set up supplier and customer types, type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "Define Internal supplier type in Manage Supplier Type Lookup; assign Internal as the account type for intercompany customers.", next: [S04]}
+      - {id: S04, name: Assign types on master data, type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "Use supplier type Internal and account type Internal for intercompany reporting; all others are reported as external.", next: [S05]}
+      - {id: S05, name: "Configure global descriptive flexfields (GDFs)", type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "Payables: ensure invoice header includes Record Type in Additional Information tab. Receivables: set both Record Type and Reason at the transaction header.", next: [S06]}
+      - {id: S06, name: Set up installment payment reason, type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "In Payables, use Manage Installments to assign the payment reason at installment level.", next: [S07]}
+      - {id: S07, name: Set up other required entities, type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "Ensure all core structures (data security, geographies, enterprise structure, suppliers, customers, procurement functions, receipt classes, document sequences) are configured.", next: [E01]}
+      - {id: E01, name: Setup complete for Germany tax reporting, type: endEvent, lane: FIN_APP_ADMIN, page: 156}
+  - id: FEM-COS-05
+    name: Israel
+    page: 162
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section contains multiple independent setup and operational procedures: Supplier Descriptive Flexfield configuration, Withholding Tax Registration setup (including tax rates, reporting types, and legal entity assignment), SHAAM file generation/import, and Open Format file generation with its required lookups. The guide groups these into three paths from a single start point. Drafted from truncated source text."
+    steps:
+      - {id: S01, name: Start Israel tax setup, type: startEvent, lane: FIN_APP_ADMIN, page: 162, next: [S02]}
+      - {id: S02, name: "Which setup task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 163, next: [{to: S03, label: Supplier DFF}, {to: S04, label: Withholding Tax Registration}, {to: S05, label: SHAAM Files}, {to: S06, label: Open Format}]}
+      - {id: S03, name: Configure Supplier Descriptive Flexfield, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "Create global segment for Z5A classification; set POZ_SUPPLIERS and DEFINE JE_ENABLE_FEATURE lookup with attribute code (e.g. ATTRIBUTE16).", next: [E01]}
+      - {id: S04, name: Setup Withholding Tax Registration, type: userTask, lane: FIN_APP_ADMIN, page: 166, notes: "Assign tax reporting codes to rates; create JEIL_SHAAM_REPORT_LEVEL type and assign to legal entity with eligible code (JE_SUPPLIER/SITE).", next: [E02]}
+      - {id: S05, name: Generate or Import SHAAM Files, type: userTask, lane: FIN_APP_ADMIN, page: 164, notes: "Either run 'Create SHAAM Supplier File' with required parameters (Legal Entity, From Date, Regimes) or import the zipped DAT files via 'Process Received SHAAM Certificates'.", next: [E03]}
+      - {id: S06, name: Setup and run Open Format generation, type: userTask, lane: FIN_APP_ADMIN, page: 187, notes: "Define GL exclusion lookups (ORA_JEIL_GL_CATEGORIES), INI data lookups, and run 'Generate VAT Report for Israel' with required parameters.", next: [E04]}
+      - {id: E01, name: Supplier DFF setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 162}
+      - {id: E02, name: Withholding Tax registration setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 167}
+      - {id: E03, name: SHAAM file process complete, type: endEvent, lane: FIN_APP_ADMIN, page: 168}
+      - {id: E04, name: Open Format setup and run complete, type: endEvent, lane: FIN_APP_ADMIN, page: 193}
+  - id: FEM-COS-06
+    name: Italy
+    page: 237
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section contains multiple independent setup and operational procedures: VAT reporting, withholding tax regime creation, E-Filing extract configuration, and transaction entry. These are modeled as parallel branches from a single start event. Drafted from truncated source text."
+    steps:
+      - {id: S01, name: Start Italy Tax Reporting Setup, type: startEvent, lane: FIN_APP_ADMIN, page: 237, next: [{to: S02, label: VAT Reports}, {to: S15, label: Withholding Tax Setup}, {to: S34, label: E-Filing Extract Setup}]}
+      - {id: S02, name: Configure VAT Reports, type: userTask, lane: FIN_APP_ADMIN, page: 237, notes: "Includes Declarable Input/Output, Payable Sales for Self, Purchase, Receivables Sales, and Liquidation reports.", next: [E01]}
+      - {id: S15, name: Create Withholding Tax Regime, type: userTask, lane: FIN_APP_ADMIN, page: 258, next: [S16]}
+      - {id: S16, name: Set up Withholding Tax and Social Security Taxes, type: userTask, lane: FIN_APP_ADMIN, page: 258, notes: "Includes creating tax rules with ORA_IT SOCIAL SECURITY reporting type (N for withholding, Y for social security).", next: [S17]}
+      - {id: S17, name: Create Tax Applicability Rules, type: userTask, lane: FIN_APP_ADMIN, page: 260, notes: Creates two rules using a new user-defined fiscal classification code as the determining factor., next: [S18]}
+      - {id: S18, name: Configure Withholding Tax Options, type: userTask, lane: FIN_APP_ADMIN, page: 261, notes: Sets tax calculation point to Payment for both standard and prepayment event classes., next: [E02]}
+      - {id: S34, name: Setup E-Filing Extract, type: userTask, lane: FIN_APP_ADMIN, page: 270, next: [S35]}
+      - {id: S35, name: Define Fiscal Classification Codes, type: userTask, lane: FIN_APP_ADMIN, page: 273, notes: Creates child nodes under ORA_IT_DOCUMENT_TYPE for codes TD16 through TD27., next: [S36]}
+      - {id: S36, name: Enter Payables Invoices for E-Filing, type: userTask, lane: AP_SPEC, page: 274, notes: "Requires a valid Document Fiscal Classification code and GDF fields (Service Code, Mode, Payment Method, Country).", next: [S37]}
+      - {id: S37, name: Run Selection and Reporting Processes, type: userTask, lane: AP_SPEC, page: 266, notes: "Runs Turnover Reporting Selection in Preliminary then Final mode; runs the specific VAT or Sales/Purchase listing report.", next: [S38]}
+      - {id: S38, name: Generate E-Filing XML File, type: serviceTask, lane: SYS_PAY, page: 270, app_service: E-Filing Extract Generation, next: [E03]}
+      - {id: E01, name: VAT Setup Complete, type: endEvent, lane: FIN_APP_ADMIN, page: 237}
+      - {id: E02, name: Withholding Tax Setup Complete, type: endEvent, lane: FIN_APP_ADMIN, page: 261}
+      - {id: E03, name: E-Filing Extract Ready, type: endEvent, lane: SYS_PAY, page: 270}
+  - id: FEM-COS-07
+    name: Norway
+    page: 284
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section contains two distinct procedures: one for linking a credit memo to an invoice (Italy report context) and another for preparing the Chart of Accounts and Hierarchy for Norway SAF-T 1.3 compliance. The Italy procedure is modeled as a sequential flow; the Norway actions are presented as independent tasks with no stated order, so they branch from the start."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: AP_SPEC, page: 284, next: [S02, S03]}
+      - {id: S02, name: Link credit memo to invoice, type: userTask, lane: AP_SPEC, page: 284, notes: "Create a new invoice in Oracle Fusion Payables; select 'European Purchase Listing of Services for Italy' from the Regional Information list on the Additional Information tab; enter Service Code, Service Mode, Reporting Payment Method, and Reporting Payment Country; enter Credit Memo details; link to the applicable unmatched invoice", next: [E01]}
+      - {id: S03, name: "Which Norway action?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 285, next: [{to: S04, label: Adjust Chart of Accounts and Hierarchy}, {to: S05, label: Verify control account marking}]}
+      - {id: S04, name: Adjust CoA and Hierarchy for SAF-T 1.3, type: userTask, lane: FIN_APP_ADMIN, page: 285, notes: "Update the Chart of Accounts and current Hierarchy to use grouping category and category accounts; if using standard account structure for hierarchy, change it to the new structure as standard is not accepted for Release 1.3", next: [E02]}
+      - {id: S05, name: Verify control account marking, type: userTask, lane: FIN_APP_ADMIN, page: 285, notes: "Ensure all Natural Accounts (and combinations) used for customer or supplier balances are marked as control accounts before they are involved in any transaction", next: [E03]}
+      - {id: E01, name: Credit memo linked, type: endEvent, lane: AP_SPEC, page: 284}
+      - {id: E02, name: CoA and Hierarchy adjusted, type: endEvent, lane: FIN_APP_ADMIN, page: 285}
+      - {id: E03, name: Control accounts verified, type: endEvent, lane: FIN_APP_ADMIN, page: 285}
+  - id: FEM-COS-08
+    name: Poland
+    page: 285
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The topic is long (28 pages); the extract is dominated by the tax point date adjustment procedures for Receivables and Payables, which this flow models, not every Poland-specific report."
+    steps:
+      - {id: S01, name: A tax point date on a Receivables or Payables transaction must be adjusted for Poland, type: startEvent, lane: TAX_ADMIN, page: 285, next: [S02]}
+      - {id: S02, name: "On the Security Console edit the Tax Manager Custom job role and add the function security privilege Run Tax Point Date Adjustment Process, then save", type: userTask, lane: TAX_ADMIN, page: 286, next: [S03]}
+      - {id: S03, name: "Receivables transaction or Payables invoice?", type: exclusiveGateway, lane: TAX_ADMIN, page: 287, next: [{to: S04, label: Receivables transaction}, {to: S06, label: Payables invoice}]}
+      - {id: S04, name: "In Receivables Billing open Manage Transactions, search for the transaction, click Edit and Show More, and on the Miscellaneous tab enter a valid Adjusted Tax Point Date (or do so on the invoice line's Additional Information)", type: userTask, lane: TAX_ADMIN, page: 287, next: [S05]}
+      - {id: S05, name: Save the changes, type: userTask, lane: TAX_ADMIN, page: 288, next: [S08]}
+      - {id: S06, name: "In Payables Invoices open Manage Invoices, search for the invoice, choose Edit from the Actions menu and Show More, and on the Miscellaneous tab enter the adjusted tax point date", type: userTask, lane: TAX_ADMIN, page: 289, next: [S07]}
+      - {id: S07, name: Save the changes, type: userTask, lane: TAX_ADMIN, page: 290, next: [S08]}
+      - {id: S08, name: Submit the Process Tax Point Date Adjustments process so the adjusted dates are applied to the tax lines, type: userTask, lane: TAX_ADMIN, page: 291, next: [S09]}
+      - {id: S09, name: Recalculate the tax by the adjusted tax point date, type: serviceTask, lane: SYS_FIN, page: 291, next: [E01]}
+      - {id: E01, name: Tax point date adjusted, type: endEvent, lane: TAX_ADMIN, page: 292}
+  - id: FEM-COS-09
+    name: Portugal
+    page: 313
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section contains a large reference table mapping QR code fields to source information; this is not modeled as a process but is noted here."
+    steps:
+      - {id: S00, name: "Start: Portugal", type: startEvent, lane: FIN_APP_ADMIN, page: 313, next: [S01]}
+      - {id: S01, name: Enable split payment feature and create VAT-specific payment method/pay group, type: userTask, lane: FIN_APP_ADMIN, page: 313, next: [S02]}
+      - {id: S02, name: Create VAT installments with split payment method and pay group, type: userTask, lane: AP_SPEC, page: 313, notes: "Two installments: one for the VAT lines total amount, another for the invoice total balance. Set payment method to VAT Split Payment Method.", next: [S03]}
+      - {id: S03, name: Mark VAT split installments as Pay Alone, type: userTask, lane: AP_SPEC, page: 313, notes: "Enables handling of the VAT split bank account; allows credit memo offset against standard invoice when both use the same payment method.", next: [S04]}
+      - {id: S04, name: Set later due date on VAT installment to avoid automatic prepayment adjustment, type: userTask, lane: AP_SPEC, page: 313, notes: Prevents the system from automatically adjusting a prepayment against the line or VAT installment., next: [S05]}
+      - {id: S05, name: Add lookup code PT_21B_OI_QR_CODE to JE_ENABLE_FEATURE, type: userTask, lane: FIN_APP_ADMIN, page: 314, next: [S06]}
+      - {id: S06, name: Enable Regional Localization for Portugal in Feature Opt In, type: userTask, lane: FIN_APP_ADMIN, page: 314, next: [S07]}
+      - {id: S07, name: Set Enable ATCUD Numbering for Portugal to Yes in Localization System Options, type: userTask, lane: FIN_APP_ADMIN, page: 315, next: [S08]}
+      - {id: S08, name: Add lookup code PTATCUD_22A_OI_ENABLEATCUDGEN to JE_ENABLE_FEATURE, type: userTask, lane: FIN_APP_ADMIN, page: 315, notes: Enabling this validates ATCUD setups before Receivables transaction completion., next: [S09]}
+      - {id: S09, name: Upload Create Document Numbering spreadsheet for Portugal, type: userTask, lane: FIN_APP_ADMIN, page: 316, notes: "Requires Sequence Name, Prefix (validation code), Separator (-), Start Date, and End Date.", next: [S10]}
+      - {id: S10, name: Add ORA_PORTUGAL to ORA_AR_TRX_PRINT_REGIONS in Manage Receivables Lookups, type: userTask, lane: FIN_APP_ADMIN, page: 317, next: [E01]}
+      - {id: E01, name: "Setup complete: QR code and ATCUD enabled for Portugal", type: endEvent, lane: FIN_APP_ADMIN, page: 317}
+  - id: FEM-COS-10
+    name: Spain
+    page: 322
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guidance for Modelo reports is modeled as a parallel path from S02, ensuring all reporting flows are reachable from the start event. The OTC validation rules are noted as a prerequisite for upload."
+    steps:
+      - {id: S00, name: "Start: Spain", type: startEvent, lane: FIN_APP_ADMIN, page: 322, next: [S01]}
+      - {id: S01, name: Validate ATCUD prefix before upload, type: userTask, lane: FIN_APP_ADMIN, page: 322, notes: "Validation criteria: at least 8 characters; uppercase letters and digits only (no vowels or 0/1); unique per sequence; immutable once linked. No validation for already billed transactions with Imported status.", next: [S02]}
+      - {id: S02, name: "Which reporting path to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 325, next: [{to: S03, label: Online VAT Reporting}, {to: S06, label: Modelo Reports}, {to: S14, label: Annual Online Investment Goods}, {to: S25, label: Retroactive Reporting}]}
+      - {id: S03, name: Setup withholding keys and subkeys, type: userTask, lane: FIN_APP_ADMIN, page: 329, notes: "Create Tax Reporting Type JEES_WHT_KEY_SUBKEY; add codes G01 (and others like A01, G03); associate with Withholding Tax Rates.", next: [S04]}
+      - {id: S04, name: Submit Online VAT reporting, type: userTask, lane: FIN_APP_ADMIN, page: 339, notes: "Run process with Communication Type 'Addition'; select Register Type (Issued/Received/Intra-EU); selection mode Review or Report.", next: [S05]}
+      - {id: S05, name: System processes submission, type: serviceTask, lane: SYS_FIN, page: 340, app_service: Online VAT Submission, notes: "Updates transaction status to submitted; creates payment messages for deferred tax transactions.", next: [E01]}
+      - {id: S06, name: Run Modelo reports in order, type: userTask, lane: FIN_APP_ADMIN, page: 335, notes: "1. Turnover Reporting Selection (preliminary); 2. Modelo Verification Report; 3. Modelo Electronic File Generation; 4. Turnover Reporting Selection (final).", next: [E02]}
+      - {id: S14, name: Setup asset categories and exceptions, type: userTask, lane: FIN_APP_ADMIN, page: 341, notes: "Set Investment Goods Reporting to 10 Years/5 Years on Manage Asset Categories; update exception values in Update Descriptive Details.", next: [S15]}
+      - {id: S15, name: Submit Annual Online Investment Goods, type: userTask, lane: FIN_APP_ADMIN, page: 342, notes: "Run process with a valid Tax Registration Number and date range; eligible assets must be 5/10 year reporting type.", next: [E03]}
+      - {id: S25, name: Configure retroactive lookups and GDFs, type: userTask, lane: FIN_APP_ADMIN, page: 343, notes: "Use ORA_JEES_SID_RETROACTIVE_DATES; set predefined Modelo GDF contexts (e.g., JE_ES_MODELO347).", next: [S26]}
+      - {id: S26, name: Run retroactive reporting process, type: userTask, lane: FIN_APP_ADMIN, page: 345, notes: "Set Retroactive parameter to Yes; use Communication Type Addition for first run, Modification thereafter.", next: [E04]}
+      - {id: E01, name: Online VAT Submitted, type: endEvent, lane: SYS_FIN, page: 340}
+      - {id: E02, name: Modelo Files Generated, type: endEvent, lane: FIN_APP_ADMIN, page: 335}
+      - {id: E03, name: Investment Goods Submitted, type: endEvent, lane: FIN_APP_ADMIN, page: 342}
+      - {id: E04, name: Retroactive Reports Created, type: endEvent, lane: FIN_APP_ADMIN, page: 345}
+  - id: FEM-COS-11
+    name: Turkey
+    page: 347
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The guide specifies that the Process Exchange Rate Difference job must be run before running this report."
+    steps:
+      - {id: S00, name: "Start: Turkey", type: startEvent, lane: TAX_ADMIN, page: 348, next: [S01]}
+      - {id: S01, name: Select subledger application, type: userTask, lane: TAX_ADMIN, page: 348, notes: "Options: Accounts Receivables (default) or Accounts Payables.", next: [S02]}
+      - {id: S02, name: Select business unit, type: userTask, lane: TAX_ADMIN, page: 348, notes: "Defaults to the user's last used business unit.", next: [S03]}
+      - {id: S03, name: Select period, type: userTask, lane: TAX_ADMIN, page: 348, notes: "Defaults to the earliest unprocessed open subledger period (or GL if not enabled).", next: [S04]}
+      - {id: S04, name: Select Unprocessed Only option, type: userTask, lane: TAX_ADMIN, page: 348, notes: "Yes: only lines processed in preview mode; No: all records.", next: [S05]}
+      - {id: S05, name: Select report layout, type: userTask, lane: TAX_ADMIN, page: 348, notes: "Options: Detail (header and line level) or Summary (header only).", next: [S06]}
+      - {id: S06, name: Run report from Scheduled Processes, type: userTask, lane: TAX_ADMIN, page: 349, next: [E01]}
+      - {id: E01, name: Report generated, type: endEvent, lane: TAX_ADMIN, page: 349}
+  - id: FEM-COS-12
+    name: United Kingdom
+    page: 349
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The process is divided into two main paths: setup (configuration) and reporting (execution). The setup path includes five distinct configuration tasks described in the guide, while the reporting path branches based on whether a CSV file is needed for HMRC submission. Prerequisites like Geography and Enterprise Structure are assumed complete per the guide."
+    steps:
+      - {id: S01, name: Start setup or run report, type: startEvent, lane: AR_SPEC, page: 349, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: AR_SPEC, page: 349, next: [{to: S03, label: Setup}, {to: S12, label: Run Report}]}
+      - {id: S03, name: Register Legal Reporting Unit tax profile as Self Assessment, type: userTask, lane: AR_SPEC, page: 352, notes: "Navigate to Manage Party Tax Profiles; select the LRU corresponding to the Receivables legal entity; set 'Set as self-assessment (reverse charge)' on the Edit Tax Registration page.", next: [S04]}
+      - {id: S04, name: Register Customer Party Tax Profiles, type: userTask, lane: AR_SPEC, page: 352, notes: "Verify registration number and 'Registered' status on the third-party site tax profile.", next: [S05]}
+      - {id: S05, name: "Configure GB VAT tax at 20% rate", type: userTask, lane: AR_SPEC, page: 352, notes: "Edit the GB VAT value in Manage Taxes to set the mandatory 20% rate.", next: [S06]}
+      - {id: S06, name: Assign Tax Reporting Codes to the Reverse Charges type, type: userTask, lane: AR_SPEC, page: 353, notes: "Enable 'Tax status reporting type use' and assign the Reverse Charges for UK tax reporting code.", next: [S07]}
+      - {id: S07, name: Attach Reporting Type Code to GB_UK_MTIC_ZERO_RATE status, type: userTask, lane: AR_SPEC, page: 353, notes: Edit the Tax Status Code and attach the reporting type code for identification., next: [S08]}
+      - {id: S08, name: Configure Determining Factor Sets and Condition Sets, type: userTask, lane: AR_SPEC, page: 353, notes: "Set GBMTIC NEW ZERO NO INV with UK location/product category checks; also configure the corresponding Tax Condition Set.", next: [S09]}
+      - {id: S09, name: Create and link Tax Status Rules, type: userTask, lane: AR_SPEC, page: 354, notes: Set up rule GBMTIC ZERO RATE NEW AR and a second rule GB VAT STATUS with their respective condition sets., next: [E02]}
+      - {id: E02, name: Setup complete, type: endEvent, lane: AR_SPEC, page: 354}
+      - {id: S12, name: Schedule the Reverse Charge Sales Listing Report for UK, type: userTask, lane: AR_SPEC, page: 356, notes: "Use mandatory parameters: Legal Entity, Tax Registration Number, Tax Reporting Type, and Tax Reporting Code. Optionally add a calendar year date range.", next: [S13]}
+      - {id: S13, name: "Need CSV for HMRC?", type: exclusiveGateway, lane: AR_SPEC, page: 356, next: [{to: S14, label: "Yes"}, {to: E03, label: "No"}]}
+      - {id: S14, name: Generate and save CSV output, type: userTask, lane: AR_SPEC, page: 356, notes: "Use Advanced > Output tab; select U.K. Reverse Charge Sales List Report CSV Layout with Format as Text.", next: [E04]}
+      - {id: E03, name: "Report submitted (standard)", type: endEvent, lane: AR_SPEC, page: 356}
+      - {id: E04, name: CSV file saved for HMRC, type: endEvent, lane: AR_SPEC, page: 356}
+  - id: FEM-COS-13
+    name: Russia
+    page: 359
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section contains multiple independent processes (Customer Balance Reconciliation, Receivables and Payables Audit Report, VAT Reporting, Tax Agent Invoice, and VAT on Export). Per the rules for independent tasks with no stated order, these are modeled as branches from a 'Which task?' gateway. The report generation steps for each process use the specific layout options mentioned in the guide."
+    steps:
+      - {id: S01, name: Select which Russia reporting task to perform, type: startEvent, lane: FIN_APP_ADMIN, page: 359, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 359, next: [{to: S03, label: Customer Balance Reconciliation}, {to: S04, label: Receivables and Payables Audit Report}, {to: S05, label: VAT Reporting}, {to: S06, label: Tax Agent Invoice}, {to: S07, label: VAT on Export}]}
+      - {id: S03, name: Run Customer Balance Reconciliation Report, type: userTask, lane: FIN_APP_ADMIN, page: 359, notes: "Optionally set Tax Point Date range (e.g. Jan 1 - Dec 31). Use advanced options for CSV layout if required.", next: [E01]}
+      - {id: S04, name: Run Receivables and Payables Audit Report, type: userTask, lane: FIN_APP_ADMIN, page: 360, notes: "Can be submitted through Enterprise Scheduling Services (ESS).", next: [E02]}
+      - {id: S05, name: Run VAT Reporting for Russia process, type: userTask, lane: FIN_APP_ADMIN, page: 367, notes: "Requires prior runs of Select Transactions and Tax Box Allocation; generates XML files.", next: [E03]}
+      - {id: S06, name: Create tax agent invoices via ADFdi, type: userTask, lane: FIN_APP_ADMIN, page: 367, notes: Use Tax Agent Invoice ADFdi spreadsheet to mark and upload payments., next: [E04]}
+      - {id: S07, name: Submit VAT on Export for Russia report, type: userTask, lane: FIN_APP_ADMIN, page: 369, notes: Run via Scheduled Processes with mandatory Business Unit and As of Date., next: [E05]}
+      - {id: E01, name: "End: Customer Balance Reconciliation", type: endEvent, lane: FIN_APP_ADMIN, page: 359}
+      - {id: E02, name: "End: Receivables and Payables Audit Report", type: endEvent, lane: FIN_APP_ADMIN, page: 360}
+      - {id: E03, name: "End: VAT Reporting", type: endEvent, lane: FIN_APP_ADMIN, page: 367}
+      - {id: E04, name: "End: Tax Agent Invoice", type: endEvent, lane: FIN_APP_ADMIN, page: 367}
+      - {id: E05, name: "End: VAT on Export", type: endEvent, lane: FIN_APP_ADMIN, page: 369}
+- id: FEM-AIT
+  name: Additional Important Topics
+  chapter: 7
+  page: 371
+  processes:
+  - id: FEM-AIT-01
+    name: Help Portal Topics
+    page: 371
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "The section contains multiple independent report procedures; each is modeled as a branch from a 'Which report?' gateway."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SYS_FIN, page: 371, next: [S02]}
+      - {id: S02, name: "Which report?", type: exclusiveGateway, lane: SYS_FIN, page: 371, next: [{to: S03, label: Trading Partner Declaration for Italy}, {to: S04, label: Customer Balance Reconciliation report for Russia}, {to: S05, label: Asset Acceptance Order report for Russia}, {to: S06, label: Asset Accounting Card report for Russia}, {to: S07, label: Accounting Card for Group of Fixed Assets report for Russia}, {to: S08, label: Act on Fixed Asset Retirement report for Russia}, {to: S09, label: Act on Fixed Asset Mass Retirement report for Russia}]}
+      - {id: S03, name: Submit Trading Partner Declaration, type: userTask, lane: SYS_FIN, page: 372, notes: "Select one of three declaration types: Customers and Suppliers Lists (Annual), The Republic of San Marino Purchases (Monthly), or Black List Countries Transactions List (Monthly).", next: [S10]}
+      - {id: S04, name: Run Customer Balance Reconciliation report for Russia, type: userTask, lane: SYS_FIN, page: 375, notes: "Set parameters: Legal Entity, Business Unit, To and From Period, Customer Name, Currency, Rate Type, Group by Contract.", next: [E01]}
+      - {id: S05, name: Run Asset Acceptance Order report for Russia, type: userTask, lane: SYS_FIN, page: 376, notes: "Set parameters: Asset Book, Asset Number, Inventory Number, Legal Entity, Legal Reporting Unit, Internal Bank Account, Report Mode (Receive/Deliver), and applicable fields like Supplier or Customer.", next: [E02]}
+      - {id: S06, name: Run Asset Accounting Card report for Russia, type: userTask, lane: SYS_FIN, page: 379, notes: "Set parameters: Asset Book, To and From Asset Number, Legal Entity, Legal Reporting Unit, Internal Bank Account.", next: [E03]}
+      - {id: S07, name: Run Accounting Card for Group of Fixed Assets report for Russia, type: userTask, lane: SYS_FIN, page: 380, notes: "Set parameters: Asset Book, Inventory Number, Group By (Parent Asset, Mass Addition Batch Reference Number, or Asset Properties), Document Number, Document Date, Legal Entity, Legal Reporting Unit.", next: [E04]}
+      - {id: S08, name: Run Act on Fixed Asset Retirement report for Russia, type: userTask, lane: SYS_FIN, page: 381, notes: "Set parameters: Asset Book, Asset Number, Asset Type (Vehicle or Other), Inventory Number, Retirement Reference Number.", next: [E05]}
+      - {id: S09, name: Run Act on Fixed Asset Mass Retirement report for Russia, type: userTask, lane: SYS_FIN, page: 382, notes: "Set parameters: Asset Book, Inventory Number, Legal Entity, Legal Reporting Unit, Document Approval Date.", next: [E06]}
+      - {id: S10, name: Verify with audit report and transmit to IRA, type: userTask, lane: SYS_FIN, page: 373, notes: "Use the audit report to verify transactions; if correct, the electronic file is transmitted. Enter Transmission/Document Protocol Numbers for Substitution or Cancellation types.", next: [E07]}
+      - {id: E01, name: "End: Customer Balance Reconciliation", type: endEvent, lane: SYS_FIN, page: 375}
+      - {id: E02, name: "End: Asset Acceptance Order", type: endEvent, lane: SYS_FIN, page: 376}
+      - {id: E03, name: "End: Asset Accounting Card", type: endEvent, lane: SYS_FIN, page: 379}
+      - {id: E04, name: "End: Group of Fixed Assets Card", type: endEvent, lane: SYS_FIN, page: 380}
+      - {id: E05, name: "End: Act on Fixed Asset Retirement", type: endEvent, lane: SYS_FIN, page: 381}
+      - {id: E06, name: "End: Act on Fixed Asset Mass Retirement", type: endEvent, lane: SYS_FIN, page: 382}
+      - {id: E07, name: "End: Trading Partner Declaration", type: endEvent, lane: SYS_FIN, page: 373}

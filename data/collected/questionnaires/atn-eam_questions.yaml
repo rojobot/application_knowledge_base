@@ -1,0 +1,453 @@
+# Octave EAM meeting questionnaire (draft, written 2026-10-03). Audience: the EAM Program Director (the Octave owner).
+# Source for the notes: the business's EAM support folder and decisions recorded in ERP_SCM_Backlog.md.
+# Registered in discovery.yaml as a pipeline module (prefix ATN-EAM) on 2026-10-15; it is also used as a meeting tool.
+# note: analyst-only. [P1] marks the questions to ask first if time is short.
+# Reorganized by business process on 2026-10-04. Sections are processes (`process:` holds the code) and every
+# question ID is <process code>-Q<n>, for example C2C-PAY-Q4. `was:` holds the pre-reorganization ID;
+# questionnaires/id_map.yaml lists every old -> new pair.
+# IDs are FROZEN once a questionnaire has gone out: never renumber or reuse one. A new question needs no id;
+# the renderer gives it the next free number in its section. Retired questions: delete them; their answers
+# move to the Archive sheet and the number is not reused.
+
+prefix: ATN-EAM
+title: Octave EAM Meeting Questionnaire
+version: v1
+business_intro: Octave (formerly Hexagon EAM) will keep running work orders after the new Oracle system goes live. Oracle Inventory will serve
+  maintenance stores. These questions help us understand how Octave is used today for assets, stores, purchasing and costs, and what it exchanges
+  with finance, so we can design the connection between the two systems. Please answer in your own words; approximate numbers are fine. If a question
+  does not apply, say so.
+sections:
+- name: Scope, ownership and users
+  process: ATN-EAM-SCP
+  questions:
+  - id: ATN-EAM-SCP-Q1
+    text: Which Octave functions does the business use today (assets, work requests, work orders, preventive maintenance, inventory, purchasing, mobile,
+      reporting)? Which are available but not used?
+    catalog_note: "A catalog process documents this directly. The Help documents the functions the question lists: equipment, work requests and orders, preventive maintenance, requisitions and purchase orders. Mobile and reporting are in other books or areas. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-04, ATN-EAM-WRK-04, ATN-EAM-WRK-06, ATN-EAM-WRK-17, ATN-EAM-MAT-14, ATN-EAM-PUR-03]
+    note: '[P1] Octave''s published scope includes asset management, work orders, inventory with requisitions, quotes and purchase orders, mobile
+      and digital twin. The business''s documents show assets, work orders, preventive maintenance, requisitions, purchase orders and blanket orders.'
+    was: EAM-01
+  - id: ATN-EAM-SCP-Q2
+    text: Which organisations and departments use Octave, and roughly how many users are there in each, by role?
+    catalog_note: "A catalog process covers part of this. Organizations and users are set up through multi-organization security, user groups and users. The counts and roles in use are not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-SEC-01, ATN-EAM-SEC-04, ATN-EAM-SEC-05]
+    note: The documents show the organisations ENV and TRANSIT, including bus maintenance.
+    was: EAM-02
+  - id: ATN-EAM-SCP-Q3
+    text: Who owns Octave on the business side and who owns it technically? Which tasks does the managed support service do, and which does the
+      City do?
+    catalog_note: "No matching process in the ATN-EAM catalog. Ownership and the support model are organizational facts; the Help documents no matching process. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: Record roles only, not names. The folder describes an EAM support service.
+    was: EAM-03
+  - id: ATN-EAM-SCP-Q4
+    text: What is the contract position (term, renewal date, notice period), and does moving inventory and purchasing to Oracle change what the
+      City needs from Octave?
+    catalog_note: "No matching process in the ATN-EAM catalog. Contract terms are not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: Do not record prices in this questionnaire.
+    was: EAM-04
+  - id: ATN-EAM-SCP-Q5
+    text: Which Octave version is live, how often are updates applied, and how does the business test an update before it goes live?
+    catalog_note: "No matching process in the ATN-EAM catalog. Version and update practice are not described in the Help topics cataloged here. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: The documents mention weekly updates and 12.x release notes, and a regression test summary.
+    was: EAM-05
+  - id: ATN-EAM-SCP-Q6
+    text: What environments exist and how are they refreshed? Which one would be used to test the connection to Oracle?
+    catalog_note: "No matching process in the ATN-EAM catalog. Environments are not described in the Help topics cataloged here. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: The URL list shows development, test, pre-production and production.
+    was: EAM-06
+- name: Assets
+  process: ATN-EAM-AST
+  questions:
+  - id: ATN-EAM-AST-Q1
+    text: How many assets are in Octave, by class and by organisation? How is the asset hierarchy organised?
+    catalog_note: "A catalog process documents this directly. Defining equipment and building equipment hierarchies. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-04, ATN-EAM-AST-08]
+    note: Sizing for the link to the financial asset register (AST-FA-Q18, AST-FA-Q19).
+    was: EAM-07
+  - id: ATN-EAM-AST-Q2
+    text: How are asset numbers assigned, and by whom? Is there a number that is also used in the finance asset register?
+    catalog_note: "A catalog process covers part of this. Assets are defined with a code, and the installation parameters AUTOANUM and ASSETASS affect numbering; the finance register link is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-04]
+    note: '[P1] Oracle will calculate depreciation on applicable assets; a common key is needed. Repeats AST-FA-Q19 so Finance and Octave answers
+      can be compared.'
+    was: EAM-08
+  - id: ATN-EAM-AST-Q3
+    text: How do people use the asset statuses (for example Awaiting Purchase, In Store, Installed) when they create an asset? Does anything in
+      finance depend on them?
+    catalog_note: "A catalog process documents this directly. Asset statuses (Awaiting Purchase, In store, Installed) and assets created for purchase order items. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-04, ATN-EAM-PUR-03]
+    note: The Create an Asset guide uses these statuses; Awaiting Purchase means a purchase order will be raised in Octave.
+    was: EAM-09
+  - id: ATN-EAM-AST-Q4
+    text: What cost, acquisition date, in-service date, class, location, funding and department or project ID information does Octave hold for
+      an asset? How reliable is it?
+    catalog_note: "A catalog process covers part of this. Equipment records, depreciation data and class defaults hold part of this; funding and project IDs are not described. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-04, ATN-EAM-AST-41, ATN-EAM-AST-42]
+    note: Decides whether Octave can feed the financial register or only reference it.
+    was: EAM-10
+  - id: ATN-EAM-AST-Q5
+    text: Which assets that finance records (for example land or buildings) are not in Octave, and which Octave assets are not financial assets?
+    catalog_note: "A catalog process covers part of this. What equipment is and is not an asset depends on how it is defined; the finance side is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-04, ATN-EAM-AST-41]
+    was: EAM-11
+  - id: ATN-EAM-AST-Q6
+    text: When an asset is replaced, retired or moved, who updates Octave, and how does Finance find out?
+    catalog_note: "A catalog process documents this directly. Transfer between organizations, replacement evaluation and asset inventory audits. How Finance is told is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-33, ATN-EAM-AST-07, ATN-EAM-AST-54]
+    was: EAM-12
+  - id: ATN-EAM-AST-Q7
+    text: What asset classes does Octave use, and do they match the classes Finance uses for capital assets?
+    catalog_note: "A catalog process documents this directly. Equipment classes, categories and class definitions. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-03, ATN-EAM-AST-42]
+    note: Oracle sets depreciation method and life on its asset category, so this mapping matters (Using Assets 26C, printed p.48).
+    was: EAM-13
+- name: Inventory and stores
+  process: ATN-EAM-INV
+  questions:
+  - id: ATN-EAM-INV-Q1
+    text: How many stores or storerooms are there, where are they, and which organisations own them?
+    catalog_note: "A catalog process documents this directly. Stores, bins and store groups. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-02, ATN-EAM-MAT-24]
+    note: '[P1] The documents say little about stores. Oracle Inventory will serve maintenance stores, so this is the core of the future design.'
+    was: EAM-14
+  - id: ATN-EAM-INV-Q2
+    text: How many parts or items are carried? Who maintains the catalogue, and how are part numbers formed?
+    catalog_note: "A catalog process documents this directly. Parts, part catalog requests and manufacturers. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-03, ATN-EAM-MAT-35, ATN-EAM-MAT-04]
+    note: Ties to INV questions on item governance and numbering.
+    was: EAM-15
+  - id: ATN-EAM-INV-Q3
+    text: 'How are stock levels managed: minimum and maximum levels, reorder points, safety stock? Who reviews them and how often?'
+    catalog_note: "A catalog process documents this directly. Stock information (levels, reorder), requisition generation from low stock, ABC analysis. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-06, ATN-EAM-MAT-13, ATN-EAM-MAT-31]
+    note: Compare with RPL-REP-Q1, RPL-REP-Q2, RPL-REP-Q3, RPL-REP-Q4.
+    was: EAM-16
+  - id: ATN-EAM-INV-Q4
+    text: How are parts issued to work orders, returned, moved between stores and adjusted? Are barcodes or mobile devices used?
+    catalog_note: "A catalog process documents this directly. Issue and return, bin and store transfers, adjustments through physical inventory, and the barcode installation parameters. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-20, ATN-EAM-MAT-07, ATN-EAM-MAT-08, ATN-EAM-MAT-25, ATN-EAM-MAT-26, ATN-EAM-MAT-27, ATN-EAM-MAT-30, ATN-EAM-IPM-03]
+    note: '[P1] Issues and returns against work orders are the likely interface between Octave and Oracle Inventory. The documents do not describe
+      them.'
+    was: EAM-17
+  - id: ATN-EAM-INV-Q5
+    text: How are cycle counts and annual physical counts done? Who approves differences?
+    catalog_note: "A catalog process documents this directly. Physical inventory (cycle count) with expected and physical quantities and approval. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-30]
+    note: Compare with IVM-CNT-Q1, IVM-CNT-Q2, IVM-CNT-Q3, IVM-CNT-Q4.
+    was: EAM-18
+  - id: ATN-EAM-INV-Q6
+    text: How is stock valued (average cost, standard cost, last price)? Where does the stock value go in the financial records today?
+    catalog_note: "A catalog process covers part of this. Price types (average, last, standard, FIFO, LIFO) at part or store level. Where the value goes in finance is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-02, ATN-EAM-MAT-03, ATN-EAM-MAT-01]
+    note: Compare with SCC-VAL-Q1, SCC-VAL-Q2, SCC-VAL-Q3, SCC-VAL-Q4, SCC-VAL-Q5.
+    was: EAM-19
+  - id: ATN-EAM-INV-Q7
+    text: Are any parts held at sites or on vehicles with set stock levels, or held on consignment by suppliers?
+    catalog_note: "A catalog process covers part of this. Held items and consignment items appear in transfers and counts; vehicle stock is not described. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-10, ATN-EAM-MAT-30]
+    note: Compare with RPL-REP-Q2, IVM-CON-Q1 and IVM-CON-Q2.
+    was: EAM-20
+  - id: ATN-EAM-INV-Q8
+    text: 'For conversion, what do we need to bring across: items, quantities on hand by store and bin, reservations, and how many years of movement
+      history?'
+    catalog_note: "A catalog process covers part of this. Stock records by store, bin and lot. The import utility for conversion is in another book. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-06, ATN-EAM-MAT-02, ATN-EAM-MAT-32]
+    note: '[P1] Compare with IVM-MIG-Q1.'
+    was: EAM-21
+  - id: ATN-EAM-INV-Q9
+    text: Is stock shared between organisations, or restricted to one? Are there transfers between stores in different organisations?
+    catalog_note: "A catalog process documents this directly. Store-to-store requisitions, issues and receipts work across organizations; store groups carry transfer fees. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-25, ATN-EAM-MAT-26, ATN-EAM-MAT-27, ATN-EAM-MAT-24]
+    was: EAM-22
+- name: Purchasing and receiving
+  process: ATN-EAM-PUR
+  questions:
+  - id: ATN-EAM-PUR-Q1
+    text: Which purchasing documents does Octave run (requisitions, quotes, purchase orders, blanket orders)? Roughly how many of each a year?
+    catalog_note: "A catalog process documents this directly. Requisitions, RFQs and quotations, purchase orders and blanket orders. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-14, ATN-EAM-PUR-08, ATN-EAM-PUR-03, ATN-EAM-PUR-06]
+    note: '[P1] The documents show requisitions, purchase orders and blanket orders in Octave. Oracle Inventory replaces Octave inventory, so
+      these most likely move to Oracle Procurement. The business has not confirmed that.'
+    was: EAM-23
+  - id: ATN-EAM-PUR-Q2
+    text: How are blanket orders set up and used (parts and prices, expiry, who maintains them)?
+    catalog_note: "A catalog process documents this directly. Creating and using blanket orders. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-PUR-06]
+    note: The documents describe parts uploads to blanket orders and their link to inventory records.
+    was: EAM-24
+  - id: ATN-EAM-PUR-Q3
+    text: What approval rules apply to requisitions and purchase orders in Octave? Do they match the approval matrix used in NetSuite?
+    catalog_note: "A catalog process documents this directly. Requisition and purchase order approval limits and status authorizations, and approval workflows. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-15, ATN-EAM-PUR-03, ATN-EAM-INT-16, ATN-EAM-SEC-08]
+    note: Compare with PRO-REQ-Q2, PRO-REQ-Q3 and PRO-POL-Q1.
+    was: EAM-25
+  - id: ATN-EAM-PUR-Q4
+    text: Where is receiving done, in Octave or in NetSuite? How are receipts matched to supplier invoices?
+    catalog_note: "A catalog process documents this directly. Receiving against purchase orders and invoice voucher matching in Octave. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-19, ATN-EAM-PUR-07]
+    note: '[P1] Not described in the documents.'
+    was: EAM-26
+  - id: ATN-EAM-PUR-Q5
+    text: 'How does a purchase order raised in Octave reach finance: an interface, rekeying, or an invoice matched against a separate purchase
+      order?'
+    catalog_note: "A catalog process covers part of this. Purchase orders and invoice vouchers exist in Octave; the interface to finance is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-PUR-03, ATN-EAM-PUR-07]
+    note: '[P1] Not described in the documents.'
+    was: EAM-27
+  - id: ATN-EAM-PUR-Q6
+    text: 'How does the weekly vendor refresh work today: who prepares the list, who loads it, who checks it, and how are errors found?'
+    catalog_note: "A catalog process covers part of this. Supplier records. The weekly refresh is a local interface that the Help does not describe. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-05]
+    note: The documents say vendor records are updated every Tuesday, and that a vendor list comes from NetSuite.
+    was: EAM-28
+  - id: ATN-EAM-PUR-Q7
+    text: How are foreign-currency purchases handled? Who supplies the monthly exchange rates, and from what source?
+    catalog_note: "A catalog process covers part of this. Currencies and exchange rates, and currency on purchase orders. The source of the monthly rates is local. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-01, ATN-EAM-PUR-03]
+    note: The documents say exchange rates are updated monthly.
+    was: EAM-29
+  - id: ATN-EAM-PUR-Q8
+    text: 'What should happen to open purchase orders and blanket orders at go-live: convert them, close them, or finish them in Octave?'
+    catalog_note: "A catalog process covers part of this. Open purchase orders, blanket orders and receipts. The go-live decision is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-PUR-03, ATN-EAM-PUR-06, ATN-EAM-MAT-19]
+    note: '[P1] Compare with PRO-MIG-Q1.'
+    was: EAM-30
+- name: Costing and finance links
+  process: ATN-EAM-CST
+  questions:
+  - id: ATN-EAM-CST-Q1
+    text: How do work-order costs (labour, materials, contractors) reach the general ledger today? Who posts them, how often, and with what coding?
+    catalog_note: "A catalog process covers part of this. Work order costs, closing, invoice allocations, and the Databridge general ledger information and process administration. The ledger posting rules are local. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-WRK-04, ATN-EAM-WRK-10, ATN-EAM-PUR-07, ATN-EAM-DBA-15, ATN-EAM-DBA-16]
+    note: '[P1] Not described in the documents.'
+    was: EAM-31
+  - id: ATN-EAM-CST-Q2
+    text: How are department IDs, project IDs and accounts used on work orders? Who chooses them, and who checks them?
+    catalog_note: "A catalog process covers part of this. Department and project-budget fields on work orders, and project work orders. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-WRK-04, ATN-EAM-PRJ-02, ATN-EAM-PRJ-03]
+    note: The documents show department and project IDs loaded into Octave from the finance list.
+    was: EAM-32
+  - id: ATN-EAM-CST-Q3
+    text: How are labour trade rates set and updated? Who approves them?
+    catalog_note: "A catalog process documents this directly. Trades and trade rates, employee wage rates. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-WRK-01]
+    note: The trade rates overview describes standard rates by trade, updated in an annual finance-driven process.
+    was: EAM-33
+  - id: ATN-EAM-CST-Q4
+    text: Do any work orders create or add to capital assets? How is the capital or operating decision made, and how does Finance find out?
+    catalog_note: "A catalog process covers part of this. Capital planning requests, equipment evaluations, depreciation and capital project estimates. The capital or operating decision is local. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-WRK-05, ATN-EAM-AST-07, ATN-EAM-AST-41, ATN-EAM-PRJ-08]
+    note: Ties to AST-FA-Q10 and AST-FA-Q12.
+    was: EAM-34
+  - id: ATN-EAM-CST-Q5
+    text: How are open work orders, commitments and accruals handled at year-end?
+    catalog_note: "A catalog process covers part of this. Closing work orders. Year-end handling is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-WRK-10]
+    was: EAM-35
+  - id: ATN-EAM-CST-Q6
+    text: Do any Octave costs or commitments appear in reports sent to Questica? If so, how do they get there?
+    catalog_note: "A catalog process covers part of this. Budgets and investment planning. The link to Questica is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-BUD-02, ATN-EAM-BUD-03]
+    note: Questica stays alongside Oracle. The design shows Questica receiving actuals and commitments from the finance system.
+    was: EAM-36
+- name: Boundary between Octave and Oracle
+  process: ATN-EAM-BND
+  questions:
+  - id: ATN-EAM-BND-Q1
+    text: Which functions stay in Octave after Oracle goes live, and which move to Oracle? Please confirm work orders and preventive maintenance
+      stay, and say where requisitions, purchase orders, blanket orders, vendors and stores sit.
+    catalog_note: "A catalog process documents this directly. The processes named in the question: requisitions, purchase orders, blanket orders, receiving, work orders and preventive maintenance. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-PUR-03, ATN-EAM-MAT-14, ATN-EAM-PUR-06, ATN-EAM-MAT-19, ATN-EAM-WRK-04, ATN-EAM-WRK-06]
+    note: '[P1] Decision recorded 2026-10-03: Octave keeps work orders; Oracle Inventory serves maintenance stores. The rest is not yet confirmed.'
+    was: EAM-41
+  - id: ATN-EAM-BND-Q2
+    text: For data that exists in both systems (assets, vendors, department and project IDs, items), which system is the master?
+    catalog_note: "A catalog process covers part of this. Assets, suppliers and parts are the data held in Octave; which system is master is a decision. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-AST-04, ATN-EAM-MAT-05, ATN-EAM-MAT-03]
+    note: '[P1]'
+    was: EAM-42
+  - id: ATN-EAM-BND-Q3
+    text: What must change in Octave when Oracle replaces NetSuite as the finance system (feeds, coding, vendor numbers)? Who does that work,
+      and how long does a typical change request take?
+    catalog_note: "No matching process in the ATN-EAM catalog. Changes in Octave for the new finance system are local; the Help documents no matching process. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: '[P1] The folder includes a change request process and an overview.'
+    was: EAM-43
+  - id: ATN-EAM-BND-Q4
+    text: Are there periods when changes to Octave are not acceptable (for example winter operations, year-end, major upgrades)?
+    catalog_note: "No matching process in the ATN-EAM catalog. Change freeze periods are organizational. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: '[P1] Drives the cutover calendar.'
+    was: EAM-44
+- name: Interfaces and feeds
+  process: ATN-EAM-INT
+  questions:
+  - id: ATN-EAM-INT-Q1
+    text: For each feed from NetSuite (vendors weekly, department and project IDs quarterly, exchange rates monthly), what is the file or method,
+      who produces it, who loads it, and how are failures found?
+    catalog_note: "A catalog process covers part of this. Suppliers, exchange rates, departments and project budgets are the data the feeds carry; Databridge partner files and outbound events are how documents are exchanged. The company's feeds themselves are not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MAT-05, ATN-EAM-MAT-01, ATN-EAM-AST-03, ATN-EAM-PRJ-01, ATN-EAM-DBA-03, ATN-EAM-DBA-08]
+    note: '[P1] The documents describe department and project IDs sent by email to the EAM support team, loaded with an import utility, and confirmed
+      by a verification email. Oracle must supply each of these feeds after NetSuite is retired.'
+    was: EAM-37
+  - id: ATN-EAM-INT-Q2
+    text: What other connections does Octave have, in either direction (for example staff and user records, mapping, vehicle or fuel systems,
+      ServiceNow, SharePoint, Questica)?
+    catalog_note: "A catalog process covers part of this. Documented connections: MS Project, ERP production requests, the constraint optimizer and EcoSys. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-MSP-04, ATN-EAM-WRK-33, ATN-EAM-WRK-38, ATN-EAM-BUD-03]
+    was: EAM-38
+  - id: ATN-EAM-INT-Q3
+    text: Which feeds should become automatic in the new design, and which are acceptable as manual steps?
+    catalog_note: "No matching process in the ATN-EAM catalog. A design decision. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    was: EAM-39
+  - id: ATN-EAM-INT-Q4
+    text: What timing rules apply to the feeds (for example Tuesday vendor refresh, annual rate updates, project IDs inactivated after Council
+      approval)?
+    catalog_note: "No matching process in the ATN-EAM catalog. Local timing rules. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: The project ID process says inactivation follows Council approval, annually.
+    was: EAM-40
+- name: IT and integration (Oracle Integration Cloud)
+  process: ATN-EAM-IT
+  questions:
+  - id: ATN-EAM-IT-Q1
+    text: Does Octave offer web service interfaces (REST or SOAP) that another system can call? Which objects are available (assets, parts, stores,
+      purchase orders, work orders, costs), and is there documentation we can read?
+    catalog_note: "A catalog process documents this directly. REST web services (list of APIs, URLs and actions), the SOAP toolkit and the grid web services are documented, plus web service prompts. The three web service books are HxGN EAM 12.x editions; Hexagon published no Attune edition, so applicability to Attune 12.4 is to be confirmed. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-WRS-01, ATN-EAM-WRS-03, ATN-EAM-WST-05, ATN-EAM-CGS-01, ATN-EAM-INT-14, ATN-EAM-WSP-01]
+    note: '[P1] For City IT and the Octave technical owner. Working assumption (2026-10-04): connections between Octave and Oracle will be built
+      on Oracle Integration Cloud (OIC). The answer decides the OIC pattern for each feed. Not described in the support folder, which only shows
+      an import utility and bulk uploads.'
+    was: EAM-51
+  - id: ATN-EAM-IT-Q2
+    text: Which file-based interfaces does Octave support today (import utility, bulk upload templates, scheduled exports)? What formats and delivery
+      methods, such as SFTP, are used, and could a scheduled file drop be picked up by an integration tool?
+    catalog_note: "A catalog process documents this directly. The Import Utility (Excel template), the Upload Utility, Databridge partner files and document exchange, and configuration export and import files. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-IMU-01, ATN-EAM-IMU-05, ATN-EAM-UPU-01, ATN-EAM-DBA-03, ATN-EAM-DBA-05, ATN-EAM-INT-07, ATN-EAM-INT-08]
+    note: '[P1] The documents show department IDs, project IDs, vendors, assets and parts loaded by import utility and bulk upload. File transfer
+      through OIC may be the first step if no service interface exists.'
+    was: EAM-52
+  - id: ATN-EAM-IT-Q3
+    text: Where is Octave hosted (vendor cloud or City network), and how would OIC reach it? What network and security steps would be needed (firewall
+      rules, VPN, connectivity agent, IP allow-lists), and for which environments?
+    catalog_note: "A catalog process covers part of this. Databridge Pro components, the Cloud Connector, remote agent certificates and linking, and Databridge over HTTP. Where the company's Octave is hosted is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-DPH-03, ATN-EAM-DCC-01, ATN-EAM-DRA-02, ATN-EAM-DRA-04, ATN-EAM-DBA-06]
+    note: '[P1] Environments seen in the URL list: development, test, pre-production and production (see ATN-EAM-SCP-Q6).'
+    was: EAM-53
+  - id: ATN-EAM-IT-Q4
+    text: 'How are integration accounts set up in Octave: who creates them, what access do they need, how are credentials stored and rotated,
+      and how is the access recorded?'
+    catalog_note: "A catalog process covers part of this. Users and LDAP roles, Databridge Pro API client authorization, certificates and keys, Cloud Connector credentials and API keys. How the company stores and rotates credentials is local. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-SEC-05, ATN-EAM-SEC-06, ATN-EAM-DPH-09, ATN-EAM-DPH-08, ATN-EAM-DCC-06, ATN-EAM-DCC-07]
+    note: Record roles only, not account names or credentials.
+    was: EAM-54
+  - id: ATN-EAM-IT-Q5
+    text: Does the business already have OIC licensed and set up? If so, who owns it, which environments exist, and which integrations already run
+      on it? If not, who would decide to acquire it?
+    catalog_note: "No matching process in the ATN-EAM catalog. OIC is not an Octave topic. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: '[P1] OIC is assumed, not confirmed. Ask City IT if the Octave owner does not know. Do not record prices.'
+    was: EAM-55
+  - id: ATN-EAM-IT-Q6
+    text: For each feed, how often should data move and how fast must it arrive (batch, near real time)? What volumes do you expect per run, and
+      are there times when Octave cannot receive data, such as the weekly update window?
+    catalog_note: "A catalog process covers part of this. Scheduling Databridge partner jobs. Volumes and required timing are local. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-DBA-04, ATN-EAM-DRA-05]
+    note: Ties to ATN-EAM-INT-Q4; the documents mention weekly Octave updates.
+    was: EAM-56
+  - id: ATN-EAM-IT-Q7
+    text: When a feed fails or a record is rejected, who is told and how? What monitoring, retry and reconciliation does the business want, and who
+      would support the integration after go-live (City IT, the Octave managed service, or the Oracle partner)?
+    catalog_note: "A catalog process documents this directly. Message status, reprocessing and redelivery (manual and automatic) in Databridge, monitoring Databridge Pro data flows, and log files. Who is told and who supports it is local. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-DBA-09, ATN-EAM-DBA-10, ATN-EAM-DBA-11, ATN-EAM-DBA-12, ATN-EAM-DPH-17, ATN-EAM-INT-15]
+    note: Today failures are found by verification email (see ATN-EAM-INT-Q1). Compare with how the Questica reports are checked.
+    was: EAM-57
+  - id: ATN-EAM-IT-Q8
+    text: Would exposing a service interface or changing a feed in Octave need a change request, vendor involvement or extra licence? How long
+      would it take, and what test steps are required?
+    catalog_note: "No matching process in the ATN-EAM catalog. Vendor change process is not in the Help. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    note: Ties to ATN-EAM-BND-Q3 and ATN-EAM-SUP-Q3. Do not record prices.
+    was: EAM-58
+- name: Procurement and payables hand-over to Oracle
+  process: ATN-EAM-PRX
+  questions:
+  - text: 'Which Oracle purchase order line field will hold the Octave work order and activity reference (for example a descriptive flexfield, an attribute carried from the requisition import, or the line description)? Does it carry from the requisition to the purchase order and survive an amendment?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-14, ATN-EAM-PUR-03, ATN-EAM-WRK-27]
+    note: '[P1] For the Oracle procurement lead. Decided 2026-10-17: the work order is referenced on the Oracle PO line. Oracle: PRO-REQ-08 Import Requisitions, PRO-PO-02 Create Purchase Order, PRO-PO-05 Amend Purchase Order. Option A for work order cost depends on the answer.'
+  - text: 'What does a requisition raised from a work order or from low stock carry today (part, quantity, store, work order, activity, need-by date, account, requester)? Which of those does the Oracle requisition import need, and which are missing?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-13, ATN-EAM-MAT-14]
+    note: '[P1] For the Octave owner and the Oracle procurement lead. Octave raises the requisition and hands it to Oracle (A6). Oracle: PRO-REQ-08 Import Requisitions.'
+  - text: 'Requisitions will be approved once, in Oracle. After hand-over, what should Octave show for a requisition (status, approver, purchase order number)? Can a user still edit or cancel it in Octave, and how is a change or cancellation sent to Oracle?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-14, ATN-EAM-MAT-15]
+    note: 'For the Octave owner. Decided 2026-10-17: approval in Oracle (PRO-REQ-14 Approve Requisitions). Octave''s own approval (MAT-15) is replaced.'
+  - text: 'How should Octave learn the purchase order number, supplier, expected delivery date and status of what was bought from a requisition, including a purchase order that combines several requisitions?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-17, ATN-EAM-MAT-18, ATN-EAM-PUR-03]
+    note: 'For the Octave owner and the Oracle procurement lead. Oracle: PRO-PO-02, PRO-PO-03, PRO-PO-04, PRO-PO-06 Manage Purchase Order Life Cycle. Octave''s purchase order creation (MAT-17, MAT-18) is replaced.'
+  - text: 'Purchased parts will be received only in Oracle and each receipt pushed to Octave. What ties an Oracle receipt to the Octave order line and work order, and how should partial receipts, over-receipts, returns, inspections and corrections be handled?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-19, ATN-EAM-PUR-03]
+    note: '[P1] For storeroom supervisors and the Oracle procurement lead. Decided 2026-10-17. Oracle: RCG-EXP-01 Receipt Creation, RCG-DLV-01 Receipt Deliveries, RCG-INS-01 Receipt Line Inspections, RCG-RET-01 Returns, RCG-EXC-01 Receipt Exceptions.'
+  - text: 'Which storeroom staff will receive parts in Oracle self-service receiving, on what devices, and with what Oracle roles? Who receives for staff who do not have access?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-19]
+    note: 'For storeroom supervisors and IT Security. Decided 2026-10-17: self-service receiving. Oracle: RCG-SSR-02 Receive Item, RCG-RSR-07 Receive Using the Responsive Self-Service Receiving Application. See backlog EAM-22.'
+  - text: 'How quickly must a receipt reach Octave before the stock can be used (a number of seconds or minutes)? If the push is down, what should storeroom staff do, and how are the receipts that queued applied afterwards?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-19]
+    note: 'For storeroom supervisors and IT. ''Near real time'' has no number yet. Complements ATN-EAM-IT Q6 (timing and volumes) and Q7 (failure handling), which ask about feeds in general.'
+  - text: 'Once Oracle has paid a supplier invoice, which lines go to the Octave work order (only lines whose purchase order line names a work order), and which amount (net of tax, freight, price variance)? What happens to the work order cost when a payment is voided, reissued or credited?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-PUR-07]
+    note: '[P1] For Finance and the Octave owner. Decided 2026-10-17: option A, selected paid invoice lines pushed to Octave. Oracle: I2P-INV-01 Enter and Match Invoices, I2P-INV-14 Approve Invoices, I2P-PAY-01 Run Payment Process Requests, I2P-PAY-03 Void, Stop and Reissue Payments, I2P-INV-11 Transfer Invoice Data to Assets, Projects and Costing.'
+  - text: 'Which system owns the supplier master, how does a new supplier or a changed address, tax or bank detail reach the other system, and who keeps the two in step?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-05]
+    note: 'For the Octave owner and Finance. Related to ATN-EAM-BND Q2 (master data) and INT Q1 (the vendor feed from NetSuite today). Oracle: the supplier maintenance rows in area PRO-SUP.'
+  - text: 'Which Octave interface should carry each flow: requisitions out, receipts in, and paid invoice lines in (REST web services, Connector Grid Services, Databridge)? What starts the two pushes that begin in Oracle (an event or a schedule in Oracle Integration Cloud)?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-WRS-01, ATN-EAM-CGS-01, ATN-EAM-INT-14, ATN-EAM-WSP-01]
+    note: 'For IT and the Octave technical owner. Decided 2026-10-17: the integration runs through Oracle Integration Cloud. Applicability of the HxGN web services books to Attune 12.4 is still unconfirmed (A1). Oracle: PRO-REQ-08 Import Requisitions, RCG-INT-01 External System Receipt Integration Processes, RCG-INT-03 Receiving Transaction Interface.'
+  - text: 'How are blanket orders and requests for quotation used today (which parts, which suppliers, how many a year)? That sizes the Oracle supplier agreements and negotiations that replace them.'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-PUR-06, ATN-EAM-PUR-08]
+    note: 'For buyers. Oracle: PRO-AGR-02 Create Supplier Agreement (and PRO-AGR-03 to 06), PRO-SRC-01 Negotiations, PRO-SRC-08 Award Negotiation. Octave PUR-06 and PUR-08 are replaced.'
+  - text: 'Octave handles credit cards, utility bills, purchase order terms, purchasing clauses and delivery addresses. Which of these does the business actually use, and which Oracle function should take over each?'
+    catalog_note: 'Added 2026-10-17 for decision A6 (Oracle performs procurement and payables). Drafted from the integration proposal, docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-PUR-01, ATN-EAM-PUR-02, ATN-EAM-PUR-07]
+    note: 'For buyers and Finance. Oracle can reference a procurement card on a purchase order header (Using Procurement 26D) but the PRO catalog has no row for it; no Oracle function was found for utility bill audit. Oracle: PRO-CST-03 Manage Clauses in Contract Terms Library, PRO-CST-04 Manage Contract Terms Templates cover clauses and terms only.'
+  - text: 'Which system holds the stock record for maintenance stores after Oracle goes live: Octave storerooms or Oracle Inventory? Where does a purchased part first show as on hand, and could storeroom staff receive in Octave against a purchase order sent from Oracle?'
+    catalog_note: 'Added 2026-10-17 to decide between Option A and Option B in docs/EAM_Oracle_Procurement_Integration.md.'
+    catalog: [ATN-EAM-MAT-19, ATN-EAM-MAT-05]
+    note: '[P1] For the Octave owner, storeroom supervisors and Finance. The questionnaire introduction says Oracle Inventory will serve maintenance stores. If Oracle owns stock, receiving must happen in Oracle (Option A); if Octave keeps stock, receiving in Octave against a pushed PO (Option B) is possible. Related to ATN-EAM-BND Q1.'
+- name: Reports, security and support
+  process: ATN-EAM-SUP
+  questions:
+  - id: ATN-EAM-SUP-Q1
+    text: Which Octave reports and saved searches do Finance or stores staff rely on? Which would we need to rebuild or replace?
+    catalog_note: "A catalog process covers part of this. How reports are created and run; the 256 individual reports are in the report areas (RAD to RWK). (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-RCF-01, ATN-EAM-RGN-01, ATN-EAM-RGN-02]
+    note: The documents mention saved searches called data spies.
+    was: EAM-45
+  - id: ATN-EAM-SUP-Q2
+    text: How are users and roles set up, changed and removed? Will Oracle roles need to line up with Octave roles?
+    catalog_note: "A catalog process documents this directly. User groups, users, LDAP roles and status change authorizations. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    catalog: [ATN-EAM-SEC-04, ATN-EAM-SEC-05, ATN-EAM-SEC-06, ATN-EAM-SEC-08]
+    note: The folder includes onboarding, access change and offboarding procedures and an access management policy.
+    was: EAM-46
+  - id: ATN-EAM-SUP-Q3
+    text: How does the change request process work, and how long does a typical change take from request to live?
+    catalog_note: "No matching process in the ATN-EAM catalog. The change request process is organizational. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    was: EAM-47
+  - id: ATN-EAM-SUP-Q4
+    text: What are the biggest problems with Octave today for inventory and purchasing, and what do users want from the new system?
+    catalog_note: "No matching process in the ATN-EAM catalog. Opinion question. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    was: EAM-48
+  - id: ATN-EAM-SUP-Q5
+    text: What risks or constraints should we know about (contract, data quality, resourcing, planned Octave upgrades)?
+    catalog_note: "No matching process in the ATN-EAM catalog. Risk question. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    was: EAM-49
+  - id: ATN-EAM-SUP-Q6
+    text: Who else should we speak to (stores supervisors, fleet maintenance, finance and administration)? Please give roles.
+    catalog_note: "No matching process in the ATN-EAM catalog. Stakeholder question. (ATN-EAM catalog; see docs/EAM_Question_Crosswalk.csv)"
+    was: EAM-50

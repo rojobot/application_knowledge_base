@@ -1,0 +1,94 @@
+# General Ledger assessment, built from the GLG catalog process notes and the Finance/GL fact confirmation pack.
+# This questionnaire is intentionally framed as a business-process review rather than a system walkthrough.
+# Question IDs follow the process family structure used in the Finance questionnaire: GLG-<area>-Qn.
+# Keep IDs frozen once the business sees the questionnaire.
+
+prefix: GL
+title: General Ledger Assessment
+version: v1
+business_intro: >-
+  This questionnaire helps us understand how the business records, approves, reconciles and reports general ledger
+  activity today, so we can compare it with the Oracle Fusion General Ledger design. Please answer in your own
+  words; approximate numbers are fine. If a question doesn't apply to your area, say so.
+
+sections:
+  - name: Ledger Structure and Enterprise Setup
+    process: GLG-ENT
+    questions:
+      - id: GLG-ENT-Q1
+        text: Which legal entities, business units and ledgers does Finance use today, and how are they mapped to the business’s operating units or divisions?
+        catalog: [GLG-ENT-01]
+        note: Confirms the target general ledger and legal-entity structure before Oracle configuration is proposed.
+      - id: GLG-ENT-Q2
+        text: What accounting calendar does the business operate on today, and does every business unit use the same fiscal year, period structure and close schedule?
+        catalog: [GLG-ENT-02, CFG-ENT-06]
+        note: Accounting periods, currencies and calendar rules shape the close process and period-end controls.
+      - id: GLG-ENT-Q3
+        text: How is the chart of accounts structured today, including major segments, hierarchies and any security or approval restrictions on certain account values?
+        catalog: [GLG-ENT-03, CFG-ENT-02, CFG-ENT-03, CFG-ENT-05]
+        note: The ledger design and account-value security are the main control points for Oracle setup and risk.
+
+  - name: Journal Entry and Posting Controls
+    process: GLG-JNL
+    questions:
+      - id: GLG-JNL-Q6
+        text: What types of journal entries are entered today (standard journals, recurring journals, manual adjustments, intercompany entries, or spreadsheet uploads), and who creates them?
+        catalog: [GLG-JNL-01]
+        note: The business’s current transaction mix decides whether Oracle journal templates, recurring journals and upload patterns are needed.
+        was: GLG-JNL-Q1
+      - id: GLG-JNL-Q7
+        text: Are journal approvals required today, and if so, who approves them and what levels of approval are used?
+        catalog: [GLG-JNL-02, CFG-APR-01]
+        note: Approval routing and review controls are a key Business decision for the financial close and segregation-of-duties model.
+        was: GLG-JNL-Q2
+      - id: GLG-JNL-Q8
+        text: How are suspense accounts or unbalanced journals handled today when an entry cannot be posted or a source system sends an incomplete result?
+        catalog: [GLG-JNL-03]
+        note: Journal errors, posting rejects and balancing controls are core close-control questions for both Oracle and the business.
+        was: GLG-JNL-Q3
+
+  - name: Close Cycle and Reconciliation
+    process: GLG-CLS
+    questions:
+      - id: GLG-CLS-Q4
+        text: Describe the month-end or period-end close process today. Who owns it, what tasks are performed by Finance, AP, AR, Payroll and Projects, and how long does it usually take?
+        catalog: [GLG-CLS-01, GLG-CLS-02]
+        note: Oracle close steps and period readiness are a major business process change; the business’s ownership model should be confirmed before flow design.
+        was: GLG-CLS-Q1
+      - id: GLG-CLS-Q2
+        text: Which balances are reconciled each period and by what method (for example bank, AP, AR, payroll, project, or inventory reconciliations), and how are exceptions resolved?
+        catalog: [GLG-CLS-02]
+        note: Reconciliation exceptions drive the period-end review process and the need for additional controls or data extracts.
+      - id: GLG-CLS-Q3
+        text: What kinds of manual year-end or period-end adjustments are common today, and who is authorized to post them?
+        catalog: [GLG-CLS-03]
+        note: Adjustment ownership and approval rules are central to the close design and possible automation choices.
+
+  - name: Subledger and Reporting Integration
+    process: GLG-INT
+    questions:
+      - id: GLG-INT-Q1
+        text: How do the business’s major transactional feeds reach the general ledger today (for example AP, AR, payroll, projects, fixed assets, inventory or grant activity), and how often are they posted?
+        catalog: [GLG-INT-01, CFG-ENT-07]
+        note: General Ledger handoffs from subledgers are the most important integration checkpoint for the Oracle design.
+      - id: GLG-INT-Q2
+        text: What reporting outputs are required from the general ledger each month or quarter (financial statements, trial balances, departmental reports, management dashboards, grant reporting, or statutory reporting)?
+        catalog: [GLG-INT-02]
+        note: Reporting and drill-down requirements determine whether standard General Ledger reporting is enough or whether custom hierarchies and data views are needed.
+      - id: GLG-INT-Q3
+        text: Are there any special reporting or data-quality needs for drill-down to source transactions, project coding, grants, or inter-entity balances?
+        catalog: [GLG-INT-02, GLG-CLS-02]
+        note: Drill-down and account-analysis needs often drive the business’s choice of hierarchy, security and summary structure.
+
+  - name: Shared Finance Decisions
+    process: GLG-ENT
+    shared: [SHARED-FX-Q1, SHARED-FX-Q2, SHARED-FX-Q3, SHARED-FX-Q4, SHARED-ORG-Q4]
+    questions:
+      - id: GLG-DEC-Q1
+        text: Are any finance policies or data standards already fixed by the business that will constrain Oracle configuration, such as the chart-of-accounts layout, reporting currencies, or the close calendar?
+        catalog: [CFG-ENT-01, CFG-ENT-06]
+        note: This captures cross-functional finance decisions that may already have been made outside the General Ledger design.
+      - id: GLG-DEC-Q2
+        text: Are there any vendor AI agent or AI-assisted finance tools already available or under review for journal review, close support, exception handling, reconciliations, or financial reporting? Please list the vendor, product, capability, and any known limits or contractual constraints.
+        catalog: [GLG-CLS-01, GLG-CLS-02, GLG-INT-02]
+        note: This checks whether existing vendor AI capabilities are already in use and whether they could affect scope, procurement, security, or change planning for Oracle Finance.

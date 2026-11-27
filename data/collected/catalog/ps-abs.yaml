@@ -1,0 +1,247 @@
+# Process catalog -- Oracle PeopleSoft HCM 9.2 Absence Management (PS-ABS). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM 9.2 is being replaced by Oracle Fusion Cloud HCM, with time and absence in UKG.
+# Owner decision 2026-11-12: absence goes to UKG Pro Workforce Management per decision A5. UKG is the source of truth for
+# time off, approvals and accruals (UKG-WFM), and Oracle receives approved absence for payroll through the XAP-UKG flows
+# (XAP-UKG-PAY-02, cancellations XAP-UKG-PAY-04), with Oracle payroll (PYC) on the payroll side. This supersedes the
+# earlier draft of this file, which mapped absence to Oracle Fusion Absence Management (ABS). Time is also in UKG (PS-TL).
+# Drafted from Oracle's public PeopleSoft HCM 9.2 PeopleBooks, not from the business's configuration: no current-state
+# document has been supplied. Every process is l4-draft with relevance review until the business confirms it.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# The UKG-WFM processes are cataloged from titles only and have no steps yet, so a step whose only equivalent is a
+# UKG-WFM process has maps_to: [] and names that process in its notes. XAP-UKG steps are design proposals.
+# Oracle ABS is not a replacement here: where Oracle Absence Management receives the absence, that is a step of
+# XAP-UKG-PAY-02 (S06 to S10).
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-ABS
+  name: PeopleSoft Absence Management (legacy)
+  product: Oracle PeopleSoft HCM 9.2 Absence Management (legacy)
+  title: Absence request to absence paid in payroll in PeopleSoft Absence Management
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: PeopleSoft HCM 9.2 PeopleBooks (Absence Management)
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from public PeopleSoft HCM 9.2 PeopleBooks. The absence takes and entitlements in use,
+    the approval chains, who runs absence processing, and whether absence results go to Global Payroll or Payroll for
+    North America (directly or through Time and Labor) are not confirmed for this business. Unreviewed.
+
+refs:
+  ps_abs_emp:
+    title: "PeopleSoft Absence Management 9.2, Using the PeopleSoft Fluid User Interface to Work with Absences as an Employee"
+    release: HCM 9.2 Update Image 55
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-absence-management/using-peoplesoft-fluid-user-interface-work-absences-employee.html
+  ps_abs_mgr:
+    title: "PeopleSoft Absence Management 9.2, Using the PeopleSoft Fluid User Interface to Work with Absences as a Manager"
+    release: unrecorded
+    url: https://docs.oracle.com/cd/F13810_02/hcm92pbr29/eng/hcm/habs/task_UsingThePeopleSoftFluidUserInterfaceToWorkWithAbsencesAsAManager.html
+  ps_abs_pay:
+    title: "PeopleSoft Absence Management 9.2, Configuring Absence Management Integration with PeopleSoft Payroll Systems"
+    release: unrecorded
+    url: https://docs.oracle.com/cd/F13810_02/hcm92pbr29/eng/hcm/habs/task_ConfiguringAbsenceManagementIntegrationwithPeopleSoftPayrollSystems-e3786d.html
+  ps_abs_book:
+    title: "PeopleSoft HCM 9.2: PeopleSoft Absence Management (PDF; absence processing phases, balances)"
+    release: unrecorded
+    url: https://docs.oracle.com/cd/F47112_01/psft/pdf/hcm92habs-b092021.pdf
+  replacement:
+    title: UKG-WFM, UKG Pro Workforce Management time off and accruals (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/ukg-wfm.yaml
+  replacement_xap:
+    title: XAP-UKG, UKG and Oracle HCM and payroll integrations (absence to Oracle payroll)
+    release: not-applicable
+    url: data/collected/catalog/xap-ukg.yaml
+  replacement_pay:
+    title: PYC, Oracle payroll (the replacement where absence is paid)
+    release: not-applicable
+    url: data/collected/catalog/pyc.yaml
+
+areas:
+- id: PS-ABS-REQ
+  name: Absence requests
+  chapter: 1
+  processes:
+  - id: PS-ABS-REQ-01
+    name: "Request an absence in self-service and approve it"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Absence takes, approval chains and delegation are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [UKG-WFM-TOR-01, UKG-WFM-TOR-02, UKG-WFM-TOR-03, XAP-UKG-PAY-02]
+    notes: >-
+      The employee requests an absence from the Time tile (Manage Absences), or the manager requests it for the
+      employee from the Team Time tile, and it is routed for approval. Approved self-service requests become actual
+      absences for the next absence processing run. In the replacement the time off request is made and approved in
+      UKG (UKG-WFM-TOR-01 to -03, titles only) and applied to the timecard and accruals (XAP-UKG-PAY-02 S01 to S03).
+      Unreviewed.
+    steps:
+      - {id: S01, name: "An employee needs time off", type: startEvent, lane: EMPLOYEE, ref: ps_abs_emp,
+         maps_to: [], notes: "UKG-WFM-TOR-01 Request time off has no steps yet.", next: [S02]}
+      - {id: S02, name: "Who enters the request?", type: exclusiveGateway, lane: EMPLOYEE, ref: ps_abs_mgr,
+         maps_to: [], notes: "UKG-WFM-TOR-01 has no steps yet; whether managers enter time off for employees in UKG is not recorded.", next: [{to: S03, label: "Employee"}, {to: S04, label: "Manager for the employee"}]}
+      - {id: S03, name: "Request the absence on Manage Absences: dates, absence name, reason, partial days, comments and attachments; check eligibility and the forecast balance, then submit", type: userTask, lane: EMPLOYEE, ref: ps_abs_emp,
+         maps_to: [XAP-UKG-PAY-02/S01],
+         notes: "UKG-WFM-TOR-01 Request time off has no steps yet. A delegate (proxy) can submit for the employee in PeopleSoft. Whether the business uses delegation and forecasting is not recorded.", next: [S05]}
+      - {id: S04, name: "Request the absence for the employee from Team Time, choosing Request As Employee or Manager", type: userTask, lane: LINE_MGR, ref: ps_abs_mgr,
+         maps_to: [XAP-UKG-PAY-02/S01],
+         notes: "Requested as Employee, the request is approved automatically if there are no other approvers in the path; requested as Manager, it goes to the manager's next level of approval.", next: [S05]}
+      - {id: S05, name: "PeopleSoft routes the request along the approval chain set for the absence take", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_emp,
+         maps_to: [], notes: "UKG routing of time off requests is not modelled (UKG-WFM-TOR-02 has no steps yet). Who may submit and approve is set on the Configure Country Take Setup - Absences page.", next: [S06]}
+      - {id: S06, name: "Approve the absence request?", type: exclusiveGateway, lane: LINE_MGR, ref: ps_abs_mgr,
+         maps_to: [XAP-UKG-PAY-02/S02], notes: "In UKG through the control center or the absence calendar (UKG-WFM-TOR-02, -03).",
+         next: [{to: S08, label: "Approved"}, {to: E02, label: "Denied"}]}
+      - {id: S08, name: "PeopleSoft records the approved request as an actual absence for the next absence processing run", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_book,
+         maps_to: [XAP-UKG-PAY-02/S03], notes: "UKG applies the approved request to the timecard and the accruals at once; there is no separate absence run (see PS-ABS-PRC-01).", next: [E01]}
+      - {id: E01, name: "Absence approved, awaiting absence processing", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_abs_book,
+         maps_to: [], notes: "No equivalent end event: in the replacement the flow continues in XAP-UKG-PAY-02."}
+      - {id: E02, name: "Absence request denied", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_abs_emp,
+         maps_to: [], notes: "The employee sees the denied status on View Requests. UKG-WFM-TOR-02 has no steps yet; XAP-UKG-PAY-02 does not model a declined request."}
+
+  - id: PS-ABS-REQ-02
+    name: "Cancel an absence request"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Who may cancel (Cancel Allowed By) is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [UKG-WFM-TOR-03, XAP-UKG-PAY-04]
+    notes: >-
+      The employee cancels from Cancel Absences when the absence take allows it, and the cancellation is routed to the
+      manager; the manager can also cancel from Team Time. The PeopleBook does not state the outcome of a declined
+      cancellation, nor how an absence already processed is reversed. In the replacement the request is cancelled in
+      UKG and the change is carried to Oracle (XAP-UKG-PAY-04). Unreviewed.
+    steps:
+      - {id: S01, name: "A requested or approved absence is no longer needed", type: startEvent, lane: EMPLOYEE, ref: ps_abs_emp,
+         maps_to: [XAP-UKG-PAY-04/S01], next: [S02]}
+      - {id: S02, name: "Who cancels?", type: exclusiveGateway, lane: EMPLOYEE, ref: ps_abs_mgr,
+         maps_to: [], notes: "Who may cancel in UKG is not modelled (UKG-WFM-TOR-03 has no steps yet).", next: [{to: S03, label: "Employee"}, {to: S04, label: "Manager"}]}
+      - {id: S03, name: "Select the request on Cancel Absences, enter a cancel reason and comments, and confirm", type: userTask, lane: EMPLOYEE, ref: ps_abs_emp,
+         maps_to: [XAP-UKG-PAY-04/S02], notes: "Available only when Cancel Allowed By is Employee, or Employee and Manager, for the absence take.", next: [S05]}
+      - {id: S04, name: "Select the request on Team Time, Cancel Absences, choose Request As Employee or Manager, and confirm", type: userTask, lane: LINE_MGR, ref: ps_abs_mgr,
+         maps_to: [XAP-UKG-PAY-04/S02], notes: "As Employee the system approves the cancellation; as Manager it is routed to the next available manager.", next: [S05]}
+      - {id: S05, name: "PeopleSoft sets the status to Cancel in Progress and routes the cancellation for approval", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_emp,
+         maps_to: [], notes: "Approval of a cancellation in UKG is not modelled (UKG-WFM-TOR-03 has no steps yet).", next: [S06]}
+      - {id: S06, name: "Cancellation approved?", type: exclusiveGateway, lane: LINE_MGR, ref: ps_abs_emp,
+         maps_to: [], notes: "Not modelled in XAP-UKG-PAY-04 or UKG-WFM-TOR-03.", next: [{to: S07, label: "Approved"}, {to: E02, label: "Not approved"}]}
+      - {id: S07, name: "PeopleSoft changes the request status to Canceled", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_mgr,
+         maps_to: [XAP-UKG-PAY-04/S02], notes: "In the replacement the cancellation is then carried to Oracle payroll and Absence Management (XAP-UKG-PAY-04 S03 to S06), which has no PeopleSoft equivalent in the pages read.", next: [E01]}
+      - {id: E01, name: "Absence cancelled", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_abs_mgr,
+         maps_to: [XAP-UKG-PAY-04/E01]}
+      - {id: E02, name: "Cancellation not approved", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_abs_emp,
+         maps_to: [], notes: "The PeopleBook does not state the outcome of a declined cancellation."}
+
+- id: PS-ABS-PRC
+  name: Absence processing and payroll
+  chapter: 2
+  processes:
+  - id: PS-ABS-PRC-01
+    name: "Run absence processing for a calendar group: identify, calculate and finalize"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Calendars, run schedule and who runs absence processing are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [XAP-UKG-PAY-02, UKG-WFM-TOR-05]
+    notes: >-
+      PeopleSoft Absence Management runs on the Global Payroll engine: an absence run for a calendar group identifies
+      the payees, calculates entitlement (accruals) and takes, and is finalized. Identification runs once per calendar
+      group; calculation can be repeated, later passes taking only absences with iterative triggers, recalculation
+      instructions or errors. Finalize cannot be reversed. In the replacement UKG applies approved time off to the
+      accruals as it is approved (XAP-UKG-PAY-02 S03); the accrual rules are UKG tenant configuration and there is no
+      calendar run or finalize, so most steps have no equivalent. Unreviewed.
+    steps:
+      - {id: S01, name: "The absence period ends and its calendar group is ready to run", type: startEvent, lane: PAYROLL_MGR, ref: ps_abs_book,
+         maps_to: [], notes: "No equivalent: UKG has no absence calendar run.", next: [S02]}
+      - {id: S02, name: "Launch the absence run for the calendar group", type: userTask, lane: PAYROLL_MGR, ref: ps_abs_book,
+         maps_to: [], notes: "No equivalent: UKG has no absence calendar run.", next: [S03]}
+      - {id: S03, name: "Identify the payees to process for the calendar group", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_book,
+         maps_to: [], notes: "No equivalent: UKG has no absence calendar run.", next: [S04]}
+      - {id: S04, name: "Calculate entitlement (accruals), absence takes and balances", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_book,
+         maps_to: [XAP-UKG-PAY-02/S03], notes: "UKG-WFM-TOR-05 View accruals has no steps yet.", next: [S05]}
+      - {id: S05, name: "Review the results, the absences in error and the suspended payees", type: userTask, lane: PAYROLL_MGR, ref: ps_abs_book,
+         maps_to: [], notes: "No UKG accrual error review is modelled. Load errors on the Oracle side are XAP-UKG-PAY-02 S07 and S08, a different control.", next: [S06]}
+      - {id: S06, name: "Errors or changes to correct?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: ps_abs_book,
+         maps_to: [], notes: "As S05.", next: [{to: S07, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S07, name: "Correct the data and recalculate", type: userTask, lane: PAYROLL_MGR, ref: ps_abs_book,
+         maps_to: [], notes: "As S05.", next: [S04]}
+      - {id: S08, name: "Finalize the calendar group", type: userTask, lane: PAYROLL_MGR, ref: ps_abs_book,
+         maps_to: [], notes: "No equivalent: UKG has no absence calendar to finalize. Before finalizing no absence may be in Error or Identified status and no payee suspended; finalize cannot be reversed.", next: [E01]}
+      - {id: E01, name: "Absence results finalized for the period", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_abs_book,
+         maps_to: [], notes: "No equivalent end event: UKG holds the balance continuously."}
+
+  - id: PS-ABS-PRC-02
+    name: "Send finalized absence results to payroll"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Which PeopleSoft payroll pays absences, and whether through Time and Labor, is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [XAP-UKG-PAY-02, PYC-RUN-02]
+    notes: >-
+      With Global Payroll there are no extra integration components. With Payroll for North America, Absence Management
+      generates positive input mapped to earnings codes by pay group, which can be held back (Do Not Process) and is
+      converted to paysheets. A third route maps time reporting codes to absence elements through Time and Labor (not
+      drawn). The order of the conversion relative to Finalize is not confirmed from the pages read. In the replacement
+      paid absence is sent from UKG to Oracle Absence Management with HCM Data Loader and paid through the absence
+      payroll elements (XAP-UKG-PAY-02 S04 to S10), then in the Oracle payroll run (PYC-RUN-02). Oracle Absence
+      Management is reached only through those XAP-UKG steps, so ABS is not listed. Unreviewed.
+    steps:
+      - {id: S01, name: "Absence results are finalized for the calendar group", type: startEvent, lane: SYS_PEOPLESOFT, ref: ps_abs_pay,
+         maps_to: [XAP-UKG-PAY-02/S04], notes: "In UKG the trigger is an approved absence that is paid or changes a balance Oracle holds.", next: [S02]}
+      - {id: S02, name: "Which payroll system pays the employee (Job Data)?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ps_abs_pay,
+         maps_to: [], notes: "No equivalent: there is one Oracle payroll.", next: [{to: S03, label: "Global Payroll"}, {to: S04, label: "Payroll for North America"}]}
+      - {id: S03, name: "Global Payroll takes the absence results in its payroll run", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_pay,
+         maps_to: [XAP-UKG-PAY-02/S05, XAP-UKG-PAY-02/S06, XAP-UKG-PAY-02/S09], next: [S07]}
+      - {id: S04, name: "Absence Management generates positive input, mapped to earnings codes by pay group", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_pay,
+         maps_to: [XAP-UKG-PAY-02/S05], notes: "The UKG absence type to Oracle mapping is open (XAP-UKG question 6).", next: [S05]}
+      - {id: S05, name: "Review the generated positive input and mark any items Do Not Process", type: userTask, lane: PAYROLL_MGR, ref: ps_abs_pay,
+         maps_to: [], notes: "No equivalent hold-back step in XAP-UKG-PAY-02. Rejected loads are corrected in UKG or the mapping (S07, S08), and UKG hours are reconciled to the pay in XAP-UKG-PAY-03.", next: [S06]}
+      - {id: S06, name: "Run the absence conversion and load the results to Payroll for North America paysheets", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_abs_pay,
+         maps_to: [XAP-UKG-PAY-02/S06, XAP-UKG-PAY-02/S09], notes: "Paysheets take the absence input when Absence Management is the paysheet update source.", next: [S07]}
+      - {id: S07, name: "Run the payroll that pays the absence", type: userTask, lane: PAYROLL_MGR, ref: ps_abs_pay,
+         maps_to: [PYC-RUN-02/S01, PYC-RUN-02/S06], next: [E01]}
+      - {id: E01, name: "Absence paid in payroll", type: endEvent, lane: PAYROLL_MGR, ref: ps_abs_pay,
+         maps_to: [XAP-UKG-PAY-02/E01, PYC-RUN-02/E01]}
+
+- id: PS-ABS-BAL
+  name: Absence balances
+  chapter: 3
+  processes:
+  - id: PS-ABS-BAL-01
+    name: "View and adjust absence balances"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Who adjusts balances, and the adjustment page used, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [UKG-WFM-TOR-05, UKG-WFM-TOR-06, UKG-WFM-TOR-07, XAP-UKG-PAY-02]
+    notes: >-
+      Employees see current and forecast balances on the Balances page, with opening, earned, taken and adjustment
+      amounts in Balance Details; managers see a team member's balances from Team Time. The pages read do not describe
+      how an administrator adjusts a balance, so that step is shown at the level of the Balance Details adjustment
+      amount only. In the replacement balances are held in UKG (UKG-WFM-TOR-05 View accruals; TOR-06 Payroll accrual
+      reset and TOR-07 Payroll historical corrections, titles only) and checked against Oracle (XAP-UKG-PAY-02 S11).
+      Unreviewed.
+    steps:
+      - {id: S01, name: "A balance is queried or found to be wrong", type: startEvent, lane: EMPLOYEE, ref: ps_abs_emp,
+         maps_to: [], notes: "UKG-WFM-TOR-05 View accruals has no steps yet.", next: [S02]}
+      - {id: S02, name: "View current and forecast balances on the Balances page and the opening, earned, taken and adjustment amounts in Balance Details", type: userTask, lane: EMPLOYEE, ref: ps_abs_emp,
+         maps_to: [], notes: "UKG-WFM-TOR-05 View accruals has no steps yet.", next: [S03]}
+      - {id: S03, name: "View the team member's balances from Team Time, Absence Balances", type: userTask, lane: LINE_MGR, ref: ps_abs_mgr,
+         maps_to: [], notes: "UKG-WFM-TOR-05 View accruals has no steps yet.", next: [S04]}
+      - {id: S04, name: "Does the balance need correcting?", type: exclusiveGateway, lane: HR_SPEC, ref: ps_abs_book,
+         maps_to: [XAP-UKG-PAY-02/S11], notes: "XAP-UKG-PAY-02 S11 checks balances before a termination payout and after a UKG accrual reset or historical correction.", next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: "Adjust the entitlement balance for the employee", type: userTask, lane: HR_SPEC, ref: ps_abs_book,
+         maps_to: [], notes: "No UKG accrual adjustment process is cataloged; the nearest are UKG-WFM-TOR-06 and -07 (titles only). The changed balance then goes to Oracle (XAP-UKG-PAY-02 S10). The PeopleSoft page and role for adjustments are not confirmed from the pages read.", next: [E02]}
+      - {id: E01, name: "Balance confirmed", type: endEvent, lane: HR_SPEC, ref: ps_abs_emp,
+         maps_to: [XAP-UKG-PAY-02/E01], notes: "XAP-UKG-PAY-02 ends with the balances agreeing."}
+      - {id: E02, name: "Balance adjusted", type: endEvent, lane: HR_SPEC, ref: ps_abs_book,
+         maps_to: [], notes: "No equivalent end event; UKG-WFM-TOR-06 and -07 have no steps yet."}

@@ -1,0 +1,527 @@
+# Process catalog -- ITSM (ticketing system), service management with the catalog as CMDB content (ITSM-SVM).
+# Use case from the owner, 2026-11-08 (ITIL-18 in docs/ITIL_Decisions.md): requests raised from the Business Process Hub name
+# a catalog CI; the ITSM routes them by type; changes run through Azure DevOps. "ITSM" stands in for the ticketing system
+# until it is named. Not a vendor guide: every step is a design proposal. Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: ITSM-SVM
+  name: Service management with the catalog as CMDB content
+  product: ITSM (ticketing system, not yet chosen) with Azure DevOps for changes
+  title: ITIL requests that use the Business Process Hub catalog as CMDB content
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/ITIL_Decisions.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/ITIL_Decisions.md
+  version_note: >-
+    Use case, 2026-11-08 (ITIL-18). The ticketing system is not chosen, so it is called ITSM. Support groups are defaults per
+    application until owners are named. The Hub shows a sample ticket only; nothing is stored or sent. Unreviewed.
+
+refs:
+  itil18:
+    title: "ITIL-18 Catalog as CMDB content for ITIL requests"
+    release: not-applicable
+    url: docs/ITIL_Decisions.md
+  ado_boards:
+    title: "Azure Boards documentation"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/devops/boards/
+  ado_pr:
+    title: "Azure Repos: about pull requests"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/devops/repos/git/about-pull-requests
+  ado_pipelines:
+    title: "Azure Pipelines documentation"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/devops/pipelines/
+  ado_approvals:
+    title: "Azure Pipelines: define approvals and checks"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals
+  fabric_perm:
+    title: "Microsoft Fabric: permission model (workspace roles, item permissions, row-level security)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/security/permission-model
+  purview_labels:
+    title: "Microsoft Purview: sensitivity labels (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/sensitivity-labels
+  entra_groups:
+    title: "Microsoft Entra ID: groups and group membership (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups
+  entra_ar:
+    title: "Microsoft Entra ID Governance: access reviews (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+  fabric_licences:
+    title: "Microsoft Fabric: licences and capacity (Free viewers on F64 or larger; Power BI Pro or PPU otherwise and to create or share)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/enterprise/licenses
+  fscr_departments:
+    title: "Oracle Fusion Setup and Configuration Registry (FSCR): Manage Departments skill, task PER_MANAGE_DEPARTMENT (sample, UPL 1.0)"
+    release: "26D"
+    url: https://github.com/oracle/Fusion-Setup-Configuration-Registry/tree/main/pillars/hcm/global-human-resources/departments/manage-departments
+  uc17:
+    title: "Use case UC-17: start in the ITSM; its assistant asks the Hub and orchestrates the application AI agents (owner, 2026-11-14)"
+    release: not-applicable
+    url: local/viewer/use_cases.yaml
+  uc16:
+    title: "Use case UC-16: add a department through the Hub, from request to production (owner, 2026-11-14)"
+    release: not-applicable
+    url: local/viewer/use_cases.yaml
+  purview_workflows:
+    title: "Microsoft Purview: workflows for approvals (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/concept-workflow
+  entra_licensing:
+    title: "Microsoft Entra ID: group-based licensing (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/licensing
+
+areas:
+- id: ITSM-SVM-INT
+  name: Request intake and triage
+  chapter: 1
+  processes:
+  - id: ITSM-SVM-INT-01
+    name: "Raise a request from the Business Process Hub"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      The requester opens a process or step in the Hub and chooses Raise a request. The Hub fills in the affected CI
+      (PRC:<process> or STP:<process>/<step>) and its location; the requester chooses the type and fills in its fields. In
+      the Hub this is a sample ticket only. Unreviewed.
+    steps:
+      - {id: S01, name: "The requester finds the process or step in the Business Process Hub", type: startEvent, lane: EMPLOYEE, ref: itil18, next: [S02]}
+      - {id: S02, name: "Choose Raise a request on the process or on the step row", type: userTask, lane: EMPLOYEE, ref: itil18, notes: "The affected CI is set to PRC:<process> or STP:<process>/<step>.", next: [S03]}
+      - {id: S03, name: "Choose the request type: incident, problem, change, or service request or question", type: userTask, lane: EMPLOYEE, ref: itil18, next: [S04]}
+      - {id: S04, name: "Fill in the fields of that type", type: userTask, lane: EMPLOYEE, ref: itil18, notes: "Fields are defined in local/viewer/itsm_requests.yaml.", next: [S05]}
+      - {id: S05, name: "Create the ticket with the affected CI, its CMDB path and the impacted CIs", type: serviceTask, lane: SYS_ITSM, ref: itil18, notes: "The Hub shows this as a sample ticket and stores or sends nothing.", next: [E01]}
+      - {id: E01, name: "The ticket is New and waits for triage (ITSM-SVM-INT-02)", type: endEvent, lane: SYS_ITSM, ref: itil18}
+  - id: ITSM-SVM-INT-02
+    name: "Classify and prioritise a ticket"
+    node_type: process
+    primary_role: SERVICE_DESK
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      Priority comes from the impact and urgency matrix (P1 to P4). A change or a service request is P3 unless the change
+      is an Emergency change, which is P1. Unreviewed.
+    steps:
+      - {id: S01, name: "A new ticket arrives in the Service Desk queue", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "Check the request type against the description", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [S03]}
+      - {id: S03, name: "Is the type right?", type: exclusiveGateway, lane: SERVICE_DESK, ref: itil18, next: [{to: S05, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S04, name: "Change the type and tell the requester", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [S05]}
+      - {id: S05, name: "Set the priority from impact and urgency", type: serviceTask, lane: SYS_ITSM, ref: itil18, notes: "Matrix in local/viewer/itsm_requests.yaml; Emergency change P1; change and service request P3 otherwise.", next: [S06]}
+      - {id: S06, name: "Is it a P1?", type: exclusiveGateway, lane: SERVICE_DESK, ref: itil18, next: [{to: S07, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S07, name: "Notify the support group lead and the change manager at once", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [E01]}
+      - {id: E01, name: "The ticket is classified and prioritised, ready to assign (ITSM-SVM-INT-03)", type: endEvent, lane: SERVICE_DESK, ref: itil18}
+  - id: ITSM-SVM-INT-03
+    name: "Assign a ticket to its support group"
+    node_type: process
+    primary_role: SERVICE_DESK
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      Incidents go to the affected CI's support group (from the CMDB export); problems to Problem Management; changes to
+      Change Enablement; service requests to the Service Desk fulfilment queue, and questions to the process owner.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "A classified ticket is ready to assign", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "Read the affected CI's support group from the CMDB", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S03]}
+      - {id: S03, name: "Which request type is it?", type: exclusiveGateway, lane: SERVICE_DESK, ref: itil18, next: [{to: S04, label: "Incident"}, {to: S05, label: "Problem"}, {to: S06, label: "Change"}, {to: S07, label: "Service request or question"}]}
+      - {id: S04, name: "Assign to the CI's application support group", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [E01]}
+      - {id: S05, name: "Assign to Problem Management", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [E01]}
+      - {id: S06, name: "Assign to Change Enablement", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [E01]}
+      - {id: S07, name: "Keep in the fulfilment queue, or send a question to the process owner", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [E01]}
+      - {id: E01, name: "The ticket is with the group that works it", type: endEvent, lane: SYS_ITSM, ref: itil18}
+- id: ITSM-SVM-INC
+  name: Incident and problem
+  chapter: 2
+  processes:
+  - id: ITSM-SVM-INC-01
+    name: "Diagnose and resolve an incident"
+    node_type: process
+    primary_role: SUPPORT_ANALYST
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      The support analyst uses the affected CI and the impacted CIs (integrations, services, roles) to diagnose. A
+      recurring or unexplained incident raises a problem (ITSM-SVM-INC-02); a fix that needs a change raises one
+      (ITSM-SVM-CHG-01). Unreviewed.
+    steps:
+      - {id: S01, name: "The incident is assigned to the support group", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "Diagnose with the affected CI and its impacted CIs", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S03]}
+      - {id: S03, name: "Is there a known workaround?", type: exclusiveGateway, lane: SUPPORT_ANALYST, ref: itil18, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Apply the workaround and record it on the ticket", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S05]}
+      - {id: S05, name: "Does the fix need a change?", type: exclusiveGateway, lane: SUPPORT_ANALYST, ref: itil18, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Raise a change linked to the incident (ITSM-SVM-CHG-01)", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S07]}
+      - {id: S07, name: "Resolve the incident and ask the requester to confirm", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S08]}
+      - {id: S08, name: "Does the requester confirm the fix?", type: exclusiveGateway, lane: EMPLOYEE, ref: itil18, next: [{to: S09, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S09, name: "Close the ticket; raise a problem if the incident recurs (ITSM-SVM-INC-02)", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [E01]}
+      - {id: E01, name: "The incident is closed", type: endEvent, lane: SYS_ITSM, ref: itil18}
+  - id: ITSM-SVM-INC-02
+    name: "Find the root cause of a problem and record the known error"
+    node_type: process
+    primary_role: PROBLEM_MGR
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      Problem Management links the related incidents, finds the root cause and records a known error with its
+      workaround. A permanent fix is raised as a change (ITSM-SVM-CHG-01). Unreviewed.
+    steps:
+      - {id: S01, name: "A problem is raised (from an incident or by Problem Management)", type: startEvent, lane: PROBLEM_MGR, ref: itil18, next: [S02]}
+      - {id: S02, name: "Link the related incidents and the affected CI", type: userTask, lane: PROBLEM_MGR, ref: itil18, next: [S03]}
+      - {id: S03, name: "Analyse the root cause with the support analyst", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S04]}
+      - {id: S04, name: "Record the known error and its workaround", type: userTask, lane: PROBLEM_MGR, ref: itil18, next: [S05]}
+      - {id: S05, name: "Is a permanent fix needed?", type: exclusiveGateway, lane: PROBLEM_MGR, ref: itil18, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S06, name: "Raise a change for the fix (ITSM-SVM-CHG-01)", type: userTask, lane: PROBLEM_MGR, ref: itil18, next: [E02]}
+      - {id: E01, name: "The known error is recorded; the workaround stays in use", type: endEvent, lane: PROBLEM_MGR, ref: itil18}
+      - {id: E02, name: "The fix is handed to Change Enablement", type: endEvent, lane: PROBLEM_MGR, ref: itil18}
+- id: ITSM-SVM-CHG
+  name: Change enablement with Azure DevOps
+  chapter: 3
+  processes:
+  - id: ITSM-SVM-CHG-01
+    name: "Record and assess a change"
+    node_type: process
+    primary_role: CHANGE_MGR
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      Change Enablement records the change against the affected CI and assesses it by change type: Standard
+      (pre-approved), Normal (CAB) or Emergency (ECAB, P1). An Azure Boards work item carries the delivery work.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "A change ticket is assigned to Change Enablement", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "Check the reason, risk, test plan and rollback plan", type: userTask, lane: CHANGE_MGR, ref: itil18, next: [S03]}
+      - {id: S03, name: "Which change type is it?", type: exclusiveGateway, lane: CHANGE_MGR, ref: itil18, next: [{to: S04, label: "Standard"}, {to: S05, label: "Normal"}, {to: S06, label: "Emergency"}]}
+      - {id: S04, name: "Confirm it matches a pre-approved standard change", type: userTask, lane: CHANGE_MGR, ref: itil18, next: [S07]}
+      - {id: S05, name: "Schedule it for the CAB", type: userTask, lane: CHANGE_MGR, ref: itil18, next: [S07]}
+      - {id: S06, name: "Call the ECAB and set priority P1", type: userTask, lane: CHANGE_MGR, ref: itil18, next: [S07]}
+      - {id: S07, name: "Create the Azure Boards work item and link it to the ticket", type: serviceTask, lane: SYS_ADO, ref: ado_boards, next: [E01]}
+      - {id: E01, name: "The work item is ready for DevOps (ITSM-SVM-CHG-02)", type: endEvent, lane: SYS_ADO, ref: ado_boards}
+  - id: ITSM-SVM-CHG-02
+    name: "Build and test the change in Azure DevOps"
+    node_type: process
+    primary_role: DEVOPS_ENG
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      The DevOps engineer works the change on a branch, opens a pull request for review and lets the pipeline build and
+      test it. Unreviewed.
+    steps:
+      - {id: S01, name: "The DevOps engineer takes the work item", type: startEvent, lane: DEVOPS_ENG, ref: ado_boards, next: [S02]}
+      - {id: S02, name: "Make the change on a branch linked to the work item", type: userTask, lane: DEVOPS_ENG, ref: ado_pr, next: [S03]}
+      - {id: S03, name: "Open a pull request for review", type: userTask, lane: DEVOPS_ENG, ref: ado_pr, next: [S04]}
+      - {id: S04, name: "Is the pull request approved?", type: exclusiveGateway, lane: DEVOPS_ENG, ref: ado_pr, notes: "Reviewed by another engineer.", next: [{to: S05, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S05, name: "Run the pipeline build and tests", type: serviceTask, lane: SYS_ADO, ref: ado_pipelines, next: [S06]}
+      - {id: S06, name: "Did the build and tests pass?", type: exclusiveGateway, lane: SYS_ADO, ref: ado_pipelines, next: [{to: E01, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: E01, name: "The build is ready for the release gate (ITSM-SVM-CHG-03)", type: endEvent, lane: SYS_ADO, ref: ado_pipelines}
+  - id: ITSM-SVM-CHG-03
+    name: "Approve and deploy the release"
+    node_type: process
+    primary_role: CHANGE_MGR
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      The release approval gate in Azure Pipelines waits for the approval that the change type needs: pre-approved for a
+      Standard change, the CAB for a Normal change, the ECAB for an Emergency change. Unreviewed.
+    steps:
+      - {id: S01, name: "The release reaches the approval gate", type: startEvent, lane: SYS_ADO, ref: ado_approvals, next: [S02]}
+      - {id: S02, name: "Which approval does the change type need?", type: exclusiveGateway, lane: CHANGE_MGR, ref: ado_approvals, next: [{to: S05, label: "Standard (pre-approved)"}, {to: S03, label: "Normal (CAB)"}, {to: S04, label: "Emergency (ECAB)"}]}
+      - {id: S03, name: "The CAB approves or rejects", type: userTask, lane: CHANGE_MGR, ref: ado_approvals, next: [S06]}
+      - {id: S04, name: "The ECAB approves or rejects", type: userTask, lane: CHANGE_MGR, ref: ado_approvals, next: [S06]}
+      - {id: S05, name: "Record the standard change as pre-approved", type: serviceTask, lane: SYS_ADO, ref: ado_approvals, next: [S07]}
+      - {id: S06, name: "Approved?", type: exclusiveGateway, lane: CHANGE_MGR, ref: ado_approvals, next: [{to: S07, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S07, name: "Deploy to production", type: serviceTask, lane: SYS_ADO, ref: ado_pipelines, next: [E01]}
+      - {id: E01, name: "The change is deployed; review follows (ITSM-SVM-CHG-04)", type: endEvent, lane: SYS_ADO, ref: ado_pipelines}
+      - {id: E02, name: "The change is rejected and returned to the requester", type: endEvent, lane: CHANGE_MGR, ref: itil18}
+  - id: ITSM-SVM-CHG-04
+    name: "Review and close the change"
+    node_type: process
+    primary_role: CHANGE_MGR
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      A post-implementation review confirms the change worked. A failed change is rolled back with its rollback plan.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The change is deployed", type: startEvent, lane: SYS_ADO, ref: ado_pipelines, next: [S02]}
+      - {id: S02, name: "Hold the post-implementation review with the requester", type: userTask, lane: CHANGE_MGR, ref: itil18, next: [S03]}
+      - {id: S03, name: "Did the change succeed?", type: exclusiveGateway, lane: CHANGE_MGR, ref: itil18, next: [{to: S05, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S04, name: "Roll back with the rollback plan", type: userTask, lane: DEVOPS_ENG, ref: ado_pipelines, next: [S05]}
+      - {id: S05, name: "Close the work item and the change ticket", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [E01]}
+      - {id: E01, name: "The change is closed", type: endEvent, lane: SYS_ITSM, ref: itil18}
+  - id: ITSM-SVM-CHG-05
+    name: "Request a configuration change from the Hub: add a department"
+    node_type: process
+    primary_role: CHANGE_MGR
+    relevance: review
+    relevance_note: "Use case UC-16 (owner, 2026-11-14). Design only: the ticketing system, the Purview approvers and the Oracle Fusion MCP server are not chosen."
+    status: l4-draft
+    notes: >-
+      The end-to-end flow for a configuration change asked for in the Business Process Hub, with adding a department in
+      Oracle Fusion Cloud as the example (GHR-ORG-03). The requester finds the process in the Hub and selects Request;
+      the Hub asks the questions the change needs, as a guided conversation, and sends the answers to the ITSM. The ITSM
+      evaluates the ticket and asks Microsoft Purview for the approval, which runs as a Purview workflow. With the
+      approval, the ITSM creates the Azure DevOps work item carrying the answers and the approvals. Azure DevOps calls the
+      Oracle Fusion MCP server to make the change in Test, the requester validates it and accepts the change, and Azure
+      DevOps promotes it to Production in a release. The Hub then shows the new configuration. Unreviewed; every step is
+      a design proposal from the owner's use case, steps 1 to 15. Oracle's Fusion Setup and Configuration Registry
+      (FSCR) has the matching setup skill, Manage Departments (task PER_MANAGE_DEPARTMENT, REST data loader), whose input
+      validation lists what the Hub must ask; FSCR is sample material, not an MCP server (backlog SVR-04, SVR-06).
+    steps:
+      - {id: S01, name: "A user needs a new department", type: startEvent, lane: EMPLOYEE, ref: uc16, next: [S02]}
+      - {id: S02, name: "Find the process for adding a department (GHR-ORG-03) in the Hub and select Request", type: userTask, lane: EMPLOYEE, ref: uc16, next: [S03]}
+      - {id: S03, name: "Ask the questions the change needs, one at a time, as a guided conversation", type: serviceTask, lane: SYS_BPH, ref: uc16,
+         notes: "For a department: name, effective start date, division it belongs to, manager, location, legal employers, classification and the chart of accounts values (cost centre). The questions come from the steps of GHR-ORG-03.", next: [S04]}
+      - {id: S04, name: "Answer the questions and submit the request", type: userTask, lane: EMPLOYEE, ref: uc16, next: [S05]}
+      - {id: S05, name: "Send the ITSM a change request with the answers, linked to the process's catalog item", type: serviceTask, lane: SYS_BPH, ref: uc16, next: [S06]}
+      - {id: S06, name: "Evaluate the ticket: is the information complete and is the change allowed?", type: userTask, lane: CHANGE_MGR, ref: itil18, next: [S07]}
+      - {id: S07, name: "Is the request ready for approval?", type: exclusiveGateway, lane: CHANGE_MGR, ref: itil18, next: [{to: S09, label: "Yes"}, {to: S08, label: "No, information missing"}]}
+      - {id: S08, name: "Ask the requester for the missing information", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S04]}
+      - {id: S09, name: "Send Microsoft Purview the approval request", type: serviceTask, lane: SYS_ITSM, ref: uc16, next: [S10]}
+      - {id: S10, name: "Run the approval workflow (PUR-GOV-ACC-03)", type: serviceTask, lane: SYS_PURVIEW, ref: purview_workflows,
+         notes: "The approvers are not named yet: for a department, the HR data owner and the finance owner of the cost centre values are the likely ones.", next: [S11]}
+      - {id: S11, name: "Is the change approved?", type: exclusiveGateway, lane: SYS_PURVIEW, ref: purview_workflows, next: [{to: S12, label: "Approved"}, {to: E02, label: "Rejected"}]}
+      - {id: S12, name: "Notify the ITSM of the approval", type: serviceTask, lane: SYS_PURVIEW, ref: purview_workflows, next: [S13]}
+      - {id: S13, name: "Create the Azure DevOps work item with the answers and the approvals", type: serviceTask, lane: SYS_ITSM, ref: ado_boards, next: [S14]}
+      - {id: S14, name: "Call the Oracle Fusion MCP server to make the change in Test", type: serviceTask, lane: SYS_ADO, ref: ado_pipelines, next: [S15]}
+      - {id: S15, name: "Create the department in the Test environment as GHR-ORG-03 describes", type: serviceTask, lane: SYS_FUSION_MCP, ref: fscr_departments, next: [S16]}
+      - {id: S16, name: "Notify the ITSM that the change is in Test", type: serviceTask, lane: SYS_ADO, ref: ado_pipelines, next: [S17]}
+      - {id: S17, name: "Ask the requester to validate the change in Test", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S18]}
+      - {id: S18, name: "Validate the department in Test", type: userTask, lane: EMPLOYEE, ref: uc16, next: [S19]}
+      - {id: S19, name: "Is the change correct?", type: exclusiveGateway, lane: EMPLOYEE, ref: uc16, next: [{to: S21, label: "Yes"}, {to: S20, label: "No"}]}
+      - {id: S20, name: "Record what is wrong; the work item returns to DevOps", type: userTask, lane: EMPLOYEE, ref: uc16, next: [S14]}
+      - {id: S21, name: "Accept the change in the ITSM", type: userTask, lane: EMPLOYEE, ref: itil18, next: [S22]}
+      - {id: S22, name: "Notify Azure DevOps to include the change in a production release", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S23]}
+      - {id: S23, name: "Promote the change from Test to Production through the release gate (ITSM-SVM-CHG-03)", type: serviceTask, lane: SYS_ADO, ref: ado_approvals, next: [S24]}
+      - {id: S24, name: "Update the Hub with the latest configuration", type: serviceTask, lane: SYS_BPH, ref: uc16, next: [E01]}
+      - {id: E01, name: "The department is live in Production and shown in the Hub", type: endEvent, lane: SYS_BPH, ref: uc16}
+      - {id: E02, name: "The request is rejected and the requester is told why", type: endEvent, lane: SYS_ITSM, ref: itil18}
+  - id: ITSM-SVM-CHG-06
+    name: "Request a configuration change through the ITSM assistant"
+    node_type: process
+    primary_role: CHANGE_MGR
+    relevance: review
+    relevance_note: "Use case UC-17 (owner, 2026-11-14). Design only: the ITSM and its assistant are not chosen, and no application AI agent or MCP server exists yet."
+    status: l4-draft
+    notes: >-
+      The same change as ITSM-SVM-CHG-05, started in the ITSM instead of the Hub. The ITSM sits at the centre of a hub and
+      spoke design and orchestrates the application AI agents (one MCP server per application, backlog SVR-06). The user
+      describes the need to the ITSM's assistant; the ITSM asks the Business Process Hub's agent which business process
+      matches, with its steps, roles and the questions the change needs, and confirms the process with the user. It then
+      collects the answers and continues as ITSM-SVM-CHG-05 from the approval: Microsoft Purview approves, Azure DevOps has
+      the Oracle Fusion agent make the change in Test, the user validates and accepts, the change is promoted to
+      Production and the Hub is updated. The ITSM is the main agent: it tracks the task it gives each application agent
+      on the ticket (waiting, working, done or failed), and an agent that fails or does not answer in time raises an
+      incident (ITSM-SVM-INC-01) instead of leaving the request stuck (owner, 2026-11-14). Shown on the AI Enabled page.
+      Unreviewed; every step is a design proposal.
+    steps:
+      - {id: S01, name: "A user needs a configuration change, such as a new department", type: startEvent, lane: EMPLOYEE, ref: uc17, next: [S02]}
+      - {id: S02, name: "Describe the need to the ITSM's assistant", type: userTask, lane: EMPLOYEE, ref: uc17, next: [S03]}
+      - {id: S03, name: "Ask the Business Process Hub's agent which business process matches the request", type: serviceTask, lane: SYS_ITSM, ref: uc17, next: [S04]}
+      - {id: S04, name: "Return the matching process with its steps, roles, application and the questions the change needs", type: serviceTask, lane: SYS_BPH, ref: uc17,
+         notes: "For a new department the match is GHR-ORG-03 in Oracle Fusion Cloud, and the questions come from its steps and the Oracle setup task's input rules (SVR-04).", next: [S05]}
+      - {id: S05, name: "Show the user the matching process and ask them to confirm it", type: serviceTask, lane: SYS_ITSM, ref: uc17, next: [S06]}
+      - {id: S06, name: "Is this the right process?", type: exclusiveGateway, lane: EMPLOYEE, ref: uc17, next: [{to: S08, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S07, name: "Say more about the need", type: userTask, lane: EMPLOYEE, ref: uc17, next: [S03]}
+      - {id: S08, name: "Ask the questions the change needs, one at a time", type: serviceTask, lane: SYS_ITSM, ref: uc17, next: [S09]}
+      - {id: S09, name: "Answer the questions", type: userTask, lane: EMPLOYEE, ref: uc17, next: [S10]}
+      - {id: S10, name: "Record the change ticket with the answers, linked to the process's catalog item", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S11]}
+      - {id: S11, name: "Hand over to ITSM-SVM-CHG-05 from the approval: Purview approval, change in Test, validation, release to Production and the Hub update", type: serviceTask, lane: SYS_ITSM, ref: uc16, next: [E01]}
+      - {id: E01, name: "The change is live in Production and the Hub shows it", type: endEvent, lane: SYS_ITSM, ref: uc17}
+- id: ITSM-SVM-REQ
+  name: Service request fulfilment
+  chapter: 4
+  processes:
+  - id: ITSM-SVM-REQ-01
+    name: "Fulfil an access, training or data request"
+    node_type: process
+    primary_role: SERVICE_DESK
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      The Service Desk fulfilment queue works access, training and data requests for the affected process. Access goes
+      through the application's own access approval. Access to data or reports in Microsoft Fabric follows
+      ITSM-SVM-REQ-03 (2026-11-11). Access to an application, with its role and the licence check, follows
+      ITSM-SVM-REQ-04 (2026-11-12). Unreviewed. Changed 2026-11-13 (owner): S03 was one task, "Request the access through the
+      application's access approval"; it is now a decision that hands the request to the access request process for the
+      kind of access asked for: S07 Microsoft Fabric data or reports (ITSM-SVM-REQ-03), S08 Microsoft Purview data
+      products (PUR-GOV-ACC-02), S09 a role in any other application, with the licence check (ITSM-SVM-REQ-04, which
+      continues to the Entra access package, XAP-IAM-ACC-01).
+    steps:
+      - {id: S01, name: "A service request reaches the fulfilment queue", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "Which category is it?", type: exclusiveGateway, lane: SERVICE_DESK, ref: itil18, next: [{to: S03, label: "Access"}, {to: S04, label: "Training"}, {to: S05, label: "Data"}]}
+      - {id: S03, name: "Which access is requested?", type: exclusiveGateway, lane: SERVICE_DESK, ref: itil18, next: [{to: S07, label: "Data or reports in Microsoft Fabric"}, {to: S08, label: "Data products in Microsoft Purview"}, {to: S09, label: "A role in an application"}]}
+      - {id: S04, name: "Send the process's training material or book a session", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [S06]}
+      - {id: S05, name: "Ask the support group for the data and send it", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S06]}
+      - {id: S06, name: "The requester confirms and the ticket is closed", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [E01]}
+      - {id: E01, name: "The request is fulfilled", type: endEvent, lane: SYS_ITSM, ref: itil18}
+      - {id: S07, name: "Hand over to ITSM-SVM-REQ-03: request access to data or reports in Microsoft Fabric", type: userTask, lane: SERVICE_DESK, ref: fabric_perm, next: [S06]}
+      - {id: S08, name: "Hand over to PUR-GOV-ACC-02: request access to data products in Microsoft Purview", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [S06]}
+      - {id: S09, name: "Hand over to ITSM-SVM-REQ-04: request access to an application role, with the licence check", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [S06]}
+  - id: ITSM-SVM-REQ-02
+    name: "Answer a question about a process"
+    node_type: process
+    primary_role: PROCESS_OWNER
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      A question (category Information) goes to the process owner, the process's owner role in the CMDB. A question that
+      shows the catalog is wrong becomes a change to the catalog. Unreviewed.
+    steps:
+      - {id: S01, name: "A question about a process reaches the process owner", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "Answer the question on the ticket", type: userTask, lane: PROCESS_OWNER, ref: itil18, next: [S03]}
+      - {id: S03, name: "Does the answer show the catalog is wrong?", type: exclusiveGateway, lane: PROCESS_OWNER, ref: itil18, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Raise a change to the catalog (ITSM-SVM-CHG-01)", type: userTask, lane: PROCESS_OWNER, ref: itil18, next: [S05]}
+      - {id: S05, name: "The requester confirms and the ticket is closed", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [E01]}
+      - {id: E01, name: "The question is answered", type: endEvent, lane: SYS_ITSM, ref: itil18}
+  - id: ITSM-SVM-REQ-03
+    name: "Request access to data or reports in Microsoft Fabric"
+    node_type: process
+    primary_role: SERVICE_DESK
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-11). Design only; the ticketing system is not chosen and no report owners or data stewards are named."
+    status: l4-draft
+    notes: >-
+      A user asks to view a Power BI report or app, to build on a semantic model, or to read lakehouse or warehouse
+      data. The manager confirms the business need, then the data owner approves: the report owner for a report or
+      semantic model, the domain's data steward for lakehouse or warehouse data, as recorded in Purview. Access is
+      granted only by adding the user to an Entra security group already mapped to the Fabric workspace role, app
+      audience, Build permission or row-level security role; nothing is granted directly in Fabric. Data labelled
+      Confidential or higher in Purview gets an end date and a periodic access review; other access lasts until the
+      user leaves or moves (XAP-IAM-JML). A report or dataset that does not exist yet is a change, not access. Each
+      application has its own data warehouse in Fabric (for example the EAM Data Warehouse), holding its data with the
+      appropriate MDM values shared between warehouses (owner, 2026-11-12); a request for an application's warehouse
+      data goes to that application's data steward, and the shared MDM values to the MDM data steward of their domain.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "A request for access to Fabric data or reports reaches the fulfilment queue", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "Does the report or data already exist in Fabric?", type: exclusiveGateway, lane: SERVICE_DESK, ref: fabric_perm, next: [{to: S03, label: "Yes"}, {to: S15, label: "No, it is new"}]}
+      - {id: S03, name: "Record the item and the access asked for: view a report or app, build on a semantic model, or read lakehouse or warehouse data", type: userTask, lane: SERVICE_DESK, ref: fabric_perm, next: [S04]}
+      - {id: S04, name: "Confirm the business need as the requester's manager", type: userTask, lane: LINE_MGR, ref: itil18, next: [S05]}
+      - {id: S05, name: "Does the manager approve?", type: exclusiveGateway, lane: LINE_MGR, ref: itil18, next: [{to: S06, label: "Approved"}, {to: E02, label: "Rejected"}]}
+      - {id: S06, name: "Look up the item's data owner and sensitivity label", type: serviceTask, lane: SYS_PURVIEW, ref: purview_labels, next: [S07]}
+      - {id: S07, name: "Is it a report or semantic model, or lakehouse or warehouse data?", type: exclusiveGateway, lane: SYS_ITSM, ref: fabric_perm, next: [{to: S08, label: "Report or semantic model"}, {to: S09, label: "Lakehouse or warehouse data"}]}
+      - {id: S08, name: "Review the request as the report owner", type: userTask, lane: REPORT_OWNER, ref: fabric_perm, next: [S10]}
+      - {id: S09, name: "Review the request as the domain's data steward", type: userTask, lane: DATA_STEWARD, ref: purview_labels,
+         notes: "Each application has its own data warehouse in Fabric (for example the EAM Data Warehouse): its data steward reviews requests for it; shared MDM values go to the MDM data steward of their domain.", next: [S10]}
+      - {id: S10, name: "Does the data owner approve?", type: exclusiveGateway, lane: SYS_ITSM, ref: itil18, next: [{to: S11, label: "Approved"}, {to: E02, label: "Rejected"}]}
+      - {id: S11, name: "Add the user to the Entra security group mapped to the Fabric role", type: serviceTask, lane: SYS_ENTRA, ref: entra_groups, notes: "The group is mapped to a workspace role, an app audience, Build permission on a semantic model or a row-level security role. No direct grants in Fabric.", next: [S12]}
+      - {id: S12, name: "Is the item labelled Confidential or higher?", type: exclusiveGateway, lane: SYS_PURVIEW, ref: purview_labels, next: [{to: S13, label: "Yes"}, {to: S14, label: "No"}]}
+      - {id: S13, name: "Set an end date on the membership and include it in the periodic access review", type: serviceTask, lane: SYS_ENTRA, ref: entra_ar, next: [S14]}
+      - {id: S14, name: "The requester confirms the access and the ticket is closed", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [E01]}
+      - {id: S15, name: "Raise a change for the new report or dataset (ITSM-SVM-CHG-01)", type: userTask, lane: SERVICE_DESK, ref: itil18, next: [E03]}
+      - {id: E01, name: "The user has the access through the Entra group", type: endEvent, lane: SYS_ITSM, ref: itil18}
+      - {id: E02, name: "The request is rejected and the requester is told why", type: endEvent, lane: SYS_ITSM, ref: itil18}
+      - {id: E03, name: "The new report or dataset is delivered as a change through Azure DevOps", type: endEvent, lane: SYS_ITSM, ref: itil18}
+  - id: ITSM-SVM-REQ-04
+    name: "Request access to an application"
+    node_type: process
+    primary_role: SECURITY_ADMIN
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-12). Design only; the ticketing system is not chosen, and the licence each application and role needs is recorded only for Microsoft Fabric."
+    status: l4-draft
+    notes: >-
+      A user asks for access to an application, for example a Microsoft Fabric licence to view data or reports. The
+      request names at least the application and the access needed, chosen from that application's roles (the Raise a
+      request form lists the roles that act in the application's processes; for Fabric, the workspace roles and Build on
+      a semantic model). Before the approval, the Identity and access (Entra ID) group decides whether a new
+      application licence is needed and records its type and cost on the request, so the approver sees the impact. For
+      Fabric, a Viewer needs only the free licence when the workspace is on an F64 or larger capacity; on a smaller
+      capacity, and to create or share Power BI content, Power BI Pro or Premium Per User. A licence is assigned through
+      the Entra group that carries it. The role owner's approval and provisioning then continue in XAP-IAM-ACC-01, and
+      access to Fabric data or reports continues with the data owner in ITSM-SVM-REQ-03; the manager has already
+      approved. Unreviewed.
+    steps:
+      - {id: S01, name: "A user needs access to an application", type: startEvent, lane: EMPLOYEE, ref: itil18, next: [S02]}
+      - {id: S02, name: "Raise an access request: choose the application, the access needed from that application's roles, and give the business need", type: userTask, lane: EMPLOYEE, ref: itil18,
+         notes: "The form lists the roles of the chosen application; Other lets the requester describe access not listed.", next: [S03]}
+      - {id: S03, name: "Record the application, the role and the requester, and route the request to the Identity and access (Entra ID) group", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S04]}
+      - {id: S04, name: "Look up the licence the application and role need, and whether the requester already holds one", type: userTask, lane: SECURITY_ADMIN, ref: fabric_licences,
+         notes: "Fabric: a Viewer needs only the free licence on an F64 or larger capacity; on a smaller capacity, or to create or share Power BI content, Power BI Pro or Premium Per User. Other applications: to confirm with the application owner.", next: [S05]}
+      - {id: S05, name: "Is a new application licence required?", type: exclusiveGateway, lane: SECURITY_ADMIN, ref: fabric_licences, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Record the licence on the request: its type, its cost and whether one is free in the pool, so the approver sees the impact", type: userTask, lane: SECURITY_ADMIN, ref: itil18, next: [S07]}
+      - {id: S07, name: "Review the request as the requester's manager, with the role and any licence and its cost shown", type: userTask, lane: LINE_MGR, ref: itil18, next: [S08]}
+      - {id: S08, name: "Does the manager approve?", type: exclusiveGateway, lane: LINE_MGR, ref: itil18, next: [{to: S09, label: "Approved"}, {to: E02, label: "Rejected"}]}
+      - {id: S09, name: "Is a new licence to be assigned?", type: exclusiveGateway, lane: SYS_ITSM, ref: itil18, next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+      - {id: S10, name: "Assign the licence by adding the user to the Entra group that carries it", type: serviceTask, lane: SYS_ENTRA, ref: entra_licensing, next: [S11]}
+      - {id: S11, name: "Is it access to data or reports in Microsoft Fabric?", type: exclusiveGateway, lane: SECURITY_ADMIN, ref: fabric_perm, next: [{to: S12, label: "Yes"}, {to: S13, label: "No"}]}
+      - {id: S12, name: "Continue with the data owner's approval and the Fabric security group (ITSM-SVM-REQ-03)", type: userTask, lane: SECURITY_ADMIN, ref: fabric_perm, next: [E03]}
+      - {id: S13, name: "Continue with the role owner's approval and provisioning through the Entra access package (XAP-IAM-ACC-01)", type: userTask, lane: SECURITY_ADMIN, ref: itil18, next: [E01]}
+      - {id: E01, name: "The role owner's approval and provisioning follow", type: endEvent, lane: SECURITY_ADMIN, ref: itil18}
+      - {id: E02, name: "The request is rejected and the requester is told why", type: endEvent, lane: SYS_ITSM, ref: itil18}
+      - {id: E03, name: "The data owner's approval and the Fabric access follow", type: endEvent, lane: SECURITY_ADMIN, ref: fabric_perm}
+- id: ITSM-SVM-CMDB
+  name: CMDB maintenance
+  chapter: 5
+  processes:
+  - id: ITSM-SVM-CMDB-01
+    name: "Export the CMDB content on publish"
+    node_type: process
+    primary_role: SUPPORT_ANALYST
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      The catalog is the source. Every publish of the Hub writes the CIs and relationships (data/cmdb, and
+      output/cmdb/cmdb_cis.csv and cmdb_relationships.csv). A hidden application is left out of that site's CMDB.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The Hub is published", type: startEvent, lane: REX, ref: itil18, next: [S02]}
+      - {id: S02, name: "Build the CIs and relationships from the catalog, roles and connections", type: serviceTask, lane: REX, ref: itil18, notes: "local/viewer/cmdb.py.", next: [S03]}
+      - {id: S03, name: "Leave out the applications hidden on this site", type: serviceTask, lane: REX, ref: itil18, next: [S04]}
+      - {id: S04, name: "Write the CMDB files and the import CSV files", type: serviceTask, lane: REX, ref: itil18, next: [E01]}
+      - {id: E01, name: "The CMDB content is published with the site", type: endEvent, lane: REX, ref: itil18}
+  - id: ITSM-SVM-CMDB-02
+    name: "Import the CMDB content into the ITSM"
+    node_type: process
+    primary_role: SUPPORT_ANALYST
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      The ITSM imports the two CSV files with a generic CMDB import: CIs by ci_id, then relationships by type, from and
+      to. CI IDs are stable across publishes. Unreviewed.
+    steps:
+      - {id: S01, name: "A new CMDB export is published", type: startEvent, lane: REX, ref: itil18, next: [S02]}
+      - {id: S02, name: "Download cmdb_cis.csv and cmdb_relationships.csv", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S03]}
+      - {id: S03, name: "Import the CIs, matching on ci_id", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S04]}
+      - {id: S04, name: "Import the relationships", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S05]}
+      - {id: S05, name: "Did the import report errors?", type: exclusiveGateway, lane: SUPPORT_ANALYST, ref: itil18, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S06, name: "Fix the errors and import again", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S03]}
+      - {id: E01, name: "The ITSM CMDB matches the published catalog", type: endEvent, lane: SYS_ITSM, ref: itil18}
+  - id: ITSM-SVM-CMDB-03
+    name: "Reconcile the ITSM CMDB with the catalog"
+    node_type: process
+    primary_role: SUPPORT_ANALYST
+    relevance: review
+    relevance_note: "Use case (owner, 2026-11-08, ITIL-18). Design only; the ticketing system is not chosen."
+    status: l4-draft
+    notes: >-
+      CIs that are in the ITSM but no longer in the export are retired, never deleted, so old tickets keep their CI.
+      Corrections are made in the catalog, never in the ITSM. Unreviewed.
+    steps:
+      - {id: S01, name: "The reconciliation is due after an import", type: startEvent, lane: SYS_ITSM, ref: itil18, next: [S02]}
+      - {id: S02, name: "List the CIs in the ITSM that are not in the latest export", type: serviceTask, lane: SYS_ITSM, ref: itil18, next: [S03]}
+      - {id: S03, name: "Is any CI missing from the export?", type: exclusiveGateway, lane: SUPPORT_ANALYST, ref: itil18, next: [{to: S04, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S04, name: "Retire each missing CI, keeping it on its old tickets", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S05]}
+      - {id: S05, name: "Raise a catalog change for any CI that should not have gone (ITSM-SVM-CHG-01)", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [E01]}
+      - {id: E01, name: "The ITSM CMDB and the catalog agree", type: endEvent, lane: SYS_ITSM, ref: itil18}

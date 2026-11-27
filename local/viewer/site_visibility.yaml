@@ -1,0 +1,129 @@
+# Which site hides an application (hidden_in) and how other content names it (redact). The Hub's publishing rules; the
+# grouping (applications, pillars, modules) is REX's data/collected/applications.yaml. local/viewer/visibility.py
+# (load_rules) merges each entry here into the application with the same id, giving the document pillars.yaml used to hold.
+#
+# Hiding an application on a site (local/viewer/visibility.py): `hidden_in` lists the sites it is left out of: local (the
+# laptop viewer), full (dist/web) and lite (dist/web-lite, the only source of the WordPress site). There its tree, modules,
+# downloads and overview box are left out and a direct link returns 404. `redact` names it everywhere else: each of
+# `terms` (case-insensitive, whole words, longest first; default: the application's id and name) is replaced by `as`
+# (default "Other system"), its module IDs and the role keys in `lanes` are replaced too, and lanes are shown as `as`.
+# Office downloads are rewritten (on a Roles sheet the hidden lanes' rows are removed); other downloads that name a term
+# are left out. The static build and deploy_wp.py fail if a published file still contains a term, module ID or lane key
+# anywhere, even inside a longer word, unless that word is in `allow`. See the POSSE entry and local/README.md.
+# Owner 2026-11-21: the WordPress site publishes every application; the WordPress admin page (Hidden applications)
+# decides which are shown. The redact blocks below are kept so build-time hiding can be restored with app_visibility.py.
+# Their terms leave out common words (Passport, Benefits Portal, eBilling) that HR and Oracle content uses.
+applications:
+  POSSE:
+    hidden_in: []
+    redact:
+      terms: [POSSE, Computronix, POSSE PLS, POSSE Enterprise Platform]
+      as: "Permitting system"
+      lanes: [SYS_POSSE, POSSE_USER]
+      allow: [possess]
+  BIDTENDER:
+    hidden_in: []
+    redact:
+      terms: [BIDTENDER, "Bids&Tenders (e-procurement portal)", "Bids&Tenders", "Bids&amp;Tenders", "Bids & Tenders", "Bids and Tenders", bidsandtenders]
+      as: "E-procurement portal"
+  ESCRIBE:
+    hidden_in: []
+    redact:
+      terms: [ESCRIBE, "eSCRIBE (meeting management)"]
+      as: "Meeting management system"
+      allow: [describe, prescribe]   # describe, described, prescribed: words that contain escribe
+  ENGAGEHQ:
+    hidden_in: []
+    redact:
+      terms: [ENGAGEHQ, "Granicus EngagementHQ (public engagement)", "Granicus EngagementHQ", EngagementHQ, Granicus]
+      as: "Public engagement platform"
+  ENVOKE:
+    hidden_in: []
+    redact:
+      terms: [ENVOKE, "Envoke (e-mail subscriptions)"]
+      as: "E-mail subscription service"
+  PASSPORT:
+    hidden_in: []
+    redact:
+      terms: ["Passport Parking (pay-by-phone parking)", "Passport Parking", "Passport Labs"]
+      as: "Pay-by-phone parking app"
+  GTECHNA:
+    hidden_in: []
+    redact:
+      terms: [GTECHNA, "gTechna (parking enforcement and penalty payment)"]
+      as: "Parking enforcement system"
+  PAYTICKETS:
+    hidden_in: []
+    redact:
+      terms: [PAYTICKETS, "Paytickets.ca (court fine payment)", Paytickets.ca]
+      as: "Court fine payment site"
+  PRESTO:
+    hidden_in: []
+    redact:
+      terms: [PRESTO, "PRESTO (transit fare payment)", "PRESTO E-Tickets"]
+      as: "Transit fare card system"
+  ONDEMAND:
+    hidden_in: []
+    redact:
+      terms: [ONDEMAND, "Transit on-demand booking app", "Transit On Demand"]
+      as: "On-demand transit booking"
+  RECYCLECOACH:
+    hidden_in: []
+    redact:
+      terms: [RECYCLECOACH, "Recycle Coach (waste collection app)", "Recycle Coach"]
+      as: "Waste collection app"
+  TAXEBILL:
+    hidden_in: []
+    redact:
+      terms: [TAXEBILL, "Property tax eBilling and tax calculator", "Tax eBilling"]
+      as: "Property tax billing site"
+  DYEDURHAM:
+    hidden_in: []
+    redact:
+      terms: [DYEDURHAM, "Dye & Durham (tax certificates)", "Dye & Durham", "Dye &amp; Durham", "Dye and Durham"]
+      as: "Tax certificate service"
+  EPROVAL:
+    hidden_in: []
+    redact:
+      terms: [EPROVAL, "Eproval (film permits)"]
+      as: "Film permit system"
+  SMAPPLY:
+    hidden_in: []
+    redact:
+      terms: [SMAPPLY, "SurveyMonkey Apply (tournament bookings)", "SurveyMonkey Apply", "SM Apply"]
+      as: "Tournament booking system"
+  MISSIONCSO:
+    hidden_in: []
+    redact:
+      terms: [MISSIONCSO, "Mission CSO (child care fee subsidy)", "Mission CSO"]
+      as: "Child care subsidy system"
+  SSPORTAL:
+    hidden_in: []
+    redact:
+      terms: [SSPORTAL, "Special supports benefits portal"]
+      as: "Special supports portal"
+  QUALTRICS:
+    hidden_in: []
+    redact:
+      terms: [QUALTRICS, "Qualtrics (customer surveys)"]
+      as: "Customer survey platform"
+  BAMBOOHR:
+    hidden_in: []
+    redact:
+      terms: [BAMBOOHR, "BambooHR (careers and job applications)"]
+      as: "Careers site"
+  UTILBILL:
+    hidden_in: []
+    redact:
+      terms: [UTILBILL, "Utility billing system (water and wastewater)", "Utility billing system"]
+      as: "Water and wastewater billing"
+  NEPTUNE:
+    hidden_in: []
+    redact:
+      terms: [NEPTUNE, "Neptune AMI (water meter reading)", "Neptune AMI"]
+      as: "Meter reading system"
+  CISCO:
+    hidden_in: []
+    redact:
+      terms: [CISCO, "Cisco contact centre"]
+      as: "Contact centre system"

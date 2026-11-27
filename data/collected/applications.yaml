@@ -1,0 +1,386 @@
+# Applications, then pillars, then modules (REX): the grouping the generator and the viewers use.
+# Module IDs match data/collected/catalog/<id>.yaml.
+# A catalog listed in data/collected/discovery.yaml but missing here appears under Unassigned. A pillar with no registered catalogs
+# is hidden. An application with status: planned shows as a placeholder (with its note) until its first catalog is
+# registered. Pillar and module IDs must be unique across all applications.
+# Oracle grouping follows the workstreams in docs/archive/ERP_SCM_HCM_Detailed_Backlog.md (updated 2026-10-06).
+#
+# Publishing rules are not kept here: which site hides an application (hidden_in) and how other content names it
+# (redact) are the Hub's local/viewer/site_visibility.yaml, merged in by local/viewer/visibility.py (load_rules).
+applications:
+  - id: OFC
+    name: Oracle Fusion Cloud
+    pillars:
+      - id: ERP
+        name: ERP / Finance
+        modules: [GLG, CFG, SLA, C2C, I2P, AST, PRJ, PJC, PJB, CCT, PEM, PPR, GRM, TAX, EXP, RVM, LSA, AHB, FAR, FPS,
+                  FAM, JVM, FEM, FAP, FUS]
+      - id: SCM
+        name: SCM
+        modules: [PRO, RCG, IVM, MNT, PMD, SCC, RPL, OMG, SHP, SLG, PRM, ESR, SCO, FOS, PRI, PLC, SPL, DMG, SOP, OPR,
+                  BLM, MFG, PSC, QMG, PDV, INN, SCL, DCL, CCM, SUC, DNS, CRV, FDC]
+      - id: HCM
+        name: HCM
+        modules: [GHR, HAP, HDL, PYC, PCS, OPI, BEN, CMP, REC, TPR, PRF, ABS, TLB, WFS, LRN, DSK, HDK, WHS, WEL, VOL,
+                  GOL, CAR, TSR, FFM, HEX, HIN, TMB, SWP]
+      - id: PSR
+        name: Public Sector
+        modules: [PSR, CDP, PZN, PFF]
+      - id: XCT
+        name: Cross-cutting (Security and Controls)
+        modules: [ISC, RMC, ARP, SPB, VBS]
+  # Planned applications: placeholders in the viewer. Add pillars and module IDs here as their catalogs are built
+  # and registered in data/collected/discovery.yaml; the placeholder then fills in on the next Reload.
+  - id: EAM
+    name: Octave EAM
+    note: Octave keeps work orders; Oracle takes over stores. Interfaces to Oracle (vendors, department and project
+      IDs, receipts, issues, cost postings) assumed on Oracle Integration Cloud. Cataloged from Octave Attune EAM
+      Help 12.4 (module ATN-EAM, registered 2026-10-15).
+    pillars:
+      - id: AMO
+        name: Asset and Maintenance Operations
+        modules: [ATN-EAM]
+  - id: UKG
+    name: UKG
+    note: Decision 2026-10-17 - UKG owns time, scheduling and absence; Oracle Absence, Time and Labor and Workforce
+      Scheduling are out of scope. Costing to the general ledger and payroll feed stay with Oracle. Skeleton catalog
+      UKG-WFM registered 2026-10-17 from public help titles; no steps. See docs/UKG_Scope_Proposal.md.
+    pillars:
+      - id: WFM
+        name: Workforce Management
+        modules: [UKG-WFM]
+  - id: D365
+    name: Microsoft Dynamics 365 (CRM and Commerce)
+    note: Skeleton catalogs registered 2026-10-17 from Microsoft Learn tables of contents. No steps.
+      Finance, Supply Chain, Human Resources, Project Operations and Business Central are outside this
+      application. Licensed apps and the release the company runs are unrecorded. Commerce sections that
+      post to Dynamics 365 Finance are marked for review; Oracle stays the financial system of record
+      until that boundary is decided. See docs/D365_Scope_Proposal.md.
+    pillars:
+      - id: CRM
+        name: Customer relationship management
+        modules: [D365-SAL, D365-SVC, D365-FLD, D365-CIJ, D365-CID, D365-CVO]
+      - id: COM
+        name: Commerce
+        modules: [D365-COM]
+  - id: POSSE
+    name: POSSE Enterprise Platform
+    note: Computronix POSSE PLS on the POSSE Enterprise Platform. Decision 2026-10-17 — POSSE is the
+      system of record for planning, permitting, licensing and bylaw. Oracle remains the financial
+      system of record. Wave 0 catalog POS-PLS registered 2026-10-17 from the public portal
+      page; vendor process steps are not published. See docs/POSSE_Scope_Proposal.md.
+    pillars:
+      - id: PPLB
+        name: Planning, Permitting, Licensing and Bylaw
+        modules: [POS-PLS]
+  - id: ARCGIS
+    name: Esri ArcGIS (Online and Enterprise)
+    status: planned
+    note: "Added 2026-11-10 (owner) - the GIS platform, in the middle office tier of the Map. ArcGIS Online and ArcGIS
+      Enterprise, with the Octave EAM add-in (ArcGIS Pro add-in, ATN-EAM-GCF-05); ArcGIS is SaaS (owner, 2026-11-10),
+      like every other application. In scope - Field Maps, Survey123 and ArcGIS Hub. Esri ArcGIS Address
+      Manager owns addresses and is the input to the MDM Location golden record. Direct connections - Octave EAM
+      (equipment and GIS features, map search and scheduling), POSSE (real-time Esri GIS, POS-PLS-GIS-01) and Fabric
+      (addresses; ArcGIS GeoAnalytics for Fabric). Map and GIS capabilities of POSSE and Oracle Public Sector (PSR-SEG)
+      compete; their scope is not determined (Capabilities, Maps, GIS and Addresses). Sign-in through Entra ID by SAML.
+      No catalog of its own."
+    pillars: []
+  - id: FABRIC
+    name: Microsoft Fabric
+    note: "Proposal 2026-11-07 - every application sends reporting data to Fabric (medallion lakehouse - Bronze, Silver,
+      Gold) for reports, dashboards and analytics. Fabric is also the MDM hub that shares GL account, cost centre,
+      employee, asset, customer and location with subscribing applications (subscribers TBD); Location is authored in
+      Fabric (inputs TBD). Microsoft Purview is the control layer. Skeleton catalog FAB-ANA from the Learn table of
+      contents; the flows are XAP-RPT. See docs/Fabric_Scope_Proposal.md. Integration: OIC for Oracle connections,
+      Azure Integration Services for the others."
+    pillars:
+      - id: ANA
+        name: Analytics platform
+        modules: [FAB-ANA]
+      - {id: GOV, name: "Governance and control (Microsoft Purview)", modules: [PUR-GOV]}
+  - id: ITSM
+    name: ITSM (ticketing system)
+    note: "Use case 2026-11-08 (ITIL-18) - the ticketing system that owns incidents, problems, changes and service
+      requests, called ITSM until it is chosen. The Hub's catalog is its CMDB content (data/cmdb and output/cmdb); a
+      Raise a request pop-up on each process and step shows a sample ticket and stores or sends nothing. Changes run
+      through Azure DevOps. Catalog ITSM-SVM. See docs/ITIL_Decisions.md (ITIL-18)."
+    pillars:
+      - id: SVM
+        name: Service Management
+        modules: [ITSM-SVM]
+  - id: PPM
+    name: PPM (project portfolio tool)
+    status: planned
+    note: "Sample use 2026-11-08 (docs/superpowers/specs/2026-11-08-projects-ppm-design.md) - the project portfolio tool,
+      called PPM because the product is not chosen. A project created in Oracle Project Management is published to PPM,
+      which keeps its business process scope as Hub catalog IDs and publishes it to Azure DevOps as work items. No
+      catalog of its own; the flows are XAP-PPM. The sample projects (local/viewer/projects.yaml) are fictional."
+    pillars: []
+  - id: ADO
+    name: Azure DevOps
+    status: planned
+    note: "Sample use 2026-11-08 (docs/superpowers/specs/2026-11-08-projects-ppm-design.md) - Azure Boards receives each
+      project's scope from PPM as work items (module to area path, process to Epic, step to User story) and reports
+      their status back. Changes also run through Azure DevOps (ITSM-SVM). No catalog of its own; the flows are
+      XAP-PPM."
+    pillars: []
+  - id: ENTRA
+    name: Microsoft Entra ID (Active Directory)
+    status: planned
+    note: "Decision ISC-01 (2026-11-08, docs/ITIL_Decisions.md) - Microsoft Entra ID, formerly Azure Active Directory, is the
+      identity provider for every application. Users sign in to each application through Entra ID; accounts follow the
+      employee's joiner, mover and leaver events in Oracle HCM; access is requested, approved and reviewed in Entra ID.
+      Every application is SaaS and the directory is cloud-only (no on-premises Active Directory, Entra Connect or Cloud
+      Sync). No catalog of its own; the flows are XAP-IAM. Sign-in per application: app_connections.yaml identity."
+    pillars: []
+  # Placeholders 2026-11-11: applications the client's public web site names or links to (checked 2026-11-11). Each is a
+  # box on the Map with sample integrations (app_connections.yaml, marked "Sample"); none has a catalog. Confidence:
+  # "named" = the product is named in page text; "linked" = inferred from a link, iframe or page fingerprint.
+  - id: PERFECTMIND
+    name: PerfectMind (recreation registration)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (linked) - recreation program registration, drop-ins and
+      facility booking, with card payments. Public and staff. Sample integrations - revenue to Oracle, customers to
+      Dynamics 365, facility locations from ArcGIS, reporting to Fabric. No catalog."
+    pillars: []
+  - id: BIDTENDER
+    name: Bids&Tenders (e-procurement portal)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - bid postings, vendor registration and award
+      notices. Public (vendors) and procurement staff. Sample integrations - suppliers and commodity codes from Oracle,
+      awards back to Oracle Procurement. No catalog."
+    pillars: []
+  - id: ESCRIBE
+    name: eSCRIBE (meeting management)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - board and committee agendas, minutes, reports
+      and meeting video (live streams through ISILive and YouTube). Public and clerks. Sample integration - approved
+      reports and minutes filed to SharePoint. No catalog."
+    pillars: []
+  - id: ENGAGEHQ
+    name: Granicus EngagementHQ (public engagement)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named platform; vendor from the page fingerprint) -
+      online consultations and surveys. Public. Sample integrations - map pins from ArcGIS, results to Fabric. No catalog."
+    pillars: []
+  - id: ENVOKE
+    name: Envoke (e-mail subscriptions)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (linked) - sign-up for e-mail updates and newsletters.
+      Public. Sample integration - subscriber consent and contact lists from Dynamics 365. No catalog."
+    pillars: []
+  - id: PASSPORT
+    name: Passport Parking (pay-by-phone parking)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - pay-by-phone on-street and lot parking, card
+      payments. Public. Sample integrations - parking revenue to Oracle, zones from ArcGIS, paid sessions to enforcement
+      (gTechna). No catalog."
+    pillars: []
+  - id: GTECHNA
+    name: gTechna (parking enforcement and penalty payment)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (linked) - parking penalty notice lookup and online
+      payment. Public and enforcement staff. Sample integration - penalty revenue and receivables to Oracle. No catalog."
+    pillars: []
+  - id: PAYTICKETS
+    name: Paytickets.ca (court fine payment)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - online payment of court fine tickets. Public.
+      Sample integration - fine payments to Oracle. No catalog."
+    pillars: []
+  - id: PRESTO
+    name: PRESTO (transit fare payment)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - transit fare cards, contactless payment and
+      the PRESTO E-Tickets app; run by a regional transit agency. Public. Sample integrations - fare revenue settlement
+      to Oracle, fare-assistance concessions from the benefits portal. No catalog."
+    pillars: []
+  - id: ONDEMAND
+    name: Transit on-demand booking app
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named app; vendor not named, to confirm) - on-demand
+      transit trip booking in one service zone. Real-time trip information is also published as a GTFS feed to Transit,
+      Moovit, Google Maps and Apple Maps. Public. Sample integrations - stops and zone from ArcGIS, ridership to Fabric.
+      No catalog."
+    pillars: []
+  - id: RECYCLECOACH
+    name: Recycle Coach (waste collection app)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - collection schedules, reminders and what goes
+      where. Public. Sample integrations - collection zones and addresses from ArcGIS, missed-collection reports to
+      Dynamics 365 cases. No catalog."
+    pillars: []
+  - id: UTILBILL
+    name: Utility billing system (water and wastewater)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named service; the billing product is not named, to
+      confirm) - water and wastewater billing brought in-house from an outside utility in 2026; card payment through the
+      customer portal, pre-authorized debit and bank bill payment. Staff. Sample integrations - meter reads from Neptune,
+      billing and receivables to Oracle, account summary to the Dynamics 365 portal, reporting to Fabric. No catalog."
+    pillars: []
+  - id: NEPTUNE
+    name: Neptune AMI (water meter reading)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - advanced metering infrastructure pilot (meter
+      interface units and data collector). Staff. Sample integrations - meter reads to the utility billing system, meter
+      alarms to Octave EAM. No catalog."
+    pillars: []
+  - id: TAXEBILL
+    name: Property tax eBilling and tax calculator
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - electronic property tax bills and a tax
+      estimate calculator, both custom web applications; the property tax system behind them is not named. Public.
+      Sample integrations - eBilling enrolment to the Dynamics 365 customer, reporting to Fabric. No catalog."
+    pillars: []
+  - id: DYEDURHAM
+    name: Dye & Durham (tax certificates)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - online tax certificate requests by lawyers,
+      paid by card through Moneris. Public. Sample integration - certificate fees to Oracle. No catalog."
+    pillars: []
+  - id: EPROVAL
+    name: Eproval (film permits)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - film permit applications and review. Public and
+      film office. Sample integrations - permit fees to Oracle, locations and road closures from ArcGIS. No catalog."
+    pillars: []
+  - id: SMAPPLY
+    name: SurveyMonkey Apply (tournament bookings)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (linked) - sport and event tournament booking
+      applications. Public. Sample integration - approved requests booked in PerfectMind. No catalog."
+    pillars: []
+  - id: MISSIONCSO
+    name: Mission CSO (child care fee subsidy)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - online child care fee subsidy applications.
+      Public. Sample integration - subsidy payments to operators as Oracle payables invoices. No catalog."
+    pillars: []
+  - id: SSPORTAL
+    name: Special supports benefits portal
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - online applications for special supports and
+      transit fare assistance; a custom web application. Public. Sample integrations - benefit payments to Oracle,
+      applicants to Dynamics 365, concessions to PRESTO. No catalog."
+    pillars: []
+  - id: QUALTRICS
+    name: Qualtrics (customer surveys)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (linked) - transit customer surveys. Public. Sample
+      integration - responses to Fabric. No catalog."
+    pillars: []
+  - id: BAMBOOHR
+    name: BambooHR (careers and job applications)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (linked) - external job postings and applications.
+      Public. Sample integrations - vacant positions from Oracle HCM, hired candidates to Oracle HCM. Overlaps Oracle
+      Recruiting (REC); scope to decide. No catalog."
+    pillars: []
+  - id: CISCO
+    name: Cisco contact centre
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (named) - customer contact centre call queues and call
+      recording. Staff. Sample integration - caller details and recording link on the Dynamics 365 case. No catalog."
+    pillars: []
+  - id: SHAREPOINT
+    name: Microsoft SharePoint Online (intranet)
+    status: planned
+    note: "Placeholder 2026-11-11 from the client's public web site (linked) - the employee intranet, linked for benefits.
+      Staff. Sample integrations - eSCRIBE reports and minutes filed to a library, Power BI (Fabric) reports embedded on
+      pages. No catalog."
+    pillars: []
+  - id: XAP
+    name: Cross-application processes
+    note: Business processes that run across more than one application. First entries 2026-10-17 are the Octave EAM
+      and Oracle procurement flows (Options A and B), proposed and undecided. See docs/EAM_Oracle_Procurement_Integration.md.
+      Added 2026-10-19 are Dynamics 365 Commerce, Octave EAM and POSSE as subledgers of the Oracle General Ledger, and the
+      amended Month End Close (see docs/D365_EAM_Subledger_Close.md), UKG and Oracle HCM and payroll, and Dynamics 365 cases to Octave EAM service requests (see docs/XAP_UKG_and_Service_Requests.md).
+      Added 2026-11-07 is reporting and master data in Microsoft Fabric, controlled by Microsoft Purview, for every application (see docs/Fabric_Scope_Proposal.md).
+      Added 2026-11-08 are projects from Oracle to the portfolio tool (PPM) and Azure DevOps (see docs/superpowers/specs/2026-11-08-projects-ppm-design.md).
+      Added 2026-11-08 is identity, sign-on and access through Microsoft Entra ID (see docs/superpowers/specs/2026-11-08-entra-identity-design.md).
+    pillars:
+      - id: PEP
+        name: Procurement and payables for Octave EAM
+        modules: [XAP-EAM]
+      - id: FCL
+        name: Subledger feeds and financial close
+        modules: [XAP-FIN]
+      - id: HRP
+        name: Workers, time and pay between UKG and Oracle
+        modules: [XAP-UKG]
+      - id: SRQ
+        name: Customer service cases and EAM service requests
+        modules: [XAP-SVC]
+      - id: RPT
+        name: Reporting and master data in Microsoft Fabric
+        modules: [XAP-RPT]
+      - id: PJD
+        name: Projects, portfolio scope and delivery
+        modules: [XAP-PPM]
+      - id: IAM
+        name: Identity, sign-on and access
+        modules: [XAP-IAM]
+      # Owner 2026-11-11: Octave EAM may go live before Oracle; until then it integrates with the legacy NetSuite.
+      - id: INT
+        name: "Interim: Octave EAM and NetSuite (until Oracle goes live)"
+        modules: [XAP-NSI]
+      # Owner 2026-11-12: every cross-application process has a monthly integration attestation (generated).
+      - id: ATT
+        name: Monthly integration attestation
+        modules: [XAP-ATT]
+  - id: REX
+    name: REX
+    pillars:
+      - id: BPR
+        name: Business Processes
+        modules: [EVD]
+  # Legacy applications (owner, 2026-11-11): being replaced. `legacy.replaced_by` names the replacement applications. The
+  # viewer lists them last, under a Legacy heading, and marks them; a legacy catalog's processes carry `replaced_by` and
+  # their steps `maps_to` (see data/collected/catalog/ns-pro.yaml), shown on both the legacy and the replacement process.
+  - id: NETSUITE
+    name: Oracle NetSuite (legacy)
+    legacy:
+      replaced_by: [OFC, EAM]
+    note: "Legacy ERP (2026-11-11) - finance and procurement today, replaced by Oracle Fusion Cloud, with Octave EAM raising
+      the requisitions for work order parts. Procurement (NS-PRO) is mapped to the Octave EAM and Oracle procurement flows
+      (XAP-EAM). Drafted from public product documentation; unreviewed."
+    pillars:
+      - id: NSP
+        name: Procurement (legacy)
+        modules: [NS-PRO]
+  - id: BASWARE
+    name: Basware (legacy)
+    status: planned
+    legacy:
+      replaced_by: [OFC]
+    note: "Legacy (2026-11-11) - captures vendor invoices and matches them to NetSuite purchase orders and receipts, then
+      transfers the approved invoice to NetSuite. Its steps are in the NetSuite procurement processes (NS-PRO-INV-01);
+      Oracle Payables replaces it. No catalog of its own."
+    pillars: []
+  - id: PSFIN
+    name: Oracle PeopleSoft Financials (legacy)
+    legacy:
+      replaced_by: [OFC]
+    note: "Legacy financials and supply chain, replaced by Oracle Fusion Cloud. Its core processes (PSF-*) - general
+      ledger, payables, receivables, asset management, purchasing, eProcurement, inventory, billing, cash management
+      and expenses - are mapped step by step to the replacement processes in Oracle Financials, Procurement and
+      Supply Chain (2026-11-13). Drafted from PeopleSoft FSCM 9.2 PeopleBooks, not this business's configuration;
+      which modules are licensed and in use is to confirm. Sample integrations - one-time conversion of balances and
+      open transactions to Oracle. Unreviewed."
+    pillars:
+      - id: PSF
+        name: FSCM 9.2 (legacy)
+        modules: [PSF-GL, PSF-AP, PSF-AR, PSF-AM, PSF-PO, PSF-EP, PSF-IN, PSF-BI, PSF-CM, PSF-EX]
+  - id: PEOPLESOFT
+    name: Oracle PeopleSoft HR (HCM 9.2, legacy)
+    legacy:
+      replaced_by: [OFC, UKG]
+    note: "Legacy HR, payroll and self-service, replaced by Oracle Fusion Cloud HCM, with time and absence in UKG (decision
+      A5). Its processes (PS-*) are mapped step by step to the replacement processes (2026-11-12). Drafted from PeopleSoft
+      HCM 9.2 PeopleBooks, not this business's configuration; which modules are licensed and in use is to confirm.
+      Sample integrations - one-time conversion of workers and pay history to Oracle, history kept in Fabric after
+      retirement. Unreviewed."
+    pillars:
+      - id: PSH
+        name: HCM 9.2 (legacy)
+        modules: [PS-HR, PS-ESS, PS-PAY, PS-BEN, PS-ABS, PS-TL, PS-REC, PS-EPF, PS-CMP, PS-LRN]

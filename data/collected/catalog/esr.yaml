@@ -1,0 +1,142 @@
+# Process catalog -- E-Signatures and E-Records (ESR). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: ESR
+  name: E-Signatures and E-Records
+  product: Oracle Fusion Cloud SCM
+  title: Using E-Signatures and E-Records
+  target_release: 26C
+  source_release: 26C
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/fauee/using-e-signatures-and-e-records.pdf
+  source_part_no: G56317-01
+  source_file: fauee_26c_using-e-signatures-and-e-records.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/fauee/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/esr_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26C). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: ESR-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: ESR-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: ESR-INT
+  name: Introduction
+  chapter: 1
+  page: 1
+  processes:
+  - id: ESR-INT-01
+    name: Overview of Oracle Electronic Signatures and Electronic Records
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: ESR-INT-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: ESR-ELR
+  name: Electronic Records
+  chapter: 2
+  page: 3
+  processes:
+  - id: ESR-ELR-01
+    name: Overview of Electronic Records Work Area
+    page: 3
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: ESR-ELR-02
+    name: E-Signatures and E-Records Process Flow
+    page: 3
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Inline approval is on printed pages 4-5. Deferred approval is on pages 5-6. Inline approval must finish before the transaction is saved. A rejected inline record cannot be saved. The transaction list on pages 4-5 is the set of transactions that support inline approval, not extra steps."
+    steps:
+      - {id: S01, name: A supply chain transaction needs an e-signature, type: startEvent, lane: PROC_APP_ADMIN, page: 3, next: [S02]}
+      - {id: S02, name: "Which approval process?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 3, next: [{to: S03, label: Inline approval process}, {to: S10, label: Deferred approval process}]}
+      - {id: S03, name: Initiate the approval from the supply chain application, type: userTask, lane: PROC_APP_ADMIN, page: 4, next: [S04]}
+      - {id: S04, name: Determine whether an e-signature is required, type: serviceTask, lane: SYS_BPM, page: 4, app_service: E-Signatures and E-Records, next: [S05]}
+      - {id: S05, name: "Is an e-signature required?", type: exclusiveGateway, lane: SYS_BPM, page: 4, next: [{to: S06, label: required}, {to: E01, label: not required}]}
+      - {id: S06, name: Invoke the BPM approval task flow and open the E-Signature page, type: serviceTask, lane: SYS_BPM, page: 4, app_service: Oracle BPM approval task flow, next: [S07]}
+      - {id: S07, name: "Is the user also an approver?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 4, next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: Enter the e-signature details and approve the e-record, type: userTask, lane: PROC_APP_ADMIN, page: 4, next: [S09]}
+      - {id: S09, name: "Other approvers open the notification, enter their user ID and password, and approve", type: userTask, lane: PROC_APP_ADMIN, page: 4, next: [S16]}
+      - {id: S10, name: Call the E-Signatures and E-Records API, type: serviceTask, lane: SYS_BPM, page: 6, app_service: E-Signatures and E-Records API, next: [S11]}
+      - {id: S11, name: "Is an e-signature required?", type: exclusiveGateway, lane: SYS_BPM, page: 6, next: [{to: S12, label: required}, {to: E01, label: not required}]}
+      - {id: S12, name: Invoke the BPM task flow and set the transaction to Pending Approval, type: serviceTask, lane: SYS_BPM, page: 6, app_service: Oracle BPM approval task flow, next: [S13]}
+      - {id: S13, name: "Approvers open the notification, enter their user ID and password, and approve or reject", type: userTask, lane: PROC_APP_ADMIN, page: 6, next: [S14]}
+      - {id: S14, name: Approval outcome, type: exclusiveGateway, lane: SYS_BPM, page: 6, next: [{to: S15, label: approved}, {to: S17, label: rejected}]}
+      - {id: S15, name: Set the transaction to Approved, type: serviceTask, lane: SYS_BPM, page: 6, app_service: E-Signatures and E-Records, next: [E02]}
+      - {id: S16, name: Change the transaction status and commit it, type: userTask, lane: PROC_APP_ADMIN, page: 4, next: [E02]}
+      - {id: S17, name: Set the transaction to Draft, type: serviceTask, lane: SYS_BPM, page: 6, app_service: E-Signatures and E-Records, next: [E03]}
+      - {id: E01, name: No e-signature is required, type: endEvent, lane: PROC_APP_ADMIN, page: 4}
+      - {id: E02, name: The transaction is approved and committed, type: endEvent, lane: PROC_APP_ADMIN, page: 6}
+      - {id: E03, name: The transaction is rejected and set to Draft, type: endEvent, lane: PROC_APP_ADMIN, page: 6}
+  - id: ESR-ELR-03
+    name: How You Use E-Signatures
+    page: 6
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "How You Use E-Signatures, printed pages 6-7. Inline approval sends notifications and opens the E-Signature page at the same time. The page table lists Signer, Signature Meaning, Comments, User Name, Password, and the confirmation check box. Refresh updates approval status. Back cancels the approval and nothing is saved. Approvers are defined in Manage Task Configurations for Supply Chain Management, which is a setup task and not part of this flow."
+    steps:
+      - {id: S01, name: A supply chain transaction is ready for an e-signature, type: startEvent, lane: PROC_APP_ADMIN, page: 6, next: [S02]}
+      - {id: S02, name: "Which approval process?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 6, next: [{to: S03, label: Inline E-Signature Approval Process}, {to: S08, label: Deferred E-Signature Approval Process}]}
+      - {id: S03, name: Send BPM notifications and open the E-Signature page, type: parallelGateway, lane: SYS_BPM, page: 6, next: [S04, S05]}
+      - {id: S04, name: Approvers open the pending notification and approve the e-record, type: userTask, lane: PROC_APP_ADMIN, page: 6, next: [S06]}
+      - {id: S05, name: "What does the initiator do on the E-Signature page?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 7, next: [{to: S06, label: Approve or Reject}, {to: S05, label: Refresh}, {to: E01, label: Back}]}
+      - {id: S06, name: Approvals received, type: parallelGateway, lane: SYS_BPM, page: 6, next: [S07]}
+      - {id: S07, name: Update and commit the transaction in the application that started the approval, type: userTask, lane: PROC_APP_ADMIN, page: 6, next: [E02]}
+      - {id: S08, name: Set the transaction to Pending Approval and send BPM notifications, type: serviceTask, lane: SYS_BPM, page: 6, app_service: Oracle BPM approval task flow, next: [S09]}
+      - {id: S09, name: "Approvers open the notification, read the e-record, and approve or reject it", type: userTask, lane: PROC_APP_ADMIN, page: 6, next: [S10]}
+      - {id: S10, name: Approval outcome, type: exclusiveGateway, lane: SYS_BPM, page: 6, next: [{to: S11, label: approved}, {to: S12, label: rejected}]}
+      - {id: S11, name: Set the transaction to Approved and commit it, type: serviceTask, lane: SYS_BPM, page: 6, app_service: E-Signatures and E-Records, next: [E02]}
+      - {id: S12, name: Set the transaction to Draft, type: serviceTask, lane: SYS_BPM, page: 6, app_service: E-Signatures and E-Records, next: [E03]}
+      - {id: E01, name: The approval is canceled and no record is saved, type: endEvent, lane: PROC_APP_ADMIN, page: 8}
+      - {id: E02, name: The transaction is approved and committed, type: endEvent, lane: PROC_APP_ADMIN, page: 6}
+      - {id: E03, name: The transaction is rejected and set to Draft, type: endEvent, lane: PROC_APP_ADMIN, page: 6}
+  - id: ESR-ELR-04
+    name: What's an electronic record?
+    page: 8
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: ESR-ELR-05
+    name: FAQs for E-Signatures
+    page: 8
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton

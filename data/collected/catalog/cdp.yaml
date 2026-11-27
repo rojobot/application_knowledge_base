@@ -1,0 +1,2390 @@
+# Process catalog -- Community Development Permits (CDP). Skeleton: L1 to L3 only, built from the guide outlines.
+# Not the operational system (2026-10-17). POSSE is the system of record for permitting. This catalog stays as the Oracle guide.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: CDP
+  name: Community Development Permits
+  product: Oracle Public Sector Compliance and Regulation Common
+  title: Using Community Development Permits
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/public-sector-compliance-regulation-common/26d/permu/using-community-development-permits.pdf
+  source_part_no: G61428-01
+  source_file: permu_26d_using-community-development-permits.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/public-sector-compliance-regulation-common/26d/permu/index.html
+  version_note: 'Not the operational system (2026-10-17). POSSE is the system of record for permitting. Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: CDP-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: CDP-OVW-00
+    name: Overview
+    node_type: process
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: CDP-MPU
+  name: Managing Public Users
+  chapter: 1
+  page: 3
+  processes:
+  - id: CDP-MPU-01
+    name: The Public User Registration Process
+    page: 3
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "No permitting roles are defined in the roles file, so the customer lane is used for the public user or applicant and the employee lane for agency staff."
+    steps:
+      - {id: S01, name: An anonymous public user needs to start or work on an application, type: startEvent, lane: CUSTOMER, page: 3, next: [S02]}
+      - {id: S02, name: Click the account avatar on the anonymous landing page and choose to register, type: userTask, lane: CUSTOMER, page: 3, next: [S03]}
+      - {id: S03, name: "Enter the name, email address (which becomes the user name), phone, address, optional business details, and the IVR access code if enabled", type: userTask, lane: CUSTOMER, page: 3, next: [S04]}
+      - {id: S04, name: "Terms of use required?", type: exclusiveGateway, lane: CUSTOMER, page: 4, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Open the terms of use drawer, select the agreement checkbox and continue", type: userTask, lane: CUSTOMER, page: 5, next: [S06]}
+      - {id: S06, name: "Click Register; a confirmation page shows the registration ID (the party ID)", type: userTask, lane: CUSTOMER, page: 5, next: [S07]}
+      - {id: S07, name: Create the account in Oracle Permitting and Licensing and in Oracle Fusion and email a completion link, type: serviceTask, lane: SYS_IT, page: 6, next: [S08]}
+      - {id: S08, name: "Follow the email link, set the password on the Reset Password page and submit", type: userTask, lane: CUSTOMER, page: 6, next: [S09]}
+      - {id: S09, name: Sign in to the landing page for registered public users, type: userTask, lane: CUSTOMER, page: 6, notes: "Agency staff completing an application for a public user can register them, but the user must still set the password and accept the terms on first sign in.", next: [E01]}
+      - {id: E01, name: Public user registered, type: endEvent, lane: CUSTOMER, page: 6}
+  - id: CDP-MPU-02
+    name: Accessing Public User Account Information
+    page: 6
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Account information needs to be viewed or changed, type: startEvent, lane: EMPLOYEE, page: 6, next: [S02]}
+      - {id: S02, name: "Registered user or agency staff?", type: exclusiveGateway, lane: EMPLOYEE, page: 6, next: [{to: S03, label: Registered public user}, {to: S04, label: Agency staff}]}
+      - {id: S03, name: "Sign in, click the account avatar with the initials and select Manage Account", type: userTask, lane: CUSTOMER, page: 7, next: [E01]}
+      - {id: S04, name: "Open the Public User Access page, review the accounts and any condition links, and select the account row to open Manage User Account", type: userTask, lane: EMPLOYEE, page: 7, notes: "The Add (+) button on this page opens the Register page to create an account.", next: [E01]}
+      - {id: E01, name: Account information open, type: endEvent, lane: EMPLOYEE, page: 7}
+  - id: CDP-MPU-03
+    name: Managing Public User Accounts
+    page: 7
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A public user's account details change", type: startEvent, lane: CUSTOMER, page: 7, next: [S02]}
+      - {id: S02, name: Open Manage Account, type: userTask, lane: CUSTOMER, page: 7, next: [S03]}
+      - {id: S03, name: "Update the name details, hide contact information if allowed, and the access details including the IVR access code", type: userTask, lane: CUSTOMER, page: 8, next: [S04]}
+      - {id: S04, name: "Update business information and add addresses, phone numbers and email addresses, setting a default for each", type: userTask, lane: CUSTOMER, page: 8, next: [S05]}
+      - {id: S05, name: Add account contacts for use on applications, type: userTask, lane: CUSTOMER, page: 9, next: [S06]}
+      - {id: S06, name: "Review active conditions and the accepted terms of use, and add attachments if the agency allows it", type: userTask, lane: CUSTOMER, page: 9, notes: "Only agency staff can apply or resolve conditions; passwords are not visible to staff.", next: [E01]}
+      - {id: E01, name: Account updated, type: endEvent, lane: CUSTOMER, page: 10}
+  - id: CDP-MPU-04
+    name: Managing Account Conditions
+    page: 10
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "An account needs to be restricted, warned or released", type: startEvent, lane: EMPLOYEE, page: 10, next: [S02]}
+      - {id: S02, name: Open the Public User Access page and select the account, type: userTask, lane: EMPLOYEE, page: 10, next: [S03]}
+      - {id: S03, name: Open the Conditions drawer with the pencil icon, type: userTask, lane: EMPLOYEE, page: 11, next: [S04]}
+      - {id: S04, name: "Add or resolve a condition?", type: exclusiveGateway, lane: EMPLOYEE, page: 11, next: [{to: S05, label: Add}, {to: S06, label: Resolve}]}
+      - {id: S05, name: "Add a condition from the agency-defined list; its severity (such as Lock, Hold or Notice) controls which activities are limited or warned", type: userTask, lane: EMPLOYEE, page: 12, next: [E01]}
+      - {id: S06, name: Mark the condition as resolved so the restrictions are removed, type: userTask, lane: EMPLOYEE, page: 13, next: [E01]}
+      - {id: E01, name: Account conditions up to date, type: endEvent, lane: EMPLOYEE, page: 14}
+  - id: CDP-MPU-05
+    name: Overview of Application Access for Contacts
+    page: 14
+    node_type: reference
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+  - id: CDP-MPU-06
+    name: Overview of Public Landing Pages
+    page: 16
+    node_type: reference
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+  - id: CDP-MPU-07
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: CDP-APP
+  name: Applying for a Permit
+  chapter: 2
+  page: 21
+  processes:
+  - id: CDP-APP-01
+    name: Security Details for Applying for a Permit
+    page: 21
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user wants to apply for a permit, type: startEvent, lane: CUSTOMER, page: 21, next: [S02]}
+      - {id: S02, name: "Anonymous users can browse application types but must sign in or register to apply; agency staff and registered users with the right job roles can start an application", type: userTask, lane: CUSTOMER, page: 21, next: [S03]}
+      - {id: S03, name: "Access to the application depends on the user's primary role and its job roles and abstract roles", type: serviceTask, lane: SYS_SEC, page: 22, next: [E01]}
+      - {id: E01, name: User allowed to apply, type: endEvent, lane: CUSTOMER, page: 22}
+  - id: CDP-APP-02
+    name: Choosing an Application Type
+    page: 22
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The applicant must choose what type of application is needed, type: startEvent, lane: CUSTOMER, page: 22, next: [S02]}
+      - {id: S02, name: "Open the apply page from the landing page Apply button, or the Apply button after signing in", type: userTask, lane: CUSTOMER, page: 22, next: [S03]}
+      - {id: S03, name: "How to find the application type?", type: exclusiveGateway, lane: CUSTOMER, page: 23, next: [{to: S04, label: Search}, {to: S05, label: Explore categories}, {to: S06, label: Recent and Popular}, {to: S07, label: Guide}]}
+      - {id: S04, name: Enter characters in the search field and select the application type, type: userTask, lane: CUSTOMER, page: 24, next: [S08]}
+      - {id: S05, name: Open a category card and choose an application type from it, type: userTask, lane: CUSTOMER, page: 24, next: [S08]}
+      - {id: S06, name: "Choose from the user's own recent applications (up to 5) or popular types in the last 30 days (not shown to anonymous users)", type: userTask, lane: CUSTOMER, page: 25, next: [S08]}
+      - {id: S07, name: "Answer the guided questionnaire from Oracle Intelligent Advisor, then save the recommendations with a nickname (an anonymous user receives an acknowledgement number by email) and retrieve them later", type: userTask, lane: CUSTOMER, page: 26, next: [S08]}
+      - {id: S08, name: Open the Application details drawer and optionally use Estimate fees, type: userTask, lane: CUSTOMER, page: 25, next: [S09]}
+      - {id: S09, name: "Business licenses: apply for several licenses at once?", type: exclusiveGateway, lane: CUSTOMER, page: 27, next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+      - {id: S10, name: "Select the checkboxes, review the selected list in the Apply for multiple applications drawer, and continue to data entry", type: userTask, lane: CUSTOMER, page: 27, next: [E01]}
+      - {id: S11, name: "Click Apply for the chosen application type; or create a subpermit by copying eligible information from a primary application", type: userTask, lane: CUSTOMER, page: 28, next: [E01]}
+      - {id: E01, name: Application started, type: endEvent, lane: CUSTOMER, page: 29}
+  - id: CDP-APP-03
+    name: Getting an Online Fee Estimate
+    page: 29
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user wants to know what fees would apply before applying, type: startEvent, lane: CUSTOMER, page: 29, next: [S02]}
+      - {id: S02, name: "Start an estimate from the Estimate fees button in the Application details drawer, the Estimate Fees quick action, or the Estimate Fees tile on the landing page", type: userTask, lane: CUSTOMER, page: 29, next: [S03]}
+      - {id: S03, name: "Answer the simplified intake form, which lists only the questions needed for the fees, and click Next", type: userTask, lane: CUSTOMER, page: 29, next: [S04]}
+      - {id: S04, name: Calculate the estimated fees and taxes using the fee schedule, type: serviceTask, lane: SYS_IT, page: 30, next: [S05]}
+      - {id: S05, name: "Review the fee lines and amounts and whether each is due at submittal; change the answers to simulate other scenarios or begin the application", type: userTask, lane: CUSTOMER, page: 30, notes: "The estimate is for planning only; actual fees depend on the submitted application and the fees active at the time.", next: [E01]}
+      - {id: E01, name: Fee estimate reviewed, type: endEvent, lane: CUSTOMER, page: 30}
+  - id: CDP-APP-04
+    name: Completing an Application
+    page: 30
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The applicant has chosen an application type, type: startEvent, lane: CUSTOMER, page: 30, next: [S02]}
+      - {id: S02, name: "Sign in or register if anonymous; conditions on a parcel, address, person, license or business that prevent progress block submittal until agency staff resolve them", type: userTask, lane: CUSTOMER, page: 31, next: [S03]}
+      - {id: S03, name: "Identify the applicant; agency staff completing the form select an existing profile or register a new applicant", type: userTask, lane: CUSTOMER, page: 32, next: [S04]}
+      - {id: S04, name: "Complete the agency-configured data entry steps, including grids, application description and property details; agency staff can set the received date, which selects the fee schedule", type: userTask, lane: CUSTOMER, page: 33, next: [S05]}
+      - {id: S05, name: Link to a primary application or subapplication if the project needs multiple permits, type: userTask, lane: CUSTOMER, page: 35, next: [S06]}
+      - {id: S06, name: "Add the required documents and other attachments, and the contractor details", type: userTask, lane: CUSTOMER, page: 36, next: [S07]}
+      - {id: S07, name: "Review the fees on the Fee Summary step and accept the terms of use (applicants only)", type: userTask, lane: CUSTOMER, page: 38, next: [S08]}
+      - {id: S08, name: "Review the application, provide anything missing, and click Submit; Save keeps progress without submitting", type: userTask, lane: CUSTOMER, page: 39, next: [S09]}
+      - {id: S09, name: "Submitting starts the application workflow, and business rule events can run on submit", type: serviceTask, lane: SYS_BPM, page: 39, next: [E01]}
+      - {id: E01, name: Application submitted, type: endEvent, lane: CUSTOMER, page: 40}
+  - id: CDP-APP-05
+    name: Applying for a Permit Renewal
+    page: 40
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A permit is about to expire or has expired and the agency allows renewal, type: startEvent, lane: CUSTOMER, page: 40, next: [S02]}
+      - {id: S02, name: "On the Permit Applications list page open the permit's Actions menu and choose Renew, or renew from the permit Overview page; only the primary contact and full-access contacts can renew", type: userTask, lane: CUSTOMER, page: 40, next: [S03]}
+      - {id: S03, name: In the Renew permit drawer click Renew to submit the renewal application, type: userTask, lane: CUSTOMER, page: 40, notes: A renewal must be fully processed before another can be started., next: [S04]}
+      - {id: S04, name: The Overview page shows that a renewal is in progress, type: serviceTask, lane: SYS_IT, page: 41, next: [S05]}
+      - {id: S05, name: "Agency staff accept, review, and approve or deny the renewal", type: userTask, lane: EMPLOYEE, page: 41, next: [E01]}
+      - {id: E01, name: Renewal decided, type: endEvent, lane: EMPLOYEE, page: 41}
+  - id: CDP-APP-06
+    name: Linking Primary and Subapplications
+    page: 41
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A project needs several related permits, type: startEvent, lane: CUSTOMER, page: 41, next: [S02]}
+      - {id: S02, name: "Answer Yes to Does your application require multiple permits? on the intake form", type: userTask, lane: CUSTOMER, page: 41, next: [S03]}
+      - {id: S03, name: "Primary or subapplication?", type: exclusiveGateway, lane: CUSTOMER, page: 42, next: [{to: S04, label: Primary}, {to: S05, label: Subapplication}]}
+      - {id: S04, name: "Link subapplications to this primary application with the Link button, or submit and link later", type: userTask, lane: CUSTOMER, page: 42, next: [S06]}
+      - {id: S05, name: "Search for and select the primary application to link to, or submit and link later", type: userTask, lane: CUSTOMER, page: 42, next: [S06]}
+      - {id: S06, name: After submittal open the application and link existing or new applications as needed, type: userTask, lane: CUSTOMER, page: 43, next: [E01]}
+      - {id: E01, name: Applications linked, type: endEvent, lane: CUSTOMER, page: 43}
+  - id: CDP-APP-07
+    name: Linking Reference Entities to a Permit
+    page: 43
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A permit must be tied to an agency-defined reference entity such as a complaint or project, type: startEvent, lane: CUSTOMER, page: 43, next: [S02]}
+      - {id: S02, name: On the intake form open the reference entities section, type: userTask, lane: CUSTOMER, page: 44, next: [S03]}
+      - {id: S03, name: "Search by type, category and subcategory and select the reference entity", type: userTask, lane: CUSTOMER, page: 44, next: [S04]}
+      - {id: S04, name: Link the entity to the permit and continue with the application, type: userTask, lane: CUSTOMER, page: 45, next: [E01]}
+      - {id: E01, name: Reference entity linked, type: endEvent, lane: CUSTOMER, page: 45}
+  - id: CDP-APP-08
+    name: Entering Contractor Information on Permit and Planning Applications
+    page: 45
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The application involves a contractor, type: startEvent, lane: CUSTOMER, page: 45, next: [S02]}
+      - {id: S02, name: Enter the contractor information in the Contractor section of the intake form, type: userTask, lane: CUSTOMER, page: 45, next: [S03]}
+      - {id: S03, name: The contractor contact information appears with the application contacts after submittal, type: serviceTask, lane: SYS_IT, page: 46, next: [E01]}
+      - {id: E01, name: Contractor recorded on the application, type: endEvent, lane: CUSTOMER, page: 46}
+  - id: CDP-APP-09
+    name: Correcting and Resubmitting an Application
+    page: 46
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Agency staff return the application as Awaiting Resubmittal, type: startEvent, lane: EMPLOYEE, page: 46, next: [S02]}
+      - {id: S02, name: "The applicant opens the application and corrects the information, including contact and contractor details", type: userTask, lane: CUSTOMER, page: 46, next: [S03]}
+      - {id: S03, name: Resubmit the application, type: userTask, lane: CUSTOMER, page: 47, next: [S04]}
+      - {id: S04, name: Agency staff resume reviewing the corrected application, type: userTask, lane: EMPLOYEE, page: 47, next: [E01]}
+      - {id: E01, name: Application resubmitted, type: endEvent, lane: EMPLOYEE, page: 47}
+- id: CDP-WMT
+  name: Using Worklists and Managing Tasks
+  chapter: 3
+  page: 47
+  processes:
+  - id: CDP-WMT-01
+    name: Worklist Overview
+    page: 47
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Agency staff need one place to see and work on their items across offerings, type: startEvent, lane: EMPLOYEE, page: 47, next: [S02]}
+      - {id: S02, name: On the Permitting and Licensing home page click the Worklist tile, type: userTask, lane: EMPLOYEE, page: 47, next: [S03]}
+      - {id: S03, name: "Select the worklist view (All, License, Code Enforcement, Permits, or Planning and Zoning) from the drop-down for the offerings the user has", type: userTask, lane: EMPLOYEE, page: 47, notes: "Tabs, records, columns and actions depend on the offering and the user's security access.", next: [S04]}
+      - {id: S04, name: "Use the tabs with their counts, the grid, the row actions and the KPIs the user has arranged; the grid loads 25 records at a time", type: userTask, lane: EMPLOYEE, page: 48, next: [E01]}
+      - {id: E01, name: Worklist open, type: endEvent, lane: EMPLOYEE, page: 48}
+  - id: CDP-WMT-02
+    name: Viewing Tasks in the Worklist
+    page: 48
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An agency user needs to see the workflow tasks assigned to them, type: startEvent, lane: EMPLOYEE, page: 48, next: [S02]}
+      - {id: S02, name: Open the Permitting and Licensing Worklist menu link and select an offering from the drop-down list, type: userTask, lane: EMPLOYEE, page: 48, next: [S03]}
+      - {id: S03, name: "Select the tab that lists the tasks to review, such as Incoming Tasks, My Tasks, Plan Reviews or Inspections, according to the user's role", type: userTask, lane: EMPLOYEE, page: 48, next: [S04]}
+      - {id: S04, name: Click View More Details on a task in Incoming Tasks or My Tasks to open the Workflow page of the transaction and advance the workflow manually, type: userTask, lane: EMPLOYEE, page: 49, next: [E01]}
+      - {id: E01, name: Task opened, type: endEvent, lane: EMPLOYEE, page: 49}
+  - id: CDP-WMT-03
+    name: Using the Code Technician Worklist
+    page: 49
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A code technician starts the day's code enforcement work", type: startEvent, lane: EMPLOYEE, page: 49, next: [S02]}
+      - {id: S02, name: Select Worklist on the home page and choose Code Enforcement from the offerings drop-down, type: userTask, lane: EMPLOYEE, page: 50, next: [S03]}
+      - {id: S03, name: "Review the technician's inspections, incidents, notices, hearings and access requests on their own tabs; by default the search is filtered to the signed-in technician", type: userTask, lane: EMPLOYEE, page: 50, next: [S04]}
+      - {id: S04, name: Work the unassigned incidents and cases using filter chips and row actions, type: userTask, lane: EMPLOYEE, page: 51, next: [S05]}
+      - {id: S05, name: Personalize the grid in condensed or expanded format, type: userTask, lane: EMPLOYEE, page: 55, next: [E01]}
+      - {id: E01, name: Code technician work progressed, type: endEvent, lane: EMPLOYEE, page: 55}
+  - id: CDP-WMT-04
+    name: Using the Code Officer Worklist
+    page: 55
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A code officer manages code enforcement inspections, type: startEvent, lane: EMPLOYEE, page: 55, next: [S02]}
+      - {id: S02, name: Select Worklist and choose Code Enforcement from the offerings drop-down, type: userTask, lane: EMPLOYEE, page: 56, next: [S03]}
+      - {id: S03, name: Click a tab to see the incidents or cases that meet its criteria in the life cycle, type: userTask, lane: EMPLOYEE, page: 56, next: [S04]}
+      - {id: S04, name: "Use the row actions to perform the next task on the inspection, incident or case", type: userTask, lane: EMPLOYEE, page: 57, notes: Inspections can also be managed on a phone., next: [E01]}
+      - {id: E01, name: Inspection task progressed, type: endEvent, lane: EMPLOYEE, page: 59}
+  - id: CDP-WMT-05
+    name: Using the License Worklist
+    page: 59
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A license staff member manages license applications, type: startEvent, lane: EMPLOYEE, page: 59, next: [S02]}
+      - {id: S02, name: Select Worklist and choose License from the offerings drop-down, type: userTask, lane: EMPLOYEE, page: 59, next: [S03]}
+      - {id: S03, name: Review the unassigned license applications and my license applications tabs, type: userTask, lane: EMPLOYEE, page: 60, next: [S04]}
+      - {id: S04, name: "Assign an application to oneself or open it to work on it, and review the incoming tasks and my tasks", type: userTask, lane: EMPLOYEE, page: 61, next: [E01]}
+      - {id: E01, name: License work progressed, type: endEvent, lane: EMPLOYEE, page: 63}
+  - id: CDP-WMT-06
+    name: Using the Permits Worklist
+    page: 63
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Permit staff manage permit tasks, type: startEvent, lane: EMPLOYEE, page: 63, next: [S02]}
+      - {id: S02, name: Select Worklist and choose Permits from the offerings drop-down, type: userTask, lane: EMPLOYEE, page: 63, next: [S03]}
+      - {id: S03, name: "Review the Incoming Tasks, My Tasks, Plan Reviews and Faulted tabs", type: userTask, lane: EMPLOYEE, page: 64, next: [S04]}
+      - {id: S04, name: "Open a task from View More Details to advance the workflow, or act on a plan review", type: userTask, lane: EMPLOYEE, page: 65, next: [E01]}
+      - {id: E01, name: Permit task progressed, type: endEvent, lane: EMPLOYEE, page: 66}
+  - id: CDP-WMT-07
+    name: Using the Planning and Zoning Worklist
+    page: 66
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Planning and zoning staff manage planning applications, type: startEvent, lane: EMPLOYEE, page: 66, next: [S02]}
+      - {id: S02, name: Select Worklist and choose Planning and Zoning from the offerings drop-down, type: userTask, lane: EMPLOYEE, page: 66, next: [S03]}
+      - {id: S03, name: "Review the unassigned planning applications, planning applications, planning activities, plan reviews, incoming tasks and my tasks tabs", type: userTask, lane: EMPLOYEE, page: 67, next: [S04]}
+      - {id: S04, name: "Assign, open or act on a planning application or activity using the row actions", type: userTask, lane: EMPLOYEE, page: 69, next: [E01]}
+      - {id: E01, name: Planning task progressed, type: endEvent, lane: EMPLOYEE, page: 73}
+  - id: CDP-WMT-08
+    name: Managing All Tasks
+    page: 73
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A supervisor or administrator needs to see and manage all tasks, type: startEvent, lane: EMPLOYEE, page: 73, next: [S02]}
+      - {id: S02, name: Open the all-tasks view of the worklist, type: userTask, lane: EMPLOYEE, page: 73, next: [S03]}
+      - {id: S03, name: Search and filter tasks across the agency, type: userTask, lane: EMPLOYEE, page: 74, next: [S04]}
+      - {id: S04, name: Reassign tasks or advance their workflow where needed, type: userTask, lane: EMPLOYEE, page: 75, next: [E01]}
+      - {id: E01, name: Tasks managed, type: endEvent, lane: EMPLOYEE, page: 77}
+- id: CDP-CIP
+  name: Using Common Interface Pages and Elements
+  chapter: 4
+  page: 77
+  processes:
+  - id: CDP-CIP-01
+    name: Using the Fusion Applications Home Page
+    page: 77
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Agency staff sign in to manage their work, type: startEvent, lane: EMPLOYEE, page: 77, next: [S02]}
+      - {id: S02, name: "Open the Fusion Applications home page and use the Permitting and Licensing group to reach Permits, Planning Applications, Licenses, All Tasks and Worklist", type: userTask, lane: EMPLOYEE, page: 77, next: [S03]}
+      - {id: S03, name: "Use the Quick Actions panel to start an application, estimate fees, schedule an inspection, report a code enforcement incident, search transactions or make payments", type: userTask, lane: EMPLOYEE, page: 78, next: [S04]}
+      - {id: S04, name: "Open all pages from the Navigator, use the Settings and Actions menu (for example Setup and Maintenance), and personalize the home page by hiding or reordering sections", type: userTask, lane: EMPLOYEE, page: 78, next: [E01]}
+      - {id: E01, name: Home page ready for use, type: endEvent, lane: EMPLOYEE, page: 79}
+  - id: CDP-CIP-02
+    name: Using Grids
+    page: 79
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user works with a list of records in a grid, type: startEvent, lane: EMPLOYEE, page: 79, next: [S02]}
+      - {id: S02, name: "Condensed or expanded format?", type: exclusiveGateway, lane: EMPLOYEE, page: 79, next: [{to: S03, label: "Condensed (default for public users)"}, {to: S04, label: "Expanded (agency staff can personalize)"}]}
+      - {id: S03, name: Work with multiple data elements in a single column, type: userTask, lane: EMPLOYEE, page: 79, next: [S05]}
+      - {id: S04, name: Work with one data element per column, type: userTask, lane: EMPLOYEE, page: 80, next: [S05]}
+      - {id: S05, name: "Search, filter with saved filters, sort, select multiple rows and download the records as CSV", type: userTask, lane: EMPLOYEE, page: 80, next: [E01]}
+      - {id: E01, name: Records found and exported, type: endEvent, lane: EMPLOYEE, page: 81}
+  - id: CDP-CIP-03
+    name: Personalizing Grid Displays
+    page: 81
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user wants the expanded grid to show the information they need, type: startEvent, lane: EMPLOYEE, page: 81, next: [S02]}
+      - {id: S02, name: Click the columns button to open the Columns window, type: userTask, lane: EMPLOYEE, page: 82, next: [S03]}
+      - {id: S03, name: "Select the columns to show and drag them into the order wanted; settings are kept per offering and apply to the signed-in user", type: userTask, lane: EMPLOYEE, page: 82, next: [S04]}
+      - {id: S04, name: Save the personalized view, type: userTask, lane: EMPLOYEE, page: 84, notes: To restore the defaults the user must clear the browser cache on that device., next: [E01]}
+      - {id: E01, name: Grid personalized, type: endEvent, lane: EMPLOYEE, page: 85}
+  - id: CDP-CIP-04
+    name: Using Search
+    page: 85
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user needs to find a record, type: startEvent, lane: EMPLOYEE, page: 85, next: [S02]}
+      - {id: S02, name: "Keyword search or advanced filter?", type: exclusiveGateway, lane: EMPLOYEE, page: 85, next: [{to: S03, label: Keyword}, {to: S04, label: Advanced filter}]}
+      - {id: S03, name: "Enter the start of a word or number in the Search field; fragments match values that begin with the text", type: userTask, lane: EMPLOYEE, page: 86, next: [S05]}
+      - {id: S04, name: "Open the Filter By panel, define the criteria and save the filter for reuse", type: userTask, lane: EMPLOYEE, page: 87, next: [S05]}
+      - {id: S05, name: Review the results and open the record, type: userTask, lane: EMPLOYEE, page: 88, next: [E01]}
+      - {id: E01, name: Record found, type: endEvent, lane: EMPLOYEE, page: 89}
+- id: CDP-MAL
+  name: Managing the Applications List
+  chapter: 5
+  page: 89
+  processes:
+  - id: CDP-MAL-01
+    name: Security Details for Managing Permits
+    page: 89
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff or applicants need access to permit and planning application lists, type: startEvent, lane: IT_SEC_MGR, page: 89, next: [S02]}
+      - {id: S02, name: "Assign the job roles and abstract roles with the privileges to view and manage applications, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 89, next: [E01]}
+      - {id: E01, name: Access to managing permits granted, type: endEvent, lane: IT_SEC_MGR, page: 90}
+  - id: CDP-MAL-02
+    name: Managing Applications
+    page: 90
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Applications must be viewed and worked on, type: startEvent, lane: EMPLOYEE, page: 90, next: [S02]}
+      - {id: S02, name: "Open the Permit Applications or Planning Applications page (registered users open their own applications list)", type: userTask, lane: EMPLOYEE, page: 90, next: [S03]}
+      - {id: S03, name: "Choose the tab (Licenses, Permits, Planning Applications or All applications), then filter with chips or the keyword search", type: userTask, lane: EMPLOYEE, page: 91, next: [S04]}
+      - {id: S04, name: "Review each application's ID, type, status badge, conditions, relationship (primary or subapplication), address, parcel and description", type: userTask, lane: EMPLOYEE, page: 92, next: [S05]}
+      - {id: S05, name: "Create or resubmit an application for an applicant, copy or link applications, cancel pending ones, or make a payment for fees due", type: userTask, lane: EMPLOYEE, page: 93, next: [S06]}
+      - {id: S06, name: Click the row to open the application details and update the information on the relevant page, type: userTask, lane: EMPLOYEE, page: 96, notes: Applicants can edit only applications that are still pending., next: [E01]}
+      - {id: E01, name: Application managed, type: endEvent, lane: EMPLOYEE, page: 96}
+  - id: CDP-MAL-03
+    name: Working with Application Acceptance
+    page: 96
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An applicant has submitted an application, type: startEvent, lane: CUSTOMER, page: 96, next: [S02]}
+      - {id: S02, name: AI-assisted prescreening reviews the application where acceptance is set up, type: serviceTask, lane: SYS_IT, page: 96, next: [S03]}
+      - {id: S03, name: The permit technician reviews the prescreening notes, type: userTask, lane: EMPLOYEE, page: 96, next: [S04]}
+      - {id: S04, name: "Complete application?", type: exclusiveGateway, lane: EMPLOYEE, page: 97, next: [{to: S05, label: "Yes"}, {to: S06, label: Needs correction}]}
+      - {id: S05, name: Accept the application so it moves into review, type: userTask, lane: EMPLOYEE, page: 97, next: [E01]}
+      - {id: S06, name: Return the application to the applicant for correction and resubmittal, type: userTask, lane: EMPLOYEE, page: 97, next: [E01]}
+      - {id: E01, name: Application accepted or returned, type: endEvent, lane: EMPLOYEE, page: 97}
+  - id: CDP-MAL-04
+    name: Copying an Application
+    page: 97
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An existing application can be reused as the start of new ones, type: startEvent, lane: EMPLOYEE, page: 97, next: [S02]}
+      - {id: S02, name: "Open the Permit Applications, Planning Applications or License Applications list and find the application", type: userTask, lane: EMPLOYEE, page: 97, next: [S03]}
+      - {id: S03, name: "Click the row's Actions icon button and choose Copy Application", type: userTask, lane: EMPLOYEE, page: 98, next: [S04]}
+      - {id: S04, name: "In the Copy application drawer set the number of copies (up to 5), then for each copy the applicant, application type, description and whether to link it to the source", type: userTask, lane: EMPLOYEE, page: 98, next: [S05]}
+      - {id: S05, name: "In the Copying section choose which information to copy, such as application data, property and contacts", type: userTask, lane: EMPLOYEE, page: 99, next: [S06]}
+      - {id: S06, name: "Submit the copy; the new applications are created as pending and completed from their intake forms", type: userTask, lane: EMPLOYEE, page: 100, next: [E01]}
+      - {id: E01, name: Application copied, type: endEvent, lane: EMPLOYEE, page: 100}
+  - id: CDP-MAL-05
+    name: Canceling an Application
+    page: 100
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A pending application is no longer needed, type: startEvent, lane: EMPLOYEE, page: 100, next: [S02]}
+      - {id: S02, name: Find the pending application on the applications list, type: userTask, lane: EMPLOYEE, page: 100, next: [S03]}
+      - {id: S03, name: Choose the cancel action and confirm, type: userTask, lane: EMPLOYEE, page: 101, next: [S04]}
+      - {id: S04, name: The application is canceled, type: serviceTask, lane: SYS_IT, page: 101, next: [E01]}
+      - {id: E01, name: Pending application canceled, type: endEvent, lane: EMPLOYEE, page: 101}
+  - id: CDP-MAL-06
+    name: Withdrawing an Application
+    page: 101
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An applicant wants to withdraw a submitted application, type: startEvent, lane: CUSTOMER, page: 101, next: [S02]}
+      - {id: S02, name: Open the application and choose the withdraw action, type: userTask, lane: CUSTOMER, page: 101, next: [S03]}
+      - {id: S03, name: Confirm the withdrawal and the reason, type: userTask, lane: CUSTOMER, page: 102, next: [S04]}
+      - {id: S04, name: The application status changes to withdrawn and its workflow stops, type: serviceTask, lane: SYS_IT, page: 102, next: [E01]}
+      - {id: E01, name: Application withdrawn, type: endEvent, lane: CUSTOMER, page: 102}
+  - id: CDP-MAL-07
+    name: Reopening a Permit or Planning Application
+    page: 102
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A closed, canceled or withdrawn permit or planning application must be worked on again", type: startEvent, lane: EMPLOYEE, page: 102, next: [S02]}
+      - {id: S02, name: Open the application and choose the reopen action, type: userTask, lane: EMPLOYEE, page: 102, next: [S03]}
+      - {id: S03, name: Enter the reason and confirm, type: userTask, lane: EMPLOYEE, page: 103, next: [S04]}
+      - {id: S04, name: The application returns to an active status and its workflow resumes, type: serviceTask, lane: SYS_IT, page: 104, next: [E01]}
+      - {id: E01, name: Application reopened, type: endEvent, lane: EMPLOYEE, page: 105}
+- id: CDP-MPA
+  name: Managing the Permit Application
+  chapter: 6
+  page: 105
+  processes:
+  - id: CDP-MPA-01
+    name: Permit Details Topics
+    page: 105
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user needs to find information about a permit application, type: startEvent, lane: EMPLOYEE, page: 105, next: [S02]}
+      - {id: S02, name: "Open the permit from the Permit Applications list; the details pages cover property information, contacts, fees and payments, linked permits and more", type: userTask, lane: EMPLOYEE, page: 105, next: [E01]}
+      - {id: E01, name: Permit details open, type: endEvent, lane: EMPLOYEE, page: 105}
+  - id: CDP-MPA-02
+    name: Viewing the Permit Overview
+    page: 105
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A permit snapshot is needed, type: startEvent, lane: EMPLOYEE, page: 105, next: [S02]}
+      - {id: S02, name: On the Permit Applications list click the permit row to open the Overview page, type: userTask, lane: EMPLOYEE, page: 105, next: [S03]}
+      - {id: S03, name: "Review the header: primary or subapplication indicator, linked subapplication count, primary parcel address and map", type: userTask, lane: EMPLOYEE, page: 106, next: [S04]}
+      - {id: S04, name: "Review the conditions, relationship type (independent, primary or subapplication), linked primary permit, submitter and received date", type: userTask, lane: EMPLOYEE, page: 107, notes: "Once linked, a permit cannot change relationship type; only Remove makes it independent.", next: [S05]}
+      - {id: S05, name: "Update the received date or withdraw an in-progress application (agency staff only), and add a description (staff and applicant)", type: userTask, lane: EMPLOYEE, page: 109, next: [E01]}
+      - {id: E01, name: Permit overview reviewed, type: endEvent, lane: EMPLOYEE, page: 110}
+  - id: CDP-MPA-03
+    name: Changing the Applicant on an Application
+    page: 110
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The applicant on an application is wrong or has changed, type: startEvent, lane: EMPLOYEE, page: 110, next: [S02]}
+      - {id: S02, name: Open the application details and choose to change the applicant, type: userTask, lane: EMPLOYEE, page: 110, next: [S03]}
+      - {id: S03, name: Select another registered user or register a new applicant, type: userTask, lane: EMPLOYEE, page: 111, next: [S04]}
+      - {id: S04, name: "Confirm; the application is now associated with the new applicant", type: serviceTask, lane: SYS_IT, page: 112, next: [E01]}
+      - {id: E01, name: Applicant changed, type: endEvent, lane: EMPLOYEE, page: 112}
+  - id: CDP-MPA-04
+    name: Viewing Permit Application Details
+    page: 112
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "The application's submitted information needs to be reviewed", type: startEvent, lane: EMPLOYEE, page: 112, next: [S02]}
+      - {id: S02, name: Open the Application Details page from the left panel of the permit details, type: userTask, lane: EMPLOYEE, page: 112, next: [S03]}
+      - {id: S03, name: "Review the information entered on the intake form, section by section", type: userTask, lane: EMPLOYEE, page: 113, next: [E01]}
+      - {id: E01, name: Application details reviewed, type: endEvent, lane: EMPLOYEE, page: 113}
+  - id: CDP-MPA-05
+    name: Working with Property Information
+    page: 113
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Parcels, addresses or owners on an application need to change", type: startEvent, lane: EMPLOYEE, page: 113, next: [S02]}
+      - {id: S02, name: Open the Property Information page, type: userTask, lane: EMPLOYEE, page: 113, next: [S03]}
+      - {id: S03, name: "Edit or remove a property?", type: exclusiveGateway, lane: EMPLOYEE, page: 114, next: [{to: S04, label: Edit}, {to: S06, label: Remove}]}
+      - {id: S04, name: "Click the pencil icon and update the property details in the drawer; to change which parcel, address or owner is primary, assign another as primary first", type: userTask, lane: EMPLOYEE, page: 115, next: [E01]}
+      - {id: S06, name: "Click the Delete icon on a non-primary property; this also deletes the property's conditions on the application, and the agency's minimum and maximum rows apply", type: userTask, lane: EMPLOYEE, page: 116, next: [E01]}
+      - {id: E01, name: Property information updated, type: endEvent, lane: EMPLOYEE, page: 117}
+  - id: CDP-MPA-06
+    name: Working with Linked Permits
+    page: 117
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Permits related to a primary permit must be viewed and managed, type: startEvent, lane: EMPLOYEE, page: 117, next: [S02]}
+      - {id: S02, name: "Click Linked Permits in the left panel to list the linked applications, with the primary permit at the top", type: userTask, lane: EMPLOYEE, page: 117, next: [S03]}
+      - {id: S03, name: "Create a new subapplication from the primary permit, or link existing applications to it", type: userTask, lane: EMPLOYEE, page: 118, next: [S04]}
+      - {id: S04, name: Review conditions and balances due for the linked applications and pay fees from the drawer, type: userTask, lane: EMPLOYEE, page: 119, next: [S05]}
+      - {id: S05, name: "Remove a link where needed; if a subapplication loses its primary link it is no longer a subapplication", type: userTask, lane: EMPLOYEE, page: 120, next: [E01]}
+      - {id: E01, name: Linked permits managed, type: endEvent, lane: EMPLOYEE, page: 121}
+  - id: CDP-MPA-07
+    name: Working with Linked Reference Entities
+    page: 121
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A permit must be related to agency-defined reference entities, type: startEvent, lane: EMPLOYEE, page: 121, next: [S02]}
+      - {id: S02, name: Open the linked reference entities page of the application, type: userTask, lane: EMPLOYEE, page: 121, next: [S03]}
+      - {id: S03, name: Click Edit to change the list of linked entities, type: userTask, lane: EMPLOYEE, page: 121, next: [S04]}
+      - {id: S04, name: "Unlink an entity using the unlink icon; if active inspections exist the user confirms first", type: userTask, lane: EMPLOYEE, page: 122, next: [E01]}
+      - {id: E01, name: Reference entities updated, type: endEvent, lane: EMPLOYEE, page: 122}
+  - id: CDP-MPA-08
+    name: Working with Application Attachments
+    page: 122
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Supporting files must be added to or reviewed on an application, type: startEvent, lane: EMPLOYEE, page: 122, next: [S02]}
+      - {id: S02, name: "Click Attachments in the left panel to open the Attachments page and choose the tab (Permits, Inspection, Reports or All)", type: userTask, lane: EMPLOYEE, page: 123, next: [S03]}
+      - {id: S03, name: "Click the add button, select a file in the New attachment drawer (maximum 150 MB), and optionally select a category and subcategory", type: userTask, lane: EMPLOYEE, page: 125, next: [S04]}
+      - {id: S04, name: "Save; with several files use Next and Previous on the Attachment details drawer", type: userTask, lane: EMPLOYEE, page: 128, next: [S05]}
+      - {id: S05, name: "Preview, download, view details, mark as viewed or delete attachments from the row actions", type: userTask, lane: EMPLOYEE, page: 130, next: [E01]}
+      - {id: E01, name: Attachments managed, type: endEvent, lane: EMPLOYEE, page: 136}
+  - id: CDP-MPA-09
+    name: Working with Required Documents
+    page: 136
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The agency requires documents on an application, type: startEvent, lane: EMPLOYEE, page: 136, next: [S02]}
+      - {id: S02, name: Open the Required Documents section on the Attachments page, type: userTask, lane: CUSTOMER, page: 136, next: [S03]}
+      - {id: S03, name: "Upload each required document; those required at the Submittal step must be attached before the applicant can submit", type: userTask, lane: CUSTOMER, page: 137, next: [S04]}
+      - {id: S04, name: "Agency staff with permission add or delete document requirements, remove files and view the override history", type: userTask, lane: EMPLOYEE, page: 138, next: [E01]}
+      - {id: E01, name: Required documents satisfied, type: endEvent, lane: EMPLOYEE, page: 139}
+  - id: CDP-MPA-10
+    name: Working with Application Conditions
+    page: 139
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Conditions of approval apply to an application, type: startEvent, lane: EMPLOYEE, page: 139, next: [S02]}
+      - {id: S02, name: Open the Conditions page of the application, type: userTask, lane: EMPLOYEE, page: 139, next: [S03]}
+      - {id: S03, name: "Add a condition from the agency's list to the application, or review the existing ones and their severity", type: userTask, lane: EMPLOYEE, page: 140, next: [S04]}
+      - {id: S04, name: Open a condition to view its details and the source reference, type: userTask, lane: EMPLOYEE, page: 142, next: [S05]}
+      - {id: S05, name: Resolve the condition when it has been met so the restrictions are removed, type: userTask, lane: EMPLOYEE, page: 144, next: [E01]}
+      - {id: E01, name: Application conditions managed, type: endEvent, lane: EMPLOYEE, page: 145}
+  - id: CDP-MPA-11
+    name: Working with Related Transactions
+    page: 145
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Transactions related to an application must be linked and viewed, type: startEvent, lane: EMPLOYEE, page: 145, next: [S02]}
+      - {id: S02, name: Expand the Application section in the left panel and select Related Transactions, type: userTask, lane: EMPLOYEE, page: 146, next: [S03]}
+      - {id: S03, name: "Click Link Applications (or Link Cases), select the active applications or cases and add them as linked, primary or subapplication", type: userTask, lane: EMPLOYEE, page: 148, next: [S04]}
+      - {id: S04, name: Search the list and perform actions on a related transaction according to its type, type: userTask, lane: EMPLOYEE, page: 149, next: [S05]}
+      - {id: S05, name: "Remove a link where needed; applicants and contacts can remove links on their own transactions and agency staff on any", type: userTask, lane: EMPLOYEE, page: 150, next: [E01]}
+      - {id: E01, name: Related transactions managed, type: endEvent, lane: EMPLOYEE, page: 151}
+  - id: CDP-MPA-12
+    name: Working with Permit Conditions of Approval
+    page: 151
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Conditions of approval from a related application must be applied to a permit, type: startEvent, lane: EMPLOYEE, page: 151, next: [S02]}
+      - {id: S02, name: On the permit Overview page open the Conditions of Approval section and click View Related Transactions, type: userTask, lane: EMPLOYEE, page: 151, next: [S03]}
+      - {id: S03, name: "Link the application or case that holds the conditions, as a link, primary or subapplication", type: userTask, lane: EMPLOYEE, page: 152, next: [S04]}
+      - {id: S04, name: "From the related record's Actions menu apply its conditions of approval and review the Conditions of Approval drawer", type: userTask, lane: EMPLOYEE, page: 152, next: [S05]}
+      - {id: S05, name: The Related Transactions page shows the updated record with a link to the applied conditions, type: serviceTask, lane: SYS_IT, page: 153, next: [E01]}
+      - {id: E01, name: Conditions of approval applied, type: endEvent, lane: EMPLOYEE, page: 153}
+  - id: CDP-MPA-13
+    name: Working with Fees and Payments
+    page: 153
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Fees on a submitted application need to be reviewed and paid, type: startEvent, lane: CUSTOMER, page: 153, next: [S02]}
+      - {id: S02, name: "Calculate the fees from the intake form and the fee schedule mapping, and send fee notices as the agency has set up", type: serviceTask, lane: SYS_IT, page: 153, next: [S03]}
+      - {id: S03, name: "Expand Fees and Payments in the left panel of the application details and open the page; search or filter the fees", type: userTask, lane: CUSTOMER, page: 154, next: [S04]}
+      - {id: S04, name: "Review each fee's status: Pending, Hold, Due, Paid, Refunded, Waived or Payment in Process", type: userTask, lane: CUSTOMER, page: 155, next: [S05]}
+      - {id: S05, name: "Agency staff adjust, add, waive or refund fees where needed, giving a description", type: userTask, lane: EMPLOYEE, page: 157, next: [S06]}
+      - {id: S06, name: "Click Pay to open the Pay fees drawer, select the fees (full payment if status is Payment Pending) and proceed to pay", type: userTask, lane: CUSTOMER, page: 158, next: [S07]}
+      - {id: S07, name: Record the payment reference and invoice number against the paid fees, type: serviceTask, lane: SYS_AR, page: 159, next: [E01]}
+      - {id: E01, name: Fees paid or resolved, type: endEvent, lane: SYS_AR, page: 160}
+  - id: CDP-MPA-14
+    name: Working with Billing Accounts
+    page: 160
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Fees for an applicant are charged to a billing account, type: startEvent, lane: EMPLOYEE, page: 160, next: [S02]}
+      - {id: S02, name: Open the Billing Accounts page of the application, type: userTask, lane: EMPLOYEE, page: 160, next: [S03]}
+      - {id: S03, name: Review the billing account linked to the application and its balance, type: userTask, lane: EMPLOYEE, page: 160, next: [E01]}
+      - {id: E01, name: Billing account reviewed, type: endEvent, lane: EMPLOYEE, page: 161}
+  - id: CDP-MPA-15
+    name: Using Workflow
+    page: 161
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An application is moving through its review workflow, type: startEvent, lane: EMPLOYEE, page: 161, next: [S02]}
+      - {id: S02, name: Open the Workflow page of the application from the left panel, type: userTask, lane: EMPLOYEE, page: 161, next: [S03]}
+      - {id: S03, name: "Review the workflow tasks, their assignees, due dates and statuses", type: userTask, lane: EMPLOYEE, page: 163, next: [S04]}
+      - {id: S04, name: "Assign a task, or advance it manually by completing it with an outcome", type: userTask, lane: EMPLOYEE, page: 165, next: [S05]}
+      - {id: S05, name: The workflow moves to the next task or ends the review, type: serviceTask, lane: SYS_BPM, page: 168, next: [E01]}
+      - {id: E01, name: Workflow advanced, type: endEvent, lane: EMPLOYEE, page: 170}
+  - id: CDP-MPA-16
+    name: Viewing Application Status History
+    page: 170
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The history of status changes for an application is needed, type: startEvent, lane: EMPLOYEE, page: 170, next: [S02]}
+      - {id: S02, name: Open the Status History page from the left panel, type: userTask, lane: EMPLOYEE, page: 170, next: [S03]}
+      - {id: S03, name: Review the status changes with dates and the users who made them, type: userTask, lane: EMPLOYEE, page: 170, next: [E01]}
+      - {id: E01, name: Status history reviewed, type: endEvent, lane: EMPLOYEE, page: 170}
+  - id: CDP-MPA-17
+    name: Viewing Recorded Time for an Application
+    page: 170
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Time recorded against an application needs to be reviewed, type: startEvent, lane: EMPLOYEE, page: 170, next: [S02]}
+      - {id: S02, name: Open the Recorded Time page of the application, type: userTask, lane: EMPLOYEE, page: 171, next: [S03]}
+      - {id: S03, name: "Review the time entries by staff member, date, hours and whether fees were assessed", type: userTask, lane: EMPLOYEE, page: 172, next: [E01]}
+      - {id: E01, name: Recorded time reviewed, type: endEvent, lane: EMPLOYEE, page: 173}
+  - id: CDP-MPA-18
+    name: Working with Application Contacts
+    page: 173
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: People other than the applicant need access to or information about an application, type: startEvent, lane: EMPLOYEE, page: 173, next: [S02]}
+      - {id: S02, name: Open the Contacts page of the application, type: userTask, lane: EMPLOYEE, page: 173, next: [S03]}
+      - {id: S03, name: "Add a contact by choosing an existing account contact or entering a new one, and give the contact a role and an access level", type: userTask, lane: EMPLOYEE, page: 175, next: [S04]}
+      - {id: S04, name: "Update contact details and set the primary contact; applicants and full-access contacts can correct contacts for applications awaiting resubmittal", type: userTask, lane: EMPLOYEE, page: 177, next: [S05]}
+      - {id: S05, name: "Remove a contact, who then loses access unless they are the primary contact", type: userTask, lane: EMPLOYEE, page: 179, next: [E01]}
+      - {id: E01, name: Contacts managed, type: endEvent, lane: EMPLOYEE, page: 181}
+  - id: CDP-MPA-19
+    name: Working with Contractors and Agents in Applications
+    page: 181
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A contractor or agent works on the application, type: startEvent, lane: EMPLOYEE, page: 181, next: [S02]}
+      - {id: S02, name: Open the Contractors and Agents page of the application, type: userTask, lane: EMPLOYEE, page: 181, next: [S03]}
+      - {id: S03, name: "Add a contractor or agent, selecting a registered contractor license or entering the details", type: userTask, lane: EMPLOYEE, page: 182, next: [S04]}
+      - {id: S04, name: "Update or remove the contractor or agent; applications awaiting resubmittal allow applicants to correct them", type: userTask, lane: EMPLOYEE, page: 183, next: [E01]}
+      - {id: E01, name: Contractors and agents managed, type: endEvent, lane: EMPLOYEE, page: 184}
+  - id: CDP-MPA-20
+    name: Working with Communications
+    page: 184
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need to correspond with applicants about an application, type: startEvent, lane: EMPLOYEE, page: 184, next: [S02]}
+      - {id: S02, name: Open the Communications page of the application, type: userTask, lane: EMPLOYEE, page: 184, next: [S03]}
+      - {id: S03, name: "Create a communication from a template, choose the recipients and enter or edit the content", type: userTask, lane: EMPLOYEE, page: 186, next: [S04]}
+      - {id: S04, name: Send the communication by email or notice and keep a record against the application, type: serviceTask, lane: SYS_IT, page: 189, next: [S05]}
+      - {id: S05, name: Review the sent and received communications and any attachments, type: userTask, lane: EMPLOYEE, page: 191, next: [E01]}
+      - {id: E01, name: Communication recorded, type: endEvent, lane: EMPLOYEE, page: 193}
+  - id: CDP-MPA-21
+    name: Working with Comments
+    page: 193
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Staff, applicants or contacts need to exchange notes on an application or case", type: startEvent, lane: EMPLOYEE, page: 193, next: [S02]}
+      - {id: S02, name: Open the application or case details and click Comments in the left panel, type: userTask, lane: EMPLOYEE, page: 193, next: [S03]}
+      - {id: S03, name: "Choose what to post: a typed comment, a favorite comment, a standard comment (searchable by category and subcategory) or a recent comment", type: userTask, lane: EMPLOYEE, page: 194, next: [S04]}
+      - {id: S04, name: Post the comment, type: userTask, lane: EMPLOYEE, page: 196, next: [S05]}
+      - {id: S05, name: "Modify, delete or hide from public view a comment, only if the user entered it", type: userTask, lane: EMPLOYEE, page: 198, next: [E01]}
+      - {id: E01, name: Comments recorded, type: endEvent, lane: EMPLOYEE, page: 201}
+  - id: CDP-MPA-22
+    name: Viewing Project Summaries
+    page: 201
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The overall progress of a project that has several permits is needed, type: startEvent, lane: EMPLOYEE, page: 201, next: [S02]}
+      - {id: S02, name: Open the project summary from the application details, type: userTask, lane: EMPLOYEE, page: 201, next: [S03]}
+      - {id: S03, name: "Review the project's applications, statuses, fees and conditions in one view", type: userTask, lane: EMPLOYEE, page: 202, next: [E01]}
+      - {id: E01, name: Project summary reviewed, type: endEvent, lane: EMPLOYEE, page: 203}
+- id: CDP-WOE
+  name: Working with Expiration
+  chapter: 7
+  page: 203
+  processes:
+  - id: CDP-WOE-01
+    name: Security Details for Working with Expiration
+    page: 203
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need access to view or update expiration information, type: startEvent, lane: IT_SEC_MGR, page: 203, next: [S02]}
+      - {id: S02, name: "Assign the job roles and abstract roles with the expiration privileges, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 203, next: [E01]}
+      - {id: E01, name: Expiration access granted, type: endEvent, lane: IT_SEC_MGR, page: 204}
+  - id: CDP-WOE-02
+    name: Expiration Overview
+    page: 204
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "The agency defines expiration rules for permits, planning applications and business licenses", type: startEvent, lane: IT_APP_ADMIN, page: 204, next: [S02]}
+      - {id: S02, name: "Set the rules by transaction status, or by fixed date for business licenses, with grace periods and extensions", type: userTask, lane: IT_APP_ADMIN, page: 204, next: [S03]}
+      - {id: S03, name: "Calculate expiration dates for each lifecycle phase, such as saved to submitted, accepted to issued, and issued to final inspection or certificate of occupancy", type: serviceTask, lane: SYS_IT, page: 205, next: [S04]}
+      - {id: S04, name: A batch process updates the expiration statuses of transactions, type: serviceTask, lane: SYS_IT, page: 205, notes: "When an application expires its plan review tasks are canceled; when a permit expires its inspection tasks are canceled.", next: [E01]}
+      - {id: E01, name: Expiration statuses current, type: endEvent, lane: SYS_IT, page: 206}
+  - id: CDP-WOE-03
+    name: Working with Application Expiration
+    page: 206
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An application or permit has an expiration date approaching or passed, type: startEvent, lane: EMPLOYEE, page: 206, next: [S02]}
+      - {id: S02, name: Open the application details and review the expiration date and status, type: userTask, lane: EMPLOYEE, page: 206, next: [S03]}
+      - {id: S03, name: Review the grace period and any extensions available under the rules, type: userTask, lane: EMPLOYEE, page: 207, next: [E01]}
+      - {id: E01, name: Expiration reviewed, type: endEvent, lane: EMPLOYEE, page: 207}
+  - id: CDP-WOE-04
+    name: Updating Application Expiration Status
+    page: 207
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An expiration status or date must be changed, type: startEvent, lane: EMPLOYEE, page: 207, next: [S02]}
+      - {id: S02, name: Open the expiration page of the application, type: userTask, lane: EMPLOYEE, page: 207, next: [S03]}
+      - {id: S03, name: "Extend the expiration, within the rule's allowed number of extensions, or update the expiration status", type: userTask, lane: EMPLOYEE, page: 208, next: [S04]}
+      - {id: S04, name: "Save; the new expiration date and status apply to the application", type: serviceTask, lane: SYS_IT, page: 210, next: [E01]}
+      - {id: E01, name: Expiration updated, type: endEvent, lane: EMPLOYEE, page: 211}
+- id: CDP-RBT
+  name: Recording and Billing Time
+  chapter: 8
+  page: 211
+  processes:
+  - id: CDP-RBT-01
+    name: Security Details for Recording and Billing Time
+    page: 211
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need access to record time and assess fees for it, type: startEvent, lane: IT_SEC_MGR, page: 211, next: [S02]}
+      - {id: S02, name: "Assign the job roles and abstract roles with the time recording privileges, including the ability to enter time for others and to override bill rates", type: userTask, lane: IT_SEC_MGR, page: 211, next: [E01]}
+      - {id: E01, name: Time recording access granted, type: endEvent, lane: IT_SEC_MGR, page: 212}
+  - id: CDP-RBT-02
+    name: Adding Time Entries
+    page: 212
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Agency staff need to record time spent on a transaction for billing and reporting, type: startEvent, lane: EMPLOYEE, page: 212, next: [S02]}
+      - {id: S02, name: "Select Time Recording on the home page to see active assigned transactions, or open the Time Recording page in the application, inspection or case details", type: userTask, lane: EMPLOYEE, page: 212, next: [S03]}
+      - {id: S03, name: "Choose the staff member (billing supervisors can pick anyone), the date and the time entry type code, which sets the category, subcategory and the default Billable and Assess Now switches", type: userTask, lane: EMPLOYEE, page: 214, next: [S04]}
+      - {id: S04, name: "Enter the time in hours and minutes and a note; override the bill rate if allowed", type: userTask, lane: EMPLOYEE, page: 216, next: [S05]}
+      - {id: S05, name: Turn the Billable and Assess Now switches on or off as the type allows, type: userTask, lane: EMPLOYEE, page: 217, next: [S06]}
+      - {id: S06, name: "Save the time entry; modify or delete it until its fees have been assessed", type: userTask, lane: EMPLOYEE, page: 218, next: [E01]}
+      - {id: E01, name: Time entry recorded, type: endEvent, lane: EMPLOYEE, page: 219}
+  - id: CDP-RBT-03
+    name: Assessing Fees for Time Entries
+    page: 219
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A billable time entry has not yet had its fees assessed, type: startEvent, lane: EMPLOYEE, page: 219, next: [S02]}
+      - {id: S02, name: Open the time entry and review the bill rate and calculated fee, type: userTask, lane: EMPLOYEE, page: 219, next: [S03]}
+      - {id: S03, name: "Assess the fee now by turning on Assess Now, or assess it later", type: userTask, lane: EMPLOYEE, page: 220, next: [S04]}
+      - {id: S04, name: "Add the fee to the application's Fees and Payments page", type: serviceTask, lane: SYS_IT, page: 220, next: [E01]}
+      - {id: E01, name: Fees assessed for the time entry, type: endEvent, lane: EMPLOYEE, page: 221}
+- id: CDP-MPR
+  name: Managing Plan Reviews
+  chapter: 9
+  page: 221
+  processes:
+  - id: CDP-MPR-01
+    name: Security Details for Managing Plan Reviews
+    page: 221
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need access to manage plan reviews, type: startEvent, lane: IT_SEC_MGR, page: 221, next: [S02]}
+      - {id: S02, name: "Assign the plan coordinator, plan reviewer and administrator job roles and abstract roles with the plan review privileges, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 221, next: [E01]}
+      - {id: E01, name: Plan review access granted, type: endEvent, lane: IT_SEC_MGR, page: 223}
+  - id: CDP-MPR-02
+    name: Plan Review Overview
+    page: 223
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An application needs a plan review to evaluate the proposed project, type: startEvent, lane: EMPLOYEE, page: 223, next: [S02]}
+      - {id: S02, name: A permit technician or assigned planner moves the application to Plan Review status, type: userTask, lane: EMPLOYEE, page: 223, next: [S03]}
+      - {id: S03, name: The first plan review cycle is created automatically, type: serviceTask, lane: SYS_IT, page: 223, next: [S04]}
+      - {id: S04, name: "Departments and reviewers are assigned automatically if configured, or the plan coordinator assigns reviewers manually", type: userTask, lane: EMPLOYEE, page: 224, next: [S05]}
+      - {id: S05, name: "The plan coordinator attaches documents to the cycle and, if used, starts a Bluebeam Studio Session", type: userTask, lane: EMPLOYEE, page: 224, next: [S06]}
+      - {id: S06, name: The assigned plan reviewers complete their reviews and give a decision status, type: userTask, lane: EMPLOYEE, page: 224, next: [S07]}
+      - {id: S07, name: "All reviewers decided?", type: exclusiveGateway, lane: EMPLOYEE, page: 224, next: [{to: S08, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S08, name: "The cycle closes automatically with the most severe decision status; the plan coordinator adds a new cycle and repeats until the review is complete", type: serviceTask, lane: SYS_IT, page: 225, notes: Decision severity runs from Rejected through Revision Required to Approved., next: [E01]}
+      - {id: E01, name: Plan review complete, type: endEvent, lane: EMPLOYEE, page: 225}
+  - id: CDP-MPR-03
+    name: Managing Plan Review Cycles
+    page: 225
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A further round of plan review is needed, type: startEvent, lane: EMPLOYEE, page: 225, next: [S02]}
+      - {id: S02, name: "Open the Plan Reviews page in the permit or planning application details, or from the Plan Review Console", type: userTask, lane: EMPLOYEE, page: 225, next: [S03]}
+      - {id: S03, name: "Click Add New to add a cycle, enter the cycle name, and choose whether to copy the reviewers and marked-up documents from the most recent cycle", type: userTask, lane: EMPLOYEE, page: 226, next: [S04]}
+      - {id: S04, name: "Edit the plan review details from the cycle action menu, and switch between cycles to view history", type: userTask, lane: EMPLOYEE, page: 227, next: [E01]}
+      - {id: E01, name: Plan review cycle managed, type: endEvent, lane: EMPLOYEE, page: 228}
+  - id: CDP-MPR-04
+    name: Using the Plan Review Console
+    page: 228
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff manage reviews across many applications, type: startEvent, lane: EMPLOYEE, page: 228, next: [S02]}
+      - {id: S02, name: Open the Plan Review Console, type: userTask, lane: EMPLOYEE, page: 228, next: [S03]}
+      - {id: S03, name: "Choose the All Reviews, Open Reviews, Unassigned Reviews or Pending tab", type: userTask, lane: EMPLOYEE, page: 229, next: [S04]}
+      - {id: S04, name: "Select a plan review row and assign reviewers, add a cycle or open the review", type: userTask, lane: EMPLOYEE, page: 231, next: [E01]}
+      - {id: E01, name: Plan reviews managed from the console, type: endEvent, lane: EMPLOYEE, page: 234}
+  - id: CDP-MPR-05
+    name: Working with Electronic Plan Reviews
+    page: 234
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A plan review cycle is conducted electronically in Bluebeam, type: startEvent, lane: EMPLOYEE, page: 234, next: [S02]}
+      - {id: S02, name: Start a Bluebeam Studio Session for the review cycle, type: userTask, lane: EMPLOYEE, page: 234, next: [S03]}
+      - {id: S03, name: Reviewers mark up the documents in the session, type: userTask, lane: EMPLOYEE, page: 235, next: [S04]}
+      - {id: S04, name: "Finalize the cycle; supported Bluebeam comments are copied in as read-only plan review comments whose visibility can still be changed", type: serviceTask, lane: SYS_IT, page: 235, next: [E01]}
+      - {id: E01, name: Electronic plan review completed, type: endEvent, lane: EMPLOYEE, page: 236}
+  - id: CDP-MPR-06
+    name: Managing Plan Reviewers
+    page: 236
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Reviewers must be assigned to a plan review cycle, type: startEvent, lane: EMPLOYEE, page: 236, next: [S02]}
+      - {id: S02, name: Open the cycle on the Plan Reviews page or the Plan Review Console, type: userTask, lane: EMPLOYEE, page: 236, next: [S03]}
+      - {id: S03, name: "Add reviewers or departments, or remove them", type: userTask, lane: EMPLOYEE, page: 237, next: [S04]}
+      - {id: S04, name: Reviewers are notified of their assignments, type: serviceTask, lane: SYS_IT, page: 238, next: [E01]}
+      - {id: E01, name: Reviewers assigned, type: endEvent, lane: EMPLOYEE, page: 238}
+  - id: CDP-MPR-07
+    name: Managing Plan Review Documents
+    page: 238
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Documents must be available to the reviewers, type: startEvent, lane: EMPLOYEE, page: 238, next: [S02]}
+      - {id: S02, name: Attach documents from the application attachments to the plan review cycle, type: userTask, lane: EMPLOYEE, page: 238, next: [S03]}
+      - {id: S03, name: "Review and update the documents for the cycle, copying marked-up documents forward where wanted", type: userTask, lane: EMPLOYEE, page: 240, next: [E01]}
+      - {id: E01, name: Plan review documents ready, type: endEvent, lane: EMPLOYEE, page: 242}
+  - id: CDP-MPR-08
+    name: Performing Plan Reviews
+    page: 242
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A plan reviewer is assigned to a review, type: startEvent, lane: EMPLOYEE, page: 242, next: [S02]}
+      - {id: S02, name: Open the assigned review from the worklist or the console, type: userTask, lane: EMPLOYEE, page: 242, next: [S03]}
+      - {id: S03, name: Review the documents and add comments, type: userTask, lane: EMPLOYEE, page: 243, next: [S04]}
+      - {id: S04, name: "Select a decision status (Approved, Approved with Comments, Revision Required, Rejected or Not Required) and save", type: userTask, lane: EMPLOYEE, page: 245, next: [S05]}
+      - {id: S05, name: Complete the review for the reviewer, type: userTask, lane: EMPLOYEE, page: 246, next: [E01]}
+      - {id: E01, name: Plan review performed, type: endEvent, lane: EMPLOYEE, page: 247}
+  - id: CDP-MPR-09
+    name: Managing Plan Review Comments
+    page: 247
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Reviewers and coordinators need to record findings for the applicant, type: startEvent, lane: EMPLOYEE, page: 247, next: [S02]}
+      - {id: S02, name: Open the plan review comments of the cycle, type: userTask, lane: EMPLOYEE, page: 247, next: [S03]}
+      - {id: S03, name: "Add, edit or delete a plan review comment", type: userTask, lane: EMPLOYEE, page: 248, next: [S04]}
+      - {id: S04, name: Set each comment as public or private, type: userTask, lane: EMPLOYEE, page: 250, next: [E01]}
+      - {id: E01, name: Plan review comments managed, type: endEvent, lane: EMPLOYEE, page: 251}
+- id: CDP-WPI
+  name: Working with Permit Inspections
+  chapter: 10
+  page: 251
+  processes:
+  - id: CDP-WPI-01
+    name: Security Details for Working with Permit Inspections
+    page: 251
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff and applicants need access to permit inspections, type: startEvent, lane: IT_SEC_MGR, page: 251, next: [S02]}
+      - {id: S02, name: "Assign the job roles and abstract roles with the inspection privileges for agency staff, inspectors, applicants and contacts, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 251, next: [E01]}
+      - {id: E01, name: Inspection access granted, type: endEvent, lane: IT_SEC_MGR, page: 256}
+  - id: CDP-WPI-02
+    name: Overview of Working with Inspections
+    page: 256
+    node_type: reference
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+  - id: CDP-WPI-03
+    name: Managing Inspections for a Permit
+    page: 258
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A permit coordinator manages inspection activity for a permit, type: startEvent, lane: EMPLOYEE, page: 258, next: [S02]}
+      - {id: S02, name: Open the Inspections page of the permit details, type: userTask, lane: EMPLOYEE, page: 258, next: [S03]}
+      - {id: S03, name: "Search by text or filters such as status, completed date range and inspection type", type: userTask, lane: EMPLOYEE, page: 259, next: [S04]}
+      - {id: S04, name: "Review each inspection's status badge, scheduling method, scheduled start and arrival, and whether it is unannounced", type: userTask, lane: EMPLOYEE, page: 260, next: [S05]}
+      - {id: S05, name: "Request, schedule, postpone, reschedule, cancel or claim an inspection, or request a reinspection when one has failed", type: userTask, lane: EMPLOYEE, page: 262, notes: "A reinspection gets a new inspection ID and copies the failed inspection's information.", next: [E01]}
+      - {id: E01, name: Permit inspections managed, type: endEvent, lane: EMPLOYEE, page: 264}
+  - id: CDP-WPI-04
+    name: Managing Inspections for an Agency
+    page: 264
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An agency supervisor oversees inspections across all permits, type: startEvent, lane: EMPLOYEE, page: 264, next: [S02]}
+      - {id: S02, name: Open the agency-wide Inspections page from the home page, type: userTask, lane: EMPLOYEE, page: 264, next: [S03]}
+      - {id: S03, name: "Filter by status, inspector, inspection type, date and area", type: userTask, lane: EMPLOYEE, page: 265, next: [S04]}
+      - {id: S04, name: "Assign, schedule or reschedule inspections for several permits from the list", type: userTask, lane: EMPLOYEE, page: 267, next: [E01]}
+      - {id: E01, name: Agency inspections managed, type: endEvent, lane: EMPLOYEE, page: 270}
+  - id: CDP-WPI-05
+    name: Requesting and Scheduling Inspections
+    page: 270
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspection is needed for a permit, type: startEvent, lane: CUSTOMER, page: 270, next: [S02]}
+      - {id: S02, name: "Open the inspection request page for the permit; requests are allowed only in the permitted application statuses", type: userTask, lane: CUSTOMER, page: 270, next: [S03]}
+      - {id: S03, name: "Select one or more inspection types; those that fail their dependency requirements are not created and the system explains why", type: userTask, lane: CUSTOMER, page: 271, next: [S04]}
+      - {id: S04, name: "Scheduling method?", type: exclusiveGateway, lane: CUSTOMER, page: 272, next: [{to: S05, label: Request}, {to: S06, label: Ready}, {to: S07, label: Postponed}]}
+      - {id: S05, name: "Enter the preferred date, and time if required, and submit the request for the agency to schedule", type: userTask, lane: CUSTOMER, page: 273, next: [E01]}
+      - {id: S06, name: "Enter the date or time range in which the site will be ready and submit; the inspection is scheduled", type: userTask, lane: CUSTOMER, page: 273, next: [E01]}
+      - {id: S07, name: "Create the pending inspection without a date, if the agency allows postponing, and schedule it later", type: userTask, lane: CUSTOMER, page: 274, next: [E01]}
+      - {id: E01, name: Inspection requested, type: endEvent, lane: CUSTOMER, page: 275}
+  - id: CDP-WPI-06
+    name: Rescheduling, Postponing, and Canceling Inspections
+    page: 275
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A scheduled inspection cannot go ahead as planned, type: startEvent, lane: CUSTOMER, page: 275, next: [S02]}
+      - {id: S02, name: Open the inspection from the Inspections page, type: userTask, lane: CUSTOMER, page: 275, next: [S03]}
+      - {id: S03, name: "Reschedule, postpone or cancel the inspection?", type: exclusiveGateway, lane: CUSTOMER, page: 275, next: [{to: S04, label: Reschedule}, {to: S05, label: Postpone}, {to: S06, label: Cancel}]}
+      - {id: S04, name: Choose a new date or time and confirm, type: userTask, lane: CUSTOMER, page: 276, next: [E01]}
+      - {id: S05, name: "Postpone the inspection, leaving it pending without a date", type: userTask, lane: CUSTOMER, page: 276, next: [E01]}
+      - {id: S06, name: Cancel the inspection and confirm, type: userTask, lane: CUSTOMER, page: 277, next: [E01]}
+      - {id: E01, name: Inspection schedule updated, type: endEvent, lane: CUSTOMER, page: 277}
+  - id: CDP-WPI-07
+    name: Working with Inspection Dependencies
+    page: 277
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Some inspections must wait for others to be completed, type: startEvent, lane: EMPLOYEE, page: 277, next: [S02]}
+      - {id: S02, name: The agency defines dependencies in the inspection setup, type: userTask, lane: IT_APP_ADMIN, page: 277, next: [S03]}
+      - {id: S03, name: The system checks that prerequisite inspections have a Pass or Corrected result before an inspection can be scheduled, type: serviceTask, lane: SYS_IT, page: 277, next: [S04]}
+      - {id: S04, name: "Agency staff with permissions modify dependencies on the Update Dependencies page, or override them when assigning, reassigning or scheduling", type: userTask, lane: EMPLOYEE, page: 278, next: [E01]}
+      - {id: E01, name: Dependencies applied, type: endEvent, lane: EMPLOYEE, page: 278}
+  - id: CDP-WPI-08
+    name: Assigning Inspections
+    page: 278
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspection needs an inspector, type: startEvent, lane: EMPLOYEE, page: 278, next: [S02]}
+      - {id: S02, name: "Click the Assign link on the inspection, or select several inspections on the Inspections page", type: userTask, lane: EMPLOYEE, page: 278, next: [S03]}
+      - {id: S03, name: "Select the inspector and, if needed, override dependencies and set the scheduled date", type: userTask, lane: EMPLOYEE, page: 279, next: [S04]}
+      - {id: S04, name: "Confirm; the inspector sees the inspection in their assigned list", type: serviceTask, lane: SYS_IT, page: 281, next: [E01]}
+      - {id: E01, name: Inspection assigned, type: endEvent, lane: EMPLOYEE, page: 281}
+  - id: CDP-WPI-09
+    name: Viewing Assigned Inspections
+    page: 281
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspector wants to see the inspections assigned to them, type: startEvent, lane: EMPLOYEE, page: 281, next: [S02]}
+      - {id: S02, name: Open the assigned inspections list from the worklist or inspections page, type: userTask, lane: EMPLOYEE, page: 281, next: [S03]}
+      - {id: S03, name: Filter by date and status and open an inspection, type: userTask, lane: EMPLOYEE, page: 282, next: [E01]}
+      - {id: E01, name: Assigned inspections reviewed, type: endEvent, lane: EMPLOYEE, page: 282}
+  - id: CDP-WPI-10
+    name: Reviewing Inspection Details
+    page: 282
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The details of an inspection need to be checked, type: startEvent, lane: EMPLOYEE, page: 282, next: [S02]}
+      - {id: S02, name: "Open the inspection to view its details, scheduling information, linked entities and conditions", type: userTask, lane: EMPLOYEE, page: 282, next: [S03]}
+      - {id: S03, name: "Review the contacts, location and the inspection type's requirements", type: userTask, lane: EMPLOYEE, page: 284, next: [E01]}
+      - {id: E01, name: Inspection details reviewed, type: endEvent, lane: EMPLOYEE, page: 286}
+  - id: CDP-WPI-11
+    name: Viewing Inspection Documents
+    page: 286
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Documents attached to an inspection need to be viewed, type: startEvent, lane: EMPLOYEE, page: 286, next: [S02]}
+      - {id: S02, name: "Open the inspection's documents; the Inspection tab of the Attachments page lists files uploaded by inspectors", type: userTask, lane: EMPLOYEE, page: 286, next: [S03]}
+      - {id: S03, name: Preview or download the documents, type: userTask, lane: EMPLOYEE, page: 287, next: [E01]}
+      - {id: E01, name: Inspection documents viewed, type: endEvent, lane: EMPLOYEE, page: 287}
+  - id: CDP-WPI-12
+    name: Viewing Inspection Results
+    page: 287
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspector has submitted the results of an inspection, type: startEvent, lane: EMPLOYEE, page: 287, next: [S02]}
+      - {id: S02, name: "Open the inspection; results are hidden from applicants for unannounced inspections until the inspector submits them", type: userTask, lane: CUSTOMER, page: 287, next: [S03]}
+      - {id: S03, name: "Review the result, rating, comments and any deficiencies", type: userTask, lane: CUSTOMER, page: 288, next: [S04]}
+      - {id: S04, name: "Passed?", type: exclusiveGateway, lane: CUSTOMER, page: 288, next: [{to: E01, label: Pass or Corrected}, {to: S05, label: Failed}]}
+      - {id: S05, name: "Request a reinspection, which carries over the failed inspection's information; for an unannounced inspection only agency staff with permission can request it", type: userTask, lane: CUSTOMER, page: 289, next: [E01]}
+      - {id: E01, name: Inspection results reviewed, type: endEvent, lane: CUSTOMER, page: 289}
+- id: CDP-INA
+  name: Using the Inspector Application
+  chapter: 11
+  page: 289
+  processes:
+  - id: CDP-INA-01
+    name: Security Details for Using the Inspector Application
+    page: 289
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Inspectors need access to the Inspector Application, type: startEvent, lane: IT_SEC_MGR, page: 289, next: [S02]}
+      - {id: S02, name: "Assign the inspector and inspector supervisor job roles and abstract roles with the privileges, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 289, next: [E01]}
+      - {id: E01, name: Inspector Application access granted, type: endEvent, lane: IT_SEC_MGR, page: 289}
+  - id: CDP-INA-02
+    name: Performing Inspections on the Inspector Application
+    page: 289
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "An inspector or supervisor starts the day's field inspections", type: startEvent, lane: EMPLOYEE, page: 289, next: [S02]}
+      - {id: S02, name: Select Inspector Application on the Permitting and Licensing home page on a laptop or mobile device, type: userTask, lane: EMPLOYEE, page: 289, next: [S03]}
+      - {id: S03, name: "Review the day's assigned and overdue inspections on the home page", type: userTask, lane: EMPLOYEE, page: 290, next: [S04]}
+      - {id: S04, name: "Open an inspection to see its details, checklists, comments, attachments, signatures and time records, and complete it", type: userTask, lane: EMPLOYEE, page: 290, notes: "Offline mode is available; the retired classic mobile applications redirect here.", next: [E01]}
+      - {id: E01, name: Inspections performed, type: endEvent, lane: EMPLOYEE, page: 290}
+  - id: CDP-INA-03
+    name: Viewing Inspection Tasks
+    page: 290
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "An inspector plans the day's job list", type: startEvent, lane: EMPLOYEE, page: 290, next: [S02]}
+      - {id: S02, name: "Open the Inspection Tasks page and filter by scheduled date, inspector and status", type: userTask, lane: EMPLOYEE, page: 290, next: [S03]}
+      - {id: S03, name: "View the daily list or the property map, show or hide overdue inspections, and note the most severe condition level on each application", type: userTask, lane: EMPLOYEE, page: 291, next: [S04]}
+      - {id: S04, name: Rearrange the list with the drag-and-drop handle, type: userTask, lane: EMPLOYEE, page: 292, next: [S05]}
+      - {id: S05, name: "Open an inspection by its type link, or select a group of inspections to start submitting results for them together", type: userTask, lane: EMPLOYEE, page: 292, next: [E01]}
+      - {id: E01, name: Inspection tasks reviewed, type: endEvent, lane: EMPLOYEE, page: 293}
+  - id: CDP-INA-04
+    name: Working with Inspection Routing
+    page: 293
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "An inspector needs an efficient route through the day's inspections", type: startEvent, lane: EMPLOYEE, page: 293, next: [S02]}
+      - {id: S02, name: Show inspection routing on the map if the agency has set it up, type: userTask, lane: EMPLOYEE, page: 293, next: [S03]}
+      - {id: S03, name: "Review the travel paths between the day's inspections and reorder the list to suit", type: userTask, lane: EMPLOYEE, page: 294, next: [E01]}
+      - {id: E01, name: Route planned, type: endEvent, lane: EMPLOYEE, page: 295}
+  - id: CDP-INA-05
+    name: Managing Scheduled Inspections
+    page: 295
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Scheduled inspections need to be adjusted in the field, type: startEvent, lane: EMPLOYEE, page: 295, next: [S02]}
+      - {id: S02, name: Open the scheduled inspection in the Inspector Application, type: userTask, lane: EMPLOYEE, page: 295, next: [S03]}
+      - {id: S03, name: "Reschedule, reassign, cancel or claim the inspection as the user's permissions allow", type: userTask, lane: EMPLOYEE, page: 296, next: [S04]}
+      - {id: S04, name: "Save; the task list and the applicant's view update", type: serviceTask, lane: SYS_IT, page: 298, next: [E01]}
+      - {id: E01, name: Scheduled inspections updated, type: endEvent, lane: EMPLOYEE, page: 299}
+  - id: CDP-INA-06
+    name: Working with Inspection Details
+    page: 299
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspector prepares to carry out an inspection, type: startEvent, lane: EMPLOYEE, page: 299, next: [S02]}
+      - {id: S02, name: "Open the inspection and review the overview with the property, permit, contacts and dates", type: userTask, lane: EMPLOYEE, page: 299, next: [S03]}
+      - {id: S03, name: "Review the checklists, comments, attachments, signatures and time records on their panels", type: userTask, lane: EMPLOYEE, page: 301, next: [S04]}
+      - {id: S04, name: Add comments and attachments such as photos from the device, type: userTask, lane: EMPLOYEE, page: 302, next: [E01]}
+      - {id: E01, name: Inspection details worked, type: endEvent, lane: EMPLOYEE, page: 304}
+  - id: CDP-INA-07
+    name: Working with Conditions
+    page: 304
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Conditions apply to the application being inspected, type: startEvent, lane: EMPLOYEE, page: 304, next: [S02]}
+      - {id: S02, name: Open the Conditions panel of the inspection, type: userTask, lane: EMPLOYEE, page: 304, next: [S03]}
+      - {id: S03, name: "Review the conditions and their severity, and add or resolve conditions as the inspector's permissions allow", type: userTask, lane: EMPLOYEE, page: 305, next: [E01]}
+      - {id: E01, name: Conditions handled, type: endEvent, lane: EMPLOYEE, page: 306}
+  - id: CDP-INA-08
+    name: Reporting Inspection Time
+    page: 306
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Time spent on an inspection must be recorded, type: startEvent, lane: EMPLOYEE, page: 306, next: [S02]}
+      - {id: S02, name: Open the Time Recording panel of the inspection, type: userTask, lane: EMPLOYEE, page: 306, next: [S03]}
+      - {id: S03, name: Choose the time entry type and enter the date and time spent, type: userTask, lane: EMPLOYEE, page: 307, next: [S04]}
+      - {id: S04, name: Save the time entry for billing and reporting, type: userTask, lane: EMPLOYEE, page: 308, next: [E01]}
+      - {id: E01, name: Inspection time recorded, type: endEvent, lane: EMPLOYEE, page: 308}
+  - id: CDP-INA-09
+    name: Using Inspection Checklists
+    page: 308
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspection has a checklist to complete, type: startEvent, lane: EMPLOYEE, page: 308, next: [S02]}
+      - {id: S02, name: Open the checklist panel of the inspection, type: userTask, lane: EMPLOYEE, page: 308, next: [S03]}
+      - {id: S03, name: "Answer each checklist item, such as pass or fail, with a score or rating where used", type: userTask, lane: EMPLOYEE, page: 309, next: [S04]}
+      - {id: S04, name: "Add comments or photos to items, and save the checklist", type: userTask, lane: EMPLOYEE, page: 309, next: [E01]}
+      - {id: E01, name: Checklist completed, type: endEvent, lane: EMPLOYEE, page: 310}
+  - id: CDP-INA-10
+    name: Submitting Inspection Results
+    page: 310
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspector has finished inspecting, type: startEvent, lane: EMPLOYEE, page: 310, next: [S02]}
+      - {id: S02, name: "Open the inspection, or select several from the Inspection Tasks page", type: userTask, lane: EMPLOYEE, page: 310, next: [S03]}
+      - {id: S03, name: "Select the inspection result, such as Pass, Fail or Corrected; for scored inspections the score, major violations and rating", type: userTask, lane: EMPLOYEE, page: 311, next: [S04]}
+      - {id: S04, name: Add comments and obtain signatures where required, type: userTask, lane: EMPLOYEE, page: 313, next: [S05]}
+      - {id: S05, name: "Submit the results; the inspection status updates and the applicant can view the outcome", type: serviceTask, lane: SYS_IT, page: 315, next: [E01]}
+      - {id: E01, name: Inspection results submitted, type: endEvent, lane: EMPLOYEE, page: 317}
+  - id: CDP-INA-11
+    name: Reviewing Inspection History
+    page: 317
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A reinspection follows a failed inspection, type: startEvent, lane: EMPLOYEE, page: 317, next: [S02]}
+      - {id: S02, name: Open the reinspection and click the previous inspection date link to open the Inspection history drawer, type: userTask, lane: EMPLOYEE, page: 317, next: [S03]}
+      - {id: S03, name: "AI summary enabled?", type: exclusiveGateway, lane: EMPLOYEE, page: 317, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Review the AI-generated summary of the prior failed inspections, saved when the reinspection was scheduled", type: userTask, lane: EMPLOYEE, page: 318, next: [S06]}
+      - {id: S05, name: "Review the standard drawer with each prior inspection's summary information", type: userTask, lane: EMPLOYEE, page: 318, next: [S06]}
+      - {id: S06, name: "Open a previous failed inspection's completed date to see its checklists, signatures and other details", type: userTask, lane: EMPLOYEE, page: 318, next: [E01]}
+      - {id: E01, name: Inspection history reviewed, type: endEvent, lane: EMPLOYEE, page: 318}
+  - id: CDP-INA-12
+    name: Using Offline Mode for Inspections
+    page: 318
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An inspector will work where there is no network, type: startEvent, lane: EMPLOYEE, page: 318, next: [S02]}
+      - {id: S02, name: While connected the Inspector Application downloads the inspection data to the mobile device, type: serviceTask, lane: SYS_IT, page: 318, next: [S03]}
+      - {id: S03, name: "Perform the inspections offline: review the details, complete checklists, add comments, photos and signatures and enter the results", type: userTask, lane: EMPLOYEE, page: 319, next: [S04]}
+      - {id: S04, name: Reconnect to the network, type: userTask, lane: EMPLOYEE, page: 321, next: [S05]}
+      - {id: S05, name: "Synchronize the offline changes and results with the agency servers, and resolve any conflicts", type: serviceTask, lane: SYS_IT, page: 322, next: [E01]}
+      - {id: E01, name: Offline inspections synchronized, type: endEvent, lane: EMPLOYEE, page: 323}
+- id: CDP-MAP
+  name: Managing Projects
+  chapter: 12
+  page: 323
+  processes:
+  - id: CDP-MAP-01
+    name: Security Details for Managing Projects
+    page: 323
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need access to manage projects, type: startEvent, lane: IT_SEC_MGR, page: 323, next: [S02]}
+      - {id: S02, name: "Assign the project manager job roles and abstract roles with the project privileges; project managers can assign only transactions they created", type: userTask, lane: IT_SEC_MGR, page: 323, next: [E01]}
+      - {id: E01, name: Project access granted, type: endEvent, lane: IT_SEC_MGR, page: 325}
+  - id: CDP-MAP-02
+    name: Using Projects
+    page: 325
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Agency staff need a view across the permits, planning applications and preapplications of a project", type: startEvent, lane: EMPLOYEE, page: 325, next: [S02]}
+      - {id: S02, name: Select Project List on the Permitting and Licensing home page to open the Projects page, type: userTask, lane: EMPLOYEE, page: 325, next: [S03]}
+      - {id: S03, name: "Search and filter the projects, with saved filters, and open a project or its View Details button", type: userTask, lane: EMPLOYEE, page: 326, next: [E01]}
+      - {id: E01, name: Project list reviewed, type: endEvent, lane: EMPLOYEE, page: 326}
+  - id: CDP-MAP-03
+    name: Adding a New Project
+    page: 326
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A new project must be set up, type: startEvent, lane: EMPLOYEE, page: 326, next: [S02]}
+      - {id: S02, name: On the Projects page click to open the New project drawer, type: userTask, lane: EMPLOYEE, page: 326, next: [S03]}
+      - {id: S03, name: "Enter the project values and search for the parcel, address or owner", type: userTask, lane: EMPLOYEE, page: 326, next: [S04]}
+      - {id: S04, name: Add contacts and choose the contact type for each, type: userTask, lane: EMPLOYEE, page: 327, next: [S05]}
+      - {id: S05, name: Click Save and upload a project image now or later from the project details, type: userTask, lane: EMPLOYEE, page: 327, next: [S06]}
+      - {id: S06, name: "Assign transactions: on the Transactions page choose the permits or planning applications tab, click Link Applications, search and select the transactions and click Assign", type: userTask, lane: EMPLOYEE, page: 327, next: [E01]}
+      - {id: E01, name: Project created, type: endEvent, lane: EMPLOYEE, page: 328}
+  - id: CDP-MAP-04
+    name: Viewing and Updating Project Details
+    page: 328
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A project's information needs to be reviewed or changed", type: startEvent, lane: EMPLOYEE, page: 328, next: [S02]}
+      - {id: S02, name: "Open the project; the header shows the project code, type and primary address", type: userTask, lane: EMPLOYEE, page: 328, next: [S03]}
+      - {id: S03, name: "Review the Overview snapshot, then use the left panel: Transactions, Inspections, Payments, Attachments and Contacts", type: userTask, lane: EMPLOYEE, page: 329, next: [S04]}
+      - {id: S04, name: "Unassign transactions by clicking Edit on the Transactions page, selecting the records and confirming", type: userTask, lane: EMPLOYEE, page: 331, next: [S05]}
+      - {id: S05, name: "Add or update attachments and contacts, and edit the project information", type: userTask, lane: EMPLOYEE, page: 334, next: [E01]}
+      - {id: E01, name: Project details updated, type: endEvent, lane: EMPLOYEE, page: 337}
+- id: CDP-MPI
+  name: Managing Property Information
+  chapter: 13
+  page: 337
+  processes:
+  - id: CDP-MPI-01
+    name: Security Details for Managing Property Information
+    page: 337
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need access to manage parcels and addresses, type: startEvent, lane: IT_SEC_MGR, page: 337, next: [S02]}
+      - {id: S02, name: "Assign the job roles and abstract roles with the property privileges, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 337, next: [E01]}
+      - {id: E01, name: Property access granted, type: endEvent, lane: IT_SEC_MGR, page: 338}
+  - id: CDP-MPI-02
+    name: Viewing the Parcel Page
+    page: 338
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff want to find a parcel, type: startEvent, lane: EMPLOYEE, page: 338, next: [S02]}
+      - {id: S02, name: Select Property Parcels on the home page to open the parcel list, type: userTask, lane: EMPLOYEE, page: 338, next: [S03]}
+      - {id: S03, name: "Search parcels by full segment of the parcel ID (assessor's parcel number); the Active chip is on by default and can be changed to include Provisional or Retired", type: userTask, lane: EMPLOYEE, page: 338, next: [S04]}
+      - {id: S04, name: "Review the parcel summary, its condition severity and whether it is available as a lookup value, then open the parcel", type: userTask, lane: EMPLOYEE, page: 339, next: [E01]}
+      - {id: E01, name: Parcel found, type: endEvent, lane: EMPLOYEE, page: 339}
+  - id: CDP-MPI-03
+    name: Updating Parcel Information
+    page: 339
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Parcel information has changed, type: startEvent, lane: EMPLOYEE, page: 339, next: [S02]}
+      - {id: S02, name: Open the parcel from Property Parcels, type: userTask, lane: EMPLOYEE, page: 339, next: [S03]}
+      - {id: S03, name: "Update the parcel details: type, status (Active, Retired or Provisional), property description, land use, building, and location and map", type: userTask, lane: EMPLOYEE, page: 340, next: [S04]}
+      - {id: S04, name: "Open the Parcel Address tab and edit an address, setting the primary address", type: userTask, lane: EMPLOYEE, page: 342, next: [S05]}
+      - {id: S05, name: Open the Parcel Owner tab and update the owner details in the drawer, type: userTask, lane: EMPLOYEE, page: 343, next: [S06]}
+      - {id: S06, name: "Open the Parcel District tab, associate existing districts or delete a district and add a new row", type: userTask, lane: EMPLOYEE, page: 344, next: [E01]}
+      - {id: E01, name: Parcel information updated, type: endEvent, lane: EMPLOYEE, page: 346}
+  - id: CDP-MPI-04
+    name: Viewing Transactions Associated with a Parcel
+    page: 346
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The activity at a parcel or address needs to be reviewed, type: startEvent, lane: EMPLOYEE, page: 346, next: [S02]}
+      - {id: S02, name: Open the parcel or property address and select the Transactions page, type: userTask, lane: EMPLOYEE, page: 346, next: [S03]}
+      - {id: S03, name: "Review the summary of permits, planning applications, licenses and other transactions associated with the property, filtering by type and status", type: userTask, lane: EMPLOYEE, page: 348, next: [S04]}
+      - {id: S04, name: Open a transaction to see its details, type: userTask, lane: EMPLOYEE, page: 351, next: [E01]}
+      - {id: E01, name: Property transactions reviewed, type: endEvent, lane: EMPLOYEE, page: 352}
+  - id: CDP-MPI-05
+    name: Working with Property Attachments
+    page: 352
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Supporting documents for a parcel or address are needed, type: startEvent, lane: EMPLOYEE, page: 352, next: [S02]}
+      - {id: S02, name: Open the Attachments page of the parcel, type: userTask, lane: EMPLOYEE, page: 352, next: [S03]}
+      - {id: S03, name: "Add, preview, download or delete attachments", type: userTask, lane: EMPLOYEE, page: 352, next: [E01]}
+      - {id: E01, name: Property attachments managed, type: endEvent, lane: EMPLOYEE, page: 353}
+  - id: CDP-MPI-06
+    name: Working with Comments
+    page: 353
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need to record notes on a parcel, type: startEvent, lane: EMPLOYEE, page: 353, next: [S02]}
+      - {id: S02, name: Open the Comments page of the parcel, type: userTask, lane: EMPLOYEE, page: 353, next: [S03]}
+      - {id: S03, name: "View, add or modify comments", type: userTask, lane: EMPLOYEE, page: 353, next: [E01]}
+      - {id: E01, name: Parcel comments recorded, type: endEvent, lane: EMPLOYEE, page: 354}
+  - id: CDP-MPI-07
+    name: Applying Conditions to Parcels and Addresses
+    page: 354
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Users working on a property must be warned of issues with it, type: startEvent, lane: EMPLOYEE, page: 354, next: [S02]}
+      - {id: S02, name: Open the Conditions page of the parcel or address, type: userTask, lane: EMPLOYEE, page: 354, next: [S03]}
+      - {id: S03, name: "Add a condition from the agency's list; its severity (Notice, Hold, Lock) controls the effect", type: userTask, lane: EMPLOYEE, page: 355, next: [S04]}
+      - {id: S04, name: "Resolve the condition when the issue is cleared, entering how it was resolved", type: userTask, lane: EMPLOYEE, page: 357, next: [E01]}
+      - {id: E01, name: Property conditions managed, type: endEvent, lane: EMPLOYEE, page: 358}
+  - id: CDP-MPI-08
+    name: Working with Parcel Genealogy Transactions
+    page: 358
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Parcels must be split, merged, or have lot lines or attributes changed", type: startEvent, lane: EMPLOYEE, page: 358, next: [S02]}
+      - {id: S02, name: Create a parcel genealogy transaction for the change, type: userTask, lane: EMPLOYEE, page: 358, next: [S03]}
+      - {id: S03, name: "Choose the source parcels and define the resulting parcels, who may be provisional", type: userTask, lane: EMPLOYEE, page: 359, next: [S04]}
+      - {id: S04, name: "Submit the transaction; the source and resulting parcels are linked through the parcel history", type: serviceTask, lane: SYS_IT, page: 360, next: [E01]}
+      - {id: E01, name: Parcel genealogy recorded, type: endEvent, lane: EMPLOYEE, page: 360}
+  - id: CDP-MPI-09
+    name: Reconciling Provisional Parcels
+    page: 360
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A provisional parcel has been replaced by an official parcel, type: startEvent, lane: EMPLOYEE, page: 360, next: [S02]}
+      - {id: S02, name: Open the provisional parcel, type: userTask, lane: EMPLOYEE, page: 360, next: [S03]}
+      - {id: S03, name: Reconcile it with the official parcel, type: userTask, lane: EMPLOYEE, page: 361, next: [S04]}
+      - {id: S04, name: Move the transactions associated with the provisional parcel to the official parcel and retire the provisional parcel, type: serviceTask, lane: SYS_IT, page: 363, next: [E01]}
+      - {id: E01, name: Provisional parcel reconciled, type: endEvent, lane: EMPLOYEE, page: 365}
+- id: CDP-MCI
+  name: Managing Contractor Information
+  chapter: 14
+  page: 365
+  processes:
+  - id: CDP-MCI-01
+    name: Security Details for Managing Contractor Information
+    page: 365
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need access to manage contractor licenses, type: startEvent, lane: IT_SEC_MGR, page: 365, next: [S02]}
+      - {id: S02, name: "Assign the contractor administration duty role and the other job roles and abstract roles with contractor privileges, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 365, next: [E01]}
+      - {id: E01, name: Contractor access granted, type: endEvent, lane: IT_SEC_MGR, page: 368}
+  - id: CDP-MCI-02
+    name: Contractor License Overview
+    page: 368
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Applications include contractors who do the work, type: startEvent, lane: EMPLOYEE, page: 368, next: [S02]}
+      - {id: S02, name: "Does the agency integrate with an external licensing body?", type: exclusiveGateway, lane: EMPLOYEE, page: 368, next: [{to: S03, label: "No: agency contractor list only"}, {to: S04, label: "Yes"}]}
+      - {id: S03, name: Agency staff with the contractor administration duty role maintain the contractor records and licenses, type: userTask, lane: EMPLOYEE, page: 369, next: [E01]}
+      - {id: S04, name: "Validate licenses against the external source by license setup code, license number and license type; the matching external license replaces the existing record", type: serviceTask, lane: SYS_IT, page: 369, notes: "The license type is part of the key and must have a value, such as LICENSE, if the external body supplies none.", next: [E01]}
+      - {id: E01, name: Contractor license records current, type: endEvent, lane: EMPLOYEE, page: 370}
+  - id: CDP-MCI-03
+    name: Adding Licenses to an Application Form
+    page: 370
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An application needs a contractor license, type: startEvent, lane: CUSTOMER, page: 370, next: [S02]}
+      - {id: S02, name: "In the Contractor field group of the application form search for a license by license number, type, contractor name or owner name", type: userTask, lane: CUSTOMER, page: 370, next: [S03]}
+      - {id: S03, name: "License selection limited to the agency list?", type: exclusiveGateway, lane: CUSTOMER, page: 371, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Select the license from the agency's approved contractor list", type: userTask, lane: CUSTOMER, page: 371, next: [S06]}
+      - {id: S05, name: "Enter the exact license number to retrieve its information from the external source; a new contractor record is created if it does not yet exist", type: userTask, lane: CUSTOMER, page: 371, next: [S06]}
+      - {id: S06, name: "Self-identify as a contractor or authorized agent if applicable; a license may be required to submit, and applicants cannot delete a required license", type: userTask, lane: CUSTOMER, page: 372, next: [E01]}
+      - {id: E01, name: Contractor license added to the application, type: endEvent, lane: CUSTOMER, page: 372}
+  - id: CDP-MCI-04
+    name: Working with Contractor Licenses
+    page: 372
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Staff need to see and manage the agency's contractor licenses", type: startEvent, lane: EMPLOYEE, page: 372, next: [S02]}
+      - {id: S02, name: Open the contractor licenses list from the home page, type: userTask, lane: EMPLOYEE, page: 372, next: [S03]}
+      - {id: S03, name: "Search and filter the licenses by number, type, name and status", type: userTask, lane: EMPLOYEE, page: 373, next: [S04]}
+      - {id: S04, name: "Open a license to view or update its details, contacts, conditions and use", type: userTask, lane: EMPLOYEE, page: 373, next: [E01]}
+      - {id: E01, name: Contractor licenses reviewed, type: endEvent, lane: EMPLOYEE, page: 374}
+  - id: CDP-MCI-05
+    name: Adding Contractor Licenses
+    page: 374
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A contractor license must be added to the agency's records", type: startEvent, lane: EMPLOYEE, page: 374, next: [S02]}
+      - {id: S02, name: Click the add button on the contractor licenses list, type: userTask, lane: EMPLOYEE, page: 374, next: [S03]}
+      - {id: S03, name: "Enter the license setup, number, type, contractor name, status, effective dates and other details", type: userTask, lane: EMPLOYEE, page: 375, next: [S04]}
+      - {id: S04, name: Save the license, type: userTask, lane: EMPLOYEE, page: 376, next: [E01]}
+      - {id: E01, name: Contractor license added, type: endEvent, lane: EMPLOYEE, page: 377}
+  - id: CDP-MCI-06
+    name: Managing Contractor License Details
+    page: 377
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A license's details change", type: startEvent, lane: EMPLOYEE, page: 377, next: [S02]}
+      - {id: S02, name: "Open the license and edit its details, status and expiration", type: userTask, lane: EMPLOYEE, page: 377, next: [S03]}
+      - {id: S03, name: Contractor name and information fields can be updated manually by the administrator, type: userTask, lane: EMPLOYEE, page: 378, next: [S04]}
+      - {id: S04, name: Save the changes, type: userTask, lane: EMPLOYEE, page: 379, next: [E01]}
+      - {id: E01, name: License details updated, type: endEvent, lane: EMPLOYEE, page: 380}
+  - id: CDP-MCI-07
+    name: Adding Contractor License Contacts
+    page: 380
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: People associated with a license need to be recorded, type: startEvent, lane: EMPLOYEE, page: 380, next: [S02]}
+      - {id: S02, name: Open the contacts page of the license and add a contact, type: userTask, lane: EMPLOYEE, page: 380, next: [S03]}
+      - {id: S03, name: Enter the contact details and role, type: userTask, lane: EMPLOYEE, page: 380, next: [E01]}
+      - {id: E01, name: License contact added, type: endEvent, lane: EMPLOYEE, page: 381}
+  - id: CDP-MCI-08
+    name: Viewing Contractor License Use
+    page: 381
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The transactions that have used a license need to be reviewed, type: startEvent, lane: EMPLOYEE, page: 381, next: [S02]}
+      - {id: S02, name: Open the license use page of the contractor license, type: userTask, lane: EMPLOYEE, page: 381, next: [S03]}
+      - {id: S03, name: "Review the permits, planning applications and licenses where it was used", type: userTask, lane: EMPLOYEE, page: 382, next: [E01]}
+      - {id: E01, name: License use reviewed, type: endEvent, lane: EMPLOYEE, page: 383}
+  - id: CDP-MCI-09
+    name: Managing Authorized Agents
+    page: 383
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An agent must be allowed to act for a contractor, type: startEvent, lane: EMPLOYEE, page: 383, next: [S02]}
+      - {id: S02, name: Open the authorized agents page of the license, type: userTask, lane: EMPLOYEE, page: 383, next: [S03]}
+      - {id: S03, name: "Review agents who self-identified, verify them, and note whether each operates under the contractor", type: userTask, lane: EMPLOYEE, page: 384, next: [S04]}
+      - {id: S04, name: Add or remove authorized agents, type: userTask, lane: EMPLOYEE, page: 384, next: [E01]}
+      - {id: E01, name: Authorized agents managed, type: endEvent, lane: EMPLOYEE, page: 385}
+  - id: CDP-MCI-10
+    name: Applying Conditions to Contractor Licenses
+    page: 385
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A contractor license has a problem that must be flagged, type: startEvent, lane: EMPLOYEE, page: 385, next: [S02]}
+      - {id: S02, name: Open the Conditions page of the contractor license, type: userTask, lane: EMPLOYEE, page: 385, next: [S03]}
+      - {id: S03, name: "Add a condition from the agency's list with its severity", type: userTask, lane: EMPLOYEE, page: 386, next: [S04]}
+      - {id: S04, name: Resolve the condition when the issue is cleared, type: userTask, lane: EMPLOYEE, page: 388, next: [E01]}
+      - {id: E01, name: License conditions managed, type: endEvent, lane: EMPLOYEE, page: 389}
+- id: CDP-MAC
+  name: Managing Communications
+  chapter: 15
+  page: 389
+  processes:
+  - id: CDP-MAC-01
+    name: Using the Communication Center
+    page: 389
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff need to see the communications that have been sent, type: startEvent, lane: EMPLOYEE, page: 389, next: [S02]}
+      - {id: S02, name: Select Communication Center on the Permitting and Licensing home page, type: userTask, lane: EMPLOYEE, page: 389, next: [S03]}
+      - {id: S03, name: "Review the Alerts, Email, Notifications and Texts pages for communications sent by the system from events or actions and those sent manually", type: userTask, lane: EMPLOYEE, page: 389, next: [S04]}
+      - {id: S04, name: System administrators open the Error Logs tab to see communication errors, type: userTask, lane: IT_APP_ADMIN, page: 390, next: [S05]}
+      - {id: S05, name: "Open an error to see the event, record, channel type, error message and initiator, and fix the cause such as an unavailable communications server or a template attribute", type: userTask, lane: IT_APP_ADMIN, page: 390, next: [E01]}
+      - {id: E01, name: Communications and errors reviewed, type: endEvent, lane: EMPLOYEE, page: 390}
+  - id: CDP-MAC-02
+    name: Working with Ad Hoc Communications
+    page: 390
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Agency staff need to send a one-off message or banner, type: startEvent, lane: EMPLOYEE, page: 390, next: [S02]}
+      - {id: S02, name: "Open the Communication Center and choose the type: banner alert, email, notification or text", type: userTask, lane: EMPLOYEE, page: 391, next: [S03]}
+      - {id: S03, name: "Create the message, optionally using AI Assist where the agency has the ad hoc message generator, and choose the recipients: all anonymous users, all registered users or individual users", type: userTask, lane: EMPLOYEE, page: 392, next: [S04]}
+      - {id: S04, name: "Send or post the message; alerts use the delivered PSC_GENERIC_ALERT event", type: serviceTask, lane: SYS_IT, page: 393, next: [S05]}
+      - {id: S05, name: "After sending emails, run the Sync Email Message Status process to check delivery", type: userTask, lane: EMPLOYEE, page: 394, next: [S06]}
+      - {id: S06, name: Review and act on messages that show the Delivery failure icon, type: userTask, lane: EMPLOYEE, page: 394, next: [E01]}
+      - {id: E01, name: Ad hoc communication delivered, type: endEvent, lane: EMPLOYEE, page: 395}
+- id: CDP-WOM
+  name: Working with Maps
+  chapter: 16
+  page: 395
+  processes:
+  - id: CDP-WOM-01
+    name: Overview of Delivered Maps
+    page: 395
+    node_type: reference
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+  - id: CDP-WOM-02
+    name: Using the Map Toolbar
+    page: 398
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user works on a map and needs its tools, type: startEvent, lane: EMPLOYEE, page: 398, next: [S02]}
+      - {id: S02, name: "Use the general map toolbar for the map itself; the tools shown depend on the map profile the agency configured", type: userTask, lane: EMPLOYEE, page: 398, next: [S03]}
+      - {id: S03, name: "Sketch on the map?", type: exclusiveGateway, lane: EMPLOYEE, page: 399, next: [{to: S04, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S04, name: "Click Show Sketch Tools and draw a point, polyline, polygon or rectangle; the sketch is saved automatically under the property maps below the map", type: userTask, lane: EMPLOYEE, page: 399, notes: "Sketches can be saved on transaction property maps and the application intake map only; the agency turns on Show Sketch in the map profile.", next: [S05]}
+      - {id: S05, name: Update the sketch description after it is saved, type: userTask, lane: EMPLOYEE, page: 400, next: [S06]}
+      - {id: S06, name: "Print the map: select Export Map to File, choose the output format from the print service and export", type: userTask, lane: EMPLOYEE, page: 400, next: [S07]}
+      - {id: S07, name: "For a submitted transaction's property map, save the printed file as an attachment to the transaction", type: userTask, lane: EMPLOYEE, page: 401, next: [E01]}
+      - {id: E01, name: Map tools used, type: endEvent, lane: EMPLOYEE, page: 401}
+  - id: CDP-WOM-03
+    name: Viewing Map Markers
+    page: 401
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user needs to see where records are on a map, type: startEvent, lane: EMPLOYEE, page: 401, next: [S02]}
+      - {id: S02, name: "Read the map markers: transaction-specific icons, numbered circles for several transactions at one location, and shaded double circles for clusters of neighboring locations", type: userTask, lane: EMPLOYEE, page: 401, next: [S03]}
+      - {id: S03, name: "Click a marker to open the pop-up with the object type, status for incidents and cases, and categorization; page through multiple objects", type: userTask, lane: EMPLOYEE, page: 403, next: [E01]}
+      - {id: E01, name: Marker details viewed, type: endEvent, lane: EMPLOYEE, page: 404}
+  - id: CDP-WOM-04
+    name: Using the Main Map and Explore Your City Map
+    page: 404
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A user wants to explore records geographically, type: startEvent, lane: CUSTOMER, page: 404, next: [S02]}
+      - {id: S02, name: Open the main map or the Explore Your City map, type: userTask, lane: CUSTOMER, page: 404, next: [S03]}
+      - {id: S03, name: "Search for transactions; matching ones are plotted as markers", type: userTask, lane: CUSTOMER, page: 405, next: [S04]}
+      - {id: S04, name: Select a marker to see the transactions at that location and open the Details drawer, type: userTask, lane: CUSTOMER, page: 408, next: [S05]}
+      - {id: S05, name: Turn map layers on and off and set which layers are selectable, type: userTask, lane: CUSTOMER, page: 410, next: [E01]}
+      - {id: E01, name: Map explored, type: endEvent, lane: CUSTOMER, page: 411}
+  - id: CDP-WOM-05
+    name: Creating Map-Based Public Notification Lists
+    page: 411
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Neighbors of a property must be notified of a proposed change, type: startEvent, lane: EMPLOYEE, page: 411, next: [S02]}
+      - {id: S02, name: Open the map and select the subject parcel, type: userTask, lane: EMPLOYEE, page: 411, next: [S03]}
+      - {id: S03, name: "Use the selection tools to choose the surrounding parcels, for example by a buffer distance", type: userTask, lane: EMPLOYEE, page: 412, next: [S04]}
+      - {id: S04, name: "Create the public notification list from the selected parcels' owners", type: userTask, lane: EMPLOYEE, page: 413, next: [S05]}
+      - {id: S05, name: Review the list and export it for mailing, type: userTask, lane: EMPLOYEE, page: 414, next: [E01]}
+      - {id: E01, name: Public notification list created, type: endEvent, lane: EMPLOYEE, page: 415}
+- id: CDP-WOP
+  name: Working with Payments
+  chapter: 17
+  page: 415
+  processes:
+  - id: CDP-WOP-01
+    name: Security Details for Working with Payments
+    page: 415
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Staff and applicants need to work with fees and payments, type: startEvent, lane: IT_SEC_MGR, page: 415, next: [S02]}
+      - {id: S02, name: "Assign the job roles and abstract roles with the payment, refund and cashier privileges, referring to Creating Custom Roles for Oracle Permitting and Licensing", type: userTask, lane: IT_SEC_MGR, page: 415, next: [E01]}
+      - {id: E01, name: Payment access granted, type: endEvent, lane: IT_SEC_MGR, page: 415}
+  - id: CDP-WOP-02
+    name: Payment Flow Overview
+    page: 415
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: An application is submitted, type: startEvent, lane: CUSTOMER, page: 415, next: [S02]}
+      - {id: S02, name: "Determine the fees by decision modeling and the fee schedules and apply them to the applicant's account", type: serviceTask, lane: SYS_IT, page: 415, next: [S03]}
+      - {id: S03, name: "Send the applicant a fees notice, and further notices when the fees due change", type: serviceTask, lane: SYS_IT, page: 416, next: [S04]}
+      - {id: S04, name: "Applicant or agency staff pays the fees, in full or in part", type: userTask, lane: CUSTOMER, page: 416, notes: "A condition that prevents payment blocks payment until it is resolved. Agency staff can also add, adjust or refund fees.", next: [S05]}
+      - {id: S05, name: "Payment processing triggers the workflow and generates the accounting, invoices and communications", type: serviceTask, lane: SYS_AR, page: 416, next: [E01]}
+      - {id: E01, name: Fees paid, type: endEvent, lane: SYS_AR, page: 417}
+  - id: CDP-WOP-03
+    name: Making Payments
+    page: 417
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Fees are due on one or more applications, type: startEvent, lane: CUSTOMER, page: 417, next: [S02]}
+      - {id: S02, name: "Pay one application, several, or with agency staff help?", type: exclusiveGateway, lane: CUSTOMER, page: 417, next: [{to: S03, label: One application}, {to: S04, label: Several applications}, {to: S05, label: Agency staff assist}]}
+      - {id: S03, name: "Click the Pay icon in the application row, or the Pay button on the application's Fees and Payments page", type: userTask, lane: CUSTOMER, page: 418, next: [S06]}
+      - {id: S04, name: "Click Make a Payment on the landing page or Applications page to open the Make a Payment page, and select the applications; invoiceable and non-invoiceable ones are paid separately", type: userTask, lane: CUSTOMER, page: 419, next: [S06]}
+      - {id: S05, name: "Agency staff assisting: click Pay on the Transactions list, and review the Pay Fees page", type: userTask, lane: EMPLOYEE, page: 420, next: [S06]}
+      - {id: S06, name: "Select the fee items; full payment is required if the application status is Payment Pending", type: userTask, lane: CUSTOMER, page: 421, next: [S07]}
+      - {id: S07, name: "On the Checkout page choose a secured payment method (agency staff also see cash and other methods) and click Make Payment", type: userTask, lane: CUSTOMER, page: 422, next: [S08]}
+      - {id: S08, name: "Process the payment through the payment service; the status shows Payment Processing", type: serviceTask, lane: SYS_AR, page: 423, next: [S09]}
+      - {id: S09, name: "Payment succeeded?", type: exclusiveGateway, lane: SYS_AR, page: 424, next: [{to: E01, label: "Yes"}, {to: S02, label: "No: select again"}]}
+      - {id: E01, name: Payment recorded and fees updated, type: endEvent, lane: CUSTOMER, page: 425}
+  - id: CDP-WOP-04
+    name: Working with Cashier Sessions
+    page: 425
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A cashier is to take payments at a counter, type: startEvent, lane: EMPLOYEE, page: 425, next: [S02]}
+      - {id: S02, name: Open a cashier session, type: userTask, lane: EMPLOYEE, page: 425, next: [S03]}
+      - {id: S03, name: Accept payments during the session and record them against it, type: userTask, lane: EMPLOYEE, page: 426, next: [S04]}
+      - {id: S04, name: Close the cashier session, type: userTask, lane: EMPLOYEE, page: 427, next: [E01]}
+      - {id: E01, name: Cashier session closed, type: endEvent, lane: EMPLOYEE, page: 427}
+  - id: CDP-WOP-05
+    name: Reconciling Cashier Sessions
+    page: 427
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A closed cashier session must be balanced, type: startEvent, lane: EMPLOYEE, page: 427, next: [S02]}
+      - {id: S02, name: "Open the session and count the cash, checks and other tenders", type: userTask, lane: EMPLOYEE, page: 427, next: [S03]}
+      - {id: S03, name: Compare the counted amounts with the recorded payments, type: userTask, lane: EMPLOYEE, page: 428, next: [S04]}
+      - {id: S04, name: "Amounts match?", type: exclusiveGateway, lane: EMPLOYEE, page: 429, next: [{to: S06, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S05, name: Record the over or short amount with a reason, type: userTask, lane: EMPLOYEE, page: 430, next: [S06]}
+      - {id: S06, name: Reconcile the session, type: userTask, lane: EMPLOYEE, page: 430, next: [E01]}
+      - {id: E01, name: Cashier session reconciled, type: endEvent, lane: EMPLOYEE, page: 431}
+  - id: CDP-WOP-06
+    name: Printing Deposit Slips
+    page: 431
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Reconciled receipts are ready for the bank, type: startEvent, lane: EMPLOYEE, page: 431, next: [S02]}
+      - {id: S02, name: Select the cashier session or payments to deposit, type: userTask, lane: EMPLOYEE, page: 431, next: [S03]}
+      - {id: S03, name: Print the deposit slip, type: userTask, lane: EMPLOYEE, page: 432, next: [E01]}
+      - {id: E01, name: Deposit slip printed, type: endEvent, lane: EMPLOYEE, page: 432}
+  - id: CDP-WOP-07
+    name: Viewing Payment History
+    page: 432
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Past payments for an application or person need to be reviewed, type: startEvent, lane: EMPLOYEE, page: 432, next: [S02]}
+      - {id: S02, name: Open the Payment History page, type: userTask, lane: EMPLOYEE, page: 432, next: [S03]}
+      - {id: S03, name: "Search and filter the payments by date, method, status and applicant", type: userTask, lane: EMPLOYEE, page: 433, next: [S04]}
+      - {id: S04, name: "Open a payment to see its references, invoice and the fees it paid", type: userTask, lane: EMPLOYEE, page: 434, next: [E01]}
+      - {id: E01, name: Payment history reviewed, type: endEvent, lane: EMPLOYEE, page: 435}
+  - id: CDP-WOP-08
+    name: Viewing and Processing Refunds
+    page: 435
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A fee has been overpaid, or a service was not provided", type: startEvent, lane: EMPLOYEE, page: 435, next: [S02]}
+      - {id: S02, name: Open the Refunds page and find the refund, type: userTask, lane: EMPLOYEE, page: 435, next: [S03]}
+      - {id: S03, name: "Review the refund amount, reason and original payment", type: userTask, lane: EMPLOYEE, page: 436, next: [S04]}
+      - {id: S04, name: Process the refund through the original payment method, type: userTask, lane: EMPLOYEE, page: 437, next: [S05]}
+      - {id: S05, name: The fee status updates to Refunded and the accounting is generated, type: serviceTask, lane: SYS_AR, page: 437, next: [E01]}
+      - {id: E01, name: Refund processed, type: endEvent, lane: EMPLOYEE, page: 438}
+  - id: CDP-WOP-09
+    name: Viewing Payments On Account
+    page: 438
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A customer has paid money in advance, type: startEvent, lane: EMPLOYEE, page: 438, next: [S02]}
+      - {id: S02, name: Open the Payments On Account page, type: userTask, lane: EMPLOYEE, page: 438, next: [S03]}
+      - {id: S03, name: Review the account balance and its payments, type: userTask, lane: EMPLOYEE, page: 439, next: [S04]}
+      - {id: S04, name: Apply the balance to fees that are due, type: userTask, lane: EMPLOYEE, page: 439, next: [E01]}
+      - {id: E01, name: Payments on account reviewed, type: endEvent, lane: EMPLOYEE, page: 440}
+  - id: CDP-WOP-10
+    name: Invoicing Fees and Fines
+    page: 440
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Fees and fines are to be billed through invoices, type: startEvent, lane: SYS_AR, page: 440, next: [S02]}
+      - {id: S02, name: Create an invoice in Oracle Receivables for the fees and fines of the application when the integration is enabled, type: serviceTask, lane: SYS_AR, page: 440, next: [S03]}
+      - {id: S03, name: The customer pays the invoice through the payment page or at the counter, type: userTask, lane: CUSTOMER, page: 441, next: [E01]}
+      - {id: E01, name: Fees and fines invoiced, type: endEvent, lane: SYS_AR, page: 441}
+  - id: CDP-WOP-11
+    name: Syncing Invoice Statuses
+    page: 441
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Invoices for permit and planning fees were paid or adjusted in Oracle Receivables, type: startEvent, lane: SYS_AR, page: 441, next: [S02]}
+      - {id: S02, name: Run the Sync Invoice Status scheduled process, type: userTask, lane: EMPLOYEE, page: 441, next: [S03]}
+      - {id: S03, name: "Sync payments, adjustments, credits and discounts from Receivables; the fee records get the right fee status", type: serviceTask, lane: SYS_AR, page: 441, notes: The process does not track the balance due on each fee when an invoice is paid partially., next: [E01]}
+      - {id: E01, name: Invoice statuses in sync, type: endEvent, lane: SYS_AR, page: 441}
+  - id: CDP-WOP-12
+    name: Creating Oracle Receivable Receipts
+    page: 441
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Payments were received for business license, permit and planning fees and receipts are needed in Receivables", type: startEvent, lane: EMPLOYEE, page: 441, next: [S02]}
+      - {id: S02, name: Confirm that a billing account exists for every application in the payment and invoices exist for all its fees, type: userTask, lane: EMPLOYEE, page: 442, next: [S03]}
+      - {id: S03, name: "Open Billing and Payment > Oracle Receivables Receipt, or Schedule New Process in the Process Monitor, and select Create Oracle Receivable Receipt", type: userTask, lane: EMPLOYEE, page: 442, next: [S04]}
+      - {id: S04, name: "Run as soon as possible or on a schedule (hourly, daily, weekly or monthly), optionally with notifications, and submit", type: userTask, lane: EMPLOYEE, page: 443, next: [S05]}
+      - {id: S05, name: "The process allocates the payment to each invoice, creates a standard receipt per invoice and applies it", type: serviceTask, lane: SYS_AR, page: 443, next: [S06]}
+      - {id: S06, name: "Errors?", type: exclusiveGateway, lane: SYS_AR, page: 443, next: [{to: S07, label: Receipt in Error status}, {to: E01, label: No errors}]}
+      - {id: S07, name: Correct the setup problem and run the process again, type: userTask, lane: EMPLOYEE, page: 444, next: [S05]}
+      - {id: E01, name: Receivables receipts created, type: endEvent, lane: SYS_AR, page: 444}
+  - id: CDP-WOP-13
+    name: Reconciling Orphaned Card Payments
+    page: 444
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A card payment was processed by the gateway but not recorded in Permitting and Licensing, type: startEvent, lane: SYS_AR, page: 444, next: [S02]}
+      - {id: S02, name: "Run the Sync Card Payment Status process, at scheduled intervals", type: userTask, lane: EMPLOYEE, page: 444, next: [S03]}
+      - {id: S03, name: Read the orphaned transactions from the checkout table, type: serviceTask, lane: SYS_AR, page: 444, next: [S04]}
+      - {id: S04, name: Call the payment API to get the status from the payment gateway and invoke a payment response for each transaction, type: serviceTask, lane: SYS_AR, page: 445, next: [S05]}
+      - {id: S05, name: Record the payments and update the fee statuses, type: serviceTask, lane: SYS_AR, page: 446, next: [E01]}
+      - {id: E01, name: Orphaned card payments reconciled, type: endEvent, lane: SYS_AR, page: 447}
+  - id: CDP-WOP-14
+    name: Processing Returned Checks
+    page: 447
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A check payment is returned by the bank, type: startEvent, lane: EMPLOYEE, page: 447, next: [S02]}
+      - {id: S02, name: Find the payment on the payment history, type: userTask, lane: EMPLOYEE, page: 447, next: [S03]}
+      - {id: S03, name: Mark the check as returned and enter the reason, type: userTask, lane: EMPLOYEE, page: 448, next: [S04]}
+      - {id: S04, name: The fees paid by the check become due again and the accounting is reversed, type: serviceTask, lane: SYS_AR, page: 448, next: [S05]}
+      - {id: S05, name: Notify the payer and collect payment by another method, type: manualTask, lane: EMPLOYEE, page: 449, next: [E01]}
+      - {id: E01, name: Returned check processed, type: endEvent, lane: EMPLOYEE, page: 449}
+  - id: CDP-WOP-15
+    name: Reversing Payment Application Errors
+    page: 449
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A payment was applied to the wrong fees or application, type: startEvent, lane: EMPLOYEE, page: 449, next: [S02]}
+      - {id: S02, name: Find the payment and reverse the payment application, type: userTask, lane: EMPLOYEE, page: 449, next: [S03]}
+      - {id: S03, name: Apply the payment to the correct fees, type: userTask, lane: EMPLOYEE, page: 450, next: [E01]}
+      - {id: E01, name: Payment application corrected, type: endEvent, lane: EMPLOYEE, page: 450}
+  - id: CDP-WOP-16
+    name: Reversing or Voiding Offline Payments
+    page: 450
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "An offline payment, such as cash or check, was recorded in error", type: startEvent, lane: EMPLOYEE, page: 450, next: [S02]}
+      - {id: S02, name: Find the payment and reverse or void it, type: userTask, lane: EMPLOYEE, page: 450, next: [S03]}
+      - {id: S03, name: The fees return to their previous status, type: serviceTask, lane: SYS_AR, page: 450, next: [E01]}
+      - {id: E01, name: Offline payment reversed, type: endEvent, lane: EMPLOYEE, page: 450}
+  - id: CDP-WOP-17
+    name: Voiding Checkouts
+    page: 450
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A checkout is stuck or was abandoned and must be voided, type: startEvent, lane: EMPLOYEE, page: 450, next: [S02]}
+      - {id: S02, name: Find the checkout record, type: userTask, lane: EMPLOYEE, page: 451, next: [S03]}
+      - {id: S03, name: Void the checkout and release the fees for payment again, type: userTask, lane: EMPLOYEE, page: 452, next: [E01]}
+      - {id: E01, name: Checkout voided, type: endEvent, lane: EMPLOYEE, page: 453}
+- id: CDP-WOA
+  name: Working with Accounting
+  chapter: 18
+  page: 453
+  processes:
+  - id: CDP-WOA-01
+    name: Generating Accounting Transactions and Journal Entries
+    page: 453
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Payments and refunds need accounting entries, type: startEvent, lane: FIN_APP_ADMIN, page: 453, next: [S02]}
+      - {id: S02, name: "Set up the accounting event definitions and accounting rules, enabling the FeeReceipts and FeeRefunds events for Code Enforcement and the ReconAdjustment event for cash reconciliation adjustments", type: userTask, lane: FIN_APP_ADMIN, page: 453, next: [S03]}
+      - {id: S03, name: Open the Generate Accounting page and enter Date From and Date To for the source transactions to process, type: userTask, lane: FIN_APP_ADMIN, page: 454, next: [S04]}
+      - {id: S04, name: "Run as soon as possible or on a schedule (hourly, daily, weekly or monthly), and submit", type: userTask, lane: FIN_APP_ADMIN, page: 455, next: [S05]}
+      - {id: S05, name: "Create the accounting transactions from the source transactions (status Created)", type: serviceTask, lane: SYS_GL, page: 455, next: [S06]}
+      - {id: S06, name: "Group the transactions into journals by ledger, accounting date, accounting event and account; the status becomes Generated", type: serviceTask, lane: SYS_GL, page: 455, next: [E01]}
+      - {id: E01, name: Journal entries generated, type: endEvent, lane: SYS_GL, page: 456}
+  - id: CDP-WOA-02
+    name: Viewing Accounting Transactions
+    page: 456
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: The accounting for payments and refunds needs to be checked, type: startEvent, lane: FIN_APP_ADMIN, page: 456, next: [S02]}
+      - {id: S02, name: Open the Accounting Transactions page, type: userTask, lane: FIN_APP_ADMIN, page: 456, next: [S03]}
+      - {id: S03, name: "Search by date, event and status", type: userTask, lane: FIN_APP_ADMIN, page: 456, next: [S04]}
+      - {id: S04, name: "Review the accounting details of a transaction, including the accounting date and the journal lines", type: userTask, lane: FIN_APP_ADMIN, page: 457, next: [E01]}
+      - {id: E01, name: Accounting transactions reviewed, type: endEvent, lane: FIN_APP_ADMIN, page: 457}
+  - id: CDP-WOA-03
+    name: Exporting Journal Entries
+    page: 457
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Generated journal entries must reach the general ledger, type: startEvent, lane: FIN_APP_ADMIN, page: 457, next: [S02]}
+      - {id: S02, name: Open the Export Journal Entries page, type: userTask, lane: FIN_APP_ADMIN, page: 457, next: [S03]}
+      - {id: S03, name: Select the Generated journal entries to export, type: userTask, lane: FIN_APP_ADMIN, page: 458, next: [S04]}
+      - {id: S04, name: "Run the export process, as soon as possible or on a schedule", type: userTask, lane: FIN_APP_ADMIN, page: 459, next: [S05]}
+      - {id: S05, name: Create the export file for the general ledger and mark the entries as exported, type: serviceTask, lane: SYS_GL, page: 460, next: [E01]}
+      - {id: E01, name: Journal entries exported, type: endEvent, lane: SYS_GL, page: 461}
+- id: CDP-WDA
+  name: Working with Deposit Accounts
+  chapter: 19
+  page: 461
+  processes:
+  - id: CDP-WDA-01
+    name: Depositing Funds
+    page: 461
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Funds must be held in a deposit account for an applicant, type: startEvent, lane: EMPLOYEE, page: 461, next: [S02]}
+      - {id: S02, name: "How was the deposit received?", type: exclusiveGateway, lane: EMPLOYEE, page: 461, next: [{to: S03, label: "Check, card or other payment"}, {to: S06, label: ACH or wire}]}
+      - {id: S03, name: "Open the deposit account, click the Deposits and Charges tab, then Add Deposit", type: userTask, lane: EMPLOYEE, page: 461, notes: Authorized users with deposit access can also make deposits themselves., next: [S04]}
+      - {id: S04, name: "Enter the amount, select the authorized user and the payment method, and complete the payment", type: userTask, lane: EMPLOYEE, page: 462, next: [S05]}
+      - {id: S05, name: "If a check is returned for lack of funds, a user with the manage account privilege selects Reverse Deposit, picks a reversal reason and confirms", type: userTask, lane: EMPLOYEE, page: 462, next: [E01]}
+      - {id: S06, name: "Set up the Cash Management lookup code TRSA, link the Cash Management bank account to the deposit account, and reconcile the external transaction and bank statement line one to one with the deposit account number as the reconciliation reference", type: userTask, lane: FIN_APP_ADMIN, page: 462, next: [S07]}
+      - {id: S07, name: Run the Import Electronic Deposits for Deposit Accounts scheduled process, type: serviceTask, lane: SYS_FIN, page: 462, next: [E01]}
+      - {id: E01, name: Deposit recorded in the account, type: endEvent, lane: EMPLOYEE, page: 462}
+  - id: CDP-WDA-02
+    name: Paying Fees
+    page: 462
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Fees are due and the payer has a deposit account balance, type: startEvent, lane: EMPLOYEE, page: 462, next: [S02]}
+      - {id: S02, name: "Pay manually or automatically?", type: exclusiveGateway, lane: EMPLOYEE, page: 462, next: [{to: S03, label: Manually}, {to: S04, label: Automatically}]}
+      - {id: S03, name: "Agency staff, or authorized applicants and contacts, pay the fees with funds in the deposit account", type: userTask, lane: EMPLOYEE, page: 463, next: [E01]}
+      - {id: S04, name: "Run Billing and Payment > Deposit Account Autopay Fees for all deposit accounts; fees with a condition that prevents payment are skipped", type: serviceTask, lane: SYS_FIN, page: 463, next: [E01]}
+      - {id: E01, name: Fees paid from the deposit account, type: endEvent, lane: EMPLOYEE, page: 463}
+  - id: CDP-WDA-03
+    name: Refunding Account Balances and Fees
+    page: 463
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Account balances or fees paid from a deposit account must be returned, type: startEvent, lane: EMPLOYEE, page: 463, next: [S02]}
+      - {id: S02, name: "Reverse fees paid with deposit funds: select the fee items (searching by Payment Reference ID if needed) and click Submit Reversal", type: userTask, lane: EMPLOYEE, page: 463, next: [S03]}
+      - {id: S03, name: Refund the remaining balance of the account to the payer, type: userTask, lane: EMPLOYEE, page: 464, next: [S04]}
+      - {id: S04, name: Record the refund and update the account balance, type: serviceTask, lane: SYS_FIN, page: 464, next: [E01]}
+      - {id: E01, name: Balance or fees refunded, type: endEvent, lane: EMPLOYEE, page: 464}
+  - id: CDP-WDA-04
+    name: Printing Deposit Account Statements
+    page: 464
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A statement of deposit account activity is needed, type: startEvent, lane: EMPLOYEE, page: 464, next: [S02]}
+      - {id: S02, name: Open the deposit account and its activity, type: userTask, lane: EMPLOYEE, page: 464, next: [S03]}
+      - {id: S03, name: Select the period for the statement, type: userTask, lane: EMPLOYEE, page: 465, next: [S04]}
+      - {id: S04, name: Print the deposit account statement, type: userTask, lane: EMPLOYEE, page: 466, next: [E01]}
+      - {id: E01, name: Statement printed, type: endEvent, lane: EMPLOYEE, page: 467}
+- id: CDP-WPR
+  name: Working with Processes
+  chapter: 20
+  page: 467
+  processes:
+  - id: CDP-WPR-01
+    name: Using the Process Monitor
+    page: 467
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A Permitting and Licensing process must be run, scheduled or checked", type: startEvent, lane: IT_APP_ADMIN, page: 467, next: [S02]}
+      - {id: S02, name: Select Permitting and Licensing Process Monitor on the home page, type: userTask, lane: IT_APP_ADMIN, page: 467, notes: "This is separate from Scheduled Processes in Oracle Cloud, which is used for shared Fusion platform jobs.", next: [S03]}
+      - {id: S03, name: Click Schedule New Process and select the process on the drawer, type: userTask, lane: IT_APP_ADMIN, page: 468, next: [S04]}
+      - {id: S04, name: Click Add to open the process page and enter the runtime parameters, type: userTask, lane: IT_APP_ADMIN, page: 468, next: [S05]}
+      - {id: S05, name: "Run as soon as possible or on a schedule, and set notifications", type: userTask, lane: IT_APP_ADMIN, page: 469, notes: For recurrences beyond 20 years use a four-digit year in the date format preference., next: [S06]}
+      - {id: S06, name: Run the job, type: serviceTask, lane: SYS_IT, page: 471, next: [S07]}
+      - {id: S07, name: "Click Refresh and review each process's status (Wait, Ready, Running, Succeeded, Failed or Pending), and open View Details for more", type: userTask, lane: IT_APP_ADMIN, page: 472, next: [E01]}
+      - {id: E01, name: Process monitored, type: endEvent, lane: IT_APP_ADMIN, page: 475}
+- id: CDP-WOR
+  name: Working with Reports
+  chapter: 21
+  page: 475
+  processes:
+  - id: CDP-WOR-01
+    name: Generating Reports
+    page: 475
+    node_type: report
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Agency staff need a report, analysis or dashboard", type: startEvent, lane: EMPLOYEE, page: 475, next: [S02]}
+      - {id: S02, name: "Open the Reports and Analytics work area; staff see only what their permissions allow, and system administrators can generate and edit all reports", type: userTask, lane: EMPLOYEE, page: 475, next: [S03]}
+      - {id: S03, name: "Expand All Folders > Shared Folders > Public Sector and click the category, such as the Building Permit Report", type: userTask, lane: EMPLOYEE, page: 475, next: [S04]}
+      - {id: S04, name: "Click the report name; it loads in a new browser tab", type: userTask, lane: EMPLOYEE, page: 475, next: [S05]}
+      - {id: S05, name: "Select the parameter values (for example the session ID and reconciliation ID for the Cashier Session Reconciliation Report) and click Apply", type: userTask, lane: EMPLOYEE, page: 476, next: [S06]}
+      - {id: S06, name: "Click View Report to see it as PDF, or open it as RTF, Excel, PowerPoint, CSV or XML data", type: userTask, lane: EMPLOYEE, page: 476, next: [E01]}
+      - {id: E01, name: Report generated, type: endEvent, lane: EMPLOYEE, page: 476}
+  - id: CDP-WOR-02
+    name: Monitoring Permit Health Trends
+    page: 476
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: Permit activity must be watched for negative trends without reviewing the Permits OTBI dashboard by hand, type: startEvent, lane: IT_APP_ADMIN, page: 476, next: [S02]}
+      - {id: S02, name: "The agency configures the Permit Health Monitor agent with its metrics, thresholds and email recipients", type: userTask, lane: IT_APP_ADMIN, page: 476, next: [S03]}
+      - {id: S03, name: "The agent runs, reads the selected permit health metrics from OTBI and compares recent activity with historical patterns", type: serviceTask, lane: SYS_OTBI, page: 477, next: [S04]}
+      - {id: S04, name: "Trend beyond the threshold?", type: exclusiveGateway, lane: SYS_OTBI, page: 477, next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: "Send an email naming the metric, permit type, baseline, current activity, variance and a link to the Permit Health Metrics dashboard", type: serviceTask, lane: SYS_OTBI, page: 478, next: [S06]}
+      - {id: S06, name: Agency staff review the dashboard and follow up on the workload issue, type: userTask, lane: EMPLOYEE, page: 478, next: [E01]}
+      - {id: E01, name: Permit health monitored, type: endEvent, lane: EMPLOYEE, page: 479}
+- id: CDP-ACF
+  name: Using Accessibility Features
+  chapter: 22
+  page: 479
+  processes:
+  - id: CDP-ACF-01
+    name: Overview of Accessibility
+    page: 479
+    node_type: reference
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+  - id: CDP-ACF-02
+    name: Using General Keyboard Shortcuts
+    page: 479
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A keyboard user needs to move around a page, type: startEvent, lane: EMPLOYEE, page: 479, next: [S02]}
+      - {id: S02, name: "Press Tab to move focus to the next actionable control, and Shift+Tab to move to the previous one", type: userTask, lane: EMPLOYEE, page: 479, next: [S03]}
+      - {id: S03, name: "Within folder tabs, radio button sets and drop-down lists press Tab to reach the control, then use the arrow keys to choose the item", type: userTask, lane: EMPLOYEE, page: 479, next: [S04]}
+      - {id: S04, name: Use Enter or Space to select or activate the focused control, type: userTask, lane: EMPLOYEE, page: 480, next: [E01]}
+      - {id: E01, name: Page operated from the keyboard, type: endEvent, lane: EMPLOYEE, page: 480}
+  - id: CDP-ACF-03
+    name: Using the Keyboard with Data Collections
+    page: 480
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A keyboard user works with a table or list, type: startEvent, lane: EMPLOYEE, page: 480, next: [S02]}
+      - {id: S02, name: Tab into the collection and use the arrow keys to move between rows and cells, type: userTask, lane: EMPLOYEE, page: 480, next: [S03]}
+      - {id: S03, name: Select rows and open actionable items with the keyboard, type: userTask, lane: EMPLOYEE, page: 482, next: [E01]}
+      - {id: E01, name: Data collection operated from the keyboard, type: endEvent, lane: EMPLOYEE, page: 484}
+  - id: CDP-ACF-04
+    name: Using the Keyboard to Work with Page Controls
+    page: 484
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    steps:
+      - {id: S01, name: A keyboard user works with page controls, type: startEvent, lane: EMPLOYEE, page: 484, next: [S02]}
+      - {id: S02, name: "Move focus to buttons, menus, dialogs, drawers, choice lists and date fields with Tab", type: userTask, lane: EMPLOYEE, page: 484, next: [S03]}
+      - {id: S03, name: "Use the documented shortcut keys to open, operate and close each control", type: userTask, lane: EMPLOYEE, page: 487, next: [E01]}
+      - {id: E01, name: Page controls operated from the keyboard, type: endEvent, lane: EMPLOYEE, page: 492}

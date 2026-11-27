@@ -1,0 +1,752 @@
+# Process catalog -- Customer Contracts (CCT). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: CCT
+  name: Customer Contracts
+  product: Oracle Fusion Cloud Project Management
+  title: Using Customer Contracts
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/sales/fascc/using-customer-contracts.pdf
+  source_part_no: not-recorded
+  source_file: fascc_using-customer-contracts.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/sales/fascc/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: CCT-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: CCT-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: CCT-ATG
+  name: About This Guide
+  chapter: 1
+  page: 1
+  processes:
+  - id: CCT-ATG-01
+    name: Audience and Scope
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: CCT-ATG-02
+    name: Related Guides
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: CCT-ATG-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: CCT-INT
+  name: Introduction
+  chapter: 2
+  page: 3
+  processes:
+  - id: CCT-INT-01
+    name: Overview of Contracts
+    page: 3
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: CCT-CCC
+  name: Create Customer Contracts from Classic UI
+  chapter: 3
+  page: 7
+  processes:
+  - id: CCT-CCC-01
+    name: How Authoring a Customer Contract Works
+    page: 7
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at step S08 (Submit contract) as the following section 'Get Started Creating Contracts' is a different procedure and must be excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: How Authoring a Customer Contract Works", type: startEvent, lane: CUSTOMER, page: 7, next: [S01]}
+      - {id: S01, name: Enter basic information in Create Contract window, type: userTask, lane: CUSTOMER, page: 7, notes: "Includes Business Unit (determines contract types), Legal Entity (required for project-based), Type (defines nature and allowed fields), Primary Party, Contract Start Date (defaults to system date unless overridden), Contract End Date (calculated from start + duration), and conditional fields like Number, Item Master, Pricing Effective Date, and read-only Pricing Strategy.", next: [S02]}
+      - {id: S02, name: Add additional contract details on header tab, type: userTask, lane: CUSTOMER, page: 10, notes: "May include: Additional contract parties and contacts; Billing information (bill plans, revenue plans, purchase order number); Contract risks/probabilities; Contract documents; Related contracts; Notes.", next: [S03]}
+      - {id: S03, name: Add contract lines if visible, type: userTask, lane: CUSTOMER, page: 10, notes: "Line types: Item (from item master), Free Form (non-inventory goods/services), Subscription (recurring sales), Coverage (maintenance on covered assets). For project lines enter project/billing info; for service lines enter billing/renewal info. If no header PO is entered, a line-level purchase order number must be provided.", next: [S04]}
+      - {id: S04, name: Author contract terms and review deviations, type: userTask, lane: CUSTOMER, page: 10, notes: "If the Contract Terms tab is visible: add/edit terms (may use a library or attach a separate document). Run 'Review Contract Deviations' to identify deviations from company standards and add explanations for approvers.", next: [S05]}
+      - {id: S05, name: Validate the contract, type: userTask, lane: CUSTOMER, page: 11, notes: "Select Validate from Actions menu. Fix all errors; resolving warnings is optional.", next: [S06]}
+      - {id: S06, name: Submit the contract for approval, type: userTask, lane: CUSTOMER, page: 11, notes: "Click Submit. This also triggers validation; all errors must be resolved before submission succeeds.", next: [E01]}
+      - {id: E01, name: Contract submitted for approval, type: endEvent, lane: CUSTOMER, page: 11}
+  - id: CCT-CCC-02
+    name: Get Started Creating Contracts
+    page: 11
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes multiple ways to create a contract: via duplication, using the Wizard (internal/external), from a template, or through web services; these are modeled as branches of an exclusive gateway. The wizard paths differ in how terms are handled and which actions are used for revisions."
+    steps:
+      - {id: S01, name: Select contract creation method, type: startEvent, lane: AP_SPEC, page: 23, next: [S02]}
+      - {id: S02, name: "Which method to use?", type: exclusiveGateway, lane: SYS_FIN, page: 23, next: [{to: S03, label: Duplicate}, {to: S04, label: "Wizard (Internal)"}, {to: S05, label: "Wizard (External)"}, {to: S06, label: From Template}, {to: S07, label: Web Services}]}
+      - {id: S03, name: Duplicate an existing contract, type: userTask, lane: AP_SPEC, page: 23, notes: "Select the Duplicate action from a contract or search page; choose which fields to copy.", next: [S08]}
+      - {id: S04, name: Use Wizard for internal terms, type: userTask, lane: AP_SPEC, page: 19, notes: "Set authoring party to Internal; select/preview template; enter variables and answers.", next: [S08]}
+      - {id: S05, name: Use Wizard for external terms, type: userTask, lane: AP_SPEC, page: 20, notes: "Set authoring party to External; upload the file containing contract terms as primary document.", next: [S08]}
+      - {id: S06, name: Create from a template, type: userTask, lane: AP_SPEC, page: 23, notes: "Use Manage Contract Template; select the Create Contract from Template action.", next: [S08]}
+      - {id: S07, name: Create via Web Services, type: userTask, lane: FIN_INTEG, page: 23, notes: "Use the ContractService endpoint with required parameters (header, party, amounts, lines, etc.).", next: [S08]}
+      - {id: S08, name: Add optional contract details, type: userTask, lane: AP_SPEC, page: 24, notes: "Optional: add sales agreement lines (with price book/adjustments), service contracts (business unit/legal entity), or subscription/coverage lines.", next: [S09]}
+      - {id: S09, name: Validate the contract, type: userTask, lane: AP_SPEC, page: 11, notes: "Select Validate from Actions; fix all errors (warnings are optional).", next: [S10]}
+      - {id: S10, name: Submit for approval, type: userTask, lane: AP_SPEC, page: 11, notes: "Click Submit; this also triggers the validation process.", next: [E01]}
+      - {id: E01, name: Contract submitted for approval, type: endEvent, lane: SYS_FIN, page: 13}
+  - id: CCT-CCC-03
+    name: Contract Search
+    page: 28
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Work with Contracts' starting on page 32 is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Contract Search", type: startEvent, lane: AP_MGR, page: 28, next: [S01]}
+      - {id: S01, name: Choose search method, type: exclusiveGateway, lane: AP_MGR, page: 28, next: [{to: S02, label: Single attribute}, {to: S03, label: "Multiple attributes (advanced)"}, {to: S04, label: Search by text}, {to: S05, label: Global search}]}
+      - {id: S02, name: "Enter term in Search: Contract pane", type: userTask, lane: AP_MGR, page: 28, next: [S06]}
+      - {id: S03, name: Use advanced search in Manage Contract or Contracts work area, type: userTask, lane: AP_MGR, page: 28, notes: Advanced search allows saving common searches and finding contracts where the user is an owner., next: [S06]}
+      - {id: S04, name: Enter text phrase or special characters in Search Contracts by Text, type: userTask, lane: AP_MGR, page: 29, notes: "Requires Opt In enabled and Search Contract privilege. Supports wildcards (*, ?), exact match (\"\"), boolean (AND/OR), include/exclude (+/-), fuzzy (~), and field-based search with specific field names.", next: [S06]}
+      - {id: S05, name: Use the Search field for global search, type: userTask, lane: AP_MGR, page: 30, notes: "Searches across multiple applications including Oracle Fusion Projects and financial apps; cannot narrow results or include all versions.", next: [S06]}
+      - {id: S06, name: View search results, type: serviceTask, lane: SYS_AR, page: 30, app_service: Contract Search Results, notes: Displays up to 200 contracts. Highlights bold in Number/Name if they match the search term., next: [S07]}
+      - {id: S07, name: Navigate to matched content or download document, type: userTask, lane: AP_MGR, page: 30, notes: "Use Document Matches icon for a list of matching documents; Matched Content shows highlighted snippets. Download button available after selecting the correct match.", next: [E01]}
+      - {id: E01, name: Contract located or downloaded, type: endEvent, lane: SYS_AR, page: 32}
+  - id: CCT-CCC-04
+    name: Work with Contracts
+    page: 32
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains several independent tasks (Purge Contracts, Amend/Revert a Contract, and Setup Renewal Notifications) with no stated order; these are modeled as branches from an exclusive gateway. The 'Contract Validation' subsection describes system checks rather than user actions and is not modeled as a process step."
+    steps:
+      - {id: S01, name: Select contract management task, type: startEvent, lane: AR_SPEC, page: 32, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SYS_AR, page: 32, next: [{to: S03, label: Purge Contracts}, {to: S04, label: Amend or Revert a Contract}, {to: S05, label: Set Up Renewal Notifications}]}
+      - {id: S03, name: Purge contracts from the application, type: userTask, lane: AR_SPEC, page: 40, notes: "Steps: search on Contract Overview; add to Purge List (single or all); select Delete history versions or Delete all versions; optionally name/filter list; click Submit. System then runs Purge Contracts Data scheduled process.", next: [E01]}
+      - {id: S04, name: Amend a contract, type: userTask, lane: AR_SPEC, page: 38, notes: "Select Amend action; status changes to Under Amendment. Amendments effective after approval. Revert cancels latest amendment and returns contract to prior state (only when Under Amendment).", next: [E02]}
+      - {id: S05, name: Set up renewal notifications in contract type setup, type: userTask, lane: AR_SPEC, page: 41, notes: "Configure three fields: number of days before end date for notification; who receives the notification (contract administrator, seller, or buyer); and optional contract type setup.", next: [E03]}
+      - {id: E01, name: Purge complete, type: endEvent, lane: SYS_AR, page: 40}
+      - {id: E02, name: Amendment/Revert complete, type: endEvent, lane: AR_SPEC, page: 39}
+      - {id: E03, name: Renewal setup complete, type: endEvent, lane: AR_SPEC, page: 41}
+  - id: CCT-CCC-05
+    name: Project Contract Billing
+    page: 44
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as a configuration flow because it describes setting up contract components (bill plan, revenue plan, billing controls) and associating them with project resources."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 44, next: [S02]}
+      - {id: S02, name: "Which contract component to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 45, next: [{to: S03, label: Bill Plan}, {to: S04, label: Revenue Plan}, {to: S05, label: Billing Controls}]}
+      - {id: S03, name: Configure the Bill Plan, type: userTask, lane: FIN_APP_ADMIN, page: 45, notes: "Set Customer Information (customer, site, contact), Invoice Information (currency, cycle, terms, set), and select Invoice Method classification.", next: [S06]}
+      - {id: S04, name: Configure the Revenue Plan, type: userTask, lane: FIN_APP_ADMIN, page: 53, notes: Set revenue method classification and ensure Billing Extensions are active., next: [S06]}
+      - {id: S05, name: Configure the Billing Controls, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: "Define allowed transaction types (labor/expense), date ranges, and hard/soft limits at contract or line level.", next: [S06]}
+      - {id: S06, name: Associate project resources to the contract line, type: userTask, lane: FIN_APP_ADMIN, page: 54, notes: "Link one or more projects (and optional tasks) to the contract line.", next: [S07]}
+      - {id: S07, name: Submit for approval, type: userTask, lane: FIN_APP_ADMIN, page: 55, next: [E01]}
+      - {id: E01, name: Contract submitted for approval, type: endEvent, lane: FIN_APP_ADMIN, page: 56}
+  - id: CCT-CCC-06
+    name: Intercompany and Interproject Billing
+    page: 57
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct setup paths for contract creation; they are modeled as a choice at S03 so every path is reachable from the start event."
+    steps:
+      - {id: S01, name: Start contract creation, type: startEvent, lane: AP_SPEC, page: 57, next: [S02]}
+      - {id: S02, name: Select contract type and party, type: userTask, lane: AP_SPEC, page: 61, notes: "Set Contract Type to 'Sell: Project Lines', uncheck 'My Contracts', and set Party Name to 'Vision Software Install'", next: [S03]}
+      - {id: S03, name: Choose billing scenario, type: exclusiveGateway, lane: AP_SPEC, page: 59, next: [{to: S04, label: Intercompany with transfer prices}, {to: S05, label: Percent spent}, {to: S06, label: Duplicate existing record}]}
+      - {id: S04, name: Configure intercompany contract lines and plans, type: userTask, lane: AP_SPEC, page: 58, notes: "Create four contract lines (labor/expense for Paris and others); set a rate-based bill plan with transfer price schedule; set an as-incurred revenue plan with the same schedule", next: [E01]}
+      - {id: S05, name: Create percent spent contract lines and plans, type: userTask, lane: AP_SPEC, page: 62, notes: "Add Amount Based Invoice/Percent Spent Revenue line; set soft limits for labor and expenses; associate with project; create a percent spent bill plan (last day of month) and revenue plan", next: [E02]}
+      - {id: S06, name: Duplicate existing contract record, type: userTask, lane: AP_SPEC, page: 61, notes: "Find PJB contract (VO) Version 1 and use Actions > Duplicate; enter new contract number with initials and set start date to 01/01/2010", next: [E03]}
+      - {id: E01, name: Intercompany setup complete, type: endEvent, lane: AP_SPEC, page: 64}
+      - {id: E02, name: Percent spent setup complete, type: endEvent, lane: AP_SPEC, page: 63}
+      - {id: E03, name: Duplicate contract completed, type: endEvent, lane: AP_SPEC, page: 62}
+- id: CCT-CRC
+  name: Create Customer Contracts from Redwood UI
+  chapter: 4
+  page: 65
+  processes:
+  - id: CCT-CRC-01
+    name: Create and Manage Contracts for Oracle Sales in Redwood UI
+    page: 65
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Generate Contract Summarization' is excluded per instructions; the process ends after the Add and Sign Documents actions on page 70."
+    steps:
+      - {id: S00, name: "Start: Create and Manage Contracts for Oracle Sales in Redwood UI", type: startEvent, lane: AR_SPEC, page: 65, next: [S01]}
+      - {id: S01, name: Open Contracts list page, type: userTask, lane: AR_SPEC, page: 65, next: [S02]}
+      - {id: S02, name: Create a new contract via drawer, type: userTask, lane: AR_SPEC, page: 65, notes: "Select Create Contract action on the list page; enter required information in the drawer and select Create.", next: [S03]}
+      - {id: S03, name: Manage contract details and lines, type: userTask, lane: AR_SPEC, page: 68, notes: "Edit fields in tabs; add or edit lines via the Lines tab (pencil icon for edits).", next: [S04]}
+      - {id: S04, name: Manage parties and contacts, type: userTask, lane: AR_SPEC, page: 69, notes: "Add/remove parties in Parties tab; manage internal/external contacts in Contacts tab.", next: [S05]}
+      - {id: S05, name: Add and sign documents, type: userTask, lane: AR_SPEC, page: 69, notes: "Use Add Documents drawer for signed contract, contract, supporting, internal shared, or external shared sections.", next: [S06]}
+      - {id: S06, name: Manage e-signatures and history, type: userTask, lane: AR_SPEC, page: 70, notes: "Create/manage envelopes for Docusign or enabled electronic signature; use History tab for versions and status.", next: [E01]}
+      - {id: E01, name: Contract managed in Redwood UI, type: endEvent, lane: AR_SPEC, page: 70}
+  - id: CCT-CRC-02
+    name: Generate Contract Summarization
+    page: 70
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct ways to generate a summary: via an automated scheduled process (triggered by adding a PDF in Contract Terms) or manually through the Generate button; both paths lead to viewing/downloading. The 'Generate Contract Summary Using AI Agent' section is treated as a third manual path with its own selection of documents and optional approval checkbox."
+    steps:
+      - {id: S00, name: "Start: Generate Contract Summarization", type: startEvent, lane: SYS_FIN, page: 70, next: [S01]}
+      - {id: S01, name: Choose summarization method, type: exclusiveGateway, lane: SYS_FIN, page: 70, next: [{to: S02, label: "Automated (via Contract Terms)"}, {to: S03, label: "Manual (Generate button)"}, {to: S06, label: AI Agent UI}]}
+      - {id: S02, name: Add PDF to Contract Terms tab, type: userTask, lane: SYS_FIN, page: 70, next: [S04]}
+      - {id: S03, name: Select documents and click Generate, type: userTask, lane: SYS_FIN, page: 70, next: [S04]}
+      - {id: S04, name: System submits summarization job, type: serviceTask, lane: SYS_FIN, page: 70, app_service: Contract Summarization Job Submission, next: [S05]}
+      - {id: S05, name: Refresh browser and view/download summary, type: userTask, lane: SYS_FIN, page: 71, next: [E01]}
+      - {id: S06, name: Select documents and click Next in AI Agent UI, type: userTask, lane: SYS_FIN, page: 72, next: [S07]}
+      - {id: S07, name: "Select Generate Summary (optional: Attach for approval)", type: userTask, lane: SYS_FIN, page: 72, notes: "If the Edit Contract Summary privilege is held, the summary can be edited from the drop-down list.", next: [E02]}
+      - {id: E01, name: Summary available via View More or Download icon, type: endEvent, lane: SYS_FIN, page: 71}
+      - {id: E02, name: "AI summary generated; optional download as PDF", type: endEvent, lane: SYS_FIN, page: 72}
+- id: CCT-ACT
+  name: Author Contract Terms
+  chapter: 5
+  page: 75
+  processes:
+  - id: CCT-ACT-01
+    name: How Authoring Contract Terms Works
+    page: 75
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several optional actions (Check for Clause Updates, Change Contract Source, Remove Contract Terms) and a configuration section regarding BI Publisher opt-in options; these are consolidated into the 'Manage contract terms' step. The process ends at validation before submission."
+    steps:
+      - {id: S01, name: Start contract terms authoring, type: startEvent, lane: CUSTOMER, page: 75, next: [S02]}
+      - {id: S02, name: Select contract terms source, type: userTask, lane: CUSTOMER, page: 75, notes: Choose either a contract terms template or an external document., next: [S03]}
+      - {id: S03, name: Run Contract Expert if required, type: userTask, lane: CUSTOMER, page: 76, notes: "Required when the Clauses tab shows a 'Contract Expert Last Run' indicator; may require entering variable values and answering questions.", next: [S04]}
+      - {id: S04, name: Edit contract terms, type: userTask, lane: CUSTOMER, page: 76, notes: "Add/move/delete clauses in the outline or via Microsoft Word (Download/Upload). Use hyphens for lists instead of bullets.", next: [S05]}
+      - {id: S05, name: Enter missing variable values, type: userTask, lane: CUSTOMER, page: 76, notes: "Use the Edit Variable Values action; required before submission.", next: [S06]}
+      - {id: S06, name: Manage contract terms options, type: userTask, lane: CUSTOMER, page: 76, notes: "Includes Check for Clause Updates, Change Contract Source (swapping templates/attachments), and Remove Contract Terms.", next: [S07]}
+      - {id: S07, name: Review contract deviations, type: userTask, lane: CUSTOMER, page: 78, notes: "Generate a report of differences from the template; can be attached to the submission notification.", next: [S08]}
+      - {id: S08, name: Validate contract terms, type: userTask, lane: CUSTOMER, page: 78, notes: "Correct all errors (e.g. inactive template, incompatible clauses) before submission; warnings are optional.", next: [E01]}
+      - {id: E01, name: Contract terms ready for submission, type: endEvent, lane: CUSTOMER, page: 78}
+  - id: CCT-ACT-02
+    name: Get Started Authoring Contract Terms
+    page: 79
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Contract terms must be added to a contract, type: startEvent, lane: FIN_APP_ADMIN, page: 79, next: [S02]}
+      - {id: S02, name: "Specify the source of the contract terms with the Contract Source option; the source can be changed later with the Change Contract Source action if permissions allow", type: userTask, lane: FIN_APP_ADMIN, page: 80, next: [S03]}
+      - {id: S03, name: "Terms applied automatically from a template by the Contract Terms Library rules?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 80, next: [{to: S04, label: "Yes, accept or change the template"}, {to: S05, label: "No, add them manually"}]}
+      - {id: S04, name: "Accept the recommended template, or select another derived from the structured or simplified terms template", type: userTask, lane: FIN_APP_ADMIN, page: 80, next: [S07]}
+      - {id: S05, name: "Use a template or attach the terms as a separate document?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 81, next: [{to: S04, label: Template}, {to: S06, label: Attached document}]}
+      - {id: S06, name: "Upload the terms as the contract source attachment; deviations reporting, clause analysis, Contract Expert and in-application translation are then not available", type: userTask, lane: FIN_APP_ADMIN, page: 81, notes: This is not the same as attaching a supporting file on the Documents tab., next: [E01]}
+      - {id: S07, name: "With a structured terms template, build the terms from clauses and sections in the Contract Terms Library, so a clause change updates every template using it", type: userTask, lane: FIN_APP_ADMIN, page: 82, next: [S08]}
+      - {id: S08, name: "Review deviations from the standard clauses and the clauses Contract Expert recommends as missing, using the deviation report", type: userTask, lane: FIN_APP_ADMIN, page: 82, next: [E01]}
+      - {id: E01, name: Contract terms authored, type: endEvent, lane: FIN_APP_ADMIN, page: 84}
+  - id: CCT-ACT-03
+    name: Work with Contract Terms
+    page: 84
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes multiple independent authoring paths (in-app vs Word) with no stated order, so they are modeled as parallel branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start contract terms authoring, type: startEvent, lane: AP_SPEC, page: 84, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SYS_FIN, page: 84, next: [{to: S03, label: Author in application}, {to: S12, label: Edit offline in Word}]}
+      - {id: S03, name: Apply contract terms template, type: userTask, lane: AP_SPEC, page: 86, notes: "Can be automatic or manual selection; sets numbering scheme and layout.", next: [S04]}
+      - {id: S04, name: Run Contract Expert, type: userTask, lane: AP_SPEC, page: 87, notes: "Required for templates that flag it; resolves missing clauses and variable values.", next: [S05]}
+      - {id: S05, name: Review suggested clauses, type: userTask, lane: AP_SPEC, page: 93, notes: "Reject by deselecting 'Insert Into Document' if privileged; rejections are logged as warnings.", next: [S06]}
+      - {id: S06, name: Edit clauses and sections in outline, type: userTask, lane: AP_SPEC, page: 85, notes: "Includes adding/deleting/moving; standard vs nonstandard clause actions vary by type.", next: [S07]}
+      - {id: S07, name: Change numbering style, type: userTask, lane: AP_SPEC, page: 86, notes: "Use 'Change Numbering Scheme' action.", next: [S08]}
+      - {id: S08, name: Review contract deviations, type: userTask, lane: AP_SPEC, page: 89, notes: Generates report of added/edited/deleted clauses and policy deviations., next: [S09]}
+      - {id: S09, name: Validate contract terms, type: userTask, lane: AP_SPEC, page: 89, notes: "Correct errors; warnings are optional.", next: [E01]}
+      - {id: S12, name: Lock contract terms in application, type: userTask, lane: AP_SPEC, page: 93, notes: Prevents edits while working offline., next: [S13]}
+      - {id: S13, name: Download contract terms for Word edit, type: userTask, lane: AP_SPEC, page: 93, notes: "XML for structured; DOCX for simplified.", next: [S14]}
+      - {id: S14, name: Edit in Microsoft Word, type: userTask, lane: AP_SPEC, page: 93, notes: Accept or reject all changes., next: [S15]}
+      - {id: S15, name: Upload contract from Word, type: userTask, lane: AP_SPEC, page: 93, notes: "Updates structured terms or attaches as file; review/accept changes if updating structured.", next: [E02]}
+      - {id: E01, name: In-app authoring complete, type: endEvent, lane: AP_SPEC, page: 93}
+      - {id: E02, name: Word import complete, type: endEvent, lane: AP_SPEC, page: 93}
+  - id: CCT-ACT-04
+    name: Contract Terms in Microsoft Word
+    page: 93
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two main paths: offline editing via a direct Word download (with three upload scenarios) and using the Oracle Contracts Microsoft Word Add-in. The add-in path includes installation steps and specific actions like 'Add Section', 'Create Nonstandard Clause', etc. A decision point on page 95 forces the user to choose between 'Offline with standard Word' or 'With Oracle Contracts Add-in'."
+    steps:
+      - {id: S01, name: Start contract terms review, type: startEvent, lane: EMPLOYEE, page: 93, next: [S02]}
+      - {id: S02, name: Review recommended clauses, type: userTask, lane: EMPLOYEE, page: 93, notes: "Contract Expert displays recommendations; deselect 'Insert Into Document' to reject a clause if privileges allow.", next: [S03]}
+      - {id: S03, name: System inserts additional clauses, type: serviceTask, lane: SYS_FIN, page: 93, app_service: Contract Expert Insertion, next: [S04]}
+      - {id: S04, name: Choose editing method, type: exclusiveGateway, lane: EMPLOYEE, page: 95, next: [{to: S05, label: Offline with standard Word}, {to: S12, label: With Oracle Contracts Add-in}]}
+      - {id: S05, name: Select download option, type: exclusiveGateway, lane: EMPLOYEE, page: 94, next: [{to: S06, label: Regenerated}, {to: S07, label: Last revision}]}
+      - {id: S06, name: Download regenerated terms, type: userTask, lane: EMPLOYEE, page: 94, notes: "Default for first download; clears tracked changes.", next: [S08]}
+      - {id: S07, name: Download last revision, type: userTask, lane: EMPLOYEE, page: 94, notes: Use when keeping changes tracked in Word., next: [S08]}
+      - {id: S08, name: Edit offline and accept all changes, type: userTask, lane: EMPLOYEE, page: 95, notes: Accept/reject all tracked changes before upload., next: [S09]}
+      - {id: S09, name: Select upload scenario, type: exclusiveGateway, lane: EMPLOYEE, page: 96, next: [{to: S10, label: "Import edits (Use Case 1)"}, {to: S11, label: "Attach only (Use Cases 2/3)"}]}
+      - {id: S10, name: Upload and auto-update terms, type: userTask, lane: EMPLOYEE, page: 96, notes: "Set 'Update Contract Terms Automatically' to import edits into the application.", next: [E01]}
+      - {id: S11, name: Upload as attached document only, type: userTask, lane: EMPLOYEE, page: 96, notes: "Set 'Update Contract Terms Automatically' to deselected; may retain structured terms for reporting.", next: [E01]}
+      - {id: S12, name: Install Oracle Contracts Add-in, type: userTask, lane: EMPLOYEE, page: 98, notes: Download ZIP from Actions menu and run setup.exe., next: [S13]}
+      - {id: S13, name: Use Add-in actions in Word, type: userTask, lane: EMPLOYEE, page: 99, notes: "Actions include Add Section, Create Nonstandard Clause, Insert Variable, etc.", next: [E02]}
+      - {id: E01, name: Offline upload complete, type: endEvent, lane: EMPLOYEE, page: 96}
+      - {id: E02, name: Add-in workflow complete, type: endEvent, lane: EMPLOYEE, page: 101}
+  - id: CCT-ACT-05
+    name: Terms Templates FAQs
+    page: 102
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: CCT-ACT-06
+    name: Contract Terms FAQs
+    page: 102
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: CCT-ACT-07
+    name: Contract Deliverables FAQs
+    page: 106
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: CCT-AAC
+  name: Approve and Accept Customer Contracts
+  chapter: 6
+  page: 109
+  processes:
+  - id: CCT-AAC-01
+    name: How Contract Approval Works
+    page: 109
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled from the 'How Contract Approval Works' section on pages 109–112; everything under 'How Reviewing Contract Deviations Works' (page 112) is excluded per instructions. The flow includes setup, submission with validation, a multi-path review phase for delegation/transfer, and final acceptance."
+    steps:
+      - {id: S00, name: "Start: How Contract Approval Works", type: startEvent, lane: FIN_APP_ADMIN, page: 109, next: [S01]}
+      - {id: S01, name: Set up approval policies and approver groups, type: userTask, lane: FIN_APP_ADMIN, page: 109, notes: "Includes single/chain rules, parallel approvers, and deviation-based additional approvers.", next: [S02]}
+      - {id: S02, name: Submit contract for approval, type: userTask, lane: EMPLOYEE, page: 110, notes: "Attach primary doc, supporting docs, and deviation justification. Can submit from authoring page, search results, Pending Approvals bin, or Dashboard.", next: [S03]}
+      - {id: S03, name: Validate contract, type: serviceTask, lane: SYS_FIN, page: 110, app_service: Contract Validation, notes: "Automatic validation on submission; errors must be fixed, warnings can be ignored.", next: [S04]}
+      - {id: S04, name: Notify approver of submission, type: serviceTask, lane: SYS_FIN, page: 110, app_service: Approval Notification, notes: "Includes notes added during the 'Review approvers' step.", next: [S05]}
+      - {id: S05, name: "What action does the approver take?", type: exclusiveGateway, lane: SYS_FIN, page: 110, next: [{to: S06, label: Request more information}, {to: S07, label: Delegate approval}, {to: S08, label: Transfer to another approver}, {to: S12, label: Approve or reject}]}
+      - {id: S06, name: Request more information from author, type: userTask, lane: SYS_FIN, page: 110, next: [S05]}
+      - {id: S07, name: Delegate approval to another approver, type: userTask, lane: SYS_FIN, page: 110, notes: The assignee then approves or rejects on your behalf., next: [S05]}
+      - {id: S08, name: Transfer approval to another approver, type: userTask, lane: SYS_FIN, page: 110, notes: You are no longer associated with the approval or rejection., next: [S05]}
+      - {id: S12, name: Approve or reject contract, type: userTask, lane: SYS_FIN, page: 111, notes: "Optional comments can be added. Approval changes status to Pending Signature (if required) or Active; rejection reverts to Draft or Under Amendment.", next: [S13]}
+      - {id: S13, name: Accept contract or request changes, type: userTask, lane: CUSTOMER, page: 111, notes: "If rejected for changes, status becomes Draft/Under Amendment. If accepted without signature required, status becomes Active.", next: [S14]}
+      - {id: S14, name: "Manage manual signatures (if applicable)", type: userTask, lane: CUSTOMER, page: 111, notes: Includes Sign Contract action for internal/external signers and electronic signature flow via integrated pages., next: [E01]}
+      - {id: E01, name: Contract accepted and active, type: endEvent, lane: SYS_FIN, page: 112}
+  - id: CCT-AAC-02
+    name: How Reviewing Contract Deviations Works
+    page: 112
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two paths: one where the user chooses to submit the report for approval (requiring a justification and comment), and another where they only view the report on a closed contract. The system automatically performs clause/policy checks, generates the PDF attachment upon submission, and reroutes approvals if applicable."
+    steps:
+      - {id: S00, name: "Start: How Reviewing Contract Deviations Works", type: startEvent, lane: CUSTOMER, page: 112, next: [S01]}
+      - {id: S01, name: Select Review Contract Deviations, type: userTask, lane: CUSTOMER, page: 112, next: [S02]}
+      - {id: S02, name: System checks clause and policy deviations, type: serviceTask, lane: SYS_FIN, page: 112, app_service: Contract Deviation Check, next: [S03]}
+      - {id: S03, name: "Which action to take?", type: exclusiveGateway, lane: CUSTOMER, page: 112, next: [{to: S04, label: Generate for Approval}, {to: S05, label: "View only (closed contract)"}]}
+      - {id: S04, name: Enter justification and comments in Approval Abstract, type: userTask, lane: CUSTOMER, page: 112, next: [S06]}
+      - {id: S05, name: "View report only (closed contract)", type: userTask, lane: CUSTOMER, page: 113, next: [E02]}
+      - {id: S06, name: Submit contract for approval, type: userTask, lane: CUSTOMER, page: 113, next: [S07]}
+      - {id: S07, name: System regenerates report and attaches PDF to notification, type: serviceTask, lane: SYS_FIN, page: 113, app_service: Report Generation and Attachment, next: [E01]}
+      - {id: E01, name: "End: Report submitted for approval", type: endEvent, lane: SYS_FIN, page: 113}
+      - {id: E02, name: "End: View only report", type: endEvent, lane: CUSTOMER, page: 113}
+  - id: CCT-AAC-03
+    name: How Accepting a Contract Works
+    page: 114
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two paths after approval: manual signature (user enters details on Sign Contract page) or electronic signature (uses integrated solution). The flow follows the setup and execution of the electronic path as it contains more system-driven steps. Setup includes creating user accounts via Manage Contract Electronic Signature, enabling contract types with auto-tagged layouts, and selecting a provider (DocuSign/OneSpan). Execution involves sending for signature (creating DocuSign envelope), tracking status via Track Electronic Signature Status (which retrieves the signed doc to Documents), and managing signatures (view history or resend after corrections)."
+    steps:
+      - {id: S01, name: Contract approved, type: startEvent, lane: AR_SPEC, page: 114, next: [S02]}
+      - {id: S02, name: Choose signature method, type: exclusiveGateway, lane: AR_SPEC, page: 114, next: [{to: S03, label: Manual}, {to: S04, label: Electronic}]}
+      - {id: S03, name: Enter signature details and activate, type: userTask, lane: AR_SPEC, page: 114, notes: User optionally captures signature details on Sign Contract page before clicking OK to activate., next: [E01]}
+      - {id: S04, name: Set up electronic signature components, type: userTask, lane: AR_SPEC, page: 115, notes: "Includes: create user accounts via Manage Contract Electronic Signature; enable contract type with auto-tagged layout and provider (DocuSign/OneSpan); optionally set email subject/body.", next: [S05]}
+      - {id: S05, name: Send for signature, type: userTask, lane: AR_SPEC, page: 116, notes: "User clicks Send on Sign Contract page; system creates DocuSign envelope and sends email notification.", next: [S06]}
+      - {id: S06, name: Track signature status, type: serviceTask, lane: SYS_AR, page: 116, app_service: Track Electronic Signature Status, notes: "System updates contract status; when all signers finish, retrieves signed document to Documents page and updates signature history.", next: [S07]}
+      - {id: S07, name: Manage signatures, type: userTask, lane: AR_SPEC, page: 116, notes: "Actions: view history via Manage Signatures; correct/resend if declined or expired; cancel/void for major edits.", next: [S08]}
+      - {id: S08, name: View signature history, type: userTask, lane: AR_SPEC, page: 117, notes: "Navigate to History page; view sender name, status, completion date.", next: [E02]}
+      - {id: E01, name: "Contract activated (manual)", type: endEvent, lane: AR_SPEC, page: 114}
+      - {id: E02, name: Electronic process complete, type: endEvent, lane: SYS_AR, page: 117}
+  - id: CCT-AAC-04
+    name: How Capturing Contract Acceptance with Electronic Signatures Works
+    page: 117
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state who performs the initial setup; it refers to a separate section 'Set Up Electronic Signature'. The contract creation steps are presented as a list of system/process actions rather than user tasks, so they are consolidated into one step. Verification of auto-tags and cookies is included in the submission task."
+    steps:
+      - {id: S00, name: "Start: How Capturing Contract Acceptance with Electronic Signatures Works", type: startEvent, lane: FIN_APP_ADMIN, page: 117, next: [S01]}
+      - {id: S01, name: Ensure prerequisite settings for electronic signature, type: userTask, lane: FIN_APP_ADMIN, page: 117, next: [S02]}
+      - {id: S02, name: Create contract for electronic signing, type: userTask, lane: FIN_APP_ADMIN, page: 117, notes: "Includes creating the contract from an e-signature type, applying terms, selecting party contacts as signers, and reaching 'Pending signature' status.", next: [S03]}
+      - {id: S03, name: Submit contract to signing party, type: userTask, lane: FIN_APP_ADMIN, page: 117, notes: "Find 'Pending signature' contract, verify e-signature is enabled, click Sign Contract in Edit menu, verify auto-tags, and click Send.", next: [S04]}
+      - {id: S04, name: Manage signatures, type: userTask, lane: FIN_APP_ADMIN, page: 118, notes: "Find 'Sent for signature' contract and select View history, Correct and resend, or Void envelope from the Edit Contract actions menu.", next: [E01]}
+      - {id: E01, name: Contract submitted or managed, type: endEvent, lane: FIN_APP_ADMIN, page: 118}
+  - id: CCT-AAC-05
+    name: Contract Approval FAQs
+    page: 118
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: CCT-MCT
+  name: Maintain Contracts and the Terms Library
+  chapter: 7
+  page: 121
+  processes:
+  - id: CCT-MCT-01
+    name: Overview of Contracts Setup Tasks
+    page: 121
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: CCT-MCT-02
+    name: Maintain Contracts
+    page: 121
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is a configuration overview rather than a single procedure; therefore, it is modeled as a choice of which contract type setup path to follow based on the mutually exclusive 'Use external item master' option. The later sections on Line Types and Contract Owner Assignment are excluded per instructions."
+    steps:
+      - {id: S01, name: Start contract type configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 121, next: [S02]}
+      - {id: S02, name: "Which contract type setup path?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 123, next: [{to: S03, label: "Standard (No external item master)"}, {to: S04, label: With external item master}]}
+      - {id: S03, name: Configure standard contract type, type: userTask, lane: FIN_APP_ADMIN, page: 124, notes: "Set Class (Enterprise Contract, Agreement, or Partner Agreement), Name, Allow lines, Line Class, Pricing Integration, and required signature options. Configure layout templates for contract and terms.", next: [S05]}
+      - {id: S04, name: Configure external item master type, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: "When 'Use external item master' is enabled, only the Bundle line type can be created. Advanced Authoring Options are unavailable; Related Contracts is automatically enabled.", next: [S05]}
+      - {id: S05, name: Configure advanced options and notifications, type: userTask, lane: FIN_APP_ADMIN, page: 127, notes: "Enable Terms Authoring (if applicable), Risk Management, Related Contracts, and amendment without versioning. Configure contract expiration notifications.", next: [E01]}
+      - {id: E01, name: Contract type configured, type: endEvent, lane: FIN_APP_ADMIN, page: 128}
+  - id: CCT-MCT-03
+    name: Contract Owner Assignment
+    page: 129
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct methods for reassigning ownership: a manual task via the Contracts work area and a batch operation through Scheduled Processes. The process branches at S04 to represent these mutually exclusive paths."
+    steps:
+      - {id: S01, name: Start contract owner reassignment, type: startEvent, lane: AR_SPEC, page: 129, next: [S02]}
+      - {id: S02, name: Choose reassignment method, type: exclusiveGateway, lane: AR_SPEC, page: 130, next: [{to: S03, label: "Manual (single or small set)"}, {to: S04, label: Mass Update via Scheduled Processes}]}
+      - {id: S03, name: Use Assign Contract Owner task in Contracts work area, type: userTask, lane: AR_SPEC, page: 129, notes: "Navigate to the Contracts work area and use the 'Assign Contract Owner' task. You can preview with 'View' or apply immediately with 'Update'.", next: [E01]}
+      - {id: S04, name: Configure mass update criteria in Scheduled Processes, type: userTask, lane: AR_SPEC, page: 131, notes: "Navigate to Scheduled Processes and find 'Mass Update Contract Internal Contacts'. Set selection criteria (Intent, Document Type, Business Unit, Status, External Party, Existing Contact) and the new owner.", next: [S05]}
+      - {id: S05, name: Run mass update process, type: userTask, lane: AR_SPEC, page: 131, notes: "Select 'Update' to run without preview or 'View' for a preview. After submission, download the attachment from the Process Details tab to see affected contracts.", next: [E02]}
+      - {id: E01, name: Manual reassignment complete, type: endEvent, lane: AR_SPEC, page: 130}
+      - {id: E02, name: Mass update process finished, type: endEvent, lane: AR_SPEC, page: 131}
+  - id: CCT-MCT-04
+    name: Resource Workload Management
+    page: 131
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'User Statuses and Transitions' starting on page 134 is excluded as it belongs to a different process."
+    steps:
+      - {id: S01, name: Start contract reassign, type: startEvent, lane: AP_MGR, page: 131, next: [S02]}
+      - {id: S02, name: Fill in the Assignment Details, type: userTask, lane: AP_MGR, page: 131, notes: Search for and select the person to whom contracts will be reassigned., next: [S03]}
+      - {id: S03, name: Choose processing option, type: exclusiveGateway, lane: AP_MGR, page: 131, next: [{to: S04, label: Update}, {to: S05, label: View}]}
+      - {id: S04, name: Perform update without preview, type: userTask, lane: AP_MGR, page: 131, notes: The process runs immediately without a preview., next: [S06]}
+      - {id: S05, name: Preview matched contracts, type: userTask, lane: AP_MGR, page: 131, notes: Allows preview of the list of contracts that match selected criteria., next: [S06]}
+      - {id: S06, name: Submit the process, type: userTask, lane: AP_MGR, page: 131, next: [E01]}
+      - {id: E01, name: End reassign process, type: endEvent, lane: AP_MGR, page: 131}
+  - id: CCT-MCT-05
+    name: User Statuses and Transitions
+    page: 134
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct setup paths: one for defining new user statuses and transitions, and another for configuring an event model to expose those statuses on the contract overview. The 'How to Raise a Business Event' section is omitted as it details internal system events rather than business-facing status configuration."
+    steps:
+      - {id: S01, name: Start setup of user statuses and transitions, type: startEvent, lane: FIN_APP_ADMIN, page: 134, next: [S02]}
+      - {id: S02, name: Add new user statuses and transitions, type: userTask, lane: FIN_APP_ADMIN, page: 136, notes: "Navigate to Manage Contract User Statuses and Transitions; enter Code/Name for status and transition code must match the later event name exactly.", next: [S03]}
+      - {id: S03, name: Configure Event Models to expose statuses, type: userTask, lane: FIN_APP_ADMIN, page: 136, notes: "Open the T asks side panel > Event Models; add/edit for oracle.apps.contracts.coreAuthoring.contractService.view.ContractHeaderVO.", next: [S04]}
+      - {id: S04, name: Configure Initial and General states, type: userTask, lane: FIN_APP_ADMIN, page: 137, notes: "Initial state enables contract creation; General state makes the Validate event available in all states.", next: [S05]}
+      - {id: S05, name: Add custom business states and events, type: userTask, lane: FIN_APP_ADMIN, page: 137, notes: "Create standalone or parent/child states (e.g., Draft, Canceled, Approved Composite) and associate actions with each event.", next: [S06]}
+      - {id: S06, name: Map transitions to the new status, type: userTask, lane: FIN_APP_ADMIN, page: 138, notes: "In the DRAFT state add a Named event with the transition code; set To State to the new custom status (e.g., LEGAL_REVIEW).", next: [S07]}
+      - {id: S07, name: Verify setup by creating a test contract, type: userTask, lane: FIN_APP_ADMIN, page: 138, notes: "Create a new contract and use Actions > Send for legal review to confirm the status changes.", next: [E01]}
+      - {id: E01, name: User statuses and transitions configured, type: endEvent, lane: FIN_APP_ADMIN, page: 138}
+  - id: CCT-MCT-06
+    name: Preview and Print Contracts
+    page: 140
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into three main activities: managing assignments in the bin, configuring layout templates (including a choice between contract and terms layouts), and customizing the deviation report via Analytics Publisher Desktop. The guide also lists several specific layout template files for each scenario."
+    steps:
+      - {id: S01, name: Manage assignment bin, type: startEvent, lane: AP_MGR, page: 140, next: [S02]}
+      - {id: S02, name: Decide on assignment action, type: exclusiveGateway, lane: AP_MGR, page: 140, next: [{to: S03, label: Assign unassigned}, {to: S04, label: Remove and reassign}, {to: S05, label: Track progress}]}
+      - {id: S03, name: Assign unassigned contracts to resources, type: userTask, lane: AP_MGR, page: 140, notes: Add the assignee to the contract team during selection for full access., next: [S06]}
+      - {id: S04, name: Remove and reassign contracts, type: userTask, lane: AP_MGR, page: 140, notes: Select multiple contracts in the Assignments area to remove/reassign together., next: [S06]}
+      - {id: S05, name: Track progress via contract history, type: userTask, lane: AP_MGR, page: 140, notes: Drill down to the individual contract history page., next: [S06]}
+      - {id: S06, name: Configure layout templates, type: userTask, lane: FIN_APP_ADMIN, page: 142, notes: "Set via Manage Contract Types. Options: SupplierContract, CustomerContract, SalesAgreement.", next: [S07]}
+      - {id: S07, name: Select contract layout template type, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 142, next: [{to: S08, label: Contract Layout}, {to: S09, label: Terms Layout}]}
+      - {id: S08, name: Configure contract layout template, type: userTask, lane: FIN_APP_ADMIN, page: 142, notes: "Options: SupplierContract, CustomerContract, SalesAgreement.", next: [S10]}
+      - {id: S09, name: Configure terms layout template, type: userTask, lane: FIN_APP_ADMIN, page: 142, notes: "Options: ContractTermsECM, ContractTermsAmendmentsOnlyECM, ContractTermsPlusAmendmentsECM.", next: [S10]}
+      - {id: S10, name: Configure procurement layout templates, type: userTask, lane: FIN_APP_ADMIN, page: 144, notes: Set via Configure Procurement Business Function task. Includes ContractTermsProcurement and others., next: [S11]}
+      - {id: S11, name: Customize deviation report layout, type: userTask, lane: FIN_APP_ADMIN, page: 147, notes: Requires Analytics Publisher Desktop installation and RTF editing., next: [E01]}
+      - {id: E01, name: Layout configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 150}
+- id: CCT-CTC
+  name: Set Up Contract Terms and Clause Library Configurations
+  chapter: 8
+  page: 151
+  processes:
+  - id: CCT-CTC-01
+    name: Overview of Terms Library
+    page: 151
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: CCT-CTC-02
+    name: Overview of Contract Terms Library Setup
+    page: 151
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: CCT-CTC-03
+    name: Set Up Business Units for the Contract Terms Library
+    page: 157
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several independent setup tasks (Enable Clause Adoption, Set Up Clause Numbering Options, Enable Contract Expert, Specify Layouts, Setup CRM Profile Options, and the multi-step Create/Associate Organization process). These are modeled as a choice at the start rather than one long sequence."
+    steps:
+      - {id: S01, name: Select setup task, type: startEvent, lane: FIN_APP_ADMIN, page: 157, next: [{to: S02, label: Enable Clause Adoption}, {to: S03, label: Set Up Clause Numbering Options}, {to: S04, label: Enable Contract Expert}, {to: S05, label: Specify Layouts}, {to: S06, label: Setup CRM Profile Options}, {to: S07, label: Create and Associate Organization}]}
+      - {id: S02, name: Configure adoption settings, type: userTask, lane: FIN_APP_ADMIN, page: 157, notes: "Includes designating a global BU (if applicable), setting automatic/manual adoption, appointing the administrator, and running Adopt Global Clauses for New Business Unit.", next: [E02]}
+      - {id: S03, name: Configure clause numbering, type: userTask, lane: FIN_APP_ADMIN, page: 158, notes: "Set automatic/manual selection, numbering level, sequence category, and the Display Clause Number in Clause Title option.", next: [E03]}
+      - {id: S04, name: Enable Contract Expert, type: userTask, lane: FIN_APP_ADMIN, page: 159, notes: "Set the Enable Contract Expert option (takes precedence over individual template settings).", next: [E04]}
+      - {id: S05, name: Specify layout templates, type: userTask, lane: FIN_APP_ADMIN, page: 159, notes: Enter the Oracle Analytics Publisher RTF files for printed contract terms and the contract deviations report., next: [E05]}
+      - {id: S06, name: Configure CRM BU profile options, type: userTask, lane: FIN_APP_ADMIN, page: 160, notes: Set HZ_ENABLE_MULTIPLE_BU_CRM and define the default BU via Manage Common CRM Business Unit Profile Options., next: [E06]}
+      - {id: S07, name: Create and associate organization, type: userTask, lane: FIN_APP_ADMIN, page: 161, notes: "Multi-step process: Create a unique Contract organization in Manage Internal Resource Organizations; link it to one or more BUs via the Resources Directory; associate with user via Manage Users.", next: [E07]}
+      - {id: E02, name: Clause adoption configured, type: endEvent, lane: FIN_APP_ADMIN, page: 158}
+      - {id: E03, name: Clause numbering configured, type: endEvent, lane: FIN_APP_ADMIN, page: 159}
+      - {id: E04, name: Contract Expert enabled, type: endEvent, lane: FIN_APP_ADMIN, page: 160}
+      - {id: E05, name: Layouts specified, type: endEvent, lane: FIN_APP_ADMIN, page: 160}
+      - {id: E06, name: CRM BU options set, type: endEvent, lane: FIN_APP_ADMIN, page: 161}
+      - {id: E07, name: Organization linked to BU and user, type: endEvent, lane: FIN_APP_ADMIN, page: 162}
+  - id: CCT-CTC-04
+    name: Manage Clauses in the Contract Terms Library
+    page: 162
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a prerequisite regarding user association with organizations and several configuration options (clause type, intent, numbering method) which are modeled as the initial setup steps."
+    steps:
+      - {id: S00, name: "Start: Manage Clauses in the Contract Terms Library", type: startEvent, lane: FIN_APP_ADMIN, page: 162, next: [S01]}
+      - {id: S01, name: Ensure users are associated with contract organizations, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "If multiple business units are enabled, each user must be linked to a contract organization via the Manage Users task in Setup and Maintenance.", next: [S02]}
+      - {id: S02, name: Select clause numbering method per business unit, type: userTask, lane: FIN_APP_ADMIN, page: 171, notes: "Choose between automatic or manual numbering during business unit setup. Automatic requires a defined clause numbering level and sequence category (Application: Enterprise Contracts; Module: Enterprise Contracts; Table: OKC_ARTICLES_ALL).", next: [S03]}
+      - {id: S03, name: Choose clause creation method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 172, next: [{to: S04, label: Built-in editor}, {to: S05, label: Import from Word}]}
+      - {id: S04, name: Enter clause text in built-in editor, type: userTask, lane: FIN_APP_ADMIN, page: 172, next: [S06]}
+      - {id: S05, name: Import clause from Word XML, type: userTask, lane: FIN_APP_ADMIN, page: 172, notes: "Use a saved .xml file (max 2MB). After first import, the built-in editor is disabled; future edits require download/edit in Word and re-upload.", next: [S06]}
+      - {id: S06, name: Configure clause properties, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "Set Intent (Buy/Sell), Type, and optional fields: Include by Reference (uses reference instead of text), Mandatory, Protected, Alternate relationship, Incompatible relationship, and Global option for cross-BU use.", next: [S07]}
+      - {id: S07, name: Submit clause for approval, type: userTask, lane: FIN_APP_ADMIN, page: 184, notes: "Saving creates a Draft; submitting triggers validation and routes to approvers. Approved clauses are available immediately after import.", next: [E01]}
+      - {id: E01, name: Clause ready for use in contract terms, type: endEvent, lane: FIN_APP_ADMIN, page: 185}
+  - id: CCT-CTC-05
+    name: Manage Contract Terms Templates
+    page: 185
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at page 196 as the next section is a different procedure. The validation step includes all checks listed on pages 190–194."
+    steps:
+      - {id: S00, name: "Start: Manage Contract Terms Templates", type: startEvent, lane: FIN_APP_ADMIN, page: 185, next: [S01]}
+      - {id: S01, name: Create contract terms template in Contract Terms Library, type: userTask, lane: FIN_APP_ADMIN, page: 185, next: [S02]}
+      - {id: S02, name: Add sections to the template, type: userTask, lane: FIN_APP_ADMIN, page: 187, next: [S03]}
+      - {id: S03, name: Add clauses to the template, type: userTask, lane: FIN_APP_ADMIN, page: 187, notes: "Can add from library or create new clause via Create Clause button; must have at least one section first.", next: [S04]}
+      - {id: S04, name: "Configure optional features (Layout, Numbering, Deliverables)", type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "Includes assigning layout template, specifying numbering scheme, adding contract deliverables for tracking compliance.", next: [S05]}
+      - {id: S05, name: Enable Contract Expert on the template, type: userTask, lane: FIN_APP_ADMIN, page: 188, next: [S06]}
+      - {id: S06, name: Set default template for contract type or document type, type: userTask, lane: FIN_APP_ADMIN, page: 189, next: [S07]}
+      - {id: S07, name: Run validation checks, type: serviceTask, lane: SYS_FIN, page: 190, app_service: Contract Terms Validation, notes: "Checks for incompatible clauses, draft/inactive status, multiple alternates, and invalid deliverable contacts.", next: [S08]}
+      - {id: S08, name: Submit template for approval, type: userTask, lane: FIN_APP_ADMIN, page: 192, next: [E01]}
+      - {id: E01, name: Template approved and available for use, type: endEvent, lane: SYS_FIN, page: 192}
+  - id: CCT-CTC-06
+    name: Set Up Contract Expert
+    page: 197
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Set Up Variables' starting on page 216 is excluded per instructions. The process ends after rule activation."
+    steps:
+      - {id: S00, name: "Start: Set Up Contract Expert", type: startEvent, lane: FIN_APP_ADMIN, page: 211, next: [S01]}
+      - {id: S01, name: Create clauses in the Contract Terms Library, type: userTask, lane: FIN_APP_ADMIN, page: 211, notes: "Ensure each clause has a default section (e.g., 'Additional Insurance') so it inserts into the correct location; otherwise it uses the template's default section.", next: [S02]}
+      - {id: S02, name: Create constants for numeric conditions, type: userTask, lane: FIN_APP_ADMIN, page: 211, notes: "Numeric values in rules must use a constant (e.g., 'Shipping' = 30) rather than being entered directly.", next: [S03]}
+      - {id: S03, name: Set up questions in the Contract Terms Library, type: userTask, lane: FIN_APP_ADMIN, page: 214, notes: "Questions must have unique names within their intent; supported types are Yes/No, Numeric, and Selection from a list (using Char format value sets).", next: [S04]}
+      - {id: S04, name: Create Contract Expert rules, type: userTask, lane: FIN_APP_ADMIN, page: 211, notes: "Clause selection rules use clauses/questions/variables; template selection uses variables only; policy deviation uses questions/variables. Use AND/OR logic and non-numeric values from value sets.", next: [S05]}
+      - {id: S05, name: Link rules to contract terms templates, type: userTask, lane: FIN_APP_ADMIN, page: 213, notes: Assign the rule to specific templates or all templates for that intent within the business unit., next: [S06]}
+      - {id: S06, name: Activate each rule, type: userTask, lane: FIN_APP_ADMIN, page: 213, notes: "Use the Activate action; rules must be assigned to at least one template and pass validation before they can be used.", next: [S07]}
+      - {id: S07, name: Validate rules during activation, type: serviceTask, lane: SYS_FIN, page: 215, app_service: Rule Validation Engine, notes: "System checks for circular references, invalid/absent Java procedures, disabled questions, and invalid SQL in value sets.", next: [E01]}
+      - {id: E01, name: Rules active for contract authoring, type: endEvent, lane: SYS_FIN, page: 215}
+  - id: CCT-CTC-07
+    name: Set Up Variables
+    page: 216
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a reference table of supported value set types in Contract Expert rules; this is not modeled as a procedure but is noted in the setup step."
+    steps:
+      - {id: S01, name: Start variable setup, type: startEvent, lane: FIN_APP_ADMIN, page: 216, next: [S02]}
+      - {id: S02, name: Create a value set for the variable, type: userTask, lane: FIN_APP_ADMIN, page: 218, notes: "Navigate to Setup and Maintenance > Manage Contract Terms Value Sets. A value set can specify the list of values or just the format/length.", next: [S03]}
+      - {id: S03, name: Create a manual user variable, type: userTask, lane: FIN_APP_ADMIN, page: 218, notes: "Use the Create Variable task. Name must not start with OKC$. Select intent (buy/sell) and link to the value set created in S02.", next: [S04]}
+      - {id: S04, name: Create a Descriptive flexfield variable, type: userTask, lane: FIN_APP_ADMIN, page: 218, notes: Use the Create Variable task. Select Descriptor flexfield source and select the global segment., next: [S05]}
+      - {id: S05, name: Create an Object variable, type: userTask, lane: FIN_APP_ADMIN, page: 219, notes: Use the Create Variable task. Select source as Object and select Sales Account or Opportunity., next: [S06]}
+      - {id: S06, name: Create a Child object variable, type: userTask, lane: FIN_APP_ADMIN, page: 219, notes: Use the Create Variable task. Select source Child object and enter the parent object name., next: [E01]}
+      - {id: E01, name: Variables setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 231}
+  - id: CCT-CTC-08
+    name: Set Up Adoption of Content Between Libraries
+    page: 227
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct paths: adopting a clause as-is, localizing a clause with edits, and copying a global contract terms template into the local library. The 'Adopt Global Clauses for a New Business Unit' batch process is mentioned but not detailed; it would be an alternative to manual adoption."
+    steps:
+      - {id: S00, name: "Start: Set Up Adoption of Content Between Libraries", type: startEvent, lane: BILL_SPEC, page: 229, next: [S01]}
+      - {id: S01, name: Select clause adoption method, type: exclusiveGateway, lane: BILL_SPEC, page: 229, next: [{to: S02, label: Adopt}, {to: S03, label: Localize}, {to: S04, label: Copy Template}]}
+      - {id: S02, name: Adopt clause as-is, type: userTask, lane: BILL_SPEC, page: 229, notes: Select Adopt from the Actions menu in the local business unit. The clause is adopted without changes., next: [E01]}
+      - {id: S03, name: Localize clause with edits, type: userTask, lane: BILL_SPEC, page: 229, notes: Select Localize from the Actions menu in the local business unit. This allows editing of the clause text., next: [E01]}
+      - {id: S04, name: Copy global contract terms template, type: userTask, lane: BILL_SPEC, page: 235, notes: "Search for the global template on the Search Templates page with Global selected and use Duplicate. Note: clauses in copied templates must still be adopted or localized.", next: [E01]}
+      - {id: E01, name: Clause/template approved for use, type: endEvent, lane: BILL_SPEC, page: 235}
+  - id: CCT-CTC-09
+    name: Create Folders to Organize Clauses
+    page: 230
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a configuration process rather than an operational procedure; therefore, it is modeled as a configuration flow with branches for each folder property defined in the guide."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 230, next: [S02]}
+      - {id: S02, name: "Which folder property to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 230, next: [{to: S03, label: Buy and sell intent}, {to: S04, label: Business unit scope}, {to: S05, label: Copy restriction}, {to: S06, label: Unique naming}]}
+      - {id: S03, name: Configure clause intent per folder, type: userTask, lane: FIN_APP_ADMIN, page: 230, notes: A single folder can contain clauses with both buy and sell intent., next: [E01]}
+      - {id: S04, name: Set business unit scope for folder, type: userTask, lane: FIN_APP_ADMIN, page: 230, notes: Folders can be used only in the business unit where you create them., next: [E01]}
+      - {id: S05, name: Enforce no-copy rule for folders, type: userTask, lane: FIN_APP_ADMIN, page: 230, notes: Folders cannot be copied to other business units., next: [E01]}
+      - {id: S06, name: Enforce unique folder names per BU, type: userTask, lane: FIN_APP_ADMIN, page: 230, notes: Folder names must be unique within the business unit where you create them., next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 230}
+  - id: CCT-CTC-10
+    name: Set Up Contract Preview and Printing
+    page: 231
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide requires BI Administrator privileges for updating layout templates; each table template must have a unique name in the RTF file and match the Print Layout Name entered during variable creation."
+    steps:
+      - {id: S00, name: "Start: Set Up Contract Preview and Printing", type: startEvent, lane: BILL_SPEC, page: 231, next: [S01]}
+      - {id: S01, name: Create child object variable with Print Layout Name, type: userTask, lane: BILL_SPEC, page: 231, next: [S02]}
+      - {id: S02, name: Copy and customize ECMTableVarSub.rtf in the BI catalog, type: userTask, lane: BILL_SPEC, page: 231, notes: "Find existing file in Enterprise Contracts Transformation Templates; select English sub template; save as new copy with a unique name.", next: [S03]}
+      - {id: S03, name: Update table template properties in the RTF file, type: userTask, lane: BILL_SPEC, page: 231, notes: "Use Microsoft Word with Analytics Publisher; update match property, column names, attributes, and local names (must match API name in Application Composer).", next: [S04]}
+      - {id: S04, name: Upload updated sub template to the catalog, type: userTask, lane: BILL_SPEC, page: 231, notes: Delete existing ECMTableVarSub.rtf from the catalog and use create sub template action., next: [E01]}
+      - {id: E01, name: "Setup complete: updated sub template applied to print preview", type: endEvent, lane: BILL_SPEC, page: 231}
+  - id: CCT-CTC-11
+    name: Set Up Contract Terms Deliverables
+    page: 232
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct interfaces: creation during negotiation (via templates or directly) and management after activation. It also details three deliverable types with different availability/printing rules, fixed vs. relative due dates based on contract events, and a notification system via Oracle BPEL Process Manager that requires specific background processes to be running."
+    steps:
+      - {id: S00, name: "Start: Set Up Contract Terms Deliverables", type: startEvent, lane: FIN_APP_ADMIN, page: 233, next: [S01]}
+      - {id: S01, name: Choose creation method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 233, next: [{to: S02, label: Contract terms template}, {to: S04, label: Directly in the contract}]}
+      - {id: S02, name: Define deliverable in a contract terms template, type: userTask, lane: FIN_APP_ADMIN, page: 233, notes: "Enter responsible party contact, deadlines, and required notifications. Deliverables from the template are copied to the contract automatically when applied.", next: [S05]}
+      - {id: S04, name: Create deliverable directly in the contract, type: userTask, lane: FIN_APP_ADMIN, page: 233, notes: Use this method instead of a template when creating deliverables for an enterprise contract., next: [S05]}
+      - {id: S05, name: System creates deliverable instances on activation, type: serviceTask, lane: SYS_FIN, page: 233, app_service: Deliverable Instance Generation, notes: "Instances are created with calculated deadlines based on setup at the time the contract becomes active. Repeating deliverables get a separate instance for each period (e.g., weekly).", next: [S06]}
+      - {id: S06, name: Manage and update deliverable instances, type: userTask, lane: FIN_APP_ADMIN, page: 233, notes: Use the Manage Deliverables page to access and update each instance. The responsible party can also attach files and change status., next: [S07]}
+      - {id: S07, name: System sends automated notifications, type: serviceTask, lane: SYS_FIN, page: 235, app_service: Oracle BPEL Process Manager Notifications, notes: "Notifications are sent for activated deliverables only. Types include prior to due date, overdue, status change, and escalation; recipients depend on whether the responsible party is internal or external.", next: [E01]}
+      - {id: E01, name: Deliverables configured and active, type: endEvent, lane: SYS_FIN, page: 237}
+  - id: CCT-CTC-12
+    name: Index Clauses for Keyword Searches
+    page: 239
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists four distinct processes that can be configured to build or optimize indices; each branch represents one of those options with its specific indexed fields in the notes."
+    steps:
+      - {id: S01, name: Start index configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 239, next: [S02]}
+      - {id: S02, name: "Which process to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 239, next: [{to: S03, label: Build Keyword Search Index for Contract Clauses}, {to: S04, label: Optimize Keyword Search Index for Contract Clauses}, {to: S05, label: Build Keyword Search Index for Contract Terms Templates}, {to: S06, label: Optimize Keyword Search Index for Contract Terms Templates}]}
+      - {id: S03, name: Configure Build Index for Clauses, type: userTask, lane: FIN_APP_ADMIN, page: 239, notes: "Indexes Clause Text, Clause Title, Display Title, Description, and Instructions.", next: [S07]}
+      - {id: S04, name: Configure Optimize Index for Clauses, type: userTask, lane: FIN_APP_ADMIN, page: 239, notes: Optimizes the clause search., next: [S07]}
+      - {id: S05, name: Configure Build Index for Terms Templates, type: userTask, lane: FIN_APP_ADMIN, page: 239, notes: "Indexes Template Name, Description, and Instructions.", next: [S07]}
+      - {id: S06, name: Configure Optimize Index for Terms Templates, type: userTask, lane: FIN_APP_ADMIN, page: 239, notes: Optimizes the clause search in contract terms templates., next: [S07]}
+      - {id: S07, name: Schedule new process, type: userTask, lane: FIN_APP_ADMIN, page: 239, notes: Navigate to Manage Processes in the Terms Library work area and click Schedule New Process., next: [E01]}
+      - {id: E01, name: Index configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 239}
+  - id: CCT-CTC-13
+    name: Manage Clause and Section Numbering Schemes
+    page: 240
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration options rather than a single procedure; these are modeled as branches under 'Which numbering scheme to configure?'. The section also describes two distinct actions: creating new schemes via the Terms Library Overview and changing an existing contract's scheme on its Contract Terms tab."
+    steps:
+      - {id: S01, name: Start managing clause and section numbering schemes, type: startEvent, lane: FIN_APP_ADMIN, page: 240, next: [S02]}
+      - {id: S02, name: "Which numbering scheme to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 240, next: [{to: S03, label: Create new schemes}, {to: S04, label: Change existing contract scheme}]}
+      - {id: S03, name: Use the action on the Terms Library Overview page to create additional numbering schemes, type: userTask, lane: FIN_APP_ADMIN, page: 240, notes: "New schemes can have up to five levels; Concatenate with Child adds previous level as suffix; Skip Numbering automatically adjusts following numbering.", next: [E01]}
+      - {id: S04, name: Use the Change Numbering Scheme action on the Contract Terms tab, type: userTask, lane: FIN_APP_ADMIN, page: 240, notes: "Edits to a scheme in the library do not automatically apply to all contracts; each contract must be reapplied. Skip Numbering can also be used per section or clause.", next: [E01]}
+      - {id: E01, name: "End: Schemes configured", type: endEvent, lane: FIN_APP_ADMIN, page: 240}
+  - id: CCT-CTC-14
+    name: Contract Terms and Clause Approval
+    page: 241
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct setup paths: a standard approval group/rule configuration and scenario-based rules via Manage Task Configurations. The process combines the common prerequisite of creating an approval group with the choice between the two rule setups."
+    steps:
+      - {id: S00, name: "Start: Contract Terms and Clause Approval", type: startEvent, lane: FIN_APP_ADMIN, page: 241, next: [S01]}
+      - {id: S01, name: Navigate to Manage Approval Groups, type: userTask, lane: FIN_APP_ADMIN, page: 241, next: [S02]}
+      - {id: S02, name: Create approval groups for level-one and level-two approvers, type: userTask, lane: FIN_APP_ADMIN, page: 241, notes: "Steps 3–6: Create a group with a name, add members by email, and repeat for both levels.", next: [S03]}
+      - {id: S03, name: "Which rule setup to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 241, next: [{to: S04, label: Standard Approval}, {to: S05, label: Scenario-Based}]}
+      - {id: S04, name: Configure ContractClauseApproval or TemplateApprovalHumanTask rules, type: userTask, lane: FIN_APP_ADMIN, page: 241, notes: "Steps 7–20: Select the task under Task Configuration. Choose between a List Builder with supervisor/auto-approve or a bypass rule for automatic approval.", next: [E01]}
+      - {id: S05, name: Configure scenario-based rules via Manage Task Configurations, type: userTask, lane: FIN_APP_ADMIN, page: 243, notes: "Steps 1–7 (Scenario section): Use the CRM task and create a new rule under Assignees. Choose either automatic approval or org-id based routing.", next: [E02]}
+      - {id: E01, name: Standard rules configured, type: endEvent, lane: FIN_APP_ADMIN, page: 241}
+      - {id: E02, name: Scenario-based rules configured, type: endEvent, lane: FIN_APP_ADMIN, page: 243}

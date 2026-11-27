@@ -1,0 +1,1204 @@
+# Process catalog -- U.S. Federal Financials (FUS). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FUS
+  name: U.S. Federal Financials
+  product: Oracle Fusion Cloud Financials
+  title: Implementing U.S. Federal Financials
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/fausf/implementing-u-s-federal-financials.pdf
+  source_part_no: G59659-01
+  source_file: fausf_26d_implementing-u-s-federal-financials.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/fausf/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/fus_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FUS-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: FUS-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: FUS-OUS
+  name: Overview of U.S. Federal Financials
+  chapter: 1
+  page: 1
+  processes:
+  - id: FUS-OUS-01
+    name: Introduction to U.S. Federal Financials
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The section is a feature overview rather than a procedure; therefore, the flow represents the configuration tasks listed in the setup table."
+    steps:
+      - {id: S01, name: Start Setup Flow, type: startEvent, lane: FIN_APP_ADMIN, page: 1, next: [S02]}
+      - {id: S02, name: "Which setup task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 1, next: [{to: S03, label: Create Additional Users}, {to: S04, label: Define Federal-Specific Segment Labels}, {to: S05, label: Define Accounting Segments}, {to: S06, label: Create Accounting Calendar}, {to: S07, label: Define Invoice Options}, {to: S08, label: Define Federal Lookups}]}
+      - {id: S03, name: Create Additional Users, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "Setup and Maintenance > Financials > Users and Security > Manage Users", next: [E01]}
+      - {id: S04, name: Define Federal-Specific Segment Labels, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "Setup and Maintenance > Financials > Financial Reporting Structures > Manage Chart of Accounts (Structures)", next: [E01]}
+      - {id: S05, name: Define Accounting Segments, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "Setup and Maintenance > Financials > Financial Reporting Structures > Manage Chart of Accounts (Structures)", next: [E01]}
+      - {id: S06, name: Create Accounting Calendar, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "Setup and Maintenance > Financials > Financial Reporting Structures > Manage Accounting Calendars", next: [E01]}
+      - {id: S07, name: Define Invoice Options, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "Setup and Maintenance > Financials > Payables > Manage Invoice Options", next: [E01]}
+      - {id: S08, name: Define Federal Lookups, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "Setup and Maintenance > Financials > U.S. Federal Financials > Manage Federal Lookups", next: [E01]}
+      - {id: E01, name: End Setup Flow, type: endEvent, lane: FIN_APP_ADMIN, page: 1}
+  - id: FUS-OUS-02
+    name: Considerations for Setting Up Federal Financials
+    page: 1
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+  - id: FUS-OUS-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FUS-EUS
+  name: Enable U.S. Federal Financials
+  chapter: 2
+  page: 5
+  processes:
+  - id: FUS-EUS-01
+    name: Enable U.S. Federal Financials
+    page: 5
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide specifies a prerequisite custom role based on ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB with appropriate privileges; this is assumed to be in place before step S01. The note about Supplier GDFs and Global_Attribute_Category context is not modeled as an action."
+    steps:
+      - {id: S00, name: "Start: Enable U.S. Federal Financials", type: startEvent, lane: FIN_APP_ADMIN, page: 5, next: [S01]}
+      - {id: S01, name: Navigate to Offerings, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S02]}
+      - {id: S02, name: Select Financials under Offerings, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S03]}
+      - {id: S03, name: Open Opt In Features, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S04]}
+      - {id: S04, name: Select U.S. Federal Financials in the list, type: userTask, lane: FIN_APP_ADMIN, page: 5, notes: "Ensure 'Financials' is selected from the Opt In drop-down at the top of the page before scrolling to U.S. Federal Financials.", next: [S05]}
+      - {id: S05, name: Check Enable checkbox for U.S. Federal Financials, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [E01]}
+      - {id: E01, name: U.S. Federal Financials enabled in FSM, type: endEvent, lane: FIN_APP_ADMIN, page: 5}
+  - id: FUS-EUS-02
+    name: View Setup Tasks for U.S. Federal Financials
+    page: 5
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide requires a custom role based on ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB with appropriate privileges; the system defaults US Federal context to Global_Attribute_Category upon enablement."
+    steps:
+      - {id: S00, name: "Start: View Setup Tasks for U.S. Federal Financials", type: startEvent, lane: FIN_APP_ADMIN, page: 5, next: [S01]}
+      - {id: S01, name: Navigate to Offerings, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S02]}
+      - {id: S02, name: Select Financials under Offerings, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S03]}
+      - {id: S03, name: Open Opt In Features, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S04]}
+      - {id: S04, name: Select U.S. Federal Financials from Opt In list, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S05]}
+      - {id: S05, name: Check the Enable checkbox for U.S. Federal Financials, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S06]}
+      - {id: S06, name: Navigate to Setup and Maintenance, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S07]}
+      - {id: S07, name: Select Financials from Setup drop-down, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S08]}
+      - {id: S08, name: Select U.S. Federal Financials as the functional area, type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [E01]}
+      - {id: E01, name: View U.S. Federal Financials tasks, type: endEvent, lane: FIN_APP_ADMIN, page: 5}
+- id: FUS-PRS
+  name: Prerequisite Setup
+  chapter: 3
+  page: 7
+  processes:
+  - id: FUS-PRS-01
+    name: Create Additional Users
+    page: 7
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    steps:
+      - {id: S00, name: "Start: Create Additional Users", type: startEvent, lane: FIN_APP_ADMIN, page: 7, next: [S01]}
+      - {id: S01, name: Navigate to Manage Users task, type: userTask, lane: FIN_APP_ADMIN, page: 7, next: [S02]}
+      - {id: S02, name: Click Create to add a new user, type: userTask, lane: FIN_APP_ADMIN, page: 7, next: [S03]}
+      - {id: S03, name: Enter user details and role information, type: userTask, lane: FIN_APP_ADMIN, page: 7, notes: Correct role information is required to enable access to Federal Financials features., next: [S04]}
+      - {id: S04, name: Click Save and Close, type: userTask, lane: FIN_APP_ADMIN, page: 7, next: [E01]}
+      - {id: E01, name: User created with assigned privileges, type: endEvent, lane: FIN_APP_ADMIN, page: 7}
+  - id: FUS-PRS-02
+    name: Define Federal-Specific Segment Labels
+    page: 7
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide does not state which specific role to assign; it only notes that correct role information is required for access. The segment label definitions are a one-time configuration activity."
+    steps:
+      - {id: S00, name: "Start: Define Federal-Specific Segment Labels", type: startEvent, lane: FIN_APP_ADMIN, page: 7, next: [S01]}
+      - {id: S01, name: Create new users with Federal Financials privileges, type: userTask, lane: FIN_APP_ADMIN, page: 7, next: [S02]}
+      - {id: S02, name: Define the required segment labels, type: userTask, lane: FIN_APP_ADMIN, page: 7, notes: "Verify related segments exist first. Labels to define: FV_BUDGET_FISCAL_YEAR (Budget Fiscal Year), FV_COHORT_YEAR (Cohort Year - only if cohort segment required), and FV_YR_OF_BUDGET_AUTHORITY (Year of Budget Authority).", next: [E01]}
+      - {id: E01, name: Segment labels defined, type: endEvent, lane: FIN_APP_ADMIN, page: 8}
+  - id: FUS-PRS-03
+    name: Define Accounting Segments
+    page: 8
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state a procedure for defining accounting segments; it only lists segment labels and their requirements as reference information."
+    steps:
+      - {id: S00, name: "Start: Define Accounting Segments", type: startEvent, lane: FIN_APP_ADMIN, page: 8, next: [S01]}
+      - {id: S01, name: Define the accounting segments for your ledger, type: userTask, lane: FIN_APP_ADMIN, page: 8, notes: This includes setting the number and order of individual segments and the value sets assignment for each segment., next: [S02]}
+      - {id: S02, name: Map chart of account segments to segment labels, type: userTask, lane: FIN_APP_ADMIN, page: 8, notes: "The mappings are: Fund (Balancing), Natural Account (Agency-determined, typically 8 or 6+2 for subaccounts), Budget Fiscal Year (4 digits), Year of Budget Authority (4 digits), and Cohort Year (optional, 4 digits).", next: [S03]}
+      - {id: S03, name: Define natural account value set values for DATA Act reporting, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: "This is required for all USSGL accounts; the guide provides a step-by-step procedure in Setup and Maintenance under Manage Chart of Accounts Value Set Values.", next: [E01]}
+      - {id: E01, name: Accounting segments defined, type: endEvent, lane: FIN_APP_ADMIN, page: 9}
+  - id: FUS-PRS-04
+    name: Define Invoice Options
+    page: 9
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state which specific business unit to use; a valid BU must be selected during setup."
+    steps:
+      - {id: S00, name: "Start: Define Invoice Options", type: startEvent, lane: FIN_APP_ADMIN, page: 9, next: [S01]}
+      - {id: S01, name: Navigate to Manage Chart of Accounts Value Set Values, type: userTask, lane: FIN_APP_ADMIN, page: 9, next: [S02]}
+      - {id: S02, name: Search for the natural account value set code, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: Enter Value Set Code and select General Ledger as the module before searching., next: [S03]}
+      - {id: S03, name: Select value set code from results, type: userTask, lane: FIN_APP_ADMIN, page: 9, next: [S04]}
+      - {id: S04, name: Create and save new value set values, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: "Click Manage Values then Create; enter new values for the set.", next: [S05]}
+      - {id: S05, name: Define invoice options with required settings, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: "Set scope to the business unit; disable 'Allow adjustments to paid invoices'; do not enable 'Always take discount'.", next: [E01]}
+      - {id: E01, name: Invoice options defined, type: endEvent, lane: FIN_APP_ADMIN, page: 9}
+  - id: FUS-PRS-05
+    name: Define Payment Options
+    page: 9
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section contains three distinct configuration tasks: natural account value set values (a multi-step setup), invoice options (with specific required settings), and payment options (one mandatory field). The guide groups the first two into a single step with details in notes, then adds the third as its own task."
+    steps:
+      - {id: S00, name: "Start: Define Payment Options", type: startEvent, lane: FIN_APP_ADMIN, page: 9, next: [S01]}
+      - {id: S01, name: Define natural account value set values, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: "Navigate to Manage Chart of Accounts Value Set Values; enter the code for the natural account with module General Ledger; search and select the result; click Manage Values then Create; add new values; Save and Close.", next: [S02]}
+      - {id: S02, name: Define invoice options, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: "Set scope to the business unit; disable 'Allow adjustments to paid invoices'; do not enable 'Always take discount'. The BETC on interest invoices is determined by whether the interest allocation method is set to all invoice lines or single distribution.", next: [S03]}
+      - {id: S03, name: Define payment options, type: userTask, lane: FIN_APP_ADMIN, page: 10, notes: "For Oracle U.S. Federal Financials, select 'At payment issue' for the Account for Payment field.", next: [E01]}
+      - {id: E01, name: Payment options defined, type: endEvent, lane: FIN_APP_ADMIN, page: 10}
+  - id: FUS-PRS-06
+    name: Define Internal Bank Accounts
+    page: 10
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state which specific GL account numbers to use; it only specifies that existing GL account numbers must be used for Cash and Cash Clearing accounts in payment process requests."
+    steps:
+      - {id: S00, name: "Start: Define Internal Bank Accounts", type: startEvent, lane: SYS_CE, page: 10, next: [S01]}
+      - {id: S01, name: Define internal bank accounts, type: userTask, lane: SYS_CE, page: 10, next: [S02]}
+      - {id: S02, name: "Which request type to configure?", type: exclusiveGateway, lane: SYS_CE, page: 10, next: [{to: S03, label: payment process requests}, {to: S04, label: nonpayment process requests}]}
+      - {id: S03, name: Set Cash and Cash Clearing accounts, type: userTask, lane: SYS_CE, page: 10, notes: Use existing GL account numbers for both the Cash Account and the Cash Clearing Account., next: [E01]}
+      - {id: S04, name: Set Fund Balance with Treasury account, type: userTask, lane: SYS_CE, page: 10, notes: Use the specified GL account number for the Fund Balance with Treasury account., next: [E02]}
+      - {id: E01, name: Payment accounts defined, type: endEvent, lane: SYS_CE, page: 10}
+      - {id: E02, name: Nonpayment accounts defined, type: endEvent, lane: SYS_CE, page: 10}
+  - id: FUS-PRS-07
+    name: Create Federal-Specific Accounting Calendar
+    page: 10
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    steps:
+      - {id: S00, name: "Start: Create Federal-Specific Accounting Calendar", type: startEvent, lane: FIN_APP_ADMIN, page: 10, next: [S01]}
+      - {id: S01, name: Navigate to Manage Accounting Calendars, type: userTask, lane: FIN_APP_ADMIN, page: 10, next: [S02]}
+      - {id: S02, name: Click Create icon, type: userTask, lane: FIN_APP_ADMIN, page: 10, next: [S03]}
+      - {id: S03, name: Enter calendar details, type: userTask, lane: FIN_APP_ADMIN, page: 10, next: [S04]}
+      - {id: S04, name: Set standard periods to 14, type: userTask, lane: FIN_APP_ADMIN, page: 11, notes: "Must define at least 14 accounting periods (2 adjusting and 12 nonadjusting). GTAS/DATA Act require one beginning balance adjustment period and one ending balance adjustment period.", next: [S05]}
+      - {id: S05, name: Set adjusting period frequency to Twice at year end, type: userTask, lane: FIN_APP_ADMIN, page: 11, notes: "For year-end close, set as Other and define Beginning of the year adjustment period; End of the year adjustment periods (Preclosing is optional if preclosing journal entries are used; Closing).", next: [S06]}
+      - {id: S06, name: Click Next, type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [S07]}
+      - {id: S07, name: Enter period details for the 14 accounting periods, type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [S08]}
+      - {id: S08, name: Click Save and Close, type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [E01]}
+      - {id: E01, name: Accounting calendar created, type: endEvent, lane: FIN_APP_ADMIN, page: 11}
+  - id: FUS-PRS-08
+    name: Define Common Options for Payables and Procurement
+    page: 11
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section contains two distinct setup procedures: one for accounting periods and one for common options; both are modeled as sequential user tasks per the numbered steps in the guide."
+    steps:
+      - {id: S00, name: "Start: Define Common Options for Payables and Procurement", type: startEvent, lane: FIN_APP_ADMIN, page: 11, next: [S01]}
+      - {id: S01, name: Set standard period count to 14, type: userTask, lane: FIN_APP_ADMIN, page: 11, notes: "At least 14 periods are required (2 adjusting, 12 nonadjusting). GTAS and DATA Act processing require at least one beginning balance adjustment period and one ending balance adjustment period.", next: [S02]}
+      - {id: S02, name: Set adjusting period frequency to Twice at year end, type: userTask, lane: FIN_APP_ADMIN, page: 11, notes: "For year-end close, set the adjusting period frequency as Other and then define these adjustment periods: Beginning of the year adjustment period; End of the year adjustment periods (Preclosing adjustment period [optional] and Closing adjustment period).", next: [S03]}
+      - {id: S03, name: Enter details for 14 accounting periods, type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [S04]}
+      - {id: S04, name: Save and close accounting period setup, type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [S05]}
+      - {id: S05, name: Navigate to Manage Common Options for Payables and Procurement, type: userTask, lane: FIN_APP_ADMIN, page: 12, notes: "In the Setup and Maintenance work area, go to the task with Offering: Financials; Functional Area: Payables.", next: [S06]}
+      - {id: S06, name: Set Scope to federal business unit, type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [S07]}
+      - {id: S07, name: Configure Automatic Offsets and Expense Accruals, type: userTask, lane: FIN_APP_ADMIN, page: 12, notes: "In the Automatic Offsets section, select All segments except natural account for Offset Segments. In the Expense Accruals section, select At receipt in the Accrue Expense Items list.", next: [S08]}
+      - {id: S08, name: Save common options, type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [E01]}
+      - {id: E01, name: Common options and accounting periods defined, type: endEvent, lane: FIN_APP_ADMIN, page: 12}
+- id: FUS-CFF
+  name: Core Federal Financials Setup
+  chapter: 4
+  page: 13
+  processes:
+  - id: FUS-CFF-01
+    name: Overview of Federal Financials Setup
+    page: 13
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+  - id: FUS-CFF-02
+    name: Manage USSGL Accounts
+    page: 14
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists two ways to define federal account attributes: via the dedicated Manage Federal Account Attributes task or from within the Manage USSGL Accounts page."
+    steps:
+      - {id: S01, name: Start at Manage USSGL Accounts, type: startEvent, lane: FIN_APP_ADMIN, page: 14, next: [S02]}
+      - {id: S02, name: Choose how to define federal account attributes, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 14, next: [{to: S03, label: Manage Federal Account Attributes task}, {to: S04, label: From Manage USSGL Accounts page}]}
+      - {id: S03, name: Use the dedicated federal account attributes task, type: userTask, lane: FIN_APP_ADMIN, page: 14, notes: "Navigate to Setup and Maintenance > U.S. Federal Financials functional area > Manage Federal Account Attributes", next: [E01]}
+      - {id: S04, name: Use the link from Manage USSGL Accounts, type: userTask, lane: FIN_APP_ADMIN, page: 15, notes: Click Federal Account Attributes on the Manage USSGL Accounts page, next: [E02]}
+      - {id: E01, name: "End: Defined via dedicated task", type: endEvent, lane: FIN_APP_ADMIN, page: 14}
+      - {id: E02, name: "End: Defined via Manage USSGL Accounts link", type: endEvent, lane: FIN_APP_ADMIN, page: 15}
+  - id: FUS-CFF-03
+    name: Manage Federal Lookups
+    page: 15
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The section includes a list of predefined system, user, and extensible lookup types; these are modeled as configuration branches under 'Which lookup type to configure?'. The procedure for creating new lookup codes is also included."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 15, next: [S02]}
+      - {id: S02, name: "Which lookup type to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 15, next: [{to: S03, label: System}, {to: S04, label: User}, {to: S05, label: Extensible}]}
+      - {id: S03, name: Configure system lookup type, type: userTask, lane: FIN_APP_ADMIN, page: 16, notes: "Includes ORA_FV_AGENCY_TYPE through ORA_FV_NORMAL_BALANCE (system-provided).", next: [S06]}
+      - {id: S04, name: Configure user lookup type, type: userTask, lane: FIN_APP_ADMIN, page: 21, notes: Includes ORA_FV_CATEGORY_B_CODE through ORA_FV_CTA_RECLASS_JOURNAL_CAT., next: [S06]}
+      - {id: S05, name: Configure extensible lookup type, type: userTask, lane: FIN_APP_ADMIN, page: 21, notes: Includes ORA_FV_DISC_LOST_REASON_CODE and ORA_FV_INTEREST_REASON_CODE., next: [S06]}
+      - {id: S06, name: Create new lookup code, type: userTask, lane: FIN_APP_ADMIN, page: 22, notes: "Enter Lookup Code (max 30 chars, no spaces), Reference Data Set, Meaning, and optional Description.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 22}
+  - id: FUS-CFF-04
+    name: Manage Federal Profile Options
+    page: 22
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide lists two profile options: Input System for PAM Payment Files and Agency Abbreviation for PAM Payment Files; both are only used if not defined at the business unit level."
+    steps:
+      - {id: S00, name: "Start: Manage Federal Profile Options", type: startEvent, lane: FIN_APP_ADMIN, page: 23, next: [S01]}
+      - {id: S01, name: Open Manage Federal Profile Options task, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S02]}
+      - {id: S02, name: Select U.S. Federal Financials in Application field and search, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S03]}
+      - {id: S03, name: "Select profile option and click Action > New in Profile Values section", type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S04]}
+      - {id: S04, name: Enter values for required attributes, type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: The profile options available are Input System for PAM Payment Files and Agency Abbreviation for PAM Payment Files., next: [S05]}
+      - {id: S05, name: Click Save and Close, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [E01]}
+      - {id: E01, name: Profile options defined and saved, type: endEvent, lane: FIN_APP_ADMIN, page: 23}
+  - id: FUS-CFF-05
+    name: Manage Federal Groups
+    page: 23
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The section contains two distinct procedures: defining profile option values and defining federal groups; both are modeled as a single flow since they share the same setup path."
+    steps:
+      - {id: S00, name: "Start: Manage Federal Groups", type: startEvent, lane: FIN_APP_ADMIN, page: 23, next: [S01]}
+      - {id: S01, name: Navigate to Manage Federal Profile Options, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S02]}
+      - {id: S02, name: Select U.S. Federal Financials and search, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S03]}
+      - {id: S03, name: Create new profile option value, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S04]}
+      - {id: S04, name: Enter required attributes and save, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S05]}
+      - {id: S05, name: Navigate to Manage Federal Groups, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S06]}
+      - {id: S06, name: Add new federal group, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [S07]}
+      - {id: S07, name: Enter group attributes and save, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [E01]}
+      - {id: E01, name: Federal groups and profile options defined, type: endEvent, lane: FIN_APP_ADMIN, page: 23}
+  - id: FUS-CFF-06
+    name: Manage Federal Ledger Options
+    page: 24
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide does not state which specific ledger or group to select; a generic 'Select option' step is used instead."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 24, next: [S02]}
+      - {id: S02, name: Select ledger option to configure, type: userTask, lane: FIN_APP_ADMIN, page: 24, notes: "The administrator selects the combination of Ledger, Federal Group, and USSGL Tree.", next: [S03]}
+      - {id: S03, name: Set attribute values, type: userTask, lane: FIN_APP_ADMIN, page: 24, notes: The administrator sets the attributes on the Manage Federal Ledger Options page., next: [S04]}
+      - {id: S04, name: Save federal ledger option, type: userTask, lane: FIN_APP_ADMIN, page: 24, next: [S05]}
+      - {id: S05, name: Create federal account attributes, type: serviceTask, lane: SYS_FIN, page: 24, app_service: Federal Account Attribute Creation, notes: "If attribute source is Federal Account Attributes in the Federal Attributes table and multiple attributes exist for an account, the first one is used. From Period is set to the first day of the first open calendar.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: SYS_FIN, page: 24}
+  - id: FUS-CFF-07
+    name: Manage Federal Setup Options
+    page: 24
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide does not state what happens after clicking Save and Close; the process ends there as the next section is a different task."
+    steps:
+      - {id: S00, name: "Start: Manage Federal Setup Options", type: startEvent, lane: FIN_APP_ADMIN, page: 24, next: [S01]}
+      - {id: S01, name: Navigate to Manage Federal Options, type: userTask, lane: FIN_APP_ADMIN, page: 24, next: [S02]}
+      - {id: S02, name: Add Business Unit, type: userTask, lane: FIN_APP_ADMIN, page: 24, next: [S03]}
+      - {id: S03, name: Select business unit from drop-down list, type: userTask, lane: FIN_APP_ADMIN, page: 24, next: [S04]}
+      - {id: S04, name: Enter values for Reporting Agency and Payments fields, type: userTask, lane: FIN_APP_ADMIN, page: 25, notes: "Fields include Business Unit, Federal Employer ID Number, PAM Input System (defaults to profile option if blank), PAM Agency Abbreviation (defaults to profile option if blank), Default Interest Reason, Default Discount Lost Reason, SAM Default Bank, and SAM Default Bank Branch", next: [S05]}
+      - {id: S05, name: Save and Close, type: userTask, lane: FIN_APP_ADMIN, page: 25, next: [E01]}
+      - {id: E01, name: Business unit attributes defined, type: endEvent, lane: FIN_APP_ADMIN, page: 25}
+  - id: FUS-CFF-08
+    name: Manage Agency Location Codes
+    page: 25
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section contains two distinct configuration tasks: 'Define business unit attributes' and 'Define agency location codes'. The first task includes a table of five configurable fields (PAM Input System, PAM Agency Abbreviation, Default Interest Reason, Default Discount Lost Reason, SAM Default Bank, SAM Default Bank Branch). The second task uses the Manage Agency Location Codes task with four required attributes (Type, Code, Name, Disbursing Type) and two valid values for Disbursing Type."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 25, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 25, next: [{to: S03, label: Define business unit attributes}, {to: S04, label: Define agency location codes}]}
+      - {id: S03, name: Configure business unit attributes, type: userTask, lane: FIN_APP_ADMIN, page: 25, notes: "Navigate to Manage Federal Options via Setup and Maintenance. Click Add Business Unit, select the BU from the drop-down, enter values for Reporting Agency and Payments sections (including PAM Input System, PAM Agency Abbreviation, Default Interest Reason, Default Discount Lost Reason, SAM Default Bank, SAM Default Bank Branch), then Save and Close.", next: [E01]}
+      - {id: S04, name: Configure agency location codes, type: userTask, lane: FIN_APP_ADMIN, page: 26, notes: "Navigate to Manage Agency Location Codes via Setup and Maintenance. Click Add Code and enter values for Type (Internal or Trading Partner), Code, Name, and Disbursing Type (Treasury Disbursing Office or Non-Treasury Disbursing Office), then Save and Close.", next: [E02]}
+      - {id: E01, name: Business unit attributes defined, type: endEvent, lane: FIN_APP_ADMIN, page: 25}
+      - {id: E02, name: Agency location codes defined, type: endEvent, lane: FIN_APP_ADMIN, page: 26}
+  - id: FUS-CFF-09
+    name: Manage Federal Account Symbols
+    page: 26
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide describes two distinct setup tasks: 'Manage Agency Location Codes' and 'Manage Federal Account Symbols'. The process is modeled as parallel branches from a single start event since no order is specified. Each branch follows the three-step pattern described in the guide."
+    steps:
+      - {id: S01, name: Start federal account symbol setup, type: startEvent, lane: FIN_APP_ADMIN, page: 26, next: [{to: S02, label: Manage Agency Location Codes}, {to: S04, label: Manage Federal Account Symbols}]}
+      - {id: S02, name: Navigate to Manage Agency Location Codes, type: userTask, lane: FIN_APP_ADMIN, page: 26, next: [S03]}
+      - {id: S03, name: Add and save agency location code, type: userTask, lane: FIN_APP_ADMIN, page: 26, notes: "Required attributes: Trading Partner (Code/Name), Disbursing Type (Treasury or Non-Treasury)", next: [E01]}
+      - {id: S04, name: Navigate to Manage Federal Account Symbols, type: userTask, lane: FIN_APP_ADMIN, page: 27, next: [S05]}
+      - {id: S05, name: Add and save federal account symbol, type: userTask, lane: FIN_APP_ADMIN, page: 27, notes: "Required attributes: Type, Agency Identifier, Main Account Code, Title, Allow Non-Federal Exception", next: [E02]}
+      - {id: E01, name: Agency Location Codes defined, type: endEvent, lane: FIN_APP_ADMIN, page: 26}
+      - {id: E02, name: Federal Account Symbols defined, type: endEvent, lane: FIN_APP_ADMIN, page: 27}
+  - id: FUS-CFF-10
+    name: Manage Treasury Account Symbols
+    page: 27
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide requires a federal account symbol to be defined before creating a TAS record; this is modeled as an initial user task on page 27."
+    steps:
+      - {id: S00, name: "Start: Manage Treasury Account Symbols", type: startEvent, lane: FIN_APP_ADMIN, page: 27, next: [S01]}
+      - {id: S01, name: Define the federal account symbol, type: userTask, lane: FIN_APP_ADMIN, page: 27, notes: "Navigate to Manage Federal Account Symbols (Offering: Financials; Functional Area: U.S. Federal Financials), click Add Symbol, enter required attributes, and save.", next: [S02]}
+      - {id: S02, name: "Create the Treasury Account Symbol (TAS)", type: userTask, lane: FIN_APP_ADMIN, page: 28, notes: "Click Add on Create Treasury Accounting Symbol page; select federal account symbol to auto-populate agency type/identifier and main account code.", next: [S03]}
+      - {id: S03, name: Enter TAS components and attributes, type: userTask, lane: FIN_APP_ADMIN, page: 28, notes: "Required: Authority Duration Code, Fund Type, Financing Account Code. Optional fields include Sublevel Prefix, Allocation Transfer Agency Identifier, Sub-Account Code, Beginning/Ending Period of Availability, and various other optional attributes.", next: [S04]}
+      - {id: S04, name: System builds the TAS record, type: serviceTask, lane: SYS_FIN, page: 29, app_service: TAS Generation, notes: The application dynamically builds the TAS based on entered values., next: [S05]}
+      - {id: S05, name: "Add Business Event Type Codes (BETC)", type: userTask, lane: FIN_APP_ADMIN, page: 30, notes: "After saving TAS, go to the Business Event Type Codes tab and click Add. Required fields: Code, Name, Payment or Collection; optional/additional fields include Funding Derivation Type, Adjustment BETC, and Default.", next: [E01]}
+      - {id: E01, name: TAS record saved successfully, type: endEvent, lane: SYS_FIN, page: 30}
+  - id: FUS-CFF-11
+    name: Manage Fund Attributes
+    page: 30
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide requires a TAS to be defined before fund attributes can be entered."
+    steps:
+      - {id: S00, name: "Start: Manage Fund Attributes", type: startEvent, lane: FIN_APP_ADMIN, page: 30, next: [S01]}
+      - {id: S01, name: Navigate to Manage Fund Attributes task, type: userTask, lane: FIN_APP_ADMIN, page: 30, next: [S02]}
+      - {id: S02, name: Add new fund attribute record, type: userTask, lane: FIN_APP_ADMIN, page: 30, next: [S03]}
+      - {id: S03, name: "Select ledger, Treasury Account Symbol, and fund", type: userTask, lane: FIN_APP_ADMIN, page: 30, notes: "Ledger values are limited by user security level; TAS is defined on the Manage Treasury Account Symbols page.", next: [S04]}
+      - {id: S04, name: Configure reporting attributes, type: userTask, lane: FIN_APP_ADMIN, page: 31, notes: "Includes Apportionment Category Code (Quarterly/Other/Exempt), Definite or Indefinite Authority (default Definite), Outlays BEA Category Code (Discretionary/Mandatory), Funding Derivation Type (Derived from General Fund / Not Derived from General Fund with conditional defaults), Default Payment BETC, Default Collection BETC, Custodial or Non-Custodial Code, Budget Enforcement Act Category Code (default Discretionary), Budget Sub-Function Code, Direct or Reimbursable Code, Borrowing Source Code (Treasury/Public/Federal Financing Bank), and Year of Budget Authority Indicator.", next: [E01]}
+      - {id: E01, name: Save and close, type: endEvent, lane: FIN_APP_ADMIN, page: 32}
+  - id: FUS-CFF-12
+    name: Manage Payment Type Mapping
+    page: 32
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists several attributes (Custodial or Non-Custodial Code, Budget Enforcement Act Category, Budget Sub-Function Code, Direct or Reimbursable Code, Borrowing Source Code, Year of Budget Authority Indicator) that are described but not part of the step-by-step procedure; these are omitted from the flow. The note about 'Pay Alone' for specific electronic types is a business rule and not modeled as a decision branch."
+    steps:
+      - {id: S00, name: "Start: Manage Payment Type Mapping", type: startEvent, lane: FIN_APP_ADMIN, page: 32, next: [S01]}
+      - {id: S01, name: Navigate to Manage Payment Type Mapping task, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [S02]}
+      - {id: S02, name: Click Add Mapping, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [S03]}
+      - {id: S03, name: Select payment format, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [S04]}
+      - {id: S04, name: Select pay group, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [S05]}
+      - {id: S05, name: Select payment type code, type: userTask, lane: FIN_APP_ADMIN, page: 33, next: [S06]}
+      - {id: S06, name: Select check type and electronic type, type: userTask, lane: FIN_APP_ADMIN, page: 33, next: [S07]}
+      - {id: S07, name: Select Wire check if applicable, type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: Only for SPS formats when no electronic type is mapped to the payment type, next: [S08]}
+      - {id: S08, name: Click Save and Close, type: userTask, lane: FIN_APP_ADMIN, page: 33, next: [E01]}
+      - {id: E01, name: Mapping saved and closed, type: endEvent, lane: FIN_APP_ADMIN, page: 33}
+  - id: FUS-CFF-13
+    name: Manage Budget Transaction Types
+    page: 33
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section contains two independent configuration procedures (Payment Type Mapping and Budget Transaction Types) with no stated order; they are modeled as parallel branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 33, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 33, next: [{to: S03, label: Map Payment Type}, {to: S08, label: Define Budget Transaction Type}]}
+      - {id: S03, name: Navigate to Manage Payment Type Mapping, type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: "Setup and Maintenance > Offering: Financials > Functional Area: U.S. Federal Financials > Task: Manage Payment Type Mapping", next: [S04]}
+      - {id: S04, name: Add new mapping and select payment format, type: userTask, lane: FIN_APP_ADMIN, page: 33, next: [S05]}
+      - {id: S05, name: Select pay group and payment type code, type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: Payment type codes are specific for SPS and PAM formats., next: [S06]}
+      - {id: S06, name: "Set check type, electronic type, and wire option", type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: "Wire checkbox only for SPS; select only if no electronic type is mapped. Valid electronic types: CCD/PPD (SPS), CCD/PPD/IAT/CTX (PAM). Pay Alone required for certain combinations.", next: [E02]}
+      - {id: E02, name: Payment Type Mapping saved, type: endEvent, lane: FIN_APP_ADMIN, page: 33}
+      - {id: S08, name: Navigate to Manage Budget Transaction Types, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Setup and Maintenance > Offering: Financials > Functional Area: U.S. Federal Financials > Task: Manage Budget Transaction Types", next: [S09]}
+      - {id: S09, name: Add budget transaction type and enter attributes, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Attributes: Name, Description, Federal Group, Ledger, Budget Level, Anticipated, Enabled, Debit (multiple pairs allowed), Credit.", next: [E03]}
+      - {id: E03, name: Budget Transaction Type saved, type: endEvent, lane: FIN_APP_ADMIN, page: 34}
+  - id: FUS-CFF-14
+    name: Manage Federal Attributes
+    page: 34
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The section includes two distinct procedures: defining a budget transaction type and adding/updating federal attributes. The latter contains extensive configuration tables (categories, source values per category, valid update paths, and predefined attributes) which are consolidated into the 'Configure federal attribute' step."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 34, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 34, next: [{to: S03, label: Define budget transaction type}, {to: S05, label: Add or update federal attribute}]}
+      - {id: S03, name: Navigate to Manage Budget Transaction Types, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Setup and Maintenance > Offering: Financials > Functional Area: U.S. Federal Financials > Task: Manage Budget Transaction Types", next: [S04]}
+      - {id: S04, name: Add budget transaction type with required attributes, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Click Add; enter values for Name, Description, Federal Group, Ledger, Budget Level, Anticipated, Enabled, Debit, and Credit (multiple debit/credit pairs allowed)", next: [E01]}
+      - {id: S05, name: Navigate to Manage Federal Attributes, type: userTask, lane: FIN_APP_ADMIN, page: 39, notes: "Setup and Maintenance > Offering: Financials > Functional Area: U.S. Federal Financials > Task: Manage Federal Attributes", next: [S06]}
+      - {id: S06, name: Select ledger and add new federal attribute, type: userTask, lane: FIN_APP_ADMIN, page: 39, notes: Select a ledger from the drop-down list and click Add before entering required attributes, next: [S07]}
+      - {id: S07, name: Configure federal attribute, type: userTask, lane: FIN_APP_ADMIN, page: 35, notes: "Set Name, Category (Trading Partner, Federal Account Attribute, etc.), Source (values vary by category), Source Lookup, Default Value, GTAS flag, and DATA Act flag. See pages 36-38 for valid source values per category and the list of predefined attributes.", next: [E02]}
+      - {id: E01, name: Budget transaction type defined, type: endEvent, lane: FIN_APP_ADMIN, page: 34}
+      - {id: E02, name: Federal attribute added/updated, type: endEvent, lane: FIN_APP_ADMIN, page: 39}
+  - id: FUS-CFF-15
+    name: Manage Federal Account Attributes
+    page: 40
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide lists three independent actions (Add, Edit, Delete) with no stated order; each is modeled as a branch from the 'Which task?' gateway. The 'Manage in Excel' option for adding attributes is included as an alternative path under the Add branch."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 40, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 40, next: [{to: S03, label: Add}, {to: S08, label: Edit}, {to: S13, label: Delete}]}
+      - {id: S03, name: Choose add method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 40, next: [{to: S04, label: UI}, {to: S07, label: Excel}]}
+      - {id: S04, name: Navigate to Manage Federal Account Attributes, type: userTask, lane: FIN_APP_ADMIN, page: 40, notes: "Setup and Maintenance > Offering: Financials > Functional Area: U.S. Federal Financials > Task: Manage Federal Account Attributes; or from the Manage USSGL Accounts page.", next: [S05]}
+      - {id: S05, name: Click Add icon, type: userTask, lane: FIN_APP_ADMIN, page: 40, next: [S06]}
+      - {id: S06, name: Complete account fields and click Add, type: userTask, lane: FIN_APP_ADMIN, page: 40, notes: "Set Ledger and Account; Summary checkbox is auto-selected for summary/parent accounts.", next: [S12]}
+      - {id: S07, name: Use Manage in Excel to add multiple attributes, type: userTask, lane: FIN_APP_ADMIN, page: 40, notes: The spreadsheet contains instructions on how to complete the columns., next: [S12]}
+      - {id: S08, name: Click Edit on the attribute row, type: userTask, lane: FIN_APP_ADMIN, page: 41, next: [S09]}
+      - {id: S09, name: Update attribute details and click Apply, type: userTask, lane: FIN_APP_ADMIN, page: 41, next: [E02]}
+      - {id: S13, name: Click Delete on the attribute row, type: userTask, lane: FIN_APP_ADMIN, page: 41, next: [S14]}
+      - {id: S14, name: Confirm deletion and click Apply, type: userTask, lane: FIN_APP_ADMIN, page: 41, next: [E03]}
+      - {id: S12, name: Complete new row fields and click Apply, type: userTask, lane: FIN_APP_ADMIN, page: 41, notes: "Set Attribute Name, Value, From Period (start), To Period (end).", next: [E01]}
+      - {id: E01, name: Save and Close, type: endEvent, lane: FIN_APP_ADMIN, page: 41}
+      - {id: E02, name: Save and Close, type: endEvent, lane: FIN_APP_ADMIN, page: 41}
+      - {id: E03, name: Save and Close, type: endEvent, lane: FIN_APP_ADMIN, page: 41}
+  - id: FUS-CFF-16
+    name: Manage Federal Attribute Supplemental Rules
+    page: 41
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The process is split into three independent tasks: Add a new rule (header then lines), Edit an existing rule, and Delete a rule. Each branch ends in its own endEvent as they are not sequential."
+    steps:
+      - {id: S00, name: "Start: Manage Federal Attribute Supplemental Rules", type: startEvent, lane: FIN_APP_ADMIN, page: 42, next: [S01]}
+      - {id: S01, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 42, next: [{to: S02, label: Add new rule}, {to: S03, label: Add line attributes}, {to: S04, label: Edit existing rule}]}
+      - {id: S02, name: Add a new federal attribute supplemental rule, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "Complete header fields (Ledger, Federal Attribute Name, Treasury Account Symbol). Note: cannot add for DATA Act attributes PIID, Parent PIID, FAIN, URI.", next: [S05]}
+      - {id: S03, name: Add line attributes to the rule, type: userTask, lane: FIN_APP_ADMIN, page: 43, notes: "Complete Reporting Code (lookup or free-form), From Period, To Period. Add allocations (sum must be 100%) and filters (Segment, Operator, Value; Low/High for Between).", next: [S06]}
+      - {id: S04, name: Edit an existing federal attribute supplemental rule, type: userTask, lane: FIN_APP_ADMIN, page: 45, notes: Select the rule and click Edit. Update header or line attributes as needed., next: [E02]}
+      - {id: S05, name: Validate the supplemental rule lines, type: userTask, lane: FIN_APP_ADMIN, page: 45, notes: "Click Validate on the Federal Attribute Supplemental Rule page. Check Validation Status for each line (Validated/Failed).", next: [E01]}
+      - {id: S06, name: Delete a federal account attribute, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: Click Delete on the row and confirm in the dialog box., next: [E03]}
+      - {id: E01, name: Rule added and validated, type: endEvent, lane: FIN_APP_ADMIN, page: 45}
+      - {id: E02, name: Existing rule updated, type: endEvent, lane: FIN_APP_ADMIN, page: 46}
+      - {id: E03, name: Rule deleted, type: endEvent, lane: FIN_APP_ADMIN, page: 42}
+  - id: FUS-CFF-17
+    name: Manage Federal DATA Act Balances
+    page: 46
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide describes four distinct management activities: updating line attributes, adding a new balance field (with optional calculation drawer), defining/editing sequences with criteria filters, and copying an existing balance. The process is modeled into the three primary functional paths described in the guide."
+    steps:
+      - {id: S00, name: "Start: Manage Federal DATA Act Balances", type: startEvent, lane: FIN_APP_ADMIN, page: 46, next: [S01]}
+      - {id: S01, name: Choose a maintenance task, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 46, next: [{to: S02, label: Update Line Attributes}, {to: S03, label: Add New Balance Field}, {to: S04, label: Define/Edit Sequence}, {to: S05, label: Copy Existing Balance}]}
+      - {id: S02, name: Update line attributes on the rule, type: userTask, lane: FIN_APP_ADMIN, page: 46, notes: Add new lines or update/delete existing ones in the Line Attributes area., next: [E01]}
+      - {id: S03, name: Complete New Balance fields and Calculation drawer, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "Set Name (GSDM RSS), Type (Balance or Total), and File(s). Use the Add button on the New Calculation drawer to add/edit USSGL accounts with unique combinations.", next: [E02]}
+      - {id: S04, name: Define or edit a Balance Sequence, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: "Use More Actions to select File A/B/C Sequence. Set Report Sequence (multiples of 10), Change sign, and Action (Edit/Delete). Add filters on the Criteria tab using Ledger, Federal Attribute Name, Operator, and Code.", next: [E03]}
+      - {id: S05, name: Copy an existing balance field, type: userTask, lane: FIN_APP_ADMIN, page: 51, notes: Select the row and click Copy. Enter a new Name and modify header fields/calculations before saving., next: [E04]}
+      - {id: E01, name: Line attributes updated, type: endEvent, lane: FIN_APP_ADMIN, page: 46}
+      - {id: E02, name: New balance field added, type: endEvent, lane: FIN_APP_ADMIN, page: 51}
+      - {id: E03, name: Balance sequence defined/edited, type: endEvent, lane: FIN_APP_ADMIN, page: 52}
+      - {id: E04, name: Existing balance copied, type: endEvent, lane: FIN_APP_ADMIN, page: 51}
+- id: FUS-SAS
+  name: Subledger Accounting Setup
+  chapter: 5
+  page: 51
+  processes:
+  - id: FUS-SAS-01
+    name: Overview of Subledger Accounting for Federal Financials
+    page: 51
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+  - id: FUS-SAS-02
+    name: Mapping Sets for Federal Financials
+    page: 51
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide does not state which specific mapping set to create; therefore this process models the configuration of the two distinct types of mapping sets described: GL accounts and expense accrual distributions."
+    steps:
+      - {id: S00, name: "Start: Mapping Sets for Federal Financials", type: startEvent, lane: FIN_APP_ADMIN, page: 51, next: [S01]}
+      - {id: S01, name: Determine which type of mapping set to configure, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 51, next: [{to: S02, label: GL accounts}, {to: S03, label: Expense accrual distributions}]}
+      - {id: S02, name: Define GL accounts in Accounting Hub, type: userTask, lane: FIN_APP_ADMIN, page: 51, notes: Use the Manage Mapping Sets task. Set scope to Federal Financials., next: [E01]}
+      - {id: S03, name: Define expense accrual distributions in Procurement, type: userTask, lane: FIN_APP_ADMIN, page: 51, notes: Use the Manage Mapping Sets task. Required for all Sold-to BUs in a chart of account., next: [E02]}
+      - {id: E01, name: GL accounts defined, type: endEvent, lane: FIN_APP_ADMIN, page: 51}
+      - {id: E02, name: Expense accrual distributions defined, type: endEvent, lane: FIN_APP_ADMIN, page: 51}
+  - id: FUS-SAS-03
+    name: Mapping Codes for Federal Financials
+    page: 52
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide provides a list of predefined mapping codes for Oracle U.S. Federal Financials; each code must be mapped to its natural account based on the provided descriptions."
+    steps:
+      - {id: S00, name: "Start: Mapping Codes for Federal Financials", type: startEvent, lane: FIN_APP_ADMIN, page: 52, next: [S01]}
+      - {id: S01, name: Select mapping code and assign natural account, type: userTask, lane: FIN_APP_ADMIN, page: 52, notes: "Map each of the predefined codes (USSGL through USSGL 57010) to its corresponding natural account as listed in the table on pages 52-54.", next: [E01]}
+      - {id: E01, name: Mapping codes defined, type: endEvent, lane: FIN_APP_ADMIN, page: 54}
+  - id: FUS-SAS-04
+    name: Predefined Setup for Subledger Accounting
+    page: 54
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section is a configuration reference of predefined accounting elements rather than a procedure; each major category (Accounting Methods, Journal Entry Rule Sets, Sources, Formulas, Accounting Attributes, Account Rules) is modeled as a branch from the 'Which element to configure?' gateway with its specific tables and definitions in the notes."
+    steps:
+      - {id: S01, name: Start predefined setup for subledger accounting, type: startEvent, lane: FIN_APP_ADMIN, page: 54, next: [S02]}
+      - {id: S02, name: "Which element to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 54, next: [{to: S03, label: Accounting Methods}, {to: S04, label: Journal Entry Rule Sets}, {to: S05, label: Sources}, {to: S06, label: Formulas}, {to: S07, label: Accounting Attributes}, {to: S08, label: Account Rules}]}
+      - {id: S03, name: Configure Accounting Methods, type: userTask, lane: FIN_APP_ADMIN, page: 55, notes: "Includes USSGL accounts (490200, 497100/498100, 497200/498200), and the rule that only one accounting method can be assigned to a ledger.", next: [E01]}
+      - {id: S04, name: Configure Journal Entry Rule Sets, type: userTask, lane: FIN_APP_ADMIN, page: 56, notes: "Includes predefined sets for Procurement (Requisitions, Purchase Orders), Payables (Invoices, Credit/Debit Memos, Prepayments), Receiving (Delivery to Expense), and Receivables (Budgetary Invoice, Adjustment, Debit/Credit Memo, Cash Receipt).", next: [E01]}
+      - {id: S05, name: Configure Sources, type: userTask, lane: FIN_APP_ADMIN, page: 57, notes: Includes Purchase Order Change Order sources and Receivables Transaction/Receipt/Adjustment sources with associated FED global attribute names., next: [E01]}
+      - {id: S06, name: Configure Formulas, type: userTask, lane: FIN_APP_ADMIN, page: 59, notes: "Includes a suite of formulas for Purchase Orders: Anticipated Recoveries (Entered/Ledger), Budget Amount, Commitment (Amount/Ledger), Unpaid Obligations (various forms including Prior Year and Offset).", next: [E01]}
+      - {id: S07, name: Configure Accounting Attributes, type: userTask, lane: FIN_APP_ADMIN, page: 62, notes: "Includes attributes for Purchase Orders: Entered Amount, Budget Amount, and the mapping of sources to PO/CO.", next: [E01]}
+      - {id: S08, name: Configure Account Rules, type: userTask, lane: FIN_APP_ADMIN, page: 70, notes: "Includes rules for U.S. Federal Financials (Commitment Prior Year, various USSGL accounts) and Receivables (42X100 series).", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 70}
+  - id: FUS-SAS-05
+    name: Accounting Event Details
+    page: 71
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section contains three distinct configuration areas: Purchase Order Year-End Accounting (Finally Close/Reopen), Treasury Accomplishment accounting rules, and the setup for PO Change Orders including a required profile option. The process is modeled with three parallel branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 71, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 71, next: [{to: S03, label: PO Year-End Accounting}, {to: S04, label: Treasury Accomplishment}, {to: S05, label: PO Change Order Setup}]}
+      - {id: S03, name: Configure Finally Close and Reopen rules, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: "Set Debit/Credit accounts for both events. Use 480100/487100 or 488100 based on prior year adjustment; use 461000 or 465000 for allotments.", next: [E03]}
+      - {id: S04, name: Configure Treasury Accomplishment rules, type: userTask, lane: FIN_APP_ADMIN, page: 73, notes: "Set Debit/Credit for the 12 defined lines including Void, Exp Appropriations (570010), Paid Expenditures (490200), and others.", next: [E04]}
+      - {id: S05, name: Define Use CO Budget profile option, type: userTask, lane: FIN_APP_ADMIN, page: 76, notes: "Setup and Maintenance > Manage Profile Options. Application: Purchasing. Name: Use CO Budget Date. Verify SQL validation.", next: [S06]}
+      - {id: S06, name: Enable Use CO Budget site value, type: userTask, lane: FIN_APP_ADMIN, page: 76, notes: "Manage Administrator Profile values > Profile Options. Set Site profile value to Yes.", next: [E05]}
+      - {id: E03, name: PO Year-End Accounting complete, type: endEvent, lane: FIN_APP_ADMIN, page: 72}
+      - {id: E04, name: Treasury Accomplishment rules complete, type: endEvent, lane: FIN_APP_ADMIN, page: 75}
+      - {id: E05, name: PO Change Order setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 81}
+- id: FUS-FAD
+  name: FBWT Account Definitions Setup
+  chapter: 6
+  page: 85
+  processes:
+  - id: FUS-FAD-01
+    name: Overview of FBWT Account Definitions for CTA Reporting
+    page: 85
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+  - id: FUS-FAD-02
+    name: Prerequisite Setup for FBWT Account Definitions
+    page: 85
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists several attributes (Federal Group, Account, Description, BETC Type, Agency Location Code, ALC Name) and a specific requirement for cash accounts: when setting the value set values for the account, Account Type must be Asset and Financial Category must be Cash."
+    steps:
+      - {id: S00, name: "Start: Prerequisite Setup for FBWT Account Definitions", type: startEvent, lane: FIN_APP_ADMIN, page: 86, next: [S01]}
+      - {id: S01, name: Define federal groups, type: userTask, lane: FIN_APP_ADMIN, page: 86, next: [E01]}
+      - {id: E01, name: Federal groups defined, type: endEvent, lane: FIN_APP_ADMIN, page: 86}
+  - id: FUS-FAD-03
+    name: Add an FBWT Account Definition
+    page: 86
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    steps:
+      - {id: S00, name: "Start: Add an FBWT Account Definition", type: startEvent, lane: FIN_APP_ADMIN, page: 86, next: [S01]}
+      - {id: S01, name: Navigate to Manage CTA FBWT Account Definitions task, type: userTask, lane: FIN_APP_ADMIN, page: 86, next: [S02]}
+      - {id: S02, name: Click Add Account Definition, type: userTask, lane: FIN_APP_ADMIN, page: 86, next: [S03]}
+      - {id: S03, name: Complete account definition fields, type: userTask, lane: FIN_APP_ADMIN, page: 86, notes: "Fields to set: Federal Group (from available groups with frozen budget levels), Account (must be unique for the federal group; from Natural Account Value Set), and optional fields BETC Type and Agency Location Code.", next: [S04]}
+      - {id: S04, name: Click Save, type: userTask, lane: FIN_APP_ADMIN, page: 86, next: [E01]}
+      - {id: E01, name: Account definition saved, type: endEvent, lane: FIN_APP_ADMIN, page: 86}
+- id: FUS-PPS
+  name: Prompt Payment Setup
+  chapter: 7
+  page: 87
+  processes:
+  - id: FUS-PPS-01
+    name: Overview of Prompt Payment
+    page: 87
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+  - id: FUS-PPS-02
+    name: Prerequisite Setups for Prompt Payment Processes
+    page: 87
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists four setup tasks that must be completed before finishing the prompt payment process setup."
+    steps:
+      - {id: S01, name: Start prerequisite setups for Prompt Payment processes, type: startEvent, lane: FIN_APP_ADMIN, page: 87, next: [S02]}
+      - {id: S02, name: "Which setup task to perform?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 87, next: [{to: S03, label: Define CVFR}, {to: S04, label: Define payment terms with Prompt Payment attributes}, {to: S05, label: Define U.S. Federal Financials lookups}, {to: S06, label: Define a transaction calendar}]}
+      - {id: S03, name: "Define the Treasury Current Value of Funds Rate (CVFR)", type: userTask, lane: FIN_APP_ADMIN, page: 87, notes: Performed on the Manage Interest Rates page., next: [E01]}
+      - {id: S04, name: Define payment terms with correct Prompt Payment attributes, type: userTask, lane: FIN_APP_ADMIN, page: 87, notes: Performed on the Payment Terms page., next: [E01]}
+      - {id: S05, name: Define U.S. Federal Financials lookups, type: userTask, lane: FIN_APP_ADMIN, page: 87, next: [E01]}
+      - {id: S06, name: Define a transaction calendar, type: userTask, lane: FIN_APP_ADMIN, page: 87, next: [E01]}
+      - {id: E01, name: Setup task complete, type: endEvent, lane: FIN_APP_ADMIN, page: 87}
+  - id: FUS-PPS-03
+    name: Define Interest Rates
+    page: 87
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists three other setup tasks (Define payment terms, Define U.S. Federal Financials lookups, and Define a transaction calendar) that are not part of this specific interest rate definition process."
+    steps:
+      - {id: S00, name: "Start: Define Interest Rates", type: startEvent, lane: FIN_APP_ADMIN, page: 87, next: [S01]}
+      - {id: S01, name: Navigate to Manage Interest Rates, type: userTask, lane: FIN_APP_ADMIN, page: 87, next: [S02]}
+      - {id: S02, name: Add new interest rate row, type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [S03]}
+      - {id: S03, name: "Enter start date, end date, and interest rate", type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [S04]}
+      - {id: S04, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [E01]}
+      - {id: E01, name: Interest rate defined for Treasury invoices, type: endEvent, lane: FIN_APP_ADMIN, page: 88}
+  - id: FUS-PPS-04
+    name: Define Payment Terms
+    page: 88
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state which specific payment term attributes to select; all five are listed in a reference table and modeled as one configuration step."
+    steps:
+      - {id: S00, name: "Start: Define Payment Terms", type: startEvent, lane: FIN_APP_ADMIN, page: 88, next: [S01]}
+      - {id: S01, name: Open Manage Interest Rates task, type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [S02]}
+      - {id: S02, name: Add a new interest rate row, type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [S03]}
+      - {id: S03, name: "Enter start date, end date, and interest rate for Treasury invoices", type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [S04]}
+      - {id: S04, name: Configure payment term attributes, type: userTask, lane: FIN_APP_ADMIN, page: 88, notes: "Attributes include: Enable Prompt Payment, Constructive Receipt Days, Invoice Return Days, Interest Basis Days, and Create Interest Invoice", next: [S05]}
+      - {id: S05, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [E01]}
+      - {id: E01, name: Interest rates defined, type: endEvent, lane: FIN_APP_ADMIN, page: 88}
+  - id: FUS-PPS-05
+    name: Define Federal Financial Lookups
+    page: 88
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide does not state which specific meanings should be entered in step S03; only that they must match what was defined in the previous step."
+    steps:
+      - {id: S00, name: "Start: Define Federal Financial Lookups", type: startEvent, lane: FIN_APP_ADMIN, page: 88, next: [S01]}
+      - {id: S01, name: Navigate to Manage Federal Lookups, type: userTask, lane: FIN_APP_ADMIN, page: 88, next: [S02]}
+      - {id: S02, name: Search for U.S. Federal Financials module, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S03]}
+      - {id: S03, name: Add lookup values for Discount Lost and Interest Reason, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: "Includes ORA_FV_DISC_LOST_REASON_CODES (ALPHA format) and ORA_FV_INTEREST_REASON_CODE (ALPHA format).", next: [S04]}
+      - {id: S04, name: Save and close the lookup definitions, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S05]}
+      - {id: S05, name: Navigate to Manage Standard Lookups, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S06]}
+      - {id: S06, name: Search for GL_PROMPT_PAYMENT lookup type, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S07]}
+      - {id: S07, name: Update GL_PROMPT_PAYMENT lookup meanings, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: Align PROMPT_PAYMENT_DISCOUNT_REASON and PROMPT_PAYMENT_INTEREST_REASON with the values defined in step S03., next: [E01]}
+      - {id: E01, name: Lookups defined successfully, type: endEvent, lane: FIN_APP_ADMIN, page: 89}
+  - id: FUS-PPS-06
+    name: Define Transaction Calendar
+    page: 89
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state which specific calendar name to use as the meaning for PROMPT_PAYMENT_CALENDAR; it only requires that a transaction calendar including all public holidays is created first."
+    steps:
+      - {id: S00, name: "Start: Define Transaction Calendar", type: startEvent, lane: FIN_APP_ADMIN, page: 89, next: [S01]}
+      - {id: S01, name: Select U.S. Federal Financials and search, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S02]}
+      - {id: S02, name: Add U.S. Federal Financials lookup values, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: "Add ORA_FV_DISC_LOST_REASON_CODES (ALPHA format) and ORA_FV_INTEREST_REASON_CODE (ALPHA format)", next: [S03]}
+      - {id: S03, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S04]}
+      - {id: S04, name: Update GL_PROMPT_PAYMENT lookup codes, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: "In Manage Standard Lookups for GL_PROMPT_PAYMENT: set PROMPT_PAYMENT_DISCOUNT_REASON meaning to the value from ORA_FV_DISC_LOST_REASON_CODES and PROMPT_PAYMENT_INTEREST_REASON meaning to the value from ORA_FV_INTEREST_REASON_CODE", next: [S05]}
+      - {id: S05, name: Save or save and close, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S06]}
+      - {id: S06, name: Create transaction calendar with public holidays as nonworking days, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S07]}
+      - {id: S07, name: Create GL_PROMPT_PAYMENT lookup type and add PROMPT_PAYMENT_CALENDAR code, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S08]}
+      - {id: S08, name: Set transaction calendar name as the meaning for PROMPT_PAYMENT_CALENDAR, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [E01]}
+      - {id: E01, name: Transaction calendar defined for Prompt Payment processes, type: endEvent, lane: FIN_APP_ADMIN, page: 89}
+- id: FUS-PAP
+  name: Payment Processing Setup
+  chapter: 8
+  page: 91
+  processes:
+  - id: FUS-PAP-01
+    name: Prerequisite Setup for Payment Processing
+    page: 91
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists six setup tasks that must be completed before setting up payment processing requests; these are grouped into one configuration step with details in the notes."
+    steps:
+      - {id: S00, name: "Start: Prerequisite Setup for Payment Processing", type: startEvent, lane: FIN_APP_ADMIN, page: 91, next: [S01]}
+      - {id: S01, name: Complete prerequisite setup tasks, type: userTask, lane: FIN_APP_ADMIN, page: 91, notes: "Tasks include: complete all prompt payment setup; map agency TAS to appropriate BETC on Manage Treasury Account Symbol page; define Agency Location Codes on Manage Agency Location Code page; define required payment process request templates and ensure payment document is provided at submission; verify supplier bank accounts are defined as checking or saving; include a payment justification for all federal payments.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 91}
+  - id: FUS-PAP-02
+    name: How You Use SPS and PAM Formats
+    page: 91
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists several prerequisite setup tasks (prompt payment, TAS mapping, Location Codes, templates, bank account verification, and justification) that must be completed before the SPS/PAM configuration steps. The 'How You Map Payment Types' section is excluded as it belongs to a different process."
+    steps:
+      - {id: S01, name: Start setup for payment formats, type: startEvent, lane: FIN_APP_ADMIN, page: 91, next: [S02]}
+      - {id: S02, name: "Which payment format to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 91, next: [{to: S03, label: SPS}, {to: S04, label: PAM}]}
+      - {id: S03, name: Map SPS pay groups to payment types, type: userTask, lane: FIN_APP_ADMIN, page: 91, notes: Use the Manage Payment Type Mapping page. Map pay groups to appropriate check and electronic types., next: [S05]}
+      - {id: S04, name: Map PAM pay groups to payment types, type: userTask, lane: FIN_APP_ADMIN, page: 92, notes: Use the Manage Payment Type Mapping page. Map pay groups to appropriate check and electronic types., next: [S05]}
+      - {id: S05, name: Verify internal bank branch RFC, type: userTask, lane: FIN_APP_ADMIN, page: 91, notes: "Ensure that internal bank branches are defined with a Regional Finance Center (RFC).", next: [S06]}
+      - {id: S06, name: Define internal bank accounts and payment formats, type: userTask, lane: FIN_APP_ADMIN, page: 91, notes: "Use the Manage Bank Accounts page. Ensure ALCs and Payables Documents are defined with the relevant format(s). For SPS: U.S. Federal SPS ACH, Check, or Same Day Payment. For PAM: U.S. Federal PAM ACH or Check.", next: [E01]}
+      - {id: E01, name: Payment format setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 93}
+  - id: FUS-PAP-03
+    name: How You Map Payment Types
+    page: 93
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    steps:
+      - {id: S00, name: "Start: How You Map Payment Types", type: startEvent, lane: FIN_APP_ADMIN, page: 94, next: [S01]}
+      - {id: S01, name: Navigate to Manage Payment Type Mapping task, type: userTask, lane: FIN_APP_ADMIN, page: 94, next: [S02]}
+      - {id: S02, name: Add new mapping record, type: userTask, lane: FIN_APP_ADMIN, page: 94, next: [S03]}
+      - {id: S03, name: Select payment format, type: userTask, lane: FIN_APP_ADMIN, page: 94, next: [S04]}
+      - {id: S04, name: Select pay group, type: userTask, lane: FIN_APP_ADMIN, page: 94, next: [S05]}
+      - {id: S05, name: Select payment type code, type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: Payment type codes are specific for SPS and PAM formats., next: [S06]}
+      - {id: S06, name: Select check and electronic types, type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: "Valid check types: Check with Stub, Check without Stub. Valid electronic types for SPS: CCD, PPD; for PAM: CCD, PPD, IAT, CTX.", next: [S07]}
+      - {id: S07, name: Activate Wire switch if applicable, type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: Enable only when payment format is SPS and no electronic type is mapped., next: [S08]}
+      - {id: S08, name: Save and close mapping, type: userTask, lane: FIN_APP_ADMIN, page: 94, next: [E01]}
+      - {id: E01, name: Payment type mapping complete, type: endEvent, lane: FIN_APP_ADMIN, page: 94}
+- id: FUS-SAM
+  name: System for Award Management Setup
+  chapter: 9
+  page: 95
+  processes:
+  - id: FUS-SAM-01
+    name: About System for Award Management Setup
+    page: 95
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+  - id: FUS-SAM-02
+    name: Opt In to Create Supplier Sites with Longer Names Feature
+    page: 95
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state which user role is required to perform these actions; an implementation consultant is mentioned in the overview."
+    steps:
+      - {id: S00, name: "Start: Opt In to Create Supplier Sites with Longer Names Feature", type: startEvent, lane: APP_IMPL, page: 95, next: [S01]}
+      - {id: S01, name: Open Offerings work area and select Procurement offering, type: userTask, lane: APP_IMPL, page: 95, next: [S02]}
+      - {id: S02, name: View Features, type: userTask, lane: APP_IMPL, page: 95, next: [S03]}
+      - {id: S03, name: Edit Suppliers features, type: userTask, lane: APP_IMPL, page: 95, notes: Click the pencil icon in the Features column for Suppliers, next: [S04]}
+      - {id: S04, name: Enable Create Supplier Sites with Longer Names feature, type: userTask, lane: APP_IMPL, page: 95, notes: "Click the pencil icon next to the feature; this allows names up to 240 characters which accommodates SAM sites (16 chars)", next: [S05]}
+      - {id: S05, name: Save changes, type: userTask, lane: APP_IMPL, page: 95, notes: Click Done, next: [E01]}
+      - {id: E01, name: "Feature enabled: to FUS-SAM-03 Approve Internal Changes on Supplier Profile Feature", type: endEvent, lane: APP_IMPL, page: 95}
+  - id: FUS-SAM-03
+    name: Opt In to Approve Internal Changes on Supplier Profile Feature
+    page: 95
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists five setup tasks; this process models only the 'Opt In to Approve Internal Changes on Supplier Profile' feature and its associated approval rules as described in the guide."
+    steps:
+      - {id: S00, name: "Start: Opt In to Approve Internal Changes on Supplier Profile Feature", type: startEvent, lane: APP_IMPL, page: 95, next: [S01]}
+      - {id: S01, name: Open Procurement offering, type: userTask, lane: APP_IMPL, page: 95, next: [S02]}
+      - {id: S02, name: View Features, type: userTask, lane: APP_IMPL, page: 95, next: [S03]}
+      - {id: S03, name: Edit Supplier features, type: userTask, lane: APP_IMPL, page: 95, notes: Click the pencil icon in the Features column for Suppliers., next: [S04]}
+      - {id: S04, name: Enable Approve Internal Changes on Supplier Profile feature, type: userTask, lane: APP_IMPL, page: 96, next: [S05]}
+      - {id: S05, name: Select required checkboxes, type: userTask, lane: APP_IMPL, page: 96, notes: "Check Addresses; Bank accounts; Organization details and income tax.", next: [S06]}
+      - {id: S06, name: Save and Close, type: userTask, lane: APP_IMPL, page: 96, next: [S07]}
+      - {id: S07, name: "Which approval rule to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 96, next: [{to: S08, label: "Rule 1 (Autoreject SAM)"}, {to: S09, label: "Rule 2 (Autoapprove non-SAM)"}]}
+      - {id: S08, name: "Configure Rule 1: Autoreject SAM changes", type: userTask, lane: APP_IMPL, page: 96, notes: "Set condition to Regional Information Equals FVxUSPOZSuppliers AND Change Request Organization detail Global Attribute 3 Equals Y; Action: Autoreject.", next: [E01]}
+      - {id: S09, name: "Configure Rule 2: Autoapprove non-SAM changes", type: userTask, lane: APP_IMPL, page: 96, notes: "Set condition to Regional Information Equals FVxUSPOZSuppliers AND Change Request Organization detail Global Attribute 3 Does not equal Y; Action: Autoapprove.", next: [E01]}
+      - {id: E01, name: Approval rules configured for SAM supplier profile changes, type: endEvent, lane: APP_IMPL, page: 96}
+  - id: FUS-SAM-04
+    name: Overview of SAM Supplier Profile Change Approval Configuration
+    page: 96
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+  - id: FUS-SAM-05
+    name: Configure SAM Supplier Profile Change Approvals
+    page: 97
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide describes three distinct rules to be created via 'Create Rule' (steps 3–13). The first rule is a single condition with an automatic rejection; the second and third are multi-condition/single-condition rules that route for approval. Each of these configuration paths is modeled as a branch from the 'Which rule?' gateway."
+    steps:
+      - {id: S00, name: "Start: Configure SAM Supplier Profile Change Approvals", type: startEvent, lane: FIN_APP_ADMIN, page: 97, next: [S01]}
+      - {id: S01, name: Navigate to Manage Internal Supplier Profile Change Approvals, type: userTask, lane: FIN_APP_ADMIN, page: 97, next: [S02]}
+      - {id: S02, name: Create the three approval rules, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 97, next: [{to: S03, label: "Rule 1 (Auto-reject)"}, {to: S04, label: "Rule 2 (Two conditions)"}, {to: S05, label: "Rule 3 (Single condition)"}]}
+      - {id: S03, name: "Configure Rule 1: Auto-reject when not FVxUSPOZSuppliers", type: userTask, lane: FIN_APP_ADMIN, page: 97, notes: "Rule name e.g. SAM Approval Rule 1; Priority Medium; Condition: Regional Information != FVxUSPOZSuppliers; Action: Automatic set to Rejected", next: [S06]}
+      - {id: S04, name: "Configure Rule 2: Two conditions for approval", type: userTask, lane: FIN_APP_ADMIN, page: 98, notes: "Rule name e.g. SAM Approval Rule 1; Priority Medium; Condition 1: Regional Information != FVxUSPOZSuppliers; Condition 2: Change Request Organization Detail Global not equal Y; Action: Automatic set to Approved", next: [S06]}
+      - {id: S05, name: "Configure Rule 3: Single condition for approval", type: userTask, lane: FIN_APP_ADMIN, page: 99, notes: "Rule name e.g. SAM Approval Rule 1; Priority Medium; Condition: Regional Information Change Request Organization Detail != FVxUSPOZSuppliers; Action: Automatic set to Approved", next: [S06]}
+      - {id: S06, name: Save and deploy rules, type: userTask, lane: FIN_APP_ADMIN, page: 99, next: [S07]}
+      - {id: S07, name: Handle deployment warning and confirm, type: userTask, lane: FIN_APP_ADMIN, page: 99, notes: "If a warning appears click Yes; then click OK in the confirmation dialog box", next: [S08]}
+      - {id: S08, name: Enable rules and complete task, type: userTask, lane: FIN_APP_ADMIN, page: 100, notes: "If the rules are disabled click Enable; then click Done", next: [E01]}
+      - {id: E01, name: Rules deployed and task complete, type: endEvent, lane: FIN_APP_ADMIN, page: 100}
+- id: FUS-CTS
+  name: CTA Setup
+  chapter: 10
+  page: 101
+  processes:
+  - id: FUS-CTS-01
+    name: Before Users Can Run CTA Payables Reclassifications Report
+    page: 101
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists four prerequisite setup tasks: create a custom role with BI Administrator membership; create an Accounts Payable Manager based custom role and assign to users; ensure data access for the AP manager-based role; and configure/enable the Fund segment for OTBI. The process modeled below follows the detailed steps under 'Assign BI Administrator Role to User' on page 101."
+    steps:
+      - {id: S00, name: "Start: Before Users Can Run CTA Payables Reclassifications Report", type: startEvent, lane: SECURITY_ADMIN, page: 101, next: [S01]}
+      - {id: S01, name: Open Security Console and create role, type: userTask, lane: SECURITY_ADMIN, page: 101, next: [S02]}
+      - {id: S02, name: Complete Basic Information fields, type: userTask, lane: SECURITY_ADMIN, page: 101, notes: "Set Role Name, Role Code, and Category to Financials – Job Roles", next: [S03]}
+      - {id: S03, name: Add BI Administrator role membership, type: userTask, lane: SECURITY_ADMIN, page: 101, notes: Navigate to Role Hierarchy page and add the BI Administrator role, next: [S04]}
+      - {id: S04, name: Search for user in Users tab, type: userTask, lane: SECURITY_ADMIN, page: 101, next: [S05]}
+      - {id: S05, name: Edit user and add membership, type: userTask, lane: SECURITY_ADMIN, page: 101, notes: "Access user details via link, click Edit, then Add Membership for the newly created role", next: [E01]}
+      - {id: E01, name: Role assigned to user, type: endEvent, lane: SECURITY_ADMIN, page: 101}
+  - id: FUS-CTS-02
+    name: Assign BI Administrator Role to User
+    page: 101
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide requires the administrator to hold the IT Security Manager role for these tasks."
+    steps:
+      - {id: S00, name: "Start: Assign BI Administrator Role to User", type: startEvent, lane: SECURITY_ADMIN, page: 101, next: [S01]}
+      - {id: S01, name: Open Security Console and create new role, type: userTask, lane: SECURITY_ADMIN, page: 101, next: [S02]}
+      - {id: S02, name: Complete Basic Information for the new role, type: userTask, lane: SECURITY_ADMIN, page: 101, notes: "Set Role Name, Role Code, and Category to Financials – Job Roles.", next: [S03]}
+      - {id: S03, name: Add BI Administrator role membership, type: userTask, lane: SECURITY_ADMIN, page: 101, notes: Navigate to Role Hierarchy and add the BI Administrator role., next: [S04]}
+      - {id: S04, name: Save the new custom role, type: userTask, lane: SECURITY_ADMIN, page: 101, next: [S05]}
+      - {id: S05, name: Find the target user in the Users tab, type: userTask, lane: SECURITY_ADMIN, page: 102, next: [S06]}
+      - {id: S06, name: Edit user and add the new custom role membership, type: userTask, lane: SECURITY_ADMIN, page: 102, notes: Search for the newly created role and click Add Membership., next: [E01]}
+      - {id: E01, name: BI Administrator role assigned to user, type: endEvent, lane: SECURITY_ADMIN, page: 102}
+  - id: FUS-CTS-03
+    name: Assign Accounts Payable Manager Role to User
+    page: 102
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    steps:
+      - {id: S00, name: "Start: Assign Accounts Payable Manager Role to User", type: startEvent, lane: SECURITY_ADMIN, page: 102, next: [S01]}
+      - {id: S01, name: Open Security Console and create role, type: userTask, lane: SECURITY_ADMIN, page: 102, next: [S02]}
+      - {id: S02, name: Complete Basic Information fields, type: userTask, lane: SECURITY_ADMIN, page: 102, notes: "Set Role Name, Role Code, and select Financials – Job Roles for Role Category", next: [S03]}
+      - {id: S03, name: Add Accounts Payable Manager to hierarchy, type: userTask, lane: SECURITY_ADMIN, page: 102, notes: "Navigate to Role Hierarchy page; add and select the Accounts Payable Manager role as membership", next: [S04]}
+      - {id: S04, name: Search for target user on Users tab, type: userTask, lane: SECURITY_ADMIN, page: 102, next: [S05]}
+      - {id: S05, name: Edit user and add new role membership, type: userTask, lane: SECURITY_ADMIN, page: 102, notes: "Click the user link; select Edit; search for the newly created role and click Add Membership", next: [E01]}
+      - {id: E01, name: Role assigned to user, type: endEvent, lane: SECURITY_ADMIN, page: 102}
+  - id: FUS-CTS-04
+    name: Set Up Data Access to Business Units
+    page: 102
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The process is split into two distinct configuration tasks: creating a custom role based on Accounts Payable Manager, and configuring data access via Manage Reference Data Set Data Access for Users."
+    steps:
+      - {id: S00, name: "Start: Set Up Data Access to Business Units", type: startEvent, lane: FIN_APP_ADMIN, page: 102, next: [S01]}
+      - {id: S01, name: Create custom AP Manager role, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: "Open Security Console; set Role Name, Code, and Category to Financials – Job Roles; add Accounts Payable Manager Role to the hierarchy.", next: [S02]}
+      - {id: S02, name: Assign custom role to user, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: Navigate to the Users tab and add the newly created role to the target user., next: [S03]}
+      - {id: S03, name: Open Manage Reference Data Set Data Access for Users, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: Search in Functional Setup Manager under the Enterprise Profile functional area., next: [S04]}
+      - {id: S04, name: Verify existing business unit access, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: Select Users with Data Access and search by user or role to see current BU permissions., next: [S05]}
+      - {id: S05, name: Grant missing business unit access, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: "If the user lacks access to the required BU, use the Users without Data Access option instead.", next: [E01]}
+      - {id: E01, name: Data access configured, type: endEvent, lane: FIN_APP_ADMIN, page: 102}
+- id: FUS-YEC
+  name: Year-End Close Setup
+  chapter: 11
+  page: 103
+  processes:
+  - id: FUS-YEC-01
+    name: About U.S. Federal Financials Year-End Close
+    page: 103
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+  - id: FUS-YEC-02
+    name: Required Privileges and Duties for Year-End Close
+    page: 103
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide recommends creating custom roles instead of assigning predefined ones; each branch below reflects a different role/task combination from the table on pages 104–105."
+    steps:
+      - {id: S01, name: Determine which year-end close task to configure, type: startEvent, lane: FIN_APP_ADMIN, page: 103, next: [{to: S02, label: Run year-end close reports}, {to: S03, label: Manage journals}, {to: S04, label: Cancel requisition lines in spreadsheets}, {to: S05, label: Manage journal categories}, {to: S06, label: Manage reports and analytics}, {to: S07, label: Manage setup and maintenance tasks}, {to: S08, label: Manage accounting periods}]}
+      - {id: S02, name: Assign required privileges to the manager role, type: userTask, lane: FIN_APP_ADMIN, page: 104, notes: "Privileges: ORA_FV_FEDERAL_YEAR_END_CLOSE_MANAGER_JOB; FUN_ACCESS_FIN_REPORTING_CENTER; FBI_GENERAL_LEDGER_TRANSACTION_ANALYSIS_DUTY; FBI_TRANSACTION_ANALYSIS_GENERIC_DUTY", next: [E01]}
+      - {id: S03, name: Assign journal management privileges to the analyst role, type: userTask, lane: FIN_APP_ADMIN, page: 104, notes: "Privileges: ORA_GL_FINANCIAL_ANALYST_JOB; GL_DEFINE_SELF_MANAGED_GENERAL_LEDGER_ALLOCATION_FORMULA_PRIV; GL_GENERATE_GENERAL_LEDGER_ALLOCATION_FORMULA_PRIV; GL_ADMINISTER_GENERAL_LEDGER_ALLOCATION_FORMULA_PRIV; GL_MIGRATE_ALLOCATIONS_AND_PERIODIC_ENTRIES_FORMULAS_PRIV; GL_SET_UP_GENERAL_LEDGER_ALLOCATION_FORMULA_PRIV", next: [E02]}
+      - {id: S04, name: Assign requisition cancellation privilege to the procurement role, type: userTask, lane: FIN_APP_ADMIN, page: 104, notes: "Privilege: POR_CANCEL_REQUISITION_LINE_IN_SPREADSHEET_PRIV", next: [E03]}
+      - {id: S05, name: Assign journal category management privilege to the custom role, type: userTask, lane: FIN_APP_ADMIN, page: 104, notes: "Privilege: GL_MANAGE_JOURNAL_CATEGORIES_PRIV", next: [E04]}
+      - {id: S06, name: Assign reporting and analytics privileges to the custom role, type: userTask, lane: FIN_APP_ADMIN, page: 105, notes: "Privileges: ATK_MANAGE_REPORTS_AND_ANALYTICS_PRIV; ATK_CUSTOMIZE_REPORTING_PANE_PRIV", next: [E05]}
+      - {id: S07, name: Assign setup and maintenance privileges to the custom role, type: userTask, lane: FIN_APP_ADMIN, page: 105, notes: "Privileges: ASM_SETUP_AND_MAINTENANCE_PRIV; ASM_EXECUTE_TASKS_PRIV; ASM_REVIEW_APPLICATIONS_OFFERINGS_PRIV", next: [E06]}
+      - {id: S08, name: Assign period management duty to the manager role, type: userTask, lane: FIN_APP_ADMIN, page: 105, notes: "Duty: ORA_GL_PERIOD_CLOSE_MANAGEMENT_DUTY", next: [E07]}
+      - {id: E01, name: End - Run year-end close reports, type: endEvent, lane: FIN_APP_ADMIN, page: 104}
+      - {id: E02, name: End - Manage journals, type: endEvent, lane: FIN_APP_ADMIN, page: 104}
+      - {id: E03, name: End - Cancel requisition lines in spreadsheets, type: endEvent, lane: FIN_APP_ADMIN, page: 104}
+      - {id: E04, name: End - Manage journal categories, type: endEvent, lane: FIN_APP_ADMIN, page: 104}
+      - {id: E05, name: End - Manage reports and analytics, type: endEvent, lane: FIN_APP_ADMIN, page: 105}
+      - {id: E06, name: End - Manage setup and maintenance tasks, type: endEvent, lane: FIN_APP_ADMIN, page: 105}
+      - {id: E07, name: End - Manage accounting periods, type: endEvent, lane: FIN_APP_ADMIN, page: 105}
+  - id: FUS-YEC-03
+    name: Required Data Security and Data Access for Year-End Close
+    page: 105
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state which specific user role should receive these assignments; a system administrator or security officer would typically perform this step."
+    steps:
+      - {id: S00, name: "Start: Required Data Security and Data Access for Year-End Close", type: startEvent, lane: FIN_APP_ADMIN, page: 105, next: [S01]}
+      - {id: S01, name: Identify the required data access sets for your ledger, type: userTask, lane: FIN_APP_ADMIN, page: 105, next: [S02]}
+      - {id: S02, name: Set up the data security policy with required privileges and conditions, type: userTask, lane: FIN_APP_ADMIN, page: 105, notes: "The policy must include: View Accounting Period Status (GL_ACCESS_SETS), View Journal, View Ledger, Read, Manage Ledger, Inquire and Analyze Oracle Fusion General Ledger Account Balance, Manage Access Sets (Data), and Manage Accounting Period Status.", next: [S03]}
+      - {id: S03, name: "Assign the data security policy to the user's role", type: userTask, lane: FIN_APP_ADMIN, page: 105, next: [S04]}
+      - {id: S04, name: "Assign the GL data access set to the user's role", type: userTask, lane: FIN_APP_ADMIN, page: 105, notes: The user must be authorized for the general ledger data access set on table GL_ACCESS_SETS., next: [E01]}
+      - {id: E01, name: Data security and access configured for year-end close, type: endEvent, lane: FIN_APP_ADMIN, page: 105}
+  - id: FUS-YEC-04
+    name: Prerequisite Setup for Year-End Closing Rules
+    page: 106
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists two setup tasks; one is a configuration step (Fund segment) and the other is a creation task with three frequency options under 'Other'. The third option, Preclosing adjustment period, is noted as optional."
+    steps:
+      - {id: S01, name: Start prerequisite setup, type: startEvent, lane: FIN_APP_ADMIN, page: 106, next: [S02]}
+      - {id: S02, name: Configure and enable Fund segment for OTBI, type: userTask, lane: FIN_APP_ADMIN, page: 106, next: [S03]}
+      - {id: S03, name: Select adjustment period frequency, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 106, next: [{to: S04, label: Beginning of the year}, {to: S05, label: "Preclosing (optional)"}, {to: S06, label: "Closing (required)"}]}
+      - {id: S04, name: Create Beginning of the year adjustment period, type: userTask, lane: FIN_APP_ADMIN, page: 106, next: [S07]}
+      - {id: S05, name: Create Preclosing adjustment period, type: userTask, lane: FIN_APP_ADMIN, page: 106, next: [S07]}
+      - {id: S06, name: Create Closing adjustment period, type: userTask, lane: FIN_APP_ADMIN, page: 106, next: [S07]}
+      - {id: S07, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 106}
+  - id: FUS-YEC-05
+    name: Year-End Closing Rules
+    page: 106
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide lists several prerequisite setup tasks (create accounting adjustment periods, enable Fund segment for OTBI) and a table of commonly used USSGL accounts as examples; these are not modeled as steps but the required configuration paths in the later sections are."
+    steps:
+      - {id: S00, name: "Start: Year-End Closing Rules", type: startEvent, lane: FIN_APP_ADMIN, page: 108, next: [S01]}
+      - {id: S01, name: Verify ledger setup, type: userTask, lane: FIN_APP_ADMIN, page: 108, notes: Go to Manage Account Combinations in the Financial Reporting Structures functional area and verify account combinations for your chart of accounts., next: [S02]}
+      - {id: S02, name: Submit accounting configuration, type: userTask, lane: FIN_APP_ADMIN, page: 108, notes: "Navigate to Review and Submit Accounting Configuration in the General Ledger functional area; select your ledger (e.g., USFed1 US) and submit.", next: [S03]}
+      - {id: S03, name: Verify configuration completion, type: serviceTask, lane: SYS_FIN, page: 108, app_service: Create Accounting Configuration, notes: Check Scheduled Processes to ensure the Create Accounting Configuration process and its subprocesses completed successfully., next: [S04]}
+      - {id: S04, name: Create balances cube, type: serviceTask, lane: SYS_FIN, page: 108, app_service: Generate Balance Cubes, notes: Restart browser after S03 to see the newly generated balance cubes in Calculation Manager., next: [S05]}
+      - {id: S05, name: Create allocation rules, type: userTask, lane: FIN_APP_ADMIN, page: 109, notes: "Use the Create Allocation Rules task in Calculation Manager. For each rule: set a Point of View (POV) with required dimensions (AccountingPeriod as runtime prompt, Ledger, Fund, etc.) and two Formulas — one to copy balance from source to target, another to zero out the source.", next: [S06]}
+      - {id: S06, name: Validate and deploy rules, type: userTask, lane: FIN_APP_ADMIN, page: 112, notes: "For each rule created in S05: Validate (and Save if needed), then Deploy so the rule is available for generation in Oracle General Ledger.", next: [S07]}
+      - {id: S07, name: Create allocation rule sets, type: userTask, lane: FIN_APP_ADMIN, page: 113, notes: "In Calculation Manager, create a new Rule Set (e.g., Closing Rules) and drag/drop the rules created in S05 into it.", next: [E01]}
+      - {id: E01, name: Rule sets ready for generation, type: endEvent, lane: SYS_FIN, page: 114}
+- id: FUS-GTP
+  name: GTAS Processing
+  chapter: 12
+  page: 115
+  processes:
+  - id: FUS-GTP-01
+    name: Required Security
+    page: 115
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The guide does not state which specific user is being provisioned; a custom role must be created and assigned to that user."
+    steps:
+      - {id: S00, name: "Start: Required Security", type: startEvent, lane: FIN_APP_ADMIN, page: 115, next: [S01]}
+      - {id: S01, name: Create a custom role with the Manage GTAS Process privilege, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: The ORA_FV_MANAGE_GTAS_PROCESS privilege is not assigned to any predefined job role and must be added to a custom role., next: [S02]}
+      - {id: S02, name: Assign the custom role to the user, type: userTask, lane: FIN_APP_ADMIN, page: 115, next: [E01]}
+      - {id: E01, name: User granted privilege to run GTAS federal file creation processes, type: endEvent, lane: FIN_APP_ADMIN, page: 115}
+  - id: FUS-GTP-02
+    name: How GTAS Accumulation Data Is Processed
+    page: 115
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+  - id: FUS-GTP-03
+    name: GTAS Accumulation Data Selection Criteria
+    page: 115
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section describes a configuration flow for the selection criteria used by the system during the accumulation process, rather than a manual procedure to run the process."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 115, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: SYS_FIN, page: 115, next: [{to: S03, label: Accounted}, {to: S04, label: USSGL Account Exists}, {to: S05, label: Ledger Match}, {to: S06, label: Fiscal Year Match}, {to: S07, label: Period Range}, {to: S08, label: TAS Parameter}]}
+      - {id: S03, name: Set journal accounted flag, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: The journal must be marked as accounted., next: [E01]}
+      - {id: S04, name: Verify USSGL account existence, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: The USSGL account associated with the natural account must exist in the USSGL accounts table., next: [E01]}
+      - {id: S05, name: Set Ledger parameter, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: The ledger associated with the USSGL account must equal the Ledger parameter., next: [E01]}
+      - {id: S06, name: Set Fiscal Year parameter, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: The period year in the GL periods table must equal the Fiscal Year parameter., next: [E01]}
+      - {id: S07, name: Set From and To Period parameters, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: The period number must be greater than or equal to the From Period parameter and less than or equal to the To Period parameter., next: [E01]}
+      - {id: S08, name: "Set Treasury Account Symbol (TAS) parameter", type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: The TAS associated with the fund attribute from the CCID must equal the Treasury Account Symbol parameter. The TAS must be defined as GTAS-reportable in Manage Treasury Account Symbols., next: [E01]}
+      - {id: E01, name: Selection criteria configured, type: endEvent, lane: SYS_FIN, page: 115}
+  - id: FUS-GTP-04
+    name: How GTAS Attributes Are Derived
+    page: 116
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'U.S. federal government functionality (FBWT, GTAS, Prompt Payment, SAM). Non-Canadian; feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'

@@ -1,0 +1,1211 @@
+# Process catalog -- Accounting Hub (AHB). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: AHB
+  name: Accounting Hub
+  product: Oracle Fusion Cloud Financials
+  title: Implementing Accounting Hub
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/faiac/implementing-accounting-hub.pdf
+  source_part_no: G59639-01
+  source_file: faiac_26d_implementing-accounting-hub.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/faiac/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/ahb_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: AHB-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: AHB-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: AHB-IAH
+  name: Introduction to Oracle Accounting Hub Cloud
+  chapter: 1
+  page: 1
+  processes:
+  - id: AHB-IAH-01
+    name: Overview of Define Oracle Fusion Accounting Hub Configuration for Rapid Implementation
+    page: 1
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IAH-02
+    name: Create an Oracle Accounting Hub Cloud Rapid Implementation Project
+    page: 2
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide notes that 'Open First Period' is a required task in the full list, but it is not part of this creation procedure and is therefore omitted from the flow."
+    steps:
+      - {id: S00, name: "Start: Create an Oracle Accounting Hub Cloud Rapid Implementation Project", type: startEvent, lane: FIN_APP_ADMIN, page: 2, next: [S01]}
+      - {id: S01, name: Navigate to Setup page, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S02]}
+      - {id: S02, name: Open Manage Implementation Projects panel drawer, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S03]}
+      - {id: S03, name: Click Create icon, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S04]}
+      - {id: S04, name: Enter project name and description, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S05]}
+      - {id: S05, name: Optionally assign user and start date, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S06]}
+      - {id: S06, name: Click Save and Open Project, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S07]}
+      - {id: S07, name: Add Define Fusion Accounting Hub Configuration task list, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [E01]}
+      - {id: E01, name: Project created and task list added, type: endEvent, lane: FIN_APP_ADMIN, page: 2}
+  - id: AHB-IAH-03
+    name: Overview of Oracle Accounting Hub Cloud Features
+    page: 3
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IAH-04
+    name: How Oracle Accounting Hub Cloud Works
+    page: 3
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as two parallel paths from a single source of financial data (non-Oracle systems or Oracle Fusion subledgers), each ending in its own outcome: the creation of audit-ready journals via accounting transformation, and the provision of multidimensional reporting through the General Ledger's balances cube."
+    steps:
+      - {id: S01, name: Ingest financial data from source systems, type: startEvent, lane: SYS_FIN, page: 3, next: [S02, S04]}
+      - {id: S02, name: Apply accounting transformation rules, type: userTask, lane: SYS_FIN, page: 5, notes: "Uses the same subledger accounting rules engine as Oracle subledgers; combines transaction and reference information with configurable rules to create detailed journals.", next: [S03]}
+      - {id: S03, name: Store audit-ready journal entries, type: serviceTask, lane: SYS_FIN, page: 5, app_service: Accounting Repository Storage, next: [E01]}
+      - {id: S04, name: Post journals to General Ledger, type: userTask, lane: SYS_GL, page: 5, notes: "Includes updating account balances cubes and tables; uses date-effective trees for chart of accounts maintenance.", next: [S05]}
+      - {id: S05, name: Generate multidimensional reports and analytics, type: serviceTask, lane: SYS_GL, page: 6, app_service: Financial Reporting Center, notes: "Uses embedded balances cube functionality; includes tools like Smart View, Oracle Transaction Business Intelligence, and Account Monitor.", next: [E02]}
+      - {id: E01, name: Audit-ready journals available in repository, type: endEvent, lane: SYS_FIN, page: 5}
+      - {id: E02, name: Multidimensional reporting and analysis ready, type: endEvent, lane: SYS_GL, page: 6}
+  - id: AHB-IAH-05
+    name: Overview of Accounting Configuration Offerings
+    page: 6
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IAH-06
+    name: Overview of Implementation Options for Oracle Accounting Hub Cloud
+    page: 6
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IAH-07
+    name: Setup Data Import and Export for Oracle Accounting Hub Cloud
+    page: 8
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three distinct categories of setup tasks (Before Export, Before Import, After Import) with no stated order; they are modeled as independent branches from a 'Which task?' gateway. The 'After Import' branch consolidates the multiple tables into one step listing all non-imported activities."
+    steps:
+      - {id: S01, name: Setup Data Import and Export for Oracle Accounting Hub Cloud, type: startEvent, lane: FIN_APP_ADMIN, page: 8, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 8, next: [{to: S03, label: Setup tasks performed before export}, {to: S04, label: Setup tasks performed before import}, {to: S05, label: Setup tasks performed after import}]}
+      - {id: S03, name: Verify and update setup for export, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: Navigate to Manage Chart of Accounts Instance on the source instance and verify that dynamic insertion is enabled. This ensures account combinations are created automatically on the target., next: [E01]}
+      - {id: S04, name: Verify and update setup for import, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: "The import process does not include implementation users and roles; see Oracle Fusion Middleware Enterprise Deployment Guide for those details.", next: [E02]}
+      - {id: S05, name: Create setup on the target instance, type: userTask, lane: FIN_APP_ADMIN, page: 10, notes: "Perform manual setups for: Define General Ledger Options (Manage Journal Approval Rules, Manage Document Sequences), Define Document Sequences, Define Approval Management for Financials (Manage Task Configurations for Financials, Manage Approval Groups for Financials), Define Accounting Transformation Configuration, Import Supporting Reference Initial Balances, Define Financial Reporting (Configure Smart View Client, Define Financial Reporting Center Configuration, Configure Financial Reporting Studio Client, Create Financial Statements), Define Period Close Components (Manage Allocations and Periodic Entries), Define Hyperion Financial Management Integration (Define Hyperion Financial Management Configuration, Define ERP Integrator Configuration for Hyperion Financial Management), Define Budget Configuration (Define Budget Configuration in Hyperion Planning, Define ERP Integrator Configuration for Hyperion Planning).", next: [E03]}
+      - {id: E01, name: Export setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 9}
+      - {id: E02, name: Import setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 9}
+      - {id: E03, name: After-import setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 12}
+  - id: AHB-IAH-08
+    name: Overview of Implementing Financials
+    page: 12
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IAH-09
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: AHB-ESA
+  name: Enterprise Structures for Oracle Accounting Hub
+  chapter: 2
+  page: 15
+  processes:
+  - id: AHB-ESA-01
+    name: Overview of Enterprise Structures
+    page: 15
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-ESA-02
+    name: Overview of Common Financials Configuration for Rapid Implementation
+    page: 15
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-ESA-03
+    name: Overview of Initial Configuration with the Enterprise Structures Configurator
+    page: 16
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-ESA-04
+    name: FAQs for Define Initial Configuration
+    page: 16
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-ESA-05
+    name: Enterprise for Oracle Accounting Hub
+    page: 17
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide states that an enterprise is already created in the application (either predefined or by a system administrator) before other organizations are defined; therefore, no creation step is modeled. The process ends after updating the name for non-HCM users."
+    steps:
+      - {id: S00, name: "Start: Enterprise for Oracle Accounting Hub", type: startEvent, lane: SYS_FIN, page: 17, next: [S01]}
+      - {id: S01, name: Verify existing enterprise context, type: serviceTask, lane: SYS_FIN, page: 17, app_service: Enterprise Management, notes: "The guide states the enterprise is already created in the application (predefined or by a system administrator) before other organizations are defined.", next: [S02]}
+      - {id: S02, name: Update enterprise name if necessary, type: userTask, lane: FIN_APP_ADMIN, page: 17, notes: "For non-HCM users, the only action may be to change the enterprise name; other settings are HCM-specific and not relevant outside of Oracle Fusion HCM.", next: [E01]}
+      - {id: E01, name: Enterprise information updated, type: endEvent, lane: FIN_APP_ADMIN, page: 17}
+  - id: AHB-ESA-06
+    name: Overview of Legal Jurisdictions and Authorities
+    page: 17
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-ESA-07
+    name: Overview of Geographies
+    page: 18
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-ESA-08
+    name: Overview of Legal Entities
+    page: 19
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: AHB-FRS
+  name: Financial Reporting Structures
+  chapter: 3
+  page: 21
+  processes:
+  - id: AHB-FRS-01
+    name: Overview of Financial Reporting Structure
+    page: 21
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-02
+    name: Chart of Accounts
+    page: 21
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide defines a two-level model: a 'structure' (shared attributes like segment names and sequences) and one or more 'instances'. For segments with many distinct values, the procedure requires setting the query required option to selectively required and creating GL_CODE_COMBINATIONS indexes. A critical constraint is stated for value sets used in both structure and instance: only independent validation may be used."
+    steps:
+      - {id: S00, name: "Start: Chart of Accounts", type: startEvent, lane: GL_MGR, page: 21, next: [S01]}
+      - {id: S01, name: Define the Chart of Accounts Structure, type: userTask, lane: GL_MGR, page: 21, notes: "Set number of segments, segment sequences (must be consecutive starting at 1), names, prompts, labels, and default value sets.", next: [S02]}
+      - {id: S02, name: "Create Chart of Accounts Structure Instance(s)", type: userTask, lane: GL_MGR, page: 21, notes: One or more instances can be created under the structure., next: [S03]}
+      - {id: S03, name: Configure segments for business intelligence, type: userTask, lane: GL_MGR, page: 22, notes: "For segments with many distinct values: mark segment query required as selectively required and create GL_CODE_COMBINATIONS indexes.", next: [E01]}
+      - {id: E01, name: "Chart of Accounts Structure and Instance(s) configured", type: endEvent, lane: GL_MGR, page: 22}
+  - id: AHB-FRS-03
+    name: FAQs for Manage Charts of Accounts
+    page: 22
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-04
+    name: Overview of Value Sets
+    page: 23
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-05
+    name: Account Hierarchies
+    page: 23
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct tasks (Tree Structures, Tree Versions, and Tree Labels) without a stated order; they are modeled as parallel branches from the 'Which task?' gateway. The tree version audit is omitted as it is an advisory check rather than a configuration step."
+    steps:
+      - {id: S01, name: Start account hierarchy setup, type: startEvent, lane: FIN_APP_ADMIN, page: 23, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 23, next: [{to: S03, label: Tree Structures}, {to: S04, label: Tree Versions}, {to: S05, label: Tree Labels}]}
+      - {id: S03, name: Define tree structure, type: userTask, lane: FIN_APP_ADMIN, page: 26, notes: "Create the framework to organize data; a tree structure must be defined before trees can be created.", next: [E01]}
+      - {id: S04, name: Manage tree versions, type: userTask, lane: FIN_APP_ADMIN, page: 27, notes: "Create and maintain multiple editable versions; only one version can be active at a time.", next: [E01]}
+      - {id: S05, name: Configure tree labels, type: userTask, lane: FIN_APP_ADMIN, page: 26, notes: "Assign labels using Level (data source based), Group (arbitrary assignment), or Depth (depth-based).", next: [E01]}
+      - {id: E01, name: Account hierarchy setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 27}
+  - id: AHB-FRS-06
+    name: Segment Value Attributes
+    page: 27
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide warns that validations are not performed when segment labels are assigned, so all assignments must be verified before using the chart of accounts. The Inherit Segment Value Attributes process is used to update account combinations after changes to value set attributes; if 'Preserve Attributes' is enabled for a combination, its settings remain unchanged during that run."
+    steps:
+      - {id: S00, name: "Start: Segment Value Attributes", type: startEvent, lane: FIN_APP_ADMIN, page: 27, next: [S01]}
+      - {id: S01, name: Determine which segment label to assign, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 27, next: [{to: S02, label: Balancing}, {to: S03, label: Cost Center}, {to: S04, label: Natural Account}, {to: S05, label: Second/Third Balancing}, {to: S06, label: Intercompany}]}
+      - {id: S02, name: Assign the Balancing label, type: userTask, lane: FIN_APP_ADMIN, page: 27, notes: "Required. The primary balancing segment is required; second and third are optional.", next: [S07]}
+      - {id: S03, name: Assign the Cost Center label, type: userTask, lane: FIN_APP_ADMIN, page: 28, notes: "Optional, but required for tracking depreciation in Oracle Fusion Assets and storing expense approval limits in Oracle Fusion Expense.", next: [S07]}
+      - {id: S04, name: Assign the Natural Account label, type: userTask, lane: FIN_APP_ADMIN, page: 28, notes: Required. Maps to the Financial Category dimension in the balances cube., next: [S07]}
+      - {id: S05, name: "Assign an optional balancing label (Second or Third)", type: userTask, lane: FIN_APP_ADMIN, page: 29, notes: Second and third balancing labels are used for additional dimensions beyond the primary., next: [S07]}
+      - {id: S06, name: Assign the Intercompany label, type: userTask, lane: FIN_APP_ADMIN, page: 29, notes: Optional. Cannot use primary balancing or natural account segments as intercompany., next: [S07]}
+      - {id: S07, name: Create a user-defined label for non-qualified segments, type: userTask, lane: FIN_APP_ADMIN, page: 29, notes: "For segments without an applicable standard label (e.g. Product Line), create a user-defined label to enable detailed reporting.", next: [S08]}
+      - {id: S08, name: Run the Inherit Segment Value Attributes process, type: userTask, lane: FIN_APP_ADMIN, page: 30, notes: "Updates account combinations after value set attribute changes; preserves settings for combinations where 'Preserve Attributes' is enabled.", next: [E01]}
+      - {id: E01, name: Segment Value Attributes configured, type: endEvent, lane: FIN_APP_ADMIN, page: 31}
+  - id: AHB-FRS-07
+    name: FAQs for Maintain Segment Values Attributes
+    page: 31
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-08
+    name: Overview of Deploying Flexfield
+    page: 31
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-09
+    name: Cross-Validation Rules
+    page: 32
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies using the 'Create Cross Validation Rules in Spreadsheet' task; existing rules must be updated via 'Manage Cross-Validation Rules'. The spreadsheet only supports new rule creation."
+    steps:
+      - {id: S00, name: "Start: Cross-Validation Rules", type: startEvent, lane: FIN_APP_ADMIN, page: 32, next: [S01]}
+      - {id: S01, name: Navigate to Create Cross Validation Rules in Spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [S02]}
+      - {id: S02, name: Define cross-validation rules in the spreadsheet template, type: userTask, lane: FIN_APP_ADMIN, page: 32, notes: Rules determine if a segment value can combine with other segments to form an account combination., next: [S03]}
+      - {id: S03, name: Upload and create rules in the system, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [E01]}
+      - {id: E01, name: Cross-validation rules active, type: endEvent, lane: SYS_GL, page: 32}
+  - id: AHB-FRS-10
+    name: Segment Rules and Account Rules for Chart of Accounts Mapping
+    page: 33
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which mapping method is chosen; therefore, the process branches at 'Which rule type to configure?' based on the three segment methods and two account options described in the guide. The import option for segment-only mappings is noted as an alternative path."
+    steps:
+      - {id: S01, name: Start Chart of Accounts Mapping configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 33, next: [S02]}
+      - {id: S02, name: "Which rule type to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 33, next: [{to: S03, label: "Segment: Constant"}, {to: S04, label: "Segment: Copy"}, {to: S05, label: "Segment: Rollup"}, {to: S09, label: Import via FBDI}, {to: S06, label: "Account: Detail"}, {to: S07, label: "Account: Range"}, {to: S08, label: "Account: Parent"}]}
+      - {id: S03, name: Assign a constant value for target segment, type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: Map each target segment to a fixed account value., next: [E01]}
+      - {id: S04, name: Copy source segment value to target, type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: Requires identical values in both the paired target and source segments., next: [E01]}
+      - {id: S05, name: Configure rollup rules for segment mapping, type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: "Includes single value mapping, hierarchical rollup (parent/child), and parent source values with date effective versions.", next: [E01]}
+      - {id: S06, name: Map using single detail account values, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: Maps a complete target combination against one or more source combinations., next: [E02]}
+      - {id: S07, name: Map using detail account value ranges, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: Maps a complete target combination against one or more source combinations., next: [E02]}
+      - {id: S08, name: Map using parent values for primary/natural segments, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Child values are processed when the mapping is called; account rules supersede segment rules in case of overlap.", next: [E02]}
+      - {id: S09, name: Import segment-only mappings via FBDI, type: userTask, lane: FIN_APP_ADMIN, page: 33, notes: Alternative for definitions that include only segment rules., next: [E01]}
+      - {id: E01, name: Segment mapping complete, type: endEvent, lane: FIN_APP_ADMIN, page: 34}
+      - {id: E02, name: Account mapping complete, type: endEvent, lane: FIN_APP_ADMIN, page: 34}
+  - id: AHB-FRS-11
+    name: FAQ for Manage Chart of Accounts Mapping
+    page: 34
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-12
+    name: Overview of Defining Calendars
+    page: 34
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-13
+    name: FAQs for Define Calendars
+    page: 35
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-14
+    name: Currencies
+    page: 36
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains a list of configuration options (Currency Code, Date Range, Symbol) and specific setup rules for Euro Currency Derivation; these are modeled as a configuration flow rather than a procedure."
+    steps:
+      - {id: S01, name: Start currency configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 36, next: [S02]}
+      - {id: S02, name: "Which currency setting to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 36, next: [{to: S03, label: Currency Code}, {to: S04, label: Date Range}, {to: S05, label: Symbol}, {to: S06, label: Euro Derivation}]}
+      - {id: S03, name: Set currency code, type: userTask, lane: FIN_APP_ADMIN, page: 36, notes: Cannot change a currency code after the currency is enabled., next: [E01]}
+      - {id: S04, name: Set date range, type: userTask, lane: FIN_APP_ADMIN, page: 36, notes: "Transactions are only allowed within the specified range; omitting a start date makes it valid immediately; omitting an end date makes it valid indefinitely.", next: [E01]}
+      - {id: S05, name: Set currency symbol, type: userTask, lane: FIN_APP_ADMIN, page: 36, notes: Some applications support displaying the entered symbol along with the amount., next: [E01]}
+      - {id: S06, name: Configure Euro derivation fields, type: userTask, lane: FIN_APP_ADMIN, page: 37, notes: "Set Derivation Type (Euro or Euro derived), Derivation Factor (fixed conversion rate; the Euro itself must not have a factor), and Derivation Effective Date.", next: [E02]}
+      - {id: E01, name: Currency basic settings complete, type: endEvent, lane: FIN_APP_ADMIN, page: 36}
+      - {id: E02, name: Euro derivation setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 37}
+  - id: AHB-FRS-15
+    name: FAQs for Manage Currencies
+    page: 37
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-16
+    name: Conversion Rate Types
+    page: 38
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists four predefined rate types (Spot, Corporate, User, Fixed) and a set of five configuration options when creating new rate types: Enforce Inverse Relationships, Select Pivot Currencies, Select Contra Currencies, Enable Cross Rates/Allow Overrides, and Maintain Cross Rate Rules. The 'Examples' section is excluded as it describes journal entry scenarios rather than the setup process."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 38, next: [S02]}
+      - {id: S02, name: "Which rate type to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 38, next: [{to: S03, label: Spot}, {to: S04, label: Corporate}, {to: S05, label: User}, {to: S06, label: Fixed}, {to: S07, label: Additional}]}
+      - {id: S03, name: Configure Spot rate type, type: userTask, lane: FIN_APP_ADMIN, page: 38, notes: Use for fluctuating currencies or when exact conversion is needed., next: [E01]}
+      - {id: S04, name: Configure Corporate rate type, type: userTask, lane: FIN_APP_ADMIN, page: 38, notes: Use for a standard rate across the organization for stable currencies., next: [E01]}
+      - {id: S05, name: Configure User rate type, type: userTask, lane: FIN_APP_ADMIN, page: 38, notes: "Use for infrequent entries where daily rates are not set up; requires manual entry of the conversion rate.", next: [E01]}
+      - {id: S06, name: Configure Fixed rate type, type: userTask, lane: FIN_APP_ADMIN, page: 38, notes: Use for rates where the conversion is constant between two currencies., next: [E01]}
+      - {id: S07, name: Configure additional rate type, type: userTask, lane: FIN_APP_ADMIN, page: 38, notes: Define a new custom conversion rate type as needed., next: [E01]}
+      - {id: E01, name: Rate type configured, type: endEvent, lane: FIN_APP_ADMIN, page: 38}
+  - id: AHB-FRS-17
+    name: FAQs for Manage Conversion Rate Types
+    page: 41
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FRS-18
+    name: Daily Currency Rates
+    page: 42
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three methods of loading currency rates (manual via spreadsheet, manual via file import, and automatic via web services), but only provides a procedure for the 'Update Currency Rates' scenario where existing rates are modified. The process follows that update procedure."
+    steps:
+      - {id: S00, name: "Start: Daily Currency Rates", type: startEvent, lane: FIN_APP_ADMIN, page: 42, next: [S01]}
+      - {id: S01, name: Navigate to Period Close work area, type: userTask, lane: FIN_APP_ADMIN, page: 42, next: [S02]}
+      - {id: S02, name: Click Manage Currency Rates link, type: userTask, lane: FIN_APP_ADMIN, page: 42, next: [S03]}
+      - {id: S03, name: Select Daily Rates tab, type: userTask, lane: FIN_APP_ADMIN, page: 42, next: [S04]}
+      - {id: S04, name: Select GBP and USD currencies, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "From Currency: GBP - Pound Sterling; To Currency: USD - US Dollar", next: [S05]}
+      - {id: S05, name: Enter dates and select Spot rate type, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "Enter today's date; Rate Type: Spot", next: [S06]}
+      - {id: S06, name: Search for rates, type: userTask, lane: FIN_APP_ADMIN, page: 42, next: [S07]}
+      - {id: S07, name: Enter new rate and inverse rate, type: userTask, lane: FIN_APP_ADMIN, page: 43, notes: "Rate: 1.7; Inverse Rate: 0.58822", next: [S08]}
+      - {id: S08, name: Save changes, type: userTask, lane: FIN_APP_ADMIN, page: 43, next: [E01]}
+      - {id: E01, name: Currency rates updated, type: endEvent, lane: FIN_APP_ADMIN, page: 43}
+- id: AHB-LED
+  name: Ledgers
+  chapter: 4
+  page: 45
+  processes:
+  - id: AHB-LED-01
+    name: Overview of Ledger and Subledgers
+    page: 45
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-LED-02
+    name: FAQs for Specify Ledger Options
+    page: 45
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-LED-03
+    name: Accounting Configuration
+    page: 46
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide warns that changing the retained earnings account is a significant revision and should be avoided if possible; step S04 only applies when translated balances exist."
+    steps:
+      - {id: S00, name: "Start: Accounting Configuration", type: startEvent, lane: FIN_APP_ADMIN, page: 46, next: [S01]}
+      - {id: S01, name: Zero out income statement ending balances, type: userTask, lane: FIN_APP_ADMIN, page: 46, notes: "Enter and post journals to bring the ending balances for your income statement accounts to zero at the end of each accounting year. Use a temporary account (e.g., suspense) for the offsetting amount.", next: [S02]}
+      - {id: S02, name: Update retained earnings account, type: userTask, lane: FIN_APP_ADMIN, page: 46, next: [S03]}
+      - {id: S03, name: Reverse and re-close income statement balances, type: userTask, lane: FIN_APP_ADMIN, page: 46, notes: "Reverse the journals used in S01 (recommended method: Change Sign) to reinstate profit/loss; close these out to the new retained earnings account in the following accounting year.", next: [S04]}
+      - {id: S04, name: "Delete translated balances (if applicable)", type: userTask, lane: FIN_APP_ADMIN, page: 47, notes: "Only required if the ledger has translated balances; follow the process for deleting translated balances.", next: [E01]}
+      - {id: E01, name: Accounting Configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 47}
+  - id: AHB-LED-04
+    name: FAQs for Accounting Configuration
+    page: 47
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-LED-05
+    name: Assign Access to Ledger
+    page: 48
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents three independent setup paths: assigning legal entities, assigning balancing segment values to legal entities, or assigning balancing segment values directly to the ledger. The process branches at 'Which assignment path?' and maps each procedure as a separate branch ending in its own end event."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 48, next: [S02]}
+      - {id: S02, name: "Which assignment path?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 48, next: [{to: S03, label: Legal Entities}, {to: S04, label: Balancing Segments to Legal Entities}, {to: S05, label: Balancing Segments to Ledgers}]}
+      - {id: S03, name: Assign legal entities, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "Navigate to Setup and Maintenance > Financials > General Ledger > Assign Legal Entities. Select and Add the entity information, then Save and Close.", next: [E01]}
+      - {id: S04, name: Assign balancing segment values to legal entities, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "Navigate to Setup and Maintenance > Financials > General Ledger > Assign Balancing Segment Values to Legal Entities. Create the value (optional start date), then Save and Close twice.", next: [E02]}
+      - {id: S05, name: Assign balancing segment values directly to ledger, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: "Navigate to Setup and Maintenance > Financials > General Ledger > Assign Balancing Segment Value to Ledger. Select the value (optional start date) and Save and Close.", next: [E03]}
+      - {id: E01, name: Legal entities assigned, type: endEvent, lane: FIN_APP_ADMIN, page: 48}
+      - {id: E02, name: Balancing segments to legal entities assigned, type: endEvent, lane: FIN_APP_ADMIN, page: 48}
+      - {id: E03, name: Balancing segments to ledger assigned, type: endEvent, lane: FIN_APP_ADMIN, page: 49}
+  - id: AHB-LED-06
+    name: General Ledger Security
+    page: 49
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes two distinct procedures: 'Assign Balancing Segment Value to Ledger' and 'Overview of General Ledger Security'. The latter is a reference overview regarding predefined job roles, so it is not modeled as a process. Only the setup procedure on page 49 is converted."
+    steps:
+      - {id: S00, name: "Start: General Ledger Security", type: startEvent, lane: FIN_APP_ADMIN, page: 49, next: [S01]}
+      - {id: S01, name: Navigate to Assign Balancing Segment Value to Ledger task, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: "Path: Setup and Maintenance > Offering: Financials > Functional Area: General Ledger > Task: Assign Balancing Segment Value to Ledger (ledger scope set)", next: [S02]}
+      - {id: S02, name: Select the balancing segment value, type: userTask, lane: FIN_APP_ADMIN, page: 49, next: [S03]}
+      - {id: S03, name: Optionally enter a start date, type: userTask, lane: FIN_APP_ADMIN, page: 49, next: [S04]}
+      - {id: S04, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: "The guide notes that if legal entities are used, balancing segment values must be assigned to all legal entities before assigning them to the ledger; only values not already assigned to a legal entity can be assigned to the ledger.", next: [E01]}
+      - {id: E01, name: Balancing segment value assigned, type: endEvent, lane: FIN_APP_ADMIN, page: 49}
+  - id: AHB-LED-07
+    name: FAQs for Manage General Ledger Security
+    page: 50
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-LED-08
+    name: How Balances for Reporting Currencies Are Calculated
+    page: 51
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-LED-09
+    name: Examples of Ledger Sets
+    page: 53
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a configuration model rather than a procedural workflow; each branch of the 'Which feature to configure?' gateway represents one of the five functional areas detailed in the guide (Unconverted Journals, Approving Journals, Document Numbers, Sequential Numbering, Revaluation). The 'Account Inquiries' and 'Ledger Sets' sections are omitted from the flow as they describe reporting capabilities or grouping concepts rather than configuration steps. A separate note summarizes the automatic document numbering logic."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 53, next: [S02]}
+      - {id: S02, name: "Which feature to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 53, next: [{to: S03, label: Unconverted Journals}, {to: S04, label: Approving Journals}, {to: S05, label: Document Numbers}, {to: S06, label: Sequential Numbering}, {to: S07, label: Revaluation}]}
+      - {id: S03, name: Configure Unconverted Journals, type: userTask, lane: FIN_APP_ADMIN, page: 53, notes: "Rely on subledger accounting to convert and transfer journals (original and reporting currency) to the General Ledger; conversion is not performed by GL.", next: [E01]}
+      - {id: S04, name: Configure Approving Journals, type: userTask, lane: FIN_APP_ADMIN, page: 53, notes: "Enable journal approval functionality separately in source ledger and reporting currencies to process through the organization's approval hierarchy.", next: [E01]}
+      - {id: S05, name: Configure Document Numbers, type: userTask, lane: FIN_APP_ADMIN, page: 53, notes: "Accept default GL document numbers; converted journals share the same number. If entered in reporting currency, the number is determined by that currency.", next: [E01]}
+      - {id: S06, name: Configure Sequential Numbering, type: userTask, lane: FIN_APP_ADMIN, page: 53, notes: "Enable sequential numbering to maintain the same numbering in reporting currency and source ledger; do not create separate sequences for reporting currencies.", next: [E01]}
+      - {id: S07, name: Configure Revaluation, type: userTask, lane: FIN_APP_ADMIN, page: 53, notes: Run periodic revaluation in both ledger and reporting currencies as required by local accounting regulations., next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 54}
+  - id: AHB-LED-10
+    name: Accounting and Reporting Sequences
+    page: 54
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two ways to define sequences: manual setup via Manage Accounting and Reporting Sequences or automated creation through Rapid Implementation; this flow follows the manual path as it contains specific configuration steps."
+    steps:
+      - {id: S00, name: "Start: Accounting and Reporting Sequences", type: startEvent, lane: FIN_APP_ADMIN, page: 55, next: [S01]}
+      - {id: S01, name: Choose sequence definition method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 55, next: [{to: S02, label: Manual}, {to: E01, label: Rapid Implementation}]}
+      - {id: S02, name: Create sequence and versions, type: userTask, lane: FIN_APP_ADMIN, page: 55, notes: "Enter unique name/description; create at least one version with Effective Start Date (default current), Effective End Date, and Initial Number.", next: [S03]}
+      - {id: S03, name: Create sequencing assignments, type: userTask, lane: FIN_APP_ADMIN, page: 56, notes: "Map fields: Ledger, Legal Entity (if applicable), Journal Entry Type, Sequencing Event, Sequence Validation Date, and Require Assignment for All Journals.", next: [S04]}
+      - {id: S04, name: Configure assignment details, type: userTask, lane: FIN_APP_ADMIN, page: 57, notes: "Set Status, Sequence Name (blank = no sequence), Start/End dates, Journal Source, Category, and Accounting Event/Entry Type for subledger.", next: [S05]}
+      - {id: S05, name: Add exceptions or exclusions, type: userTask, lane: FIN_APP_ADMIN, page: 58, notes: "Use Add Exception for specific overrides (e.g. Expense journals) and Add Exclusion to skip non-financial/management accounts.", next: [E02]}
+      - {id: E01, name: Sequences created via Rapid Implementation, type: endEvent, lane: FIN_APP_ADMIN, page: 55}
+      - {id: E02, name: Manual sequence setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 58}
+  - id: AHB-LED-11
+    name: FAQs for Manage Accounting and Reporting Sequences
+    page: 58
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-LED-12
+    name: Journal Approval Rules
+    page: 58
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The procedure creates three rules (Between 500 and 10,000; Greater than 10,000; Less than 500) to ensure all journal batches are routed correctly. The 'Skip creator' option is mentioned as a way to prevent submitters from approving their own batch."
+    steps:
+      - {id: S00, name: "Start: Journal Approval Rules", type: startEvent, lane: FIN_APP_ADMIN, page: 59, next: [S01]}
+      - {id: S01, name: Open BPM Worklist and select Administration, type: userTask, lane: FIN_APP_ADMIN, page: 59, next: [S02]}
+      - {id: S02, name: Select FinGLJournalApproval task and click Edit task, type: userTask, lane: FIN_APP_ADMIN, page: 59, next: [S03]}
+      - {id: S03, name: Configure the three required approval rules, type: userTask, lane: FIN_APP_ADMIN, page: 59, notes: "Rule 1: Between 500 and 10,000 (1 level); Rule 2: Greater than 10,000 (2 levels); Rule 3: Less than 500 or other ledgers (Auto Action = APPROVE).", next: [S04]}
+      - {id: S04, name: Commit the task to deploy rules, type: userTask, lane: FIN_APP_ADMIN, page: 61, next: [E01]}
+      - {id: E01, name: Rules deployed and active, type: endEvent, lane: SYS_FIN, page: 62}
+  - id: AHB-LED-13
+    name: AutoPost Criteria Sets
+    page: 64
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends using 'All' for category and accounting period to reduce maintenance; a wide range (e.g., 30 days) in the Process All Criteria check box reduces processing frequency."
+    steps:
+      - {id: S00, name: "Start: AutoPost Criteria Sets", type: startEvent, lane: FIN_APP_ADMIN, page: 64, next: [S01]}
+      - {id: S01, name: Navigate to Manage AutoPost Criteria Sets, type: userTask, lane: FIN_APP_ADMIN, page: 64, next: [S02]}
+      - {id: S02, name: Create new criteria set, type: userTask, lane: FIN_APP_ADMIN, page: 64, notes: "Set name to 'All Journal Imported Entries', description to 'Posting journals imported from the subledgers', and select Enabled.", next: [S03]}
+      - {id: S03, name: Configure approval submitter option, type: userTask, lane: FIN_APP_ADMIN, page: 65, notes: "Select 'Use Batch Creator as Approval Submitter' only if the batch creator must remain the submitter; otherwise the user running AutoPost becomes the submitter.", next: [S04]}
+      - {id: S04, name: Add source lines for each subledger, type: userTask, lane: FIN_APP_ADMIN, page: 65, notes: "Add three rows with Priority 1 and 'All' for Source, Category, Accounting Period, and Balance Type; use specific ledger names (Payables, Receivables, Fast Assets).", next: [S05]}
+      - {id: S05, name: Set processing window, type: userTask, lane: FIN_APP_ADMIN, page: 65, notes: "Select 'Yes' for Process All Criteria and enter 30 days as the range.", next: [S06]}
+      - {id: S06, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 65, next: [E01]}
+      - {id: E01, name: Criteria set saved, type: endEvent, lane: FIN_APP_ADMIN, page: 65}
+  - id: AHB-LED-14
+    name: FAQs for Manage AutoPost Criteria Sets
+    page: 66
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-LED-15
+    name: Journal Reversals
+    page: 67
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three paths: manual reversal via UI, automatic reversal using a criteria set, and optional synchronization between primary and secondary ledgers. The process branches at 'Choose reversal approach' to reflect these distinct workflows."
+    steps:
+      - {id: S01, name: Identify journals needing reversal, type: startEvent, lane: GL_MGR, page: 67, next: [S02]}
+      - {id: S02, name: Choose reversal approach, type: exclusiveGateway, lane: GL_MGR, page: 67, next: [{to: S03, label: Manual}, {to: S04, label: Automatic}, {to: S08, label: Sync}]}
+      - {id: S03, name: Reverse journal manually via UI, type: userTask, lane: GL_MGR, page: 68, notes: "Use Manage Journals (select rows and click Reverse Journal/Batch) or Edit Journal (use Batch Actions or Journal Actions). Reversal settings on the journal are used.", next: [S05]}
+      - {id: S04, name: Configure reversal criteria set, type: userTask, lane: GL_MGR, page: 69, notes: "Navigate to Manage Journal Reversal Criteria Sets. Set Reversal Period, Method (Change Sign or Switch Debit/Credit), and Automatic Reversal Option per category.", next: [S06]}
+      - {id: S05, name: Verify manual reversal success, type: serviceTask, lane: SYS_GL, page: 71, app_service: Journal Reversal Verification, notes: "The system generates a reversal batch starting with 'Reverses'. Check the AutoReverse Execution report.", next: [E01]}
+      - {id: S06, name: Run automatic reversal process, type: userTask, lane: GL_MGR, page: 70, notes: Navigate to Run AutoReverse task. Submit or schedule the process on the Scheduled Processes page., next: [S07]}
+      - {id: S07, name: Verify automatic reversal success, type: serviceTask, lane: SYS_GL, page: 71, app_service: AutoReverse Execution Report, notes: The process creates one journal batch per reversed journal. Review the AutoReverse Execution report., next: [E02]}
+      - {id: S08, name: "Enable reversal synchronization (optional)", type: userTask, lane: GL_MGR, page: 71, notes: Navigate to Specify Ledger Options and enable Synchronize Reversals Between Primary and Secondary Ledgers on the primary ledger., next: [E03]}
+      - {id: E01, name: Manual reversal complete, type: endEvent, lane: GL_MGR, page: 72}
+      - {id: E02, name: Automatic reversal complete, type: endEvent, lane: GL_MGR, page: 71}
+      - {id: E03, name: Reversal synchronization enabled, type: endEvent, lane: GL_MGR, page: 72}
+  - id: AHB-LED-16
+    name: Overview of Clearing Accounts Reconciliation
+    page: 73
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: AHB-PCC
+  name: Period Close Components
+  chapter: 5
+  page: 75
+  processes:
+  - id: AHB-PCC-01
+    name: Overview of Period Close
+    page: 75
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-02
+    name: Allocations and Periodic Entries
+    page: 75
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into three main phases: Create the Rule (setup in Calculation Manager), Define the Allocation Component (wizard walkthrough with specific segment mappings), and Validate/Generate (deployment and execution). The 'Overview of Recurring Entries' section on page 80 is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Allocations and Periodic Entries", type: startEvent, lane: FIN_APP_ADMIN, page: 76, next: [S01]}
+      - {id: S01, name: Navigate to the Create Allocation Rules task, type: userTask, lane: FIN_APP_ADMIN, page: 76, next: [S02]}
+      - {id: S02, name: Create the new rule in Calculation Manager, type: userTask, lane: FIN_APP_ADMIN, page: 76, notes: "Navigate to Administer > Calculation Manager; expand Essbase application and balances cube; right-click Rules node and select New.", next: [S03]}
+      - {id: S03, name: "Define the Point of View (POV)", type: userTask, lane: FIN_APP_ADMIN, page: 76, notes: "Set fixed segments: Ledger, Company, Line of Business, Product, Intercompany, Currency, and Currency Type (Total). Use a variable for Accounting Period.", next: [S04]}
+      - {id: S04, name: Define the Allocation component source, type: userTask, lane: FIN_APP_ADMIN, page: 77, notes: "Set Account and Cost Center via Member Selector; Scenario = Actual; Balance Amount = Period Activity.", next: [S05]}
+      - {id: S05, name: Define the Allocation range, type: userTask, lane: FIN_APP_ADMIN, page: 78, notes: Select a parent value for Cost Center to allow allocation across a range., next: [S06]}
+      - {id: S06, name: Define the target and offset, type: userTask, lane: FIN_APP_ADMIN, page: 78, notes: "Target: account in quotes; Offset: child account/cost center pair (parent values fail validation).", next: [S07]}
+      - {id: S07, name: Define the basis and rounding, type: userTask, lane: FIN_APP_ADMIN, page: 78, notes: "Basis: Account = headcount account; Balance Account = 'Period Activity'; Currency = 'STAT'; Rounding = 2 decimal places.", next: [S08]}
+      - {id: S08, name: Validate and deploy the rule, type: userTask, lane: FIN_APP_ADMIN, page: 79, next: [S09]}
+      - {id: S09, name: Generate the allocation journal, type: userTask, lane: FIN_APP_ADMIN, page: 79, next: [E01]}
+      - {id: E01, name: Rule deployed and journal generated, type: endEvent, lane: FIN_APP_ADMIN, page: 79}
+  - id: AHB-PCC-03
+    name: Overview of Recurring Entries
+    page: 80
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-04
+    name: Overview of Using Calculation Manger
+    page: 80
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-05
+    name: FAQs for Manage Allocations and Periodic Entries
+    page: 81
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-06
+    name: Allocation Rules
+    page: 82
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes several independent tasks (Create Folder, Rename Folder, Migrate via Implementation Project, Edit Rule, Print Rule) with no stated order; each is modeled as a branch from the 'Which task?' gateway. The FAQ section starting on page 86 is excluded per instructions."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 82, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 82, next: [{to: S03, label: Create Folder}, {to: S04, label: Rename Folder}, {to: S05, label: Migrate via Implementation Project}, {to: S06, label: Edit Rule}, {to: S07, label: Print Rule}]}
+      - {id: S03, name: Create a new folder in the Custom View, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Right-click Essbase application type -> New Folder; enter name and click OK. Nested folders can be created by right-clicking an existing folder.", next: [E01]}
+      - {id: S04, name: Rename a folder in the Custom View, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "System View -> View -> Custom View; expand Essbase application type; right-click target folder and select Rename.", next: [E01]}
+      - {id: S05, name: Migrate allocation rules using Implementation Projects, type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: "Create implementation project with only Manage Allocations and Periodic Entries tasks; use Manage Configuration Packages to export/import.", next: [E01]}
+      - {id: S06, name: Edit an allocation rule in the Rule Designer, type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: "Navigate to Calculation Manager; open via right-click or File > Open; add/remove/change components in flow chart; use zoom bar for detail.", next: [E01]}
+      - {id: S07, name: Print an allocation rule with custom options, type: userTask, lane: FIN_APP_ADMIN, page: 85, notes: "Select File > Print; set paper size/orientation; select General Rule Information and Flow Chart (expanded or collapsed); choose page order.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 85}
+  - id: AHB-PCC-07
+    name: FAQs for Allocation Rules
+    page: 86
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-08
+    name: Allocation Rule Sets
+    page: 87
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains several independent management tasks (save as, delete, copy, refresh, change owner) with no stated order; therefore the flow uses a 'Which task?' gateway to branch into each distinct procedure. The FAQ section starting on page 91 is excluded per instructions."
+    steps:
+      - {id: S01, name: Start allocation rule management, type: startEvent, lane: FIN_APP_ADMIN, page: 87, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SYS_FIN, page: 87, next: [{to: S03, label: Save rule as new}, {to: S04, label: Delete rule}, {to: S05, label: Copy rule set to another application}, {to: S06, label: Refresh rules or sets}, {to: S07, label: Change ownership}]}
+      - {id: S03, name: Save rule as new, type: userTask, lane: FIN_APP_ADMIN, page: 87, notes: "Navigate System View to the rule; in Rule Designer use File > Save As with a new name and select Application/Database. Cannot change database of a saved copy.", next: [E01]}
+      - {id: S04, name: Delete rule, type: userTask, lane: FIN_APP_ADMIN, page: 87, notes: "Ensure the rule is not used by other rules or sets (check usages) before deleting from System View.", next: [E01]}
+      - {id: S05, name: Copy rule set to another application, type: userTask, lane: FIN_APP_ADMIN, page: 88, notes: "Right-click the rule set in System View and select Copy To; paste into target app with a new name. Refresh required to see changes.", next: [E01]}
+      - {id: S06, name: Refresh rules or sets, type: userTask, lane: FIN_APP_ADMIN, page: 90, notes: "Right-click the specific level (Rule Sets, Rules, Application Type, etc.) in System View and select Refresh.", next: [E01]}
+      - {id: S07, name: Change ownership, type: userTask, lane: FIN_APP_ADMIN, page: 90, notes: "Object must be deployed; right-click the rule or set in System View and select Change Ownership to assign a new owner.", next: [E01]}
+      - {id: E01, name: Task complete, type: endEvent, lane: SYS_FIN, page: 91}
+  - id: AHB-PCC-09
+    name: FAQs for Allocation Rule Sets
+    page: 91
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-10
+    name: Overview of Point of View and Allocation Components
+    page: 92
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-11
+    name: FAQs for Point of View and Allocations Components
+    page: 92
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-PCC-12
+    name: Generate Allocations and Periodic Entries Manually
+    page: 94
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three optional outputs (Print Output, E-mail me the output, Notify me when this process ends) which are bundled into one step with a note; the system automatically sets the Accounting Date and Calculation Effective Date from the Period parameter."
+    steps:
+      - {id: S00, name: "Start: Generate Allocations and Periodic Entries Manually", type: startEvent, lane: GL_MGR, page: 94, next: [S01]}
+      - {id: S01, name: Open Journals work area, type: userTask, lane: GL_MGR, page: 94, next: [S02]}
+      - {id: S02, name: Click Generate Allocations, type: userTask, lane: GL_MGR, page: 94, next: [S03]}
+      - {id: S03, name: Select optional output options, type: userTask, lane: GL_MGR, page: 94, notes: "Options: Print Output, E-mail me the output, Notify me when this process ends", next: [S04]}
+      - {id: S04, name: Select rule or rule set, type: userTask, lane: GL_MGR, page: 94, next: [S05]}
+      - {id: S05, name: Enter submission parameters, type: userTask, lane: GL_MGR, page: 94, notes: "Includes Ledger, Balancing Segment Value, and Period. System auto-sets Accounting Date and Calculation Effective Date from the period.", next: [S06]}
+      - {id: S06, name: Select Post Allocations option, type: userTask, lane: GL_MGR, page: 94, notes: "If deselected, manual posting or an AutoPost Criteria Set is required.", next: [S07]}
+      - {id: S07, name: Submit generation request, type: userTask, lane: GL_MGR, page: 94, next: [E01]}
+      - {id: E01, name: Entries available for inquiry on Journals page, type: endEvent, lane: SYS_GL, page: 95}
+  - id: AHB-PCC-13
+    name: Overview of Revaluations
+    page: 95
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: AHB-ACT
+  name: Accounting Transformation
+  chapter: 6
+  page: 97
+  processes:
+  - id: AHB-ACT-01
+    name: Overview of Accounting Transformation Configuration
+    page: 97
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-ACT-02
+    name: Analyze Source Systems
+    page: 99
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists four best practice steps under 'How You Analyze Source Systems'. Step 1 is a classification exercise (identifying transaction types); step 2 is the core analysis of transformation, rule sets, and reporting; step 3 covers modeling considerations for multiple transaction types vs. consolidated systems; step 4 evaluates accounting rule configuration in Accounting Hub."
+    steps:
+      - {id: S00, name: "Start: Analyze Source Systems", type: startEvent, lane: FIN_APP_ADMIN, page: 99, next: [S01]}
+      - {id: S01, name: Analyze and Identify Transaction Type Life Cycle, type: userTask, lane: FIN_APP_ADMIN, page: 99, next: [S02]}
+      - {id: S02, name: "Analyze Accounting, Reporting, Audit, and Reconciliation Requirements for Transaction Types", type: userTask, lane: FIN_APP_ADMIN, page: 100, notes: "Determine transformation needed for subledger journal entries; examine rule set components (description, account, line, supporting references); identify required transaction attributes.", next: [S03]}
+      - {id: S03, name: Consider additional modeling factors for multiple transaction types, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: Decide between one consolidated subledger source system or separate systems with unique accounting event classes., next: [S04]}
+      - {id: S04, name: Analyze the Configuration of Accounting Rules in Accounting Hub, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: Evaluate usage of account rules and functional requirements for accounting and reporting., next: [E01]}
+      - {id: E01, name: Source system analysis complete, type: endEvent, lane: FIN_APP_ADMIN, page: 103}
+  - id: AHB-ACT-03
+    name: Manage Source Systems
+    page: 103
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at 'Verify Source System' as the following section is a different procedure."
+    steps:
+      - {id: S00, name: "Start: Manage Source Systems", type: startEvent, lane: FIN_APP_ADMIN, page: 103, next: [S01]}
+      - {id: S01, name: Download Setup Template, type: userTask, lane: FIN_APP_ADMIN, page: 103, next: [S02]}
+      - {id: S02, name: Populate Setup Template, type: userTask, lane: FIN_APP_ADMIN, page: 104, notes: "Enter data into Source System, Transaction Information, and Line Information worksheets.", next: [S03]}
+      - {id: S03, name: Validate Setup Template, type: userTask, lane: FIN_APP_ADMIN, page: 108, next: [S04]}
+      - {id: S04, name: Generate .zip File, type: userTask, lane: FIN_APP_ADMIN, page: 108, next: [S05]}
+      - {id: S05, name: Upload .zip File, type: userTask, lane: FIN_APP_ADMIN, page: 109, next: [S06]}
+      - {id: S06, name: Verify Source System, type: userTask, lane: FIN_APP_ADMIN, page: 109, next: [E01]}
+      - {id: E01, name: Source System Registered, type: endEvent, lane: FIN_APP_ADMIN, page: 109}
+  - id: AHB-ACT-04
+    name: Manage Accounting Rules
+    page: 122
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into three main procedures: Create an Accounting Method, Create a Journal Entry Rule Set, and Create Supporting References (with assignment). The section 'Migrate the Configuration' is excluded per instructions. Drafted from truncated source text."
+    steps:
+      - {id: S00, name: "Start: Manage Accounting Rules", type: startEvent, lane: FIN_APP_ADMIN, page: 123, next: [S01]}
+      - {id: S01, name: Navigate to Manage Journal Entry Rule Set page, type: userTask, lane: FIN_APP_ADMIN, page: 123, next: [S02]}
+      - {id: S02, name: Search for FAH Implementation project and select Manage Accounting Methods, type: userTask, lane: FIN_APP_ADMIN, page: 123, next: [S03]}
+      - {id: S03, name: Create an accounting method, type: userTask, lane: FIN_APP_ADMIN, page: 123, notes: "Enter Name, Short Name, and Chart of Accounts. In the Journal Entry Rule Set Assignments region: enter Event Class, Event Type, and Rule Set.", next: [S04]}
+      - {id: S04, name: Activate the rule set assignment, type: userTask, lane: FIN_APP_ADMIN, page: 123, next: [S05]}
+      - {id: S05, name: Assign the Accounting Method to the Ledger, type: userTask, lane: FIN_APP_ADMIN, page: 123, next: [S06]}
+      - {id: S06, name: Navigate to Manage Journal Entry Rule Set page for rule set creation, type: userTask, lane: FIN_APP_ADMIN, page: 125, next: [S07]}
+      - {id: S07, name: Create a journal entry rule set, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: "Enter Name, Short Name, Event Class, Event Type, and Chart of Accounts. Create credit/debit lines with respective rules.", next: [S08]}
+      - {id: S08, name: Activate the journal entry rule set, type: userTask, lane: FIN_APP_ADMIN, page: 126, next: [S09]}
+      - {id: S09, name: Navigate to Manage Supporting References page, type: userTask, lane: FIN_APP_ADMIN, page: 158, next: [S10]}
+      - {id: S10, name: Create Supporting References, type: userTask, lane: FIN_APP_ADMIN, page: 160, notes: "Select With Balances tab; enter Name and Short Name in the Sources region.", next: [S11]}
+      - {id: S11, name: Assign Supporting References to journal line rules, type: userTask, lane: FIN_APP_ADMIN, page: 160, next: [E01]}
+      - {id: E01, name: Accounting rules and supporting references configured, type: endEvent, lane: FIN_APP_ADMIN, page: 161}
+  - id: AHB-ACT-05
+    name: Migrate the Configuration
+    page: 162
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific application is being migrated, so a choice between Oracle Fusion Accounting Hub and Oracle Fusion Financials is modeled; the latter branch includes both required task lists."
+    steps:
+      - {id: S00, name: "Start: Migrate the Configuration", type: startEvent, lane: FIN_APP_ADMIN, page: 162, next: [S01]}
+      - {id: S01, name: Validate migration prerequisites, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "Ensure journal entry rule sets and accounting methods are activated; invalid ones cause import failure. Verify all dependent business objects (e.g., Define Ledgers) are included in the migration package.", next: [S02]}
+      - {id: S02, name: "Which offering is being migrated?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 162, next: [{to: S03, label: Oracle Fusion Accounting Hub}, {to: S04, label: Oracle Fusion Financials}]}
+      - {id: S03, name: Migrate full task list for Accounting Hub, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "Import the 'Define Accounting Transformation Configuration' task list in its entirety.", next: [S05]}
+      - {id: S04, name: Migrate full task lists for Financials, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "Import both 'Define Subledger Accounting Rules' and 'Define Transaction Account Rules'. Partial migration is not supported.", next: [S05]}
+      - {id: S05, name: Import remaining setup data, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "Migrate application-specific setup; supporting references, accounting options, and accounting class usages are migrated for all applications regardless of the apps specified.", next: [E01]}
+      - {id: E01, name: Configuration migrated successfully, type: endEvent, lane: FIN_APP_ADMIN, page: 162}
+  - id: AHB-ACT-06
+    name: Secure Accounting Transformations
+    page: 162
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific system is used to run the 'Create Accounting' or 'Import Subledger Accounting Transactions' processes; they are described as tasks within Setup and Maintenance or General Ledger. The migration section lists two full task list options for different offerings."
+    steps:
+      - {id: S01, name: Migrate the Configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 162, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 162, next: [{to: S03, label: Oracle Fusion Accounting Hub}, {to: S04, label: Oracle Fusion Financials}]}
+      - {id: S03, name: Define Accounting Transformation Configuration, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: Migrate the full task list for Oracle Fusion Accounting Hub., next: [S05]}
+      - {id: S04, name: Define Subledger and Transaction Account Rules, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "Migrate the full task list for Oracle Fusion Financials (includes Define Subledger Accounting Rules and Define Transaction Account Rules).", next: [S05]}
+      - {id: S05, name: Validate migration readiness, type: serviceTask, lane: SYS_FIN, page: 162, app_service: Migration Validation, notes: "System must verify that journal entry rule sets and accounting methods are activated before import; dependent objects like Define Ledgers must be present.", next: [S06]}
+      - {id: S06, name: Provision setup user roles, type: userTask, lane: SECURITY_ADMIN, page: 163, notes: "Assign Application Implementation Consultant and Accounting Hub Integration duty roles (or the job role hierarchy including Accounting Hub Administration).", next: [S07]}
+      - {id: S07, name: Provision transactional user roles, type: userTask, lane: SECURITY_ADMIN, page: 163, notes: "Assign job role with Accounting Hub Integration duty for importing; or assign Subledger Accounting/Reporting duties to CFO, Controller, Financial Analyst, or General Accountant.", next: [S08]}
+      - {id: S08, name: Run Create Accounting process, type: userTask, lane: FIN_APP_ADMIN, page: 164, notes: Uses uploaded transaction data and accounting rules to create subledger journal entries., next: [S09]}
+      - {id: S09, name: Run Import Subledger Accounting Transactions, type: userTask, lane: FIN_APP_ADMIN, page: 163, notes: Creates accounting entries and posts them in the general ledger., next: [E01]}
+      - {id: E01, name: Accounting transformations secured, type: endEvent, lane: FIN_APP_ADMIN, page: 164}
+  - id: AHB-ACT-07
+    name: Create and Process Subledger Journal Entries
+    page: 164
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists four distinct configuration paths: Multiledger Accounting, Direct Transfer (Accounting Hub), Direct Transfer (All Subledgers), and Intelligent Queue Management. The steps group these into a single configuration step with the specific lookup codes in notes."
+    steps:
+      - {id: S00, name: "Start: Create and Process Subledger Journal Entries", type: startEvent, lane: FIN_APP_ADMIN, page: 166, next: [S01]}
+      - {id: S01, name: Configure processing options, type: userTask, lane: FIN_APP_ADMIN, page: 166, notes: "Includes: XLA_34838399 (Multiledger Accounting), XLA_35065565 (Direct Transfer for Accounting Hub applications), XLA_PROMO_31776850_ON (Direct Transfer), and XLA_PROMO_32357094_ON (Enable Intelligent Queue Management)", next: [S02]}
+      - {id: S02, name: Upload source system transactions to UCM, type: userTask, lane: FIN_APP_ADMIN, page: 165, next: [S03]}
+      - {id: S03, name: Import transactions into Accounting Hub, type: userTask, lane: FIN_APP_ADMIN, page: 165, next: [S04]}
+      - {id: S04, name: Submit Create Accounting process, type: userTask, lane: FIN_APP_ADMIN, page: 165, next: [S05]}
+      - {id: S05, name: Apply rules and create subledger journal entries, type: serviceTask, lane: SYS_FIN, page: 165, app_service: Create Accounting, next: [S06]}
+      - {id: S06, name: Summarize and import entries to General Ledger, type: serviceTask, lane: SYS_FIN, page: 165, app_service: GL Transfer, next: [E01]}
+      - {id: E01, name: Subledger journal entries created and transferred to GL, type: endEvent, lane: SYS_FIN, page: 165}
+  - id: AHB-ACT-08
+    name: FAQs for Accounting Transformation
+    page: 168
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: AHB-SUA
+  name: Subledger Accounting
+  chapter: 7
+  page: 169
+  processes:
+  - id: AHB-SUA-01
+    name: Overview of Manage Subledger Accounting
+    page: 169
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-SUA-02
+    name: Upload Transaction Data
+    page: 169
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The manual upload flow is modeled from pages 169–171; automated options and advanced configuration tables are excluded as they describe alternative paths or reference data rather than a single procedure. The process ends at the submission of the Import Accounting Transactions job."
+    steps:
+      - {id: S00, name: "Start: Upload Transaction Data", type: startEvent, lane: AP_SPEC, page: 169, next: [S01]}
+      - {id: S01, name: Download transaction data template, type: userTask, lane: AP_SPEC, page: 169, next: [S02]}
+      - {id: S02, name: Save template to local drive, type: userTask, lane: AP_SPEC, page: 169, next: [S03]}
+      - {id: S03, name: Extract the three files from the template, type: userTask, lane: AP_SPEC, page: 169, notes: "Files are Metadata.txt, XlaTrxH.csv (header), and XlaTrxL.csv (line).", next: [S04]}
+      - {id: S04, name: Populate the header and line CSV files, type: userTask, lane: AP_SPEC, page: 170, notes: Leave unused columns blank. Column names must match short names from registration., next: [S05]}
+      - {id: S05, name: Select and compress the three files into a .zip, type: userTask, lane: AP_SPEC, page: 170, notes: "Zip must start with XlaTransaction; recommended suffix: source + date (e.g. XlaTransactionRetailLoan050417.zip).", next: [S06]}
+      - {id: S06, name: Upload the .zip file into UCM, type: userTask, lane: AP_SPEC, page: 171, notes: "Requires Accounting Hub Integration Duty role or specific job roles (CFO, Controller, etc.).", next: [S07]}
+      - {id: S07, name: Submit the Import Accounting Transactions process, type: userTask, lane: AP_SPEC, page: 171, next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: SYS_FIN, page: 171}
+  - id: AHB-SUA-03
+    name: Accounting Hub Maintenance
+    page: 178
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes several independent configuration tasks rather than a single linear procedure: creating a defaulting rule, enabling three different lookup codes (XLA_36529795 for the feature; XLA_36373252 and XLA_36730127 to enable period filters), and managing subledger accounting options. Each is modeled as an independent branch from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start Accounting Hub Maintenance configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 178, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 178, next: [{to: S03, label: Create defaulting rule}, {to: S04, label: Enable feature lookup}, {to: S05, label: Enable sweep period filter}, {to: S06, label: Enable purge by period filter}, {to: S07, label: Manage subledger options}]}
+      - {id: S03, name: Create a new defaulting rule, type: userTask, lane: FIN_APP_ADMIN, page: 178, notes: "Set Target Attribute to Ledger Name; Source Attributes to Location and Reference; Rule Type to Mapping Set. Enter valid ledger for each combination of Location and Reference (use * for any value). Save and activate.", next: [E01]}
+      - {id: S04, name: Enable feature lookup, type: userTask, lane: FIN_APP_ADMIN, page: 178, notes: "Navigate to Manage Standard Lookups; Lookup Type ORA_ERP_CONTROLLED_CONFIG; Create code XLA_36529795 with meaning 'Ledger Derivation for Accounting Hub Transactions'.", next: [E01]}
+      - {id: S05, name: Enable sweep period filter, type: userTask, lane: FIN_APP_ADMIN, page: 182, notes: "Navigate to Manage Standard Lookups; Lookup Type ORA_ERP_CONTROLLED_CONFIG; Create code XLA_36373252 with meaning 'Sweep Invalid closed period transactions'.", next: [E01]}
+      - {id: S06, name: Enable purge by period filter, type: userTask, lane: FIN_APP_ADMIN, page: 182, notes: "Navigate to Manage Standard Lookups; Lookup Type ORA_ERP_CONTROLLED_CONFIG; Create code XLA_36730127 with meaning 'Purge Invalid and Unaccounted Transactions By Period'.", next: [E01]}
+      - {id: S07, name: Manage subledger options, type: userTask, lane: FIN_APP_ADMIN, page: 183, notes: "Access via Setup and Maintenance; edit Accounting Options or System Options for primary/secondary ledgers.", next: [E01]}
+      - {id: E01, name: Configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 183}
+  - id: AHB-SUA-04
+    name: Create Accounting
+    page: 183
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains three independent configuration tasks (Purge Invalid, Multi-Ledger Accounting from Automation, and Directly Transfer Subledger Entries). These are modeled as a choice at the start of the process. The 'Create Accounting' execution procedure is omitted as it is described in terms of parameters rather than a sequence of user actions."
+    steps:
+      - {id: S01, name: Select configuration task, type: startEvent, lane: FIN_APP_ADMIN, page: 183, next: [{to: S02, label: Purge Invalid and Unaccounted Transactions by Period}, {to: S04, label: Enable Multi-Ledger Accounting from Automation}, {to: S07, label: Enable Directly Transfer Subledger Entries to General Ledger}]}
+      - {id: S02, name: Configure Purge Invalid and Unaccounted Transactions by Period, type: userTask, lane: FIN_APP_ADMIN, page: 183, notes: "Navigate to Manage Standard Lookups; search for ORA_ERP_CONTROLLED_CONFIG; create lookup code XLA_36730127 with meaning 'Purge Invalid and Unaccounted Transactions By Period'.", next: [E01]}
+      - {id: S04, name: Enable Multi-Ledger Accounting from Automation, type: userTask, lane: FIN_APP_ADMIN, page: 201, notes: "Navigate to Manage Standard Lookups; search for ORA_ERP_CONTROLLED_CONFIG; add lookup code XLA_37258565 with meaning 'Enable Multi-Ledger Accounting from Automation'.", next: [E01]}
+      - {id: S07, name: Enable Directly Transfer Subledger Entries to General Ledger, type: userTask, lane: FIN_APP_ADMIN, page: 203, notes: "Navigate to Manage Subledger Accounting Lookups; search for ORA_XLA_PROMOTIONAL_OPTIONS; define lookup code XLA_PROMO_31776850_ON with meaning 'Skip Post Subledger Journal Entries and Journal Import'.", next: [E02]}
+      - {id: E01, name: Configuration complete for Purge/Multi-Ledger options, type: endEvent, lane: FIN_APP_ADMIN, page: 203}
+      - {id: E02, name: Configuration complete for Direct Transfer option, type: endEvent, lane: FIN_APP_ADMIN, page: 203}
+  - id: AHB-SUA-05
+    name: Subledger Journal Adjustment
+    page: 203
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at page 210 as the next section begins on page 211 and is excluded per instructions."
+    steps:
+      - {id: S01, name: Start Subledger Journal Adjustment, type: startEvent, lane: SYS_FIN, page: 203, next: [S02]}
+      - {id: S02, name: Choose action for adjustment, type: exclusiveGateway, lane: SYS_FIN, page: 204, next: [{to: S03, label: Edit}, {to: S04, label: Duplicate}, {to: S05, label: Reverse}, {to: S06, label: Delete}, {to: S07, label: Complete}]}
+      - {id: S03, name: Edit adjustment details, type: userTask, lane: SYS_FIN, page: 204, notes: "Update header (ledger, accounting date/period, category, description), lines (account, class, amount, references), and currency options.", next: [E01]}
+      - {id: S04, name: Duplicate existing adjustment, type: userTask, lane: SYS_FIN, page: 204, notes: "Copies all header and line information; all fields are editable upon duplication.", next: [E01]}
+      - {id: S05, name: Reverse final adjustment, type: userTask, lane: SYS_FIN, page: 205, notes: "Only for adjustments in Final status; options are populated from accounting options.", next: [E01]}
+      - {id: S06, name: Delete non-final adjustment, type: userTask, lane: SYS_FIN, page: 205, notes: Only for adjustments not in Final status., next: [E01]}
+      - {id: S07, name: Complete and post adjustment, type: userTask, lane: SYS_FIN, page: 205, notes: For adjustments in Final or Post to General Ledger status., next: [E01]}
+      - {id: E01, name: Adjustment action completed, type: endEvent, lane: SYS_FIN, page: 205}
+  - id: AHB-SUA-06
+    name: Subledger Journal Entry
+    page: 211
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration flow to enable 'Analyze Journal Entry' and several distinct operational paths (Create/Review, Analyze, Correct Invalid Entries). The 'Subledger Balances' section is excluded per instructions."
+    steps:
+      - {id: S01, name: Choose how to create the entry, type: startEvent, lane: SYS_FIN, page: 211, next: [{to: S02, label: Use Create Accounting process}, {to: S03, label: Create manual entry}]}
+      - {id: S02, name: Run the Create Accounting process, type: userTask, lane: SYS_FIN, page: 211, notes: "Uses accounting rules to generate entries; system assigns sequence names/numbers and creates secondary ledger/reporting currency entries where applicable.", next: [S04]}
+      - {id: S03, name: Enter manual subledger journal entry, type: userTask, lane: SYS_FIN, page: 211, notes: "Can be entered for primary or secondary ledgers; for primary ledgers only associated reporting currencies are auto-created.", next: [S04]}
+      - {id: S04, name: Review the journal entry, type: userTask, lane: SYS_FIN, page: 212, notes: "Search by status, unprocessed events, or lines; view in T-Accounts format or see underlying transactions and supporting references.", next: [S05]}
+      - {id: S05, name: Enable Analyze Journal Entry feature, type: userTask, lane: FIN_APP_ADMIN, page: 212, notes: "Configuration steps: Create role in Security Console with 'Review Accounting Diagnostic' policy; assign to users; run 'Import User and Role Application Security Data'.", next: [S06]}
+      - {id: S06, name: Navigate to Analyze Journal Entry page, type: userTask, lane: SYS_FIN, page: 213, notes: "Accessible via View Accounting (from Draft/Final status), Review Journal Entries, or Manage Accounting Errors.", next: [S07]}
+      - {id: S07, name: Analyze the journal entry, type: userTask, lane: SYS_FIN, page: 214, notes: "Review Journal Header (Accounting Method, Rule Set) and Journal Lines (Source Distribution, Accounting Rules).", next: [S08]}
+      - {id: S08, name: Correct invalid entries, type: userTask, lane: SYS_FIN, page: 216, notes: "Search for 'invalid' status on Review Journal Entries; update allowed attributes (not App Name, Event Type, Ledger/Transaction info); resubmit Create Accounting.", next: [E01]}
+      - {id: E01, name: Journal entry processed or analyzed, type: endEvent, lane: SYS_FIN, page: 216}
+  - id: AHB-SUA-07
+    name: Subledger Balances
+    page: 217
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two parallel paths after the initial accounting steps: one for setting the 'Maintain Supporting Reference Balances' configuration (with three options) and one for running the manual update task. This ensures all branches are reachable from S04."
+    steps:
+      - {id: S00, name: "Start: Subledger Balances", type: startEvent, lane: FIN_APP_ADMIN, page: 217, next: [S01]}
+      - {id: S01, name: Correct transaction attributes, type: userTask, lane: FIN_APP_ADMIN, page: 217, notes: "Attributes that cannot be updated: Application Name, Event Type, Ledger Name, Transaction Date, Transaction Number, Line Number.", next: [S02]}
+      - {id: S02, name: Save the update, type: userTask, lane: FIN_APP_ADMIN, page: 217, next: [S03]}
+      - {id: S03, name: Resubmit the Create Accounting process, type: userTask, lane: FIN_APP_ADMIN, page: 217, next: [S04]}
+      - {id: S04, name: Upload Transaction Data for Accounting Hub, type: userTask, lane: FIN_APP_ADMIN, page: 217, next: [S05]}
+      - {id: S05, name: Choose which path to follow, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 217, next: [{to: S06, label: Configuration Path}, {to: S13, label: Manual Update Path}]}
+      - {id: S06, name: Choose how to maintain balances, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 222, next: [{to: S07, label: All}, {to: S08, label: Nonzero balance only}, {to: S09, label: None}]}
+      - {id: S07, name: Set Maintain Supporting Reference Balances to All, type: userTask, lane: FIN_APP_ADMIN, page: 222, notes: "Maintains balances even if they net to zero. For balance sheet accounts, balances are carried forward to the next fiscal year; for profit and loss accounts, only until the last accounting period of the fiscal year.", next: [E01]}
+      - {id: S08, name: Set Maintain Supporting Reference Balances to Nonzero balance only, type: userTask, lane: FIN_APP_ADMIN, page: 222, notes: "Maintains balances only when they aren't zero. For balance sheet accounts, balances are carried forward to the next fiscal year unless both ending balance debit and credit are zero; for profit and loss accounts, balances are not carried across fiscal years even if the ending balance in the last accounting period is nonzero.", next: [E01]}
+      - {id: S09, name: Set Maintain Supporting Reference Balances to None, type: userTask, lane: FIN_APP_ADMIN, page: 222, notes: Does not maintain balances for any supporting references or account types., next: [E01]}
+      - {id: S13, name: "Run Update Subledger Accounting Balances process (XLABABUP)", type: manualTask, lane: FIN_APP_ADMIN, page: 221, notes: "Should be run manually if the auto run fails. Draft entries do not update balances; transactions must be accounted in Final.", next: [E01]}
+      - {id: E01, name: Balances updated or configuration set, type: endEvent, lane: FIN_APP_ADMIN, page: 223}
+  - id: AHB-SUA-08
+    name: Advanced Features
+    page: 223
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains multiple independent features (Accounting Class Usages, Accrual Reversals, Multiperiod Accounting, Profile Options, and Transaction Reversal). Per the rules for independent tasks with no stated order, these are modeled as branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SYS_FIN, page: 223, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SYS_FIN, page: 223, next: [{to: S03, label: Accounting Class Usages}, {to: S15, label: Accrual Reversals}, {to: S27, label: Multiperiod Accounting}, {to: S40, label: Profile Options}, {to: S46, label: Transaction Reversal}]}
+      - {id: S03, name: Manage Accounting Class Usages task, type: userTask, lane: SYS_FIN, page: 224, notes: "Enables grouping of accounting event classes for reports or processes; used to identify journal entry lines for mass additions.", next: [E01]}
+      - {id: S15, name: Define Accrual Reversal features, type: userTask, lane: SYS_FIN, page: 226, notes: "Includes assigning a date source to the Accrual Reversal Accounting Date attribute at the event class level (Next Day, First/Last Day of Next Period).", next: [S16]}
+      - {id: S16, name: Define journal entry rule set for reversal, type: userTask, lane: SYS_FIN, page: 226, notes: Create a rule set for the event type and select an accrual reversal accounting date source., next: [S17]}
+      - {id: S17, name: Import Accounting Transaction with reversals, type: userTask, lane: SYS_FIN, page: 226, notes: The Import process automatically submits Create Accounting for both accrual and reversal entries., next: [S18]}
+      - {id: S18, name: Resolve exceptions if any, type: userTask, lane: SYS_FIN, page: 226, notes: "If the accrual entry has exceptions, resolve them before manually submitting Create Accounting again.", next: [S19]}
+      - {id: S19, name: Submit Create Accrual Reversal Accounting, type: userTask, lane: SYS_FIN, page: 227, notes: Run this process to validate and set incomplete reversal entries to Final status., next: [S20]}
+      - {id: S20, name: Schedule Create Accrual Reversal Accounting, type: userTask, lane: SYS_FIN, page: 227, notes: "Run automatically in each accounting period; best practice is to run before closing the period.", next: [E02]}
+      - {id: S27, name: Define multiperiod attributes and classes, type: userTask, lane: SYS_FIN, page: 233, notes: "Assign a distribution formula to Entered Amount; assign sources to Multiperiod Start/End Date; define ORA_XLA_MUL_TIPERIOD_CLASS in the lookup.", next: [S28]}
+      - {id: S28, name: Define multiperiod Journal Line Rules, type: userTask, lane: SYS_FIN, page: 234, notes: Create a non-multiperiod rule for the deferral entry and a multiperiod rule for the recognition entry with the distribution formula., next: [S29]}
+      - {id: S29, name: Assign rules to accounting method, type: userTask, lane: SYS_FIN, page: 234, notes: Map the deferral and recognition rules to a single rule set and assign that set to the accounting method., next: [S30]}
+      - {id: S30, name: Schedule Create Multiperiod Accounting, type: userTask, lane: SYS_FIN, page: 234, notes: "Run after Create Accounting; for secondary ledgers run on the primary and each subledger level secondary.", next: [E03]}
+      - {id: S40, name: Configure Subledger Accounting Profile Options, type: userTask, lane: SYS_FIN, page: 243, notes: "Set options like XLA_DIAGNOSTIC_MODE (enable only when troubleshooting), ORA_XLA_DELETE_TARGET_MAPPINGS_ON_IMPORT, and various transfer/polling interval settings.", next: [E04]}
+      - {id: S46, name: Enable transaction reversal features, type: userTask, lane: SYS_FIN, page: 244, notes: "Enable the Flexible Configuration of the Accounting Flow feature and opt in; enable for specific subledgers.", next: [S47]}
+      - {id: S47, name: Import reversal transaction with Y indicator, type: userTask, lane: SYS_FIN, page: 244, notes: "Use the same transaction number and set the reversal indicator to Y; ensure GL date is on or before the original entry's GL date.", next: [E05]}
+      - {id: E01, name: Accounting Class Usages complete, type: endEvent, lane: SYS_FIN, page: 224}
+      - {id: E02, name: Accrual Reversals complete, type: endEvent, lane: SYS_FIN, page: 227}
+      - {id: E03, name: Multiperiod Accounting complete, type: endEvent, lane: SYS_FIN, page: 234}
+      - {id: E04, name: Profile Options configured, type: endEvent, lane: SYS_FIN, page: 243}
+      - {id: E05, name: Transaction Reversal complete, type: endEvent, lane: SYS_FIN, page: 244}
+  - id: AHB-SUA-09
+    name: Subledger Accounting Reporting
+    page: 245
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration flow for reversal accounting dates and several distinct procedures: running predefined reports, removing customizations from BI Publisher to recreate the Execution Report, and creating/viewing a Supporting References report in OTBI. The FAQ section is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Subledger Accounting Reporting", type: startEvent, lane: FIN_APP_ADMIN, page: 245, next: [S01]}
+      - {id: S01, name: Configure reversal accounting date source, type: userTask, lane: FIN_APP_ADMIN, page: 245, notes: Set an accounting rule to use a user-specified source for the reversal accounting date instead of the default Transaction Date. This allows backdated transactions while keeping the original transaction date for reference., next: [S02]}
+      - {id: S02, name: Run a predefined report, type: userTask, lane: FIN_APP_ADMIN, page: 247, notes: "Navigate to Scheduled Processes: Schedule New Process → Search process name → Enter parameters and options/schedule → Submit.", next: [S03]}
+      - {id: S03, name: Remove customizations from BI Publisher, type: userTask, lane: FIN_APP_ADMIN, page: 249, notes: "Log in to BI Publisher Enterprise; delete 'Create Multiperiod Accounting Execution Report' from /Shared Folders/Custom/Financials/Fusion Accounting Hub and the corresponding Data Model.", next: [S04]}
+      - {id: S04, name: Create a Supporting References report in OTBI, type: userTask, lane: FIN_APP_ADMIN, page: 250, notes: "Navigate to Reports and Analytics → Create Analysis → Select Subject Area: Subledger Accounting - Supporting Reference Real Time → Add/rename columns from the specified folders → Set Title as Table (skip Edit Table) → Filter by Ledger Name and Journal User Source Name → Save in My Folders.", next: [S05]}
+      - {id: S05, name: View the Supporting References report, type: userTask, lane: FIN_APP_ADMIN, page: 251, notes: "Expand navigation pane → My Folders → select report name → View. If no data appears, run Update Subledger Accounting Balances first.", next: [E01]}
+      - {id: E01, name: Reporting complete, type: endEvent, lane: FIN_APP_ADMIN, page: 251}
+  - id: AHB-SUA-10
+    name: FAQs for Subledger Accounting
+    page: 251
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: AHB-IPR
+  name: Intercompany Processing Rules
+  chapter: 8
+  page: 255
+  processes:
+  - id: AHB-IPR-01
+    name: Overview of Intercompany Processing Rules
+    page: 255
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IPR-02
+    name: Overview of Intercompany Balancing Rules
+    page: 255
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IPR-03
+    name: Overview of Intercompany Allocations
+    page: 256
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IPR-04
+    name: FAQs for Intercompany Allocations
+    page: 256
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-IPR-05
+    name: Intercompany Reconciliation
+    page: 257
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what happens after step 9; the process continues with report review."
+    steps:
+      - {id: S00, name: "Start: Intercompany Reconciliation", type: startEvent, lane: GL_MGR, page: 257, next: [S01]}
+      - {id: S01, name: Navigate to Springboard items from landing page, type: userTask, lane: GL_MGR, page: 257, next: [S02]}
+      - {id: S02, name: Click General Accounting Infolets, type: userTask, lane: GL_MGR, page: 257, next: [S03]}
+      - {id: S03, name: Click Reconcile Intercompany Accounts on IC Reconciliation infolet, type: userTask, lane: GL_MGR, page: 257, next: [S04]}
+      - {id: S04, name: Click Actions and Run, type: userTask, lane: GL_MGR, page: 257, next: [S05]}
+      - {id: S05, name: "Set report parameters (Provider Ledger, Period, Additional Currency)", type: userTask, lane: GL_MGR, page: 257, notes: "Ensure Provider Ledger and Provider Accounting Period match the dashboard; Additional Currency must also match.", next: [S06]}
+      - {id: S06, name: Select Conversion Rate Type and Conversion Date, type: userTask, lane: GL_MGR, page: 257, notes: These are enabled after selecting Additional Currency., next: [S07]}
+      - {id: S07, name: Submit and refresh until report appears, type: userTask, lane: GL_MGR, page: 257, notes: Period summary only displays after the Extract Intercompany Reconciliation process completes., next: [S08]}
+      - {id: S08, name: View history and check for unassigned legal entities, type: userTask, lane: GL_MGR, page: 257, notes: "'unassigned' means the primary balancing segment value is not assigned to a legal entity.", next: [S09]}
+      - {id: S09, name: Select an Entered Amount Difference item, type: userTask, lane: GL_MGR, page: 257, next: [S10]}
+      - {id: S10, name: Review GL balances and identify discrepancies, type: userTask, lane: GL_MGR, page: 257, notes: "Compare Intercompany Receivables vs Payables; drill down on lines that appear in only one balance.", next: [S11]}
+      - {id: S11, name: Review journal and reverse if incorrectly posted, type: userTask, lane: GL_MGR, page: 257, notes: "Click the line that appears in only one balance; review via the journal name; reverse incorrect postings.", next: [E01]}
+      - {id: E01, name: Intercompany Reconciliation complete, type: endEvent, lane: GL_MGR, page: 257}
+- id: AHB-CON
+  name: Consolidations
+  chapter: 9
+  page: 259
+  processes:
+  - id: AHB-CON-01
+    name: Overview of Consolidation
+    page: 259
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-CON-02
+    name: Example of Mapping Segments to Financial Management Dimensions
+    page: 259
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-CON-03
+    name: FAQs for Consolidations
+    page: 260
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: AHB-BUC
+  name: Budget Configuration
+  chapter: 10
+  page: 261
+  processes:
+  - id: AHB-BUC-01
+    name: Overview of Budget Configuration
+    page: 261
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-BUC-02
+    name: Overview of Integration with Oracle Enterprise Planning and Budgeting Cloud Service
+    page: 263
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: AHB-FIR
+  name: Financial Reporting
+  chapter: 11
+  page: 265
+  processes:
+  - id: AHB-FIR-01
+    name: Overview of Financial Reporting
+    page: 265
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FIR-02
+    name: FAQs for Financial Reporting
+    page: 265
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: AHB-FIR-03
+    name: Create a Financial Report
+    page: 266
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into six sub-topics as described in the guide; each major step below consolidates those sections while retaining all configuration details and best practices from the source."
+    steps:
+      - {id: S00, name: "Start: Create a Financial Report", type: startEvent, lane: FIN_APP_ADMIN, page: 266, next: [S01]}
+      - {id: S01, name: Prepare report files for export, type: userTask, lane: FIN_APP_ADMIN, page: 266, notes: "Copy all financial reports (or folders containing them) to the /shared/Custom/Financials folder. Create an implementation project with only 'Create Financial Statements' and use Manage Configuration Packages for export/import.", next: [S02]}
+      - {id: S02, name: Define basic financial report in Web Studio, type: userTask, lane: FIN_APP_ADMIN, page: 266, notes: "Open Workspace for Financial Reports; Launch via Tools menu. Create a new grid and select the chart of accounts data source (one cube per CoA/calendar combination). Best practice: turn on suppression at the Database Connection Server level.", next: [S03]}
+      - {id: S03, name: Arrange report dimensions, type: userTask, lane: FIN_APP_ADMIN, page: 267, notes: "Map Accounting Period to Columns; Account to Rows; Company to Page (company appears on each page and is selectable at runtime).", next: [S04]}
+      - {id: S04, name: Define revenue and expense rows, type: userTask, lane: FIN_APP_ADMIN, page: 267, notes: "Remove default selections; add total revenue account. Insert a text row between revenue/expense groups. For the expense parent accounts: remove the revenue parent selection and select the specific expense parent accounts with 'Place selections into separate rows' enabled.", next: [S05]}
+      - {id: S05, name: Add summary formulas, type: userTask, lane: FIN_APP_ADMIN, page: 268, notes: "Insert a Formula row with custom heading 'Total Expenses'. Use the SUM function with cell references (e.g., Sum([3:5])) and validate syntax via the toolbar check mark.", next: [S06]}
+      - {id: S06, name: Configure rolling 12-month range function, type: userTask, lane: FIN_APP_ADMIN, page: 269, notes: "Remove default period; select Range under Functions. Set Start Member to Relative Member with Current Point of View and an offset of -11 (to include the prior 11 periods). Set End Member to Current Point of View.", next: [S07]}
+      - {id: S07, name: Set user and grid points of view, type: userTask, lane: FIN_APP_ADMIN, page: 270, notes: "Enable Grid Point of View on the intersecting cell. Set Ledger to User POV (expand/select specific ledger), Scenario to Actual, Balance Amount to Period Activity, and Currency to USD.", next: [S08]}
+      - {id: S08, name: Configure grid setup and page axis, type: userTask, lane: FIN_APP_ADMIN, page: 271, notes: "Lock the Balance Amount selection in Setup Grid Point of View. Set Drill Through to allow GL access; set Zero Values to 0. Create a Prompt for Company with Alias labels and set Page Properties to Alias: Default so company names appear instead of numbers.", next: [S09]}
+      - {id: S09, name: Apply heading and expansion settings, type: userTask, lane: FIN_APP_ADMIN, page: 272, notes: "For the four data rows: set Heading Row Properties to Alias: Default (show account names) and Allow Expansion so parent accounts can be expanded.", next: [S10]}
+      - {id: S10, name: "Add logo, title, and chart", type: userTask, lane: FIN_APP_ADMIN, page: 273, notes: "In the report layout: add an Image for the company logo; a Text box with bold/centered styling for the title. Set Page Setup to Landscape. Add a Line chart in the Body section (rows 3-5) and define titles for Appearance, Legend, and Axes.", next: [E01]}
+      - {id: E01, name: Report saved and ready, type: endEvent, lane: FIN_APP_ADMIN, page: 273}
+- id: AHB-EAH
+  name: Extensions for Oracle Accounting Hub
+  chapter: 12
+  page: 275
+  processes:
+  - id: AHB-EAH-01
+    name: Enterprise Scheduler Jobs for Oracle Accounting Hub
+    page: 275
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends against deleting sources to avoid name conflicts; instead create new ones with unique names."
+    steps:
+      - {id: S00, name: "Start: Enterprise Scheduler Jobs for Oracle Accounting Hub", type: startEvent, lane: FIN_APP_ADMIN, page: 276, next: [S01]}
+      - {id: S01, name: Navigate to Manage Enterprise Scheduler Job Definitions and Job Sets, type: userTask, lane: FIN_APP_ADMIN, page: 276, next: [S02]}
+      - {id: S02, name: Select the Manage List of Values Sources tab, type: userTask, lane: FIN_APP_ADMIN, page: 276, next: [S03]}
+      - {id: S03, name: "Choose action: Create or Edit/Delete", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 276, next: [{to: S04, label: Create}, {to: S05, label: Edit or Delete}]}
+      - {id: S04, name: Enter source details and select type, type: userTask, lane: FIN_APP_ADMIN, page: 276, notes: "Select Application Name (use 'Application Toolkit' if unsure), enter a unique name, then choose Predefined (enter full path from help desk) or User Defined (enter SQL query)", next: [S06]}
+      - {id: S05, name: Modify application name or description, type: userTask, lane: FIN_APP_ADMIN, page: 277, notes: "Only the application name and description can be edited after creation; deletion is discouraged to avoid naming conflicts", next: [E01]}
+      - {id: S06, name: Save the list of values source, type: userTask, lane: FIN_APP_ADMIN, page: 277, next: [E01]}
+      - {id: E01, name: List of values source ready, type: endEvent, lane: FIN_APP_ADMIN, page: 278}

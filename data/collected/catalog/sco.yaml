@@ -1,0 +1,626 @@
+# Process catalog -- Supply Chain Orchestration (SCO). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: SCO
+  name: Supply Chain Orchestration
+  product: Oracle Fusion Cloud SCM
+  title: Using Supply Chain Orchestration
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauco/using-supply-chain-orchestration.pdf
+  source_part_no: G59723-01
+  source_file: fauco_26d_using-supply-chain-orchestration.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauco/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: SCO-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: SCO-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: SCO-HEL
+  name: Hello
+  chapter: 1
+  page: 1
+  processes:
+  - id: SCO-HEL-01
+    name: What's New in Using Supply Chain Orchestration
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SCO-HEL-02
+    name: Overview of Supply Chain Orchestration
+    page: 3
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SCO-HEL-03
+    name: How Supply Chain Orchestration Works
+    page: 13
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 14-16. The guide numbers send request, transform and assign, orchestrate, communicate, and fulfill. Planning Central, Order Promising, Order Management, Inventory min-max planning, and File-Based Data Import can send the request. Rule types are Supply Order Defaulting and Enrichment, Execution Document Creation, and Assignment. A scheduled process runs each orchestration process. Details are in Use Composites to Plan Supply. Make, buy, and transfer fulfillment are examples."
+    steps:
+      - {id: S01, name: An application is ready to request supply, type: startEvent, lane: SCM_OPS, page: 14, next: [S02]}
+      - {id: S02, name: Send a request to create supply, type: serviceTask, lane: SCM_OPS, page: 14, next: [S03]}
+      - {id: S03, name: Transform the supply request to a supply order and run the rules, type: serviceTask, lane: SCM_OPS, page: 15, next: [S04]}
+      - {id: S04, name: Use a scheduled process to run the orchestration process, type: serviceTask, lane: SCM_OPS, page: 15, next: [S05]}
+      - {id: S05, name: Orchestrate the supply order, type: serviceTask, lane: SCM_OPS, page: 15, next: [S06]}
+      - {id: S06, name: Call a web service to send and receive fulfillment messages, type: serviceTask, lane: SCM_OPS, page: 16, next: [S07]}
+      - {id: S07, name: Fulfill the item, type: serviceTask, lane: SCM_OPS, page: 16, next: [E01]}
+      - {id: E01, name: Status is communicated to the requesting application, type: endEvent, lane: SCM_OPS, page: 16}
+  - id: SCO-HEL-04
+    name: Use Supply Chain Orchestration in Your Back-to-Back Flows
+    page: 16
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 16 and 21. Design-time settings select the orchestration process at run time. Available-to-promise is also supported when inventory is already in the warehouse. The rules can select the warehouse or a drop-ship supplier. Printed pages 17-20 and 22-29 explain firm links, process contents, and worked examples for make, buy, transfer, drop ship, contract manufacturing, outside processing, and duplicate requests. Those examples do not add a click path."
+    steps:
+      - {id: S01, name: An item needs back-to-back fulfillment, type: startEvent, lane: SCM_OPS, page: 21, next: [S02]}
+      - {id: S02, name: Set Back-to-Back Enabled for the item in Product Management, type: userTask, lane: SCM_OPS, page: 21, next: [S03]}
+      - {id: S03, name: Create available-to-promise rules and sourcing rules in Global Order Promising, type: userTask, lane: SCM_OPS, page: 21, next: [S04]}
+      - {id: S04, name: Order Management uses the orchestration process to fulfill the item, type: serviceTask, lane: ORDER_MGMT_SPEC, page: 21, next: [S05]}
+      - {id: S05, name: Create and manage the supply order, type: serviceTask, lane: SCM_OPS, page: 16, next: [S06]}
+      - {id: S06, name: "Which type of flow?", type: exclusiveGateway, lane: SCM_OPS, page: 16, next: [{to: S07, label: Make}, {to: S08, label: Buy}, {to: S09, label: Transfer}]}
+      - {id: S07, name: Send work order to Manufacturing in Inventory, type: serviceTask, lane: SCM_OPS, page: 16, next: [S10]}
+      - {id: S08, name: Send purchase order to Purchasing, type: serviceTask, lane: SCM_OPS, page: 16, next: [S10]}
+      - {id: S09, name: Send transfer order to Inventory, type: serviceTask, lane: SCM_OPS, page: 16, next: [S10]}
+      - {id: S10, name: Track updates and statuses and send them to Order Management, type: serviceTask, lane: SCM_OPS, page: 16, next: [S11]}
+      - {id: S11, name: Close the supply order after Order Management ships the item, type: serviceTask, lane: SCM_OPS, page: 16, next: [E01]}
+      - {id: E01, name: The supply order is closed, type: endEvent, lane: SCM_OPS, page: 16}
+  - id: SCO-HEL-05
+    name: Deviations in Orchestrating Supply
+    page: 29
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 29-30. A deviation is a supply line that misses the promised delivery date or the promised quantity. The buy example splits a quantity of 100 into schedules of 50, 30, and 20. You can also manage exceptions for each tracking line. The guide does not give clicks for an alternate source. Overview of Managing Supply Lines starts on printed page 31."
+    steps:
+      - {id: S01, name: A supply line deviates from the promised date or quantity, type: startEvent, lane: SCM_OPS, page: 29, next: [S02]}
+      - {id: S02, name: "How do you manage the change?", type: exclusiveGateway, lane: SCM_OPS, page: 30, next: [{to: S03, label: Create and manage alternate supply sources}, {to: S04, label: Split a supply tracking line}]}
+      - {id: S03, name: Create and manage alternate supply sources that meet demand, type: userTask, lane: SCM_OPS, page: 30, next: [E01]}
+      - {id: E01, name: Alternate supply sources are managed, type: endEvent, lane: SCM_OPS, page: 30}
+      - {id: S04, name: Split the supply tracking line into a parallel flow for each line, type: serviceTask, lane: SCM_OPS, page: 30, next: [S05]}
+      - {id: S05, name: Manage the supply tracking lines in the Supply Overview work area, type: userTask, lane: SCM_OPS, page: 30, next: [E02]}
+      - {id: E02, name: Split tracking lines are available to manage, type: endEvent, lane: SCM_OPS, page: 30}
+  - id: SCO-HEL-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: SCO-OVE
+  name: Overview
+  chapter: 2
+  page: 31
+  processes:
+  - id: SCO-OVE-01
+    name: Overview of Managing Supply Lines
+    page: 31
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SCO-OVE-02
+    name: Manage Your Supply Process
+    page: 31
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 32-37. Walkthrough for item AS54888 on sales order 506624, using a make flow and contract manufacturing. Attribute tables on printed pages 34-35 are a field list. The guide stops after Operations and History on the work order."
+    steps:
+      - {id: S01, name: A notification reports an exception for an item, type: startEvent, lane: SCM_OPS, page: 32, next: [S02]}
+      - {id: S02, name: Go to the Supply Orchestration work area, type: userTask, lane: SCM_OPS, page: 33, next: [S03]}
+      - {id: S03, name: Search the Item column and click the Exceptions link, type: userTask, lane: SCM_OPS, page: 33, next: [S04]}
+      - {id: S04, name: "On Manage Supply Lines, click the supply order number", type: userTask, lane: SCM_OPS, page: 34, next: [S05]}
+      - {id: S05, name: Expand the top line and click the row with the exception, type: userTask, lane: SCM_OPS, page: 36, next: [S06]}
+      - {id: S06, name: Click Orchestration Plan, type: userTask, lane: SCM_OPS, page: 36, next: [S07]}
+      - {id: S07, name: "In Line Details, click the Make link", type: userTask, lane: SCM_OPS, page: 37, next: [S08]}
+      - {id: S08, name: Click the document number to open the work order, type: userTask, lane: SCM_OPS, page: 37, next: [S09]}
+      - {id: S09, name: "Examine the work order, including Operations and History", type: userTask, lane: SCM_OPS, page: 37, next: [E01]}
+      - {id: E01, name: Work order operations and history are visible, type: endEvent, lane: SCM_OPS, page: 37}
+  - id: SCO-OVE-03
+    name: Analytics for Supply Lines
+    page: 38
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Analytics catalog on printed page 38. It is not a click procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Navigate to Supply Lines Overview, type: startEvent, lane: SCM_OPS, page: 38, next: [S02]}
+      - {id: S02, name: View Deviations by Supply Type chart, type: userTask, lane: SCM_OPS, page: 38, notes: "Sunburst chart showing deviations (jeopardy, exception, error) for supply tracking lines. Double-click for details; use Detach to see the third ring with more detail on a separate page.", next: [S03]}
+      - {id: S03, name: View On Track by Supply Type chart, type: userTask, lane: SCM_OPS, page: 38, notes: "Compares supply order types (make, buy, transfer) that are on schedule based on fulfillment dates.", next: [S04]}
+      - {id: S04, name: View Status by Supply Type chart, type: userTask, lane: SCM_OPS, page: 38, notes: "Quick summary of buy, make, and transfer orders; e.g., comparing total quantity against Started status to identify factory issues.", next: [E01]}
+      - {id: E01, name: Charts reviewed, type: endEvent, lane: SCM_OPS, page: 38}
+  - id: SCO-OVE-04
+    name: Supply Line Status
+    page: 39
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Supply line status catalog on printed page 39. On Track, Jeopardy, Exception, and Error are statuses. Resubmit and Inactive are named for an error, and the guide does not give a click path. Confirm at review."
+    steps:
+      - {id: S01, name: Identify supply line status, type: startEvent, lane: SCM_OPS, page: 39, next: [S02]}
+      - {id: S02, name: Check if status is Error, type: exclusiveGateway, lane: SYS_BPM, page: 39, next: [{to: S03, label: Error}, {to: E01, label: Other status}]}
+      - {id: S03, name: Fix the error, type: userTask, lane: SCM_OPS, page: 39, notes: "Resubmit the supply line; if data is missing/invalid and cannot be corrected, mark the supply line as Inactive.", next: [E02]}
+      - {id: E01, name: "Status is not Error; no action required", type: endEvent, lane: SYS_BPM, page: 39}
+      - {id: E02, name: Error fixed or marked Inactive, type: endEvent, lane: SCM_OPS, page: 39}
+- id: SCO-SUL
+  name: Supply Lines
+  chapter: 3
+  page: 41
+  processes:
+  - id: SCO-SUL-01
+    name: Manage Supply Lines
+    page: 41
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 41-42. Cancel Supply Line is available only for outside processing, and only when Purchasing has not created a requisition or when Purchasing cancels the purchase order. A Supply Chain Administrator adds the Cancel Supply Lines privilege for a custom role that references Supply Chain Operations Manager. Cancel Remaining Quantity needs Initiate Order, Submit Order, Create Supply Request, and View Supply Line Details. For a partial shipment, orchestration reduces the requested quantity to the shipped quantity and closes the line. For a full shipment, it cancels the line."
+    steps:
+      - {id: S01, name: A supply line needs action, type: startEvent, lane: SCM_OPS, page: 41, next: [S02]}
+      - {id: S02, name: "Which supply line action?", type: exclusiveGateway, lane: SCM_OPS, page: 41, next: [{to: S03, label: Manage Supply Lines}, {to: S07, label: Cancel Supply Line}, {to: S08, label: Select an Alternative Source for Your Supply}, {to: S12, label: Cancel Remaining Quantity}]}
+      - {id: S03, name: "How do you open Manage Supply Lines?", type: exclusiveGateway, lane: SCM_OPS, page: 41, next: [{to: S04, label: "Tasks > Manage Supply Lines"}, {to: S05, label: Current State}]}
+      - {id: S04, name: "Click Tasks, then Manage Supply Lines", type: userTask, lane: SCM_OPS, page: 41, next: [S06]}
+      - {id: S05, name: Click a link in the Current State area, type: userTask, lane: SCM_OPS, page: 41, next: [S06]}
+      - {id: S06, name: Click the supply order number and examine Supply Order Details, type: userTask, lane: SCM_OPS, page: 41, next: [E01]}
+      - {id: E01, name: Supply line details are displayed, type: endEvent, lane: SCM_OPS, page: 41}
+      - {id: S07, name: "Click the supply line, then click Cancel Supply Line", type: userTask, lane: SCM_OPS, page: 41, next: [E02]}
+      - {id: E02, name: The outside-processing supply line is canceled, type: endEvent, lane: SCM_OPS, page: 41}
+      - {id: S08, name: Search Manage Supply Lines by Exception Date, type: userTask, lane: SCM_OPS, page: 41, next: [S09]}
+      - {id: S09, name: Click the supply order number, type: userTask, lane: SCM_OPS, page: 41, next: [S10]}
+      - {id: S10, name: "Which action?", type: exclusiveGateway, lane: SCM_OPS, page: 42, next: [{to: S11, label: Create Supply from the Best Alternate Source}, {to: S11, label: Recreate Supply from Original Source}]}
+      - {id: S11, name: Fulfill the sales order and update supply status, type: serviceTask, lane: SCM_OPS, page: 42, next: [E03]}
+      - {id: E03, name: Replacement supply is in progress, type: endEvent, lane: SCM_OPS, page: 42}
+      - {id: S12, name: Manually cancel the quantity that remains open on the line, type: userTask, lane: SCM_OPS, page: 42, next: [E04]}
+      - {id: E04, name: The remaining quantity is canceled, type: endEvent, lane: SCM_OPS, page: 42}
+  - id: SCO-SUL-02
+    name: Orchestrate Purchase Orders
+    page: 42
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 42-43. During a back-to-back buy flow, orchestration can create, update, or cancel a purchase order, record procurement events, and reply with a create, a cancel, or a split of the order, line, or schedule. The guide does not number those changes after the overview display."
+    steps:
+      - {id: S01, name: "Order Management, Planning, or Inventory has a supply request", type: startEvent, lane: SCM_OPS, page: 42, next: [S02]}
+      - {id: S02, name: Decomposition processes the request, type: serviceTask, lane: SCM_OPS, page: 42, app_service: Decomposition, next: [S03]}
+      - {id: S03, name: Create a supply order, type: serviceTask, lane: SCM_OPS, page: 42, next: [S04]}
+      - {id: S04, name: Create a request to create the purchase order, type: serviceTask, lane: SCM_OPS, page: 42, next: [S05]}
+      - {id: S05, name: Send the supply request to Oracle Procurement, type: serviceTask, lane: SCM_OPS, page: 42, next: [S06]}
+      - {id: S06, name: Procurement creates the purchase order, type: serviceTask, lane: SYS_PO, page: 42, app_service: Oracle Procurement, next: [S07]}
+      - {id: S07, name: A purchasing task tracks the purchase order, type: serviceTask, lane: SCM_OPS, page: 42, next: [S08]}
+      - {id: S08, name: The Overview page displays any exceptions, type: serviceTask, lane: SCM_OPS, page: 43, next: [E01]}
+      - {id: E01, name: Purchase order exceptions are visible, type: endEvent, lane: SCM_OPS, page: 43}
+  - id: SCO-SUL-03
+    name: Orchestrate Work Orders
+    page: 43
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed page 43. Back-to-back creates and reserves the work order for one sales order. With contract manufacturing, the work order tracks production at the contract manufacturer. Otherwise it fulfills the sales order in the manufacturer's own facility. A rejection creates a new tracking line for the rejected quantity. You can manually place a work order on hold while you resolve an exception. The guide does not give the hold clicks."
+    steps:
+      - {id: S01, name: "Order Management, Inventory Min-Max, or Planning has a supply request", type: startEvent, lane: SCM_OPS, page: 43, next: [S02]}
+      - {id: S02, name: Decomposition processes the request, type: serviceTask, lane: SCM_OPS, page: 43, app_service: Decomposition, next: [S03]}
+      - {id: S03, name: Create a supply order, type: serviceTask, lane: SCM_OPS, page: 43, next: [S04]}
+      - {id: S04, name: Create a request to create the work order, type: serviceTask, lane: SCM_OPS, page: 43, next: [S05]}
+      - {id: S05, name: Send the supply request to Oracle Manufacturing, type: serviceTask, lane: SCM_OPS, page: 43, next: [S06]}
+      - {id: S06, name: Manufacturing creates and tracks the work order, type: serviceTask, lane: SCM_OPS, page: 43, app_service: Oracle Manufacturing, next: [S07]}
+      - {id: S07, name: The Overview page displays any exceptions, type: serviceTask, lane: SCM_OPS, page: 43, next: [E01]}
+      - {id: E01, name: Work order exceptions are visible, type: endEvent, lane: SCM_OPS, page: 43}
+  - id: SCO-SUL-04
+    name: Orchestrate Transfer Orders
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed page 44. A document execution rule chooses a purchase order or a transfer order. If a fulfillment update cancels the order, orchestration manages the resulting change, such as rescheduling, the shipping method, or the requested date. The guide does not number that change path."
+    steps:
+      - {id: S01, name: A transfer supply request is received, type: startEvent, lane: SCM_OPS, page: 44, next: [S02]}
+      - {id: S02, name: Create a supply order, type: serviceTask, lane: SCM_OPS, page: 44, next: [S03]}
+      - {id: S03, name: Send a request to Inventory to create a transfer order, type: serviceTask, lane: SCM_OPS, page: 44, app_service: Inventory, next: [S04]}
+      - {id: S04, name: "Which document execution condition applies?", type: exclusiveGateway, lane: SCM_OPS, page: 44, next: [{to: S05, label: A buy and sell relationship exists}, {to: S05, label: separate legal entities}, {to: S06, label: All other conditions}]}
+      - {id: S05, name: Create a purchase order, type: serviceTask, lane: SYS_PO, page: 44, app_service: Oracle Procurement, next: [S07]}
+      - {id: S06, name: Create a transfer order, type: serviceTask, lane: SCM_OPS, page: 44, app_service: Inventory, next: [S07]}
+      - {id: S07, name: Ship inventory to the destination organization, type: serviceTask, lane: SCM_OPS, page: 44, next: [S08]}
+      - {id: S08, name: Display the order in the Supply Orchestration work area, type: serviceTask, lane: SCM_OPS, page: 44, next: [E01]}
+      - {id: E01, name: Purchase order or transfer order details are displayed, type: endEvent, lane: SCM_OPS, page: 44}
+  - id: SCO-SUL-05
+    name: Approve Replenishment Requisitions for Minimum and Maximum Requests
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 44-45. You do not need to do anything in the Supply Orchestration work area. The guide does not state a further result when the requisition is already approved."
+    steps:
+      - {id: S01, name: A minimum and maximum replenishment request is ready, type: startEvent, lane: SCM_OPS, page: 44, next: [S02]}
+      - {id: S02, name: Inventory sends the supply request, type: serviceTask, lane: SCM_OPS, page: 44, app_service: Inventory, next: [S03]}
+      - {id: S03, name: Source supply details from the purchasing application, type: serviceTask, lane: SCM_OPS, page: 44, next: [S04]}
+      - {id: S04, name: "Did the purchasing application already approve the requisition?", type: exclusiveGateway, lane: SCM_OPS, page: 45, next: [{to: E01, label: already approved}, {to: S05, label: "isn't approved"}]}
+      - {id: E01, name: No action is needed in the Supply Orchestration work area, type: endEvent, lane: SCM_OPS, page: 45}
+      - {id: S05, name: The purchasing application does not create the purchase order, type: serviceTask, lane: SYS_PO, page: 45, app_service: Oracle Procurement, next: [E02]}
+      - {id: E02, name: The purchase order is not created, type: endEvent, lane: SYS_PO, page: 45}
+  - id: SCO-SUL-06
+    name: Manage Reservations in Your Back-to-Back Flows
+    page: 45
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Reservation rules on printed page 45. You must reserve supply, one reservation for one demand, for a back-to-back, buy, make, transfer, or on-hand supply order, and not for partial fulfillment. The guide does not give a click path. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Manage Reservations in Your Back-to-Back Flows", type: startEvent, lane: SYS_IT, page: 45, next: [S01]}
+      - {id: S01, name: Orchestration verifies requisition approval, type: serviceTask, lane: SYS_IT, page: 45, app_service: Supply Orchestration Verification, next: [S02]}
+      - {id: S02, name: Choose reservation method, type: exclusiveGateway, lane: SCM_OPS, page: 45, next: [{to: S03, label: "Automated (Back-to-back flow)"}, {to: S04, label: "Manual (Insufficient automatic supply)"}]}
+      - {id: S03, name: System creates and manages reservation, type: serviceTask, lane: SYS_IT, page: 45, app_service: Automated Reservation Creation, next: [E01]}
+      - {id: S04, name: Create manual reservation, type: userTask, lane: SCM_OPS, page: 45, notes: "Used when Orchestration cannot create enough supply; one reservation per demand.", next: [S05]}
+      - {id: S05, name: Monitor manual reservations in work area, type: userTask, lane: SCM_OPS, page: 45, notes: "View details, linked orders (work/purchase/transfer), supply line status, and excess supply icons.", next: [S06]}
+      - {id: S06, name: Cancel manual reservation on order line cancellation, type: userTask, lane: SCM_OPS, page: 45, next: [E02]}
+      - {id: E01, name: Automated reservation active, type: endEvent, lane: SYS_IT, page: 45}
+      - {id: E02, name: Manual reservation managed, type: endEvent, lane: SCM_OPS, page: 45}
+  - id: SCO-SUL-07
+    name: Manage Manual Reservations in Your Back-To-Back Flows
+    page: 45
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 46-51. Try It for sales order 522478. Privileges are Initiate Order and Submit Order. The Back-to-Back section shows only when the item is enabled for back-to-back fulfillment. Supply Chain Orchestration does not automatically change a manual reservation when demand changes. The guide also says you can cancel a manual reservation when you cancel the order line, and an Excess Supply icon can appear. This walkthrough does not perform those actions. Printed page 53 starts Supply Request Exceptions."
+    steps:
+      - {id: S01, name: The order line does not have enough quantity, type: startEvent, lane: ORDER_MGMT_SPEC, page: 46, next: [S02]}
+      - {id: S02, name: Open the sales order from Manage Orders, type: userTask, lane: ORDER_MGMT_SPEC, page: 47, next: [S03]}
+      - {id: S03, name: "Click Fulfillment Lines, then Supply Details", type: userTask, lane: ORDER_MGMT_SPEC, page: 47, next: [S04]}
+      - {id: S04, name: Click the supply order number, type: userTask, lane: ORDER_MGMT_SPEC, page: 47, next: [S05]}
+      - {id: S05, name: Find the unassigned supply line that needs manual action, type: userTask, lane: SCM_OPS, page: 48, next: [S06]}
+      - {id: S06, name: "In Inventory Management, click Tasks, then Manage Reservations and Picks", type: userTask, lane: INVENTORY_USER, page: 48, next: [S07]}
+      - {id: S07, name: "Click Create Reservations, set the demand, and click Search", type: userTask, lane: INVENTORY_USER, page: 48, next: [S08]}
+      - {id: S08, name: Click Select and Add, type: userTask, lane: INVENTORY_USER, page: 49, next: [S09]}
+      - {id: S09, name: "Search for supply, enter the reserved quantity, and click OK", type: userTask, lane: INVENTORY_USER, page: 49, next: [S10]}
+      - {id: S10, name: Confirm the manual reservation on Manage Reservations and Picks, type: userTask, lane: INVENTORY_USER, page: 49, next: [S11]}
+      - {id: S11, name: Open the sales order again and examine Supply Details, type: userTask, lane: ORDER_MGMT_SPEC, page: 50, next: [S12]}
+      - {id: S12, name: "Click the supply order number, click Refresh, and expand the manual reservation line", type: userTask, lane: SCM_OPS, page: 50, next: [E01]}
+      - {id: E01, name: The manual reservation is visible and cannot be edited, type: endEvent, lane: SCM_OPS, page: 51}
+- id: SCO-ESR
+  name: Exceptions for Supply Requests
+  chapter: 4
+  page: 53
+  processes:
+  - id: SCO-ESR-01
+    name: Supply Request Exceptions
+    page: 53
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 53-54. A request in exception does not create a supply order. You cannot change a request from Manage Supply Exceptions. Mark as Inactive removes the message and leaves the problem. For project-driven supply chain, click Add Fields, then Project Number. Hold CTRL to select more than one row. The troubleshoot table is the next section."
+    steps:
+      - {id: S01, name: A supply request has an exception or is in jeopardy, type: startEvent, lane: SCM_OPS, page: 53, next: [S02]}
+      - {id: S02, name: Go to the Supply Orchestration work area, type: userTask, lane: SCM_OPS, page: 53, next: [S03]}
+      - {id: S03, name: Click the icon in the Exception Message column, type: userTask, lane: SCM_OPS, page: 53, next: [S04]}
+      - {id: S04, name: Read the message, type: userTask, lane: SCM_OPS, page: 54, next: [S05]}
+      - {id: S05, name: "Why did the exception happen?", type: exclusiveGateway, lane: SCM_OPS, page: 54, next: [{to: S06, label: "Your set up in orchestration isn't correct"}, {to: S07, label: "Data in the request is missing or isn't correct"}]}
+      - {id: S06, name: Fix the set up, type: userTask, lane: SCM_OPS, page: 54, next: [S08]}
+      - {id: S07, name: "Cancel the request, fix the data in the sending application, and resend it", type: userTask, lane: SCM_OPS, page: 54, next: [S08]}
+      - {id: S08, name: Refresh Manage Supply Exceptions and select the updated record, type: userTask, lane: SCM_OPS, page: 54, next: [S09]}
+      - {id: S09, name: Click Resubmit, type: userTask, lane: SCM_OPS, page: 54, next: [S10]}
+      - {id: S10, name: "Does the exception persist?", type: exclusiveGateway, lane: SCM_OPS, page: 54, next: [{to: E01, label: removes exception messages}, {to: S11, label: exception persists}]}
+      - {id: S11, name: Correct the underlying problem, type: userTask, lane: SCM_OPS, page: 54, next: [S09]}
+      - {id: E01, name: Orchestration attempts to orchestrate supply for the selected rows, type: endEvent, lane: SCM_OPS, page: 54}
+  - id: SCO-ESR-02
+    name: Troubleshoot Your Supply Chain Orchestration Flows
+    page: 54
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: SCO-ECI
+  name: Exceptions for Configured Items
+  chapter: 5
+  page: 63
+  processes:
+  - id: SCO-ECI-01
+    name: Manage Exceptions for Configured Items
+    page: 63
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 63 and 64. The situation table says orchestration either creates an exception and continues the sales order, or creates an error, sends it to Order Management, and stops the sales order. It says to use the logs, or to fix setup and resubmit the supply request, and it does not name those screens. Search attributes and the exception-type list are catalogs. Redesigned Pages is a related-topic link."
+    steps:
+      - {id: S01, name: A configured item exception needs attention, type: startEvent, lane: SCM_OPS, page: 63, next: [S02]}
+      - {id: S02, name: Go to the Supply Orchestration work area, type: userTask, lane: SCM_OPS, page: 63, next: [S03]}
+      - {id: S03, name: Click Manage Configured Item Exceptions, type: userTask, lane: SCM_OPS, page: 63, next: [S04]}
+      - {id: S04, name: "Which action?", type: exclusiveGateway, lane: SCM_OPS, page: 63, next: [{to: S05, label: Resubmit}, {to: S06, label: Ignore Exception}]}
+      - {id: S05, name: "Select one or more rows and click Actions > Resubmit", type: userTask, lane: SCM_OPS, page: 63, notes: Fix the problem that causes the exception before resubmitting., next: [E01]}
+      - {id: S06, name: "Select one or more rows and click Actions > Ignore Exception", type: userTask, lane: SCM_OPS, page: 64, notes: "The problem remains, and the exception no longer displays in the list.", next: [E02]}
+      - {id: E01, name: The configured item is resubmitted for processing, type: endEvent, lane: SCM_OPS, page: 63}
+      - {id: E02, name: The exception is removed from the list, type: endEvent, lane: SCM_OPS, page: 64}
+- id: SCO-COI
+  name: Configured Items
+  chapter: 6
+  page: 65
+  processes:
+  - id: SCO-COI-01
+    name: View Each Configured Item's Structure
+    page: 65
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed page 65. How Order Management Displays the Structure on printed pages 65 to 67 is a worked example of a bouquet on a sales order. It is not drafted. The guide does not state the ConfiguredItemService operations. Required components and configurable options must be the same across organizations."
+    steps:
+      - {id: S01, name: "A configured item's runtime structure needs to be examined", type: startEvent, lane: SCM_OPS, page: 65, next: [S02]}
+      - {id: S02, name: "Which method?", type: exclusiveGateway, lane: SCM_OPS, page: 65, next: [{to: S03, label: View Configured Item Structure page}, {to: S05, label: ConfiguredItemService}]}
+      - {id: S03, name: Use the Item attribute in the Search area to search for the configured item, type: userTask, lane: SCM_OPS, page: 65, next: [S04]}
+      - {id: S04, name: Use the Item Structure Details area to drill down to the configured item and configurable options, type: userTask, lane: SCM_OPS, page: 65, next: [E01]}
+      - {id: S05, name: Use the ConfiguredItemService web service to get the item structure, type: userTask, lane: SCM_OPS, page: 65, notes: The guide points to Overview of Using Web Services with Configure-to-Order and does not state the service operations., next: [E02]}
+      - {id: E01, name: The configured item structure is displayed, type: endEvent, lane: SCM_OPS, page: 65}
+      - {id: E02, name: The item structure is returned, type: endEvent, lane: SCM_OPS, page: 65}
+- id: SCO-SUR
+  name: Supply Requests
+  chapter: 7
+  page: 69
+  processes:
+  - id: SCO-SUR-01
+    name: Create Supply Requests
+    page: 69
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 69 to 73. The AS54888 quantities are an example. Use Different Units of Measure on printed page 71 describes a conversion that Supply Chain Orchestration sends to Oracle Purchasing, and it has no click path. Select Supply Source can also be opened from Enter Requisition Lines in Self Service Procurement. An item that is not planned is ranked by distance. A planned item is ranked by the Option Ranks attribute in Global Order Promising. The New Supply Request task can accept the default supply source, set Transfer Type to Inter Organization or Intra Organization, use the primary or a nonprimary unit of measure, and submit more than one request. The guide does not state the clicks that enable Use Redesigned Pages to Create Transfer Supply Requests. The inventory organization default applies only to the Create Supply Request page. The profile example sets SUPPLY_CHAIN_OPERATIONS_MANAGER to M1."
+    steps:
+      - {id: S01, name: An urgent supply request is needed outside the regular planning cycle, type: startEvent, lane: SCM_OPS, page: 69, next: [S02]}
+      - {id: S02, name: "Which procedure?", type: exclusiveGateway, lane: SCM_OPS, page: 69, next: [{to: S03, label: Create Supply Requests}, {to: S21, label: Include Project Details in Your Request}, {to: S25, label: Use the New Supply Request Task}, {to: S29, label: "Set Your Inventory Organization's Default Value"}]}
+      - {id: S03, name: "Where do you start?", type: exclusiveGateway, lane: SCM_OPS, page: 69, next: [{to: S04, label: Inventory Management work area}, {to: S07, label: Supply Orchestration work area}]}
+      - {id: S04, name: "Go to the Inventory Management work area and click Tasks > Manage Item Quantities", type: userTask, lane: SCM_OPS, page: 69, next: [S05]}
+      - {id: S05, name: "Search for the item, expand it, and notice the on-hand quantities", type: userTask, lane: SCM_OPS, page: 69, notes: The example searches for AS54888 and shows 50 on hand in organization V1 and 25 in organization M1. The guide says the values in your tree will be different., next: [S06]}
+      - {id: S06, name: "Click Actions > Request Transfer Order", type: userTask, lane: SCM_OPS, page: 69, notes: The Create Supply Request page displays the destination organization and a reference number., next: [S09]}
+      - {id: S07, name: Click the Create Supply Request tab, type: userTask, lane: SCM_OPS, page: 69, next: [S08]}
+      - {id: S08, name: "Click Change Organization, select the destination organization, and click OK", type: userTask, lane: SCM_OPS, page: 69, next: [S10]}
+      - {id: S09, name: "Set the item, requested quantity, unit of measure, and requested delivery date", type: userTask, lane: SCM_OPS, page: 70, next: [S11]}
+      - {id: S10, name: "Click Add Row, then set the item, requested quantity, unit of measure, and requested delivery date", type: userTask, lane: SCM_OPS, page: 70, next: [S11]}
+      - {id: S11, name: Click Select Supply Source, type: userTask, lane: SCM_OPS, page: 70, next: [S12]}
+      - {id: S12, name: "What does Select Supply Source show?", type: exclusiveGateway, lane: SCM_OPS, page: 70, next: [{to: S14, label: displays the source organizations}, {to: S13, label: error}]}
+      - {id: S13, name: "Go to the Security Console, create a role, and assign View Planning Supply Availability", type: userTask, lane: SCM_APP_ADMIN, page: 70, notes: "Role Category is SCM Job Roles. Function Security Policy Name is View Planning Supply Availability. Function Security Policy Code is MSP_VIEW_PLANNING_SUPPLY_AVAILABILITY_PRIV. Assign it to the inventory role, procurement role, or user that needs access. The guide says this topic uses predefined job roles and you must create your own.", next: [S14]}
+      - {id: S14, name: Select a source organization and click OK, type: userTask, lane: SCM_OPS, page: 71, next: [S15]}
+      - {id: S15, name: "Do you modify the supply details?", type: exclusiveGateway, lane: SCM_OPS, page: 71, next: [{to: S16, label: Additional Information}, {to: S17, label: "OK > Submit"}]}
+      - {id: S16, name: "In Supply Details, click Additional Information, modify the details, and click OK", type: userTask, lane: SCM_OPS, page: 71, next: [S17]}
+      - {id: S17, name: "Click OK > Submit", type: userTask, lane: SCM_OPS, page: 71, next: [S18]}
+      - {id: S18, name: "What is the validation result?", type: exclusiveGateway, lane: SCM_OPS, page: 71, next: [{to: S19, label: Succeeds}, {to: E02, label: Fails}]}
+      - {id: S19, name: Supply Chain Orchestration creates a supply order and sends the supply transfer details to Inventory Management, type: serviceTask, lane: SCM_OPS, page: 71, app_service: Supply Chain Orchestration, next: [S20]}
+      - {id: S20, name: Inventory Management creates the transfer order and displays the reference number and line number, type: serviceTask, lane: SCM_OPS, page: 71, app_service: Inventory Management, next: [E01]}
+      - {id: E01, name: The transfer order reference number and line number are displayed, type: endEvent, lane: SCM_OPS, page: 71}
+      - {id: E02, name: Inventory Management displays an error and does not create the transfer order, type: endEvent, lane: SCM_OPS, page: 71}
+      - {id: S21, name: Specify the project and task on the supply request for a transfer order, type: userTask, lane: SCM_OPS, page: 72, notes: You can start from the Create Supply Request page in the Supply Orchestration work area or the Manage Item Quantities page in the Inventory Management work area. The numbered steps do not repeat those clicks., next: [S22]}
+      - {id: S22, name: Supply Chain Orchestration gets default project attributes and does the Project Accounting Transaction Control validation, type: serviceTask, lane: SCM_OPS, page: 72, app_service: Supply Chain Orchestration, next: [S23]}
+      - {id: S23, name: Supply Chain Orchestration sends the validated project attributes and a create transfer order request to Inventory Management, type: serviceTask, lane: SCM_OPS, page: 72, app_service: Supply Chain Orchestration, next: [S24]}
+      - {id: S24, name: Inventory Management creates the transfer order with the project attributes, type: serviceTask, lane: SCM_OPS, page: 72, app_service: Inventory Management, next: [E03]}
+      - {id: E03, name: The transfer order includes the project attributes, type: endEvent, lane: SCM_OPS, page: 72}
+      - {id: S25, name: Make sure you have the New Supply Request privileges, type: userTask, lane: SCM_OPS, page: 72, notes: "Process Supply Order Interface (DOS_PROCESS_SUPPLY_ORDER_INTERFACE_PRIV), View Supply Orders (DOS_VIEW_SUPPLY_ORDERS_PRIV), Manage Supply Request Exceptions (DOS_MANAGE_SUPPLY_REQUEST_EXCEPTIONS_PRIV), and View Supply Order Exceptions and Status (DOS_VIEW_SUPPLY_ORDER_EXCEPTIONS_AND_STATUS_PRIV).", next: [S26]}
+      - {id: S26, name: Enable Use Redesigned Pages to Create Transfer Supply Requests, type: userTask, lane: SCM_APP_ADMIN, page: 72, notes: The guide says to see Overview of Setting Up Supply Chain Orchestration and does not state the enable clicks., next: [S27]}
+      - {id: S27, name: "Go to the Supply Orchestration work area and click Tasks > New Supply Request", type: userTask, lane: SCM_OPS, page: 73, notes: Do not use the Create Supply Request page., next: [S28]}
+      - {id: S28, name: Enter details on the New Supply Request page and click Create, type: userTask, lane: SCM_OPS, page: 73, next: [E04]}
+      - {id: E04, name: The transfer supply request is created, type: endEvent, lane: SCM_OPS, page: 73}
+      - {id: S29, name: Go to the Security Console work area and grant the Warehouse Manager role to the SUPPLY_CHAIN_OPERATIONS_MANAGER user, type: userTask, lane: SCM_APP_ADMIN, page: 73, next: [S30]}
+      - {id: S30, name: "Go to the Setup and Maintenance work area and click Tasks > Search", type: userTask, lane: SCM_APP_ADMIN, page: 73, next: [S31]}
+      - {id: S31, name: Search for and open Manage Administrator Profile Values, type: userTask, lane: SCM_APP_ADMIN, page: 73, next: [S32]}
+      - {id: S32, name: Search for profile option code RCS_DEFAULT_ORG_FOR_UOM, type: userTask, lane: SCM_APP_ADMIN, page: 73, next: [S33]}
+      - {id: S33, name: "In Profile Values, click Actions > New and set the profile values", type: userTask, lane: SCM_APP_ADMIN, page: 73, notes: Profile Level User. Product Name Supply Chain Management Common Components. User Name SUPPLY_CHAIN_OPERATIONS_MANAGER. Profile Value M1., next: [S34]}
+      - {id: S34, name: Sign in with the SUPPLY_CHAIN_OPERATIONS_MANAGER role, type: userTask, lane: SCM_OPS_MGR, page: 73, next: [S35]}
+      - {id: S35, name: "Go to the Supply Chain Orchestration work area and click Tasks > Create Supply Request", type: userTask, lane: SCM_OPS_MGR, page: 73, next: [S36]}
+      - {id: S36, name: Verify that the Inventory Organization attribute in the banner contains the profile value, type: userTask, lane: SCM_OPS_MGR, page: 73, next: [E05]}
+      - {id: E05, name: The Inventory Organization default is verified, type: endEvent, lane: SCM_OPS_MGR, page: 73}
+  - id: SCO-SUR-02
+    name: Use Composites to Plan Supply
+    page: 74
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Composite catalog on printed page 74. It lists supply types and composite names. It is not a click procedure. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Use Composites to Plan Supply", type: startEvent, lane: SCM_APP_ADMIN, page: 74, next: [S01]}
+      - {id: S01, name: "Which composite to configure?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 74, next: [{to: S02, label: Back-to-Back}, {to: S03, label: Contract Manufacturing}, {to: S04, label: Simple Buy}, {to: S05, label: Simple Make}, {to: S06, label: Simple Transfer}]}
+      - {id: S02, name: Configure Back-to-Back composite, type: userTask, lane: SCM_APP_ADMIN, page: 74, notes: "Uses DOS_DosOrchB2BPurchaseProcessComposite, DOS_DosOrchB2BTransferProcessComposite, DOS_DosOrchB2BMakeProcessComposite, and DOS_DosOrchB2BATPProcessComposite to fulfill supply requests from Order Management.", next: [E01]}
+      - {id: S03, name: Configure Contract Manufacturing composite, type: userTask, lane: SCM_APP_ADMIN, page: 74, notes: Uses DOS_DosOrchB2BContractMfgProcessComposite and DOS_DosOrchP2PContractMfgProcessComposite to fulfill supply requests from Order Management and Planning., next: [E01]}
+      - {id: S04, name: Configure Simple Buy composite, type: userTask, lane: SCM_APP_ADMIN, page: 74, notes: "Uses DOS_DosOrchSimpleBuyCreateProcessComposite, DOS_DosOrchSimpleBuyUpdateProcessComposite, and DOS_DosOrchSimpleBuyCancelProcessComposite to fulfill buy requests from Planning.", next: [E01]}
+      - {id: S05, name: Configure Simple Make composite, type: userTask, lane: SCM_APP_ADMIN, page: 74, notes: "Uses DOS_DosOrchSimpleMakeCreateProcessComposite, DOS_DosOrchSimpleMakeUpdateProcessComposite, and DOS_DosOrchSimpleMakeCancelProcessComposite to fulfill make requests from Planning.", next: [E01]}
+      - {id: S06, name: Configure Simple Transfer composite, type: userTask, lane: SCM_APP_ADMIN, page: 74, notes: "Uses DOS_DosOrchSimpleTransferCreateProcessComposite, DOS_DosOrchSimpleTransferUpdateProcessComposite, and DOS_DosOrchSimpleTransferCancelProcessComposite to fulfill transfer requests from Planning and Minimum Maximum planning.", next: [E01]}
+      - {id: E01, name: Composite configuration complete, type: endEvent, lane: SCM_APP_ADMIN, page: 74}
+  - id: SCO-SUR-03
+    name: Use Dual Units of Measure with Supply Chain Orchestration
+    page: 75
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 75 and 76. The back-to-back bullets about sales orders, pricing, and invoicing have no click path except the View menu. Production-report import details are in REST API for Oracle Supply Chain Management Cloud under Supply Chain Planning. Supply Chain Orchestration comes predefined to include dual units of measure in these reports, and no setup is required."
+    steps:
+      - {id: S01, name: Dual units of measure are used to fulfill demand, type: startEvent, lane: SCM_OPS, page: 75, next: [S02]}
+      - {id: S02, name: "Which procedure?", type: exclusiveGateway, lane: SCM_OPS, page: 75, next: [{to: S03, label: Create And Fulfill Sales Orders In Your Back-To-Back Flows}, {to: S04, label: Include Dual Units of Measure In Production Reports From Contract Manufacturers}]}
+      - {id: S03, name: Go to the Supply Orchestration work and use the View menu to display the secondary unit of measure and the secondary quantity, type: userTask, lane: SCM_OPS, page: 75, next: [E01]}
+      - {id: S04, name: "How is the production report received?", type: exclusiveGateway, lane: SCM_OPS, page: 75, next: [{to: S05, label: REST API}, {to: S06, label: "file-based data import (FBDI)"}, {to: S07, label: Supplier Portal}]}
+      - {id: S05, name: Import the primary and secondary unit of measure through REST API, type: userTask, lane: SCM_OPS, page: 75, next: [E02]}
+      - {id: S06, name: Import the primary and secondary unit of measure through file-based data import, type: userTask, lane: SCM_OPS, page: 75, next: [E02]}
+      - {id: S07, name: Upload the production report in the Supplier Portal, type: userTask, lane: SUPPLIER_INV_MGR, page: 75, next: [E03]}
+      - {id: E01, name: The secondary unit of measure and secondary quantity are displayed, type: endEvent, lane: SCM_OPS, page: 75}
+      - {id: E02, name: The production report includes the primary and secondary unit of measure, type: endEvent, lane: SCM_OPS, page: 75}
+      - {id: E03, name: The contract manufacturer uploaded the production report, type: endEvent, lane: SUPPLIER_INV_MGR, page: 75}
+  - id: SCO-SUR-04
+    name: Use File-Based Data Import or REST API to Update Projects on Transfer Orders
+    page: 76
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed page 76. The request can update on-hand supply, a transfer order, a work order, or a purchase order. Supply Chain Orchestration can receive the transfer request from Supply Chain Planning. The guide points to REST API for Oracle Supply Chain Management Cloud for examples and does not include the template columns or the API payload."
+    steps:
+      - {id: S01, name: Project attributes on a transfer order need to be updated, type: startEvent, lane: SCM_OPS, page: 76, next: [S02]}
+      - {id: S02, name: "Which interface?", type: exclusiveGateway, lane: SCM_OPS, page: 76, next: [{to: S03, label: Supply Order file-based data import template}, {to: S04, label: Supply Request REST API}]}
+      - {id: S03, name: Use the Supply Order file-based data import template to update the transfer order request, type: userTask, lane: SCM_OPS, page: 76, next: [S05]}
+      - {id: S04, name: Use the Supply Request REST API to update the transfer order request, type: userTask, lane: SCM_OPS, page: 76, next: [S05]}
+      - {id: S05, name: "What does the request include?", type: exclusiveGateway, lane: SCM_OPS, page: 76, next: [{to: S06, label: only the project and task}, {to: S07, label: complete set of project attributes}]}
+      - {id: S06, name: Supply Chain Orchestration gets default values for the missing project attributes, type: serviceTask, lane: SCM_OPS, page: 76, app_service: Supply Chain Orchestration, next: [S07]}
+      - {id: S07, name: Supply Chain Orchestration does a Project Accounting Transaction Control validation, type: serviceTask, lane: SCM_OPS, page: 76, app_service: Supply Chain Orchestration, next: [S08]}
+      - {id: S08, name: Supply Chain Orchestration sends the validated project attributes to Inventory Management, type: serviceTask, lane: SCM_OPS, page: 76, app_service: Supply Chain Orchestration, next: [S09]}
+      - {id: S09, name: "What does Inventory Management do?", type: exclusiveGateway, lane: SCM_OPS, page: 76, next: [{to: E01, label: updates the transfer order}, {to: S10, label: If the update fails}]}
+      - {id: S10, name: Inventory Management returns an error and the Supply Chain Orchestration work area displays it, type: serviceTask, lane: SCM_OPS, page: 76, app_service: Inventory Management, next: [E02]}
+      - {id: E01, name: The transfer order has the new project attributes, type: endEvent, lane: SCM_OPS, page: 76}
+      - {id: E02, name: The update error is displayed, type: endEvent, lane: SCM_OPS, page: 76}
+  - id: SCO-SUR-05
+    name: Use Supply Chain Orchestration to Add New Requisition Lines to Open Purchase Orders
+    page: 76
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 76 and 77. Printed page 78 is blank. You do not have to enable Use Supply Chain Orchestration to Add New Requisition Lines to Open Purchase Orders. The guide does not state the clicks for adding the purchase request onto the open purchase order. A planning or min-max request can go on any open purchase order. Disable Automatically Generate Orders on the blanket purchase agreement when a new requisition line must be added. A back-to-back request can go on any open purchase order except contract manufacturing or outside processing. Contract manufacturing goes only on a contract-manufacturing purchase order. Outside processing goes only on an outside-processing purchase order."
+    steps:
+      - {id: S01, name: A new requisition line should be added to an open purchase order, type: startEvent, lane: SCM_OPS, page: 76, next: [S02]}
+      - {id: S02, name: "Which procedure?", type: exclusiveGateway, lane: SCM_OPS, page: 77, next: [{to: S03, label: create a purchase request}, {to: S08, label: Change Feature Opt In}]}
+      - {id: S03, name: The Oracle application sends a request to Supply Chain Orchestration to create a purchase request, type: serviceTask, lane: SCM_OPS, page: 77, app_service: Supply Chain Orchestration, notes: "The guide names Oracle Planning, Oracle Order Management, Oracle Inventory Management, and Oracle Manufacturing.", next: [S04]}
+      - {id: S04, name: Supply Chain Orchestration sends a request to Oracle Procurement, type: serviceTask, lane: SCM_OPS, page: 77, app_service: Supply Chain Orchestration, next: [S05]}
+      - {id: S05, name: Procurement creates a purchase request, type: serviceTask, lane: SYS_PO, page: 77, app_service: Oracle Procurement, next: [S06]}
+      - {id: S06, name: Add the purchase request to an open purchase order, type: userTask, lane: SCM_OPS, page: 77, notes: The guide does not state the page or the clicks., next: [S07]}
+      - {id: S07, name: "Supply Chain Orchestration keeps the purchase orders, sales orders, and work orders synchronized", type: serviceTask, lane: SCM_OPS, page: 77, app_service: Supply Chain Orchestration, notes: "This covers back-to-back, contract manufacturing, and outside processing flows.", next: [E01]}
+      - {id: S08, name: "Go to the Setup and Maintenance work area, select the Procurement offering, and click Change Feature Opt In", type: userTask, lane: SCM_APP_ADMIN, page: 77, next: [S09]}
+      - {id: S09, name: "On the Opt In page, expand Procurement", type: userTask, lane: SCM_APP_ADMIN, page: 77, next: [S10]}
+      - {id: S10, name: "In the Purchasing row, click the pencil", type: userTask, lane: SCM_APP_ADMIN, page: 77, next: [S11]}
+      - {id: S11, name: Enable Add New Approved Requisitions to Existing Open Purchase Orders and click Done, type: userTask, lane: SCM_APP_ADMIN, page: 77, next: [E02]}
+      - {id: E01, name: "The purchase orders, sales orders, and work orders stay synchronized", type: endEvent, lane: SCM_OPS, page: 77}
+      - {id: E02, name: The purchasing feature is enabled, type: endEvent, lane: SCM_APP_ADMIN, page: 77}
+- id: SCO-REP
+  name: Reports
+  chapter: 8
+  page: 79
+  processes:
+  - id: SCO-REP-01
+    name: Create Reports for Supply Requests and Supply Orders
+    page: 79
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 79 to 87. Subject-area descriptions, benefits, and the wide-range examples are not click paths. Points to Consider names Filter, Edit Formula, Sort, Sort Ascending, Sort Descending, Add Sort Ascending, Add Sort Descending, and column properties, and it does not give a complete click path. The attribute list is a field catalog. Time Supply Request Creation Date is named as a time subject area. The date example uses Time Supply Request Need by Date. Manage Production Reports starts later on printed page 87 and is not included."
+    steps:
+      - {id: S01, name: A supply orchestration report is needed, type: startEvent, lane: SCM_OPS, page: 79, next: [S02]}
+      - {id: S02, name: "Which report?", type: exclusiveGateway, lane: SCM_OPS, page: 80, next: [{to: S03, label: supply requests that are in an error status}, {to: S12, label: Get a Full Picture of the Supply Chain}, {to: S15, label: Organize According to Date}]}
+      - {id: S03, name: Go to the Reports and Analytics work area, type: userTask, lane: SCM_OPS, page: 80, next: [S04]}
+      - {id: S04, name: Click Browse Catalogs, type: userTask, lane: SCM_OPS, page: 80, notes: Oracle Transactional Business Intelligence opens in a new browser tab., next: [S05]}
+      - {id: S05, name: "On the Catalog page, click New > Analysis", type: userTask, lane: SCM_OPS, page: 80, next: [S06]}
+      - {id: S06, name: Click Supply Chain Orchestration Supply Request Real Time, type: userTask, lane: SCM_OPS, page: 80, notes: The dialog also lists Supply Chain Orchestration Supply Order Real Time., next: [S07]}
+      - {id: S07, name: Drag the request columns onto Selected Columns and click Save Analysis, type: userTask, lane: SCM_OPS, page: 81, notes: "The example columns are Request Source, Request Status, Request Creation Date, Request Batch Number, and Request Supply Operation.", next: [S08]}
+      - {id: S08, name: Set the Request Creation Date custom format to m/d/yy and click Save Analysis, type: userTask, lane: SCM_OPS, page: 81, notes: "Click the gear next to Request Creation Date, click Column Properties, click Date Format, select Override Default Date Format, and leave m/d/yy in Custom Date Format.", next: [S09]}
+      - {id: S09, name: "In the Save As dialog, name the report All Requests in Error Status and click OK", type: userTask, lane: SCM_OPS, page: 81, next: [S10]}
+      - {id: S10, name: Filter Request Status is equal to Error and click Save Analysis, type: userTask, lane: SCM_OPS, page: 81, notes: "Click the gear next to Request Status, click Filter, and make sure Filter by Request Status Code is checked.", next: [S11]}
+      - {id: S11, name: Click Results and examine the results, type: userTask, lane: SCM_OPS, page: 81, next: [E01]}
+      - {id: S12, name: Expand the Supply Chain Orchestration Supply Order Real Time subject area, type: userTask, lane: SCM_OPS, page: 82, next: [S13]}
+      - {id: S13, name: Filter Work Order Number with operator Is Not Null, type: userTask, lane: SCM_OPS, page: 83, notes: "Add Work Order Number to Selected Columns, click the gear, and click Filter.", next: [S14]}
+      - {id: S14, name: Create similar filters for Supply Order Number and Purchase Order Number, type: userTask, lane: SCM_OPS, page: 83, next: [E02]}
+      - {id: S15, name: Drag Count of Supply Orders from Supply Order, type: userTask, lane: SCM_OPS, page: 84, notes: "Expand Supply Chain Orchestration Supply Order Real Time, then expand Supply Order.", next: [S16]}
+      - {id: S16, name: Drag Supply Order Source and Supply Order Status from Supply Header Details, type: userTask, lane: SCM_OPS, page: 84, next: [S17]}
+      - {id: S17, name: Drag Date Year from Time Supply Request Need by Date, type: userTask, lane: SCM_OPS, page: 84, next: [S18]}
+      - {id: S18, name: Click Save and name the report Count of Supply Orders According to Date, type: userTask, lane: SCM_OPS, page: 84, next: [S19]}
+      - {id: S19, name: Expand the Date Year column from the year down to the day, type: userTask, lane: SCM_OPS, page: 84, next: [E03]}
+      - {id: E01, name: The error-status supply request report is displayed, type: endEvent, lane: SCM_OPS, page: 81}
+      - {id: E02, name: "The report is limited to flows that include the sales order, supply order, purchase order, and work order", type: endEvent, lane: SCM_OPS, page: 83}
+      - {id: E03, name: Supply orders are organized by date, type: endEvent, lane: SCM_OPS, page: 84}
+  - id: SCO-REP-02
+    name: Manage Production Reports
+    page: 87
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 87 and 88. The contract manufacturer uses ProductionReportImportTemplate.xlsm. Supply Chain Orchestration processes it and sends operation transactions and material transactions to Oracle Manufacturing to update the contract manufacturing work order. The numbered upload procedure under Upload Production Reports is a separate section and is not included. The guide does not name the privileges required for the Supply Chain Collaboration path. The supplier can view only production reports for their own purchase orders. If the contract manufacturer provides all material, the Materials tab does not display any data."
+    steps:
+      - {id: S01, name: A contract manufacturing production report needs attention, type: startEvent, lane: SCM_OPS, page: 87, next: [S02]}
+      - {id: S02, name: "Which user?", type: exclusiveGateway, lane: SCM_OPS, page: 87, next: [{to: S03, label: Supplier or Contract Manufacturer}, {to: S06, label: Supply Chain Manager}]}
+      - {id: S03, name: Go to the Supplier Portal work area and click Manage Production Reports under Contract Manufacturing, type: userTask, lane: SUPPLIER_INV_MGR, page: 87, next: [S04]}
+      - {id: S04, name: "Which action?", type: exclusiveGateway, lane: SUPPLIER_INV_MGR, page: 88, next: [{to: S05, label: Upload}, {to: S10, label: Production Report}]}
+      - {id: S05, name: Upload the production report, type: userTask, lane: SUPPLIER_INV_MGR, page: 88, next: [S12]}
+      - {id: S12, name: "What happens after the upload?", type: exclusiveGateway, lane: SUPPLIER_INV_MGR, page: 88, next: [{to: S13, label: data validation error}, {to: E01, label: create records in the manufacturing application}]}
+      - {id: S13, name: Correct the data and upload again, type: userTask, lane: SUPPLIER_INV_MGR, page: 88, next: [S05]}
+      - {id: S06, name: "Which application?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 87, next: [{to: S07, label: Supply Orchestration work area}, {to: S08, label: "Original Equipment Manufacturers (OEM)"}]}
+      - {id: S07, name: "Go to the Supply Orchestration work area and click Tasks > Manage Production Reports", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 87, next: [S09]}
+      - {id: S08, name: "On the Supply Chain Collaboration Overview page, open supplier production reports and double-click Manage Production Reports", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 87, notes: Make sure you have the privileges needed to manage Supply Chain Orchestration. The guide does not name them., next: [S09]}
+      - {id: S09, name: "Which action?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 88, next: [{to: S14, label: Upload}, {to: S15, label: Resubmit}, {to: S16, label: Production Report}]}
+      - {id: S14, name: Upload a production report, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 87, notes: The access description says the supply chain manager can upload. The data-validation retry is stated for the supplier., next: [E02]}
+      - {id: S15, name: Resubmit the production report, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 88, notes: Use this when the manufacturing application could not update production data because of a system failure., next: [E03]}
+      - {id: S10, name: Click the link in the Production Report column, type: userTask, lane: SUPPLIER_INV_MGR, page: 88, next: [S11]}
+      - {id: S11, name: "Which tab?", type: exclusiveGateway, lane: SUPPLIER_INV_MGR, page: 88, next: [{to: S17, label: Completion}, {to: S18, label: Materials}]}
+      - {id: S17, name: Examine completion details and open Details for the lot and serial numbers, type: userTask, lane: SUPPLIER_INV_MGR, page: 88, next: [E04]}
+      - {id: S18, name: Examine material details and open Details for the lot and serial numbers, type: userTask, lane: SUPPLIER_INV_MGR, page: 88, next: [E05]}
+      - {id: S16, name: Click the link in the Production Report column, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 88, next: [S19]}
+      - {id: S19, name: "Which tab?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 88, next: [{to: S20, label: Completion}, {to: S21, label: Materials}]}
+      - {id: S20, name: Examine completion details and open Details for the lot and serial numbers, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 88, next: [E06]}
+      - {id: S21, name: Examine material details and open Details for the lot and serial numbers, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 88, next: [E07]}
+      - {id: E01, name: Records are created in the manufacturing application, type: endEvent, lane: SUPPLIER_INV_MGR, page: 88}
+      - {id: E02, name: The production report is uploaded, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 87}
+      - {id: E03, name: The production report is resubmitted, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 88}
+      - {id: E04, name: Completion lot and serial numbers are displayed, type: endEvent, lane: SUPPLIER_INV_MGR, page: 88}
+      - {id: E05, name: Material lot and serial numbers are displayed, type: endEvent, lane: SUPPLIER_INV_MGR, page: 88}
+      - {id: E06, name: Completion lot and serial numbers are displayed, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 88}
+      - {id: E07, name: Material lot and serial numbers are displayed, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 88}
+  - id: SCO-REP-03
+    name: Upload Production Reports
+    page: 88
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed page 88. The section ends when a system failure is resent by resubmitting the production report, or when the manufacturing application updates the work orders. The guide does not name the upload file template file name in this section, and it does not state what happens after a successful resubmit."
+    steps:
+      - {id: S01, name: Production data needs to be uploaded, type: startEvent, lane: SCM_OPS, page: 88, next: [S02]}
+      - {id: S02, name: "How is the file prepared?", type: exclusiveGateway, lane: SCM_OPS, page: 88, next: [{to: S03, label: upload file template}, {to: S04, label: sign in access}]}
+      - {id: S03, name: Use the upload file template to gather production data, type: userTask, lane: SCM_OPS, page: 88, notes: "If necessary, send the file to the supplier so they can fill it out.", next: [S05]}
+      - {id: S04, name: Provide the supplier with sign-in access to orchestration, type: userTask, lane: SCM_OPS, page: 88, next: [S06]}
+      - {id: S05, name: Use the Manage Production Reports page to upload the file, type: userTask, lane: SCM_OPS, page: 88, next: [S07]}
+      - {id: S06, name: Use the Manage Production Reports page to upload the file, type: userTask, lane: SUPPLIER_INV_MGR, page: 88, next: [S07]}
+      - {id: S07, name: Supply Chain Orchestration validates the uploaded data, type: serviceTask, lane: SCM_OPS, page: 88, app_service: Supply Chain Orchestration, next: [S08]}
+      - {id: S08, name: "What is the validation result?", type: exclusiveGateway, lane: SCM_OPS, page: 88, next: [{to: S09, label: cancels the upload}, {to: S10, label: creates production reports}]}
+      - {id: S09, name: Correct the data that caused the error and upload again, type: userTask, lane: SCM_OPS, page: 88, next: [S05]}
+      - {id: S10, name: Supply Chain Orchestration sends the reports to the manufacturing application, type: serviceTask, lane: SCM_OPS, page: 88, app_service: Supply Chain Orchestration, next: [S11]}
+      - {id: S11, name: "What happens when the reports are sent?", type: exclusiveGateway, lane: SCM_OPS, page: 88, next: [{to: S12, label: system failure}, {to: E01, label: update their work orders}]}
+      - {id: S12, name: Resubmit the production report, type: userTask, lane: SCM_OPS, page: 88, next: [E02]}
+      - {id: E01, name: The manufacturing application updates the work orders, type: endEvent, lane: SCM_OPS, page: 88}
+      - {id: E02, name: The production report is resubmitted, type: endEvent, lane: SCM_OPS, page: 88}

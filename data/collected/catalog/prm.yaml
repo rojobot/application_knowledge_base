@@ -1,0 +1,168 @@
+# Process catalog -- Product Recall Management (PRM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: PRM
+  name: Product Recall Management
+  product: Oracle Fusion Cloud SCM
+  title: Using Product Recall Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fampr/using-product-recall-management.pdf
+  source_part_no: G59758-01
+  source_file: fampr_26d_using-product-recall-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fampr/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/prm_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: PRM-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: PRM-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: PRM-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: PRM-OVE-01
+    name: Overview of Product Recall Management
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: PRM-OVE-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: PRM-CRN
+  name: Capture Recall Notices
+  chapter: 2
+  page: 3
+  processes:
+  - id: PRM-CRN-01
+    name: Overview of Recall Notices
+    page: 3
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: PRM-DUN
+  name: Duplicate Notices
+  chapter: 3
+  page: 9
+  processes:
+  - id: PRM-DUN-01
+    name: Resolve Duplicate Notices
+    page: 9
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source names no role for the person who reviews duplicates, so the procurement application administrator lane is used as in other SCM modules. The extract ends at step 3 (Confirm) on page 9; page 10 has no further text."
+    steps:
+      - {id: S01, name: "Recall notice captured from a supplier, a regulatory authority or another source", type: startEvent, lane: SYS_PO, page: 9, next: [S02]}
+      - {id: S02, name: "Validate the incoming notice for duplicates by comparing Oracle item number, Supplier Part Number and Manufacturer Part Number", type: serviceTask, lane: SYS_PO, page: 9, next: [S03]}
+      - {id: S03, name: Click Review Duplicates on the Recall Notices page, type: userTask, lane: PROC_APP_ADMIN, page: 9, next: [S04]}
+      - {id: S04, name: Select a potential duplicate on the Review and Select Duplicates page to open the Review Notice page and analyze the details, type: userTask, lane: PROC_APP_ADMIN, page: 9, next: [S05]}
+      - {id: S05, name: "Is the notice a duplicate?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 9, notes: "Retain the notice if lot numbers, serial numbers or containment actions differ significantly. A notice cannot be marked as a duplicate once locating items has started.", next: [{to: S06, label: "Yes"}, {to: E02, label: "No, retain the notice"}]}
+      - {id: S06, name: Click Confirm to accept the duplicate suggestion, type: userTask, lane: PROC_APP_ADMIN, page: 9, next: [S07]}
+      - {id: S07, name: Update the notice status to Duplicate and show it under the Completed tab, type: serviceTask, lane: SYS_PO, page: 9, next: [E01]}
+      - {id: E01, name: Notice closed as a duplicate, type: endEvent, lane: SYS_PO, page: 9}
+      - {id: E02, name: Notice retained for locating recalled parts, type: endEvent, lane: PROC_APP_ADMIN, page: 9}
+- id: PRM-LRP
+  name: Locate Recalled Parts
+  chapter: 4
+  page: 11
+  processes:
+  - id: PRM-LRP-01
+    name: Locate Recalled Parts
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source names no role for the person who runs Locate, so the procurement application administrator lane is used as in other SCM modules."
+    steps:
+      - {id: S01, name: Recall notice retained after duplicate validation, type: startEvent, lane: PROC_APP_ADMIN, page: 11, next: [S02]}
+      - {id: S02, name: "Initiate the Locate action on the recall notice, overriding the tracking dates if the notice gives specific distribution dates", type: userTask, lane: PROC_APP_ADMIN, page: 11, next: [S03]}
+      - {id: S03, name: Submit the Locate Recalled Parts scheduled process for the participating organizations in the recall parameters, type: serviceTask, lane: SYS_PO, page: 11, next: [S04]}
+      - {id: S04, name: "Is the item lot or serial controlled?", type: exclusiveGateway, lane: SYS_PO, page: 11, next: [{to: S05, label: Lot or serial controlled}, {to: S06, label: Plain item or non-catalog item}]}
+      - {id: S05, name: Trace the recalled parts using the lot or serial information captured in the recall notice, type: serviceTask, lane: SYS_PO, page: 11, next: [S07]}
+      - {id: S06, name: "Trace the affected parts over the recall tracking period (distribution start date to today, or the time fence in Recall Parameters)", type: serviceTask, lane: SYS_PO, page: 11, next: [S07]}
+      - {id: S07, name: "Trace across perpetual inventory, par and expense locations, and check in-transit shipments and unfulfilled purchase orders", type: serviceTask, lane: SYS_PO, page: 11, notes: Par subinventories associated with the item get trace details even with no movement history. Project inventory-enabled organizations and LPN-level tracing are not supported., next: [E01]}
+      - {id: E01, name: Recalled parts traced, type: endEvent, lane: SYS_PO, page: 11}
+  - id: PRM-LRP-02
+    name: Assignment of Tasks and Notifications
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Modelled from the assignment and notification description and the two workflows it leads into (pages 11 to 20). Inbound-shipment resolution statuses and the manual-action table are summarised in step notes rather than modelled as separate paths."
+    steps:
+      - {id: S01, name: Locate Recalled Parts scheduled process completes successfully, type: startEvent, lane: SYS_PO, page: 11, next: [S02]}
+      - {id: S02, name: Generate trace details and recall tasks for the recall notice, type: serviceTask, lane: SYS_PO, page: 11, next: [S03]}
+      - {id: S03, name: Send FYI notifications to stakeholders based on the user-defined business rules, type: serviceTask, lane: SYS_PO, page: 11, next: [S04]}
+      - {id: S04, name: Update the recall notice status to In Progress, type: serviceTask, lane: SYS_PO, page: 11, next: [S05]}
+      - {id: S05, name: "Which recall task workflow is set in the Recall Parameters?", type: exclusiveGateway, lane: SYS_PO, page: 12, next: [{to: S06, label: Recall Count Workflow}, {to: S12, label: Bypass Count Tasks Workflow}]}
+      - {id: S06, name: "Group trace records by the task grouping in Recall Parameters; first task is In Progress and later tasks Not Started", type: serviceTask, lane: SYS_PO, page: 13, next: [S07]}
+      - {id: S07, name: "Perform Physical Count and Quarantine Recalled Parts (or Deliver Recalled Parts to Quarantine Location for inbound parts)", type: userTask, lane: PROC_APP_ADMIN, page: 14, notes: "Counts are reported in Oracle Inventory Management through the Recall Counts responsive application, partner solutions, the Excel plug-in or the Inventory Count REST API, and the counted stock moves to the recall subinventory.", next: [S08]}
+      - {id: S08, name: "What is the replacement type in the recall notice?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 13, next: [{to: S09, label: Credit with or without product return}, {to: S11, label: Make correction to a product}]}
+      - {id: S09, name: Perform Scrap or Return to Supplier for Recalled Parts, type: userTask, lane: PROC_APP_ADMIN, page: 17, notes: Specify the recall notice number and line number in Oracle Receiving so the disposition is captured against the task., next: [S10]}
+      - {id: S10, name: Notify stakeholders to raise the debit memo and complete the Raise Debit Memo Against Disposition task automatically, type: serviceTask, lane: SYS_PO, page: 17, next: [E01]}
+      - {id: S11, name: Follow Recall Instructions and close the instructions task manually, type: userTask, lane: PROC_APP_ADMIN, page: 18, next: [E01]}
+      - {id: S12, name: "Generate bypass tasks by task grouping: inventory organization, location, subinventory or expense cost center", type: serviceTask, lane: SYS_PO, page: 19, next: [S13]}
+      - {id: S13, name: Optionally create bypass tasks manually and add containment instructions, type: userTask, lane: PROC_APP_ADMIN, page: 19, next: [S14]}
+      - {id: S14, name: "Send FYI notifications to assigned stakeholders, including substitute items for in-transit tasks", type: serviceTask, lane: SYS_PO, page: 20, next: [S15]}
+      - {id: S15, name: Carry out the containment action and mark the task Completed with a containment action code, type: userTask, lane: PROC_APP_ADMIN, page: 20, next: [E01]}
+      - {id: E01, name: "All mandatory tasks completed; notice moves to Pending Closure", type: endEvent, lane: SYS_PO, page: 20}
+- id: PRM-CLR
+  name: Closure of Recall Notice
+  chapter: 5
+  page: 21
+  processes:
+  - id: PRM-CLR-01
+    name: Closure of Recall Notice
+    page: 21
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source names no role for manual closure, so the procurement application administrator lane is used as in other SCM modules."
+    steps:
+      - {id: S01, name: "All tasks on a recall notice line are marked Completed, automatically or manually", type: startEvent, lane: SYS_PO, page: 21, next: [S02]}
+      - {id: S02, name: Close the recall notice line automatically, type: serviceTask, lane: SYS_PO, page: 21, next: [S03]}
+      - {id: S03, name: Retain the notice in Pending Closure status once all recall tasks are completed, type: serviceTask, lane: SYS_PO, page: 21, next: [S04]}
+      - {id: S04, name: "Are recalled parts received while the notice is in Pending Closure?", type: exclusiveGateway, lane: SYS_PO, page: 21, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: Create new recall tasks automatically and take containment action on the incoming materials, type: serviceTask, lane: SYS_PO, page: 21, next: [S06]}
+      - {id: S06, name: "How is the notice closed?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 21, next: [{to: S07, label: Manual closure}, {to: S08, label: Automatic closure}]}
+      - {id: S07, name: "Confirm closure with the recalling firm, or close the notice when there is sufficient evidence that the recall has concluded", type: userTask, lane: PROC_APP_ADMIN, page: 21, next: [E01]}
+      - {id: S08, name: Run the scheduled Close Recall Notices process to move notices past the configured time fence from Pending Closure to Closed, type: serviceTask, lane: SYS_PO, page: 21, next: [E01]}
+      - {id: E01, name: Recall notice is closed and incoming shipments are no longer tracked, type: endEvent, lane: SYS_PO, page: 21}

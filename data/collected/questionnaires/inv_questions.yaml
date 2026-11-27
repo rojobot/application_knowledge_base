@@ -1,0 +1,855 @@
+# catalog links: to be added when this module is scoped against its Oracle guide(s). Refined 2026-10-06: broad questions split by guide section (v1 in archive/questionnaires_pre_refine_2026-10-06/).
+# Reorganized by business process on 2026-10-04. Sections are processes (`process:` holds the code) and every
+# question ID is <process code>-Q<n>, for example C2C-PAY-Q4. `was:` holds the pre-reorganization ID;
+# questionnaires/id_map.yaml lists every old -> new pair.
+# IDs are FROZEN once a questionnaire has gone out: never renumber or reuse one. A new question needs no id;
+# the renderer gives it the next free number in its section. Retired questions: delete them; their answers
+# move to the Archive sheet and the number is not reused.
+
+prefix: INV
+title: Inventory Questionnaire
+version: v2
+business_intro: This questionnaire helps us understand how your area works today, so we can compare it with how the new
+  Oracle system works. Please answer in your own words; approximate numbers are fine. If a question doesn't apply to
+  your area, say so.
+sections:
+- name: Foundation and Enterprise Configuration
+  process: IVM-FND
+  questions:
+  - id: IVM-FND-Q1
+    text: Which Legal Entities and Business Units currently transact inventory?
+    catalog:
+    - IVM-CFG-01
+    - IVM-CFG-03
+    was: INV-01
+  - id: IVM-FND-Q2
+    text: List current Inventory Organizations (by facility/site).
+    catalog:
+    - IVM-CFG-01
+    - IVM-CFG-03
+    was: INV-02
+  - id: IVM-FND-Q3
+    text: For each Inventory Organization, identify associated Business Unit and default receiving/shipping parameters.
+    catalog:
+    - IVM-CFG-01
+    - IVM-CFG-03
+    was: INV-03
+  - id: IVM-FND-Q4
+    text: Is a single Item Master currently shared across Inventory Organizations?
+    catalog:
+    - IVM-CFG-29
+    was: INV-04
+  - id: IVM-FND-Q5
+    text: Define Cost Organizations and Cost Books (primary and any secondary reporting books).
+    catalog: [SCC-VAL-01]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-05
+  - id: IVM-FND-Q6
+    text: List base currency per ledger and any cross-currency needs impacting valuation and reporting.
+    catalog: [CFG-ENT-06]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-06
+  - id: IVM-FND-Q7
+    text: Identify units of measure (UOM) and required UOM conversions (stocking vs. purchasing vs. selling).
+    catalog:
+    - IVM-CFG-06
+    was: INV-07
+  - id: IVM-FND-Q8
+    text: Identify calendars and cut-off rules relevant to period close for Inventory and Cost Management.
+    catalog:
+    - IVM-CFG-30
+    was: INV-08
+  - id: IVM-FND-Q9
+    text: Which inventory roles and work area tasks does the business need, and who uses the inventory management work area?
+    catalog:
+    - IVM-OVR-02
+    - IVM-OVR-03
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: IVM-FND-Q10
+    text: 'Which inventory settings need an owner and decision: ABC assignment groups, item transaction defaults, lot
+      and serial attribute mapping, overpicks, consumption rules, intersubinventory parameters, extra fields and mobile
+      or infolet options?'
+    catalog:
+    - IVM-CFG-10
+    - IVM-CFG-12
+    - IVM-CFG-16
+    - IVM-CFG-20
+    - IVM-CFG-21
+    - IVM-CFG-22
+    - IVM-CFG-23
+    - IVM-CFG-24
+    - IVM-CFG-31
+    - IVM-CFG-32
+    note: Added 2026-10-06 to close guide sections that no question covered.
+- name: Receiving and Put-away
+  process: RCG-RCV
+  questions:
+  - id: RCG-RCV-Q1
+    text: Do suppliers currently send Advance Shipment Notices (ASNs)?
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [RCG-MSG-01, RCG-MSG-02]
+    was: INV-18
+  - id: RCG-RCV-Q2
+    text: 'Receiving routing: standard vs. inspection required. Define inspection criteria and sampling.'
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [RCG-EXP-02, RCG-INS-01, RCG-INS-02]
+    was: INV-19
+  - id: RCG-RCV-Q3
+    text: Quality/hold statuses at receipt (e.g., quarantine, QA hold, restricted).
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [RCG-INS-02, IVM-CFG-13]
+    was: INV-20
+  - id: RCG-RCV-Q4
+    text: Default putaway rules and preferred subinventories/locators.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [RCG-PUT-01, RCG-EXP-03]
+    was: INV-21
+  - id: RCG-RCV-Q5
+    text: Over-receipts, tolerances, and handling of discrepancies/returns to supplier.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [RCG-EXC-01, RCG-RET-01, RCG-RCV-01]
+    was: INV-22
+  - id: RCG-RCV-Q6
+    text: Use of mobile/scanning at receiving (label print at dock, license plate/LPN if applicable).
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-MOB-05, IVM-LPN-01]
+    was: INV-23
+  - id: RCG-RCV-Q7
+    text: Who receives goods at each site (stores, departments, field staff), and do departments confirm their own deliveries?
+    catalog:
+    - RCG-OVR-03
+    - RCG-SSR-02
+    - RCG-RSR-07
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q8
+    text: Should requesters confirm receipt themselves from a phone or browser, and what are the rules for receiving
+      on behalf of someone else?
+    catalog:
+    - RCG-SSR-01
+    - RCG-RSR-02
+    - RCG-RSR-04
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q9
+    text: How are deliveries recorded when goods arrive without a purchase order, and who resolves them?
+    catalog:
+    - RCG-UNO-01
+    - RCG-UNO-02
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q10
+    text: How are partial deliveries, over-deliveries and damaged goods handled, and who is told?
+    catalog:
+    - RCG-EXC-01
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q11
+    text: Where are goods put away after receipt, and is put-away recorded separately from the receipt?
+    catalog:
+    - RCG-PUT-01
+    - RCG-DLV-01
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q12
+    text: Are lot or serial numbers captured at receipt for expense items or maintenance work (for example fleet parts)?
+    catalog:
+    - RCG-EXP-04
+    - RCG-EXP-05
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q13
+    text: Are goods received for transfers between sites or from internal requisitions, and who receives them?
+    catalog:
+    - RCG-EXP-09
+    - RCG-RET-03
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q14
+    text: Do suppliers or outside systems (scanners, supplier systems) send delivery notices or receipts electronically?
+    catalog:
+    - RCG-MSG-05
+    - RCG-INT-01
+    - RCG-INT-03
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q15
+    text: What receiving reports do you need (open receipts, receipt traveler, transaction history, activity by supplier)?
+    catalog:
+    - RCG-PRC-02
+    - RCG-PRC-03
+    - RCG-PRC-05
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q16
+    text: Are signatures or electronic records required as proof of delivery?
+    catalog:
+    - RCG-RCV-05
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q17
+    text: Do you receive stock owned by the supplier (consignment) and how is it returned?
+    catalog:
+    - RCG-EXP-08
+    - RCG-RET-02
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q18
+    text: Does the business ever have goods shipped straight to a customer or third party, or buy specifically to fill a
+      sales order?
+    catalog:
+    - RCG-DRP-01
+    - RCG-B2B-01
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q19
+    text: Do you send items out to a vendor for work and receive them back (outside processing)?
+    catalog:
+    - RCG-OSP-01
+    - RCG-OSP-02
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RCG-RCV-Q20
+    text: How do receivers find and view receipts, cancel inbound shipments, see parent and child transactions and history,
+      and correct consignment lines?
+    catalog:
+    - RCG-OVR-02
+    - RCG-INB-02
+    - RCG-EXP-01
+    - RCG-EXP-06
+    - RCG-EXP-07
+    - RCG-COR-02
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: RCG-RCV-Q21
+    text: 'Drop shipments, Brazil fiscal documents and outside processing: do any of these apply to the business, or can
+      they be left out?'
+    catalog:
+    - RCG-DRP-02
+    - RCG-DRP-03
+    - RCG-DRP-04
+    - RCG-BRZ-01
+    - RCG-BRZ-02
+    - RCG-OSP-03
+    - RCG-OSP-04
+    - RCG-OSP-05
+    note: 'Scope confirmation for the workshop: the guide sections linked here are marked review. Added 2026-10-06.'
+  - id: RCG-RCV-Q22
+    text: 'Which receiving housekeeping and messages are needed: purging interface data, receipt advice and confirmations
+      to suppliers, and integration status checks?'
+    catalog:
+    - RCG-PRC-04
+    - RCG-PRC-06
+    - RCG-MSG-03
+    - RCG-MSG-04
+    - RCG-INT-02
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: RCG-RCV-Q23
+    text: Should requesters use the self-service and responsive receiving apps (my receipts, search, new receipts, updates),
+      and who would set up their search indexes?
+    catalog:
+    - RCG-SSR-03
+    - RCG-SSR-04
+    - RCG-RSR-01
+    - RCG-RSR-03
+    - RCG-RSR-05
+    - RCG-RSR-06
+    - RCG-RSR-08
+    - RCG-RSR-09
+    - RCG-RSR-10
+    - RCG-RSR-11
+    - RCG-RSR-12
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: RCG-RCV-Q24
+    text: 'Which receiving settings are needed: printing shipping documents, receipt date validation, integration with
+      a warehouse or logistics provider, and the self-service apps?'
+    catalog:
+    - RCG-RCV-02
+    - RCG-RCV-03
+    - RCG-RCV-04
+    - RCG-RCV-06
+    - RCG-RCV-07
+    note: Added 2026-10-06 to close guide sections that no question covered.
+- name: Storage Locations and Warehouse Operations
+  process: IVM-LOC
+  questions:
+  - id: IVM-LOC-Q1
+    text: List current subinventories (finished goods, raw materials, QA, staging, etc.).
+    catalog:
+    - IVM-CFG-02
+    was: INV-24
+  - id: IVM-LOC-Q2
+    text: Locator structure (e.g., building-aisle-rack-bin) and capacity considerations.
+    catalog:
+    - IVM-CFG-02
+    was: INV-25
+  - id: IVM-LOC-Q3
+    text: Fixed picking and default shipping locations needed?
+    catalog:
+    - IVM-CFG-18
+    - IVM-CFG-19
+    was: INV-26
+  - id: IVM-LOC-Q4
+    text: Cross-dock or flow-through requirements.
+    catalog:
+    - IVM-XDK-01
+    - IVM-XDK-02
+    was: INV-27
+  - id: IVM-LOC-Q5
+    text: Container/LPN handling and cartonization needs.
+    catalog:
+    - IVM-LPN-01
+    - IVM-LPN-05
+    was: INV-28
+  - id: IVM-LOC-Q6
+    text: Are mobile tasks (pick/putaway/move) and barcode scanning currently used on the floor?
+    catalog:
+    - IVM-MOB-01
+    - IVM-MOB-15
+    - IVM-ATK-06
+    was: INV-29
+  - id: IVM-LOC-Q7
+    text: Which mobile or scanning tasks do storekeepers need (receive, put away, pick, count, transfer), and on which
+      devices?
+    catalog:
+    - IVM-MOB-04
+    - IVM-MOB-05
+    - IVM-MOB-07
+    - IVM-MOB-11
+    - IVM-MOB-13
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-LOC-Q8
+    text: Which barcode labels must be printed (items, locations, bins), and are any medical or healthcare labelling
+      standards required?
+    catalog:
+    - IVM-MOB-16
+    - IVM-MOB-17
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-LOC-Q9
+    text: Is stock ever set aside for a specific capital project or grant, and how is it received, issued and returned?
+    catalog:
+    - IVM-PRJ-01
+    - IVM-PRJ-02
+    - IVM-PRJ-03
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-LOC-Q10
+    text: Do you need task assignment for storekeepers, license plates on containers or cross-docking, knowing these
+      may need an additional Oracle subscription?
+    catalog:
+    - IVM-AIN-04
+    - IVM-ATK-01
+    - IVM-XDK-03
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-LOC-Q11
+    text: Does the business ship stock to customers or outside parties, or buy specifically to fill a sales order?
+    catalog:
+    - IVM-MOB-14
+    - IVM-B2B-01
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-LOC-Q12
+    text: 'Which mobile tasks beyond receiving and picking are needed: stock inquiries, inspecting and delivering goods,
+      lot and serial capture, miscellaneous and interorganization transactions?'
+    catalog:
+    - IVM-MOB-03
+    - IVM-MOB-06
+    - IVM-MOB-08
+    - IVM-MOB-09
+    - IVM-MOB-10
+    - IVM-MOB-12
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: IVM-LOC-Q13
+    text: 'Back-to-back orders, project-specific stock and the extra system settings for advanced inventory: do any apply
+      to the business, or can they be left out?'
+    catalog:
+    - IVM-B2B-02
+    - IVM-B2B-03
+    - IVM-PRJ-04
+    - IVM-PRJ-05
+    - IVM-ABF-03
+    note: 'Scope confirmation for the workshop: the guide sections linked here are marked review. Added 2026-10-06.'
+- name: Inventory Transactions and Controls
+  process: IVM-TRX
+  questions:
+  - id: IVM-TRX-Q1
+    text: Inter-org and intra-org transfer needs; transfer order usage between facilities.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-TRX-01, IVM-TRX-03, IVM-TRO-01]
+    was: INV-30
+  - id: IVM-TRX-Q2
+    text: Reservation/allocation strategy to support order fulfillment or work orders.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-TRX-08]
+    was: INV-31
+  - id: IVM-TRX-Q3
+    text: Lot/serial capture points (receipt, putaway, pick, ship) and genealogy needs.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-LOT-01, IVM-LOT-02]
+    was: INV-32
+  - id: IVM-TRX-Q4
+    text: Backflush or kit/pack transactions required (for light assembly or maintenance kitting)?
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-TRO-16]
+    was: INV-33
+  - id: IVM-TRX-Q5
+    text: Handling of damaged, expired, or nonconforming inventory (disposition rules).
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-CFG-13, IVM-CFG-15]
+    was: INV-34
+  - id: IVM-TRX-Q6
+    text: Transaction approval controls or workflow notifications required for adjustments/moves.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-TRX-02, IVM-CFG-11]
+    was: INV-35
+  - id: IVM-TRX-Q7
+    text: What stock transactions do storekeepers do besides receipts and issues (adjustments, scrap, returns to stock,
+      transfers between storerooms), and who is allowed to do each?
+    catalog:
+    - IVM-TRX-02
+    - IVM-TRX-03
+    - IVM-CFG-11
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q8
+    text: How are parts reserved or picked for a job or department request, and how does a requester know stock is held
+      for them?
+    catalog:
+    - IVM-TRX-08
+    - IVM-TRX-09
+    - IVM-CFG-17
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q9
+    text: Do you move stock between storerooms or sites, and who requests, approves and tracks those transfers?
+    catalog:
+    - IVM-TRO-01
+    - IVM-TRO-02
+    - IVM-TRO-03
+    - IVM-TRX-04
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q10
+    text: When a part is short at one storeroom, what substitute items are allowed, and who approves them?
+    catalog:
+    - IVM-TRO-11
+    - IVM-TRO-15
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q11
+    text: What reasons are recorded for adjustments and write-offs (damaged, expired, lost), and which accounts do they
+      charge?
+    catalog:
+    - IVM-CFG-04
+    - IVM-CFG-05
+    - IVM-CFG-11
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q12
+    text: Which items are tracked by lot or serial number (for example protective equipment with expiry dates, tools,
+      fleet parts), and what must be recorded?
+    catalog:
+    - IVM-LOT-01
+    - IVM-LOT-02
+    - IVM-CFG-14
+    - IVM-CFG-15
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q13
+    text: What views of stock do people need (on hand, on order, reserved, available by storeroom), and who looks at
+      them?
+    catalog:
+    - IVM-BAL-01
+    - IVM-BAL-02
+    - IVM-BAL-03
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q14
+    text: Are stock holds needed for quarantined, damaged or expired items, and who can release them?
+    catalog:
+    - IVM-CFG-13
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q15
+    text: Does any stock need its country of origin tracked?
+    catalog:
+    - IVM-TRX-12
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-TRX-Q16
+    text: How are pending and completed transactions reviewed, and how are lot transactions, units of measure and manufacturing-sourced
+      transactions handled?
+    catalog:
+    - IVM-TRX-05
+    - IVM-TRX-06
+    - IVM-TRX-07
+    - IVM-TRX-10
+    - IVM-TRX-11
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: IVM-TRX-Q17
+    text: 'For transfers between sites: how are transfers billed and sourced, raised ad hoc, and substituted when an
+      item is short?'
+    catalog:
+    - IVM-TRO-05
+    - IVM-TRO-06
+    - IVM-TRO-07
+    - IVM-TRO-08
+    - IVM-TRO-09
+    - IVM-TRO-10
+    - IVM-TRO-12
+    - IVM-TRO-13
+    note: 'Refined 2026-10-06 from IVM-TRX-Q17: split by guide section, wording from the section titles. Not yet reviewed
+      by a BA.'
+  - id: IVM-TRX-Q19
+    text: How are substitute and kit items, cancellations and backorders handled on transfers, and which transfer reports
+      are needed?
+    catalog:
+    - IVM-TRO-14
+    - IVM-TRO-16
+    - IVM-TRO-18
+    - IVM-TRO-19
+    - IVM-TRO-20
+    - IVM-TRO-21
+    - IVM-TRO-22
+    - IVM-TRO-23
+    note: 'Refined 2026-10-06 from IVM-TRX-Q17: split by guide section, wording from the section titles. Not yet reviewed
+      by a BA.'
+  - id: IVM-TRX-Q18
+    text: Does the business consolidate on-hand quantities or review pending balances, and who does that?
+    catalog:
+    - IVM-BAL-04
+    note: Added 2026-10-06 to close guide sections that no question covered.
+- name: Replenishment and Planning
+  process: RPL-REP
+  questions:
+  - id: RPL-REP-Q1
+    text: Is Min-Max or reorder point planning currently used? Parameters by item/location.
+    catalog:
+    - RPL-REP-01
+    was: INV-36
+  - id: RPL-REP-Q2
+    text: PAR locations (by clinic/site/vehicle) and replenishment method.
+    catalog:
+    - RPL-REP-01
+    was: INV-37
+  - id: RPL-REP-Q3
+    text: History to convert for initial safety stock and reorder calculations.
+    catalog:
+    - RPL-REP-01
+    was: INV-38
+  - id: RPL-REP-Q4
+    text: Lead times (processing, shipping) and days-of-supply targets.
+    catalog:
+    - RPL-REP-01
+    was: INV-39
+  - id: RPL-REP-Q5
+    text: Which items replenish automatically (reorder point, min-max, par levels), and how are the minimums and maximums
+      set and reviewed?
+    catalog:
+    - IVM-REP-01
+    - IVM-REP-06
+    - IVM-REP-08
+    - IVM-CFG-27
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RPL-REP-Q6
+    text: Should replenishment create purchase requisitions, transfers or both, and who approves them?
+    catalog:
+    - IVM-REP-07
+    - IVM-REP-10
+    - IVM-REP-11
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RPL-REP-Q7
+    text: Do you use par counts at clinics, vehicles or satellite sites, and who counts them?
+    catalog:
+    - IVM-REP-12
+    - IVM-MOB-02
+    - IVM-CFG-28
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RPL-REP-Q8
+    text: Do you round order quantities to packs or fixed multiples?
+    catalog:
+    - IVM-REP-04
+    - IVM-REP-05
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RPL-REP-Q9
+    text: When a part is replaced by a new part number, how are stock, open orders and planning updated?
+    catalog:
+    - IVM-IRP-02
+    - IVM-IRP-03
+    - IVM-IRP-04
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: RPL-REP-Q10
+    text: Which min-max report options does the business need to review replenishment proposals?
+    catalog:
+    - IVM-REP-02
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: RPL-REP-Q11
+    text: "How are reorder points and min-max levels set and reviewed for stores items today, and how do replenishment requisitions get created and checked? Which min-max reports are used and by whom?"
+    catalog: [RPL-REP-02, RPL-REP-03, RPL-REP-04, RPL-REP-05]
+- name: Consigned and VMI Inventory
+  process: IVM-CON
+  questions:
+  - id: IVM-CON-Q1
+    text: 'Supplier consigned stock: suppliers, items, and sites; consumption events and billing triggers.'
+    catalog:
+    - IVM-CNS-01
+    - IVM-CNS-04
+    - IVM-CNS-05
+    was: INV-45
+  - id: IVM-CON-Q2
+    text: Customer or field-located stock ownership (VMI) and replenishment rules.
+    catalog:
+    - IVM-CNS-01
+    was: INV-46
+  - id: IVM-CON-Q3
+    text: Return, recall, and reconciliation processes for consigned items.
+    catalog:
+    - IVM-CNS-09
+    - IVM-CNS-11
+    was: INV-47
+  - id: IVM-CON-Q4
+    text: How is use of supplier-owned stock reported to the supplier, how often, and how are errors or disputes handled?
+    catalog:
+    - IVM-CNS-02
+    - IVM-CNS-08
+    - IVM-CNS-10
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-CON-Q5
+    text: Does consigned stock have an age or expiry that must be watched?
+    catalog:
+    - IVM-CNS-03
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+- name: Physical Inventory and Cycle Counting
+  process: IVM-CNT
+  questions:
+  - id: IVM-CNT-Q1
+    text: Physical inventory frequency (annual/quarterly/monthly) and blackout rules.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-PHY-02]
+    was: INV-40
+  - id: IVM-CNT-Q2
+    text: 'Cycle counting program: frequency, ABC stratification, and recount thresholds.'
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-CNT-02, IVM-CFG-07]
+    was: INV-41
+  - id: IVM-CNT-Q3
+    text: Zero-quantity and negative on-hand count policies.
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    catalog: [IVM-CNT-01]
+    was: INV-42
+  - id: IVM-CNT-Q4
+    text: Use of mobile/electronic counts and variance approvals.
+    catalog: [IVM-MOB-13, IVM-CNT-07]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-43
+  - id: IVM-CNT-Q5
+    text: Counting requirements for consigned/VMI inventory.
+    catalog: [IVM-CNS-01]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-44
+  - id: IVM-CNT-Q6
+    text: How are cycle counts scheduled (by value class, location or frequency), and who approves variances and adjustments?
+    catalog:
+    - IVM-CNT-02
+    - IVM-CNT-04
+    - IVM-CNT-05
+    - IVM-CNT-07
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-CNT-Q7
+    text: Do you classify items (A, B, C by value or usage) to decide how often to count them?
+    catalog:
+    - IVM-CFG-07
+    - IVM-CFG-08
+    - IVM-CFG-09
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-CNT-Q8
+    text: How is the annual or year-end physical count run (stock snapshot, count tags, recording, approval, posting)?
+    catalog:
+    - IVM-PHY-02
+    - IVM-PHY-03
+    - IVM-PHY-04
+    - IVM-PHY-05
+    - IVM-PHY-06
+    - IVM-PHY-07
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-CNT-Q9
+    text: How long are count records kept before they are purged, and are counts ever loaded from files or scanners?
+    catalog:
+    - IVM-CNT-03
+    - IVM-CNT-08
+    - IVM-PHY-08
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-CNT-Q10
+    text: How are count sequences generated and loaded (by scanner or file), and who runs them?
+    catalog:
+    - IVM-CNT-06
+    - IVM-INT-02
+    note: Added 2026-10-06 to close guide sections that no question covered.
+  - id: IVM-CNT-Q11
+    text: "How are cycle counts scheduled and performed today, and who adjusts differences?"
+    catalog: [IVM-CNT-09]
+- name: Order Fulfillment Touchpoints
+  process: IVM-FUL
+  questions:
+  - id: IVM-FUL-Q1
+    text: Shipment volume patterns (seasonal/period-end peaks).
+    catalog: [SHP-PCS-01]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-53
+  - id: IVM-FUL-Q2
+    text: Release rules for picking and wave/pick strategies (if applicable).
+    catalog: [SHP-MRP-01, SHP-MRP-02]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-54
+  - id: IVM-FUL-Q3
+    text: Shortage management approach (backorder, reallocate, partial ship).
+    catalog: [SHP-PCS-02, SHP-REI-01]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-55
+  - id: IVM-FUL-Q4
+    text: Freight/shipping systems in scope and freight charge handling.
+    catalog: [SHP-ESD-04, SHP-IES-02]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-56
+- name: Reporting and Analytics
+  process: IVM-RPT
+  shared:
+  - SHARED-RPT-Q1
+  - SHARED-RPT-Q2
+  - SHARED-RPT-Q3
+  questions:
+  - id: IVM-RPT-Q1
+    text: Top inventory KPIs (e.g., accuracy, turns, days on hand, fill rate).
+    catalog_note: not yet linked to a catalog
+    was: INV-57
+  - id: IVM-RPT-Q2
+    text: Audit trail requirements (who/what/when) for inventory transactions.
+    catalog: [IVM-TRX-06]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-58
+- name: Security and Roles
+  process: IVM-SEC
+  shared:
+  - SHARED-SEC-Q1
+  - SHARED-SEC-Q2
+  questions:
+  - id: IVM-SEC-Q1
+    text: User personas and job roles (e.g., Inventory Manager, Warehouse Operator, Receiving Agent).
+    catalog: [IVM-OVR-03, ISC-X05-01]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-59
+  - id: IVM-SEC-Q2
+    text: Inquiry-only access needs and attachment access controls.
+    catalog: [IVM-OVR-03, ISC-X05-01]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-60
+- name: Integrations
+  process: IVM-INT
+  shared:
+  - SHARED-INT-Q1
+  - SHARED-INT-Q2
+  - SHARED-INT-Q3
+  questions:
+  - id: IVM-INT-Q1
+    text: TMS/WMS integrations (orders, shipment plans, confirmations).
+    catalog: [IVM-CFG-25, IVM-INT-06, SHP-IES-02]
+    catalog_note: 'Links checked against the guides 6 October 2026; catch-all links replaced with the specific sections, and newer catalogs (SCC, SHP, ISC) linked.'
+    was: INV-65
+  - id: IVM-INT-Q2
+    text: Which other systems send or receive stock transactions or balances (Octave, fleet, scanners), and how often?
+    catalog:
+    - IVM-INT-01
+    - IVM-INT-03
+    - IVM-INT-05
+    - IVM-CFG-26
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+  - id: IVM-INT-Q3
+    text: Do you use an outside warehouse or logistics provider, and what data must be exchanged with them?
+    catalog:
+    - IVM-INT-06
+    - IVM-CFG-25
+    note: Added 2026-10-05 from a scan of the guide sections not yet covered by a question.
+- name: Data Migration (Conversions)
+  process: IVM-MIG
+  shared:
+  - SHARED-MIG-Q1
+  - SHARED-MIG-Q2
+  - SHARED-MIG-Q3
+  questions:
+  - id: IVM-MIG-Q1
+    text: Legacy sources for items, on-hand balances (by org / subinventory / locator / lot / serial), and open transactions.
+    catalog_note: not yet linked to a catalog
+    was: INV-66
+- name: Environments and Release Management
+  process: IVM-ENV
+  questions:
+  - id: IVM-ENV-Q1
+    text: Environment landscape and refresh policies.
+    catalog_note: not yet linked to a catalog
+    was: INV-67
+  - id: IVM-ENV-Q2
+    text: Configuration migration approach (FSM exports/imports) and transport controls.
+    catalog_note: not yet linked to a catalog
+    was: INV-68
+  - id: IVM-ENV-Q3
+    text: Regression testing strategy for quarterly updates.
+    catalog_note: not yet linked to a catalog
+    was: INV-69
+- name: Other Considerations
+  process: IVM-OTH
+  questions:
+  - id: IVM-OTH-Q1
+    text: Parallel initiatives or dependencies that could impact Inventory scope or timeline.
+    catalog_note: not yet linked to a catalog
+    was: INV-71
+  - id: IVM-OTH-Q2
+    text: Risks, assumptions, and constraints to note at discovery stage.
+    catalog_note: not yet linked to a catalog
+    was: INV-72
+- name: "Receive Expected Shipment Lines"
+  process: RCG-EXP
+  questions:
+  - id: RCG-EXP-Q1
+    text: "How are goods received today (against purchase orders, direct delivery, receipt notifications to requesters, printed travelers)? Describe who receives, where, how receipt is confirmed to the requester, and how receipts feed three-way matching."
+    catalog: [RCG-EXP-11, RCG-EXP-12, RCG-EXP-13, RCG-EXP-14, RCG-EXP-15, RCG-EXP-16]
+- name: "Inspect Receipts"
+  process: RCG-INS
+  questions:
+  - id: RCG-INS-Q1
+    text: "Are received goods inspected today (quality, quantity), by whom, and what happens to rejected goods?"
+    catalog: [RCG-INS-04]
+- name: "Put Away Receipts"
+  process: RCG-PUT
+  questions:
+  - id: RCG-PUT-Q1
+    text: "How are received goods put away in stores or yards today, and is location tracking needed?"
+    catalog: [RCG-PUT-03]
+- name: "Return Receipts"
+  process: RCG-RET
+  questions:
+  - id: RCG-RET-Q1
+    text: "How are goods returned to suppliers today, and how are credits tracked?"
+    catalog: [RCG-RET-06]
+- name: "Drop Shipments"
+  process: RCG-DRP
+  questions:
+  - id: RCG-DRP-Q1
+    text: "Are goods ever shipped directly from the supplier to the user site, and how are advance shipping notices used today?"
+    catalog: [RCG-DRP-07]
+- name: "Review Inventory Balances and Availability"
+  process: IVM-BAL
+  questions:
+  - id: IVM-BAL-Q1
+    text: "How do staff review stock balances and material status today, and which questions do they need answered?"
+    catalog: [IVM-BAL-05, IVM-BAL-06]
+- name: "Lot and Serial Numbers"
+  process: IVM-LOT
+  questions:
+  - id: IVM-LOT-Q1
+    text: "Which stores items need lot or serial tracking (for example chemicals, vehicles parts, hydrants or meters)? Describe how lots and serials are captured at receipt, split or merged, and traced afterwards, including recall or warranty needs."
+    catalog: [IVM-LOT-03, IVM-LOT-04, IVM-LOT-05, IVM-LOT-06, IVM-LOT-07]
+- name: "Inventory Replenishment"
+  process: IVM-REP
+  questions:
+  - id: IVM-REP-Q1
+    text: "How are item shortages identified and followed up today?"
+    catalog: [IVM-REP-14]
+- name: "Transfer Orders"
+  process: IVM-TRO
+  questions:
+  - id: IVM-TRO-Q1
+    text: "How are stock movements between stores or locations requested and tracked today (movement requests and transfer orders)?"
+    catalog: [IVM-TRO-25, IVM-TRO-26]
+worksheet:
+  id: IVM-VOL-Q1
+  text: Please complete the worksheet below (approximate figures are fine).
+  rows:
+  - Purchase Order Receipts
+  - Shipments (Customer)
+  - Inter-org Transfers (Transfer Orders)
+  - Intra-org Moves / Subinventory Transfers
+  - Adjustments / Corrections
+  - Cycle Count Entries
+  - Physical Inventory Adjustments
+  - Returns to Supplier
+  - RMA Receipts
+  columns:
+  - Transaction Type
+  - Typical Daily Volume
+  - Peak Volume (e.g., month-end)
+  was: INV-70

@@ -1,0 +1,114 @@
+# Process catalog -- cross-application flows, Dynamics 365 Customer Service cases and Octave EAM service requests (XAP-SVC).
+# Proposed 2026-10-19 from the owner's statement that Dynamics 365 sends cases to the Octave EAM Service Request interface.
+# Not a vendor guide: steps are design proposals unless a note cites an article or a catalog row. The interface itself is
+# not documented in the books on disk, so its channel, fields and returned statuses are unknown (assumption A1).
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-SVC
+  name: Dynamics 365 cases and Octave EAM service requests
+  product: Cross-application (Dynamics 365 Customer Service and Octave Attune EAM)
+  title: Dynamics 365 cases sent to the Octave EAM Service Request interface
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/XAP_UKG_and_Service_Requests.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/XAP_UKG_and_Service_Requests.md
+  version_note: >-
+    Proposal, 2026-10-19. Which Dynamics 365 apps and release the tenant runs is unconfirmed (D365-02). The interface
+    contract is unconfirmed. Unreviewed.
+
+refs:
+  proposal:
+    title: "Dynamics 365 cases and Octave EAM service requests (proposal)"
+    release: not-applicable
+    url: docs/XAP_UKG_and_Service_Requests.md
+  learn_create:
+    title: "Dynamics 365 Customer Service: Create a case"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-a-case
+  learn_resolve:
+    title: "Dynamics 365 Customer Service: Resolve, cancel, and reassign a case"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-resolve-cancel-reassign-a-case
+  eam_sr:
+    title: "Octave Attune EAM Help 12.4, Creating service requests"
+    release: 12.4
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1260434
+  eam_sr_setup:
+    title: "Octave Attune EAM Help 12.4, Defining initial service request information"
+    release: 12.4
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1260423
+  eam_wreq:
+    title: "Octave Attune EAM Help 12.4, Approving and rejecting work requests"
+    release: 12.4
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1260273
+
+areas:
+- id: XAP-SVC-CAS
+  name: Dynamics 365 cases and Octave EAM service requests
+  chapter: 1
+  processes:
+  - id: XAP-SVC-CAS-01
+    name: "Create an Octave EAM service request from a Dynamics 365 case"
+    node_type: process
+    primary_role: D365_USER
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Customer Service creates the case in Dynamics 365 (documented) and sends it to the Octave EAM Service Request interface (stated by the owner,
+      not documented in the books on disk). Octave creates the caller and the service request (documented for the screen). Unreviewed.
+    steps:
+      - {id: S01, name: "A customer reports a maintenance problem to the service team", type: startEvent, lane: D365_USER, ref: learn_create, next: [S02]}
+      - {id: S02, name: "Create the case: title, subject, customer, origin, product and description", type: userTask, lane: D365_USER, ref: learn_create, notes: "Documented (D365-SVC-CMU-01).", next: [S03]}
+      - {id: S03, name: "Does the case need maintenance work?", type: exclusiveGateway, lane: D365_USER, ref: proposal, next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Mark the case for maintenance so that it is sent to Octave EAM", type: userTask, lane: D365_USER, ref: proposal, notes: "Proposal. Whether a rep marks it (a subject, a button, a flow) or every case of a type is sent automatically is open (question 2).", next: [S05]}
+      - {id: S05, name: "Send the case to the Octave EAM Service Request interface: title, description, customer and contact, location or equipment, and priority", type: serviceTask, lane: SYS_IT, ref: proposal, notes: "The interface was stated by the owner on 2026-10-19. Its contract is not documented in the books on disk (Rest Web Services 12.2, Connector Grid Services 12.1.1, Web Services Toolkit 12.1.1), so the fields and the channel are unknown (A1, question 1).", next: [S06]}
+      - {id: S06, name: "Find the caller from the case contact, or create the caller record", type: serviceTask, lane: SYS_EAM, ref: eam_sr, notes: "Documented for the screen (ATN-EAM-WRK-17): search the caller, and create a new caller record if none is found. Callers belong to customers and properties set up beforehand (ATN-EAM-WRK-16).", next: [S07]}
+      - {id: S07, name: "Create the service request with its description, service code, system and priority", type: serviceTask, lane: SYS_EAM, ref: eam_sr, notes: "Documented for the screen (ATN-EAM-WRK-17). How the case subject and priority map to the service code, system and priority is open (question 3).", next: [S08]}
+      - {id: S08, name: "Did Octave EAM accept the request?", type: exclusiveGateway, lane: SYS_EAM, ref: proposal, next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S09, name: "Write the service request number back to the case", type: serviceTask, lane: SYS_IT, ref: proposal, notes: "Proposal. Where it is stored on the case (a field, a note, a link) is open.", next: [E01]}
+      - {id: S10, name: "Return the error to the case and notify the service team", type: serviceTask, lane: SYS_IT, ref: proposal, next: [S11]}
+      - {id: S11, name: "Correct the case data, or create the request in Octave EAM by hand, then send again", type: userTask, lane: D365_USER, ref: proposal, next: [S05]}
+      - {id: E01, name: "The case is linked to an Octave EAM service request", type: endEvent, lane: SYS_IT, ref: proposal}
+      - {id: E02, name: "The case is handled without maintenance work", type: endEvent, lane: D365_USER, ref: proposal}
+  - id: XAP-SVC-CAS-02
+    name: "Work the service request in Octave EAM and return the status to the case"
+    node_type: process
+    primary_role: EAM_PLANNER
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      The Octave steps follow the service request screen (ATN-EAM-WRK-17). The status returned to Dynamics 365 is a proposal. Unreviewed.
+    steps:
+      - {id: S01, name: "A service request created from a Dynamics 365 case is open in Octave EAM", type: startEvent, lane: EAM_PLANNER, ref: eam_sr, next: [S02]}
+      - {id: S02, name: "Is the request accepted for work?", type: exclusiveGateway, lane: EAM_PLANNER, ref: proposal, notes: "Proposal. Approving or rejecting is documented for work requests (ATN-EAM-WRK-02), not for service requests; whether service requests need an approval is open (question 4).", next: [{to: S03, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S03, name: "Assign personnel: generate the work order and assign people to its activities by trade", type: userTask, lane: EAM_PLANNER, ref: eam_sr, notes: "Documented (ATN-EAM-WRK-17).", next: [S04]}
+      - {id: S04, name: "Send the work order number and the assigned status to the case", type: serviceTask, lane: SYS_IT, ref: proposal, notes: "Proposal. The status values Octave returns are not documented for the interface.", next: [S05]}
+      - {id: S05, name: "Do the work: book hours and issue parts against the service request", type: userTask, lane: EAM_TECHNICIAN, ref: eam_sr, notes: "Documented (ATN-EAM-WRK-17).", next: [S06]}
+      - {id: S06, name: "Close the service request, which also closes its work order", type: userTask, lane: EAM_PLANNER, ref: eam_sr, notes: "Documented (ATN-EAM-WRK-17).", next: [S07]}
+      - {id: S07, name: "Send the closed status and the completion date to the case", type: serviceTask, lane: SYS_IT, ref: proposal, next: [S09]}
+      - {id: S08, name: "Cancel the service request and send the reason to the case", type: userTask, lane: EAM_PLANNER, ref: proposal, notes: "Proposal. Octave service requests have a status field (ATN-EAM-WRK-17); the cancel procedure is not described.", next: [S10]}
+      - {id: S09, name: "Resolve the case with the resolution from the work done", type: userTask, lane: D365_USER, ref: learn_resolve, notes: "Documented (D365-SVC-CMU-04). The status becomes Resolved only when the rep selects Resolve case.", next: [E01]}
+      - {id: S10, name: "Contact the customer and decide whether to create a new request or close the case", type: userTask, lane: D365_USER, ref: proposal, next: [E02]}
+      - {id: E01, name: "The case is resolved after the maintenance work", type: endEvent, lane: D365_USER, ref: learn_resolve}
+      - {id: E02, name: "The case is returned to the service team without maintenance work", type: endEvent, lane: D365_USER, ref: proposal}
+  - id: XAP-SVC-CAS-03
+    name: "Cancel or reassign a case that has an Octave EAM service request"
+    node_type: process
+    primary_role: D365_USER
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Keeps the case and the request consistent when the case changes after it was sent. Every step after the case change is a proposal. Unreviewed.
+    steps:
+      - {id: S01, name: "A case that was sent to Octave EAM is cancelled or reassigned", type: startEvent, lane: D365_USER, ref: learn_resolve, next: [S02]}
+      - {id: S02, name: "Cancel or reassign the case", type: userTask, lane: D365_USER, ref: learn_resolve, notes: "Documented (D365-SVC-CMU-04).", next: [S03]}
+      - {id: S03, name: "Is the linked service request still open?", type: exclusiveGateway, lane: SYS_IT, ref: proposal, next: [{to: S04, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S04, name: "Tell Octave EAM: send the new owner or the cancellation", type: serviceTask, lane: SYS_IT, ref: proposal, next: [S05]}
+      - {id: S05, name: "Cancel the service request, or keep the work and update the requester", type: userTask, lane: EAM_PLANNER, ref: eam_sr, notes: "Proposal. The service request screen has a status (ATN-EAM-WRK-17); cancelling a request with a work order in progress is not described.", next: [E01]}
+      - {id: E01, name: "The case and the service request agree", type: endEvent, lane: EAM_PLANNER, ref: proposal}

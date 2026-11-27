@@ -1,0 +1,309 @@
+# Process catalog -- Oracle PeopleSoft eProcurement (PSF-EP). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its eProcurement processes map to the
+# replacement processes in Oracle Procurement (PRO, self-service requisitions) and Oracle Receiving (RCG, self-service
+# receiving).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 9.2.056), not from the
+# business's configuration: no current-state document has been supplied. Every process is l4-draft with relevance
+# review until the business confirms it.
+# eProcurement maps directly to Oracle Fusion Procurement and Receiving, not to the interim processes used for NetSuite.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-EP
+  name: PeopleSoft eProcurement (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 eProcurement (legacy)
+  title: Requisition, approval, change, buyer sourcing and desktop receiving in PeopleSoft eProcurement
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 9.2.056"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, eProcurement
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (eProcurement, Update Image 9.2.056).
+    The business's PeopleSoft image, classic or fluid pages, catalogs and punchout suppliers, role actions, approval
+    process definitions, commitment control and requisition change templates are not confirmed. Not modelled: the
+    fluid requisition pages, eProcurement services and Services Procurement requests, requisition chunking, the
+    Quick Sourcer selection pages and the classic receiving pages (the fetched receiving page covers the fluid pages
+    only). Unreviewed.
+
+refs:
+  ep_create:
+    title: "PeopleSoft eProcurement: Creating Requisitions"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/creating-requisitions.html
+  ep_submit:
+    title: "PeopleSoft eProcurement: Submitting Requisitions (Review and Submit page)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/submitting-requisitions.html
+  ep_approve:
+    title: "PeopleSoft eProcurement: Approving Requisitions"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/approving-requisitions.html
+  ep_approve_tasks:
+    title: "PeopleSoft eProcurement: Performing Approval Tasks for Requisitions"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/performing-approval-tasks-requisitions.html
+  ep_manage:
+    title: "PeopleSoft eProcurement: Maintaining Requisitions (Manage Requisitions)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/maintaining-requisitions.html
+  ep_change:
+    title: "PeopleSoft eProcurement: Understanding Requisition Changes and Change Requests"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/understanding-requisition-changes-change-requests.html
+  ep_expedite:
+    title: "PeopleSoft eProcurement: Expediting Requisitions (Buyer Center)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/expediting-requisitions.html
+  ep_quick_sourcer:
+    title: "PeopleSoft eProcurement: Understanding the Quick Sourcer"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/understanding-quick-sourcer.html
+  ep_receive:
+    title: "PeopleSoft eProcurement: Using Fluid User Interface for Receiving Items"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-eprocurement/using-fluid-user-interface-receiving-items1.html
+  replacement:
+    title: PRO and RCG, Oracle Procurement and Oracle Receiving (the replacement processes; self-service receiving is in data/collected/catalog/rcg.yaml)
+    release: not-applicable
+    url: data/collected/catalog/pro.yaml
+
+areas:
+- id: PSF-EP-REQ
+  name: Requisitions
+  chapter: 1
+  processes:
+  - id: PSF-EP-REQ-01
+    name: "Create and submit a requisition: catalog, favorites, special request or punchout"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Catalogs, punchout suppliers, forms and whether commitment control budget checks requisitions are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-REQ-07, PRO-REQ-23, PRO-REQ-24]
+    notes: >-
+      The requester sets the requisition defaults, adds items from the catalogs, favorites, templates, a special
+      request or a punchout supplier, checks out on Review and Submit, optionally checks the budget, and saves and
+      submits the requisition for approval, sourcing and dispatch. In the replacement the requester shops from the
+      catalog, shopping lists, smart forms, non-catalog requests or punchout, and funds are reserved on submit;
+      auto-sourcing to agreements (PRO-REQ-07 S09) and the funds override request (PRO-REQ-07 S12) are new. The
+      AI agent steps in PRO-REQ-23 and PRO-REQ-24 have no legacy equivalent. Unreviewed.
+    steps:
+      - {id: S01, name: "A requester needs goods or services", type: startEvent, lane: EMPLOYEE, ref: ep_create,
+         maps_to: [PRO-REQ-07/S01, PRO-REQ-23/S01, PRO-REQ-24/S01], next: [S02]}
+      - {id: S02, name: "Open eProcurement > Create Requisition and set Requisition Settings (PV_REQ_SETTINGS): requester, requisition name and line defaults such as supplier, buyer, ship to, due date and SpeedChart", type: userTask, lane: EMPLOYEE, ref: ep_create,
+         maps_to: [PRO-REQ-07/S02, PRO-REQ-23/S03], next: [S03]}
+      - {id: S03, name: "How to add the items?", type: exclusiveGateway, lane: EMPLOYEE, ref: ep_create,
+         maps_to: [PRO-REQ-07/S03], next: [{to: S04, label: "Catalog"}, {to: S05, label: "Favorites, templates or recently ordered"}, {to: S06, label: "Special request"}, {to: S07, label: "Punchout"}]}
+      - {id: S04, name: "Search or browse the catalogs on Create Requisition (PV_REQ_CATBROWSE), enter a quantity and click Add", type: userTask, lane: EMPLOYEE, ref: ep_create,
+         maps_to: [PRO-REQ-07/S04, PRO-REQ-23/S21, PRO-REQ-23/S24], next: [S08]}
+      - {id: S05, name: "Add items from Favorites (PV_REQ_NEWFAVS), Templates (PV_REQ_NEWTEMPL) or Recently Ordered", type: userTask, lane: EMPLOYEE, ref: ep_create,
+         maps_to: [PRO-REQ-07/S05], next: [S08]}
+      - {id: S06, name: "Enter a Special Request (PV_REQ_SPECIAL_REQ) for goods or services with no item ID, or use a form or Express Item Entry", type: userTask, lane: EMPLOYEE, ref: ep_create,
+         maps_to: [PRO-REQ-07/S06, PRO-REQ-24/S22, PRO-REQ-24/S23, PRO-REQ-24/S26], next: [S08]}
+      - {id: S07, name: "Punch out to a direct connect supplier from Create Requisition - Web (PV_REQ_MERCHANTS), choose the items on the supplier's site and return them with their prices", type: userTask, lane: EMPLOYEE, ref: ep_create,
+         maps_to: [PRO-REQ-07/S07], next: [S08]}
+      - {id: S08, name: "Click Checkout and on Review and Submit (PV_REQ_CHECKOUT) review the lines, line details, distributions and comments, or use Mass Change", type: userTask, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [PRO-REQ-07/S08, PRO-REQ-23/S25, PRO-REQ-24/S28, PRO-REQ-24/S29, PRO-REQ-24/S36], next: [S09]}
+      - {id: S09, name: "Check the budget before submitting (commitment control)?", type: exclusiveGateway, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [], notes: "No check from the cart in the replacement; Oracle reserves funds on submit (PRO-REQ-07 S10).", next: [{to: S10, label: "Yes"}, {to: S12, label: "No"}]}
+      - {id: S10, name: "Click Check Budget (commits funds to pre-encumbrance) or Pre-Check Budget (no funds reserved); the requisition is saved Open first", type: userTask, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [PRO-REQ-07/S10], next: [S11]}
+      - {id: S11, name: "Budget status Valid?", type: exclusiveGateway, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [PRO-REQ-07/S11], notes: "How a budget error is resolved is not described on the fetched page; the requester returns to the lines.", next: [{to: S08, label: "No (Error)"}, {to: S12, label: "Yes"}]}
+      - {id: S12, name: "Submit now?", type: exclusiveGateway, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [], notes: "Saving a draft is not in the mapped replacement flows.", next: [{to: S13, label: "Save & Submit"}, {to: E02, label: "Save for Later"}]}
+      - {id: S13, name: "Click Save & Submit; the requisition goes to approval, sourcing and dispatch and the Confirmation page (PV_REQ_WF_PREVIEW) shows its status and budget status", type: userTask, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [PRO-REQ-07/S10, PRO-REQ-23/S26, PRO-REQ-24/S40], next: [E01]}
+      - {id: E01, name: "Requisition submitted (Pending): to PSF-EP-REQ-02 approval", type: endEvent, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [PRO-REQ-07/E01, PRO-REQ-23/E01, PRO-REQ-24/E01]}
+      - {id: E02, name: "Requisition saved Open for later", type: endEvent, lane: EMPLOYEE, ref: ep_submit,
+         maps_to: [], notes: "No draft end state in the mapped replacement flows."}
+
+  - id: PSF-EP-REQ-02
+    name: "Approve a requisition: Manage Requisition Approvals and the approval workflow framework"
+    node_type: process
+    primary_role: APPROVER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Approval process definitions, header or line level approval, hold and mass approval role actions are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-REQ-14]
+    notes: >-
+      The approval workflow framework routes the submitted requisition to approvers, who act from the worklist or
+      Manage Requisition Approvals: approve, deny, hold or push back the requisition or its lines, insert ad hoc
+      approvers or reviewers, or mass approve. When approval is complete the requisition can be sourced to a purchase
+      order or a material stock request. In the replacement the approver approves or rejects the whole requisition,
+      can ask a question or edit it; selective line approval, hold and pushback have no equivalent. Unreviewed.
+    steps:
+      - {id: S01, name: "A requisition is submitted for approval", type: startEvent, lane: APPROVER, ref: ep_approve,
+         maps_to: [PRO-REQ-14/S01], next: [S02]}
+      - {id: S02, name: "The approval workflow framework routes the requisition, at header or line level, to the approver", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ep_approve,
+         maps_to: [PRO-REQ-14/S01], next: [S03]}
+      - {id: S03, name: "Open the worklist or eProcurement > Manage Requisition Approvals (PV_APP_MAN_PG)", type: userTask, lane: APPROVER, ref: ep_approve,
+         maps_to: [PRO-REQ-14/S02], next: [S04]}
+      - {id: S04, name: "On Requisition Approval (PV_REQ_APPROVAL) review the lines, line details, comments and attachments, the approval path and earlier approvers' comments", type: userTask, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [PRO-REQ-14/S03], next: [S05]}
+      - {id: S05, name: "Add an approver or reviewer?", type: exclusiveGateway, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [], notes: "Inserting approvers is not in the mapped replacement flow.", next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Insert an ad hoc approver or reviewer in Review/Edit Approvers (needs the ALLOW_ADHOC role actions)", type: userTask, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps.", next: [S07]}
+      - {id: S07, name: "Decision?", type: exclusiveGateway, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [PRO-REQ-14/S04], next: [{to: S08, label: "Approve"}, {to: S10, label: "Deny"}, {to: S11, label: "Hold"}, {to: S12, label: "Pushback"}]}
+      - {id: S08, name: "Approve the requisition or the selected lines, or mass approve with Mark All (needs MASS_APPROVER)", type: userTask, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [PRO-REQ-14/S06], notes: "Oracle approves the whole requisition; lines cannot be approved selectively.", next: [S09]}
+      - {id: S09, name: "Approval complete?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ep_approve,
+         maps_to: [], notes: "Routing to the next approver is not a separate step in the replacement flow.", next: [{to: S03, label: "No, next approver"}, {to: E01, label: "Yes"}]}
+      - {id: S10, name: "Deny the selected lines with a comment; the workflow stops for those lines", type: userTask, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [PRO-REQ-14/S06], next: [E02]}
+      - {id: S11, name: "Hold with a comment to the requester, who is added as an ad hoc reviewer; the approver removes the hold to continue", type: userTask, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [PRO-REQ-14/S05], notes: "Nearest equivalent: Oracle approvers ask the requester a question.", next: [S07]}
+      - {id: S12, name: "Push back to the previous approver in the same path with a comment", type: userTask, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [], notes: "Retired: Oracle has no pushback.", next: [S03]}
+      - {id: E01, name: "Requisition approved: ready for sourcing to a purchase order (PSF-EP-BUY-01) or a material stock request", type: endEvent, lane: APPROVER, ref: ep_approve,
+         maps_to: [PRO-REQ-14/E01]}
+      - {id: E02, name: "Requisition lines denied", type: endEvent, lane: APPROVER, ref: ep_approve_tasks,
+         maps_to: [PRO-REQ-14/E01]}
+
+  - id: PSF-EP-REQ-03
+    name: "Change, cancel or track a requisition in Manage Requisitions"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. The requisition change template, reason codes and change role actions are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-REQ-09, PRO-REQ-21, PRO-REQ-12, PRO-REQ-11]
+    notes: >-
+      From Manage Requisitions the requester views the requisition cycle, edits the requisition (approval restarts,
+      fields allowed by the change template, reason code), or cancels it. Once a line is sourced to a purchase order
+      a change or cancellation creates a change request that the Change Purchase Order process applies to the order
+      (PSF-PO-ORD-02). In the replacement the requester edits the requisition, or creates a requisition change order
+      when it is on an order, and cancels it from My Requisitions; the spreadsheet cancel of many lines (PRO-REQ-12
+      S06) is new. Unreviewed.
+    steps:
+      - {id: S01, name: "A submitted requisition must change, be cancelled or be tracked", type: startEvent, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-09/S01, PRO-REQ-12/S01, PRO-REQ-11/S01, PRO-REQ-21/S01], next: [S02]}
+      - {id: S02, name: "Open eProcurement > Manage Requisitions (PV_REQ_STATUS) and search by business unit, requisition, request state, budget status, requester or PO ID", type: userTask, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-09/S02, PRO-REQ-11/S03, PRO-REQ-21/S04, PRO-REQ-21/S05], next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-21/S06], next: [{to: S04, label: "View Cycle"}, {to: S05, label: "Edit"}, {to: S10, label: "Cancel"}]}
+      - {id: S04, name: "View the Requisition Cycle (PV_REQ_CYCLE_PAGE): approvals, inventory, purchase orders, change requests, receiving, returns, invoice and payment", type: userTask, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-11/S04, PRO-REQ-11/S05, PRO-REQ-11/S06], next: [E03]}
+      - {id: S05, name: "Select Edit, accept the warning that approval restarts, and change the fields the business unit's requisition change template allows on Edit Requisition - Review and Submit", type: userTask, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-09/S03, PRO-REQ-09/S04, PRO-REQ-21/S07, PRO-REQ-21/S09], next: [S06]}
+      - {id: S06, name: "Enter the change reason code and comments on Change Reason (REQ_CHNG_REASON)", type: userTask, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-21/S08], next: [S07]}
+      - {id: S07, name: "Budget check the change under commitment control and restart approval where a Reapprove field changed", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ep_change,
+         maps_to: [PRO-REQ-09/S05, PRO-REQ-21/S10], next: [S08]}
+      - {id: S08, name: "Is any line sourced to a purchase order?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ep_change,
+         maps_to: [], notes: "Oracle decides this when the requester edits: a requisition on an order is changed by a requisition change order (PRO-REQ-21).", next: [{to: E01, label: "No"}, {to: S09, label: "Yes"}]}
+      - {id: S09, name: "A change request is created; Change Purchase Order (PO_POCHNG) updates the order or creates a change order dispatched to the supplier (PSF-PO-ORD-02)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ep_change,
+         maps_to: [PRO-REQ-21/S10], next: [E01]}
+      - {id: S10, name: "Select Cancel, review Requisition Details (PV_REQ_CANCEL), click Cancel Requisition and enter a reason code and comment", type: userTask, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-12/S02, PRO-REQ-12/S03, PRO-REQ-12/S04], notes: "Lines that have not passed budget checking, or are sourced to several purchase orders, cannot be cancelled.", next: [S11]}
+      - {id: S11, name: "The pre-encumbrance is liquidated (Commitment Control Close Flag) and, for lines sourced to a purchase order, a change request cancels the order lines once budget checking and approval complete", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ep_manage,
+         maps_to: [PRO-REQ-12/S05], next: [E02]}
+      - {id: E01, name: "Requisition changed", type: endEvent, lane: EMPLOYEE, ref: ep_change,
+         maps_to: [PRO-REQ-09/E01, PRO-REQ-21/E01]}
+      - {id: E02, name: "Requisition or lines cancelled", type: endEvent, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-12/E01]}
+      - {id: E03, name: "Requisition cycle reviewed", type: endEvent, lane: EMPLOYEE, ref: ep_manage,
+         maps_to: [PRO-REQ-11/E01]}
+
+- id: PSF-EP-BUY
+  name: Buyer Center
+  chapter: 2
+  processes:
+  - id: PSF-EP-BUY-01
+    name: "Expedite approved requisitions into purchase orders from the Buyer Center"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether buyers use Expedite Requisitions, the Quick Sourcer or Purchasing sourcing (PSF-PO-SRC-01) is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-REQ-18, PRO-PO-14]
+    notes: >-
+      On Expedite Requisitions the buyer finds approved, budget-valid requisition lines, assigns suppliers, includes
+      the lines, previews the staged order and submits, which runs PO Calculations and Create Purchase Order. Lines in
+      error are corrected in the Sourcing Workbench and recycled. The Quick Sourcer, which also runs AutoSelect and
+      Build Inventory Demand, is not modelled step by step. In the replacement the buyer works the lines in Process
+      Requisitions and the document builder. Unreviewed.
+    steps:
+      - {id: S01, name: "Approved requisition lines wait for the buyer", type: startEvent, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/S01, PRO-PO-14/S01], next: [S02]}
+      - {id: S02, name: "Open eProcurement > Buyer Center > Expedite Requisitions (PV_PO_REQ_SOURCE) and search the approved, budget-valid requisition schedule lines", type: userTask, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/S02, PRO-PO-14/S03, PRO-PO-14/S04], next: [S03]}
+      - {id: S03, name: "Assign or change the supplier for each line, or Apply Supplier to Selected Lines, and adjust the PO quantity", type: userTask, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-PO-14/S06], next: [S04]}
+      - {id: S04, name: "Set the Default Buyer ID and Build POs as Approved", type: userTask, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/S05], notes: "Oracle reassigns lines to another buyer; there is no Build POs as Approved option.", next: [S05]}
+      - {id: S05, name: "Include the lines and Preview the staged purchase order (PV_PO_REQ_CREATE), distributing schedules by quantity or amount", type: userTask, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/S03, PRO-PO-14/S05], next: [S06]}
+      - {id: S06, name: "Click Submit to stage the lines", type: userTask, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/S04, PRO-PO-14/S07], next: [S07]}
+      - {id: S07, name: "PO Calculations (PO_POCALC) and Create Purchase Order (PO_CREATE) run for the staged lines", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/S06], next: [S08]}
+      - {id: S08, name: "Lines in error?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ep_quick_sourcer,
+         maps_to: [], notes: "No staged sourcing errors in the replacement.", next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S09, name: "Correct the line in the Sourcing Workbench, set its stage status to Recycled and rerun PO Calculations", type: userTask, lane: BUYER, ref: ep_quick_sourcer,
+         maps_to: [PRO-PO-14/S06], next: [S07]}
+      - {id: S10, name: "Build POs as Approved selected?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ep_expedite,
+         maps_to: [], notes: "No such option in the replacement.", next: [{to: S11, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S11, name: "The order is created Approved where the business unit's auto-approval criteria are met, otherwise Pending Approval", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ep_expedite,
+         maps_to: [PRO-PO-14/S32], next: [E01]}
+      - {id: E01, name: "Purchase order created Approved or Pending Approval: to PSF-PO-ORD-01", type: endEvent, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/E01, PRO-PO-14/E01]}
+      - {id: E02, name: "Purchase order created Open for the buyer to complete", type: endEvent, lane: BUYER, ref: ep_expedite,
+         maps_to: [PRO-REQ-18/E01]}
+
+- id: PSF-EP-RCV
+  name: Desktop receiving
+  chapter: 3
+  processes:
+  - id: PSF-EP-RCV-01
+    name: "Receive and return items as the requester (fluid Create Receipt and My Receipts)"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether requesters receive in eProcurement, the fluid or classic pages, and receiving authorizations for other requesters are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [RCG-SSR-02, RCG-RSR-07, RCG-EXP-11]
+    notes: >-
+      The requester (or someone with requisition authorization) finds dispatched order lines on Create Receipt,
+      receives them, rejects any quantity with a reason and action, and saves the receipt; My Receipts lets them
+      edit or cancel the receipt or create a return to the supplier. In the replacement the requester receives from
+      My Receipts or the responsive receiving application; rejection and requester returns have no equivalent in the
+      mapped flows. How the receipt then flows into Purchasing receiving is not described on the fetched page.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "Items on a dispatched purchase order arrive for the requester", type: startEvent, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [RCG-SSR-02/S01, RCG-RSR-07/S01, RCG-EXP-11/S01], next: [S02]}
+      - {id: S02, name: "Open eProcurement > Create Receipt and filter the lines on Receipt Filters (PV_MOB_SRC_SCF); receiving for other requesters needs requisition authorizations", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [RCG-SSR-02/S03, RCG-SSR-02/S04, RCG-EXP-11/S03, RCG-EXP-11/S04, RCG-EXP-11/S05], next: [S03]}
+      - {id: S03, name: "Select the lines for one supplier and click Receive Selected", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [RCG-SSR-02/S05, RCG-EXP-11/S06, RCG-RSR-07/S02, RCG-RSR-07/S04], next: [S04]}
+      - {id: S04, name: "Enter the received quantity, UOM and received date on Create Receipt (PV_RECV_TX_FL)", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [RCG-SSR-02/S06, RCG-EXP-11/S07], next: [S05]}
+      - {id: S05, name: "Reject any quantity?", type: exclusiveGateway, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [], notes: "Self-service receiving in the replacement has no rejection.", next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Related Actions > Reject Quantity (PV_RECV_REJECT_SCF): enter the reject quantity, reason and action and any supplier RMA", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps.", next: [S07]}
+      - {id: S07, name: "Optionally review the distribution, asset or inventory status and add a comment", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps.", next: [S08]}
+      - {id: S08, name: "Click Save Receipt; Receipt Confirmation (PV_RECV_CONF_FL) shows the receipt ID", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [RCG-SSR-02/S07, RCG-RSR-07/S05], next: [S09]}
+      - {id: S09, name: "Review or edit the receipt on My Receipts (PV_MOB_RECV_UPD_FL), or cancel it", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [RCG-SSR-02/S08, RCG-EXP-11/S13, RCG-EXP-11/S14], next: [S10]}
+      - {id: S10, name: "Return items to the supplier?", type: exclusiveGateway, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [], notes: "Requester returns are not in the mapped replacement flows.", next: [{to: E01, label: "No"}, {to: S11, label: "Yes"}]}
+      - {id: S11, name: "Create Return (PV_RTV_FL): return action Credit, Exchange or Replace, return reason and quantity, then Mark as Shipped and Save", type: userTask, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle returns are entered in Receiving Returns by receiving staff (RCG-RET-06).", next: [E02]}
+      - {id: E01, name: "Receipt recorded", type: endEvent, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [RCG-SSR-02/E01, RCG-RSR-07/E01, RCG-EXP-11/E01]}
+      - {id: E02, name: "Return recorded and shipped to the supplier", type: endEvent, lane: EMPLOYEE, ref: ep_receive,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps."}

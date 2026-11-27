@@ -1,0 +1,159 @@
+# Process catalog -- Oracle Fusion Cloud Replenishment Planning (RPL).
+# This is the next active backlog item after Supply Chain Cost Management and is a reduced-scope
+# planning catalog aligned to the business’s inventory replenishment questions.
+
+guide:
+  id: RPL
+  name: Replenishment Planning
+  product: Oracle Fusion Cloud Replenishment Planning
+  title: Using Replenishment Planning
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faurp/using-replenishment-planning.pdf
+  source_part_no: not-recorded
+  source_file: faurp_26d_using-replenishment-planning.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faurp/index.html
+  version_note: >-
+    This catalog is intentionally scoped to the business’s replenishment and planning questions for inventory.
+    It captures the basic min-max, reorder-point, PAR and lead-time planning model required for current-state assessment.
+
+refs:
+  sg_rpl_rep_02: {title: "Oracle Navigator step guide, Plan to Replenish: Print Min-Max Planning Report Without Restock Enabled (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rpl_rep_03: {title: "Oracle Navigator step guide, Plan to Replenish: Print Min-Max Planning Report with Restock Enabled (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rpl_rep_04: {title: "Oracle Navigator step guide, Plan to Replenish: Review Item Parameters (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rpl_rep_05: {title: "Oracle Navigator step guide, Plan to Replenish: Review Requisition (login required)", release: "2025", url: "https://navigator.oracle.com"}
+
+areas:
+  - id: RPL-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: RPL-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: RPL-REP
+    name: Replenishment and Planning
+    chapter: 1
+    page: 1
+    processes:
+      - id: RPL-REP-01
+        name: Plan replenishment using reorder points, PAR levels, and lead-time parameters
+        page: 1
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers min-max and reorder-point planning, PAR replenishment, safety-stock assumptions, and lead-time policy management for inventory."
+        steps:
+          - {id: S01, name: "Replenishment need or stock threshold violation is identified", type: startEvent, lane: PROC_APP_ADMIN, page: 1, next: [S02]}
+          - {id: S02, name: "Review inventory parameters by item, location and demand pattern", type: userTask, lane: PROC_APP_ADMIN, page: 1, next: [S03]}
+          - {id: S03, name: "Assess reorder points, PAR levels and safety-stock assumptions", type: userTask, lane: PROC_APP_ADMIN, page: 2, next: [S04]}
+          - {id: S04, name: "Generate or review replenishment recommendation", type: serviceTask, lane: SYS_PO, page: 2, app_service: Replenishment Planning, next: [S05]}
+          - {id: S05, name: "Approve action and route to purchase or transfer flow", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 3, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Modify lead times, target stock or replenishment rules", type: userTask, lane: PROC_APP_ADMIN, page: 3, next: [E01]}
+          - {id: E01, name: "Replenishment action completed or revised", type: endEvent, lane: SYS_PO, page: 3}
+      - id: RPL-REP-02
+        name: "Print Min-Max Planning Report Without Restock Enabled"
+        node_type: process
+        primary_role: SUPPLY_PLANNER
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_rpl_rep_02
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Print Min-Max Planning Report Without Restock Enabled", type: startEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > T ools > Scheduled Processes > Schedule New Process", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S03]}
+          - {id: S03, name: "Enter Name as Print Min-Max Planning Report and press Enter on the keyboard.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S04]}
+          - {id: S04, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S05]}
+          - {id: S05, name: "Select Organization based on the country you have logged in, choose Restock as No, and fill in all the mandatory fields.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S06]}
+          - {id: S06, name: "Select Submit.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S07]}
+          - {id: S07, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S08]}
+          - {id: S08, name: "Select Refresh until the status is Succeeded.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S09]}
+          - {id: S09, name: "Highlight the required Name.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S10]}
+          - {id: S10, name: "Select Republish Republish Online.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [S11]}
+          - {id: S11, name: "A new window appears, select the Actions drop-down and select Export to download and review the PDF form.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02, next: [E01]}
+          - {id: E01, name: "Print Min-Max Planning Report Without Restock Enabled complete", type: endEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_02}
+      - id: RPL-REP-03
+        name: "Print Min-Max Planning Report with Restock Enabled"
+        node_type: process
+        primary_role: SUPPLY_PLANNER
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_rpl_rep_03
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Print Min-Max Planning Report with Restock Enabled", type: startEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S03]}
+          - {id: S03, name: "Enter Name as Print Min-Max Planning Report and press Enter on the keyboard.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S04]}
+          - {id: S04, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S05]}
+          - {id: S05, name: "Select Organization based on the country you have logged in, choose Restock as Yes, and fill in all the mandatory fields.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S06]}
+          - {id: S06, name: "Select Submit.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S07]}
+          - {id: S07, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S08]}
+          - {id: S08, name: "Select Refresh", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S09]}
+          - {id: S09, name: "Highlight the required Name.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S10]}
+          - {id: S10, name: "Select Republish Republish Online.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S11]}
+          - {id: S11, name: "A new window appears. Select the Actions drop-down and select Export to download the PDF form. From the downloaded PDF, copy the Batch Name.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S12]}
+          - {id: S12, name: "Enter Name as Process Supply Chain Orchestration Interface and press Enter on the keyboard.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S13]}
+          - {id: S13, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S14]}
+          - {id: S14, name: "Enter Supply Request System as Oracle Fusion Inventory Management from the dropdown.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S15]}
+          - {id: S15, name: "Enter the copied Batch Number from the PDF in the From Supply Request Batch Number & To Supply Request Batch Number and then select Submit.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S16]}
+          - {id: S16, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S17]}
+          - {id: S17, name: "Select Refresh", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S18]}
+          - {id: S18, name: "Enter Name as Print Min-Max Planning Report and press Enter on the keyboard.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S19]}
+          - {id: S19, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S20]}
+          - {id: S20, name: "Select Organization based on the country you have logged in, Restock as Yes, Planning Level as Organization and fill in all the mandatory fields.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S21]}
+          - {id: S21, name: "Select Submit.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S22]}
+          - {id: S22, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S23]}
+          - {id: S23, name: "Select Refresh", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S24]}
+          - {id: S24, name: "Highlight the required Name.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S25]}
+          - {id: S25, name: "Select Republish Republish Online.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S26]}
+          - {id: S26, name: "A new window appears. Select the Actions drop-down and select Export to download the PDF form. From the downloaded PDF, copy the Batch Name.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S27]}
+          - {id: S27, name: "Enter Name as Process Supply Chain Orchestration Interface and press Enter on the keyboard.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S28]}
+          - {id: S28, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S29]}
+          - {id: S29, name: "Enter Supply Request System as Oracle Fusion Inventory Management from the dropdown.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S30]}
+          - {id: S30, name: "Enter the copied Batch Number from the PDF in the From Supply Request Batch Number & To Supply Request Batch Number and then select Submit.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S31]}
+          - {id: S31, name: "Select OK.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [S32]}
+          - {id: S32, name: "Select Refresh", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03, next: [E01]}
+          - {id: E01, name: "Print Min-Max Planning Report with Restock Enabled complete", type: endEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_03}
+      - id: RPL-REP-04
+        name: "Review Item Parameters"
+        node_type: process
+        primary_role: SUPPLY_PLANNER
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_rpl_rep_04
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. Guide notes: Note: Select the Item link according to the organization for which you have logged in."
+        steps:
+          - {id: S01, name: "Start: Review Item Parameters", type: startEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S02]}
+          - {id: S02, name: "Select Product Management.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S03]}
+          - {id: S03, name: "Select Product Information Management.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S04]}
+          - {id: S04, name: "Select Tasks .", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S05]}
+          - {id: S05, name: "Select Manage Items.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S06]}
+          - {id: S06, name: "Enter all the mandatory fields and then select Search.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S07]}
+          - {id: S07, name: "Select the required Item link.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S08]}
+          - {id: S08, name: "Select Specittcations.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S09]}
+          - {id: S09, name: "Select Planning.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S10]}
+          - {id: S10, name: "Review the item parameters.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S11]}
+          - {id: S11, name: "Select the Save dropdown.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [S12]}
+          - {id: S12, name: "Select Save and Close.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04, next: [E01]}
+          - {id: E01, name: "Review Item Parameters complete", type: endEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_04}
+      - id: RPL-REP-05
+        name: "Review Requisition"
+        node_type: process
+        primary_role: SUPPLY_PLANNER
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_rpl_rep_05
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Requisition", type: startEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_05, next: [S02]}
+          - {id: S02, name: "Navigate: Procurement > Purchase Requisitions > Recent Requisitions", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_05, next: [S03]}
+          - {id: S03, name: "Review the Requisition and then select Done.", type: userTask, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_05, next: [E01]}
+          - {id: E01, name: "Review Requisition complete", type: endEvent, lane: SUPPLY_PLANNER, ref: sg_rpl_rep_05}

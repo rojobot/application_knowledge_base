@@ -1,0 +1,349 @@
+# Process catalog -- Oracle PeopleSoft Asset Management (PSF-AM). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its asset management processes map
+# to the replacement processes in Oracle Fusion Cloud Assets (AST).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 56; one page from the
+# Update Image 52 library where the 9.2.056 page was not found), not from the business's configuration: no
+# current-state document has been supplied. Every process is l4-draft with relevance review until the business
+# confirms it.
+# Construction in progress (CIP) capitalization, asset physical inventory, lease assets and group assets are not
+# modelled.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-AM
+  name: PeopleSoft Asset Management (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Asset Management (legacy)
+  title: Asset addition, depreciation, transfers and retirement in PeopleSoft Asset Management
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 56"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, Asset Management and Asset Lifecycle Management Fundamentals
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (Asset Management and Asset Lifecycle
+    Management Fundamentals, Update Image 56; the Cost Adjust/Transfer Asset page is cited from the Update Image 52
+    library). The business's PeopleSoft image, asset books, asset profiles, depreciation conventions, approval
+    workflow, Billing integration and general ledger target are not confirmed. Basic Add, Purchasing receipts to
+    assets, CIP capitalization, asset physical inventory, lease and group assets, and mass transactions are not
+    modelled. Unreviewed.
+
+refs:
+  am_adding_assets:
+    title: "PeopleSoft Asset Management: Adding Assets (Express Add, Basic Add, Excel to CI, assets from Purchasing, Payables and Project Costing)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/adding-assets.html
+  am_express_add:
+    title: "PeopleSoft Asset Management: Adding Assets with the Asset ExpressAdd Component"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/adding-assets-asset-expressadd-component.html
+  alm_payables_to_am:
+    title: "Asset Lifecycle Management Fundamentals: Processing PeopleSoft Payables Transactions with Asset Management"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/asset-lifecycle-management-fundamentals/processing-peoplesoft-payables-transactions-asset-management.html
+  am_load_transactions:
+    title: "PeopleSoft Asset Management: Load Transactions into AM (AM_WC_INTFC)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/load-transactions-into-am.html
+  am_depr_steps:
+    title: "PeopleSoft Asset Management: Steps for Processing Depreciation"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/steps-processing-depreciation.html
+  am_depr_calc:
+    title: "PeopleSoft Asset Management: The Depreciation Calculation Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/depreciation-calculation-process.html
+  am_accounting_entries:
+    title: "PeopleSoft Asset Management: Creating Accounting Entries (AM_AMAEDIST), Close Depreciation (AM_DPCLOSE), Closing Accounting Period, Journal Generator"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/creating-accounting-entries.html
+  am_adjust_transfer:
+    title: "PeopleSoft Asset Management: Adjusting Cost and Transferring Assets (Cost Adjust/Transfer Asset component)"
+    release: "9.2 PeopleBooks library fscm92pbr52 (Update Image 52)"
+    url: https://docs.oracle.com/cd/G17334_01/fscm92pbr52/eng/fscm/famp/AdjustingCostandTransferringAssets-9f7a82.html
+  am_recat_transfer:
+    title: "PeopleSoft Asset Management: Recategorizations and Transfers (composite assets)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/recategorizations-transfers.html
+  am_retirement_overview:
+    title: "PeopleSoft Asset Management: Understanding Asset Retirement"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/understanding-asset-retirement.html
+  am_retire:
+    title: "PeopleSoft Asset Management: Retiring Financial Assets (Retire Assets page, ASSET_RETIRE_01)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/retiring-financial-assets.html
+  am_reinstate:
+    title: "PeopleSoft Asset Management: Reinstating Assets"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-asset-management/reinstating-assets.html
+  replacement:
+    title: AST, Oracle Fusion Cloud Assets (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/ast.yaml
+
+areas:
+- id: PSF-AM-ADD
+  name: Add assets
+  chapter: 1
+  processes:
+  - id: PSF-AM-ADD-01
+    name: "Add an asset online with Express Add"
+    node_type: process
+    primary_role: FIXED_ASSET_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether assets are added with Express Add or Basic Add, the asset profiles and the tax books are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [AST-ACQ-15]
+    notes: >-
+      The asset manager adds an asset on the Asset ExpressAdd component, taking book and depreciation information
+      from an asset profile, and saves it; PeopleSoft assigns the capitalization status and calculates prior-period
+      depreciation when the transaction and accounting dates differ. Basic Add, Excel to CI and spreadsheet import are
+      the other add methods and are not modelled. In the replacement the asset is added with Add Asset, defaults come
+      from the asset category rather than a profile, and the addition is posted from the Review queue. Unreviewed.
+    steps:
+      - {id: S01, name: "An asset is acquired and must be recorded", type: startEvent, lane: FIXED_ASSET_ADMIN, ref: am_adding_assets,
+         maps_to: [AST-ACQ-15/S01], next: [S02]}
+      - {id: S02, name: "Open Express Add (Asset Management > Asset Transactions > Owned Assets > Express Add)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [AST-ACQ-15/S06], next: [S03]}
+      - {id: S03, name: "Enter the capitalization information on Cost/Asset Information (ASSET_ENTRY_00): transaction and accounting dates, location, transaction code, currency and cost rows", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [AST-ACQ-15/S07, AST-ACQ-15/S10], next: [S04]}
+      - {id: S04, name: "Assign the asset profile ID and select Default Profile to default the book and depreciation information", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [AST-ACQ-15/S07], notes: "Oracle defaults depreciation rules from the asset category entered in AST-ACQ-15 S07; there are no asset profiles.", next: [S05]}
+      - {id: S05, name: "Identify whether the asset is subject to asset retirement obligation (ARO) treatment", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; AST-ACQ-15 has no asset retirement obligation step.", next: [S06]}
+      - {id: S06, name: "Review the books and depreciation information on Depreciation Information (ASSET_ENTRY_01)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [AST-ACQ-15/S12], next: [S07]}
+      - {id: S07, name: "Is a tax book attached?", type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [], notes: "No equivalent in AST-ACQ-15; Oracle tax books are kept in step by the corporate book set-up (AST-BOK-03), not on the addition.",
+         next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Specify the property type and tax depreciation criteria on Tax Information (ASSET_ENTRY_02)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [], notes: "No equivalent in AST-ACQ-15; see S07.", next: [S09]}
+      - {id: S09, name: "Save the asset; cost information can no longer be changed here, only through Cost Adjust/Transfer Asset or Basic Add", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [AST-ACQ-15/S13, AST-ACQ-15/S14], next: [S10]}
+      - {id: S10, name: "PeopleSoft assigns the capitalization status and, where the transaction and accounting dates differ, calculates prior-period depreciation", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_express_add,
+         maps_to: [AST-ACQ-15/S19, AST-ACQ-15/S20, AST-ACQ-15/S21, AST-ACQ-15/S26], notes: "In Oracle the addition must also be posted from the Additions infotile (Post Online Assets Transactions); catch-up depreciation comes from the next depreciation run.", next: [E01]}
+      - {id: E01, name: "Asset added and capitalized; depreciation and accounting entries follow at period end (PSF-AM-DEP-01)", type: endEvent, lane: FIXED_ASSET_ADMIN, ref: am_express_add,
+         maps_to: [AST-ACQ-15/E01]}
+
+  - id: PSF-AM-ADD-02
+    name: "Add assets from Payables vouchers through the asset interface"
+    node_type: process
+    primary_role: FIXED_ASSET_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether vouchers or Purchasing receipts feed assets today, and whether interface lines need approval, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [AST-ACQ-02, AST-ACQ-20, AST-ACQ-18]
+    notes: >-
+      Asset-related voucher lines are posted in Payables, Load Assets (INTFAPAM) fills the pre-interface table, the
+      Payables/Purchasing Interface (AMPS1000) fills the Transaction Loader tables and the Transaction Loader (AMIF1000)
+      loads the assets, started from Load Transactions into AM. Asset credit memos are not sent and are entered by hand
+      in Cost Adjust/Transfer Asset. The Purchasing receipt path is not modelled. In the replacement Create Mass
+      Additions sends the invoice lines to the Prepare Source Lines queue, where they are reviewed and posted with Post
+      Mass Additions. Unreviewed.
+    steps:
+      - {id: S01, name: "A supplier invoice for an asset is entered as a voucher in Payables", type: startEvent, lane: AP_SPEC, ref: alm_payables_to_am,
+         maps_to: [AST-ACQ-02/S00], next: [S02]}
+      - {id: S02, name: "Identify the voucher lines as asset-related on Voucher Invoice Information (asset ID NEXT unless cost is added to an existing asset)", type: userTask, lane: AP_SPEC, ref: alm_payables_to_am,
+         maps_to: [], notes: "No equivalent in the mapped asset flows; in Oracle the invoice distribution's asset clearing account and track-as-asset flag decide this in Payables.", next: [S03]}
+      - {id: S03, name: "Save and approve the voucher", type: userTask, lane: AP_SPEC, ref: alm_payables_to_am,
+         maps_to: [], notes: "Voucher approval belongs to the payables flows, not to the replacement asset flows.", next: [S04]}
+      - {id: S04, name: "Run matching where set up and post the voucher (receiver match exceptions must not be overridden on asset vouchers)", type: userTask, lane: AP_SPEC, ref: alm_payables_to_am,
+         maps_to: [], notes: "Matching and accounting of the invoice belong to the payables flows, not to the replacement asset flows.", next: [S05]}
+      - {id: S05, name: "Run Load Assets (INTFAPAM) to fill the Asset Management pre-interface table (INTFC_PRE_AM) and set the transaction type", type: serviceTask, lane: SYS_PEOPLESOFT, ref: alm_payables_to_am,
+         maps_to: [AST-ACQ-02/S01, AST-ACQ-02/S02], next: [S06]}
+      - {id: S06, name: "Preview and correct the pre-interface lines on Pre-AM Financial (INTFC_PRE_AM_02)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: alm_payables_to_am,
+         maps_to: [AST-ACQ-02/S05], next: [S07]}
+      - {id: S07, name: "Run the Payables/Purchasing Interface (AMPS1000_RQST) from Send/Receive Information, Retrieve Info from AP/PO to fill the Transaction Loader tables", type: serviceTask, lane: SYS_PEOPLESOFT, ref: alm_payables_to_am,
+         maps_to: [AST-ACQ-02/S02], notes: "Oracle has one interface step: Create Mass Additions places the lines in the Prepare Source Lines queue.", next: [S08]}
+      - {id: S08, name: "Preview the loader lines and approve them (Payables lines default to approved)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: alm_payables_to_am,
+         maps_to: [AST-ACQ-20/S06, AST-ACQ-20/S07, AST-ACQ-20/S12, AST-ACQ-20/S13, AST-ACQ-20/S16, AST-ACQ-20/S17, AST-ACQ-20/S18], next: [S09]}
+      - {id: S09, name: "On Load Transactions into AM (AM_WC_INTFC) in the Asset Management WorkCenter select the interface IDs and click Load Transactions Into AM", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_load_transactions,
+         maps_to: [AST-ACQ-18/S03, AST-ACQ-18/S04, AST-ACQ-18/S05], next: [S10]}
+      - {id: S10, name: "The Transaction Loader (AMIF1000) loads the transactions into the Asset Management tables", type: serviceTask, lane: SYS_PEOPLESOFT, ref: alm_payables_to_am,
+         maps_to: [AST-ACQ-02/S06, AST-ACQ-18/S09, AST-ACQ-18/S10], notes: "PeopleBooks warns that foreign-currency assets need the exchange rate defined or the cost table is not filled.", next: [E01]}
+      - {id: E01, name: "Assets added from Payables", type: endEvent, lane: FIXED_ASSET_ADMIN, ref: am_load_transactions,
+         maps_to: [AST-ACQ-02/E01, AST-ACQ-18/E01]}
+
+- id: PSF-AM-DEP
+  name: Depreciation and period close
+  chapter: 2
+  processes:
+  - id: PSF-AM-DEP-01
+    name: "Calculate depreciation, create accounting entries and close the asset period"
+    node_type: process
+    primary_role: FIXED_ASSET_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether the processes run automatically or are scheduled, and the depreciation allocation calendar, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [AST-TRX-08]
+    notes: >-
+      Depreciation Calculation (AM_DEPR_CALC) calculates yearly depreciation and allocates it to periods; the asset
+      manager reviews open transactions and errors, creates accounting entries (AM_AMAEDIST), runs Close Depreciation
+      (AM_DPCLOSE) with Journal Generator (FS_JGEN) and closes the accounting period. In the replacement Calculate
+      Depreciation runs on posted transactions and can close the period itself; asset accounting goes to General
+      Ledger through Create Accounting in Subledger Accounting. Unreviewed.
+    steps:
+      - {id: S01, name: "The accounting period's depreciation is due", type: startEvent, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [AST-TRX-08/S01], next: [S02]}
+      - {id: S02, name: "Run Depreciation Calculation (AM_DEPR_CALC)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [AST-TRX-08/S02, AST-TRX-08/S04], next: [S03]}
+      - {id: S03, name: "PeopleSoft calculates the begin depreciation date, remaining life and value, yearly depreciation, period allocation and prior period depreciation", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_depr_calc,
+         maps_to: [AST-TRX-08/S04], next: [S04]}
+      - {id: S04, name: "Review the open transactions", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [], notes: "No equivalent in AST-TRX-08; Oracle depreciates posted transactions and has no open-transaction review.", next: [S05]}
+      - {id: S05, name: "Change depreciation attributes and expand periods as needed", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [AST-TRX-08/S08, AST-TRX-08/S05], next: [S06]}
+      - {id: S06, name: "Review the depreciation processing results for errors", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [], notes: "No review step in AST-TRX-08.", next: [S07]}
+      - {id: S07, name: "Create the pending depreciation transactions", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [], notes: "Retired: Oracle has no separate pending depreciation step.", next: [S08]}
+      - {id: S08, name: "Is the current accounting period open (Open Period Update)?", type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [], notes: "No equivalent check in AST-TRX-08; Oracle opens the next depreciation period when the current one is closed.",
+         next: [{to: S09, label: "No"}, {to: S10, label: "Yes"}]}
+      - {id: S09, name: "Close the prior period manually and open the current period", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [AST-TRX-08/S03], next: [S10]}
+      - {id: S10, name: "Run Create Accounting Entries (AM_AMAEDIST) for the period", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_accounting_entries,
+         maps_to: [], notes: "No equivalent in AST-TRX-08; Oracle creates asset accounting with Create Accounting (for example AST-TRX-18 S21), outside the depreciation flow.", next: [S11]}
+      - {id: S11, name: "Run Close Depreciation (AM_DPCLOSE) on Close Depreciation (DEPR_CLOSE_RQST) for the depreciation expense entries, with Process GL Journal Generator selected", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_accounting_entries,
+         maps_to: [AST-TRX-08/S03], next: [S12]}
+      - {id: S12, name: "Journal Generator (FS_JGEN) creates the general ledger journals; the distribution status changes from N to D", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_accounting_entries,
+         maps_to: [], notes: "Retired: Oracle has no Journal Generator; Create Accounting in Subledger Accounting transfers asset journals to General Ledger.", next: [S13]}
+      - {id: S13, name: "Close the period on Closing Accounting Period (DEPR_CLOS_PD) so no more depreciation entries can be created for it", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_accounting_entries,
+         maps_to: [AST-TRX-08/S03], next: [E01]}
+      - {id: E01, name: "Period depreciated and closed", type: endEvent, lane: FIXED_ASSET_ADMIN, ref: am_depr_steps,
+         maps_to: [AST-TRX-08/E01]}
+
+- id: PSF-AM-TRX
+  name: Adjustments, transfers and recategorizations
+  chapter: 3
+  processes:
+  - id: PSF-AM-TRX-01
+    name: "Adjust cost, transfer or recategorize an asset (Cost Adjust/Transfer Asset)"
+    node_type: process
+    primary_role: FIXED_ASSET_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether interunit transfers, revaluations and approval workflow are used is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [AST-TRX-01, AST-TRX-18, AST-TRX-19, AST-TRX-04]
+    notes: >-
+      One component, Cost Adjust/Transfer Asset, carries additions, cost and quantity adjustments, intraunit transfers,
+      recategorizations, revaluations, markups and interunit transfers; after saving, depreciation and accounting entries
+      must be rerun. Revaluation, markup and parent-child assets are not modelled. In the replacement adjustments,
+      transfers and category changes are separate tasks (Adjust Assets, Transfer Assets, Change Categories), each posted
+      from the Incomplete infotile and accounted with Create Accounting. Unreviewed.
+    steps:
+      - {id: S01, name: "An asset's cost, ChartFields, location or category must change", type: startEvent, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-01/S01], next: [S02]}
+      - {id: S02, name: "Open Cost Adjust/Transfer Asset and on Main Transaction (ASSET_COST_01) enter the transaction and accounting dates, transaction code and other-book options", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-18/S06, AST-TRX-18/S08, AST-TRX-19/S06, AST-TRX-19/S08, AST-TRX-19/S11], next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-01/S02],
+         next: [{to: S04, label: "Adjustment"}, {to: S05, label: "Transfer"}, {to: S06, label: "Recategorize"}, {to: S07, label: "InterUnit Transfer"}]}
+      - {id: S04, name: "Adjust the cost or quantity on Cost Information (ASSET_COST_01A) by percent, quantity or cost and click Apply", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-01/S03, AST-TRX-18/S09, AST-TRX-18/S10], next: [S08]}
+      - {id: S05, name: "Change the ChartFields on Cost Information for a full or partial intraunit transfer (TRF), and the location with Change Location", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_recat_transfer,
+         maps_to: [AST-TRX-04/S02, AST-TRX-19/S10, AST-TRX-19/S12, AST-TRX-19/S13, AST-TRX-19/S14], next: [S08]}
+      - {id: S06, name: "Change the category and cost type, and the reporting profile on Update Asset Profile if needed", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-01/S04], next: [S08]}
+      - {id: S07, name: "Enter the new business unit, new asset ID (NEXT), profile ID, transfer options and the books to transfer", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; the Oracle transfer and adjustment flows stay within one asset book.", next: [S08]}
+      - {id: S08, name: "Save, using Pending Transaction where workflow processing applies", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-18/S11, AST-TRX-18/S12, AST-TRX-18/S18, AST-TRX-18/S19, AST-TRX-19/S15, AST-TRX-19/S16, AST-TRX-19/S23, AST-TRX-19/S24], notes: "Oracle saves to the Review queue and posts from the Incomplete infotile.", next: [S09]}
+      - {id: S09, name: "Run Depreciation Calculation (AM_DEPR_CALC) to recalculate depreciation", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle recalculates at the next Calculate Depreciation run (AST-TRX-08).", next: [S10]}
+      - {id: S10, name: "Run Create Accounting Entries (AM_AMAEDIST) or Depreciation Close (AM_DPCLOSE)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-18/S21, AST-TRX-18/S22, AST-TRX-18/S23, AST-TRX-19/S49, AST-TRX-19/S50], next: [E01]}
+      - {id: E01, name: "Asset changed; the asset account is updated when the journals are generated and posted", type: endEvent, lane: FIXED_ASSET_ADMIN, ref: am_adjust_transfer,
+         maps_to: [AST-TRX-01/E01, AST-TRX-18/E01, AST-TRX-19/E01]}
+
+- id: PSF-AM-RET
+  name: Retirements and reinstatements
+  chapter: 4
+  processes:
+  - id: PSF-AM-RET-01
+    name: "Retire an asset fully or partly"
+    node_type: process
+    primary_role: FIXED_ASSET_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. The disposal codes used, the default retire option and whether sales are billed through PeopleSoft Billing are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [AST-RET-19, AST-RET-04]
+    notes: >-
+      The asset manager retires the asset on Retire/Reinstate Asset with a disposal code, dates, quantity or amount,
+      proceeds, removal cost and retire option, then runs depreciation to calculate the gain or loss and creates the
+      accounting entries. The Disposal Worksheet (bulk) and trade-ins are not modelled. In the replacement the
+      retirement is saved for review, posted from the Retirements infotile, and accounted with Create Accounting.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "An asset is disposed of or no longer in use", type: startEvent, lane: FIXED_ASSET_ADMIN, ref: am_retirement_overview,
+         maps_to: [AST-RET-19/S01, AST-RET-04/S01], next: [S02]}
+      - {id: S02, name: "Open Retire/Reinstate Asset (Retire Assets, ASSET_RETIRE_01) and enter the book", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/S06, AST-RET-19/S08, AST-RET-19/S09], next: [S03]}
+      - {id: S03, name: "Select the disposal code in Retire As (for example Retirement by Sale, Scrapped Assets, Casualty Loss) and click GO", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/S10, AST-RET-19/S13], next: [S04]}
+      - {id: S04, name: "Enter the transaction and accounting dates, and the rate type for another currency", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/S11], next: [S05]}
+      - {id: S05, name: "Full or partial retirement?", type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-04/S02], next: [{to: S06, label: "Partial"}, {to: S07, label: "Full"}]}
+      - {id: S06, name: "Change the quantity or retirement amount, by ChartField on ASSET_RETIRE_03 if needed", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-04/S03, AST-RET-04/S04, AST-RET-19/S12], next: [S07]}
+      - {id: S07, name: "Enter proceeds, removal cost, the depreciation convention, transaction code and retire option (Calculate Gain/Loss or fully depreciated with or without future expense)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/S13], notes: "The retire option has no equivalent in the replacement step; Oracle takes the retirement convention from the book.", next: [S08]}
+      - {id: S08, name: "Keep Copy Changes to Other Books selected and save", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/S14, AST-RET-19/S15, AST-RET-04/S05], next: [S09]}
+      - {id: S09, name: "Retirement by sale billed through PeopleSoft Billing?", type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; the Oracle retirement flows do not raise a customer invoice.",
+         next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+      - {id: S10, name: "PeopleSoft creates a create-bill transaction in Pending status for PeopleSoft Billing", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_retire,
+         maps_to: [], notes: "Retired: Oracle Assets does not create a bill from a retirement; a sale is invoiced in Receivables separately.", next: [S11]}
+      - {id: S11, name: "Run Depreciation Calculation (AM_DEPR_CALC) to fill accumulated depreciation and gain or loss", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/S20, AST-RET-19/S21, AST-RET-19/S22, AST-RET-19/S23], notes: "In the replacement the gain or loss is calculated when the retirement is posted.", next: [S12]}
+      - {id: S12, name: "Create the accounting entries with Accounting Entry Creation (AM_AMAEDIST)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/S37, AST-RET-19/S38, AST-RET-19/S39, AST-RET-19/S46], next: [E01]}
+      - {id: E01, name: "Asset retired; gain or loss booked", type: endEvent, lane: FIXED_ASSET_ADMIN, ref: am_retire,
+         maps_to: [AST-RET-19/E01, AST-RET-04/E01]}
+
+  - id: PSF-AM-RET-02
+    name: "Reinstate a retired asset"
+    node_type: process
+    primary_role: FIXED_ASSET_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. How often retirements are reversed and whether Billing is involved are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [AST-RET-18, AST-RET-05]
+    notes: >-
+      A retirement is reversed on Retire/Reinstate Asset; PeopleSoft resets the retirement amounts, adds the cost back,
+      reverses the retirement journal entries and, if depreciation was already calculated, posts the missed depreciation
+      to the current period. Non-financial asset reinstatement is not modelled. In the replacement the reinstatement is
+      posted from the Retirements infotile and accounted with Create Accounting. Unreviewed.
+    steps:
+      - {id: S01, name: "A retirement must be reversed", type: startEvent, lane: FIXED_ASSET_ADMIN, ref: am_reinstate,
+         maps_to: [AST-RET-18/S01, AST-RET-05/S00], next: [S02]}
+      - {id: S02, name: "Open Retire/Reinstate Asset (ASSET_RETIRE_01) for the asset", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_reinstate,
+         maps_to: [AST-RET-18/S02, AST-RET-18/S03, AST-RET-05/S01, AST-RET-05/S02], next: [S03]}
+      - {id: S03, name: "Select the Reinstate check box on the retirement transaction (one at a time; with none selected the last retirement is reinstated)", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_reinstate,
+         maps_to: [AST-RET-18/S04, AST-RET-05/S03], next: [S04]}
+      - {id: S04, name: "Click Reinstate", type: userTask, lane: FIXED_ASSET_ADMIN, ref: am_reinstate,
+         maps_to: [AST-RET-18/S05, AST-RET-18/S06, AST-RET-05/S04, AST-RET-05/S05], next: [S05]}
+      - {id: S05, name: "Was the retirement passed to PeopleSoft Billing?", type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, ref: am_reinstate,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; see PSF-AM-RET-01 S09.",
+         next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Reinstatement creates credit lines in Billing, or cancels the retirement bill (status G) if the interface has not run", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_reinstate,
+         maps_to: [], notes: "Retired: Oracle Assets does not bill retirements.", next: [S07]}
+      - {id: S07, name: "PeopleSoft resets proceeds, removal costs, accumulated depreciation and gain or loss to zero and adds the retired amount back to the balance sheet", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_reinstate,
+         maps_to: [AST-RET-18/S11, AST-RET-18/S12, AST-RET-18/S13, AST-RET-18/S14], notes: "Oracle posts the reinstatement from the Retirements infotile.", next: [S08]}
+      - {id: S08, name: "Was depreciation already calculated for the retirement?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: am_reinstate,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle reinstates posted retirements only.",
+         next: [{to: S09, label: "No"}, {to: S10, label: "Yes"}]}
+      - {id: S09, name: "The retirement rows are purged", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_reinstate,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; an unposted Oracle retirement is simply deleted from the review queue.", next: [E01]}
+      - {id: S10, name: "A depreciation request posts the depreciation for the retired periods to the current period as prior depreciation, and the retirement journal entries are reversed", type: serviceTask, lane: SYS_PEOPLESOFT, ref: am_reinstate,
+         maps_to: [AST-RET-18/S28, AST-RET-18/S29, AST-RET-18/S30], next: [E01]}
+      - {id: E01, name: "Asset reinstated; depreciation resumes if it is not fully depreciated", type: endEvent, lane: FIXED_ASSET_ADMIN, ref: am_reinstate,
+         maps_to: [AST-RET-18/E01, AST-RET-05/E01]}

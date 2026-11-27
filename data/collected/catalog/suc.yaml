@@ -1,0 +1,720 @@
+# Process catalog -- Supplier Channel Management (SUC). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: SUC
+  name: Supplier Channel Management
+  product: Oracle Fusion Cloud SCM
+  title: Using Supplier Channel Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/facru/using-supplier-channel-management.pdf
+  source_part_no: G59725-01
+  source_file: facru_26d_using-supplier-channel-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/facru/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/suc_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: SUC-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: SUC-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: SUC-OSC
+  name: Overview of Supplier Channel Management
+  chapter: 1
+  page: 1
+  processes:
+  - id: SUC-OSC-01
+    name: 'Channel Flows: Buy Side vs Sell Side'
+    page: 1
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    notes: "No channel management role is defined in the roles file, so the procurement application administrator lane is used for analysts and administrators, as in other SCM modules."
+    steps:
+      - {id: S01, name: A channel incentive flow must be chosen, type: startEvent, lane: PROC_APP_ADMIN, page: 1, next: [S02]}
+      - {id: S02, name: "Sell side or buy side flow?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 1, next: [{to: S03, label: "Sell side (customer rebates)"}, {to: S04, label: "Buy side (supplier programs)"}]}
+      - {id: S03, name: Use Customer Channel Management and Deductions and Settlement from the Order Management work area, type: userTask, lane: PROC_APP_ADMIN, page: 1, next: [E01]}
+      - {id: S04, name: "Use Supplier Channel Management from the Procurement or Order Management work area; supplier contacts use the Supplier Portal", type: userTask, lane: PROC_APP_ADMIN, page: 1, next: [E01]}
+      - {id: E01, name: Channel flow selected, type: endEvent, lane: PROC_APP_ADMIN, page: 2}
+  - id: SUC-OSC-02
+    name: Supplier Rebate
+    page: 2
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A wholesaler or retailer activates its supplier rebate programs, type: startEvent, lane: PROC_APP_ADMIN, page: 2, next: [S02]}
+      - {id: S02, name: Agree the rebate terms with the supplier and define the program, type: userTask, lane: PROC_APP_ADMIN, page: 2, next: [S03]}
+      - {id: S03, name: The supplier ships goods and supplier invoices are created for the shipment, type: userTask, lane: SUPPLIER, page: 2, next: [S04]}
+      - {id: S04, name: "Receive the goods, then correct or accept them", type: userTask, lane: PROC_APP_ADMIN, page: 2, next: [S05]}
+      - {id: S05, name: "Accrue from receiving transactions or from imported supplier invoices?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 3, next: [{to: S06, label: Receiving transaction or invoice from Payables}, {to: S08, label: CSV invoice import}]}
+      - {id: S06, name: Run Load Transactions to import receiving transactions and PO details into batch lines, type: serviceTask, lane: SYS_PO, page: 3, next: [S07]}
+      - {id: S07, name: "Run Create Accruals for Channel Batch, on demand or scheduled; eligible but uninvoiced lines are recorded as open accruals and invoiced lines as earned", type: serviceTask, lane: SYS_PO, page: 4, next: [S10]}
+      - {id: S08, name: "Import the supplier invoice CSV file (batch transaction type ORA_SUPPLIER_INVOICE_CSV) through the Import Management framework", type: userTask, lane: PROC_APP_ADMIN, page: 5, next: [S09]}
+      - {id: S09, name: Run Create Accruals for Channel Batch for the imported batch, type: serviceTask, lane: SYS_PO, page: 5, next: [S10]}
+      - {id: S10, name: "Track, post and accrue the earned accruals", type: userTask, lane: PROC_APP_ADMIN, page: 5, next: [S11]}
+      - {id: S11, name: Generate supplier claims on demand or on a schedule, type: serviceTask, lane: SYS_PO, page: 5, next: [S12]}
+      - {id: S12, name: Send approved claims to Payables to collect payment from the supplier and relieve the accruals, type: serviceTask, lane: SYS_AP, page: 5, notes: "If the supplier rejects a claim line, a manual adjustment reverses the accrual.", next: [E01]}
+      - {id: E01, name: Supplier rebate collected, type: endEvent, lane: SYS_AP, page: 5}
+  - id: SUC-OSC-03
+    name: Supplier Annual Rebate
+    page: 6
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A wholesaler or retailer activates its supplier annual programs, type: startEvent, lane: PROC_APP_ADMIN, page: 6, next: [S02]}
+      - {id: S02, name: Agree the annual volume terms with the supplier and define the program, type: userTask, lane: PROC_APP_ADMIN, page: 6, next: [S03]}
+      - {id: S03, name: "The supplier ships goods and supplier invoices are created; volumes accumulate against the program", type: userTask, lane: SUPPLIER, page: 6, next: [S04]}
+      - {id: S04, name: "Import the supplier invoices by CSV (batch transaction type ORA_SUPPLIER_INVOICE_CSV) through the Import Management framework", type: userTask, lane: PROC_APP_ADMIN, page: 7, next: [S05]}
+      - {id: S05, name: Run Create Accruals for Channel Batch to accrue per the agreement terms, type: serviceTask, lane: SYS_PO, page: 7, next: [S06]}
+      - {id: S06, name: "Track, post and accrue the earned accruals", type: userTask, lane: PROC_APP_ADMIN, page: 8, next: [S07]}
+      - {id: S07, name: "Generate supplier claims on demand or on a schedule and send approved claims to Payables, which relieves the accruals", type: serviceTask, lane: SYS_AP, page: 8, notes: "If the supplier rejects a claim line, a manual adjustment reverses the accrual.", next: [E01]}
+      - {id: E01, name: Supplier annual rebate collected, type: endEvent, lane: SYS_AP, page: 9}
+  - id: SUC-OSC-04
+    name: Supplier Ship and Debit
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: "A distributor asks the supplier for a special price, or the supplier issues one", type: startEvent, lane: PROC_APP_ADMIN, page: 10, next: [S02]}
+      - {id: S02, name: Reach an agreement with the supplier with an authorization, type: userTask, lane: PROC_APP_ADMIN, page: 10, next: [S03]}
+      - {id: S03, name: "Define the ship and debit program with supplier site, date eligibility (requested ship date or ordered date), customers, items, and a flat amount, new cost or percentage incentive; it belongs to the same business unit as the supplier site", type: userTask, lane: PROC_APP_ADMIN, page: 10, next: [S04]}
+      - {id: S04, name: "Activate the program; approvals are optional", type: userTask, lane: PROC_APP_ADMIN, page: 10, next: [S05]}
+      - {id: S05, name: "Create a sales order; eligible program incentives are applied automatically or on request, and can be overridden", type: userTask, lane: PROC_APP_ADMIN, page: 11, next: [S06]}
+      - {id: S06, name: Invoice the order so the amounts become eligible incentives, type: serviceTask, lane: SYS_PO, page: 11, next: [S07]}
+      - {id: S07, name: "Run Create Accruals to convert eligible incentive amounts to accruals, on demand or scheduled", type: serviceTask, lane: SYS_PO, page: 11, next: [S08]}
+      - {id: S08, name: "Track and accrue earned accruals; create manual adjustments for accruals that were missed or incorrect", type: userTask, lane: PROC_APP_ADMIN, page: 12, next: [S09]}
+      - {id: S09, name: Generate supplier claims and send them to Payables to collect payment and relieve the accruals, type: serviceTask, lane: SYS_AP, page: 12, next: [E01]}
+      - {id: E01, name: Ship and debit incentive collected, type: endEvent, lane: SYS_AP, page: 12}
+  - id: SUC-OSC-05
+    name: Overview of Managing Supplier Programs
+    page: 14
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-OSC-06
+    name: Overview of Managing Adjustments
+    page: 14
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-OSC-07
+    name: How Supplier Claims Are Processed
+    page: 14
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-OSC-08
+    name: How Supplier Accruals are Accounted
+    page: 16
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-OSC-09
+    name: Sign in to Channel Revenue Management
+    page: 18
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    notes: "The extract has only a short description of signing in."
+    steps:
+      - {id: S01, name: A user needs to start work in Channel Revenue Management, type: startEvent, lane: PROC_APP_ADMIN, page: 18, next: [S02]}
+      - {id: S02, name: Sign in to the application with the assigned job role, type: userTask, lane: PROC_APP_ADMIN, page: 18, next: [S03]}
+      - {id: S03, name: Open Supplier Channel Management from the Procurement or Order Management work area, type: userTask, lane: PROC_APP_ADMIN, page: 18, next: [E01]}
+      - {id: E01, name: Channel Revenue Management open, type: endEvent, lane: PROC_APP_ADMIN, page: 18}
+  - id: SUC-OSC-10
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: SUC-MSP
+  name: Manage Supplier Programs
+  chapter: 2
+  page: 21
+  processes:
+  - id: SUC-MSP-01
+    name: Overview of Supplier Programs
+    page: 21
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-MSP-02
+    name: Key Features
+    page: 21
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: "Supplier programs need to be created, found and approved", type: startEvent, lane: PROC_APP_ADMIN, page: 21, next: [S02]}
+      - {id: S02, name: "Search the Manage Supplier Programs page with keywords, filters and saved searches, and export to Excel (immediately up to 500 rows, in the background through Notifications above that)", type: userTask, lane: PROC_APP_ADMIN, page: 21, next: [S03]}
+      - {id: S03, name: "Supplier draft created in the portal?", type: exclusiveGateway, lane: SUPPLIER, page: 22, next: [{to: S04, label: Supplier created}, {to: S06, label: Internal draft}]}
+      - {id: S04, name: "The supplier contact edits the Supplier Draft program, adds notes and documents, and submits it to the program owner, putting it in Draft", type: userTask, lane: SUPPLIER, page: 22, next: [S05]}
+      - {id: S05, name: Review the draft and decline it back to the supplier if it needs changes, type: userTask, lane: PROC_APP_ADMIN, page: 22, next: [S06]}
+      - {id: S06, name: Submit the program from the Actions menu, type: userTask, lane: PROC_APP_ADMIN, page: 22, next: [S07]}
+      - {id: S07, name: "Does the user have the Approve Supplier Programs privilege?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 22, next: [{to: S09, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S08, name: "An approver opens the Approval Pending program and chooses Approve (or returns it for correction)", type: userTask, lane: PROC_APP_ADMIN, page: 23, next: [S09]}
+      - {id: S09, name: The program becomes Active and incentives can be applied, type: serviceTask, lane: SYS_PO, page: 23, next: [S10]}
+      - {id: S10, name: "Make limited edits to the Active program (effective dates, owner, product and market rule dates) or terminate it from the Actions menu", type: userTask, lane: PROC_APP_ADMIN, page: 23, next: [E01]}
+      - {id: E01, name: Supplier program managed, type: endEvent, lane: PROC_APP_ADMIN, page: 23}
+  - id: SUC-MSP-03
+    name: Manage Adjustments
+    page: 24
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: An accrual adjustment needs to be reviewed and approved, type: startEvent, lane: PROC_APP_ADMIN, page: 24, next: [S02]}
+      - {id: S02, name: "Filter the adjustments and assign them to an owner with Actions > Assign Adjustments", type: userTask, lane: PROC_APP_ADMIN, page: 24, next: [S03]}
+      - {id: S03, name: "Submit the open adjustment; its status becomes Approval Pending", type: userTask, lane: PROC_APP_ADMIN, page: 24, next: [S04]}
+      - {id: S04, name: "Approve or reject the adjustment?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 25, next: [{to: S06, label: Approve}, {to: S05, label: Reject}]}
+      - {id: S05, name: "Reject with a comment, then use Return to Open to make corrections and resubmit", type: userTask, lane: PROC_APP_ADMIN, page: 25, next: [S03]}
+      - {id: S06, name: "Approve the adjustment; it is available for processing", type: userTask, lane: PROC_APP_ADMIN, page: 25, notes: A user whose role allows adjustment approvals can skip the separate approval cycle., next: [E01]}
+      - {id: E01, name: Adjustment approved, type: endEvent, lane: PROC_APP_ADMIN, page: 25}
+- id: SUC-SUR
+  name: Supplier Rebate
+  chapter: 3
+  page: 27
+  processes:
+  - id: SUC-SUR-01
+    name: Elements of a Supplier Rebate Program
+    page: 27
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A wholesaler needs to define the rules of a supplier rebate offer, type: startEvent, lane: PROC_APP_ADMIN, page: 27, next: [S02]}
+      - {id: S02, name: Create the program from a program type used as the template, type: userTask, lane: PROC_APP_ADMIN, page: 27, next: [S03]}
+      - {id: S03, name: Define the supplier site and any alternate supplier sites, type: userTask, lane: PROC_APP_ADMIN, page: 27, next: [S04]}
+      - {id: S04, name: "Define the product rules (qualifier = value, treated as OR conditions) each with a percentage or amount discount", type: userTask, lane: PROC_APP_ADMIN, page: 27, next: [S05]}
+      - {id: S05, name: "Define the market rules (OR conditions) and program rules (AND conditions) with the date qualifiers", type: userTask, lane: PROC_APP_ADMIN, page: 27, next: [E01]}
+      - {id: E01, name: Program elements defined, type: endEvent, lane: PROC_APP_ADMIN, page: 28}
+  - id: SUC-SUR-02
+    name: Supplier Collaboration via Supplier Portal
+    page: 28
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: Suppliers will offer programs directly, type: startEvent, lane: SUPPLIER, page: 28, next: [S02]}
+      - {id: S02, name: "The supplier contact signs in to the Supplier Portal; access follows the supplier and supplier site security", type: userTask, lane: SUPPLIER, page: 28, next: [S03]}
+      - {id: S03, name: "Select Tasks > Channel Programs > Manage Programs, and create a program in draft", type: userTask, lane: SUPPLIER, page: 28, next: [S04]}
+      - {id: S04, name: Submit the program to the program owner, type: userTask, lane: SUPPLIER, page: 29, next: [S05]}
+      - {id: S05, name: The supplier channel manager reviews and approves the draft before activation, type: userTask, lane: PROC_APP_ADMIN, page: 29, next: [E01]}
+      - {id: E01, name: Supplier-created program reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 29}
+  - id: SUC-SUR-03
+    name: Create Supplier Rebate Programs
+    page: 30
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A supplier rebate program must be created, type: startEvent, lane: PROC_APP_ADMIN, page: 30, next: [S02]}
+      - {id: S02, name: Open Supplier Channel Management and click New on the Manage Supplier Programs page, type: userTask, lane: PROC_APP_ADMIN, page: 30, next: [S03]}
+      - {id: S03, name: "Select the program type, the business unit and the supplier site, and click Continue", type: userTask, lane: PROC_APP_ADMIN, page: 30, next: [S04]}
+      - {id: S04, name: "On the General tab enter the name, status, date context and date range, currency, description, authorization, owner and program code", type: userTask, lane: PROC_APP_ADMIN, page: 30, next: [S05]}
+      - {id: S05, name: Enter additional information and alternate supplier sites, type: userTask, lane: PROC_APP_ADMIN, page: 31, next: [S06]}
+      - {id: S06, name: On the Eligible Products tab enter the product rules with discounts, type: userTask, lane: PROC_APP_ADMIN, page: 31, next: [S07]}
+      - {id: S07, name: On the Target Market tab enter the program rules and market rules, type: userTask, lane: PROC_APP_ADMIN, page: 32, next: [S08]}
+      - {id: S08, name: "Click Save and Close; the program is saved and can be submitted and activated", type: userTask, lane: PROC_APP_ADMIN, page: 32, next: [E01]}
+      - {id: E01, name: Supplier rebate program created, type: endEvent, lane: PROC_APP_ADMIN, page: 33}
+  - id: SUC-SUR-04
+    name: Program Checkbook
+    page: 33
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: The financial position of a program must be reviewed, type: startEvent, lane: PROC_APP_ADMIN, page: 33, next: [S02]}
+      - {id: S02, name: Open the Checkbook tab of the program, type: userTask, lane: PROC_APP_ADMIN, page: 33, next: [S03]}
+      - {id: S03, name: "Group the earned accruals by bill-to location, item, purchase order or ship-to location and filter them", type: userTask, lane: PROC_APP_ADMIN, page: 33, next: [S04]}
+      - {id: S04, name: Review the claims for the program and open the settlement number to see the settlement details, type: userTask, lane: PROC_APP_ADMIN, page: 33, next: [E01]}
+      - {id: E01, name: Program checkbook reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 34}
+  - id: SUC-SUR-05
+    name: Manage Supplier Rebate Adjustments
+    page: 34
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: An accrual is missed or invalid and needs an adjustment, type: startEvent, lane: PROC_APP_ADMIN, page: 34, next: [S02]}
+      - {id: S02, name: "On the Manage Adjustments page create an adjustment against the program and item, giving the type, reason, comments and requested accounting date", type: userTask, lane: PROC_APP_ADMIN, page: 34, notes: An item is required for supplier rebate adjustments., next: [S03]}
+      - {id: S03, name: "Positive or negative adjustment?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 35, next: [{to: S04, label: "Positive: missed accrual"}, {to: S05, label: "Negative: reverse rejected accrual"}]}
+      - {id: S04, name: Create the positive adjustment to add the missed accrual, type: userTask, lane: PROC_APP_ADMIN, page: 35, next: [S06]}
+      - {id: S05, name: "Create the negative adjustment so a permanently rejected claim line's accrual is not picked up again", type: userTask, lane: PROC_APP_ADMIN, page: 35, next: [S06]}
+      - {id: S06, name: Submit the adjustment for approval and approve it, type: userTask, lane: PROC_APP_ADMIN, page: 35, next: [E01]}
+      - {id: E01, name: Adjustment approved for processing, type: endEvent, lane: PROC_APP_ADMIN, page: 35}
+  - id: SUC-SUR-06
+    name: Create Accruals from Received Goods
+    page: 36
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: Goods are received against purchase orders for a supplier with an active rebate program, type: startEvent, lane: PROC_APP_ADMIN, page: 36, next: [S02]}
+      - {id: S02, name: Run Load Transactions to bring receiving transactions into Channel Revenue Management as batch lines, type: serviceTask, lane: SYS_PO, page: 36, next: [S03]}
+      - {id: S03, name: "Run Create Accruals for Channel Batch, on demand or scheduled", type: serviceTask, lane: SYS_PO, page: 36, next: [S04]}
+      - {id: S04, name: Eligible lines become open accruals until invoiced and earned accruals once invoiced, type: serviceTask, lane: SYS_PO, page: 36, next: [E01]}
+      - {id: E01, name: Accruals created from received goods, type: endEvent, lane: SYS_PO, page: 36}
+  - id: SUC-SUR-07
+    name: Create Accruals from Imported Supplier Invoices
+    page: 36
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: Supplier invoices are available as a CSV file, type: startEvent, lane: PROC_APP_ADMIN, page: 36, next: [S02]}
+      - {id: S02, name: "Import the file with the Import Management framework, using batch transaction type ORA_SUPPLIER_INVOICE_CSV", type: userTask, lane: PROC_APP_ADMIN, page: 36, next: [S03]}
+      - {id: S03, name: Validations run and a successful upload creates a batch of transactions, type: serviceTask, lane: SYS_PO, page: 36, next: [S04]}
+      - {id: S04, name: "Run Create Accruals for Channel Batch, which checks eligibility and creates accruals for the eligible lines", type: serviceTask, lane: SYS_PO, page: 36, next: [E01]}
+      - {id: E01, name: Accruals created from imported invoices, type: endEvent, lane: SYS_PO, page: 36}
+- id: SUC-SRR
+  name: Supplier Rebate in Redwood
+  chapter: 4
+  page: 37
+  processes:
+  - id: SUC-SRR-01
+    name: Elements of a Supplier Rebate Program
+    page: 37
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A supplier rebate program is being defined in the Redwood experience, type: startEvent, lane: PROC_APP_ADMIN, page: 37, next: [S02]}
+      - {id: S02, name: "Define the General tab with the supplier site, alternate supplier sites and notes and attachments", type: userTask, lane: PROC_APP_ADMIN, page: 37, next: [S03]}
+      - {id: S03, name: "Define the Additional Information, Products (OR), Market rules (OR) and Mandatory rules (AND) sections", type: userTask, lane: PROC_APP_ADMIN, page: 37, next: [E01]}
+      - {id: E01, name: Program elements defined, type: endEvent, lane: PROC_APP_ADMIN, page: 37}
+  - id: SUC-SRR-02
+    name: Create Supplier Rebate Programs
+    page: 37
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A supplier rebate program must be created in Redwood, type: startEvent, lane: PROC_APP_ADMIN, page: 37, next: [S02]}
+      - {id: S02, name: "Open Supplier Channel Management and click New Supplier Channel Management, or use Quick Actions, to reach the Programs page, then click Add", type: userTask, lane: PROC_APP_ADMIN, page: 37, next: [S03]}
+      - {id: S03, name: "Select the program type and business unit, then the supplier and supplier site; optionally enter the program code, select the date context and set the start and end dates", type: userTask, lane: PROC_APP_ADMIN, page: 38, next: [S04]}
+      - {id: S04, name: "Click Create; review the default Draft status and optionally change the owner", type: userTask, lane: PROC_APP_ADMIN, page: 38, next: [S05]}
+      - {id: S05, name: Add alternate supplier sites and additional information as needed, type: userTask, lane: PROC_APP_ADMIN, page: 38, next: [S06]}
+      - {id: S06, name: "Enter the product rules with qualifier, accrual type, unit of measure and dates", type: userTask, lane: PROC_APP_ADMIN, page: 38, next: [S07]}
+      - {id: S07, name: "Enter the market rules and mandatory rules and save; the program can then be approved or rejected with the right roles, or withdrawn back to Draft", type: userTask, lane: PROC_APP_ADMIN, page: 38, next: [E01]}
+      - {id: E01, name: Supplier rebate program created, type: endEvent, lane: PROC_APP_ADMIN, page: 39}
+  - id: SUC-SRR-03
+    name: Program Checkbook in Supplier Rebate Programs in Redwood
+    page: 39
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: The financial overview of a program is needed, type: startEvent, lane: PROC_APP_ADMIN, page: 39, next: [S02]}
+      - {id: S02, name: Open the Checkbook tab of the program, type: userTask, lane: PROC_APP_ADMIN, page: 39, next: [S03]}
+      - {id: S03, name: Search and filter the earned accruals and group them as required, type: userTask, lane: PROC_APP_ADMIN, page: 39, next: [S04]}
+      - {id: S04, name: "Review the claims and settlement information, including the first payment instrument", type: userTask, lane: PROC_APP_ADMIN, page: 40, next: [E01]}
+      - {id: E01, name: Program checkbook reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 40}
+- id: SUC-SAR
+  name: Supplier Annual Rebate
+  chapter: 5
+  page: 43
+  processes:
+  - id: SUC-SAR-01
+    name: Elements of a Supplier Annual Program
+    page: 43
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A purchaser needs to define the rules of a supplier annual rebate offer, type: startEvent, lane: PROC_APP_ADMIN, page: 43, next: [S02]}
+      - {id: S02, name: Create the program from a supplier annual program type used as the template, type: userTask, lane: PROC_APP_ADMIN, page: 43, next: [S03]}
+      - {id: S03, name: Define the supplier site and alternate supplier sites, type: userTask, lane: PROC_APP_ADMIN, page: 43, next: [S04]}
+      - {id: S04, name: "Define the volume tier-based rules for eligible items, with or without categories", type: userTask, lane: PROC_APP_ADMIN, page: 43, next: [S05]}
+      - {id: S05, name: "Set the invoice period used to aggregate invoice line attainments, and the annual program start and end dates matched against supplier invoice dates", type: userTask, lane: PROC_APP_ADMIN, page: 43, next: [E01]}
+      - {id: E01, name: Annual program elements defined, type: endEvent, lane: PROC_APP_ADMIN, page: 43}
+  - id: SUC-SAR-02
+    name: Create Supplier Annual Programs
+    page: 43
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A supplier annual program must be created, type: startEvent, lane: PROC_APP_ADMIN, page: 43, next: [S02]}
+      - {id: S02, name: Open Supplier Channel Management and click New on the Manage Supplier Programs page, type: userTask, lane: PROC_APP_ADMIN, page: 43, next: [S03]}
+      - {id: S03, name: "Select the program type, business unit and supplier site, and click Continue", type: userTask, lane: PROC_APP_ADMIN, page: 43, next: [S04]}
+      - {id: S04, name: "Retrospective or stepped calculation method?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 44, next: [{to: S05, label: Retrospective}, {to: S06, label: Stepped}]}
+      - {id: S05, name: Choose retrospective so the highest tier attained applies to earlier purchases and earlier accruals are adjusted when a higher tier is reached, type: userTask, lane: PROC_APP_ADMIN, page: 44, next: [S07]}
+      - {id: S06, name: "Choose stepped so each tier's discount applies only to the volume within that tier", type: userTask, lane: PROC_APP_ADMIN, page: 44, next: [S07]}
+      - {id: S07, name: "Enter the status, dates, currency, description, authorization, owner, additional information and alternate supplier sites", type: userTask, lane: PROC_APP_ADMIN, page: 44, next: [S08]}
+      - {id: S08, name: Define the volume rules and tiers for the eligible products and save, type: userTask, lane: PROC_APP_ADMIN, page: 45, next: [E01]}
+      - {id: E01, name: Supplier annual program created, type: endEvent, lane: PROC_APP_ADMIN, page: 46}
+  - id: SUC-SAR-03
+    name: Program Checkbook in Supplier Annual Rebate
+    page: 46
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: The financial overview of an annual program is needed, type: startEvent, lane: PROC_APP_ADMIN, page: 46, next: [S02]}
+      - {id: S02, name: Open the Checkbook tab of the program and filter the earned accruals, type: userTask, lane: PROC_APP_ADMIN, page: 46, next: [S03]}
+      - {id: S03, name: Review the claims and settlement details for the program, type: userTask, lane: PROC_APP_ADMIN, page: 46, next: [E01]}
+      - {id: E01, name: Annual program checkbook reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 47}
+  - id: SUC-SAR-04
+    name: Manage Supplier Annual Rebate Adjustments
+    page: 47
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: An annual rebate accrual is wrong or missed, type: startEvent, lane: PROC_APP_ADMIN, page: 47, next: [S02]}
+      - {id: S02, name: "On Manage Adjustments create an adjustment for the program; the item is optional", type: userTask, lane: PROC_APP_ADMIN, page: 47, next: [S03]}
+      - {id: S03, name: "Enter the adjustment type, reason, comments and requested accounting date", type: userTask, lane: PROC_APP_ADMIN, page: 47, next: [S04]}
+      - {id: S04, name: Submit the adjustment for approval and approve it, type: userTask, lane: PROC_APP_ADMIN, page: 48, next: [E01]}
+      - {id: E01, name: Adjustment approved, type: endEvent, lane: PROC_APP_ADMIN, page: 48}
+- id: SUC-SSD
+  name: Supplier Ship and Debit
+  chapter: 6
+  page: 51
+  processes:
+  - id: SUC-SSD-01
+    name: Elements of a Supplier Ship and Debit Program
+    page: 51
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A distributor negotiates a special price with a supplier, type: startEvent, lane: PROC_APP_ADMIN, page: 51, next: [S02]}
+      - {id: S02, name: Create the program from a ship and debit program type used as the template, type: userTask, lane: PROC_APP_ADMIN, page: 51, next: [S03]}
+      - {id: S03, name: "Define the supplier site (same business unit), date eligibility, customers and items", type: userTask, lane: PROC_APP_ADMIN, page: 51, next: [S04]}
+      - {id: S04, name: "Define the incentive as a flat amount, a new cost or a percentage", type: userTask, lane: PROC_APP_ADMIN, page: 52, next: [E01]}
+      - {id: E01, name: Ship and debit program elements defined, type: endEvent, lane: PROC_APP_ADMIN, page: 52}
+  - id: SUC-SSD-02
+    name: Example of How Program, Market, and Product Rules Work Together
+    page: 52
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-SSD-03
+    name: Create Supplier Ship and Debit Programs
+    page: 53
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A supplier ship and debit program must be created, type: startEvent, lane: PROC_APP_ADMIN, page: 53, next: [S02]}
+      - {id: S02, name: Open Supplier Channel Management and click New on the Manage Supplier Programs page, type: userTask, lane: PROC_APP_ADMIN, page: 53, next: [S03]}
+      - {id: S03, name: "Select the program type, business unit and supplier site, and click Continue", type: userTask, lane: PROC_APP_ADMIN, page: 53, next: [S04]}
+      - {id: S04, name: "Enter the name, status, date context and range, currency, description, authorization and owner on the General tab", type: userTask, lane: PROC_APP_ADMIN, page: 54, next: [S05]}
+      - {id: S05, name: "Enter the product rules with the new cost, flat amount or percentage incentive", type: userTask, lane: PROC_APP_ADMIN, page: 54, next: [S06]}
+      - {id: S06, name: Enter the customer eligibility market rules, type: userTask, lane: PROC_APP_ADMIN, page: 55, next: [S07]}
+      - {id: S07, name: "Save and Close; delete drafts that are not needed", type: userTask, lane: PROC_APP_ADMIN, page: 55, next: [E01]}
+      - {id: E01, name: Ship and debit program created, type: endEvent, lane: PROC_APP_ADMIN, page: 56}
+  - id: SUC-SSD-04
+    name: Program Checkbook in Supplier Ship and Debit Programs
+    page: 56
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: The financial overview of a ship and debit program is needed, type: startEvent, lane: PROC_APP_ADMIN, page: 56, next: [S02]}
+      - {id: S02, name: Open the Checkbook tab of the program, type: userTask, lane: PROC_APP_ADMIN, page: 56, next: [S03]}
+      - {id: S03, name: "Filter the earned accruals and export them to Excel (immediately up to 500 rows, otherwise through Notifications)", type: userTask, lane: PROC_APP_ADMIN, page: 56, next: [S04]}
+      - {id: S04, name: "Review the claims and the settlement documents (debit memo or invoice) and payment instruments", type: userTask, lane: PROC_APP_ADMIN, page: 57, next: [E01]}
+      - {id: E01, name: Program checkbook reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 57}
+  - id: SUC-SSD-05
+    name: Manage Supplier Ship and Debit Adjustments
+    page: 58
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: "An accrual was missed through an incorrect program definition, or a rejected claim line needs reversing", type: startEvent, lane: PROC_APP_ADMIN, page: 58, next: [S02]}
+      - {id: S02, name: "Create the manual adjustment against the program, and optionally item, with type, reason and comments", type: userTask, lane: PROC_APP_ADMIN, page: 58, next: [S03]}
+      - {id: S03, name: Submit the adjustment for approval and approve it, type: userTask, lane: PROC_APP_ADMIN, page: 58, next: [E01]}
+      - {id: E01, name: Adjustment approved, type: endEvent, lane: PROC_APP_ADMIN, page: 59}
+  - id: SUC-SSD-06
+    name: Create Sales Orders with Channel Incentives
+    page: 59
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A customer order is captured for items covered by an active ship and debit program, type: startEvent, lane: PROC_APP_ADMIN, page: 59, next: [S02]}
+      - {id: S02, name: "Create the sales order in the order capture application with the customer, bill-to and ship-to and the line items", type: userTask, lane: PROC_APP_ADMIN, page: 59, next: [S03]}
+      - {id: S03, name: "Eligible programs are applied automatically; add manual programs or remove automatic ones unless the program type forbids it", type: userTask, lane: PROC_APP_ADMIN, page: 59, next: [S04]}
+      - {id: S04, name: Review the price breakdown with the program details on each line, type: userTask, lane: PROC_APP_ADMIN, page: 60, next: [S05]}
+      - {id: S05, name: Invoice the order so the incentive amounts are eligible for accrual, type: serviceTask, lane: SYS_PO, page: 60, next: [S06]}
+      - {id: S06, name: "Run Create Accruals to convert the eligible amounts to accruals, on demand or scheduled", type: serviceTask, lane: SYS_PO, page: 60, next: [E01]}
+      - {id: E01, name: Sales order incentives accrued, type: endEvent, lane: SYS_PO, page: 60}
+- id: SUC-SUS
+  name: Supplier Ship and Debit in Redwood
+  chapter: 7
+  page: 61
+  processes:
+  - id: SUC-SUS-01
+    name: Elements of a Supplier Ship and Debit Program
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A ship and debit program is being defined in the Redwood experience, type: startEvent, lane: PROC_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: "Define the General tab with the supplier site, alternate supplier sites, and notes and attachments", type: userTask, lane: PROC_APP_ADMIN, page: 61, next: [S03]}
+      - {id: S03, name: "Define the products, market rules and other sections of the program", type: userTask, lane: PROC_APP_ADMIN, page: 61, next: [E01]}
+      - {id: E01, name: Program elements defined, type: endEvent, lane: PROC_APP_ADMIN, page: 61}
+  - id: SUC-SUS-02
+    name: Create Supplier Ship and Debit Programs
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A supplier ship and debit program must be created in Redwood, type: startEvent, lane: PROC_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: Open the Programs page from Supplier Channel Management and click Add, type: userTask, lane: PROC_APP_ADMIN, page: 61, next: [S03]}
+      - {id: S03, name: "Select the program type, business unit, supplier and supplier site; set the date context and dates; click Create", type: userTask, lane: PROC_APP_ADMIN, page: 62, next: [S04]}
+      - {id: S04, name: "Complete the General tab, product rules and market rules", type: userTask, lane: PROC_APP_ADMIN, page: 62, next: [S05]}
+      - {id: S05, name: "Save the program; approve or reject it with the right roles", type: userTask, lane: PROC_APP_ADMIN, page: 62, next: [E01]}
+      - {id: E01, name: Ship and debit program created, type: endEvent, lane: PROC_APP_ADMIN, page: 63}
+  - id: SUC-SUS-03
+    name: Program Checkbook in Supplier Ship and Debit Programs in Redwood
+    page: 63
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: The financial overview of the program is needed, type: startEvent, lane: PROC_APP_ADMIN, page: 63, next: [S02]}
+      - {id: S02, name: Open the Checkbook tab and filter the earned accruals, type: userTask, lane: PROC_APP_ADMIN, page: 63, next: [S03]}
+      - {id: S03, name: Review the claims and settlement information, type: userTask, lane: PROC_APP_ADMIN, page: 64, next: [E01]}
+      - {id: E01, name: Program checkbook reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 64}
+- id: SUC-MSC
+  name: Manage Supplier Claims
+  chapter: 8
+  page: 67
+  processes:
+  - id: SUC-MSC-01
+    name: Overview of Claims
+    page: 67
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-MSC-02
+    name: Key Features
+    page: 67
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: Accruals have been earned and a supplier claim is generated, type: startEvent, lane: PROC_APP_ADMIN, page: 67, next: [S02]}
+      - {id: S02, name: Open Supplier Channel Management and click Manage Claims in the Tasks panel, type: userTask, lane: PROC_APP_ADMIN, page: 67, notes: Claim analysts are assigned to business units., next: [S03]}
+      - {id: S03, name: "Search and filter the claims, use saved searches, and export to Excel (immediately up to 500 rows, otherwise through Notifications)", type: userTask, lane: PROC_APP_ADMIN, page: 67, next: [S04]}
+      - {id: S04, name: Open the claim number and review the open claim, type: userTask, lane: PROC_APP_ADMIN, page: 68, next: [S05]}
+      - {id: S05, name: "Research the claim, apply the claim reason, and optionally have the application generate a reversal adjustment", type: userTask, lane: PROC_APP_ADMIN, page: 68, next: [S06]}
+      - {id: S06, name: "Submit the claim; its status becomes Approval Pending and then Settlement Pending", type: userTask, lane: PROC_APP_ADMIN, page: 69, next: [S07]}
+      - {id: S07, name: Settle the claim in Payables and update it with the settlement details, type: serviceTask, lane: SYS_AP, page: 69, next: [E01]}
+      - {id: E01, name: Claim settled, type: endEvent, lane: SYS_AP, page: 70}
+- id: SUC-MAS
+  name: Manage Supplier Claims in Redwood
+  chapter: 9
+  page: 77
+  processes:
+  - id: SUC-MAS-01
+    name: Overview of Supplier Claims in Redwood
+    page: 77
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-MAS-02
+    name: Key Features
+    page: 78
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A claim is in progress or settled and its details need to be reviewed, type: startEvent, lane: PROC_APP_ADMIN, page: 78, next: [S02]}
+      - {id: S02, name: "Monitor the claim status as it moves through Open, Approval Pending, Settlement Pending, Settled or Canceled, using user statuses where configured", type: userTask, lane: PROC_APP_ADMIN, page: 78, next: [S03]}
+      - {id: S03, name: "Review the General tab: business unit, claim source, supplier site, claim number, submitted and approved dates, settlement date, accounted settled amount and accounting date", type: userTask, lane: PROC_APP_ADMIN, page: 79, next: [S04]}
+      - {id: S04, name: "Review the Settlement tab for settlement documents and payment instruments, and the Accruals tab for supporting accruals on ship and debit claims", type: userTask, lane: PROC_APP_ADMIN, page: 80, next: [S05]}
+      - {id: S05, name: "Add notes and attachments, and review the Confirmation tab for the settlement details", type: userTask, lane: PROC_APP_ADMIN, page: 81, next: [E01]}
+      - {id: E01, name: Claim details reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 81}
+- id: SUC-SUC
+  name: Supplier Checkbook
+  chapter: 10
+  page: 87
+  processes:
+  - id: SUC-SUC-01
+    name: Supplier Checkbook
+    page: 87
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: The financial health of the buy side channel business needs to be reviewed, type: startEvent, lane: PROC_APP_ADMIN, page: 87, next: [S02]}
+      - {id: S02, name: Open Supplier Channel Management and click Supplier Checkbook in the Tasks panel, type: userTask, lane: PROC_APP_ADMIN, page: 87, next: [S03]}
+      - {id: S03, name: Select a business unit from the list of those the user can access, type: userTask, lane: PROC_APP_ADMIN, page: 87, next: [S04]}
+      - {id: S04, name: "Review the supplier, site and program hierarchy with potential, earned, in-progress, paid and balance incentives, in ledger currency", type: userTask, lane: PROC_APP_ADMIN, page: 87, next: [S05]}
+      - {id: S05, name: "Find a single supplier or site, use Show as Top, and drill into a program's checkbook for earned accruals or claims", type: userTask, lane: PROC_APP_ADMIN, page: 88, next: [S06]}
+      - {id: S06, name: Export the checkbook data to Excel, type: userTask, lane: PROC_APP_ADMIN, page: 88, next: [E01]}
+      - {id: E01, name: Supplier checkbook reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 89}
+- id: SUC-STP
+  name: Supplier Trade Profiles
+  chapter: 11
+  page: 89
+  processes:
+  - id: SUC-STP-01
+    name: Overview of Supplier Trade Profiles
+    page: 89
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-STP-02
+    name: Create Supplier Trade Profiles
+    page: 90
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: A supplier site needs its own channel settings, type: startEvent, lane: PROC_APP_ADMIN, page: 90, next: [S02]}
+      - {id: S02, name: Open Supplier Channel Management and click Manage Supplier Trade Profiles in the Tasks panel, type: userTask, lane: PROC_APP_ADMIN, page: 90, next: [S03]}
+      - {id: S03, name: "Click the Add Row icon and select the business unit, supplier and site", type: userTask, lane: PROC_APP_ADMIN, page: 90, next: [S04]}
+      - {id: S04, name: "Select the default claim owner and default program owner (the latter for programs created by suppliers)", type: userTask, lane: PROC_APP_ADMIN, page: 90, next: [S05]}
+      - {id: S05, name: "Set the grace period in days, whether to process accruals for returns, and the catalog for categories in volume rules", type: userTask, lane: PROC_APP_ADMIN, page: 91, next: [S06]}
+      - {id: S06, name: "Save the trade profile; actions on programs and claims for that supplier site follow it", type: userTask, lane: PROC_APP_ADMIN, page: 91, next: [E01]}
+      - {id: E01, name: Supplier trade profile created, type: endEvent, lane: PROC_APP_ADMIN, page: 91}
+- id: SUC-BSM
+  name: 'Buy Side: Manage Channel Operations'
+  chapter: 12
+  page: 93
+  processes:
+  - id: SUC-BSM-01
+    name: Overview of Buy Side Scheduled Processes
+    page: 93
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+  - id: SUC-BSM-02
+    name: Schedule the Accounting of Channel Accruals and Relief of Accruals to General Ledger
+    page: 94
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Supplier rebate and ship-and-debit programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S01, name: "Channel accruals, adjustments and claims must be accounted for in the ledger", type: startEvent, lane: PROC_APP_ADMIN, page: 94, next: [S02]}
+      - {id: S02, name: "With a role that allows Subledger Accounting scheduled processes, open Tools > Scheduled Processes and click Schedule New Process", type: userTask, lane: PROC_APP_ADMIN, page: 94, next: [S03]}
+      - {id: S03, name: Enter Create Accounting as the name and enter the process parameters, type: userTask, lane: PROC_APP_ADMIN, page: 94, next: [S04]}
+      - {id: S04, name: "Select Channel Revenue Management as the subledger application, the ledger of the business unit and Channel Revenue Management as the process category", type: userTask, lane: PROC_APP_ADMIN, page: 94, next: [S05]}
+      - {id: S05, name: Submit the process and note the process ID, type: userTask, lane: PROC_APP_ADMIN, page: 94, next: [S06]}
+      - {id: S06, name: "Create Accounting derives debit and credit accounts through Subledger Accounting and creates journal entries for accruals, adjustments and claims", type: serviceTask, lane: SYS_GL, page: 94, notes: "Posting of the entries happens in Financials, not through this process.", next: [S07]}
+      - {id: S07, name: Monitor the process on the Scheduled Processes page and review the Create Accounting Execution Report, type: userTask, lane: PROC_APP_ADMIN, page: 94, next: [E01]}
+      - {id: E01, name: Channel accruals accounted, type: endEvent, lane: SYS_GL, page: 94}

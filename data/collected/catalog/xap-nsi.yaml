@@ -1,0 +1,226 @@
+# Process catalog -- INTERIM: Octave EAM live before Oracle, integrated with the legacy NetSuite (XAP-NSI).
+# Owner, 2026-11-11: Octave EAM may go live before Oracle Fusion Cloud. Until Oracle goes live, Octave needs an interim
+# integration to NetSuite for procurement and journals. Rules from the owner:
+#   - Octave may hold more purchase orders than NetSuite, but always at least every purchase order in NetSuite.
+#   - Octave can raise purchase order releases against a blanket purchase order; the vendor bills against the release.
+#   - NetSuite is the master of the blanket purchase order and its controls (budget, procurement controls).
+#   - Decided (owner, 2026-11-11): Octave sends the release to the vendor; NetSuite does not record the release; a copy of
+#     the paid voucher is loaded into Octave for the work order cost.
+# The hub is Azure Integration Services: no Oracle Fusion Cloud end, so the app_connections.yaml rule gives AIS (and Oracle
+# Integration Cloud may not be in place before Oracle goes live). Vendor invoices still go through Basware (NS-PRO-INV-01).
+# GL control values (owner, 2026-11-12): processes that post to the general ledger, such as XAP-NSI-GLJ-01, need matching
+# GL control values (business unit, GL account, department, and the other segments). They are to be integrated or mapped
+# in the EAM Data Warehouse; each application will have its own data warehouse in Microsoft Fabric, with the appropriate
+# MDM values shared.
+# Every process is replaced by its Oracle-era counterpart when Oracle goes live (replaced_by, maps_to: see ns-pro.yaml).
+# Design proposal: no step is documented behaviour of the integration; Octave and NetSuite capabilities cited are to
+# confirm (Octave's ability to accept pushed purchase orders and blanket releases: A1). Unreviewed.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-NSI
+  name: "Interim: Octave EAM and NetSuite"
+  product: Cross-application (Octave Attune EAM and Oracle NetSuite, legacy), interim
+  title: Procurement and journals between Octave EAM and NetSuite until Oracle Fusion Cloud goes live
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: owner direction 2026-11-11 (interim integration)
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: not-applicable
+  version_note: >-
+    Proposal, 2026-11-11, for the period between the Octave EAM go-live and the Oracle Fusion Cloud go-live. Retired with
+    NetSuite. Payloads and schedules are not decided. Unreviewed.
+
+refs:
+  proposal:
+    title: "Interim Octave EAM and NetSuite integration (owner direction, 2026-11-11)"
+    release: not-applicable
+    url: data/collected/catalog/xap-nsi.yaml
+  octave_help:
+    title: Octave Attune EAM Help 12.4, Purchasing management and Materials
+    release: "12.4"
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1259692
+  eam_gl:
+    title: "Octave Attune EAM Databridge System Administrator, General ledger process administration"
+    release: "12.3.1"
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Databridge-System-Administrator/12.3.1/1265821
+  netsuite_help:
+    title: NetSuite Applications Suite help (requisitions, purchase orders, blanket purchase orders, item receipts, journal entries)
+    release: unrecorded
+    url: https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/index.html
+  basware_ap:
+    title: "Basware AP Automation APIs, integration selection guide (matchingOrders and matchingOrderLines, accountingDocuments)"
+    release: unrecorded
+    url: https://developer.basware.com/en/integration-selection-guide
+  ais:
+    title: "Azure Integration Services: API Management, Logic Apps, Service Bus, Event Grid, Data Factory"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/logic-apps/azure-integration-services-choose-capabilities
+
+areas:
+- id: XAP-NSI-PRC
+  name: "Interim procurement: Octave EAM and NetSuite"
+  chapter: 1
+  processes:
+  - id: XAP-NSI-PRC-01
+    name: "Interim: requisition in Octave to a NetSuite purchase order, mirrored in Octave"
+    node_type: process
+    primary_role: EAM_PLANNER
+    relevance: review
+    relevance_note: "Interim proposal (owner, 2026-11-11): Octave live before Oracle. Retired when Oracle goes live (XAP-EAM)."
+    status: l4-draft
+    replaced_by: [XAP-EAM-OPA-01, XAP-EAM-OPB-01]
+    notes: >-
+      Octave raises the requisition; NetSuite approves it against budget and the buyer places the purchase order. Every
+      NetSuite purchase order, including one a buyer creates directly in NetSuite, is created in Octave, so Octave always
+      holds at least the purchase orders that NetSuite holds. An item covered by an open blanket order is released in Octave
+      instead (XAP-NSI-PRC-02). Unreviewed.
+    steps:
+      - {id: S01, name: "A work order needs a part or a service, or stock falls below its reorder point", type: startEvent, lane: EAM_PLANNER, ref: octave_help,
+         maps_to: [XAP-EAM-OPA-01/S01, XAP-EAM-OPB-01/S01], next: [S02]}
+      - {id: S02, name: "Octave raises a requisition from the work order or from low stock, recording the work order and activity", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         maps_to: [XAP-EAM-OPA-01/S02, XAP-EAM-OPB-01/S02], next: [S03]}
+      - {id: S03, name: "Is the item covered by an open blanket purchase order?", type: exclusiveGateway, lane: SYS_EAM, ref: proposal,
+         maps_to: [XAP-EAM-OPA-01/S10, XAP-EAM-OPB-01/S10], next: [{to: E02, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S04, name: "Azure Integration Services sends the requisition to NetSuite as a purchase requisition, with the work order as a reference", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-EAM-OPA-01/S03, XAP-EAM-OPA-01/S04, XAP-EAM-OPB-01/S03, XAP-EAM-OPB-01/S04],
+         notes: "Which NetSuite field holds the work order is not decided.", next: [S05]}
+      - {id: S05, name: "NetSuite checks the budget and routes the requisition for approval", type: serviceTask, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S07, XAP-EAM-OPB-01/S07], notes: "NetSuite keeps the budget and procurement controls until Oracle goes live.", next: [S06]}
+      - {id: S06, name: "Requisition approved?", type: exclusiveGateway, lane: LINE_MGR, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S08, XAP-EAM-OPB-01/S08], next: [{to: S07, label: "Rejected"}, {to: S08, label: "Approved"}]}
+      - {id: S07, name: "Azure Integration Services tells Octave the requisition was rejected", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-EAM-OPA-01/S09, XAP-EAM-OPB-01/S09], next: [E03]}
+      - {id: S08, name: "Create the purchase order in NetSuite, approve it and send it to the vendor", type: userTask, lane: BUYER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S13, XAP-EAM-OPB-01/S13], next: [S10]}
+      - {id: S09, name: "A buyer creates a purchase order directly in NetSuite", type: startEvent, lane: BUYER, ref: netsuite_help,
+         maps_to: [], notes: "Owner rule: every NetSuite purchase order appears in Octave. In the Oracle design only orders raised from Octave reach it.", next: [S08]}
+      - {id: S10, name: "Azure Integration Services creates or updates the purchase order in Octave with the NetSuite number, vendor, lines, prices and expected dates", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-EAM-OPA-01/S14, XAP-EAM-OPB-01/S14, XAP-EAM-OPB-01/S16],
+         notes: "Changes and cancellations follow the same path. Whether Octave web services can create purchase orders is not confirmed (A1). The Octave copy must not be edited.", next: [S11]}
+      - {id: S11, name: "Octave links the purchase order to the requisition and work order, so it can be received", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         maps_to: [XAP-EAM-OPB-01/S14], next: [E01]}
+      - {id: E01, name: "NetSuite purchase order held in Octave", type: endEvent, lane: SYS_EAM, ref: proposal}
+      - {id: E02, name: "Released against the blanket order instead (XAP-NSI-PRC-02)", type: endEvent, lane: SYS_EAM, ref: proposal}
+      - {id: E03, name: "Requisition not fulfilled", type: endEvent, lane: SYS_EAM, ref: proposal,
+         maps_to: [XAP-EAM-OPA-01/E02, XAP-EAM-OPB-01/E02]}
+
+  - id: XAP-NSI-PRC-02
+    name: "Interim: release in Octave against a NetSuite blanket purchase order"
+    node_type: process
+    primary_role: EAM_BUYER
+    relevance: review
+    relevance_note: "Interim proposal (owner, 2026-11-11). Decided: Octave sends the release to the vendor and NetSuite does not record it. Matching the vendor's bill to the blanket order line in Basware is to confirm."
+    status: l4-draft
+    replaced_by: [XAP-EAM-OPA-01, XAP-EAM-OPB-01]
+    notes: >-
+      The blanket purchase order is created and controlled in NetSuite (budget, limit, dates) and copied to Octave
+      read-only with its remaining balance. Octave raises releases against it and sends them to the vendor, who bills
+      against the release. NetSuite does not record the release: its control is the blanket order itself and the vendor
+      bills charged against it, which reduce the remaining balance copied back to Octave. A release is a purchase order
+      in Octave only, so Octave holds more purchase orders than NetSuite. In the Oracle design the order is released
+      against an Oracle supplier agreement (XAP-EAM-OPA-01 S12). Step IDs S05 to S10 were removed on 2026-11-11 when the
+      owner decided NetSuite does not record the release; they are not reused. Unreviewed.
+    steps:
+      - {id: S01, name: "A buyer approves a blanket purchase order in NetSuite: vendor, items or services, prices, amount limit and dates", type: startEvent, lane: BUYER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S12, XAP-EAM-OPB-01/S12], next: [S02]}
+      - {id: S02, name: "Azure Integration Services copies the blanket order and its remaining balance (limit less the bills charged to it) to Octave, read-only, and again whenever it changes", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-EAM-OPA-01/S12, XAP-EAM-OPB-01/S12], notes: "Changes to the blanket order are made in NetSuite only.", next: [S03]}
+      - {id: S03, name: "Create a release in Octave against the blanket order for the work order", type: userTask, lane: EAM_BUYER, ref: octave_help,
+         maps_to: [XAP-EAM-OPA-01/S12, XAP-EAM-OPB-01/S12], next: [S04]}
+      - {id: S04, name: "Octave checks the release against the blanket's remaining balance, less its own open releases, and the dates", type: serviceTask, lane: SYS_EAM, ref: proposal,
+         maps_to: [XAP-EAM-OPA-01/S12, XAP-EAM-OPB-01/S12], notes: "NetSuite does not see the release, so this is the check at release time; NetSuite's control comes when the vendor's bill is charged to the blanket order (XAP-NSI-PRC-03).", next: [S12]}
+      - {id: S12, name: "Within the remaining balance and dates?", type: exclusiveGateway, lane: SYS_EAM, ref: proposal,
+         maps_to: [XAP-EAM-OPA-01/S08, XAP-EAM-OPB-01/S08], next: [{to: S13, label: "No"}, {to: S11, label: "Yes"}]}
+      - {id: S13, name: "Change or cancel the release, or ask the NetSuite buyer to increase the blanket order", type: userTask, lane: EAM_BUYER, ref: proposal,
+         maps_to: [XAP-EAM-OPA-01/S09, XAP-EAM-OPB-01/S09], next: [E02]}
+      - {id: S11, name: "Octave sends the release to the vendor; the vendor will bill against the release number", type: serviceTask, lane: SYS_EAM, ref: proposal,
+         maps_to: [XAP-EAM-OPA-01/S13, XAP-EAM-OPB-01/S13], notes: "Decided (owner, 2026-11-11): Octave sends the release. Basware matches the vendor's bill to the NetSuite blanket order line, with the release number as the reference (to confirm).", next: [E01]}
+      - {id: E01, name: "Release issued against the blanket order", type: endEvent, lane: SYS_EAM, ref: proposal}
+      - {id: E02, name: "Release not issued", type: endEvent, lane: SYS_EAM, ref: proposal,
+         maps_to: [XAP-EAM-OPA-01/E02, XAP-EAM-OPB-01/E02]}
+
+  - id: XAP-NSI-PRC-03
+    name: "Interim: receive in Octave, bill and pay in NetSuite through Basware, cost back to the work order"
+    node_type: process
+    primary_role: EAM_STOREKEEPER
+    relevance: review
+    relevance_note: "Interim proposal (owner, 2026-11-11). Matching a vendor invoice that quotes a release to the NetSuite blanket order line is not confirmed in Basware."
+    status: l4-draft
+    replaced_by: [XAP-EAM-OPB-01]
+    notes: >-
+      Storeroom staff receive in Octave against the purchase order or the release. The receipt is sent to NetSuite so
+      Basware can make a three-way match; the vendor is paid in NetSuite (NS-PRO-INV-01, NS-PRO-PAY-01) and the paid
+      voucher is copied into Octave, which books its cost to the work order (decided, owner 2026-11-11). Replaced by
+      Option B, which also receives in Octave.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The vendor delivers the goods or completes the service", type: startEvent, lane: SUPPLIER, ref: octave_help,
+         maps_to: [XAP-EAM-OPB-01/S17], next: [S02]}
+      - {id: S02, name: "Storeroom staff receive in Octave against the purchase order or the release", type: userTask, lane: EAM_STOREKEEPER, ref: octave_help,
+         maps_to: [XAP-EAM-OPB-01/S18, XAP-EAM-OPB-01/S19, XAP-EAM-OPB-01/S20], next: [S03]}
+      - {id: S03, name: "Azure Integration Services sends the receipt to NetSuite as an item receipt against the purchase order, or against the blanket order line with the release number as a reference", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-EAM-OPB-01/S21], notes: "NetSuite does not record releases, so a release's receipt is recorded against its blanket order line (to confirm).", next: [S04]}
+      - {id: S04, name: "Receipt accepted by NetSuite?", type: exclusiveGateway, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPB-01/S23], next: [{to: S05, label: "No"}, {to: S06, label: "Yes"}]}
+      - {id: S05, name: "Azure Integration Services returns the error to Octave so the storeroom can correct the receipt", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-EAM-OPB-01/S24], next: [S02]}
+      - {id: S06, name: "NetSuite records the item receipt, and it is synchronised to Basware for matching", type: serviceTask, lane: SYS_NETSUITE, ref: basware_ap,
+         maps_to: [XAP-EAM-OPB-01/S22], notes: "Basware API PATCH matchingOrderLines adds goods receipts to the order lines.", next: [S07]}
+      - {id: S07, name: "The vendor sends the invoice, quoting the purchase order or the release number", type: userTask, lane: SUPPLIER, ref: basware_ap,
+         maps_to: [XAP-EAM-OPB-01/S25], next: [S08]}
+      - {id: S08, name: "Basware captures and matches the invoice and, once approved, transfers it to NetSuite as a vendor bill", type: serviceTask, lane: SYS_BASWARE, ref: basware_ap,
+         maps_to: [XAP-EAM-OPB-01/S26, XAP-EAM-OPB-01/S27, XAP-EAM-OPB-01/S28, XAP-EAM-OPB-01/S29, XAP-EAM-OPB-01/S30],
+         notes: "As NS-PRO-INV-01. A release is matched to its blanket order line by the release number: to confirm.", next: [S09]}
+      - {id: S09, name: "NetSuite pays the vendor bill", type: serviceTask, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPB-01/S33], notes: "As NS-PRO-PAY-01.", next: [S10]}
+      - {id: S10, name: "Azure Integration Services loads a copy of the paid voucher (the NetSuite vendor bill, its lines and payment) into Octave", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-EAM-OPB-01/S31, XAP-EAM-OPB-01/S34],
+         notes: "Decided (owner, 2026-11-11): a copy of the paid voucher is loaded into Octave.", next: [S11]}
+      - {id: S11, name: "Octave records the voucher, books its cost against the work order and activity, and shows it paid", type: serviceTask, lane: SYS_EAM, ref: octave_help,
+         maps_to: [XAP-EAM-OPB-01/S32, XAP-EAM-OPB-01/S35], next: [E01]}
+      - {id: E01, name: "Part received, vendor paid and cost on the work order", type: endEvent, lane: SYS_EAM, ref: proposal,
+         maps_to: [XAP-EAM-OPB-01/E01]}
+
+- id: XAP-NSI-GLJ
+  name: "Interim journals: Octave EAM to the NetSuite general ledger"
+  chapter: 2
+  processes:
+  - id: XAP-NSI-GLJ-01
+    name: "Interim: post Octave EAM journals to the NetSuite general ledger"
+    node_type: process
+    primary_role: EAM_INTEGRATOR
+    relevance: review
+    relevance_note: "Interim proposal (owner, 2026-11-11). The Databridge general ledger feed is documented (XAP-FIN-EAM-01); its fit with NetSuite journal import is not confirmed."
+    status: l4-draft
+    replaced_by: [XAP-FIN-EAM-01, XAP-FIN-INT-01]
+    notes: >-
+      Octave's financial transactions (labour, parts issued and returned, store adjustments) reach the NetSuite general
+      ledger as journal entries, coded to the NetSuite chart of accounts and departments. Vendor invoices are left out:
+      NetSuite already posts them from the vendor bills. Replaced by the Octave EAM subledger feed to Oracle
+      (XAP-FIN-EAM-01, XAP-FIN-INT-01), which must be recoded to the Oracle chart of accounts at the switch. GL control
+      values (owner, 2026-11-12): each journal line needs matching GL control values in NetSuite (business unit, GL
+      account, department and the other segments). These values, and the mapping from the Octave codes to them, are to
+      be integrated or mapped in the EAM Data Warehouse. Each application will have its own data warehouse in Microsoft
+      Fabric, with the appropriate MDM values shared between them. Unreviewed.
+    steps:
+      - {id: S01, name: "Octave transactions with a financial effect need to reach the NetSuite ledger for the period", type: startEvent, lane: EAM_INTEGRATOR, ref: eam_gl,
+         maps_to: [XAP-FIN-EAM-01/S01, XAP-FIN-INT-01/S01], next: [S02]}
+      - {id: S02, name: "One time: map the Octave account detail codes and department segments to NetSuite accounts and departments", type: userTask, lane: EAM_INTEGRATOR, ref: eam_gl,
+         maps_to: [XAP-FIN-EAM-01/S02], notes: "The NetSuite GL control values (business unit, GL account, department and the other segments) and this mapping are integrated or mapped in the EAM Data Warehouse in Microsoft Fabric, with the MDM values shared (owner, 2026-11-12). Remapped to the Oracle chart of accounts when Oracle goes live.", next: [S03]}
+      - {id: S03, name: "One time: define the GL processes and references for the NetSuite ledger and schedule them", type: userTask, lane: EAM_INTEGRATOR, ref: eam_gl,
+         maps_to: [XAP-FIN-EAM-01/S03, XAP-FIN-EAM-01/S04, XAP-FIN-EAM-01/S05], next: [S04]}
+      - {id: S04, name: "The scheduled GL process builds the journal entries with the expense and offset accounts", type: serviceTask, lane: SYS_EAM, ref: eam_gl,
+         maps_to: [XAP-FIN-EAM-01/S06], next: [S05]}
+      - {id: S05, name: "Azure Integration Services reads the journal batch and creates journal entries in NetSuite", type: serviceTask, lane: SYS_AIS, ref: ais,
+         maps_to: [XAP-FIN-INT-01/S02, XAP-FIN-INT-01/S03, XAP-FIN-INT-01/S06, XAP-FIN-INT-01/S07],
+         notes: "Summary or detail journals, and the NetSuite import method (web services or CSV import), are not decided.", next: [S06]}
+      - {id: S06, name: "Did any entry fail?", type: exclusiveGateway, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-FIN-EAM-01/S07, XAP-FIN-INT-01/S04], next: [{to: S07, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S07, name: "Correct the account mapping or the transactions and run the process again", type: userTask, lane: EAM_INTEGRATOR, ref: eam_gl,
+         maps_to: [XAP-FIN-EAM-01/S08, XAP-FIN-INT-01/S05], next: [S04]}
+      - {id: S08, name: "Reconcile the Octave journal totals to the NetSuite general ledger for the period", type: userTask, lane: GL_MGR, ref: netsuite_help,
+         maps_to: [XAP-FIN-INT-01/S08, XAP-FIN-INT-01/S09, XAP-FIN-INT-01/S10], next: [E01]}
+      - {id: E01, name: "Octave journals posted to NetSuite and reconciled", type: endEvent, lane: GL_MGR, ref: netsuite_help,
+         maps_to: [XAP-FIN-INT-01/E01]}

@@ -1,0 +1,314 @@
+# Process catalog -- Oracle PeopleSoft Payroll for North America, Canada (PS-PAY). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM 9.2 is being replaced by Oracle Fusion Cloud HCM. Its payroll processes map to the
+# replacement processes in Oracle Payroll for Canada (PYC) and Global Payroll Costing (PCS).
+# Drafted from Oracle's public PeopleSoft HCM 9.2 PeopleBooks (online help, Update Image 55), not from the business's
+# configuration: no current-state document has been supplied. Every process is l4-draft with relevance review until
+# the business confirms it.
+# Year-end (T4, T4A, RL-1) is not modelled: PeopleBooks does not document year-end processing and points to the
+# annual year-end documents on My Oracle Support, which are not public.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-PAY
+  name: PeopleSoft Payroll for North America, Canada (legacy)
+  product: Oracle PeopleSoft HCM 9.2 Payroll for North America (legacy)
+  title: Pay run to paid employee, ROE and general ledger in PeopleSoft Payroll for North America (Canada)
+  target_release: unrecorded
+  source_release: "PeopleSoft HCM 9.2 online help, Update Image 55"
+  source_doc: PeopleSoft HCM 9.2 PeopleBooks, Payroll for North America
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from the public PeopleSoft HCM 9.2 PeopleBooks (Payroll for North America, Update
+    Image 55). The business's PeopleSoft image, pay groups, pay calendars, deduction set-up, cheque and advice
+    printing, bank file transmission and general ledger target are not confirmed. Year-end slips (T4, T4A, RL-1) are
+    not modelled because PeopleBooks leaves year-end to the annual My Oracle Support documents. Unreviewed.
+
+refs:
+  pna_payroll_processes:
+    title: "PeopleSoft Payroll for North America: Payroll Processes, Creating Paysheets Automatically, Running Pay Calculation Processes, Pay Confirmation in the Payroll Process"
+    release: "9.2 Update Image 55"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-payroll-for-north-america/payroll-processes.html
+  pna_payments:
+    title: "PeopleSoft Payroll for North America: Printing Paychecks and Direct Deposit Advices, Generating a Direct Deposit File"
+    release: "9.2 Update Image 55"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-payroll-for-north-america/printing-paychecks-direct-deposit-advices.html
+  pna_offcycle:
+    title: "PeopleSoft Payroll for North America: Recording Manual Checks, Reversing Paychecks, Adjusting Paychecks, Processing a Final Check Request"
+    release: "9.2 Update Image 55"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-payroll-for-north-america/reversing-paychecks.html
+  pna_deductions:
+    title: "PeopleSoft Payroll for North America: Setting Up Employee General Deductions, Specifying Employee Garnishment Data, Verifying Garnishment Data Compliance"
+    release: "9.2 Update Image 55"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-payroll-for-north-america/specifying-employee-garnishment-data.html
+  pna_roe:
+    title: "PeopleSoft Payroll for North America: The Record of Employment, Creating ROE Data, Generating and Auditing ROEs"
+    release: "9.2 Update Image 55"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-payroll-for-north-america/creating-roe-data.html
+  pna_gl:
+    title: "PeopleSoft Payroll for North America: Understanding the General Ledger Interface, Preparing and Transferring Payroll Data to General Ledger"
+    release: "9.2 Update Image 55"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-payroll-for-north-america/preparing-transferring-payroll-data-general-ledger.html
+  pna_year_end:
+    title: "PeopleSoft Payroll for North America: Understanding Year-End Processing Instructions (year-end documents are on My Oracle Support)"
+    release: "9.2 Update Image 55"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-payroll-for-north-america/understanding-year-end-processing-instructions.html
+  replacement:
+    title: PYC and PCS, Oracle Payroll for Canada and Global Payroll Costing (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/pyc.yaml
+
+areas:
+- id: PS-PAY-RUN
+  name: Pay run
+  chapter: 1
+  processes:
+  - id: PS-PAY-RUN-01
+    name: "Run an on-cycle payroll: paysheets, pay calculation and pay confirmation"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Pay groups, pay run IDs and whether paysheets need approval are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PYC-RUN-02, PYC-RUN-03, PYC-RES-01, PYC-CAL-01]
+    notes: >-
+      Payroll creates paysheets for the pay calendar entries under a pay run ID, enters hours and one-time changes,
+      calculates pay in preliminary mode until it is clean, runs the final calculation and confirms the payroll.
+      Pay calendars are built occasionally with Calendar Build (CALENDAR), outside this flow. In the replacement
+      there are no paysheets: Calculate Payroll reads the element entries directly, and balances are updated by the
+      calculation rather than by a separate confirmation. Where time comes from today is not recorded. Unreviewed.
+    steps:
+      - {id: S01, name: "The pay period for the pay calendar entries under a pay run ID is due", type: startEvent, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RUN-02/S01, PYC-RUN-03/S01], next: [S02]}
+      - {id: S02, name: "Run the Presheet Audit report (PAY034) to check the payroll, benefits and employee data", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [], notes: "No equivalent before the run in the replacement flows; Oracle checks are run after calculation (PYC-RES-01 S03).", next: [S03]}
+      - {id: S03, name: "Create Paysheet (PSPPYBLD) builds paysheets for the employees whose pay groups are on the pay run ID, with holiday and prorated earnings", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_payroll_processes,
+         maps_to: [], notes: "Retired: Oracle Payroll has no paysheets; the calculation reads the element entries (PYC-CAL-01).", next: [S04]}
+      - {id: S04, name: "Enter hours, additional earnings, one-time deductions and overrides on the paysheets", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-CAL-01/S03, PYC-CAL-01/S08, PYC-CAL-01/S10], next: [S05]}
+      - {id: S05, name: "Run the Precalculation Audit report (PAY035) to find records that could cause calculation errors", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [], notes: "No pre-calculation audit in the replacement flows; errors surface in the run results (PYC-RES-01).", next: [S06]}
+      - {id: S06, name: "Run Pay Calculation (PSPPYRUN) in preliminary mode", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RUN-02/S06, PYC-RUN-03/S07], next: [S07]}
+      - {id: S07, name: "PeopleSoft calculates earnings, taxes and deductions for the paysheets", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_payroll_processes,
+         maps_to: [PYC-RUN-03/S08, PYC-RES-01/S02], next: [S08]}
+      - {id: S08, name: "Review the pay calculation results and the payroll error messages", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RES-01/S03, PYC-RES-01/S04, PYC-RES-01/S05], next: [S09]}
+      - {id: S09, name: "Results correct?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RES-01/S06], next: [{to: S10, label: "No"}, {to: S11, label: "Yes"}]}
+      - {id: S10, name: "Correct the paysheets or employee data and recalculate only where needed", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RES-01/S07, PYC-RES-01/S08, PYC-RES-01/S10], next: [S06]}
+      - {id: S11, name: "Run the final pay calculation, which locks the paysheets for confirmation", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RUN-03/S07], notes: "Oracle has no preliminary and final modes; results are corrected by retry or roll back (PYC-RES-01).", next: [S12]}
+      - {id: S12, name: "Run Pay Confirmation (PSPCNFRM): assigns cheque and advice numbers and updates the balances", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [], notes: "No separate confirmation in the replacement: balances update on calculation and cheque numbers are assigned in Payments (PYC-RUN-08). Unconfirm Pay (PSPUNCNF) is an emergency process and is not modelled.", next: [E01]}
+      - {id: E01, name: "Payroll confirmed: to PS-PAY-PMT-01 payments and PS-PAY-GLI-01 general ledger", type: endEvent, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RES-01/E01]}
+
+- id: PS-PAY-PMT
+  name: Payments
+  chapter: 2
+  processes:
+  - id: PS-PAY-PMT-01
+    name: "Produce paycheques, direct deposit advices and the direct deposit file"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Cheque printing, PDF advices and how the bank file is transmitted are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PYC-RUN-08, PYC-RUN-10, PYC-RPT-09]
+    notes: >-
+      After confirmation Payroll creates the direct deposit transmittal file for the bank, prints or creates PDF
+      paycheques and direct deposit advices for employee self-service (ePay), and runs the registers. In the
+      replacement Payments runs prepayments first and then generates cheques, direct deposit and payslips.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The payroll is confirmed", type: startEvent, lane: PAYROLL_MGR, ref: pna_payments,
+         maps_to: [PYC-RUN-08/S01], next: [S02]}
+      - {id: S02, name: "Create Direct Deposit Transmit (DDP001CN) creates the direct deposit file for each company and bank and branch", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_payments,
+         maps_to: [PYC-RUN-08/S10, PYC-RUN-10/S09, PYC-RUN-10/S10], next: [S03]}
+      - {id: S03, name: "Send the direct deposit file to the bank", type: userTask, lane: PAYROLL_MGR, ref: pna_payments,
+         maps_to: [PYC-RUN-10/S11], notes: "How the file reaches the bank today is not recorded.", next: [S04]}
+      - {id: S04, name: "Print paycheques (PAY003CN) or create PDF paycheques (PYCHQCAN)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_payments,
+         maps_to: [PYC-RUN-08/S09, PYC-RPT-09/S06], next: [S05]}
+      - {id: S05, name: "Create PDF direct deposit advices (PYDDACAN) for printing and self-service, or print them (DDP003CN)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_payments,
+         maps_to: [PYC-RUN-08/S12, PYC-RPT-09/S04], next: [S06]}
+      - {id: S06, name: "View the paycheque or advice in self-service", type: userTask, lane: EMPLOYEE, ref: pna_payments,
+         maps_to: [PYC-RPT-09/S07], next: [S07]}
+      - {id: S07, name: "Run the Payroll Register (PAY002), Cheque Register (PAY004) and Payroll Advice Register (DDP004)", type: userTask, lane: PAYROLL_MGR, ref: pna_payments,
+         maps_to: [PYC-RUN-08/S13, PYC-RUN-08/S14], next: [S08]}
+      - {id: S08, name: "Is a payment wrong after it was issued?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-08/S15], next: [{to: E01, label: "No"}, {to: E02, label: "Yes"}]}
+      - {id: E01, name: "Employees paid", type: endEvent, lane: PAYROLL_MGR, ref: pna_payments,
+         maps_to: [PYC-RUN-08/E01, PYC-RUN-10/E01, PYC-RPT-09/E01]}
+      - {id: E02, name: "Payment to be corrected: to PS-PAY-OFF-01", type: endEvent, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-08/S16]}
+
+- id: PS-PAY-OFF
+  name: Off-cycle payments
+  chapter: 3
+  processes:
+  - id: PS-PAY-OFF-01
+    name: "Off-cycle pay: manual cheques, reversals and additional or final pay"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Which off-cycle cases the business uses is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PYC-RUN-06, PYC-RUN-08]
+    notes: >-
+      Payroll records manual cheques written outside the system, reverses an incorrect cheque that has not been
+      cashed with the Paycheque Reversal/Adjustment process, or pays additional or final pay on an off-cycle
+      paysheet, which Create Paysheet cannot build for off-cycle runs. The off-cycle run is calculated where needed
+      and confirmed. In the replacement a single person is paid by QuickPay and payments are voided, reversed or
+      recorded as external payments in Payments. Unreviewed.
+    steps:
+      - {id: S01, name: "A payment must be made or corrected outside the on-cycle run", type: startEvent, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-06/S01], next: [S02]}
+      - {id: S02, name: "Which off-cycle case?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-06/S04, PYC-RUN-08/S16],
+         next: [{to: S03, label: "Manual cheque written outside the system"}, {to: S04, label: "Incorrect cheque not cashed"}, {to: S05, label: "Additional or final pay"}]}
+      - {id: S03, name: "Record the manual cheque on an off-cycle paysheet with its earnings, taxes and deductions", type: userTask, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-08/S11], next: [S06]}
+      - {id: S04, name: "Run Paycheque Reversal/Adjustment (PSPPYREV), which creates an off-cycle paysheet with the amounts reversed", type: userTask, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-08/S17, PYC-RUN-08/S18], notes: "A reversal needs no pay calculation; it goes straight to confirmation.", next: [S08]}
+      - {id: S05, name: "Enter an off-cycle paysheet for the additional pay, or request the final cheque and create the final cheque paysheet", type: userTask, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-06/S03, PYC-RUN-06/S05, PYC-RUN-06/S06, PYC-RUN-06/S07], next: [S06]}
+      - {id: S06, name: "Run Pay Calculation for the off-cycle run", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RUN-06/S08, PYC-RUN-06/S09], next: [S07]}
+      - {id: S07, name: "Review the off-cycle results", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [PYC-RUN-06/S10], next: [S08]}
+      - {id: S08, name: "Run Pay Confirmation for the off-cycle run", type: userTask, lane: PAYROLL_MGR, ref: pna_payroll_processes,
+         maps_to: [], notes: "No separate confirmation in the replacement (see PS-PAY-RUN-01 S12).", next: [S09]}
+      - {id: S09, name: "Does the off-cycle run produce a payment?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-08/S08], next: [{to: S10, label: "Yes"}, {to: E02, label: "No, manual cheque or reversal recorded"}]}
+      - {id: S10, name: "Produce the paycheque or advice and the direct deposit for the off-cycle payment", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_payments,
+         maps_to: [PYC-RUN-08/S09, PYC-RUN-08/S10], next: [E01]}
+      - {id: E01, name: "Off-cycle payment made", type: endEvent, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-06/E01, PYC-RUN-08/E01]}
+      - {id: E02, name: "Balances updated for the manual cheque or reversal", type: endEvent, lane: PAYROLL_MGR, ref: pna_offcycle,
+         maps_to: [PYC-RUN-08/E02]}
+
+- id: PS-PAY-DED
+  name: Deductions and garnishments
+  chapter: 4
+  processes:
+  - id: PS-PAY-DED-01
+    name: "Maintain an employee's general deductions and garnishments"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Which general deductions and garnishment rules are set up is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PYC-CAL-01, PYC-PPE-03]
+    notes: >-
+      Payroll assigns non-benefit general deductions to an employee, or enters a garnishment order on the
+      Garnishment Spec Data pages (order, payee, deduction schedule and limits, garnishment rule and exemptions),
+      checks that it can be withheld, and the deduction is then taken in each pay run. Benefit deductions come from
+      Benefits (PS-BEN-DED-01). In the replacement deductions are element entries and third-party payees receive the
+      garnishment payments. Unreviewed.
+    steps:
+      - {id: S01, name: "An employee asks for a deduction, or a garnishment order is received", type: startEvent, lane: PAYROLL_MGR, ref: pna_deductions,
+         maps_to: [PYC-CAL-01/S01, PYC-PPE-03/S01], next: [S02]}
+      - {id: S02, name: "General deduction or garnishment?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_deductions,
+         maps_to: [PYC-PPE-03/S02], next: [{to: S03, label: "General deduction"}, {to: S04, label: "Garnishment"}]}
+      - {id: S03, name: "Assign the general deduction on Create General Deductions with its calculation method, or override it for the employee", type: userTask, lane: PAYROLL_MGR, ref: pna_deductions,
+         maps_to: [PYC-CAL-01/S03, PYC-CAL-01/S08, PYC-CAL-01/S10], next: [S06]}
+      - {id: S04, name: "Enter the garnishment order on the Garnishment Spec Data pages: order, payee, deduction schedule and limits, rule and exemptions", type: userTask, lane: PAYROLL_MGR, ref: pna_deductions,
+         maps_to: [PYC-PPE-03/S03, PYC-PPE-03/S06], next: [S05]}
+      - {id: S05, name: "Check the garnishment can be withheld: create an online cheque, paysheet and pay calculation, then delete the online cheque", type: userTask, lane: PAYROLL_MGR, ref: pna_deductions,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; a QuickPay trial that is rolled back (PYC-RUN-06 S12) is the nearest.", next: [S06]}
+      - {id: S06, name: "Paysheet creation and pay calculation take the deduction in each pay run, by deduction priority", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_payroll_processes,
+         maps_to: [PYC-CAL-01/E01, PYC-PPE-03/E01], next: [S07]}
+      - {id: S07, name: "Review the Deductions in Arrears (PAY007) and Deductions Not Taken (PAY008) reports", type: userTask, lane: PAYROLL_MGR, ref: pna_deductions,
+         maps_to: [], notes: "Not mapped: the replacement deduction reports are in PYC-RPT, outside this process's replaced_by.", next: [E01]}
+      - {id: E01, name: "Deduction or garnishment in place", type: endEvent, lane: PAYROLL_MGR, ref: pna_deductions,
+         maps_to: [PYC-CAL-01/E01, PYC-PPE-03/E01]}
+
+- id: PS-PAY-ROE
+  name: Record of Employment
+  chapter: 5
+  processes:
+  - id: PS-PAY-ROE-01
+    name: "Create and submit Records of Employment"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. How often Create Mass ROE Data is run is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PYC-CAL-09, PYC-RPT-13, PYC-CAL-20]
+    notes: >-
+      Create Mass ROE Data finds employees with an interruption of earnings in a date range, and amended insurable
+      earnings found by pay calculation and confirmation. Payroll reviews the ROE data, sets the ones to issue to
+      Generate, builds the ROE Web XML bulk file, checks the exceptions, submits the file to Service Canada and
+      imports the ROE serial numbers. In the replacement a ROE notification event starts the archive and interface.
+      There is no Service Canada lane in the roles library, so submission sits in the payroll lane. Unreviewed.
+    steps:
+      - {id: S01, name: "An employee has an interruption of earnings: termination, leave, retirement or suspension", type: startEvent, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-CAL-09/S01], next: [S02]}
+      - {id: S02, name: "Enter any manual cheques and final earnings payable before the ROE is created", type: userTask, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [], notes: "No ROE-specific step in the replacement; final pay is processed through payroll before the archive.", next: [S03]}
+      - {id: S03, name: "Create Mass ROE Data (PAY124CN) creates ROE data for the date range, and amendments for adjusted insurable earnings", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_roe,
+         maps_to: [PYC-CAL-09/S03, PYC-CAL-09/S07, PYC-RPT-13/S03], next: [S04]}
+      - {id: S04, name: "Review the ROE data, set the ROEs to issue from Hold to Generate, and enter exception ROEs manually", type: userTask, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-CAL-09/S04, PYC-CAL-09/S06, PYC-CAL-09/S08], next: [S05]}
+      - {id: S05, name: "Create ROE Web Export File (PAY105CN) builds the XML bulk transfer file", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_roe,
+         maps_to: [PYC-CAL-09/S09], next: [S06]}
+      - {id: S06, name: "Check the ROE Exceptions report (PAY126CN) and the export file audit report (PAY106CN)", type: userTask, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-RPT-13/S04], next: [S07]}
+      - {id: S07, name: "Errors found?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-RPT-13/S05], next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Correct the ROE data and export it again as Correct Rejected/Failed Data", type: userTask, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-RPT-13/S06], next: [S05]}
+      - {id: S09, name: "Submit the bulk file to Service Canada through ROE Web", type: userTask, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-CAL-09/S10], next: [S10]}
+      - {id: S10, name: "Import the ROE serial numbers from the ROE Web bulk file (PAY107CN)", type: userTask, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-CAL-20/S02, PYC-CAL-20/S03], notes: "In the replacement serial numbers are imported for amendments (PYC-CAL-20).", next: [E01]}
+      - {id: E01, name: "ROE issued", type: endEvent, lane: PAYROLL_MGR, ref: pna_roe,
+         maps_to: [PYC-CAL-09/E03]}
+
+- id: PS-PAY-GLI
+  name: General ledger interface
+  chapter: 6
+  processes:
+  - id: PS-PAY-GLI-01
+    name: "Send confirmed payroll costs to the general ledger"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. PeopleBooks describes publishing to PeopleSoft General Ledger; which ledger receives payroll costs today is not recorded. Unreviewed."
+    status: l4-draft
+    replaced_by: [PCS-DST-01, PCS-ACC-01, PCS-ACC-02, PCS-ACC-03]
+    notes: >-
+      For non-commitment accounting, the GL Interface (PAYGL01) turns a confirmed payroll into HR accounting lines,
+      optionally after the distribution is reviewed online, and the lines are published to General Ledger, where
+      Journal Generator creates the journals. Commitment accounting (DISTPAY, PAYGL02A) is not modelled. In the
+      replacement payroll costs are calculated with the payroll and transferred to Subledger Accounting. Unreviewed.
+    steps:
+      - {id: S01, name: "The payroll is confirmed", type: startEvent, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [PCS-DST-01/S01], next: [S02]}
+      - {id: S02, name: "Run the GL Interface (PAYGL01) for the pay run ID", type: userTask, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [PCS-DST-01/S02, PCS-ACC-01/S02], next: [S03]}
+      - {id: S03, name: "Review the distribution before the accounting lines are generated?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [], notes: "No review before accounting in the replacement; draft accounting is reviewed instead (PCS-ACC-01 S03, S04).",
+         next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Review and update the earnings, deduction, tax and net pay liability distribution", type: userTask, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [PCS-ACC-03/S05], next: [S05]}
+      - {id: S05, name: "PAYGL01 generates the HR accounting lines", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_gl,
+         maps_to: [PCS-ACC-01/S03, PCS-ACC-02/S04], next: [S06]}
+      - {id: S06, name: "Run the HR Accounting Line report (PAY039) and check the lines", type: userTask, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [PCS-ACC-01/S04, PCS-ACC-03/S02], next: [S07]}
+      - {id: S07, name: "Lines need correcting?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [PCS-ACC-01/S05, PCS-ACC-02/S05], next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Run GL Reset Run Flag (GLXRESET) to delete the accounting lines, correct the data and rerun the GL Interface", type: userTask, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [PCS-ACC-01/S06, PCS-ACC-02/S06], next: [S02]}
+      - {id: S09, name: "Publish the accounting lines to General Ledger (Manual Batch Publish, EOP_PUBLISHM)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: pna_gl,
+         maps_to: [PCS-ACC-01/S07], notes: "Payroll for North America does not subscribe to messages published back by General Ledger.", next: [E01]}
+      - {id: E01, name: "Payroll costs sent to the general ledger", type: endEvent, lane: PAYROLL_MGR, ref: pna_gl,
+         maps_to: [PCS-ACC-01/E01]}

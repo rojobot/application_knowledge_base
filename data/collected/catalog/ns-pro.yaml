@@ -1,0 +1,187 @@
+# Process catalog -- Oracle NetSuite procurement with Basware invoice capture and matching (NS-PRO). LEGACY.
+# Added 2026-11-11 (owner): the first legacy application. NetSuite is being replaced; its processes map to the
+# replacement processes, here the Octave EAM and Oracle procurement flows XAP-EAM-OPA-01 (Option A) and XAP-EAM-OPB-01
+# (Option B). NetSuite uses Basware to capture vendor invoices and match them to NetSuite purchase orders.
+# Drafted from public NetSuite and Basware product documentation, not from the client's configuration: no current-state
+# document has been supplied. Every process is l4-draft with relevance review until the business confirms it.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: NS-PRO
+  name: NetSuite procurement and Basware (legacy)
+  product: Oracle NetSuite with Basware AP automation (legacy)
+  title: Requisition to paid vendor bill in NetSuite, with Basware invoice capture and matching
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: NetSuite and Basware public product documentation
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-11 from public NetSuite and Basware documentation. Approval routing, tolerances, the
+    Basware connector's synchronisation schedule and the payment methods are not confirmed for this business.
+    Unreviewed.
+
+refs:
+  netsuite_help:
+    title: NetSuite Applications Suite help (purchasing, receiving, vendor bills and bill payments)
+    release: unrecorded
+    url: https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/index.html
+  basware_ap:
+    title: "Basware AP Automation APIs, integration selection guide (master data, matchingOrders and matchingOrderLines, accountingDocuments)"
+    release: unrecorded
+    url: https://developer.basware.com/en/integration-selection-guide
+  replacement:
+    title: XAP-EAM, Octave EAM and Oracle procurement (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/xap-eam.yaml
+
+areas:
+- id: NS-PRO-REQ
+  name: Requisitions and purchase orders
+  chapter: 1
+  processes:
+  - id: NS-PRO-REQ-01
+    name: "Requisition to purchase order in NetSuite"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted from public NetSuite documentation; approval routing and limits are not confirmed for this business."
+    status: l4-draft
+    replaced_by: [XAP-EAM-OPA-01, XAP-EAM-OPB-01]
+    notes: >-
+      A requester enters a purchase requisition, it is approved, and a buyer turns it into a purchase order that is
+      sent to the vendor and synchronised to Basware for invoice matching. In the replacement the requisition for a
+      part is raised in Octave EAM from the work order or from low stock and approved once in Oracle; purchases that
+      do not support a work order use Oracle self-service requisitions (PRO-REQ), outside XAP-EAM. Unreviewed.
+    steps:
+      - {id: S01, name: "A requester needs goods or services", type: startEvent, lane: NS_REQUESTER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S01, XAP-EAM-OPB-01/S01], next: [S02]}
+      - {id: S02, name: "Enter a purchase requisition in NetSuite: item or description, quantity, estimated amount, department and vendor if known", type: userTask, lane: NS_REQUESTER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S02, XAP-EAM-OPA-01/S03, XAP-EAM-OPA-01/S04, XAP-EAM-OPB-01/S02, XAP-EAM-OPB-01/S03, XAP-EAM-OPB-01/S04],
+         notes: "In the replacement Octave raises the requisition from the work order or from low stock, and Oracle Integration Cloud loads it to Oracle.", next: [S03]}
+      - {id: S03, name: "NetSuite routes the requisition to the requester's supervisor by approval limit", type: serviceTask, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S07, XAP-EAM-OPB-01/S07], next: [S04]}
+      - {id: S04, name: "Requisition approved?", type: exclusiveGateway, lane: LINE_MGR, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S08, XAP-EAM-OPB-01/S08], next: [{to: S05, label: "Rejected"}, {to: S06, label: "Approved"}]}
+      - {id: S05, name: "NetSuite marks the requisition rejected and tells the requester", type: serviceTask, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S09, XAP-EAM-OPB-01/S09], next: [E02]}
+      - {id: S06, name: "Choose the vendor and price, and turn the approved requisition into a purchase order", type: userTask, lane: BUYER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S10, XAP-EAM-OPA-01/S11, XAP-EAM-OPA-01/S12, XAP-EAM-OPA-01/S13, XAP-EAM-OPB-01/S10, XAP-EAM-OPB-01/S11, XAP-EAM-OPB-01/S12, XAP-EAM-OPB-01/S13],
+         notes: "Whether quotations or blanket agreements are used in NetSuite today is not recorded; the replacement offers both (S11, S12).", next: [S07]}
+      - {id: S07, name: "Is the purchase order over the buyer's approval limit?", type: exclusiveGateway, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S13, XAP-EAM-OPB-01/S13], next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Approve the purchase order", type: userTask, lane: LINE_MGR, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S13, XAP-EAM-OPB-01/S13], next: [S09]}
+      - {id: S09, name: "NetSuite sends the purchase order to the vendor, and the open order is synchronised to Basware for matching", type: serviceTask, lane: SYS_NETSUITE, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S13, XAP-EAM-OPA-01/S14, XAP-EAM-OPB-01/S13, XAP-EAM-OPB-01/S14, XAP-EAM-OPB-01/S15, XAP-EAM-OPB-01/S16],
+         notes: "NetSuite sends the order to Basware for matching (Basware API POST matchingOrders and matchingOrderLines), with vendors, accounts and cost centres as master data (POST vendors, accounts, costCenters). The integration tool used today is not recorded. Oracle Payables matches against its own orders, so no copy is needed; Octave receives the order status (Option A) or the order itself (Option B).", next: [E01]}
+      - {id: E01, name: "Purchase order sent to the vendor", type: endEvent, lane: SYS_NETSUITE, ref: netsuite_help}
+      - {id: E02, name: "Requisition rejected", type: endEvent, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/E02, XAP-EAM-OPB-01/E02]}
+
+- id: NS-PRO-RCV
+  name: Receiving
+  chapter: 2
+  processes:
+  - id: NS-PRO-RCV-01
+    name: "Receive goods against a NetSuite purchase order"
+    node_type: process
+    primary_role: NS_RECEIVER
+    relevance: review
+    relevance_note: "Legacy, drafted from public NetSuite documentation; who receives (storeroom or requester) is not confirmed."
+    status: l4-draft
+    replaced_by: [XAP-EAM-OPA-01, XAP-EAM-OPB-01]
+    notes: >-
+      The receiver records an item receipt against the purchase order, which updates stock and lets Basware make a
+      three-way match. In the replacement storeroom staff receive in Oracle (Option A) or in Octave (Option B).
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The vendor delivers the goods", type: startEvent, lane: SUPPLIER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S15, XAP-EAM-OPB-01/S17], next: [S02]}
+      - {id: S02, name: "Record an item receipt against the purchase order lines", type: userTask, lane: NS_RECEIVER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S16, XAP-EAM-OPB-01/S18], next: [S03]}
+      - {id: S03, name: "Received in full and accepted?", type: exclusiveGateway, lane: NS_RECEIVER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S17, XAP-EAM-OPB-01/S19], next: [{to: S05, label: "Yes"}, {to: S04, label: "Partial, rejected or damaged"}]}
+      - {id: S04, name: "Record the partial receipt, or return the goods with a vendor return authorisation", type: userTask, lane: NS_RECEIVER, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S18, XAP-EAM-OPB-01/S20], next: [S05]}
+      - {id: S05, name: "NetSuite updates stock and the order status, and the receipt is synchronised to Basware for three-way matching", type: serviceTask, lane: SYS_NETSUITE, ref: basware_ap,
+         notes: "Goods receipts reach Basware on the order lines (Basware API PATCH matchingOrderLines when sent after the lines).",
+         maps_to: [XAP-EAM-OPA-01/S19, XAP-EAM-OPA-01/S20, XAP-EAM-OPB-01/S21, XAP-EAM-OPB-01/S22, XAP-EAM-OPB-01/S23, XAP-EAM-OPB-01/S24], next: [E01]}
+      - {id: E01, name: "Goods received and ready for invoice matching", type: endEvent, lane: SYS_NETSUITE, ref: netsuite_help}
+
+- id: NS-PRO-INV
+  name: Vendor invoices in Basware
+  chapter: 3
+  processes:
+  - id: NS-PRO-INV-01
+    name: "Capture and match a vendor invoice in Basware"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted from public Basware documentation; capture channels, tolerances and approval rules are not confirmed."
+    status: l4-draft
+    replaced_by: [XAP-EAM-OPA-01, XAP-EAM-OPB-01]
+    notes: >-
+      Basware captures the vendor invoice, matches it to the NetSuite purchase order and item receipt, routes
+      exceptions and approvals, and transfers the approved invoice to NetSuite as a vendor bill. In the replacement
+      Accounts Payable enters and matches the invoice in Oracle Payables, so there is no transfer. Whether Oracle's
+      own invoice capture replaces Basware scanning is not decided. Invoices without a purchase order are outside
+      XAP-EAM (Oracle Payables, I2P-INV). Unreviewed.
+    steps:
+      - {id: S01, name: "The vendor sends an invoice: paper, PDF by email or e-invoice", type: startEvent, lane: SUPPLIER, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S21, XAP-EAM-OPB-01/S25], next: [S02]}
+      - {id: S02, name: "Basware captures the invoice header and lines by scanning and data capture, or takes the e-invoice as received", type: serviceTask, lane: SYS_BASWARE, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S22, XAP-EAM-OPB-01/S26], next: [S03]}
+      - {id: S03, name: "Verify the captured data and correct recognition errors", type: userTask, lane: AP_SPEC, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S22, XAP-EAM-OPB-01/S26], next: [S04]}
+      - {id: S04, name: "Does the invoice quote a purchase order?", type: exclusiveGateway, lane: SYS_BASWARE, ref: basware_ap,
+         maps_to: [], notes: "XAP-EAM starts from a purchase order; invoices without one follow Oracle Payables (I2P-INV).",
+         next: [{to: S05, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S05, name: "Basware matches the invoice to the NetSuite purchase order and item receipt, two-way or three-way, within tolerances", type: serviceTask, lane: SYS_BASWARE, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S23, XAP-EAM-OPB-01/S27], next: [S06]}
+      - {id: S06, name: "Matched within tolerance?", type: exclusiveGateway, lane: SYS_BASWARE, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S24, XAP-EAM-OPB-01/S28], next: [{to: S10, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S07, name: "Resolve the mismatch with the buyer or receiver: wait for the receipt, correct the order or dispute it with the vendor", type: userTask, lane: AP_SPEC, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S25, XAP-EAM-OPB-01/S29], next: [S05]}
+      - {id: S08, name: "Code the invoice to an account and department and send it for approval", type: userTask, lane: AP_SPEC, ref: basware_ap,
+         maps_to: [], notes: "No equivalent in XAP-EAM: invoices without a purchase order follow Oracle Payables (I2P-INV).", next: [S09]}
+      - {id: S09, name: "Approve the invoice in the Basware workflow", type: userTask, lane: INV_APPROVER, ref: basware_ap,
+         maps_to: [XAP-EAM-OPA-01/S26, XAP-EAM-OPB-01/S30], next: [S10]}
+      - {id: S10, name: "Basware transfers the approved invoice to NetSuite as a vendor bill", type: serviceTask, lane: SYS_BASWARE, ref: basware_ap,
+         maps_to: [], notes: "Retired: the invoice is entered in Oracle Payables, so no transfer is needed. Basware API: GET accountingDocuments (approved for payment), then POST accountingDocuments/acknowledge and transferResponse; paymentResponse returns the payment date.", next: [E01]}
+      - {id: E01, name: "Approved vendor bill in NetSuite", type: endEvent, lane: SYS_NETSUITE, ref: netsuite_help}
+
+- id: NS-PRO-PAY
+  name: Vendor payments
+  chapter: 4
+  processes:
+  - id: NS-PRO-PAY-01
+    name: "Pay vendor bills in NetSuite"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted from public NetSuite documentation; payment approval and methods are not confirmed."
+    status: l4-draft
+    replaced_by: [XAP-EAM-OPA-01, XAP-EAM-OPB-01]
+    notes: >-
+      Accounts Payable selects the approved bills that are due, the batch is approved and NetSuite creates the bill
+      payments and posts them. Two Accounts Payable bank accounts (CAD and USD) are connected to NetSuite (shared
+      facts). How the cost of a work order purchase reaches Octave today is not recorded; the replacement pushes it
+      (XAP-EAM-OPA-01 S28 to S30, XAP-EAM-OPB-01 S31, S32, S34 and S35). Unreviewed.
+    steps:
+      - {id: S01, name: "Approved vendor bills fall due", type: startEvent, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S27, XAP-EAM-OPB-01/S33], next: [S02]}
+      - {id: S02, name: "Select the bills to pay by due date, vendor and bank account (CAD or USD)", type: userTask, lane: AP_SPEC, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S27, XAP-EAM-OPB-01/S33], next: [S03]}
+      - {id: S03, name: "Approve the payment batch", type: userTask, lane: AP_MGR, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S27, XAP-EAM-OPB-01/S33], next: [S04]}
+      - {id: S04, name: "NetSuite creates the bill payments as an electronic funds transfer file or cheques, posts them to the general ledger and closes the bills", type: serviceTask, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/S27, XAP-EAM-OPB-01/S33], next: [E01]}
+      - {id: E01, name: "Vendor paid and the bill closed", type: endEvent, lane: SYS_NETSUITE, ref: netsuite_help,
+         maps_to: [XAP-EAM-OPA-01/E01, XAP-EAM-OPB-01/E01]}

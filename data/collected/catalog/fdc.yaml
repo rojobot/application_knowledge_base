@@ -1,0 +1,512 @@
+# Process catalog -- Fiscal Document Capture (FDC). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FDC
+  name: Fiscal Document Capture
+  product: Oracle Fusion Cloud SCM
+  title: Using Fiscal Document Capture
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fafdc/using-fiscal-document-capture.pdf
+  source_part_no: G59732-01
+  source_file: fafdc_26d_using-fiscal-document-capture.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fafdc/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/fdc_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FDC-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: FDC-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: FDC-CFD
+  name: 'Capturing Fiscal Documents: Introduction'
+  chapter: 1
+  page: 1
+  processes:
+  - id: FDC-CFD-01
+    name: Overview of Fiscal Document Capture
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+  - id: FDC-CFD-02
+    name: Fiscal Flows
+    page: 3
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "No L4 flow built: Catalog of fiscal flow options, plus SISCOMEX and FCI definitions. Selecting a flow is part of creating a fiscal document in FDC-MIF-04. Confirm at review."
+    steps:
+      - {id: S01, name: Select the required fiscal flow, type: startEvent, lane: FISCAL_DOC_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: "Which fiscal flow to configure?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 3, next: [{to: E01, label: Standard}, {to: E02, label: Standard Complementary}, {to: E03, label: Bookkeeping}, {to: E04, label: Drop Shipment Remittance}, {to: E05, label: Drop Shipment Sales}, {to: E06, label: Drop Shipment Sales Complementary}, {to: E07, label: Freight Acquisition}, {to: E08, label: Freight Acquisition Complementary}, {to: E09, label: Internal Transfer}, {to: E10, label: "Outsourced Manufacturing (Contract/OSP)"}, {to: E11, label: Seller Drop Shipment}, {to: E12, label: Supplier Consigned Receipt}, {to: E13, label: Prepayment}, {to: E14, label: "Standard Issued by Buyer (and variants)"}, {to: E15, label: "Bookkeeping Issued by Buyer (and variants)"}]}
+      - {id: E01, name: Standard, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E02, name: Standard Complementary, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E03, name: Bookkeeping, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E04, name: Drop Shipment Remittance, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E05, name: Drop Shipment Sales, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E06, name: Drop Shipment Sales Complementary, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E07, name: Freight Acquisition, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E08, name: Freight Acquisition Complementary, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E09, name: Internal Transfer, type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E10, name: "Outsourced Manufacturing (Contract/OSP)", type: endEvent, lane: FISCAL_DOC_SPEC, page: 3}
+      - {id: E11, name: Seller Drop Shipment, type: endEvent, lane: FISCAL_DOC_SPEC, page: 4}
+      - {id: E12, name: Supplier Consigned Receipt, type: endEvent, lane: FISCAL_DOC_SPEC, page: 4}
+      - {id: E13, name: Prepayment, type: endEvent, lane: FISCAL_DOC_SPEC, page: 4}
+      - {id: E14, name: "Standard Issued by Buyer (and variants)", type: endEvent, lane: FISCAL_DOC_SPEC, page: 4}
+      - {id: E15, name: "Bookkeeping Issued by Buyer (and variants)", type: endEvent, lane: FISCAL_DOC_SPEC, page: 4}
+  - id: FDC-CFD-03
+    name: Overview of Import Flow
+    page: 4
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+  - id: FDC-CFD-04
+    name: How Other Oracle Fusion Cloud Applications are Integrated
+    page: 5
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+  - id: FDC-CFD-05
+    name: Capture Fiscal Documents using XML Import
+    page: 6
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "The upload account is printed as scm/BrazilSEFAZSupplieerMessages/Importupload. Leaving Import Electronic Fiscal Documents parameters blank processes every fiscal document in the interface table."
+    steps:
+      - {id: S01, name: Fiscal document XML is ready to import, type: startEvent, lane: SCM_OPS, page: 6, next: [S02]}
+      - {id: S02, name: "From Tools, open File Import and Export and click Upload", type: userTask, lane: SCM_OPS, page: 6, next: [S03]}
+      - {id: S03, name: Select the zip of XML files and account scm/BrazilSEFAZSupplieerMessages/Importupload, type: userTask, lane: SCM_OPS, page: 6, next: [S04]}
+      - {id: S04, name: Click Save and Close, type: userTask, lane: SCM_OPS, page: 6, next: [S05]}
+      - {id: S05, name: Run Import Brazil Electronic Documents, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Import Brazil Electronic Documents, next: [S06]}
+      - {id: S06, name: Run Import Electronic Fiscal Documents, type: userTask, lane: FISCAL_DOC_SPEC, page: 6, next: [S07]}
+      - {id: S07, name: "Process one fiscal document or all of them?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 6, next: [{to: S08, label: particular fiscal document}, {to: S09, label: no parameters}]}
+      - {id: S08, name: "Enter that fiscal document's parameters", type: userTask, lane: FISCAL_DOC_SPEC, page: 6, next: [S10]}
+      - {id: S09, name: Process every fiscal document in the interface table, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Import Electronic Fiscal Documents, next: [E01]}
+      - {id: S10, name: Process and validate the matching fiscal document, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Import Electronic Fiscal Documents, next: [E01]}
+      - {id: E01, name: Import status is Succeeded and the fiscal documents are listed, type: endEvent, lane: FISCAL_DOC_SPEC, page: 6}
+  - id: FDC-CFD-06
+    name: Manage Fiscal Document Tolerances
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Requires the fiscal document specialist role. A new limit can be fiscal receipt, source receipt, or price. The item must already be assigned to the user and organization. Allow Discrepancy allows a deviation. Error sets the percentage of allowable deviation."
+    steps:
+      - {id: S01, name: A fiscal document tolerance rule is needed, type: startEvent, lane: FISCAL_DOC_SPEC, page: 7, next: [S02]}
+      - {id: S02, name: "In Fiscal Document Capture, select Manage Fiscal Document Tolerances", type: userTask, lane: FISCAL_DOC_SPEC, page: 7, next: [S03]}
+      - {id: S03, name: "Create or copy a rule?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 7, next: [{to: S04, label: new tolerance limit}, {to: S07, label: duplicate an existing setting}]}
+      - {id: S04, name: Click the plus icon, type: userTask, lane: FISCAL_DOC_SPEC, page: 7, next: [S05]}
+      - {id: S05, name: Tolerance action, type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 7, next: [{to: S06, label: Allow Discrepancy}, {to: S06, label: Error}]}
+      - {id: S06, name: Set the tolerance limits, type: userTask, lane: FISCAL_DOC_SPEC, page: 8, next: [S08]}
+      - {id: S07, name: Click the duplicate icon and apply the setting to a new rule, type: userTask, lane: FISCAL_DOC_SPEC, page: 8, next: [S08]}
+      - {id: S08, name: Click Save and Close, type: userTask, lane: FISCAL_DOC_SPEC, page: 8, next: [E01]}
+      - {id: E01, name: Tolerance rule is saved, type: endEvent, lane: FISCAL_DOC_SPEC, page: 8}
+  - id: FDC-CFD-07
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FDC-MIF
+  name: Manage Inbound Fiscal Documents
+  chapter: 2
+  page: 9
+  processes:
+  - id: FDC-MIF-01
+    name: Overview of Manage Inbound Fiscal Documents
+    page: 9
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+  - id: FDC-MIF-02
+    name: Prerequisites Checklist
+    page: 9
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "No L4 flow built: Prerequisite checklist of Financials, Inventory, Procurement, and Receiving setup activities. No capture procedure. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Prerequisites Checklist", type: startEvent, lane: FIN_APP_ADMIN, page: 9, next: [S01]}
+      - {id: S01, name: Verify all prerequisite configurations, type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: "The following activities must be completed: 1. Define Chart of Accounts Structure; 2. Manage Chart of Accounts Value Sets; 3. Define Accounting Calendar; 4. Manage Account Combinations; 5. Specify Ledger Options; 6. Assign Legal Entities; 7. Setup LRU; 8. Business Setup; 9. Tax Jurisdiction; 10. Create Basic Tax Setup; 11. Manage Tax Regimes; 12. Manage Taxes; 13. Controls and Defaults; 14. Tax Rule Defaults; 15. Tax Accounts; 16. Tax Jurisdictions; 17. Manage Tax Rates and Recovery; 18. Create Location; 19. Create Organization; 20. Subinventories Setup; 21. Receiving Parameters; 22. Localization System Options Setup; 23. Expense Accrual Account - Business Unit; 24. Purchasing Expense Account - Item; 25. Define Payment Methods", next: [E01]}
+      - {id: E01, name: Prerequisites verified, type: endEvent, lane: FIN_APP_ADMIN, page: 10}
+  - id: FDC-MIF-03
+    name: Automatically Derive the Inbound CFOP During XML Import
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Seeded mapping set Fiscal Document CFOP Mapping and value set ORA_CMF_INBOUND_CFOP. Mapping can also be refined by Intended Use and Fiscal Flow Name, and loaded in bulk from the toolbar."
+    steps:
+      - {id: S01, name: Inbound CFOP needs to be derived during XML import, type: startEvent, lane: APP_IMPL, page: 11, next: [S02]}
+      - {id: S02, name: "In Setup and Maintenance, open Manufacturing and Supply Chain Materials Management", type: userTask, lane: APP_IMPL, page: 11, next: [S03]}
+      - {id: S03, name: Open Manage Mapping Sets and select Fiscal Document CFOP Mapping, type: userTask, lane: APP_IMPL, page: 11, next: [S04]}
+      - {id: S04, name: Add value set ORA_CMF_INBOUND_CFOP and click Save, type: userTask, lane: APP_IMPL, page: 11, next: [S05]}
+      - {id: S05, name: Add the mapping from the fiscal document CFOP to the transaction CFOP, type: userTask, lane: APP_IMPL, page: 11, next: [E01]}
+      - {id: E01, name: Inbound CFOP mapping is saved, type: endEvent, lane: APP_IMPL, page: 11}
+  - id: FDC-MIF-04
+    name: Manage Fiscal Documents
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Manual capture. The Header infotile fiscal-flow options repeat the catalog in FDC-CFD-02, including Standard, Bookkeeping, drop shipment, freight, internal transfer, import material by internal transfer, and the two goods-return flows. Field lists inside each infotile are not steps."
+    steps:
+      - {id: S01, name: A hard-copy fiscal document needs to be entered, type: startEvent, lane: FISCAL_DOC_SPEC, page: 12, next: [S02]}
+      - {id: S02, name: "In Fiscal Document Capture, select Manage Inbound Fiscal Documents", type: userTask, lane: FISCAL_DOC_SPEC, page: 12, next: [S03]}
+      - {id: S03, name: Click Add, type: userTask, lane: FISCAL_DOC_SPEC, page: 12, next: [S04]}
+      - {id: S04, name: Enter the header and select the fiscal flow, type: userTask, lane: FISCAL_DOC_SPEC, page: 13, next: [S05]}
+      - {id: S05, name: Enter the required infotiles and click Save and Close, type: userTask, lane: FISCAL_DOC_SPEC, page: 13, next: [E01]}
+      - {id: E01, name: The fiscal document is saved, type: endEvent, lane: FISCAL_DOC_SPEC, page: 13}
+  - id: FDC-MIF-05
+    name: Manage Line Items
+    page: 14
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "One fiscal document can include several purchase-order schedules shipping to the same ship-to location."
+    steps:
+      - {id: S01, name: Line items are ready to enter, type: startEvent, lane: FISCAL_DOC_SPEC, page: 14, next: [S02]}
+      - {id: S02, name: "In the Lines infotile, enter purchase, schedule, and tax details", type: userTask, lane: FISCAL_DOC_SPEC, page: 14, next: [E01]}
+      - {id: E01, name: Line items are recorded, type: endEvent, lane: FISCAL_DOC_SPEC, page: 14}
+  - id: FDC-MIF-06
+    name: Charge Lines
+    page: 14
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "No L4 flow built: Explanation of supplier charges, allocation, and freight. The Charges infotile steps are FDC-MIF-07. Confirm at review."
+    steps:
+      - {id: S01, name: Open Create Fiscal Document page, type: startEvent, lane: AP_SPEC, page: 14, next: [S02]}
+      - {id: S02, name: Enter line item details in Lines infotile, type: userTask, lane: AP_SPEC, page: 14, notes: "Includes purchase, schedules, and taxes. A single fiscal document may have multiple PO schedules from one supplier to the same ship-to location.", next: [S03]}
+      - {id: S03, name: Enter freight information, type: userTask, lane: AP_SPEC, page: 14, notes: "Includes carrier waybill number, carrier vehicle plate number, and INCOTERMS (FOB or CIF).", next: [S04]}
+      - {id: S04, name: Determine charge allocation method, type: exclusiveGateway, lane: AP_SPEC, page: 14, next: [{to: S05, label: Use default}, {to: S06, label: Allocate manually}]}
+      - {id: S05, name: Keep default supplier charge allocation, type: userTask, lane: AP_SPEC, page: 14, notes: Uses the value calculated by the supplier., next: [S07]}
+      - {id: S06, name: Manually allocate supplier charges, type: userTask, lane: AP_SPEC, page: 14, notes: Captures total supplier charge amount and proportionately allocates to individual items using item material amount as the basis., next: [S07]}
+      - {id: S07, name: Validate taxes on charges, type: serviceTask, lane: SYS_FIN, page: 14, app_service: Tax Validation Service, notes: "Supplier charges are taxable and added to the material cost; the sum of both equals the tax basis.", next: [E01]}
+      - {id: E01, name: Charge lines configured, type: endEvent, lane: AP_SPEC, page: 14}
+  - id: FDC-MIF-07
+    name: Manage Fiscal Document Charge Lines
+    page: 14
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Charges can be allocated manually or left at the supplier-calculated default, then taxes are validated."
+    steps:
+      - {id: S01, name: Charge lines are ready to enter, type: startEvent, lane: FISCAL_DOC_SPEC, page: 14, next: [S02]}
+      - {id: S02, name: "In the Charges infotile, enter the charge information", type: userTask, lane: FISCAL_DOC_SPEC, page: 14, next: [S03]}
+      - {id: S03, name: "How are charges allocated?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 14, next: [{to: S04, label: manually}, {to: S05, label: supplier calculated default}]}
+      - {id: S04, name: Allocate the charges manually, type: userTask, lane: FISCAL_DOC_SPEC, page: 14, next: [S06]}
+      - {id: S05, name: Keep the supplier-calculated charge amounts, type: userTask, lane: FISCAL_DOC_SPEC, page: 14, next: [S06]}
+      - {id: S06, name: Validate taxes, type: userTask, lane: FISCAL_DOC_SPEC, page: 14, next: [E01]}
+      - {id: E01, name: Charge lines are recorded, type: endEvent, lane: FISCAL_DOC_SPEC, page: 14}
+  - id: FDC-MIF-08
+    name: Other Documents
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Other documents, holds and tax calculation on the Create Fiscal Document page (page 15). The entry steps are in FDC-MIF-09. Drafted by hand; unreviewed."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: PROC_APP_ADMIN, page: 15, next: [S02]}
+      - {id: S02, name: Enter referenced fiscal documents and legal processes in the Other Documents infotile, type: userTask, lane: PROC_APP_ADMIN, page: 15, notes: "Include all legal transactions associated with the fiscal document in the legal processes, and include referenced fiscal document information, for example the earlier document that a complementary fiscal document refers to.", next: [S03]}
+      - {id: S03, name: "Quality problem on materials or a missing discount amount?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 15, next: [{to: S04, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S04, name: Create a hold in the Holds and Validation Errors infotile, type: userTask, lane: PROC_APP_ADMIN, page: 15, next: [S05]}
+      - {id: S05, name: Release the hold after the deviation is corrected, type: userTask, lane: PROC_APP_ADMIN, page: 15, notes: The receipt of goods or service is completed once the hold is released., next: [S06]}
+      - {id: S06, name: "Click Actions, then Calculate Tax, and click OK in the confirmation message", type: userTask, lane: PROC_APP_ADMIN, page: 15, next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: PROC_APP_ADMIN, page: 15}
+  - id: FDC-MIF-09
+    name: Manage Other Documents
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    steps:
+      - {id: S01, name: Other documents need to be recorded, type: startEvent, lane: FISCAL_DOC_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: "In the Other Documents infotile, enter legal processes and referenced fiscal documents", type: userTask, lane: FISCAL_DOC_SPEC, page: 15, next: [E01]}
+      - {id: E01, name: Other documents are recorded, type: endEvent, lane: FISCAL_DOC_SPEC, page: 15}
+  - id: FDC-MIF-10
+    name: Manage Document Holds
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Holds cover quality problems and missing discount amounts. After the deviation is corrected, the hold is released and the receipt is completed. The release click is not named."
+    steps:
+      - {id: S01, name: A fiscal document deviation needs a hold, type: startEvent, lane: FISCAL_DOC_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: "In Holds and Validation Errors, create the hold", type: userTask, lane: FISCAL_DOC_SPEC, page: 15, next: [S03]}
+      - {id: S03, name: Correct the deviation and release the hold, type: userTask, lane: FISCAL_DOC_SPEC, page: 15, next: [E01]}
+      - {id: E01, name: The hold is released and receipt can be completed, type: endEvent, lane: FISCAL_DOC_SPEC, page: 15}
+  - id: FDC-MIF-11
+    name: Calculate Taxes
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    steps:
+      - {id: S01, name: Taxes need to be calculated, type: startEvent, lane: FISCAL_DOC_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: "Click Actions, then Calculate Tax", type: userTask, lane: FISCAL_DOC_SPEC, page: 15, next: [S03]}
+      - {id: S03, name: Click OK, type: userTask, lane: FISCAL_DOC_SPEC, page: 15, next: [E01]}
+      - {id: E01, name: Tax calculation is confirmed, type: endEvent, lane: FISCAL_DOC_SPEC, page: 15}
+  - id: FDC-MIF-12
+    name: Validate Fiscal Documents
+    page: 16
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    steps:
+      - {id: S01, name: A fiscal document is ready to validate, type: startEvent, lane: FISCAL_DOC_SPEC, page: 16, next: [S02]}
+      - {id: S02, name: "Open the fiscal document and click Actions, then Validate Fiscal Document", type: userTask, lane: FISCAL_DOC_SPEC, page: 16, next: [S03]}
+      - {id: S03, name: Click OK, type: userTask, lane: FISCAL_DOC_SPEC, page: 16, next: [E01]}
+      - {id: E01, name: Validation is submitted, type: endEvent, lane: FISCAL_DOC_SPEC, page: 16}
+  - id: FDC-MIF-13
+    name: View Validation Errors
+    page: 16
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    steps:
+      - {id: S01, name: Validation errors need to be reviewed, type: startEvent, lane: FISCAL_DOC_SPEC, page: 16, next: [S02]}
+      - {id: S02, name: "Open the fiscal document and click Actions, then View Validation Errors", type: userTask, lane: FISCAL_DOC_SPEC, page: 16, next: [S03]}
+      - {id: S03, name: Click Done, type: userTask, lane: FISCAL_DOC_SPEC, page: 16, next: [E01]}
+      - {id: E01, name: Validation messages are closed, type: endEvent, lane: FISCAL_DOC_SPEC, page: 16}
+- id: FDC-RPF
+  name: Receive and Process Fiscal Documents
+  chapter: 3
+  page: 17
+  processes:
+  - id: FDC-RPF-01
+    name: Process Fiscal Documents
+    page: 17
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "No L4 flow built: Chapter of separate scenarios on printed pages 17-43, including drop shipment, consignment, and cost-component mapping. It must be split before an L4 flow is drafted. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Process Fiscal Documents", type: startEvent, lane: FIN_APP_ADMIN, page: 17, next: [S01]}
+      - {id: S01, name: Select the prepayment fiscal flow for Purchase Order source document type, type: userTask, lane: FIN_APP_ADMIN, page: 17, notes: "When enabled, the application automatically applies prepayments to the final invoice. Supported CFOP codes are 5922 and 6922 for outbound; 1922 and 2922 for inbound.", next: [S02]}
+      - {id: S02, name: Create purchase order, type: userTask, lane: PROC_APP_ADMIN, page: 18, next: [S03]}
+      - {id: S03, name: Capture fiscal document information, type: userTask, lane: FIN_APP_ADMIN, page: 18, notes: Requires CMF_LOAD_XML_FISCAL_DOCUMENT privilege. Can also use the XML import process., next: [S04]}
+      - {id: S04, name: Prevalidate fiscal document attributes and amounts, type: serviceTask, lane: SYS_FIN, page: 19, app_service: Fiscal Document Validation, notes: "Checks general attributes, fiscal attributes, purchase information, and exclusive taxes. For services, verification of completion is required before validation.", next: [S05]}
+      - {id: S05, name: Receive against purchase order, type: userTask, lane: INVENTORY_USER, page: 20, notes: "Create a system receipt cross-referencing the supplier's fiscal document number.", next: [S06]}
+      - {id: S06, name: Calculate product cost and transfer information to costing/payables, type: serviceTask, lane: SYS_FIN, page: 20, app_service: Cost and Payables Integration, notes: "Excludes recoverable taxes from item cost. For Brazil, the inbound fiscal document acts as a proxy for a supplier invoice.", next: [S07]}
+      - {id: S07, name: Choose the applicable capture flow, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 21, next: [{to: S08, label: Goods provided by a supplier}, {to: S09, label: Amount-based purchases}, {to: S10, label: Description-based purchase orders}]}
+      - {id: S08, name: Capture fiscal document for goods provided by a supplier, type: userTask, lane: FIN_APP_ADMIN, page: 21, next: [E01]}
+      - {id: S09, name: Capture fiscal document for amount-based purchases, type: userTask, lane: FIN_APP_ADMIN, page: 21, next: [E01]}
+      - {id: S10, name: Capture fiscal document for description-based purchase orders, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [E01]}
+      - {id: E01, name: Fiscal document captured and validated, type: endEvent, lane: FIN_APP_ADMIN, page: 42}
+  - id: FDC-RPF-02
+    name: Confirm Item Deliveries
+    page: 43
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "High-volume deliveries can use REST services, which are not in this flow. Dual unit of measure fills the secondary quantity from the default conversion. Catch weight can be recorded for every fiscal flow except the consigned flow."
+    steps:
+      - {id: S01, name: Item deliveries need to be recorded, type: startEvent, lane: FISCAL_DOC_SPEC, page: 43, next: [S02]}
+      - {id: S02, name: "In Fiscal Document Capture, select Confirm Item Deliveries", type: userTask, lane: FISCAL_DOC_SPEC, page: 43, next: [S03]}
+      - {id: S03, name: Select the fiscal document, type: userTask, lane: FISCAL_DOC_SPEC, page: 43, next: [S04]}
+      - {id: S04, name: "How were the goods or services received?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 43, next: [{to: S05, label: per the requirements}, {to: S06, label: deviations}]}
+      - {id: S05, name: "Click Actions, Record Automatic Deliveries, then OK", type: userTask, lane: FISCAL_DOC_SPEC, page: 43, next: [S07]}
+      - {id: S06, name: Record the deviations, type: userTask, lane: FISCAL_DOC_SPEC, page: 43, next: [S07]}
+      - {id: S07, name: "Validate the deliveries?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 43, next: [{to: S08, label: Validate deliveries}, {to: S09, label: Save and Close}]}
+      - {id: S08, name: "Click Actions, Validate deliveries, then OK", type: userTask, lane: FISCAL_DOC_SPEC, page: 43, next: [S09]}
+      - {id: S09, name: Click Save and Close, type: userTask, lane: FISCAL_DOC_SPEC, page: 43, next: [E01]}
+      - {id: E01, name: Item deliveries are saved, type: endEvent, lane: FISCAL_DOC_SPEC, page: 43}
+  - id: FDC-RPF-03
+    name: Import Goods
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Import Fiscal Document Task Flow NF1 on printed pages 47-48. The earlier pages explain supply chain financial orchestration and FOB receipt price holds and are not separate steps. Later warehouse-issue documents are not in this flow. SEFAZ is the tax authority and is not a lane. Fiscal document information is not transferred to Payables. Intercompany invoicing is done in supply chain financial orchestration."
+    steps:
+      - {id: S01, name: Goods are imported to the Brazil organization, type: startEvent, lane: SUPPLIER, page: 47, next: [S02]}
+      - {id: S02, name: The internal supplier generates a transfer order to the Brazil organization, type: userTask, lane: SUPPLIER, page: 47, notes: The guide calls this party an internal supplier., next: [S03]}
+      - {id: S03, name: The head office generates the shipment and trade events, type: userTask, lane: FIN_APP_ADMIN, page: 47, next: [S04]}
+      - {id: S04, name: Ship the goods from the overseas branch to Brazil, type: userTask, lane: SUPPLIER, page: 47, next: [S05]}
+      - {id: S05, name: The broker creates import fiscal document NF1 from the destination intercompany invoice, type: userTask, lane: CUSTOMS_BROKER, page: 47, next: [S06]}
+      - {id: S06, name: "Capture NF1 and validate quantity, price, and tax", type: userTask, lane: FISCAL_DOC_SPEC, page: 47, next: [S07]}
+      - {id: S07, name: Receiving creates the transfer order receipt, type: serviceTask, lane: SYS_PO, page: 47, app_service: Transfer order receipt, next: [S08]}
+      - {id: S08, name: Send NF1 to SEFAZ for approval, type: userTask, lane: FISCAL_DOC_SPEC, page: 47, next: [E01]}
+      - {id: E01, name: NF1 is approved and the goods are received, type: endEvent, lane: FISCAL_DOC_SPEC, page: 47}
+  - id: FDC-RPF-04
+    name: Goods Returns
+    page: 50
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "Two return task flows. NF4R is the RMA receipt. NF5R is the third-party warehouse issue and is captured for fiscal reporting with the bookkeeping flow. The customer usually creates the return fiscal document."
+    steps:
+      - {id: S01, name: Returned goods need a fiscal document, type: startEvent, lane: FISCAL_DOC_SPEC, page: 53, next: [S02]}
+      - {id: S02, name: "Which return document?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 53, next: [{to: S03, label: NF4R}, {to: S08, label: NF5R}]}
+      - {id: S03, name: The order management specialist creates the RMA, type: userTask, lane: ORDER_MGMT_SPEC, page: 53, next: [S04]}
+      - {id: S04, name: "Who creates the return fiscal document?", type: exclusiveGateway, lane: AR_SPEC, page: 53, next: [{to: S05, label: Customer}, {to: S06, label: Brazil inventory organization}]}
+      - {id: S05, name: The customer creates the return fiscal document, type: userTask, lane: CUSTOMER, page: 53, next: [S07]}
+      - {id: S06, name: Create an entry-only invoice and request the sales return fiscal document, type: userTask, lane: AR_SPEC, page: 53, next: [S07]}
+      - {id: S07, name: "Capture and validate the sales return fiscal document, then receiving creates the RMA receipt", type: userTask, lane: FISCAL_DOC_SPEC, page: 53, next: [E01]}
+      - {id: S08, name: Capture the warehouse issue fiscal document for fiscal reporting, type: userTask, lane: FISCAL_DOC_SPEC, page: 53, next: [E02]}
+      - {id: E01, name: The RMA receipt is created, type: endEvent, lane: FISCAL_DOC_SPEC, page: 53}
+      - {id: E02, name: The warehouse issue document is captured for reporting, type: endEvent, lane: FISCAL_DOC_SPEC, page: 53}
+  - id: FDC-RPF-05
+    name: Adjust Fiscal Document Price for Inclusive Taxes
+    page: 54
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "No L4 flow built: Support table of which fiscal flows include special inclusive tax, plus price examples. No procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Identify fiscal document type, type: startEvent, lane: FISCAL_DOC_SPEC, page: 54, next: [S02]}
+      - {id: S02, name: "Which business flow?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 54, next: [{to: S03, label: Standard}, {to: S04, label: Tax Complimentary}]}
+      - {id: S03, name: Validate standard fiscal document, type: serviceTask, lane: SYS_FIN, page: 54, app_service: Fiscal Document Validation, notes: System automatically calculates inclusive tax value on validation., next: [E01]}
+      - {id: S04, name: Manually create receipt and cost adjustments, type: userTask, lane: FISCAL_DOC_SPEC, page: 59, notes: "Required when tax rate increases; no distributions are automatically created for this flow.", next: [E02]}
+      - {id: E01, name: Standard processing complete, type: endEvent, lane: SYS_FIN, page: 57}
+      - {id: E02, name: Complimentary adjustment complete, type: endEvent, lane: FISCAL_DOC_SPEC, page: 60}
+  - id: FDC-RPF-06
+    name: FAQs
+    page: 60
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+- id: FDC-MFD
+  name: Manage Fiscal Document Exceptions
+  chapter: 4
+  page: 63
+  processes:
+  - id: FDC-MFD-01
+    name: Interface Exceptions
+    page: 63
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "No L4 flow built: Overview of interface exception types. The view steps are FDC-MFD-02. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Interface Exceptions", type: startEvent, lane: FISCAL_DOC_SPEC, page: 63, next: [S01]}
+      - {id: S01, name: Navigate to Manage Interface Exceptions, type: userTask, lane: FISCAL_DOC_SPEC, page: 63, next: [S02]}
+      - {id: S02, name: Review exceptions list, type: userTask, lane: FISCAL_DOC_SPEC, page: 63, notes: "The page lists discrepancies available for review and reconciliation, including errors from preprocessing validation and the fiscal document import process.", next: [S03]}
+      - {id: S03, name: Choose resolution method, type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 63, next: [{to: S04, label: Automatic}, {to: S05, label: Manual}]}
+      - {id: S04, name: Resolve automatically, type: userTask, lane: FISCAL_DOC_SPEC, page: 63, next: [E01]}
+      - {id: S05, name: Resolve via manual intervention, type: userTask, lane: FISCAL_DOC_SPEC, page: 63, notes: Includes the option to separately reject or do a mass reject of documents stuck in the interface with exceptions., next: [E01]}
+      - {id: E01, name: Exception resolved, type: endEvent, lane: FISCAL_DOC_SPEC, page: 63}
+  - id: FDC-MFD-02
+    name: View Interface Exceptions
+    page: 63
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Fiscal document capture serves jurisdictions with mandatory electronic fiscal documents. Confirm with
+      the first question that the business has no such obligation.
+    notes: "The page lists discrepancies, preprocessing errors, and import errors. Fiscal documents stuck in the interface can be rejected one at a time or in a mass reject. The reject click is not named."
+    steps:
+      - {id: S01, name: Interface exceptions need to be reviewed, type: startEvent, lane: FISCAL_DOC_SPEC, page: 63, next: [S02]}
+      - {id: S02, name: "In Fiscal Document Capture, select Manage Interface Exceptions", type: userTask, lane: FISCAL_DOC_SPEC, page: 63, next: [S03]}
+      - {id: S03, name: Review the fiscal documents with exceptions, type: userTask, lane: FISCAL_DOC_SPEC, page: 63, next: [S04]}
+      - {id: S04, name: "Reject stuck documents?", type: exclusiveGateway, lane: FISCAL_DOC_SPEC, page: 63, next: [{to: S05, label: separately}, {to: S06, label: mass reject}, {to: E01, label: review only}]}
+      - {id: S05, name: Reject the selected fiscal documents, type: userTask, lane: FISCAL_DOC_SPEC, page: 63, next: [E02]}
+      - {id: S06, name: Mass reject the fiscal documents stuck in the interface, type: userTask, lane: FISCAL_DOC_SPEC, page: 63, next: [E02]}
+      - {id: E01, name: Exceptions are listed for review, type: endEvent, lane: FISCAL_DOC_SPEC, page: 63}
+      - {id: E02, name: Stuck fiscal documents are rejected, type: endEvent, lane: FISCAL_DOC_SPEC, page: 63}

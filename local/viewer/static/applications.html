@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Process Catalogue: Applications</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1><a class="home" href="/" title="Business Process Catalogue">Business Process Catalogue</a> <span class="page-name">Applications</span></h1>
+      <nav class="pages" aria-label="Views">
+        <a href="/">Processes</a>
+        <a href="/maps">Maps</a>
+        <a href="/applications" aria-current="page">Applications</a>
+        <a href="/roles">Roles</a>
+        <a href="/tests">Test scripts</a>
+        <a href="/qa">Questions</a>
+        <a href="/interview">Interview</a>
+        <a href="/uploads">Uploads</a>
+        <a href="/releases">Releases</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="app-overview" class="app-overview" style="padding:1rem">
+    <p class="empty">Loading…</p>
+  </main>
+  <footer class="confidential"><p class="banner">Privileged and confidential. Local view. Do not publish this page.<span class="disclaimer">This data presents a representative company, not an actual company.</span></p></footer>
+  <script src="/static/appoverview.js"></script>
+  <script>
+    rexAppOverview.mount(document.getElementById("app-overview"), {
+      load: () => fetch("/api/app-overview").then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); }),
+      href: (link) => (link.process ? "/#" + encodeURIComponent(link.process) : "")
+    });
+  </script>
+</body>
+</html>

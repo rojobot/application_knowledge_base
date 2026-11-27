@@ -1,0 +1,1554 @@
+# Process catalog -- Quality Management (QMG). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: QMG
+  name: Quality Management
+  product: Oracle Fusion Cloud SCM
+  title: Using Quality Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauqm/using-quality-management.pdf
+  source_part_no: G59762-01
+  source_file: fauqm_26d_using-quality-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauqm/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/qmg_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: QMG-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: QMG-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: QMG-IQM
+  name: Introduction to Quality Management Cloud
+  chapter: 1
+  page: 1
+  processes:
+  - id: QMG-IQM-01
+    name: Overview of Quality Management
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-IQM-02
+    name: Roles and Privileges in Quality Management
+    page: 2
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section contains a large reference table of privileges per function and several examples of how to combine duties or add specific privileges (e.g., the 'View Only' SCM job role example). The core procedure described is the configuration of roles with required privileges."
+    steps:
+      - {id: S00, name: "Start: Roles and Privileges in Quality Management", type: startEvent, lane: IT_APP_ADMIN, page: 3, next: [S01]}
+      - {id: S01, name: Identify required privileges from reference table, type: userTask, lane: IT_APP_ADMIN, page: 3, notes: Use the functions/privileges table on page 3 to determine which privileges must be assigned to each configured role., next: [S02]}
+      - {id: S02, name: Create custom roles with required privileges, type: userTask, lane: IT_APP_ADMIN, page: 3, notes: Creating your own roles instead of using predefined ones is recommended to avoid subscription impact and ensure only necessary permissions are granted., next: [S03]}
+      - {id: S03, name: Add data security grants for items and change orders, type: userTask, lane: IT_APP_ADMIN, page: 4, notes: "Ensure the 'View Item Change Order' privilege and the EGP_SYSTEM_ITEMS_B / EGO_ENGINEERING_CHANGES_B policies are added so users can see items/change orders from the QM work area.", next: [S04]}
+      - {id: S04, name: Secure problem reports and corrective actions, type: userTask, lane: IT_APP_ADMIN, page: 4, notes: Add specific users to the Security tab on a problem report or corrective action to control who can access them., next: [E01]}
+      - {id: E01, name: Roles and privileges configured, type: endEvent, lane: IT_APP_ADMIN, page: 4}
+  - id: QMG-IQM-03
+    name: Secure Access to Product Management Objects
+    page: 4
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section contains two distinct configuration paths: one for general privilege assignment and another specific to securing individual problem reports or corrective actions via the Security tab."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: IT_APP_ADMIN, page: 4, next: [S02]}
+      - {id: S02, name: "Which privilege to configure?", type: exclusiveGateway, lane: IT_APP_ADMIN, page: 4, next: [{to: S03, label: View Item Change Order}, {to: S04, label: Secure Problem Report or Corrective Action}]}
+      - {id: S03, name: Assign View Item Change Order privilege, type: userTask, lane: IT_APP_ADMIN, page: 4, notes: Grant EGP_SYSTEM_ITEMS_B and EGO_ENGINEERING_CHANGES_B. Users with EGP_VIEW_ITEM_PRIV can view the Quality tab on item details., next: [E01]}
+      - {id: S04, name: Add authorized users to Security tab, type: userTask, lane: IT_APP_ADMIN, page: 4, notes: "Use the Security tab on a problem report or corrective action. Supplier org users can only view/submit; extensible flexfields may also be secured.", next: [E02]}
+      - {id: E01, name: "End: View Item Change Order configured", type: endEvent, lane: IT_APP_ADMIN, page: 4}
+      - {id: E02, name: "End: Problem Report/Corrective Action secured", type: endEvent, lane: IT_APP_ADMIN, page: 4}
+  - id: QMG-IQM-04
+    name: Secure Access to Problem Reports and Corrective Actions
+    page: 4
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section contains two distinct configuration paths: one for general Quality Management users and another specifically for Supplier Portal users, each requiring different privilege sets and a custom data policy for the latter."
+    steps:
+      - {id: S01, name: Determine which user group needs access, type: startEvent, lane: IT_APP_ADMIN, page: 4, next: [{to: S02, label: Quality Management users}, {to: S03, label: Supplier Portal users}]}
+      - {id: S02, name: Assign Quality Management privileges, type: userTask, lane: IT_APP_ADMIN, page: 5, notes: "Grant: View Item Change Order, Manage Problem Report, Manage Corrective Action, View Problem Report, View Corrective Action, and Monitor Product Management Workflow Objects. Note that the latter is required for view/manage access across all statuses including draft.", next: [E01]}
+      - {id: S03, name: Assign Supplier Portal privileges and custom policy, type: userTask, lane: IT_APP_ADMIN, page: 6, notes: "Grant: View Item Change Order, Manage Supplier Problem Report, Manage Supplier Corrective Action, Access Supplier Portal Overview, View Problem Report in Supplier Portal, View Corrective Action in Supplier Portal, and Monitor Product Management Workflow Objects. Also assign a custom data policy with the predefined condition for EGO_ENGINEERING_CHANGES_B.", next: [E02]}
+      - {id: E01, name: Access granted to Quality Management users, type: endEvent, lane: IT_APP_ADMIN, page: 5}
+      - {id: E02, name: Access granted to Supplier Portal users, type: endEvent, lane: IT_APP_ADMIN, page: 6}
+  - id: QMG-IQM-05
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: QMG-QIC
+  name: Quality Inspection Characteristics
+  chapter: 2
+  page: 7
+  processes:
+  - id: QMG-QIC-01
+    name: Inspection Characteristics
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide describes two distinct configuration paths: item-based characteristics (mapped to physical attributes) and non-item based characteristics (typed as Number, Character, or Date). The process branches at the 'Which type?' gateway."
+    steps:
+      - {id: S01, name: Define inspection characteristic, type: startEvent, lane: SYS_FIN, page: 7, next: [S02]}
+      - {id: S02, name: "Which type?", type: exclusiveGateway, lane: SYS_FIN, page: 7, next: [{to: S03, label: Item Based}, {to: S04, label: Non-Item Based}]}
+      - {id: S03, name: Map to item attributes, type: userTask, lane: SYS_FIN, page: 7, notes: "For an item-based characteristic, map the Item Class to Physical Attributes and set Target/Minimum/Maximum Attribute References.", next: [E01]}
+      - {id: S04, name: Set type and target values, type: userTask, lane: SYS_FIN, page: 7, notes: "For non-item based characteristics, select a type (Number, Character, or Date) and specify the required target value(s).", next: [E02]}
+      - {id: E01, name: Item-based characteristic defined, type: endEvent, lane: SYS_FIN, page: 7}
+      - {id: E02, name: Non-item based characteristic defined, type: endEvent, lane: SYS_FIN, page: 7}
+  - id: QMG-QIC-02
+    name: Types of Inspection Characteristics
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes two distinct types of inspection characteristics rather than a procedure to follow; therefore, it is modeled as a configuration flow where the administrator chooses which type to configure."
+    steps:
+      - {id: S00, name: "Start: Types of Inspection Characteristics", type: startEvent, lane: SYS_FIN, page: 7, next: [S01]}
+      - {id: S01, name: "Which characteristic type?", type: exclusiveGateway, lane: SYS_FIN, page: 7, next: [{to: S02, label: Item Based}, {to: S03, label: Non-Item Based}]}
+      - {id: S02, name: Configure Item Based characteristic, type: userTask, lane: SYS_FIN, page: 7, notes: "Map attribute values from the item class (e.g., Minimum Weight, Maximum Weight, Optimal Weight) to the inspection characteristic.", next: [E01]}
+      - {id: S03, name: Configure Non-Item Based characteristic, type: userTask, lane: SYS_FIN, page: 8, notes: "Select type (Number, Character, or Date). For all types specify a target value; for applicable types also specify a range/list of valid values and a unit of measure. For Character type, omitting the value set allows free-form text entry.", next: [E02]}
+      - {id: E01, name: Item Based characteristic configured, type: endEvent, lane: SYS_FIN, page: 7}
+      - {id: E02, name: Non-Item Based characteristic configured, type: endEvent, lane: SYS_FIN, page: 8}
+  - id: QMG-QIC-03
+    name: Associate an Inspection Characteristic with a Characteristic Group
+    page: 8
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "This section describes a configuration model rather than a procedural workflow: an administrator decides which characteristic group(s) to associate with each inspection characteristic, and the system accepts that association for batch adding characteristics to plans or results."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SYS_FIN, page: 8, next: [S02]}
+      - {id: S02, name: "Which characteristic to associate?", type: exclusiveGateway, lane: SYS_FIN, page: 8, next: [{to: S03, label: Item-based characteristic}, {to: S04, label: "Non-item based (Character) with no value set"}]}
+      - {id: S03, name: "Associate item characteristic with group(s)", type: userTask, lane: SYS_FIN, page: 8, notes: "The administrator selects one or more groups for the item-based characteristic; if not in a plan/result, all attributes can be updated.", next: [E01]}
+      - {id: S04, name: "Associate non-item characteristic with group(s)", type: userTask, lane: SYS_FIN, page: 8, notes: "For type: Character without a value set (free-form), the administrator associates it with one or more groups for batch addition.", next: [E02]}
+      - {id: E01, name: "Association complete (Item)", type: endEvent, lane: SYS_FIN, page: 8}
+      - {id: E02, name: "Association complete (Non-item)", type: endEvent, lane: SYS_FIN, page: 8}
+  - id: QMG-QIC-04
+    name: Considerations for Updating Inspection Characteristics
+    page: 8
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QIC-05
+    name: What happens if I disable an inspection characteristic?
+    page: 9
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+- id: QMG-QIL
+  name: Quality Inspection Levels
+  chapter: 3
+  page: 11
+  processes:
+  - id: QMG-QIL-01
+    name: Inspection Levels
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific inspection level to choose; instead it describes three scenarios (reduced, normal, tightened) and the sampling plan types available for each."
+    steps:
+      - {id: S00, name: "Start: Inspection Levels", type: startEvent, lane: INVENTORY_USER, page: 11, next: [S01]}
+      - {id: S01, name: Create an inspection level, type: userTask, lane: INVENTORY_USER, page: 11, next: [S02]}
+      - {id: S02, name: Select sampling plan type, type: exclusiveGateway, lane: INVENTORY_USER, page: 11, next: [{to: S03, label: ANSI/ASQC Z1.4 Standard}, {to: S04, label: Fixed Count}, {to: S05, label: Percentage}]}
+      - {id: S03, name: Configure AQL sampling, type: userTask, lane: INVENTORY_USER, page: 11, notes: "Acceptance sampling based on acceptable quality limits; tolerance limit for acceptable defects can be automatically derived from quantity received.", next: [S06]}
+      - {id: S04, name: Configure fixed count sampling, type: userTask, lane: INVENTORY_USER, page: 11, notes: "Specify the fixed number of samples to be inspected irrespective of receipt line quantity (receiving) or operation completion quantity (work in process).", next: [S06]}
+      - {id: S05, name: Configure percentage sampling, type: userTask, lane: INVENTORY_USER, page: 11, notes: "Specify the percentage of total quantity to be inspected; also specify amount of material required per sample including a sample quantity unit.", next: [S06]}
+      - {id: S06, name: Set additional inspection options, type: userTask, lane: INVENTORY_USER, page: 12, notes: "Options include Skip Lot (only for Receiving), Quantity Per Sample, and Inspect All (for serial controlled items with completion quantities less than 800 when percentage or fixed count is used).", next: [S07]}
+      - {id: S07, name: Associate with inspection plan, type: userTask, lane: INVENTORY_USER, page: 11, next: [E01]}
+      - {id: E01, name: Inspection level created and linked, type: endEvent, lane: INVENTORY_USER, page: 12}
+  - id: QMG-QIL-02
+    name: Examples of Inspection Levels
+    page: 12
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes how to configure an inspection level with several mutually exclusive sampling plan types (Percentage, Fixed Count, ANSI/ASQC Z1.4 Standard) and a special case for Quantity per Sample / Sample Quantity UOM used in process manufacturing; the flow treats these as four configuration branches from one gateway."
+    steps:
+      - {id: S01, name: Start inspection level setup, type: startEvent, lane: PROD_SCHEDULER, page: 12, next: [S02]}
+      - {id: S02, name: "Which sampling plan type to configure?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 13, next: [{to: S03, label: Percentage}, {to: S04, label: Fixed Count}, {to: S05, label: ANSI/ASQC Z1.4 Standard}, {to: S06, label: Quantity per Sample / Sample Quantity UOM}]}
+      - {id: S03, name: Set percentage sampling level, type: userTask, lane: PROD_SCHEDULER, page: 12, notes: "Example: set to 2% for a sample size of 20 from 1000 units received.", next: [E01]}
+      - {id: S04, name: Set fixed count sampling level, type: userTask, lane: PROD_SCHEDULER, page: 13, notes: "Example: set to 10 for a sample size of 10 from 1000 units received.", next: [E01]}
+      - {id: S05, name: Set ANSI/ASQC Z1.4 sampling level, type: userTask, lane: PROD_SCHEDULER, page: 13, notes: "Select predefined standard; set sampling code and level; specify acceptable quality limit (e.g. 2.5 for a sample size of 5).", next: [E01]}
+      - {id: S06, name: Set Quantity per Sample and Sample UOM, type: userTask, lane: PROD_SCHEDULER, page: 13, notes: "Used for process manufacturing; set Quantity per Sample (e.g. 0.5) and Sample Quantity UOM (e.g. Liter).", next: [E01]}
+      - {id: E01, name: Inspection level configured, type: endEvent, lane: PROD_SCHEDULER, page: 13}
+- id: QMG-QIP
+  name: Quality Inspection Plans
+  chapter: 4
+  page: 15
+  processes:
+  - id: QMG-QIP-01
+    name: Inspection Plans
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific plan type to choose; each branch represents one of the five types listed in the table."
+    steps:
+      - {id: S00, name: "Start: Inspection Plans", type: startEvent, lane: B2B_ADMIN, page: 15, next: [S01]}
+      - {id: S01, name: Select inspection plan type, type: exclusiveGateway, lane: B2B_ADMIN, page: 15, next: [{to: S02, label: Receiving}, {to: S03, label: Resource}, {to: S04, label: Inventory}, {to: S05, label: Work in Process}, {to: S06, label: Asset}]}
+      - {id: S02, name: Configure Receiving plan, type: userTask, lane: B2B_ADMIN, page: 15, notes: Used for items received at the warehouse, next: [S07]}
+      - {id: S03, name: Configure Resource plan, type: userTask, lane: B2B_ADMIN, page: 15, notes: Used for equipment or machinery in Shop Floor, next: [S07]}
+      - {id: S04, name: Configure Inventory plan, type: userTask, lane: B2B_ADMIN, page: 15, notes: Used for items in your inventory, next: [S07]}
+      - {id: S05, name: Configure Work in Process plan, type: userTask, lane: B2B_ADMIN, page: 15, notes: Used for work order execution, next: [S07]}
+      - {id: S06, name: Configure Asset plan, type: userTask, lane: B2B_ADMIN, page: 15, notes: "Used for assets, asset groups; items, and item categories", next: [S07]}
+      - {id: S07, name: "Set plan details, specifications, and criteria", type: userTask, lane: B2B_ADMIN, page: 15, notes: "Includes plan type, status, organization, item or item catalog; also includes target values and limits for characteristics", next: [S08]}
+      - {id: S08, name: System validates results against action rules, type: serviceTask, lane: SYS_FIN, page: 15, app_service: Quality Action Rule Engine, notes: "If actual results are outside limits, a quality issue is created based on the defined action rule", next: [E01]}
+      - {id: E01, name: Inspection plan ready for use, type: endEvent, lane: B2B_ADMIN, page: 15}
+  - id: QMG-QIP-02
+    name: Inspection Plan Details
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which plan type to select; that is determined by whether the user wants a Receiving, Resource, Inventory, Work in Process, or Asset inspection plan."
+    steps:
+      - {id: S00, name: "Start: Inspection Plan Details", type: startEvent, lane: B2B_ADMIN, page: 15, next: [S01]}
+      - {id: S01, name: Select the plan type, type: userTask, lane: B2B_ADMIN, page: 15, next: [S02]}
+      - {id: S02, name: Set the plan details, type: userTask, lane: B2B_ADMIN, page: 16, notes: "Includes status (New, On hold, Obsolete, Approved), organization, item or item catalog. For inventory/purchasing/planning/quality inspection management catalogs, the selection determines which plan is matched first during in-line inspections.", next: [S03]}
+      - {id: S03, name: Configure inspection levels and sampling, type: userTask, lane: B2B_ADMIN, page: 17, notes: "Default is 100 percent. For Receiving and Work in Process plans, user-defined levels allow Sampling or Skip Lots.", next: [S04]}
+      - {id: S04, name: Set inspection criteria based on plan type, type: userTask, lane: B2B_ADMIN, page: 18, notes: "Receiving: Supplier/location or Purchase order. Inventory: Subinventory and locators. Work in Process: Operation Code/Sequence and Dispatch Status. Asset: Work Order Type, Subtype, Work Definition, Operation Sequence, Operation Code.", next: [S05]}
+      - {id: S05, name: Add inspection characteristics or groups, type: userTask, lane: B2B_ADMIN, page: 19, notes: Resource plans only allow non-item characteristics. Other plans may use both item and non-item characteristics., next: [E01]}
+      - {id: E01, name: Inspection plan defined, type: endEvent, lane: B2B_ADMIN, page: 19}
+  - id: QMG-QIP-03
+    name: Can I use multiple versions of the same inspection plan at the same time?
+    page: 19
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QIP-04
+    name: Inspection Plan Specifications
+    page: 19
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state how to create a new version of an inspection plan; it only describes the obsolescence rule when one is created with a start date."
+    steps:
+      - {id: S00, name: "Start: Inspection Plan Specifications", type: startEvent, lane: INVENTORY_USER, page: 19, next: [S01]}
+      - {id: S01, name: Choose how to add specifications, type: exclusiveGateway, lane: INVENTORY_USER, page: 19, next: [{to: S02, label: Use AI Assist}, {to: S03, label: Manual entry}]}
+      - {id: S02, name: Generate suggested specifications with AI, type: userTask, lane: INVENTORY_USER, page: 19, notes: Requires administrator to enable the button via Visual Builder Studio., next: [S04]}
+      - {id: S03, name: Manually add characteristics or groups, type: userTask, lane: INVENTORY_USER, page: 19, notes: "For Resource plans only non-item characteristics; other plans allow both. Characteristics can be marked optional.", next: [S04]}
+      - {id: S04, name: "Review, edit, and accept specifications", type: userTask, lane: INVENTORY_USER, page: 19, next: [S05]}
+      - {id: S05, name: Configure default result values, type: userTask, lane: INVENTORY_USER, page: 20, notes: Set a characteristic to automatically default the result value from the target value., next: [E01]}
+      - {id: E01, name: Inspection Plan Specifications complete, type: endEvent, lane: INVENTORY_USER, page: 20}
+  - id: QMG-QIP-05
+    name: Manage Action Rules
+    page: 20
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide lists seven possible actions when configuring an action rule (Change Material Status, Create a Quality Issue, Create a Problem Report, Display Message, Raise an Event, Send a Notification, and Create a Maintenance Work Order). The 'Create a Problem Report' option is only visible if the ORA_ENQ_INSP_CREATE_PR profile option is set to Yes. The 'Create a Maintenance Work Order' action appears only for Asset inspection plan types."
+    steps:
+      - {id: S00, name: "Start: Manage Action Rules", type: startEvent, lane: INVENTORY_USER, page: 20, next: [S01]}
+      - {id: S01, name: Open the inspection plan and select Inspection Characteristics, type: userTask, lane: INVENTORY_USER, page: 20, next: [S02]}
+      - {id: S02, name: Navigate to Manage Action Rules and click Create Action Rule, type: userTask, lane: INVENTORY_USER, page: 20, next: [S03]}
+      - {id: S03, name: "Which action rule to configure?", type: exclusiveGateway, lane: INVENTORY_USER, page: 20, next: [{to: S04, label: Change Material Status}, {to: S05, label: Create a Quality Issue}, {to: S06, label: Create a Problem Report}, {to: S07, label: Display Message}, {to: S08, label: Raise an Event}, {to: S09, label: Send a Notification}, {to: S10, label: Create a Maintenance Work Order}]}
+      - {id: S04, name: Set the action to Change Material Status, type: userTask, lane: INVENTORY_USER, page: 20, notes: "On saving the result, the status of the material changes at the subinventory, locator, lot, or serial level.", next: [S11]}
+      - {id: S05, name: Set the action to Create a Quality Issue, type: userTask, lane: INVENTORY_USER, page: 20, notes: "On saving the result, the application automatically creates a quality issue.", next: [S11]}
+      - {id: S06, name: Set the action to Create a Problem Report, type: userTask, lane: INVENTORY_USER, page: 20, notes: "Only available when ORA_ENQ_INSP_CREATE_PR is set to Yes; replaces the option to create a quality issue.", next: [S11]}
+      - {id: S07, name: Set the action to Display Message, type: userTask, lane: INVENTORY_USER, page: 20, notes: "On entering or evaluating the result value, a message appears on the Inspection Results page.", next: [S11]}
+      - {id: S08, name: Set the action to Raise an Event, type: userTask, lane: INVENTORY_USER, page: 20, notes: "On saving the inspection, a business event triggers which can be used to call a service or API.", next: [S11]}
+      - {id: S09, name: Set the action to Send a Notification, type: userTask, lane: INVENTORY_USER, page: 20, notes: "On saving the inspection, the specified recipient receives an email notification.", next: [S11]}
+      - {id: S10, name: Set the action to Create a Maintenance Work Order, type: userTask, lane: INVENTORY_USER, page: 20, notes: "Only displayed for Asset inspection plan type; on saving the inspection, the application automatically creates a maintenance work order.", next: [S11]}
+      - {id: S11, name: Complete rule configuration and save, type: userTask, lane: INVENTORY_USER, page: 20, notes: "Select the characteristic for the IF condition on Attributes; select one or more actions on Actions. Save and close the action rule, then save the inspection plan.", next: [E01]}
+      - {id: E01, name: Action rule configured, type: endEvent, lane: INVENTORY_USER, page: 20}
+- id: QMG-QUI
+  name: Quality Inspections
+  chapter: 5
+  page: 21
+  processes:
+  - id: QMG-QUI-01
+    name: Overview of Ad Hoc and Inline Inspections
+    page: 21
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-02
+    name: Ad hoc Inspection Flow
+    page: 22
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide defines ad hoc inspection as a two-step procedure (create plan, perform inspection) applicable to Asset, Inventory, Work in Process, and Resource; the section ends before any further steps are described."
+    steps:
+      - {id: S00, name: "Start: Ad hoc Inspection Flow", type: startEvent, lane: INVENTORY_USER, page: 22, next: [S01]}
+      - {id: S01, name: Create an inspection plan, type: userTask, lane: INVENTORY_USER, page: 22, next: [S02]}
+      - {id: S02, name: Inspect the item, type: userTask, lane: INVENTORY_USER, page: 22, next: [E01]}
+      - {id: E01, name: Inspection complete, type: endEvent, lane: INVENTORY_USER, page: 22}
+  - id: QMG-QUI-03
+    name: In-line Inspection Flow of Receiving Inspection
+    page: 22
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "Retyped from process to reference 2026-10-15: Reference table of the in-line inspection flow for receiving inspection; no process steps in the text. Left without an L4 flow."
+  - id: QMG-QUI-04
+    name: In-line Inspection Flow of Work in Process
+    page: 23
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "Retyped from process to reference 2026-10-15: Reference table of the in-line inspection flow for work in process; no process steps in the text. Left without an L4 flow."
+  - id: QMG-QUI-05
+    name: Ad Hoc Inspections
+    page: 24
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific landing page to use (Maintenance, Quality Management, or Work Execution) and only details a scenario where an inspection plan is available; the 'no matching plan' path described in the overview is omitted from this flow."
+    steps:
+      - {id: S00, name: "Start: Ad Hoc Inspections", type: startEvent, lane: INVENTORY_USER, page: 25, next: [S01]}
+      - {id: S01, name: Open Inspections page, type: userTask, lane: INVENTORY_USER, page: 25, next: [S02]}
+      - {id: S02, name: Enter inspection details, type: userTask, lane: INVENTORY_USER, page: 25, notes: "Fields: organization, type, item, subinventory, locator, and quantity.", next: [S03]}
+      - {id: S03, name: Select inspection plan, type: userTask, lane: INVENTORY_USER, page: 25, notes: "Plans with matching values appear in the drop-down; selection is not mandatory.", next: [S04]}
+      - {id: S04, name: Enter inspection results for each unit, type: userTask, lane: INVENTORY_USER, page: 26, next: [S05]}
+      - {id: S05, name: System updates disposition status and accepts/reject samples, type: serviceTask, lane: SYS_FIN, page: 26, app_service: Inspection Disposition Processing, notes: "Status changes from Pending to Complete; results within limits are automatically accepted, others rejected.", next: [E01]}
+      - {id: E01, name: Disposition complete, type: endEvent, lane: SYS_FIN, page: 26}
+  - id: QMG-QUI-06
+    name: How can I inspect Lot control items?
+    page: 26
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-07
+    name: Inline Inspections
+    page: 26
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not specify which user role performs these actions; a generic 'INVENTORY_USER' is used for all human steps."
+    steps:
+      - {id: S01, name: Start inspection process, type: startEvent, lane: INVENTORY_USER, page: 26, next: [S02, S03, S04, S05]}
+      - {id: S02, name: Enter inspection result for each characteristic per unit, type: userTask, lane: INVENTORY_USER, page: 26, next: [S06]}
+      - {id: S03, name: "Enter lot number for ad hoc inspection (WIP/Inventory)", type: userTask, lane: INVENTORY_USER, page: 27, notes: "Mandatory for inventory; optional for WIP. For WIP with multiple operations, enter only in the last operation.", next: [E01]}
+      - {id: S04, name: "Perform sampling inspection (Receiving)", type: userTask, lane: INVENTORY_USER, page: 29, notes: "Uses a matching approved plan with sampling set. If one sample fails, the entire lot is rejected; if all pass, the whole lot is accepted.", next: [E02]}
+      - {id: S05, name: Remove lines without a matching plan from inspection list, type: userTask, lane: INVENTORY_USER, page: 30, notes: "Removed lines status becomes pending; allows proceeding with other lines.", next: [E03]}
+      - {id: S06, name: System updates disposition status to Complete and applies auto-accept/reject, type: serviceTask, lane: SYS_FIN, page: 26, app_service: Quality Management Disposition Processing, next: [E04]}
+      - {id: E01, name: Ad hoc inspection setup complete, type: endEvent, lane: INVENTORY_USER, page: 27}
+      - {id: E02, name: Sampling inspection completed, type: endEvent, lane: INVENTORY_USER, page: 29}
+      - {id: E03, name: Lines removed from inspection list, type: endEvent, lane: INVENTORY_USER, page: 30}
+      - {id: E04, name: Disposition submitted for approval, type: endEvent, lane: INVENTORY_USER, page: 26}
+  - id: QMG-QUI-08
+    name: What happens if I remove lines from an inspection?
+    page: 30
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-09
+    name: How can I inspect a line that is already rejected in an inspection?
+    page: 30
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-10
+    name: How can I inspect serial controlled items?
+    page: 30
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-11
+    name: How is the inspection number for an inspection generated?
+    page: 31
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-12
+    name: Can I implement Oracle Quality Management Cloud as a standalone solution??
+    page: 31
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-13
+    name: When do receipts go through Quality Management for quality inspections?
+    page: 31
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QUI-14
+    name: Electronic Signatures and Electronic Records for Quality Dispositions
+    page: 32
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The process is divided into two main phases: configuration by an administrator (enabling inline signatures and setting up BPM rules) followed by the operational flow for submitting, approving, and viewing inspection disposition e-records."
+    steps:
+      - {id: S00, name: "Start: Electronic Signatures and Electronic Records for Quality Dispositions", type: startEvent, lane: IT_APP_ADMIN, page: 32, next: [S01]}
+      - {id: S01, name: Enable Inline Electronic Signature, type: userTask, lane: IT_APP_ADMIN, page: 32, notes: "Navigate to Setup and Maintenance > Manufacturing Supply Chain and Materials Management Offering > Facilities functional area > Configure Electronic Signature Preferences. Enable for all or specific inventory organizations.", next: [S02]}
+      - {id: S02, name: Configure BPM rules for approvers, type: userTask, lane: IT_APP_ADMIN, page: 32, notes: "Navigate to Setup and Maintenance > Manufacturing Supply Chain and Materials Management Offering > Manage Task Configurations for Supply Chain Management. Configure the task: QAResultsERESHumanTask.", next: [S03]}
+      - {id: S03, name: Submit inspection disposition for approval, type: userTask, lane: INVENTORY_USER, page: 33, notes: "After enabling inline signature, enter all results and submit. An electronic record is generated and the E-Signature page opens.", next: [S04]}
+      - {id: S04, name: Notify approvers of pending signature, type: serviceTask, lane: SYS_BPM, page: 33, app_service: Approval Notification Service, notes: Notifications are sent to all approvers via bell notifications., next: [S05]}
+      - {id: S05, name: Review and approve/reject e-record, type: userTask, lane: CHANNEL_APPROVER, page: 33, notes: "Approvers view the notification, read the e-record, enter comments, and approve or reject. If initiator is also an approver, their signature is captured in the inline page.", next: [S06]}
+      - {id: S06, name: Track approval status on E-Signature page, type: userTask, lane: INVENTORY_USER, page: 33, notes: Transaction data remains pending until all approvals are complete. Refresh the E-Signature page to view latest status., next: [S07]}
+      - {id: S07, name: View existing e-records, type: userTask, lane: INVENTORY_USER, page: 33, notes: Records can be searched and viewed from the Electronic Records work area., next: [E01]}
+      - {id: E01, name: Inspection disposition e-record processed, type: endEvent, lane: INVENTORY_USER, page: 33}
+- id: QMG-QIQ
+  name: Quality Issues and Quality Actions
+  chapter: 6
+  page: 35
+  processes:
+  - id: QMG-QIQ-01
+    name: Overview of Quality Issues and Actions
+    page: 35
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+  - id: QMG-QIQ-02
+    name: Search Options
+    page: 36
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes a configuration option (Use Extensible Flexfields on Changes) that enables two alternative search paths; these are modeled as branches from the 'Which feature is enabled?' gateway. The standard filter list and the administrator's ability to extend pages via Application Composer are included in the notes for S04."
+    steps:
+      - {id: S01, name: Start search options configuration, type: startEvent, lane: IT_APP_ADMIN, page: 36, next: [S02]}
+      - {id: S02, name: "Which feature is enabled?", type: exclusiveGateway, lane: IT_APP_ADMIN, page: 36, next: [{to: S03, label: Use Extensible Flexfields on Changes}, {to: S04, label: Standard}]}
+      - {id: S03, name: Enable extended search pages, type: userTask, lane: IT_APP_ADMIN, page: 36, notes: Enables searching for problem reports and corrective actions via the Manage Problem Reports and Manage Corrective Actions pages., next: [E01]}
+      - {id: S04, name: Configure standard search attributes, type: userTask, lane: IT_APP_ADMIN, page: 36, notes: "Attributes include Saved Search, Number, Organization, Type, Assigned To, Severity, Name, Status Type. Administrators can also modify standard attributes or create additional ones via Application Composer.", next: [E02]}
+      - {id: E01, name: Extended search enabled, type: endEvent, lane: IT_APP_ADMIN, page: 36}
+      - {id: E02, name: Standard search configured, type: endEvent, lane: IT_APP_ADMIN, page: 36}
+  - id: QMG-QIQ-03
+    name: Reports and Analytics
+    page: 36
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes three distinct activities: using Reports and Analytics, searching with filters, and managing Problem Reports/Corrective Actions via the specialized pages when the extensibility feature is enabled."
+    steps:
+      - {id: S00, name: "Start: Reports and Analytics", type: startEvent, lane: PUBLIC_USER, page: 36, next: [S01]}
+      - {id: S01, name: Use Reports and Analytics in the panel drawer, type: userTask, lane: PUBLIC_USER, page: 36, next: [S02]}
+      - {id: S02, name: "Which search method to use?", type: exclusiveGateway, lane: PUBLIC_USER, page: 36, next: [{to: S03, label: Standard Search with Filters}, {to: S04, label: "Manage Problem Reports and Corrective Actions (Extensible)"}]}
+      - {id: S03, name: Apply filters on the Search page, type: userTask, lane: PUBLIC_USER, page: 36, notes: "Click Show Filters and use attributes: Saved Search, Number, Organization, Type, Assigned To, Severity, Name, Status Type. Click Save to save selections.", next: [E01]}
+      - {id: S04, name: Use specialized management pages for Problem Reports and Corrective Actions, type: userTask, lane: PUBLIC_USER, page: 36, notes: "Only applicable if the feature 'Use Extensible Flexfields on Changes' is enabled; use Manage Problem Reports or Manage Corrective Actions pages.", next: [E02]}
+      - {id: E01, name: Search completed, type: endEvent, lane: PUBLIC_USER, page: 36}
+      - {id: E02, name: Specialized management completed, type: endEvent, lane: PUBLIC_USER, page: 36}
+  - id: QMG-QIQ-04
+    name: Edit Quality Issues and Actions
+    page: 37
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes multiple independent actions (view/edit tabs and Save As) with no stated order; they are modeled as parallel branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Open an issue or action, type: startEvent, lane: PUBLIC_USER, page: 37, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: PUBLIC_USER, page: 37, next: [{to: S03, label: View or edit details}, {to: S04, label: Save As}]}
+      - {id: S03, name: Navigate to a tab and update fields, type: userTask, lane: PUBLIC_USER, page: 37, notes: "Tabs include General Information (with contextual info panels for customers/suppliers), Affected Objects, Related Objects, Attachments, Comments, Workflow, Similar Issues, Security, and History.", next: [E01]}
+      - {id: S04, name: Use Save As to create a new object, type: userTask, lane: PUBLIC_USER, page: 38, notes: "Copies attachments and affected objects; adds the old object as related; select both object type and workflow during process.", next: [E02]}
+      - {id: E01, name: Details updated or viewed, type: endEvent, lane: PUBLIC_USER, page: 37}
+      - {id: E02, name: New object created in Draft status, type: endEvent, lane: PUBLIC_USER, page: 38}
+  - id: QMG-QIQ-05
+    name: Infolets for Issues and Actions
+    page: 38
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "Retyped from process to reference 2026-10-15: Reference table of the infolets for issues and actions; no process steps in the text. Left without an L4 flow."
+  - id: QMG-QIQ-06
+    name: Use Save As
+    page: 38
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide states that a newly created issue or action is always in Draft status and the Description field in the Save As dialog is read-only with rich text format; production exceptions cannot be saved via this process."
+    steps:
+      - {id: S00, name: "Start: Use Save As", type: startEvent, lane: EMPLOYEE, page: 38, next: [S01]}
+      - {id: S01, name: Open an existing quality issue or action, type: userTask, lane: EMPLOYEE, page: 38, next: [S02]}
+      - {id: S02, name: "Select Actions > Save As", type: userTask, lane: EMPLOYEE, page: 38, next: [S03]}
+      - {id: S03, name: Select object type and workflow, type: userTask, lane: EMPLOYEE, page: 38, next: [S04]}
+      - {id: S04, name: System copies attributes and related objects, type: serviceTask, lane: SYS_FIN, page: 38, app_service: Quality Object Cloning, next: [E01]}
+      - {id: E01, name: New quality object created in Draft status, type: endEvent, lane: SYS_FIN, page: 38}
+  - id: QMG-QIQ-07
+    name: View Quality Issues and Quality Actions Graphically
+    page: 39
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes a read-only visualization tool rather than a configuration or creation process; therefore, the flow models the user's navigation and interaction with the Graphical Navigator as described on page 39."
+    steps:
+      - {id: S00, name: "Start: View Quality Issues and Quality Actions Graphically", type: startEvent, lane: INVENTORY_USER, page: 39, next: [S01]}
+      - {id: S01, name: Open a quality issue or action, type: userTask, lane: INVENTORY_USER, page: 39, next: [S02]}
+      - {id: S02, name: Launch the Graphical Navigator, type: userTask, lane: INVENTORY_USER, page: 39, next: [S03]}
+      - {id: S03, name: Review the dependency map and graph, type: userTask, lane: INVENTORY_USER, page: 39, notes: "The thick lines show affected objects; dotted lines show related objects. Hover over cards for component names or attribute tooltips.", next: [S04]}
+      - {id: S04, name: Click a card to view details or open the Edit page, type: userTask, lane: INVENTORY_USER, page: 39, next: [E01]}
+      - {id: E01, name: View complete via Graphical Navigator, type: endEvent, lane: INVENTORY_USER, page: 39}
+  - id: QMG-QIQ-08
+    name: View Audit Trail
+    page: 39
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific menu path to follow; it only mentions the report is accessible through the side panel."
+    steps:
+      - {id: S00, name: "Start: View Audit Trail", type: startEvent, lane: INVENTORY_USER, page: 39, next: [S01]}
+      - {id: S01, name: Open audit report from side panel, type: userTask, lane: INVENTORY_USER, page: 39, notes: The report is accessible through the side panel and displays all changes to attributes or attachments of a quality issue., next: [S02]}
+      - {id: S02, name: View audit report, type: userTask, lane: INVENTORY_USER, page: 39, notes: The user must have the FND_VIEW_AUDIT_HISTORY_PRIV privilege to view data in the audit report., next: [E01]}
+      - {id: E01, name: Audit trail viewed, type: endEvent, lane: INVENTORY_USER, page: 39}
+  - id: QMG-QIQ-09
+    name: How You Work with Quality Issues and Inspection Results
+    page: 39
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section contains three distinct functional areas: viewing relationships via Graphical Navigator, reviewing audit trails (requiring FND_VIEW_AUDIT_HISTORY_PRIV), and the automated creation of quality issues from inspection failures. The latter is modeled as a choice between logging from manufacturing or receiving."
+    steps:
+      - {id: S00, name: "Start: How You Work with Quality Issues and Inspection Results", type: startEvent, lane: INVENTORY_USER, page: 39, next: [S01]}
+      - {id: S01, name: View related objects in Graphical Navigator, type: userTask, lane: INVENTORY_USER, page: 39, next: [S02]}
+      - {id: S02, name: View audit report for change history, type: userTask, lane: INVENTORY_USER, page: 39, notes: "Requires FND_VIEW_AUDIT_HISTORY_PRIV privilege; tracks additions, updates, and removals of attributes/attachments.", next: [S03]}
+      - {id: S03, name: "Which scenario for logging a quality issue?", type: exclusiveGateway, lane: INVENTORY_USER, page: 40, next: [{to: S04, label: "From manufacturing (production exception)"}, {to: S05, label: "From receiving (defective material)"}]}
+      - {id: S04, name: Log production exception from manufacturing, type: userTask, lane: INVENTORY_USER, page: 40, notes: "Automatically logs a nonconformance quality issue; may include resource instance for better reporting.", next: [S06]}
+      - {id: S05, name: Log defective material in receiving, type: userTask, lane: INVENTORY_USER, page: 40, notes: Logs a nonconformance quality issue for defective material or out-of-spec inspection result., next: [S06]}
+      - {id: S06, name: System automatically creates and links affected objects, type: serviceTask, lane: SYS_FIN, page: 40, app_service: Quality Issue Creation, notes: "Impacted objects (work order operations, receiving inspections) are added as affected objects; lot/serial numbers populated from inspection data.", next: [E01]}
+      - {id: E01, name: Quality issue created and linked, type: endEvent, lane: SYS_FIN, page: 40}
+  - id: QMG-QIQ-10
+    name: How You Work with Quality Issues, Quality Actions, and Change Orders
+    page: 40
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes three distinct paths for handling quality issues: logging from manufacturing/inspection, creating a quality action from an existing issue (with special rules for production exceptions), and linking change orders. The import configuration is excluded as it belongs to the next process."
+    steps:
+      - {id: S01, name: Identify how to log or create the quality issue, type: startEvent, lane: SCM_OPS, page: 40, next: [{to: S02, label: Log from manufacturing/inspection}, {to: S03, label: Create quality action from issue}, {to: S04, label: Link via change order}]}
+      - {id: S02, name: Log nonconformance or out-of-spec result, type: userTask, lane: SCM_OPS, page: 40, notes: "System automatically adds impacted objects (work order operations, receiving inspections) and populates lot/serial numbers from inspection data.", next: [E01]}
+      - {id: S03, name: Create and relate a new quality action, type: userTask, lane: SCM_OPS, page: 40, notes: "Copies affected objects, attachments, and attributes. For production exception types, the 'Add Rule' button is hidden; dependency rules cannot be added.", next: [E02]}
+      - {id: S04, name: Define relationship between action and issue via change order, type: userTask, lane: SCM_OPS, page: 41, notes: "Allows joint management by quality and research teams; can also create relationship rules from change orders for related actions.", next: [E03]}
+      - {id: E01, name: Issue logged and objects linked, type: endEvent, lane: SYS_FIN, page: 40}
+      - {id: E02, name: Quality action created from issue, type: endEvent, lane: SYS_FIN, page: 40}
+      - {id: E03, name: ": Issue linked via change order", type: endEvent, lane: SYS_FIN, page: 41}
+  - id: QMG-QIQ-11
+    name: Import Data Using Oracle Visual Builder Excel Add-in
+    page: 41
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide lists two distinct configuration paths: one for Quality Issues and one for Quality Actions, each with its own REST URL and required fields (e.g., Severity vs Priority). The import procedure is a multi-step Excel add-in workflow that requires prior setup of the issue type's Number Generation Method to User-defined."
+    steps:
+      - {id: S00, name: "Start: Import Data Using Oracle Visual Builder Excel Add-in", type: startEvent, lane: FIN_APP_ADMIN, page: 41, next: [S01]}
+      - {id: S01, name: Set up quality issue type for REST imports, type: userTask, lane: FIN_APP_ADMIN, page: 41, notes: "Navigate to Setup and Maintenance > Product Management > Quality Issue and Action Management > Manage Quality Issue Type. Set Number Generation Method to User-defined.", next: [S02]}
+      - {id: S02, name: Choose which object type to configure for import, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 41, next: [{to: S03, label: Quality Issues}, {to: S04, label: Quality Actions}]}
+      - {id: S03, name: Configure Quality Issue fields in Excel Designer, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "Open Designer and select qualityIssues. Set Number, Name, Organization Code, Quality Type Code, and Severity as Required to Create / Omit from payload if empty.", next: [S05]}
+      - {id: S04, name: Configure Quality Action fields in Excel Designer, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "Open Designer and select qualityActions. Set Number, Name, Organization Code, Quality Type Code, and Severity as Required to Create / Omit from payload if empty.", next: [S05]}
+      - {id: S05, name: Configure optional fields in Excel Designer, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "For Organization, Type, Source, and Workflow Status: if marked as required, deselect Required to Create / Omit from payload if empty.", next: [S06]}
+      - {id: S06, name: Redraw Layout and verify required fields, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: Click Redraw Layout. Required fields must appear with an asterisk., next: [S07]}
+      - {id: S07, name: Upload data via Excel add-in, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: Add data to the spreadsheet and click Upload Changes., next: [S08]}
+      - {id: S08, name: Validate import in Oracle cloud, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: Log in to the cloud instance and search for the imported issues., next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: FIN_APP_ADMIN, page: 42}
+  - id: QMG-QIQ-12
+    name: Workflows for Quality Issues and Actions
+    page: 42
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section contains three independent procedures (import via Excel, approve/reject a quality object, terminate/restart stuck workflow); per rule for unordered tasks, they are modeled as parallel branches from one startEvent."
+    steps:
+      - {id: S01, name: Select procedure, type: startEvent, lane: B2B_ADMIN, page: 42, next: [S02, S13, S18]}
+      - {id: S02, name: Configure import layout in Designer, type: userTask, lane: B2B_ADMIN, page: 42, notes: "Select qualityIssues business object; choose Table Layout option.", next: [S03]}
+      - {id: S03, name: Set required fields for import, type: userTask, lane: B2B_ADMIN, page: 42, notes: "Mark Number, Name, Organization Code, Quality Type Code, and Severity as Required to Create; set others as optional.", next: [S04]}
+      - {id: S04, name: Upload data from spreadsheet, type: userTask, lane: B2B_ADMIN, page: 42, next: [E01]}
+      - {id: S13, name: Select approval procedure, type: userTask, lane: CHANNEL_APPROVER, page: 46, next: [S14]}
+      - {id: S14, name: Select action from notification, type: userTask, lane: CHANNEL_APPROVER, page: 46, next: [S15]}
+      - {id: S15, name: Enter comments and submit decision, type: userTask, lane: CHANNEL_APPROVER, page: 46, notes: Comments may be required or optional per admin setting., next: [S16]}
+      - {id: S16, name: Select decision path, type: exclusiveGateway, lane: CHANNEL_APPROVER, page: 46, next: [{to: S17, label: Request more information}, {to: E02, label: Approve or Reject}]}
+      - {id: S17, name: Request more information via Actions menu, type: userTask, lane: CHANNEL_APPROVER, page: 46, notes: Select Request Information from the Actions menu on the notification., next: [E02]}
+      - {id: S18, name: Select recovery procedure, type: userTask, lane: B2B_ADMIN, page: 47, next: [S19]}
+      - {id: S19, name: Terminate workflow via Actions menu, type: userTask, lane: B2B_ADMIN, page: 47, notes: "Required comment when terminating; only available to Assignee or Submitter with Manage Issue/Action privilege.", next: [S20]}
+      - {id: S20, name: Restart workflow from current status, type: userTask, lane: B2B_ADMIN, page: 47, next: [E03]}
+      - {id: E01, name: Import complete, type: endEvent, lane: B2B_ADMIN, page: 42}
+      - {id: E02, name: Decision submitted, type: endEvent, lane: CHANNEL_APPROVER, page: 46}
+      - {id: E03, name: Workflow restarted, type: endEvent, lane: B2B_ADMIN, page: 47}
+  - id: QMG-QIQ-13
+    name: Create and Manage Quality Issues and Actions
+    page: 49
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide describes several independent tasks (Create Quality Issue, Create Quality Action from an issue, Create Change Order from an action, Add Attachments) without a stated order; therefore they are modeled as branches of a 'Which task?' gateway. The section on Relationship Rules is omitted per the instruction to stop at page 54."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: EMPLOYEE, page: 49, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: EMPLOYEE, page: 49, next: [{to: S03, label: Create Quality Issue}, {to: S06, label: Create Quality Action from issue}, {to: S10, label: Create Change Order from action}, {to: S20, label: Add Attachments}]}
+      - {id: S03, name: "Navigate to Quality Management and select Create > Quality Issue", type: userTask, lane: EMPLOYEE, page: 49, next: [S04]}
+      - {id: S04, name: "Enter Type, Name, Description, Organization, Severity, Source and Workflow", type: userTask, lane: EMPLOYEE, page: 52, next: [S05]}
+      - {id: S05, name: Add affected objects in the Affected Objects tab, type: userTask, lane: EMPLOYEE, page: 52, next: [E01]}
+      - {id: S06, name: Navigate to Quality Management and open an existing issue, type: userTask, lane: EMPLOYEE, page: 59, next: [S07]}
+      - {id: S07, name: "Select Create Quality Action from the Actions list and enter Type, Name, Description, Workflow", type: userTask, lane: EMPLOYEE, page: 59, next: [S08]}
+      - {id: S08, name: Verify automatically copied affected objects and attachments in the Affected Objects tab, type: userTask, lane: EMPLOYEE, page: 59, next: [S09]}
+      - {id: S09, name: Create a relationship rule in the Related Objects tab to link issue and action, type: userTask, lane: EMPLOYEE, page: 59, next: [E02]}
+      - {id: S10, name: Navigate to Quality Management and open a quality action, type: userTask, lane: EMPLOYEE, page: 59, next: [S11]}
+      - {id: S11, name: "Select Create Change Order from Actions and enter type, number, name, description", type: userTask, lane: EMPLOYEE, page: 59, next: [S12]}
+      - {id: S12, name: Add the item to be changed in the Affected Objects tab of the change order, type: userTask, lane: EMPLOYEE, page: 59, next: [E03]}
+      - {id: S20, name: Navigate to Quality Management and open the issue or action, type: userTask, lane: EMPLOYEE, page: 61, next: [S21]}
+      - {id: S21, name: "Select Attachments > Add Attachment and choose the attachment type and category", type: userTask, lane: EMPLOYEE, page: 61, next: [E04]}
+      - {id: E01, name: "End: Quality Issue created and routed", type: endEvent, lane: EMPLOYEE, page: 52}
+      - {id: E02, name: "End: Quality Action linked to issue", type: endEvent, lane: EMPLOYEE, page: 59}
+      - {id: E03, name: "End: Change Order created from action", type: endEvent, lane: EMPLOYEE, page: 59}
+      - {id: E04, name: "End: Attachment added", type: endEvent, lane: EMPLOYEE, page: 61}
+  - id: QMG-QIQ-14
+    name: FAQs on Quality Issues and Actions
+    page: 54
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+- id: QMG-QIS
+  name: Set Up Quality Issues and Quality Actions
+  chapter: 7
+  page: 57
+  processes:
+  - id: QMG-QIS-01
+    name: Secure Access to Quality Issues and Actions
+    page: 57
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide describes a multi-layered security model (functional and data) rather than one linear procedure; therefore, the process is modeled as three independent configuration paths: functional privilege assignment to roles, table/object grant setup for data access, and organization-specific policy entry. The section on 'Create Quality Issue Type' is excluded per instructions."
+    steps:
+      - {id: S01, name: Start security configuration, type: startEvent, lane: IT_APP_ADMIN, page: 57, next: [S02]}
+      - {id: S02, name: "Which security layer to configure?", type: exclusiveGateway, lane: IT_APP_ADMIN, page: 57, next: [{to: S03, label: Functional}, {to: S04, label: "Data (Tables/Objects)"}, {to: S05, label: Inventory Org Policy}]}
+      - {id: S03, name: Assign functional privileges to roles, type: userTask, lane: IT_APP_ADMIN, page: 57, notes: "Privileges: ENQ_MANAGE_QUALITY_ACTION_PRIV, ENQ_REVIEW_QUALITY_ACTION_PRIV, ENQ_MANAGE_QUALITY_ISSUE_PRIV, ENQ_REVIEW_QUALITY_ISSUE_PRIV. Assign to roles only.", next: [E01]}
+      - {id: S04, name: Define data security grants on tables and objects, type: userTask, lane: IT_APP_ADMIN, page: 58, notes: "Grant overall or per-action (Read/Update) on issue/action tables. Requires additional grant on FND_OBJECTS for Security tab access.", next: [E02]}
+      - {id: S05, name: Enter Grant on Inventory Organization policy, type: userTask, lane: IT_APP_ADMIN, page: 59, notes: "For user-defined roles: Policy Name: Grant on Inventory Organization; Database Resource: Inventory Organization; Dataset: Select by Instance Set; Condition: Access the inventory organization parameter for table INV_ORG_PARAMETERS.", next: [E03]}
+      - {id: E01, name: Functional security configured, type: endEvent, lane: IT_APP_ADMIN, page: 57}
+      - {id: E02, name: Data grants on tables/objects configured, type: endEvent, lane: IT_APP_ADMIN, page: 58}
+      - {id: E03, name: Inventory organization policy entered, type: endEvent, lane: IT_APP_ADMIN, page: 59}
+  - id: QMG-QIS-02
+    name: Configure Quality Object Types
+    page: 59
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide lists six fields (Name, Label, Source, Object Creation Allowed, Code, Description) that must be entered in the Create Quality Type dialog; each field's purpose is detailed on page 60."
+    steps:
+      - {id: S00, name: "Start: Configure Quality Object Types", type: startEvent, lane: IT_APP_ADMIN, page: 59, next: [S01]}
+      - {id: S01, name: Navigate to Setup and Maintenance, type: userTask, lane: IT_APP_ADMIN, page: 59, next: [S02]}
+      - {id: S02, name: Select Quality Issue or Action Management task, type: userTask, lane: IT_APP_ADMIN, page: 59, next: [S03]}
+      - {id: S03, name: Create a new subtype of the existing type, type: userTask, lane: IT_APP_ADMIN, page: 59, next: [S04]}
+      - {id: S04, name: Enter field values in the Create Quality Type dialog, type: userTask, lane: IT_APP_ADMIN, page: 60, notes: "Fields include Name, Label, Source, Object Creation Allowed (Yes/No), Code (internal unique identifier), and Description.", next: [S05]}
+      - {id: S05, name: Save and close the configuration, type: userTask, lane: IT_APP_ADMIN, page: 60, next: [E01]}
+      - {id: E01, name: Quality issue type configured successfully, type: endEvent, lane: IT_APP_ADMIN, page: 60}
+  - id: QMG-QIS-03
+    name: Configure Default Assignee for Quality Issues and Actions
+    page: 60
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section includes a list of fields (Name, Label, Source, Object Creation Allowed, Code, Description) that are set during the setup process; these details are consolidated into the configuration step."
+    steps:
+      - {id: S01, name: Start quality issue and action type setup, type: startEvent, lane: B2B_ADMIN, page: 60, next: [S02]}
+      - {id: S02, name: Configure the object type fields, type: userTask, lane: B2B_ADMIN, page: 60, notes: "Set Name (admin title), Label (user title), Source (default source), Object Creation Allowed (Yes/No for Create menu visibility), Code (internal unique identifier), and Description.", next: [S03]}
+      - {id: S03, name: Set the default assignee, type: userTask, lane: B2B_ADMIN, page: 60, notes: "Select a user in the Assigned To field; this user becomes the default assignee for new issues/actions created via Quality Management, Product Development (from item), from existing issues, or through REST APIs.", next: [S04]}
+      - {id: S04, name: Save and close the configuration, type: userTask, lane: B2B_ADMIN, page: 60, next: [E01]}
+      - {id: E01, name: Quality issue type successfully configured, type: endEvent, lane: B2B_ADMIN, page: 60}
+  - id: QMG-QIS-04
+    name: Configure Attachment Categories
+    page: 60
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section includes two distinct configuration tasks: setting up a quality issue type and assigning additional attachment categories to specific entities."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: B2B_ADMIN, page: 60, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: B2B_ADMIN, page: 60, next: [{to: S03, label: Configure a quality issue type}, {to: S04, label: Assign additional attachment categories}]}
+      - {id: S03, name: Set up the quality issue type, type: userTask, lane: B2B_ADMIN, page: 60, notes: "The administrator sets Name (admin view), Label (user view), Source (default source), Object Creation Allowed (Yes/No for Create menu visibility), Code (internal unique identifier), and Description.", next: [E01]}
+      - {id: S04, name: Add attachment categories to the entity, type: userTask, lane: B2B_ADMIN, page: 61, notes: "Navigate to Setup and Maintenance → Manage Attachment Entities; search for ENQ_ACTION (Quality Actions) or ENQ_ISSUE (Quality Issues); select the entity and add categories. By default only Miscellaneous is assigned.", next: [E02]}
+      - {id: E01, name: "End: Quality issue type configured", type: endEvent, lane: B2B_ADMIN, page: 60}
+      - {id: E02, name: "End: Attachment categories assigned", type: endEvent, lane: B2B_ADMIN, page: 61}
+  - id: QMG-QIS-05
+    name: Quality Management Objects You Can Audit
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section contains two distinct procedures: one for adding attachment categories and another for selecting which objects are enabled for auditing."
+    steps:
+      - {id: S00, name: "Start: Quality Management Objects You Can Audit", type: startEvent, lane: IT_APP_ADMIN, page: 61, next: [S01]}
+      - {id: S01, name: Navigate to Setup and Maintenance, type: userTask, lane: IT_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: Open Manage Attachment Entities, type: userTask, lane: IT_APP_ADMIN, page: 61, next: [S03]}
+      - {id: S03, name: Search for entity ENQ_ACTION or ENQ_ISSUE, type: userTask, lane: IT_APP_ADMIN, page: 61, next: [S04]}
+      - {id: S04, name: Select the entity and add attachment categories, type: userTask, lane: IT_APP_ADMIN, page: 61, notes: "By default only Miscellaneous is assigned; adding more makes them available when creating attachments.", next: [S05]}
+      - {id: S05, name: Choose which objects to enable for auditing, type: exclusiveGateway, lane: IT_APP_ADMIN, page: 61, next: [{to: S06, label: Quality Issue}, {to: S07, label: Quality Action}]}
+      - {id: S06, name: Enable Quality Issue audit attributes, type: userTask, lane: IT_APP_ADMIN, page: 61, notes: "Includes: Quality Issue, Quality Issue Attachment, Quality Issue Affected Object, Destination Quality Issue, Source Quality Issue", next: [E01]}
+      - {id: S07, name: Enable Quality Action audit attributes, type: userTask, lane: IT_APP_ADMIN, page: 61, notes: "Includes: Quality Action, Quality Action Attachment, Quality Action Affected Object, Destination Quality Action, Source Quality Action", next: [E02]}
+      - {id: E01, name: Quality Issue audit attributes enabled, type: endEvent, lane: IT_APP_ADMIN, page: 61}
+      - {id: E02, name: Quality Action audit attributes enabled, type: endEvent, lane: IT_APP_ADMIN, page: 61}
+  - id: QMG-QIS-06
+    name: Configure User Display Format
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section contains three distinct configuration tasks: adding attachment categories, enabling audit attributes, and setting the user name display format via a profile option."
+    steps:
+      - {id: S00, name: "Start: Configure User Display Format", type: startEvent, lane: IT_APP_ADMIN, page: 61, next: [S01]}
+      - {id: S01, name: Navigate to Setup and Maintenance, type: userTask, lane: IT_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: Open Manage Attachment Entities, type: userTask, lane: IT_APP_ADMIN, page: 61, next: [S03]}
+      - {id: S03, name: Search for ENQ_ACTION or ENQ_ISSUE, type: userTask, lane: IT_APP_ADMIN, page: 61, next: [S04]}
+      - {id: S04, name: Add additional attachment categories, type: userTask, lane: IT_APP_ADMIN, page: 61, notes: "By default only Miscellaneous is assigned; adding others makes them available when creating attachments.", next: [S05]}
+      - {id: S05, name: Enable audit attributes for Quality Issue and Action, type: userTask, lane: IT_APP_ADMIN, page: 61, notes: "Includes: Quality Issue (Issue, Attachment, Affected Object, Destination, Source) and Quality Action (Action, Attachment, Affected Object, Destination, Source).", next: [S06]}
+      - {id: S06, name: Open Manage Administrator Profile Values, type: userTask, lane: IT_APP_ADMIN, page: 61, next: [S07]}
+      - {id: S07, name: Set ORA_EGP_NAME_DISPLAY_MODE, type: userTask, lane: IT_APP_ADMIN, page: 62, notes: "Options: User Name (default), Email, or Name (derived from Manage Person Name Formats). Default applies except on Attachments tab which always uses User Name.", next: [E01]}
+      - {id: E01, name: User display format configured, type: endEvent, lane: IT_APP_ADMIN, page: 62}
+  - id: QMG-QIS-07
+    name: Configure Number Generation
+    page: 62
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide recommends always using 'Sequence-generated' for Manufacturing and Inspections to avoid API failures; other options are only for legacy data import."
+    steps:
+      - {id: S00, name: "Start: Configure Number Generation", type: startEvent, lane: APP_IMPL, page: 63, next: [S01]}
+      - {id: S01, name: Navigate to Setup and Maintenance, type: userTask, lane: APP_IMPL, page: 63, next: [S02]}
+      - {id: S02, name: Select Manage Quality Issue Types, type: userTask, lane: APP_IMPL, page: 63, next: [S03]}
+      - {id: S03, name: Create a new quality issue type, type: userTask, lane: APP_IMPL, page: 63, notes: "Enter Name, Label, Source, Object Creation Allowed (Yes/No), Code, and Description in the Create Quality Type dialog.", next: [S04]}
+      - {id: S04, name: Open Edit Quality Action Type page, type: userTask, lane: APP_IMPL, page: 63, next: [S05]}
+      - {id: S05, name: Select a number generation method, type: exclusiveGateway, lane: APP_IMPL, page: 63, next: [{to: S06, label: Inherited from Parent}, {to: S07, label: User-defined}, {to: S08, label: Sequence-generated}]}
+      - {id: S06, name: Save and close with inherited method, type: userTask, lane: APP_IMPL, page: 63, notes: Inherits the method from the parent object., next: [E01]}
+      - {id: S07, name: Save and close with user-defined method, type: userTask, lane: APP_IMPL, page: 63, notes: Allows the user to manually type the number at creation time., next: [E01]}
+      - {id: S08, name: Configure sequence-generated parameters, type: userTask, lane: APP_IMPL, page: 63, notes: "Enter Prefix, Suffix, Starting Number, Increment, and Maximum Number of Attempts. Changing these resets the numbering sequence.", next: [E01]}
+      - {id: E01, name: Number generation method configured, type: endEvent, lane: APP_IMPL, page: 64}
+  - id: QMG-QIS-08
+    name: Configure Quality Event Lookups
+    page: 64
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide warns that Manufacturing and Inspections use internal APIs; setting their types to User-defined or Inherited can cause failures, so Oracle recommends always using Sequence-generated for those specific settings. System-level lookups do not allow adding/deleting codes but permit editing Meaning and Description."
+    steps:
+      - {id: S00, name: "Start: Configure Quality Event Lookups", type: startEvent, lane: IT_APP_ADMIN, page: 64, next: [S01]}
+      - {id: S01, name: Navigate to Manage Quality Issue and Action Lookups, type: userTask, lane: IT_APP_ADMIN, page: 64, next: [S02]}
+      - {id: S02, name: "Which lookup type to configure?", type: exclusiveGateway, lane: IT_APP_ADMIN, page: 64, next: [{to: S03, label: ORA_ENQ_DISPOSITION}, {to: S04, label: ORA_ENQ_SEVERITY}, {to: S05, label: ORA_ENQ_PRIORITY}, {to: S06, label: ORA_ENQ_AFFECTED_OBJECT_STATUS}, {to: S07, label: ORA_ENQ_IMPACT_TYPE}, {to: S08, label: ORA_ENQ_LIKE_OF_RECURRENCE}, {to: S09, label: ORA_ENQ_OBJECT_STATUS}, {to: S10, label: ORA_ENQ_OBJECT_TYPE}, {to: S11, label: ORA_ENQ_SOURCE}, {to: S12, label: ORA_ENQ_SUPPORTED_ENTITIES}, {to: S13, label: ORA_ENQ_YES_NO}]}
+      - {id: S03, name: Configure ORA_ENQ_DISPOSITION, type: userTask, lane: IT_APP_ADMIN, page: 64, notes: "User level. Meaning: The various designations or classifications that are available for you to assign to a quality issue to resolve the issue.", next: [E01]}
+      - {id: S04, name: Configure ORA_ENQ_SEVERITY, type: userTask, lane: IT_APP_ADMIN, page: 64, notes: "User level. Meaning: The level or degree of the quality issue for you to prioritize when and how to resolve the issue.", next: [E01]}
+      - {id: S05, name: Configure ORA_ENQ_PRIORITY, type: userTask, lane: IT_APP_ADMIN, page: 64, notes: "System level. Meaning: The rank of the quality action to decide when and how to resolve an issue.", next: [E01]}
+      - {id: S06, name: Configure ORA_ENQ_AFFECTED_OBJECT_STATUS, type: userTask, lane: IT_APP_ADMIN, page: 64, notes: "System level. Meaning: The possible stages to set for an affected object.", next: [E01]}
+      - {id: S07, name: Configure ORA_ENQ_IMPACT_TYPE, type: userTask, lane: IT_APP_ADMIN, page: 64, notes: "System level. Meaning: The level of involvement that the quality issue or action affects the object.", next: [E01]}
+      - {id: S08, name: Configure ORA_ENQ_LIKE_OF_RECURRENCE, type: userTask, lane: IT_APP_ADMIN, page: 65, notes: "User level. Meaning: The level of likelihood of recurrence of the quality issues and actions.", next: [E01]}
+      - {id: S09, name: Configure ORA_ENQ_OBJECT_STATUS, type: userTask, lane: IT_APP_ADMIN, page: 65, notes: "System level. Meaning: The possible stages to set for a quality object.", next: [E01]}
+      - {id: S10, name: Configure ORA_ENQ_OBJECT_TYPE, type: userTask, lane: IT_APP_ADMIN, page: 65, notes: "System level. Meaning: The different classifications available for quality objects.", next: [E01]}
+      - {id: S11, name: Configure ORA_ENQ_SOURCE, type: userTask, lane: IT_APP_ADMIN, page: 65, notes: "User level. Meaning: The area of the business process where the quality issue originated from or where the proposed action must occur.", next: [E01]}
+      - {id: S12, name: Configure ORA_ENQ_SUPPORTED_ENTITIES, type: userTask, lane: IT_APP_ADMIN, page: 65, notes: "System level. Meaning: Indicates the Supported Entry for Quality Type.", next: [E01]}
+      - {id: S13, name: Configure ORA_ENQ_YES_NO, type: userTask, lane: IT_APP_ADMIN, page: 65, notes: "System level. Meaning: The available Yes and No options.", next: [E01]}
+      - {id: E01, name: Lookups configured, type: endEvent, lane: IT_APP_ADMIN, page: 65}
+  - id: QMG-QIS-09
+    name: Configure Workflows
+    page: 65
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide lists several configuration options (recurrence, status, type, source, supported entities, yes/no) in a table on page 65; these are modeled as branches from the 'Which rule to configure?' gateway. The workflow creation process is split into two paths: creating a new workflow status first (page 67), then creating or duplicating a template (page 68)."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SCM_APP_ADMIN, page: 65, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 65, next: [{to: S03, label: recurrence}, {to: S04, label: status}, {to: S05, label: type}, {to: S06, label: source}, {to: S07, label: supported entities}, {to: S08, label: yes/no}]}
+      - {id: S03, name: Set recurrence, type: userTask, lane: SCM_APP_ADMIN, page: 65, notes: Sets the likelihood of recurrence for quality issues and actions., next: [S09]}
+      - {id: S04, name: Set status, type: userTask, lane: SCM_APP_ADMIN, page: 65, notes: Sets the possible stages for a quality object., next: [S09]}
+      - {id: S05, name: Set type, type: userTask, lane: SCM_APP_ADMIN, page: 65, notes: Sets the different classifications available for quality objects., next: [S09]}
+      - {id: S06, name: Set source, type: userTask, lane: SCM_APP_ADMIN, page: 65, notes: Sets the area of the business process where the issue originated or action must occur., next: [S09]}
+      - {id: S07, name: Set supported entities, type: userTask, lane: SCM_APP_ADMIN, page: 65, notes: Indicates the Supported Entry for Quality Type., next: [S09]}
+      - {id: S08, name: Set yes/no options, type: userTask, lane: SCM_APP_ADMIN, page: 65, notes: Sets the available Yes and No list of values., next: [S09]}
+      - {id: S09, name: Choose workflow creation path, type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 67, next: [{to: S10, label: Create new status}, {to: S14, label: Duplicate/create template}]}
+      - {id: S10, name: "Enter name, type, and description for new status", type: userTask, lane: SCM_APP_ADMIN, page: 67, notes: "Status Type can be Open, Interim Approval, Approval, or Completed.", next: [S11]}
+      - {id: S11, name: Save and close new status, type: userTask, lane: SCM_APP_ADMIN, page: 67, next: [S12]}
+      - {id: S12, name: Navigate to Manage Workflow Templates, type: userTask, lane: SCM_APP_ADMIN, page: 68, next: [S13]}
+      - {id: S13, name: Fill template name and description, type: userTask, lane: SCM_APP_ADMIN, page: 68, next: [S14]}
+      - {id: S14, name: Configure sequence and approvals, type: userTask, lane: SCM_APP_ADMIN, page: 68, notes: "Set Sequence Number, Next Status, Allow Updates, Promotion/Demotion, Response Required From (One or All), and assign approvers.", next: [S15]}
+      - {id: S15, name: Verify workflow in Quality Management, type: userTask, lane: SCM_APP_ADMIN, page: 68, next: [E01]}
+      - {id: E01, name: Workflow configured, type: endEvent, lane: SCM_APP_ADMIN, page: 68}
+  - id: QMG-QIS-10
+    name: Configure Approvals
+    page: 69
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide lists several configuration options (General, Assignees, Data, Deadlines, Notifications, Access, Configuration) and a set of password policies; these are modeled as the 'Configure approval task' step with details in notes. The section on 'Overview of BPM Workflow Notifications' is omitted as it describes system behavior rather than administrator configuration."
+    steps:
+      - {id: S00, name: "Start: Configure Approvals", type: startEvent, lane: IT_APP_ADMIN, page: 69, next: [S01]}
+      - {id: S01, name: Navigate to Manage Task Configurations for Supply Chain Management, type: userTask, lane: IT_APP_ADMIN, page: 69, next: [S02]}
+      - {id: S02, name: Select the approval task to configure, type: userTask, lane: IT_APP_ADMIN, page: 70, notes: "For example: Select WorkflowStatusUserDefinedApprovalTask for quality objects.", next: [S03]}
+      - {id: S03, name: Configure approval task options, type: userTask, lane: IT_APP_ADMIN, page: 70, notes: "Options include General (title, description, priority), Assignees (create an approval rule), Data (review message elements - do not edit), Deadlines (Due Date, Expiration Settings, Exclude Saturday and Sunday), Notifications (mode: All, None, Email, In-app; plus options like Make notification secure, Hide End User Web URL in notifications, Make notification actionable, Send task attachments with email notifications), Access (signature/password policy), and Configuration (comment requirements: Required, Optional, Not Allowed).", next: [S04]}
+      - {id: S04, name: Configure approval and rejection comments, type: userTask, lane: IT_APP_ADMIN, page: 73, notes: "Select commenting options for the Approve and Reject actions: Required (compulsory), Optional (not compulsory), or Not Allowed (no comments allowed). Save and Commit changes.", next: [S05]}
+      - {id: S05, name: Configure password policy for approvals, type: userTask, lane: IT_APP_ADMIN, page: 74, next: [S06]}
+      - {id: S06, name: Select signature policy from the drop-down list, type: userTask, lane: IT_APP_ADMIN, page: 75, notes: "Choose one of: No Signature Required (default), Password Required (enter sign in user name and password), or Digital Certificate Required.", next: [E01]}
+      - {id: E01, name: Approval configuration complete, type: endEvent, lane: IT_APP_ADMIN, page: 75}
+  - id: QMG-QIS-11
+    name: FAQs on Configuring Quality Objects
+    page: 75
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+- id: QMG-PRC
+  name: Problem Reports and Corrective Actions
+  chapter: 8
+  page: 77
+  processes:
+  - id: QMG-PRC-01
+    name: Overview of Problem Reports and Corrective Actions
+    page: 77
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section is a conceptual overview rather than a single procedure; therefore, it is modeled as three independent paths based on where a user may initiate the creation of reports and actions."
+    steps:
+      - {id: S01, name: Identify entry point for problem reports and corrective actions, type: startEvent, lane: SYS_GL, page: 77, next: [S02]}
+      - {id: S02, name: "Which path to use?", type: exclusiveGateway, lane: SYS_GL, page: 77, next: [{to: S03, label: "Quality management work area Overview page Create (+) menu"}, {to: S04, label: Product Development Actions menu of an item}, {to: S05, label: Product Information Management Actions menu of an item}]}
+      - {id: S03, name: "Create via Quality management Overview page Create (+) menu", type: userTask, lane: SYS_GL, page: 77, next: [E01]}
+      - {id: S04, name: Create via Product Development Actions menu of an item, type: userTask, lane: SYS_GL, page: 77, next: [E02]}
+      - {id: S05, name: Create via Product Information Management Actions menu of an item, type: userTask, lane: SYS_GL, page: 77, next: [E03]}
+      - {id: E01, name: "End: Quality management path", type: endEvent, lane: SYS_GL, page: 77}
+      - {id: E02, name: "End: Product Development path", type: endEvent, lane: SYS_GL, page: 77}
+      - {id: E03, name: "End: Product Information Management path", type: endEvent, lane: SYS_GL, page: 77}
+  - id: QMG-PRC-02
+    name: Create Problem Reports and Corrective Actions
+    page: 77
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes several independent paths for creating a problem report or corrective action without a stated order, so they are modeled as parallel branches from the start event. The 'Create 8D Corrective Action' subsection is included as its own branch with a choice between two predefined types (Corrective Action vs 8D). Creating a corrective action directly from an existing problem report is also modeled as a separate path."
+    steps:
+      - {id: S01, name: Choose creation method, type: startEvent, lane: B2B_ADMIN, page: 77, next: [{to: S02, label: Quality Management Overview page}, {to: S03, label: Product Development Actions menu}, {to: S04, label: Product Information Management Actions menu}, {to: S05, label: From a Problem Report}, {to: S06, label: Create 8D Corrective Action path}]}
+      - {id: S02, name: Create from Quality Management Overview page, type: userTask, lane: B2B_ADMIN, page: 78, next: [E01]}
+      - {id: S03, name: Create from Product Development Actions menu, type: userTask, lane: B2B_ADMIN, page: 78, next: [E01]}
+      - {id: S04, name: Create from Product Information Management Actions menu, type: userTask, lane: B2B_ADMIN, page: 78, next: [E01]}
+      - {id: S05, name: Create corrective action from a problem report, type: userTask, lane: B2B_ADMIN, page: 78, notes: "Opens in a dynamic tab; can copy descriptive flexfields, attachments, relationships, and tasks.", next: [E01]}
+      - {id: S06, name: Select corrective action type, type: userTask, lane: B2B_ADMIN, page: 78, next: [{to: S07, label: Corrective Action}, {to: S08, label: "8D Corrective Actions"}]}
+      - {id: S07, name: Create standard corrective action, type: userTask, lane: B2B_ADMIN, page: 78, next: [E01]}
+      - {id: S08, name: Create 8D corrective action, type: userTask, lane: B2B_ADMIN, page: 78, notes: Uses the structured eight-discipline methodology., next: [E01]}
+      - {id: E01, name: Problem report or corrective action created, type: endEvent, lane: B2B_ADMIN, page: 78}
+  - id: QMG-PRC-03
+    name: Autocreate Problem Reports When Inspections Fail
+    page: 79
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes two paths: automatic creation from an inspection failure (enabled by a profile option) and manual creation using predefined types; the configuration flow models both options."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SYS_FIN, page: 79, next: [S02]}
+      - {id: S02, name: "Which creation method?", type: exclusiveGateway, lane: SYS_FIN, page: 79, next: [{to: S03, label: "Automatic (Inspection Failure)"}, {to: S04, label: Manual}]}
+      - {id: S03, name: Enable ORA_ENQ_INSP_CREATE_PR to Yes, type: userTask, lane: SYS_FIN, page: 79, notes: Required profile option for automatic creation on inspection failure., next: [S05]}
+      - {id: S04, name: Select a predefined problem report type, type: userTask, lane: SYS_FIN, page: 79, notes: "Supported types: Nonconformance - Inventory; Resource; Receiving; Work in Process; Assets.", next: [S06]}
+      - {id: S05, name: System creates problem report from inspection, type: serviceTask, lane: SYS_FIN, page: 79, app_service: Inspection Failure Problem Report Creation, notes: Automatically associates the report with the inspection and other related objects., next: [E01]}
+      - {id: S06, name: System populates relationships tab, type: serviceTask, lane: SYS_FIN, page: 80, app_service: Problem Report Relationship Population, notes: "Relationship objects are added automatically based on the nonconformance type; they cannot be added directly from the Relationships tab.", next: [E02]}
+      - {id: E01, name: "Problem report created (Automatic)", type: endEvent, lane: SYS_FIN, page: 79}
+      - {id: E02, name: "Problem report created (Manual)", type: endEvent, lane: SYS_FIN, page: 80}
+  - id: QMG-PRC-04
+    name: Use Problem Reports and Corrective Actions for Engineering Design
+    page: 80
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide describes two distinct paths for creating these objects (Create menu vs Search/Favorites) and a configuration path for setting up advanced workflows; all are modeled as parallel branches from the start. The 'Generate' button is an automated system task using Generative AI."
+    steps:
+      - {id: S01, name: Start problem report or corrective action creation, type: startEvent, lane: B2B_ADMIN, page: 80, next: [{to: S02, label: Create menu}, {to: S03, label: Search/Favorites}]}
+      - {id: S02, name: "Use Create > Problem Report or Corrective action", type: userTask, lane: B2B_ADMIN, page: 80, next: [S04]}
+      - {id: S03, name: Use Search or Favorites to find/edit/duplicate, type: userTask, lane: B2B_ADMIN, page: 80, next: [S04]}
+      - {id: S04, name: Generate summary with Generative AI, type: serviceTask, lane: SYS_BPM, page: 82, app_service: Generative AI Summary Generation, next: [E01]}
+      - {id: E01, name: Object created with advanced workflow features, type: endEvent, lane: SYS_BPM, page: 82}
+  - id: QMG-PRC-05
+    name: Manage Problem Reports and Corrective Actions
+    page: 82
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide describes three independent activities with no stated order, so they are modeled as branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start process, type: startEvent, lane: PUBLIC_USER, page: 82, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: PUBLIC_USER, page: 82, next: [{to: S03, label: Search and filter}, {to: S04, label: Manage watchlist}]}
+      - {id: S03, name: Use search filters, type: userTask, lane: PUBLIC_USER, page: 82, notes: "Includes Search Filter (default All Change Types), Saved Search (defaults to Application Default when a change type is selected), and Add Fields for extra columns.", next: [E01]}
+      - {id: S04, name: Configure watchlist items, type: userTask, lane: PUBLIC_USER, page: 82, notes: "Includes creating watchlist items from saved searches (via Include Saved Searches checkbox), setting categories/items in Set Preferences, and creating specific lists for corrective actions and problem reports.", next: [E02]}
+      - {id: E01, name: End search task, type: endEvent, lane: PUBLIC_USER, page: 82}
+      - {id: E02, name: End watchlist task, type: endEvent, lane: PUBLIC_USER, page: 82}
+  - id: QMG-PRC-06
+    name: Generate Quality Workflow Summary Using Generative AI
+    page: 82
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The feature is enabled by default; to disable it set ORA_ACA_WORKFLOW_GENAI_FORMAT_DESC to No. For best results, use sentence format in the Workflow Description field and provide descriptive names/values for flexfields."
+    steps:
+      - {id: S00, name: "Start: Generate Quality Workflow Summary Using Generative AI", type: startEvent, lane: ORDER_MGMT_SPEC, page: 82, next: [S01]}
+      - {id: S01, name: Navigate to a problem report or corrective action, type: userTask, lane: ORDER_MGMT_SPEC, page: 82, next: [S02]}
+      - {id: S02, name: Click Generate in the Formatted Description field, type: userTask, lane: ORDER_MGMT_SPEC, page: 82, next: [S03]}
+      - {id: S03, name: Generate summary from object details, type: serviceTask, lane: SYS_FIN, page: 82, app_service: Generative AI Summary Generation, notes: "The system creates a summary based on Main Attributes (Reason Code, Priority, Status), descriptive and extensible flexfields, and the list of affected items.", next: [E01]}
+      - {id: E01, name: Summary generated in Formatted Description field, type: endEvent, lane: SYS_FIN, page: 82}
+  - id: QMG-PRC-07
+    name: Search for Workflows, Approvals, and History
+    page: 83
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The three search paths are modeled as parallel branches from a single entry point; each branch ends in its own end event so all endpoints are reachable from S01."
+    steps:
+      - {id: S00, name: "Start: Search for Workflows, Approvals, and History", type: startEvent, lane: PUBLIC_USER, page: 83, next: [S01]}
+      - {id: S01, name: Navigate to the Product Management Search page, type: userTask, lane: PUBLIC_USER, page: 83, next: [{to: S02, label: Workflow}, {to: S04, label: Workflow Approvals}, {to: S06, label: Workflow History}]}
+      - {id: S02, name: Configure and run Workflow search, type: userTask, lane: PUBLIC_USER, page: 83, notes: "Supports change orders, requests, problem reports, corrective actions; can combine keywords and filters.", next: [S03]}
+      - {id: S03, name: End Workflow branch, type: endEvent, lane: PUBLIC_USER, page: 83}
+      - {id: S04, name: Configure and run Workflow Approvals search, type: userTask, lane: PUBLIC_USER, page: 84, notes: "Search by users/roles with participant types Approver, Optional Approver, or Reviewer.", next: [S05]}
+      - {id: S05, name: End Workflow Approvals branch, type: endEvent, lane: PUBLIC_USER, page: 84}
+      - {id: S06, name: Navigate to and run Workflow History search, type: userTask, lane: PUBLIC_USER, page: 85, notes: Accessed via View all actions from Product Management Landing page., next: [S07]}
+      - {id: S07, name: Perform common search actions, type: userTask, lane: PUBLIC_USER, page: 86, notes: "Select view, keyword/filter search, show/hide columns, sort, and export results.", next: [E01]}
+      - {id: E01, name: End common actions branch, type: endEvent, lane: PUBLIC_USER, page: 86}
+  - id: QMG-PRC-08
+    name: Product Lifecycle Management Navigator
+    page: 87
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The process is modeled as a multi-task entry point since the Navigator provides four independent paths (Saved Searches, Clipboard, Scheduled Processes, and Manage Columns). The 'Manage columns' section describes table configuration rather than an action sequence; it is consolidated into the Scheduled Processes tab view. Only processes triggered by the user are accessible."
+    steps:
+      - {id: S00, name: "Start: Product Lifecycle Management Navigator", type: startEvent, lane: EMPLOYEE, page: 87, next: [S01]}
+      - {id: S01, name: Open Product Management Navigator, type: userTask, lane: EMPLOYEE, page: 87, next: [S02]}
+      - {id: S02, name: Select Navigator task, type: exclusiveGateway, lane: EMPLOYEE, page: 87, next: [{to: S03, label: Access Saved Searches}, {to: S04, label: Access Clipboard}, {to: S05, label: Access Scheduled Processes}]}
+      - {id: S03, name: Find and select saved search, type: userTask, lane: EMPLOYEE, page: 87, notes: "Use Filters (Pinned, Object type, Tag) or the Name field. Clicking the link runs the search.", next: [E01]}
+      - {id: S04, name: Add items to clipboard, type: userTask, lane: EMPLOYEE, page: 88, notes: Select item/manufacturer/workflow and launch detail page. Items become available in Product Development and Product Hub work areas., next: [E02]}
+      - {id: S05, name: View scheduled process details, type: userTask, lane: EMPLOYEE, page: 88, notes: "Select Process ID to open in a dynamic tab. Includes hierarchy view and actions: Resubmit, Cancel, Hold/Release, Force Cancel.", next: [S06]}
+      - {id: S06, name: Manage process columns, type: userTask, lane: EMPLOYEE, page: 89, notes: Use the Manage column to expose/hide attributes like Job Path and Submitted By., next: [E03]}
+      - {id: E01, name: "End: Saved Search accessed", type: endEvent, lane: EMPLOYEE, page: 87}
+      - {id: E02, name: "End: Clipboard item added", type: endEvent, lane: EMPLOYEE, page: 88}
+      - {id: E03, name: "End: Scheduled process managed", type: endEvent, lane: EMPLOYEE, page: 89}
+  - id: QMG-PRC-09
+    name: Edit Problem Reports and Corrective Actions
+    page: 89
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes several independent actions (view/edit tabs, use Fill shortcuts, create via Save As) with no stated order; they are modeled as branches from a 'Which task?' gateway. The Manage column and hidden attributes on page 89 are treated as configuration information for the process view."
+    steps:
+      - {id: S00, name: "Start: Edit Problem Reports and Corrective Actions", type: startEvent, lane: B2B_ADMIN, page: 89, next: [S01]}
+      - {id: S01, name: Manage columns in the table, type: userTask, lane: B2B_ADMIN, page: 89, notes: "Use Manage to expose hidden columns (Job Path, Submitted By) or hide default ones. Table displays Process name, Status, Process ID, Scheduled Start, Attachment, Parameters.", next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: B2B_ADMIN, page: 89, next: [{to: S03, label: Create new from existing}, {to: S04, label: Fill attributes quickly}, {to: S05, label: View/edit tabs}]}
+      - {id: S03, name: Use Save As to create new object, type: userTask, lane: B2B_ADMIN, page: 90, notes: "Select Save As on existing report/action; use Additional Information option to copy extensible flexfields.", next: [E01]}
+      - {id: S04, name: Use Fill shortcuts for attributes, type: userTask, lane: B2B_ADMIN, page: 90, notes: "Fill Up (Ctrl+U) and Fill Down (Ctrl+D) for consecutive rows; Fill Selected (Ctrl+S) for nonconsecutive cells.", next: [E01]}
+      - {id: S05, name: View or edit object tabs, type: userTask, lane: B2B_ADMIN, page: 90, notes: "Tabs include General Information (with contextual info panels), Affected Objects, Tasks, Attachments, Workflow, Impact Analysis, Relationships, Security, and History.", next: [E01]}
+      - {id: E01, name: Problem report or corrective action updated/created, type: endEvent, lane: B2B_ADMIN, page: 91}
+  - id: QMG-PRC-10
+    name: Relate Problem Reports and Corrective Actions
+    page: 91
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes four distinct types of objects to which problem reports and corrective actions can be related; these are modeled as a choice at the start."
+    steps:
+      - {id: S01, name: Identify target object type, type: startEvent, lane: B2B_ADMIN, page: 91, next: [{to: S02, label: Other problem reports and corrective actions}, {to: S03, label: Product Development objects}, {to: S04, label: Innovation Management objects}, {to: S05, label: Quality Management objects}]}
+      - {id: S02, name: Relate to other problem reports or corrective actions, type: userTask, lane: B2B_ADMIN, page: 91, notes: Grouping similar reports helps identify patterns and take corrective action., next: [E01]}
+      - {id: S03, name: Relate to Product Development objects, type: userTask, lane: B2B_ADMIN, page: 91, next: [E02]}
+      - {id: S04, name: Relate to Innovation Management objects, type: userTask, lane: B2B_ADMIN, page: 91, next: [E03]}
+      - {id: S05, name: Relate to Quality Management objects, type: userTask, lane: B2B_ADMIN, page: 91, next: [E04]}
+      - {id: E01, name: "End: Other reports/actions", type: endEvent, lane: B2B_ADMIN, page: 91}
+      - {id: E02, name: "End: Product Development", type: endEvent, lane: B2B_ADMIN, page: 91}
+      - {id: E03, name: "End: Innovation Management", type: endEvent, lane: B2B_ADMIN, page: 91}
+      - {id: E04, name: "End: Quality Management", type: endEvent, lane: B2B_ADMIN, page: 91}
+  - id: QMG-PRC-11
+    name: Relationship Rules for Changes, Problem Reports, and Corrective Actions
+    page: 91
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific statuses are valid beyond excluding 'Scheduled' and 'Completed' in certain contexts; a rule is only triggered when the target has reached the status immediately preceding the one defined in the rule."
+    steps:
+      - {id: S00, name: "Start: Relationship Rules for Changes, Problem Reports, and Corrective Actions", type: startEvent, lane: B2B_ADMIN, page: 91, next: [S01]}
+      - {id: S01, name: Identify source and target objects for relationship rules, type: userTask, lane: B2B_ADMIN, page: 91, notes: "Source can be any status except Scheduled; target cannot be Scheduled or Completed. A rule may only exist on one side of a relationship.", next: [S02]}
+      - {id: S02, name: Add target as a related object, type: userTask, lane: B2B_ADMIN, page: 91, notes: The target must be added to the Relationships tab of the source before a rule can be created., next: [S03]}
+      - {id: S03, name: Create relationship rule via Add Rule button, type: userTask, lane: B2B_ADMIN, page: 91, notes: "Rule syntax: When <source> moves to <status>, move <target> to <status>. Approval steps are not skipped by this automation.", next: [S04]}
+      - {id: S04, name: System applies rule on status change, type: serviceTask, lane: SYS_BPM, page: 92, app_service: Relationship Rule Engine, notes: "Rule fails if target is canceled or has not reached the preceding status; failed moves can be performed manually.", next: [E01]}
+      - {id: E01, name: "Rule active: action recorded in target History tab", type: endEvent, lane: SYS_BPM, page: 92}
+  - id: QMG-PRC-12
+    name: Manage Tasks in Problem Reports and Corrective Actions
+    page: 92
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section 'Modify Assignee' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Manage Tasks in Problem Reports and Corrective Actions", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 93, next: [S01]}
+      - {id: S01, name: Create or edit tasks in the Tasks table, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 93, notes: "Use the Actions menu (+ icon) on the Tasks side tab. Fields include Sequence (default increments by 10), Required (needs a Complete-Before Status if set), Assigned To/By/On, Start-by Status, Complete-Before Status, Need by-Date, and Task Status.", next: [S02]}
+      - {id: S02, name: Mark a task complete or cancel it, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 94, notes: Change the status in the Task Status column. Existing tasks can only be modified when their status is Open., next: [S03]}
+      - {id: S03, name: Copy existing tasks to a new record, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 94, notes: "Use the Save As action on an existing problem report or corrective action; all copied tasks reset to Open status.", next: [E01]}
+      - {id: E01, name: Tasks managed in Problem Reports and Corrective Actions, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 94}
+  - id: QMG-PRC-13
+    name: Modify Assignee
+    page: 94
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide lists several prerequisite conditions: a user must have Manage Assignee privilege and permission to manage change header attributes; if no assignee role is defined, the new assignee needs BPMWorkflowAdmin (and potentially BPMWorkflowSCMAdmin); objects added before update 20B cannot be edited in these fields."
+    steps:
+      - {id: S00, name: "Start: Modify Assignee", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 94, next: [S01]}
+      - {id: S01, name: Identify stuck object, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 94, next: [S02]}
+      - {id: S02, name: Check object status for editability, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 94, notes: "Assignee Role can only be edited in Draft and Open statuses; objects added prior to update 20B are ineligible.", next: [S03]}
+      - {id: S03, name: Terminate workflow if needed, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 94, notes: Required when the object is in interim or approval status and a change to Assignee Role is needed., next: [S04]}
+      - {id: S04, name: Update assignee fields, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 95, notes: Modify both the assignee role and default assignee., next: [S05]}
+      - {id: S05, name: Restart workflow if username changed, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 95, notes: "Required only when the assignee's user name was modified during a change order or new item request workflow.", next: [E01]}
+      - {id: E01, name: Assignee updated, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 95}
+  - id: QMG-PRC-14
+    name: Add or Remove Participants from Future Status
+    page: 95
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The process is only modeled for 'Future Status' as per section QMG-PRC-14; the subsequent section on 'Current Status' is excluded. The guide does not state which specific workflow a user selects, so the flow begins with that step."
+    steps:
+      - {id: S00, name: "Start: Add or Remove Participants from Future Status", type: startEvent, lane: EMPLOYEE, page: 95, next: [S01]}
+      - {id: S01, name: Select the workflow, type: userTask, lane: EMPLOYEE, page: 95, next: [S02]}
+      - {id: S02, name: Select the future status in the workflow, type: userTask, lane: EMPLOYEE, page: 95, next: [S03]}
+      - {id: S03, name: Click Add in the Participants section, type: userTask, lane: EMPLOYEE, page: 95, next: [E01]}
+      - {id: E01, name: Participants added to future status, type: endEvent, lane: EMPLOYEE, page: 95}
+  - id: QMG-PRC-15
+    name: Add or Remove Participants in Current Status
+    page: 96
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific UI screen or menu path to use; it only describes the business rules and system behaviors during participant management."
+    steps:
+      - {id: S01, name: Identify action type, type: startEvent, lane: B2B_ADMIN, page: 96, next: [{to: S02, label: Add participant}, {to: S03, label: Remove participant}]}
+      - {id: S02, name: Add approver or reviewer, type: userTask, lane: B2B_ADMIN, page: 96, notes: "Approvers can be added in any status; reviewers only when not in 'completed' status. Cannot add same user as both reviewer and approver.", next: [S04]}
+      - {id: S03, name: Remove approver or reviewer, type: userTask, lane: B2B_ADMIN, page: 96, notes: Only the change analyst can remove participants. Cannot remove an approver who has already approved/rejected., next: [S05]}
+      - {id: S04, name: System validates addition, type: serviceTask, lane: SYS_BPM, page: 96, app_service: Participant Validation, notes: "Blocks adding a role with >40 members when Response Required From is set to All; prevents automatic promotion in that case.", next: [S06]}
+      - {id: S05, name: System validates removal, type: serviceTask, lane: SYS_BPM, page: 96, app_service: Participant Validation, notes: Ensures at least one person or role remains as an approver., next: [S07]}
+      - {id: S06, name: System sends addition notification, type: serviceTask, lane: SYS_BPM, page: 96, app_service: Notification Service, notes: Newly added participants receive notifications., next: [E01]}
+      - {id: S07, name: System sends removal notification, type: serviceTask, lane: SYS_BPM, page: 96, app_service: Notification Service, notes: Users removed as approver/reviewer receive an FYI with comments if provided., next: [E01]}
+      - {id: E01, name: Participant updated, type: endEvent, lane: SYS_BPM, page: 96}
+  - id: QMG-PRC-16
+    name: Notifications for Problem Reports and Corrective Actions
+    page: 97
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes five distinct notification types (Approval and Review, FYI, Send Object FYI, Assigned, Requires Comment) with different opt-in requirements and attribute sets; these are modeled as a configuration flow. The 'How to Work' narrative is excluded per the instruction to stop at page 101."
+    steps:
+      - {id: S01, name: Start notification setup, type: startEvent, lane: FIN_APP_ADMIN, page: 97, next: [S02]}
+      - {id: S02, name: "Which notification type to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 97, next: [{to: S03, label: Approval and Review}, {to: S04, label: FYI}, {to: S05, label: Send Object FYI}, {to: S06, label: Assigned}, {to: S07, label: Requires Comment}]}
+      - {id: S03, name: Opt in to Redwood Approval and Review Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 97, notes: "Required for this feature; includes common attributes (Org, Description, Assignee, From, Assigned Date, Task Number) plus header/line details.", next: [E01]}
+      - {id: S04, name: Opt in to Redwood FYI Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 98, notes: "Includes Org, Object Number/Name, Status, Assignee, Assigned Date, Task Number; details section includes Priority, Reason, Change Status.", next: [E02]}
+      - {id: S05, name: Configure Send Object FYI Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 99, notes: "Attributes in Contents: Object Type, Sent By, Recipients, Object Number/Name, Notification Type, Message (custom comments).", next: [E03]}
+      - {id: S06, name: Configure Assigned Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 100, notes: "Includes Details section (Object Number, Description, Assignee, Assigned Date, Approval Status, Need-By Date, Priority, Reason) and Affected objects for Item.", next: [E04]}
+      - {id: S07, name: Opt in to Redwood Comments Required Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 100, notes: "Requires a status change from draft to open and Skip Request Comment deselected; includes Outcome only when task is completed.", next: [E05]}
+      - {id: E01, name: "End: Approval and Review configured", type: endEvent, lane: FIN_APP_ADMIN, page: 97}
+      - {id: E02, name: "End: FYI configured", type: endEvent, lane: FIN_APP_ADMIN, page: 98}
+      - {id: E03, name: "End: Send Object FYI configured", type: endEvent, lane: FIN_APP_ADMIN, page: 99}
+      - {id: E04, name: "End: Assigned configured", type: endEvent, lane: FIN_APP_ADMIN, page: 100}
+      - {id: E05, name: "End: Requires Comment configured", type: endEvent, lane: FIN_APP_ADMIN, page: 100}
+  - id: QMG-PRC-17
+    name: How to Work with Suppliers to Manage Quality
+    page: 101
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The administrator must first configure a 'Supplier Problem Report' type with two custom fields (Supplier Response, Engineering Response) and an 'Engineering Approval' status before the process can begin."
+    steps:
+      - {id: S00, name: "Start: How to Work with Suppliers to Manage Quality", type: startEvent, lane: FIN_APP_ADMIN, page: 101, next: [S01]}
+      - {id: S01, name: Grant supplier access to item, type: userTask, lane: FIN_APP_ADMIN, page: 101, notes: "Add the supplier (Adam) to the Security tab and grant View Item Attributes, View item Basic, View Item Pack, and View Item Structure privileges.", next: [S02]}
+      - {id: S02, name: Create Supplier Problem Report, type: userTask, lane: EMPLOYEE, page: 101, notes: "Set type to 'Supplier Problem Report', enter name/description (RDO-1500 Power Issue), add affected item on Affected Objects tab, and set status to Open.", next: [S03]}
+      - {id: S03, name: Supplier reviews problem report, type: userTask, lane: SUPPLIER, page: 101, notes: "Access via Supplier Portal > Manage Problem Reports; check Affected Objects tab.", next: [S04]}
+      - {id: S04, name: Supplier adds response and corrective action details, type: userTask, lane: SUPPLIER, page: 101, notes: Enter text in Supplier Response field including the plan to replace PS-2500 with a better part., next: [S05]}
+      - {id: S05, name: Supplier creates corrective action record, type: userTask, lane: SUPPLIER, page: 102, notes: "Use Actions > Create Corrective Action; set type to 'Supplier Corrective Action'; enter name and description.", next: [S06]}
+      - {id: S06, name: Supplier attaches spec and submits for approval, type: userTask, lane: SUPPLIER, page: 102, notes: "Attach the PS-2510 specification; set status to 'Engineering Approval'.", next: [S07]}
+      - {id: S07, name: Engineer receives notification and reviews spec, type: serviceTask, lane: SYS_BPM, page: 102, app_service: Workflow Notification Service, next: [S08]}
+      - {id: S08, name: Engineer links and responds to corrective action, type: userTask, lane: EMPLOYEE, page: 102, notes: "Navigate to Relationships tab; add Engineering Response ('Testing proved successful').", next: [S09]}
+      - {id: S09, name: Engineer approves corrective action, type: userTask, lane: EMPLOYEE, page: 102, next: [E01]}
+      - {id: E01, name: Corrective action approved, type: endEvent, lane: EMPLOYEE, page: 102}
+- id: QMG-WON
+  name: Workflows—New
+  chapter: 9
+  page: 103
+  processes:
+  - id: QMG-WON-01
+    name: Create and Edit Workflows
+    page: 103
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section 'Generate Workflow Summary Report' and everything following it are excluded per instructions."
+    steps:
+      - {id: S01, name: Start workflow management, type: startEvent, lane: B2B_ADMIN, page: 103, next: [S02]}
+      - {id: S02, name: Choose workflow action, type: exclusiveGateway, lane: B2B_ADMIN, page: 103, next: [{to: S03, label: Search}, {to: S04, label: Create}, {to: S05, label: Duplicate}, {to: S06, label: Attributes}, {to: S07, label: Affected Objects}, {to: S08, label: Attachments}, {to: S09, label: Participants}, {to: S10, label: Reminders}, {to: S11, label: Tasks/Relationships}, {to: S12, label: History}, {to: S13, label: Actions}, {to: S14, label: Redlines/Publication}, {to: S15, label: Advanced}]}
+      - {id: S03, name: Search workflow attributes, type: userTask, lane: B2B_ADMIN, page: 103, notes: "Use filter chips for header, additional, and extensible flexfields; use spotlight to navigate affected objects.", next: [E01]}
+      - {id: S04, name: Create workflow, type: userTask, lane: B2B_ADMIN, page: 104, notes: "Use Add (+) icon from search pages or links on the home page; for items with a needs approval rule, create new change order or add to existing.", next: [E01]}
+      - {id: S05, name: Duplicate workflow, type: userTask, lane: B2B_ADMIN, page: 105, notes: "Use Duplicate action; select different change type and entities to include/exclude (Relate to workflow creates a relationship).", next: [E01]}
+      - {id: S06, name: Manage attributes, type: userTask, lane: B2B_ADMIN, page: 105, notes: "View/modify required descriptive and extensible flexfields; use Additional Attributes drawer for context-sensitive fields.", next: [E01]}
+      - {id: S07, name: Manage affected objects, type: userTask, lane: B2B_ADMIN, page: 106, notes: "Use item picker; select views for flexfields; edit revision/lifecycle phase inline; use fill up/down or Auto Fill for bulk edits.", next: [E01]}
+      - {id: S08, name: Manage attachments, type: userTask, lane: B2B_ADMIN, page: 112, notes: "Add, preview (drawer), search/filter, and download via More Actions > Download Attachments.", next: [E01]}
+      - {id: S09, name: Manage participants, type: userTask, lane: B2B_ADMIN, page: 113, notes: "Use Manage Participants button; expand roles via Group Members icon to add specific users as reviewers or approvers.", next: [E01]}
+      - {id: S10, name: Send reminders, type: userTask, lane: B2B_ADMIN, page: 113, notes: "Use Send Reminder during interim/approval status; notification sent to pending approvers (see table on p.113).", next: [E01]}
+      - {id: S11, name: Manage tasks and relationships, type: userTask, lane: B2B_ADMIN, page: 114, notes: "Add/edit tasks via drawer; create relationship rules with filters on type, object, status, revision.", next: [E01]}
+      - {id: S12, name: Manage workflow history, type: userTask, lane: B2B_ADMIN, page: 114, notes: "Filter by audit/action type, status, author, date; view old/new values in base or session language.", next: [E01]}
+      - {id: S13, name: Manage workflow actions, type: userTask, lane: B2B_ADMIN, page: 115, notes: "Use Spotlight to copy objects; use Change Status drawer with role expansion; manually complete deviation requests.", next: [E01]}
+      - {id: S14, name: Manage redlines and publication, type: userTask, lane: B2B_ADMIN, page: 115, notes: "Undo redlines in structure/AML; publish via Actions > Change Publication Criteria (select entities).", next: [E01]}
+      - {id: S15, name: Manage advanced features, type: userTask, lane: B2B_ADMIN, page: 116, notes: "Use Calculate Use-Up Date for planning; toggle Redlines Only view; use a configured view for inline flexfields.", next: [E01]}
+      - {id: E01, name: Workflow management complete, type: endEvent, lane: B2B_ADMIN, page: 116}
+  - id: QMG-WON-02
+    name: Generate Workflow Summary Report
+    page: 116
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The report only displays workflow attributes; redline data requires direct navigation to the affected object unless View/Manage permission is granted for that structure type. The Generate Summary Report action honors ACL only when launched from Redwood."
+    steps:
+      - {id: S00, name: "Start: Generate Workflow Summary Report", type: startEvent, lane: CUSTOMER, page: 116, next: [S01]}
+      - {id: S01, name: Navigate to the workflow, type: userTask, lane: CUSTOMER, page: 116, next: [S02]}
+      - {id: S02, name: Select Generate Summary Report from the Actions menu, type: userTask, lane: CUSTOMER, page: 116, next: [E01]}
+      - {id: E01, name: Workflow Summary Report generated, type: endEvent, lane: CUSTOMER, page: 116}
+  - id: QMG-WON-03
+    name: Perform Guided Task Flow to Mass Replace Approvers or Assignees
+    page: 116
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    steps:
+      - {id: S00, name: "Start: Perform Guided Task Flow to Mass Replace Approvers or Assignees", type: startEvent, lane: CHANNEL_SALES_MGR, page: 116, next: [S01]}
+      - {id: S01, name: Navigate to the Product Management work area, type: userTask, lane: CHANNEL_SALES_MGR, page: 116, next: [S02]}
+      - {id: S02, name: Open Guided Tasks from Actions menu, type: userTask, lane: CHANNEL_SALES_MGR, page: 116, next: [S03]}
+      - {id: S03, name: Select the task for replacing approvers or assignees, type: userTask, lane: CHANNEL_SALES_MGR, page: 116, notes: The specific task is configured by the administrator., next: [S04]}
+      - {id: S04, name: Select replacement user, type: userTask, lane: CHANNEL_SALES_MGR, page: 117, next: [S05]}
+      - {id: S05, name: Search for and select the user to replace and the replacement user, type: userTask, lane: CHANNEL_SALES_MGR, page: 117, notes: "The system prompts for both the target user (approver/assignee) and the new replacement user.", next: [S06]}
+      - {id: S06, name: Select one or more workflow objects from the result, type: userTask, lane: CHANNEL_SALES_MGR, page: 117, notes: "Only participants in current status are shown; replacement only allowed when status is Open, Interim Approval, or Approval (not Draft, Scheduled, or Complete). Results can be refined by filtering the where used query.", next: [S07]}
+      - {id: S07, name: Review and submit, type: userTask, lane: CHANNEL_SALES_MGR, page: 117, next: [S08]}
+      - {id: S08, name: View replacement status, type: userTask, lane: CHANNEL_SALES_MGR, page: 117, next: [E01]}
+      - {id: E01, name: Replacement process complete, type: endEvent, lane: CHANNEL_SALES_MGR, page: 117}
+  - id: QMG-WON-04
+    name: Generate Change Approval Summary Using Generative AI
+    page: 117
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The guide describes two distinct operations: replacing a workflow user and generating an AI summary; these are modeled as parallel branches from a single start event. The 'Generate' button is enabled by default unless ORA_ACA_WORKFLOW_GENAI_FORMAT_DESC is set to No."
+    steps:
+      - {id: S01, name: Start replacement or summary generation, type: startEvent, lane: B2B_ADMIN, page: 117, next: [{to: S02, label: Replace user}, {to: S04, label: Generate AI summary}]}
+      - {id: S02, name: Select replacement user, type: userTask, lane: B2B_ADMIN, page: 117, notes: Prompt for both the user to replace and the new replacement user., next: [S03]}
+      - {id: S03, name: Select workflow objects, type: userTask, lane: B2B_ADMIN, page: 117, notes: "Filter results if needed; only participants in current status are shown and replacement requires Open, Interim Approval, or Approval status.", next: [E01]}
+      - {id: S04, name: Click Generate button, type: userTask, lane: B2B_ADMIN, page: 117, notes: "Creates a formatted change summary in the workflow's description field.", next: [E02]}
+      - {id: E01, name: Replacement submitted, type: endEvent, lane: B2B_ADMIN, page: 117}
+      - {id: E02, name: AI summary generated, type: endEvent, lane: B2B_ADMIN, page: 118}
+- id: QMG-PRR
+  name: Set Up Problem Reports and Corrective Actions
+  chapter: 10
+  page: 119
+  processes:
+  - id: QMG-PRR-01
+    name: Set Up Problem Reports and Corrective Actions As Change Types
+    page: 119
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide recommends using Manage Change Order Types instead of Manage Quality Issue or Actions Types when defining problem reports and corrective actions as change types; the section on automated creation from inspection failure is a separate process and is excluded."
+    steps:
+      - {id: S00, name: "Start: Set Up Problem Reports and Corrective Actions As Change Types", type: startEvent, lane: IT_APP_ADMIN, page: 119, next: [S01]}
+      - {id: S01, name: Navigate to Manage Change Order Types, type: userTask, lane: IT_APP_ADMIN, page: 119, next: [S02]}
+      - {id: S02, name: Assign required roles to users, type: userTask, lane: IT_APP_ADMIN, page: 119, notes: "Required roles: Quality Analyst Job Role (ORA_ENQ_QUALITY_ANALYST_JOB), Manage Problem Report (ACA_MANAGE_PROBLEM_REPORT_PRIV) or Manage Corrective Action (ACA_MANAGE_CORRECTIVE_ACTION_PRIV), and Manage Item Change Order (EGO_MANAGE_ITEM_CHANGE_ORDER_PRIV).", next: [S03]}
+      - {id: S03, name: Configure security policy for item changes, type: userTask, lane: IT_APP_ADMIN, page: 119, notes: "Set the Data Security Policy: Access the item change for table EGO_ENGINEERING_CHANGES_b for the items the users have access to.", next: [S04]}
+      - {id: S04, name: Configure change type options, type: userTask, lane: IT_APP_ADMIN, page: 120, notes: "Options include: Create from items (No), Set Relationship rules (Yes), View on item Quality tab (Yes), Identify with Has Issue icon on a structure (No), Apply granular controls to set allowed actions for each status (Yes), Define who can create each object type (Creators) (Yes), Configure workflow (Yes), Allow/Disallow object creation (No), Disable using End Date (Yes).", next: [S05]}
+      - {id: S05, name: Configure additional options for Problem Report/Corrective Action, type: userTask, lane: IT_APP_ADMIN, page: 120, notes: "Additional configuration includes: Descriptive flexfields, Pages (Page Composer), Scripting, Application Composer, REST Service (product ChangeOrders).", next: [E01]}
+      - {id: E01, name: "Setup complete: Problem Reports and Corrective Actions as change types", type: endEvent, lane: IT_APP_ADMIN, page: 120}
+  - id: QMG-PRR-02
+    name: Set Up for Problem Report Creation When Inspection Fails
+    page: 121
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific problem report type to select; all five supported types (Inventory, Resource, Receiving, Work in Process, Assets) are grouped into one configuration step with their respective severity/priority mapping details in the notes. The profile option ORA_ENQ_INSP_CREATE_PR is required for automatic creation from inspection."
+    steps:
+      - {id: S00, name: "Start: Set Up for Problem Report Creation When Inspection Fails", type: startEvent, lane: IT_APP_ADMIN, page: 121, next: [S01]}
+      - {id: S01, name: Set up problem report types and priority mappings, type: userTask, lane: IT_APP_ADMIN, page: 121, notes: "Configure the five supported nonconformance problem report types (Inventory, Resource, Receiving, Work in Process, Assets). Map severity to priority for HIGH/MEDIUM/LOW; add any custom severity codes to EGO_CHANGE_PRIORITIES. For CRITICAL severity, add 'CRITICAL' to EGO_CHANGE_PRIORITIES so the correct priority shows.", next: [S02]}
+      - {id: S02, name: Enable automatic problem report creation on inspection failure, type: userTask, lane: IT_APP_ADMIN, page: 121, notes: "Set the profile option ORA_ENQ_INSP_CREATE_PR to Yes (default is No). This allows a problem report to be created instead of a quality issue when an inspection fails.", next: [S03]}
+      - {id: S03, name: System creates and links problem report from inspection, type: serviceTask, lane: SYS_FIN, page: 121, app_service: Problem Report Generation, notes: "When the rule is triggered during an inspection failure, a problem report of the predefined type is automatically created and associated with the inspection, assets, inventory, resources, WIP products, and receipts.", next: [E01]}
+      - {id: E01, name: Setup complete for Problem Report Creation When Inspection Fails, type: endEvent, lane: SYS_FIN, page: 122}
+  - id: QMG-PRR-03
+    name: Import Problem Reports and Corrective Actions
+    page: 122
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide states that severity is mapped to priority and any configured options for severity must also be added as a priority option; it notes the New Item Revision field may be left blank during this FBDI import."
+    steps:
+      - {id: S00, name: "Start: Import Problem Reports and Corrective Actions", type: startEvent, lane: IT_APP_ADMIN, page: 122, next: [S01]}
+      - {id: S01, name: Download ChangeOrderImportTemplate.xlsm from SCM FBDI, type: userTask, lane: IT_APP_ADMIN, page: 122, next: [S02]}
+      - {id: S02, name: Open ChangeOrderImportTemplate.xlsm in the Change Orders application, type: userTask, lane: IT_APP_ADMIN, page: 122, next: [S03]}
+      - {id: S03, name: Prepare and run the Change Order Import FBDI, type: userTask, lane: IT_APP_ADMIN, page: 122, notes: The steps to import problem reports and corrective actions are the same as the steps to import change orders., next: [E01]}
+      - {id: E01, name: Problem reports and corrective actions imported in Completed status, type: endEvent, lane: IT_APP_ADMIN, page: 122}
+  - id: QMG-PRR-04
+    name: Configure Context Specific Attributes for Change Types
+    page: 122
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section includes a table of supported business objects (Change orders, Change requests, Problem reports, Corrective actions) and a reference table on page 123 regarding global/context descriptive flexfield limits; these are not modeled as steps. The import procedure is omitted as it belongs to the preceding 'Import' subsection."
+    steps:
+      - {id: S00, name: "Start: Configure Context Specific Attributes for Change Types", type: startEvent, lane: IT_APP_ADMIN, page: 123, next: [S01]}
+      - {id: S01, name: Navigate to Manage Change Order and New Item Request Line Descriptive Flexfields, type: userTask, lane: IT_APP_ADMIN, page: 123, next: [S02]}
+      - {id: S02, name: Edit the EGO_CHANGE_LINE flexfield, type: userTask, lane: IT_APP_ADMIN, page: 123, next: [S03]}
+      - {id: S03, name: Create a new context with the change type internal name as Context Code, type: userTask, lane: IT_APP_ADMIN, page: 123, next: [S04]}
+      - {id: S04, name: Create the context sensitive segment, type: userTask, lane: IT_APP_ADMIN, page: 123, next: [S05]}
+      - {id: S05, name: Configure segment with ORA_EGO_CHANGE_TYPES_VS and Product Context, type: userTask, lane: IT_APP_ADMIN, page: 123, notes: "Set Default Type to Parameter; set Display Type to Hidden (or List of Values for Redwood pages).", next: [S06]}
+      - {id: S06, name: Deploy the line flexfields, type: serviceTask, lane: SYS_FIN, page: 123, app_service: Deploy Item Extensible Flexfields, next: [S07]}
+      - {id: S07, name: Navigate to Manage Change Order and New Item Request Header Descriptive Flexfields, type: userTask, lane: IT_APP_ADMIN, page: 124, next: [S08]}
+      - {id: S08, name: Create the header context with internal name as Context Code, type: userTask, lane: IT_APP_ADMIN, page: 124, next: [S09]}
+      - {id: S09, name: Create each header level descriptive attribute segment, type: userTask, lane: IT_APP_ADMIN, page: 124, next: [S10]}
+      - {id: S10, name: Deploy the header flexfields, type: serviceTask, lane: SYS_FIN, page: 124, app_service: Deploy Item Extensible Flexfields, next: [E01]}
+      - {id: E01, name: Header and line context-specific attributes configured, type: endEvent, lane: IT_APP_ADMIN, page: 124}
+- id: QMG-MAP
+  name: Manage Audit Policies
+  chapter: 11
+  page: 125
+  processes:
+  - id: QMG-MAP-01
+    name: Manage Audit Policies
+    page: 125
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific issue or action objects are selected in step 4; it only refers to 'the additional attributes'. The note about long text and rich text support is omitted from the flow as it is a system limitation rather than a procedural step."
+    steps:
+      - {id: S00, name: "Start: Manage Audit Policies", type: startEvent, lane: IT_APP_ADMIN, page: 125, next: [S01]}
+      - {id: S01, name: Navigate to Manage Audit Policies, type: userTask, lane: IT_APP_ADMIN, page: 125, notes: "Path: Setup and Maintenance > Offering: Product Management > Functional Area: Audit Trail > Task: Manage Audit Policies", next: [S02]}
+      - {id: S02, name: Click Configure Business Object Attributes, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S03]}
+      - {id: S03, name: Select Product from list, type: exclusiveGateway, lane: IT_APP_ADMIN, page: 125, next: [{to: S04, label: Quality Issue and Action Management}, {to: S05, label: Product Hub}]}
+      - {id: S04, name: Select issue or action object and click Create, type: userTask, lane: IT_APP_ADMIN, page: 125, notes: Used for quality issues and actions, next: [S06]}
+      - {id: S05, name: Select issue or action object and click Create, type: userTask, lane: IT_APP_ADMIN, page: 125, notes: Used for item and change, next: [S06]}
+      - {id: S06, name: Select additional audit attributes, type: userTask, lane: IT_APP_ADMIN, page: 125, notes: Attributes selected in the Select and Add Audit Attributes dialog must be part of the audit report, next: [S07]}
+      - {id: S07, name: Click OK, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S08]}
+      - {id: S08, name: Click Save and Close, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [E01]}
+      - {id: E01, name: Audit configuration saved, type: endEvent, lane: IT_APP_ADMIN, page: 125}
+  - id: QMG-MAP-02
+    name: Objects You Can Enable for Audit
+    page: 125
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide does not state which specific attributes from the tables are selected in step S04; it only lists available objects and attributes that can be enabled for audit."
+    steps:
+      - {id: S00, name: "Start: Objects You Can Enable for Audit", type: startEvent, lane: IT_APP_ADMIN, page: 125, next: [S01]}
+      - {id: S01, name: Navigate to Manage Audit Policies, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S02]}
+      - {id: S02, name: Click Configure Business Object Attributes, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S03]}
+      - {id: S03, name: Select Product from list, type: exclusiveGateway, lane: IT_APP_ADMIN, page: 125, next: [{to: S04, label: Quality Issue and Action Management}, {to: S05, label: Product Hub}]}
+      - {id: S04, name: Select Quality Issue or Action object, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S06]}
+      - {id: S05, name: Select item or change object, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S06]}
+      - {id: S06, name: Select additional audit attributes, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S07]}
+      - {id: S07, name: Click OK, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [S08]}
+      - {id: S08, name: Click Save and Close, type: userTask, lane: IT_APP_ADMIN, page: 125, next: [E01]}
+      - {id: E01, name: Audit configuration complete, type: endEvent, lane: IT_APP_ADMIN, page: 125}
+- id: QMG-ORQ
+  name: OTBI Reports in Quality Management
+  chapter: 12
+  page: 127
+  processes:
+  - id: QMG-ORQ-01
+    name: Overview of OTBI Reports in Quality Management
+    page: 127
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The section describes three report source options (Data model, Spreadsheet, Subject area) and then details a multi-step procedure to create an analysis with deep links."
+    steps:
+      - {id: S00, name: "Start: Overview of OTBI Reports in Quality Management", type: startEvent, lane: INVENTORY_USER, page: 127, next: [S01]}
+      - {id: S01, name: Select the report source type, type: exclusiveGateway, lane: INVENTORY_USER, page: 127, next: [{to: S02, label: Data model}, {to: S03, label: Spreadsheet}, {to: S04, label: Subject area}]}
+      - {id: S02, name: Configure report using Data model source, type: userTask, lane: INVENTORY_USER, page: 127, notes: Use the Data model as the basis for generating OTBI reports from inspection results., next: [E01]}
+      - {id: S03, name: Configure report using Spreadsheet source, type: userTask, lane: INVENTORY_USER, page: 127, notes: Use a spreadsheet as the basis for generating OTBI reports from inspection results., next: [E01]}
+      - {id: S04, name: Configure report using Subject area source, type: userTask, lane: INVENTORY_USER, page: 127, notes: "Use a subject area (e.g., Quality Inspection Results Real Time) as the basis for generating OTBI reports from inspection results.", next: [E01]}
+      - {id: E01, name: Report configuration complete, type: endEvent, lane: INVENTORY_USER, page: 127}
+  - id: QMG-ORQ-02
+    name: Navigate from OTBI Reports to Quality Issues and Actions
+    page: 127
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The process is split into two main phases: first, obtaining a base deep link from Tools > Deep Links; second, creating an OTBI report with the required columns and interaction links. The guide specifies that Issue ID must be set to Number format (Decimal Places 0) and Name must be configured as a URL with Action Links for navigation."
+    steps:
+      - {id: S00, name: "Start: Navigate from OTBI Reports to Quality Issues and Actions", type: startEvent, lane: IT_APP_ADMIN, page: 127, next: [S01]}
+      - {id: S01, name: "Get the base deep link from Tools > Deep Links", type: userTask, lane: IT_APP_ADMIN, page: 127, next: [S02]}
+      - {id: S02, name: Navigate to the OTBI Catalog and create a new Analysis, type: userTask, lane: IT_APP_ADMIN, page: 127, next: [S03]}
+      - {id: S03, name: Select the Enterprise Quality Issues Real Time Subject Area, type: userTask, lane: IT_APP_ADMIN, page: 127, next: [S04]}
+      - {id: S04, name: Add required columns and set Issue ID to Number format, type: userTask, lane: IT_APP_ADMIN, page: 127, notes: "Issue ID must be a Number with zero decimal places; other columns are optional.", next: [S05]}
+      - {id: S05, name: Configure Name as a URL with Action Links, type: userTask, lane: IT_APP_ADMIN, page: 128, notes: Set the interaction to Actions Links and use the deep link format for ACTIONS or ISSUES., next: [S06]}
+      - {id: S06, name: Define Parameters and set Open in New Window, type: userTask, lane: IT_APP_ADMIN, page: 128, notes: "Map objKey to the Issue ID column value; check Fixed/Hidden and open in new window.", next: [S07]}
+      - {id: S07, name: Finalize link settings and save the report, type: userTask, lane: IT_APP_ADMIN, page: 128, notes: "Hide pop-up when only one action is available; saving enables links in the report.", next: [E01]}
+      - {id: E01, name: Report saved and ready for use, type: endEvent, lane: IT_APP_ADMIN, page: 128}
+  - id: QMG-ORQ-03
+    name: Add Configured Attributes to Reports
+    page: 128
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Quality management in Oracle is built around manufacturing and receiving inspection. Confirm the business's
+      need with the first question before treating it as in scope.
+    notes: "The guide lists supported field types (Text, Number, Date, Long Text, Check box, Percentage, Datetime, Record Type, Choice List (Fixed), Choice List (Dynamic), and Formula) but does not provide a procedure for configuring each type; the process covers the configuration of Issue ID and Issue Name columns as described in steps 5-11."
+    steps:
+      - {id: S00, name: "Start: Add Configured Attributes to Reports", type: startEvent, lane: B2B_ADMIN, page: 128, next: [S01]}
+      - {id: S01, name: Open Column Properties for Issue ID, type: userTask, lane: B2B_ADMIN, page: 128, next: [S02]}
+      - {id: S02, name: Set Issue ID data format, type: userTask, lane: B2B_ADMIN, page: 128, notes: "Select Override Default Data Format; set Treat Numbers As to Number and Decimal Places to Zero.", next: [S03]}
+      - {id: S03, name: Open Column Properties for Issue Name, type: userTask, lane: B2B_ADMIN, page: 128, next: [S04]}
+      - {id: S04, name: Add Action Links interaction, type: userTask, lane: B2B_ADMIN, page: 128, next: [S05]}
+      - {id: S05, name: Create new action link with deep link URL, type: userTask, lane: B2B_ADMIN, page: 128, notes: Use the specific deeplink format for ACTIONS or ISSUES as provided in the guide., next: [S06]}
+      - {id: S06, name: Define parameters and set options, type: userTask, lane: B2B_ADMIN, page: 128, notes: "Map objKey to the appropriate column value; add parameter to URL; check Fixed/Hidden; select Open in New Window.", next: [S07]}
+      - {id: S07, name: Finalize Column Properties and save report, type: userTask, lane: B2B_ADMIN, page: 128, notes: "Check 'Don't display in a pop-up if only one action link is available at runtime'; click OK; Save the report.", next: [E01]}
+      - {id: E01, name: Report saved and links active, type: endEvent, lane: B2B_ADMIN, page: 128}

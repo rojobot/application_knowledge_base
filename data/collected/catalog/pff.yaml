@@ -1,0 +1,955 @@
+# Process catalog -- Public Sector Financials Framework (PFF). Skeleton: L1 to L3 only, built from the guide outlines.
+# Not the fee engine of record (2026-10-17). POSSE collects the fees. PFF-INR stays as the Oracle Receivables pattern for a future interface. This catalog stays as the Oracle guide.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: PFF
+  name: Public Sector Financials Framework
+  product: Oracle Public Sector Compliance and Regulation Common
+  title: Implementing Your Financials Framework
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/public-sector-compliance-regulation-common/26d/psffi/implementing-your-financials-framework.pdf
+  source_part_no: G61430-01
+  source_file: psffi_26d_implementing-your-financials-framework.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/public-sector-compliance-regulation-common/26d/psffi/index.html
+  version_note: 'Not the fee engine of record (2026-10-17). POSSE collects the fees. PFF-INR stays as the Oracle Receivables pattern. Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: PFF-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: PFF-OVW-00
+    name: Overview
+    node_type: process
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: PFF-SEA
+  name: Setting Up Accounting
+  chapter: 1
+  page: 1
+  processes:
+  - id: PFF-SEA-01
+    name: Selecting an Accounting Framework
+    page: 1
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed page 1. In Functional Setup Manager, select a Public Sector offering and an accounting framework. The selection applies to all Oracle Permitting and Licensing offerings. Financials Cloud Applications is the option that sends miscellaneous receipts to Oracle Receivables. Pages 2-4 list journal source PS Compliance, journal categories, event classes, and mapping-set input sources, and they have no click path. The guide says to create a mapping set for the Refund Fee Item on the Agency Payment Options page, and it does not give those clicks here. If no framework is selected, the Accounting functional area is hidden unless a third-party payment system is integrated."
+    steps:
+      - {id: S01, name: An accounting framework needs to be selected for the agency, type: startEvent, lane: APP_IMPL, page: 1, next: [S02]}
+      - {id: S02, name: "In the navigator, select Setup and Maintenance to open Functional Setup Manager", type: userTask, lane: APP_IMPL, page: 1, next: [S03]}
+      - {id: S03, name: Select a Public Sector offering such as Public Sector Permits or Public Sector Planning and Zoning, type: userTask, lane: APP_IMPL, page: 1, next: [S04]}
+      - {id: S04, name: "For the Accounting functional area, click Actions and select Change Feature Selection", type: userTask, lane: APP_IMPL, page: 1, next: [S05]}
+      - {id: S05, name: "On the Edit Features: Accounting page, click the Enable icon", type: userTask, lane: APP_IMPL, page: 1, next: [S06]}
+      - {id: S06, name: "On the Feature Name: Accounting Framework Option page, select an accounting framework", type: exclusiveGateway, lane: APP_IMPL, page: 1, next: [{to: S07, label: Financials Cloud Subledger Accounting}, {to: S07, label: Financials Cloud Applications}]}
+      - {id: S07, name: Click Save and Close, type: userTask, lane: APP_IMPL, page: 1, next: [S08]}
+      - {id: S08, name: Click Done, type: userTask, lane: APP_IMPL, page: 1, next: [E01]}
+      - {id: E01, name: The accounting framework is selected, type: endEvent, lane: APP_IMPL, page: 1}
+  - id: PFF-SEA-02
+    name: Managing Accounting Events
+    page: 5
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 5-6. Accounting framework options must already be set. Delivered events are Payments, PaymentRefunds, and ReconAdjustment. The guide does not state a save after the accounting option is selected."
+    steps:
+      - {id: S01, name: Accounting events need to be reviewed, type: startEvent, lane: APP_IMPL, page: 5, next: [S02]}
+      - {id: S02, name: "In Functional Setup Manager, select the Public Sector offering, the Accounting functional area, and Manage Public Sector Accounting Events", type: userTask, lane: APP_IMPL, page: 5, next: [S03]}
+      - {id: S03, name: Click a row on the Accounting Event page to review the fields, type: userTask, lane: APP_IMPL, page: 6, next: [S04]}
+      - {id: S04, name: Select an accounting option, type: exclusiveGateway, lane: APP_IMPL, page: 6, next: [{to: E01, label: Not Enabled}, {to: E02, label: Financials Cloud Subledger Accounting}]}
+      - {id: E01, name: The accounting event is not enabled, type: endEvent, lane: APP_IMPL, page: 6}
+      - {id: E02, name: The accounting event uses Financials Cloud Subledger Accounting, type: endEvent, lane: APP_IMPL, page: 6}
+  - id: PFF-SEA-03
+    name: Setting Up Departments
+    page: 6
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed page 6. Departments are added, updated, or deleted on the Department page in Functional Setup Manager. The Department identifier cannot be edited. The guide does not state what happens after Save."
+    steps:
+      - {id: S01, name: A department needs to be maintained, type: startEvent, lane: APP_IMPL, page: 6, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: APP_IMPL, page: 6, next: [{to: S03, label: Adding a Department}, {to: S07, label: Modifying or Deleting a Department}]}
+      - {id: S03, name: "In Functional Setup Manager, select the Public Sector offering, the Agency Profile functional area, and Manage Public Sector Departments", type: userTask, lane: APP_IMPL, page: 6, next: [S04]}
+      - {id: S04, name: "On the Department page, click Add", type: userTask, lane: APP_IMPL, page: 6, next: [S05]}
+      - {id: S05, name: "On the New department drawer, enter Department, Description, and From Date and To Date", type: userTask, lane: APP_IMPL, page: 6, next: [S06]}
+      - {id: S06, name: Click Save, type: userTask, lane: APP_IMPL, page: 6, next: [E01]}
+      - {id: S07, name: "On the Department page, select the row for the department", type: userTask, lane: APP_IMPL, page: 6, next: [S08]}
+      - {id: S08, name: "On the Department details drawer, choose an action", type: exclusiveGateway, lane: APP_IMPL, page: 6, next: [{to: S09, label: Update the department field values}, {to: S10, label: Delete the department}]}
+      - {id: S09, name: Update the department field values. The Department field cannot be edited, type: userTask, lane: APP_IMPL, page: 6, next: [S11]}
+      - {id: S10, name: Delete the department and confirm the permanent deletion, type: userTask, lane: APP_IMPL, page: 6, next: [S11]}
+      - {id: S11, name: Click Save, type: userTask, lane: APP_IMPL, page: 6, next: [E02]}
+      - {id: E01, name: The department is saved, type: endEvent, lane: APP_IMPL, page: 6}
+      - {id: E02, name: The department change is saved, type: endEvent, lane: APP_IMPL, page: 6}
+  - id: PFF-SEA-04
+    name: Setting Up Accounting Rules
+    page: 7
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 7-9. Accounting rules are maintained from Accounting Setup. Classification appears only for the Payments accounting event, and its values are Fee Revenue, Payment, and Overpayment, with Fee Revenue as the default. Accounting Event and End Date cannot be updated. Printed page 10 has no procedure for distribution-line fields. The guide stops at Save or at the delete confirmation."
+    steps:
+      - {id: S01, name: An accounting rule needs to be maintained, type: startEvent, lane: GL_MGR, page: 7, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: GL_MGR, page: 7, next: [{to: S03, label: Adding Accounting Rules}, {to: S09, label: Adding Criteria}, {to: S12, label: Modifying Accounting Rules}, {to: S19, label: Modifying Criteria}, {to: S25, label: Deleting Criteria}]}
+      - {id: S03, name: "Select Accounting Setup > Accounting Rule", type: userTask, lane: GL_MGR, page: 7, next: [S04]}
+      - {id: S04, name: "On the Accounting Rule page, click Add", type: userTask, lane: GL_MGR, page: 7, next: [S05]}
+      - {id: S05, name: "Enter Accounting Event, Accounting Rule, Accounting Rule Group, Description, Start Date and End Date, and Ledger", type: userTask, lane: GL_MGR, page: 7, next: [S06]}
+      - {id: S06, name: "When the accounting event is Payments, select Classification, then click Validate", type: userTask, lane: GL_MGR, page: 8, next: [S07]}
+      - {id: S07, name: Add distribution lines and criteria, type: userTask, lane: GL_MGR, page: 8, next: [S08]}
+      - {id: S08, name: Click Save, type: userTask, lane: GL_MGR, page: 8, next: [E01]}
+      - {id: S09, name: "On the Accounting Rule Details page, open the Criteria tab and click Add", type: userTask, lane: GL_MGR, page: 8, next: [S10]}
+      - {id: S10, name: "Enter Field Name, Logical Operator, and Field Value", type: userTask, lane: GL_MGR, page: 8, next: [S11]}
+      - {id: S11, name: Click Save, type: userTask, lane: GL_MGR, page: 8, next: [E02]}
+      - {id: S12, name: "Select Accounting Setup > Accounting Rule", type: userTask, lane: GL_MGR, page: 8, next: [S13]}
+      - {id: S13, name: Click a row on the Accounting Rule page, type: userTask, lane: GL_MGR, page: 8, next: [S14]}
+      - {id: S14, name: "On the Accounting Rule Details page, choose an action", type: exclusiveGateway, lane: GL_MGR, page: 8, next: [{to: S15, label: Update the accounting rule field values}, {to: S16, label: Delete the accounting rule}, {to: S17, label: "Add, modify, or delete distribution lines and criteria"}]}
+      - {id: S15, name: Update the accounting rule field values. Accounting Event and End Date cannot be updated, type: userTask, lane: GL_MGR, page: 8, next: [S18]}
+      - {id: S16, name: Delete the accounting rule and confirm the permanent deletion, type: userTask, lane: GL_MGR, page: 8, next: [S18]}
+      - {id: S17, name: "Add, modify, or delete distribution lines and criteria", type: userTask, lane: GL_MGR, page: 9, next: [S18]}
+      - {id: S18, name: Click Save, type: userTask, lane: GL_MGR, page: 9, next: [E03]}
+      - {id: S19, name: "Select Accounting Setup > Accounting Rule", type: userTask, lane: GL_MGR, page: 9, next: [S20]}
+      - {id: S20, name: Click a row on the Accounting Rule page, type: userTask, lane: GL_MGR, page: 9, next: [S21]}
+      - {id: S21, name: Click a row in the Criteria tab, type: userTask, lane: GL_MGR, page: 9, next: [S22]}
+      - {id: S22, name: "On the Criteria page, choose an action", type: exclusiveGateway, lane: GL_MGR, page: 9, next: [{to: S23, label: Update the logical operator and field value}, {to: S24, label: Delete the criterion}]}
+      - {id: S23, name: Update the logical operator and field value, type: userTask, lane: GL_MGR, page: 9, next: [S28]}
+      - {id: S24, name: Delete the criterion and confirm the permanent deletion, type: userTask, lane: GL_MGR, page: 9, next: [S28]}
+      - {id: S25, name: "Select Accounting Setup > Accounting Rule", type: userTask, lane: GL_MGR, page: 9, next: [S26]}
+      - {id: S26, name: "Click a row on the Accounting Rule page, then click Edit for the Criteria tab", type: userTask, lane: GL_MGR, page: 9, next: [S27]}
+      - {id: S27, name: "Select the criteria checkboxes, click Delete, and confirm the permanent deletion", type: userTask, lane: GL_MGR, page: 9, next: [E04]}
+      - {id: S28, name: Click Save, type: userTask, lane: GL_MGR, page: 9, next: [E05]}
+      - {id: E01, name: The accounting rule is saved, type: endEvent, lane: GL_MGR, page: 8}
+      - {id: E02, name: The criterion is saved, type: endEvent, lane: GL_MGR, page: 8}
+      - {id: E03, name: The accounting rule change is saved, type: endEvent, lane: GL_MGR, page: 9}
+      - {id: E04, name: The selected criteria are deleted, type: endEvent, lane: GL_MGR, page: 9}
+      - {id: E05, name: The criterion change is saved, type: endEvent, lane: GL_MGR, page: 9}
+  - id: PFF-SEA-05
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: PFF-SEB
+  name: Setting Up Billing
+  chapter: 2
+  page: 11
+  processes:
+  - id: PFF-SEB-01
+    name: Setting Up Invoice Forms
+    page: 11
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed page 11. Invoice forms are added, updated, or deleted on the Invoice Form page in Functional Setup Manager. Only the description can be updated. The guide does not state what happens after Save."
+    steps:
+      - {id: S01, name: An invoice form needs to be maintained, type: startEvent, lane: BILL_SPEC, page: 11, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: BILL_SPEC, page: 11, next: [{to: S03, label: Adding an Invoice Form}, {to: S06, label: Modifying or Deleting an Invoice Form}]}
+      - {id: S03, name: "In Functional Setup Manager, select the Public Sector offering, the Fees and Payments functional area, and Manage Public Sector Invoice Forms", type: userTask, lane: BILL_SPEC, page: 11, next: [S04]}
+      - {id: S04, name: "On the Invoice Form page, click Add and enter a name and description", type: userTask, lane: BILL_SPEC, page: 11, next: [S05]}
+      - {id: S05, name: Click Save, type: userTask, lane: BILL_SPEC, page: 11, next: [E01]}
+      - {id: S06, name: "On the Invoice Form page, select the row for the form", type: userTask, lane: BILL_SPEC, page: 11, next: [S07]}
+      - {id: S07, name: "On the Invoice form details drawer, choose an action", type: exclusiveGateway, lane: BILL_SPEC, page: 11, next: [{to: S08, label: Update the invoice form description}, {to: S09, label: Delete the invoice form}]}
+      - {id: S08, name: Update the invoice form description, type: userTask, lane: BILL_SPEC, page: 11, next: [S10]}
+      - {id: S09, name: Delete the invoice form and confirm the permanent deletion, type: userTask, lane: BILL_SPEC, page: 11, next: [S10]}
+      - {id: S10, name: Click Save, type: userTask, lane: BILL_SPEC, page: 11, next: [E02]}
+      - {id: E01, name: The invoice form is saved, type: endEvent, lane: BILL_SPEC, page: 11}
+      - {id: E02, name: The invoice form change is saved, type: endEvent, lane: BILL_SPEC, page: 11}
+  - id: PFF-SEB-02
+    name: Setting Up Bill Types
+    page: 11
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 11-12. Bill types are added, updated, or deleted on the Bill Type page. The Bill Type field cannot be edited. Invoice forms and autonumbering are set up in other sections. The guide does not state what happens after Save."
+    steps:
+      - {id: S01, name: A bill type needs to be maintained, type: startEvent, lane: BILL_SPEC, page: 11, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: BILL_SPEC, page: 11, next: [{to: S03, label: Adding a Bill Type}, {to: S06, label: Modifying or Deleting a Bill Type}]}
+      - {id: S03, name: "In Functional Setup Manager, select the Public Sector offering, the Fees and Payments functional area, and Manage Bill Types", type: userTask, lane: BILL_SPEC, page: 11, next: [S04]}
+      - {id: S04, name: "On the Bill Type page, click Add and enter Bill Type and Description", type: userTask, lane: BILL_SPEC, page: 11, next: [S05]}
+      - {id: S05, name: Select Invoice Form and Invoice Series, type: userTask, lane: BILL_SPEC, page: 12, next: [S09]}
+      - {id: S06, name: "On the Bill Type page, select the row for the bill type", type: userTask, lane: BILL_SPEC, page: 12, next: [S07]}
+      - {id: S07, name: "On the Bill type details drawer, choose an action", type: exclusiveGateway, lane: BILL_SPEC, page: 12, next: [{to: S08, label: Update the bill type field values}, {to: S10, label: Delete the bill type}]}
+      - {id: S08, name: Update the bill type field values. The Bill Type field cannot be edited, type: userTask, lane: BILL_SPEC, page: 12, next: [S09]}
+      - {id: S09, name: Click Save, type: userTask, lane: BILL_SPEC, page: 12, next: [E01]}
+      - {id: S10, name: Delete the bill type and confirm the permanent deletion, type: userTask, lane: BILL_SPEC, page: 12, next: [S09]}
+      - {id: E01, name: The bill type change is saved, type: endEvent, lane: BILL_SPEC, page: 12}
+- id: PFF-SDA
+  name: Setting Up Deposit Accounts
+  chapter: 3
+  page: 13
+  processes:
+  - id: PFF-SDA-01
+    name: Deposit Account Setup Overview
+    page: 13
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Deposit account setup overview (page 13): the four setup tasks in order. Field-level procedures are in the later L3s. Drafted by hand; unreviewed."
+    steps:
+      - {id: S01, name: Agency provides services on a cash deposit basis, type: startEvent, lane: IT_APP_ADMIN, page: 13, next: [S02]}
+      - {id: S02, name: Set up an autonumber rule for the deposit account number type, type: userTask, lane: IT_APP_ADMIN, page: 13, notes: "Defined on the autonumbering page. After an autonumber is set up, review any change to the sequential number carefully to avoid errors.", next: [S03]}
+      - {id: S03, name: "Configure the deposit account options in Functional Setup Manager: Setup Public Sector offering, functional area Fees and Payments, task Manage Deposit Account Options, click Add", type: userTask, lane: IT_APP_ADMIN, page: 13, notes: These are agency-level options that apply to all deposit accounts., next: [S04]}
+      - {id: S04, name: Set up the purpose lookup values for lookup type ORA_PSC_CC_DEPOSIT_PURPOSE, type: userTask, lane: IT_APP_ADMIN, page: 13, notes: "Agencies define their own purpose values, which are assigned when a deposit account is established.", next: [S05]}
+      - {id: S05, name: Set up the deposit accounts, type: userTask, lane: IT_APP_ADMIN, page: 13, next: [E01]}
+      - {id: E01, name: Deposit accounts ready, type: endEvent, lane: IT_APP_ADMIN, page: 13}
+  - id: PFF-SDA-02
+    name: Setting Up Deposit Account Options
+    page: 13
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 13-14. Agency options for every deposit account are entered in Functional Setup Manager. Currency Code displays the value from Agency Options. Assign Multiple Projects and Assign Multiple Transactions allow more than one project or transaction on an account. The guide does not state a save after the fields."
+    steps:
+      - {id: S01, name: Deposit account options need to be configured, type: startEvent, lane: APP_IMPL, page: 13, next: [S02]}
+      - {id: S02, name: "In Functional Setup Manager, select the Public Sector offering, the Fees and Payments functional area, and Manage Deposit Account Options", type: userTask, lane: APP_IMPL, page: 13, next: [S03]}
+      - {id: S03, name: "On the Deposit Account Options page, click Add", type: userTask, lane: APP_IMPL, page: 13, next: [S04]}
+      - {id: S04, name: "Enter Account Auto Number Rule, Assign Multiple Projects, Assign Multiple Transactions, Initial Deposit, Minimum Balance, Minimum Deposit, Department, and Document Group", type: userTask, lane: APP_IMPL, page: 14, next: [E01]}
+      - {id: E01, name: Deposit account option values are entered, type: endEvent, lane: APP_IMPL, page: 14}
+  - id: PFF-SDA-03
+    name: Setting Up Deposit Accounts
+    page: 14
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 14-17. Account information, funding, and an owner are entered in Oracle Permitting and Licensing from Billing and Payment. Account Status values are Active, Inactive, and Closed. Verification Status values are Pending verification, Verified, and Verification failed. Account Type values are Trust account and Escrow account. Access Type values are All transactions and projects, Assigned transactions, No charge, and Assigned projects. Purpose uses lookup ORA_PSC_CC_DEPOSIT_PURPOSE. Initial Deposit, Minimum Balance, and Minimum Deposit default from deposit account options and can be overridden. Available Balance is displayed. Deposit Bank Account Name is used to import deposits from cash management. Changing owners is in Managing Owners."
+    steps:
+      - {id: S01, name: A deposit account needs to be set up, type: startEvent, lane: APP_IMPL, page: 14, next: [S02]}
+      - {id: S02, name: "Select Billing and Payment > Deposit Accounts", type: userTask, lane: APP_IMPL, page: 14, next: [S03]}
+      - {id: S03, name: "On the Deposit Accounts page, click Add", type: userTask, lane: APP_IMPL, page: 14, next: [S04]}
+      - {id: S04, name: "On the Add Account drawer, enter Name", type: userTask, lane: APP_IMPL, page: 14, next: [S05]}
+      - {id: S05, name: "Select Account Status, Verification Status, Purpose, Account Type, and Access Type, set Allow Auto-Pay, and review Initial Deposit", type: userTask, lane: APP_IMPL, page: 15, next: [S06]}
+      - {id: S06, name: "Review Minimum Balance and Minimum Deposit, and enter Account Description", type: userTask, lane: APP_IMPL, page: 16, next: [S07]}
+      - {id: S07, name: "Continue to add funding and owner information, and click Save", type: userTask, lane: APP_IMPL, page: 16, next: [S08]}
+      - {id: S08, name: "Select Billing and Payment > Deposit Accounts", type: userTask, lane: APP_IMPL, page: 16, next: [S09]}
+      - {id: S09, name: "In Funding and Security Information, click Add", type: userTask, lane: APP_IMPL, page: 16, next: [S10]}
+      - {id: S10, name: Select a Funding Type, type: exclusiveGateway, lane: APP_IMPL, page: 16, next: [{to: S11, label: Cash Deposit}, {to: S12, label: Letter of Credit}]}
+      - {id: S11, name: Search for and select the Deposit Bank Account Name, type: userTask, lane: APP_IMPL, page: 16, next: [S13]}
+      - {id: S12, name: "Enter Number, Issuer Name, Issuer Address, Amount, Start and Expiration Date, and Renewable", type: userTask, lane: APP_IMPL, page: 16, next: [S13]}
+      - {id: S13, name: "Continue to add owner information, and click Save", type: userTask, lane: APP_IMPL, page: 16, next: [S14]}
+      - {id: S14, name: "Select Billing and Payment > Deposit Accounts", type: userTask, lane: APP_IMPL, page: 17, next: [S15]}
+      - {id: S15, name: "In the Owner section, select the Owners tab and choose an account owner type", type: exclusiveGateway, lane: APP_IMPL, page: 17, next: [{to: S16, label: Individual}, {to: S17, label: Business}]}
+      - {id: S16, name: Click Assign to search for and select the name, type: userTask, lane: APP_IMPL, page: 17, next: [S18]}
+      - {id: S17, name: "Enter the business contact information, then click Assign Authorized User", type: userTask, lane: APP_IMPL, page: 17, next: [S18]}
+      - {id: S18, name: Click Save, type: userTask, lane: APP_IMPL, page: 17, next: [E01]}
+      - {id: E01, name: The deposit account is saved, type: endEvent, lane: APP_IMPL, page: 17}
+  - id: PFF-SDA-04
+    name: Managing Owners
+    page: 17
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed page 17. Ownership is changed on the Owners tab in Oracle Permitting and Licensing. At least one owner must be a primary owner. The guide does not give a separate click path for setting the primary owner."
+    steps:
+      - {id: S01, name: Deposit account ownership needs to be changed, type: startEvent, lane: APP_IMPL, page: 17, next: [S02]}
+      - {id: S02, name: "Select Billing and Payment > Deposit Accounts", type: userTask, lane: APP_IMPL, page: 17, next: [S03]}
+      - {id: S03, name: "On the Deposit Account page, click the row for the deposit account", type: userTask, lane: APP_IMPL, page: 17, next: [S04]}
+      - {id: S04, name: "On the Overview page, click Owners", type: userTask, lane: APP_IMPL, page: 17, next: [S05]}
+      - {id: S05, name: Click the row for the current owner if you want to revise existing information, type: userTask, lane: APP_IMPL, page: 17, next: [S06]}
+      - {id: S06, name: Click Change Ownership, type: userTask, lane: APP_IMPL, page: 17, next: [S07]}
+      - {id: S07, name: Choose how to change the owner, type: exclusiveGateway, lane: APP_IMPL, page: 17, next: [{to: S08, label: Replace Owner}, {to: S09, label: Additional Owner}]}
+      - {id: S08, name: "Select an Inactive Reason Code, enter comments, select an Account Owner Type, and click Assign", type: userTask, lane: APP_IMPL, page: 17, next: [S10]}
+      - {id: S09, name: Select the Account Owner Type and click Assign, type: userTask, lane: APP_IMPL, page: 17, next: [S10]}
+      - {id: S10, name: Click Save, type: userTask, lane: APP_IMPL, page: 17, next: [E01]}
+      - {id: E01, name: The ownership change is saved, type: endEvent, lane: APP_IMPL, page: 17}
+  - id: PFF-SDA-05
+    name: Managing Authorized Users
+    page: 17
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 17-19. Agency staff add, delete, or inactivate authorized users in Oracle Permitting and Licensing. Agency staff or the account owner can send an invitation. A public user must already be registered, and communication templates must exist before an invite is sent. The guide does not give the registration steps. The invited public user accepts the invite. The account owner voids an unaccepted invite. Revoke access and grant additional access have no separate click path. Action choices are Make deposit, Download documents, Receive balance notification, Pay fees, Print statement, Update account, and Upload documents."
+    steps:
+      - {id: S01, name: Authorized users for a deposit account need to be maintained, type: startEvent, lane: APP_IMPL, page: 17, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: APP_IMPL, page: 18, next: [{to: S03, label: Adding an Authorized User}, {to: S08, label: Deleting an Authorized User}, {to: S11, label: Inactivating an Authorized User}, {to: S16, label: Inviting an Authorized User}, {to: S21, label: Accepting an Invite}, {to: S24, label: Voiding an Invite}]}
+      - {id: S03, name: "Select Billing and Payment > Deposit Accounts", type: userTask, lane: APP_IMPL, page: 18, next: [S04]}
+      - {id: S04, name: "Click Authorized Users, then click Assign Authorized User and click Select", type: userTask, lane: APP_IMPL, page: 18, next: [S05]}
+      - {id: S05, name: Click a row on the Authorized Users page, type: userTask, lane: APP_IMPL, page: 18, next: [S06]}
+      - {id: S06, name: "On the Assign Authorized User page, specify the actions the user can do", type: userTask, lane: APP_IMPL, page: 18, next: [S07]}
+      - {id: S07, name: Click Save, type: userTask, lane: APP_IMPL, page: 18, next: [E01]}
+      - {id: S08, name: "Select Billing and Payment > Deposit Accounts and click Authorized Users", type: userTask, lane: APP_IMPL, page: 18, next: [S09]}
+      - {id: S09, name: Click the row for the authorized user, type: userTask, lane: APP_IMPL, page: 18, next: [S10]}
+      - {id: S10, name: Click Delete and confirm the permanent deletion, type: userTask, lane: APP_IMPL, page: 18, next: [E02]}
+      - {id: S11, name: "Select Billing and Payment > Deposit Accounts and click Authorized Users", type: userTask, lane: APP_IMPL, page: 18, next: [S12]}
+      - {id: S12, name: Click the row for the authorized user, type: userTask, lane: APP_IMPL, page: 18, next: [S13]}
+      - {id: S13, name: Change the Assign Status to Inactive, type: userTask, lane: APP_IMPL, page: 18, next: [S14]}
+      - {id: S14, name: Click Save, type: userTask, lane: APP_IMPL, page: 18, next: [E03]}
+      - {id: S16, name: "Select Billing and Payment > Deposit Accounts and click the deposit account", type: userTask, lane: APP_IMPL, page: 18, next: [S17]}
+      - {id: S17, name: Click Authorized Users, type: userTask, lane: APP_IMPL, page: 19, next: [S18]}
+      - {id: S18, name: Click Invite User and enter the email address and name, type: userTask, lane: APP_IMPL, page: 19, next: [S19]}
+      - {id: S19, name: Select the access you want to grant, type: userTask, lane: APP_IMPL, page: 19, next: [S20]}
+      - {id: S20, name: Submit and confirm to send the invitation, type: userTask, lane: APP_IMPL, page: 19, next: [E04]}
+      - {id: S21, name: "How does the invited user open the invitation?", type: exclusiveGateway, lane: PUBLIC_USER, page: 19, next: [{to: S22, label: Deposit Account User Invites tile}, {to: S23, label: link in the email}]}
+      - {id: S22, name: "On the Deposit Account User Invitation List page, select a row to accept", type: userTask, lane: PUBLIC_USER, page: 19, next: [S23]}
+      - {id: S23, name: Click Accept and confirm to be added as an authorized user, type: userTask, lane: PUBLIC_USER, page: 19, next: [E05]}
+      - {id: S24, name: "On the Permitting and Licensing homepage, select the Deposit Account User Invites tile and click the deposit account", type: userTask, lane: CUSTOMER, page: 19, next: [S25]}
+      - {id: S25, name: "On the Deposit Account User Invitation List page, select an invitation that has not been accepted", type: userTask, lane: CUSTOMER, page: 19, next: [S26]}
+      - {id: S26, name: Click Void, type: userTask, lane: CUSTOMER, page: 19, next: [E06]}
+      - {id: E01, name: The authorized user is saved, type: endEvent, lane: APP_IMPL, page: 18}
+      - {id: E02, name: The authorized user is deleted, type: endEvent, lane: APP_IMPL, page: 18}
+      - {id: E03, name: The authorized user is inactive, type: endEvent, lane: APP_IMPL, page: 18}
+      - {id: E04, name: The invitation is sent, type: endEvent, lane: APP_IMPL, page: 19}
+      - {id: E05, name: The invite is accepted, type: endEvent, lane: PUBLIC_USER, page: 19}
+      - {id: E06, name: The invite is voided, type: endEvent, lane: CUSTOMER, page: 19}
+  - id: PFF-SDA-06
+    name: Managing Project Assignments
+    page: 19
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 19-20. Projects are assigned, removed, or inactivated on the Projects tab in Oracle Permitting and Licensing. Assign Status choices are Active and Inactive. The guide only says to select Yes when the account is the Primary Account."
+    steps:
+      - {id: S01, name: Project assignments for a deposit account need to be maintained, type: startEvent, lane: APP_IMPL, page: 19, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: APP_IMPL, page: 19, next: [{to: S03, label: Assigning Projects}, {to: S09, label: Removing Assigned Projects}, {to: S13, label: Inactivating Assigned Projects}]}
+      - {id: S03, name: "Select Billing and Payment > Deposit Accounts and click Projects", type: userTask, lane: APP_IMPL, page: 19, next: [S04]}
+      - {id: S04, name: "Click the row for a project to revise it, or click Assign Project to assign a new project", type: userTask, lane: APP_IMPL, page: 19, next: [S05]}
+      - {id: S05, name: "On the Assign window, select the Project Code", type: userTask, lane: APP_IMPL, page: 19, next: [S06]}
+      - {id: S06, name: Select an Assign Status, type: exclusiveGateway, lane: APP_IMPL, page: 19, next: [{to: S07, label: Active}, {to: S07, label: Inactive}]}
+      - {id: S07, name: Select Yes to indicate this is the Primary Account, type: userTask, lane: APP_IMPL, page: 19, next: [S08]}
+      - {id: S08, name: Click Save, type: userTask, lane: APP_IMPL, page: 19, next: [E01]}
+      - {id: S09, name: "Select Billing and Payment > Deposit Accounts and click Projects", type: userTask, lane: APP_IMPL, page: 19, next: [S10]}
+      - {id: S10, name: Click the row for the project and click Delete, type: userTask, lane: APP_IMPL, page: 19, next: [S11]}
+      - {id: S11, name: Confirm the permanent deletion, type: userTask, lane: APP_IMPL, page: 19, next: [E02]}
+      - {id: S13, name: "Select Billing and Payment > Deposit Accounts and click Projects", type: userTask, lane: APP_IMPL, page: 20, next: [S14]}
+      - {id: S14, name: Change the Assign Status to Inactive, type: userTask, lane: APP_IMPL, page: 20, next: [S15]}
+      - {id: S15, name: Click Save, type: userTask, lane: APP_IMPL, page: 20, next: [E03]}
+      - {id: E01, name: The project assignment is saved, type: endEvent, lane: APP_IMPL, page: 19}
+      - {id: E02, name: The project assignment is deleted, type: endEvent, lane: APP_IMPL, page: 19}
+      - {id: E03, name: The project assignment is inactive, type: endEvent, lane: APP_IMPL, page: 20}
+  - id: PFF-SDA-07
+    name: Managing Transaction Assignments
+    page: 20
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 20-21. Transaction types and transactions are assigned, removed, or inactivated on the Transactions tab in Oracle Permitting and Licensing. The guide does not state a save after assigning a transaction type or a transaction."
+    steps:
+      - {id: S01, name: Transaction assignments for a deposit account need to be maintained, type: startEvent, lane: APP_IMPL, page: 20, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: APP_IMPL, page: 20, next: [{to: S03, label: Assigning Transaction Types}, {to: S05, label: Assigning Transactions}, {to: S07, label: Removing Assigned Transaction Types or Transactions}, {to: S10, label: Inactivating Assigned Transaction Types or Transactions}]}
+      - {id: S03, name: "Select Billing and Payment > Deposit Accounts and click Transactions", type: userTask, lane: APP_IMPL, page: 20, next: [S04]}
+      - {id: S04, name: Click Assign Transaction Type and select a transaction type, type: userTask, lane: APP_IMPL, page: 20, next: [E01]}
+      - {id: S05, name: "Select Billing and Payment > Deposit Accounts and click Transactions", type: userTask, lane: APP_IMPL, page: 20, next: [S06]}
+      - {id: S06, name: Click Assign Transaction and select a transaction, type: userTask, lane: APP_IMPL, page: 20, next: [E02]}
+      - {id: S07, name: "Select Billing and Payment > Deposit Accounts and click Transactions", type: userTask, lane: APP_IMPL, page: 20, next: [S08]}
+      - {id: S08, name: Click the row for the transaction and click Delete, type: userTask, lane: APP_IMPL, page: 20, next: [S09]}
+      - {id: S09, name: Confirm the permanent deletion, type: userTask, lane: APP_IMPL, page: 20, next: [E03]}
+      - {id: S10, name: "Select Billing and Payment > Deposit Accounts and click Transactions", type: userTask, lane: APP_IMPL, page: 20, next: [S11]}
+      - {id: S11, name: Change the Assign Status to Inactive, type: userTask, lane: APP_IMPL, page: 20, next: [S12]}
+      - {id: S12, name: Click Save, type: userTask, lane: APP_IMPL, page: 21, next: [E04]}
+      - {id: E01, name: The transaction type is selected, type: endEvent, lane: APP_IMPL, page: 20}
+      - {id: E02, name: The transaction is selected, type: endEvent, lane: APP_IMPL, page: 20}
+      - {id: E03, name: The assignment is deleted, type: endEvent, lane: APP_IMPL, page: 20}
+      - {id: E04, name: The assignment is inactive, type: endEvent, lane: APP_IMPL, page: 21}
+  - id: PFF-SDA-08
+    name: Managing Attachments
+    page: 21
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed page 21. Attachments are added, viewed, downloaded, or deleted on the Attachments tab in Oracle Permitting and Licensing. Agency staff can also grant upload and download access. Owners can view, upload, download, and grant that access. Authorized users can view and, when granted access, upload or download. The guide does not give a click path for granting access. Category and subcategory are tied to document groups linked on the Deposit Account Options page."
+    steps:
+      - {id: S01, name: Deposit account attachments need to be maintained, type: startEvent, lane: APP_IMPL, page: 21, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: APP_IMPL, page: 21, next: [{to: S03, label: Adding Attachments}, {to: S07, label: Viewing Details}, {to: S09, label: Downloading Attachments}, {to: S11, label: Deleting Attachments}]}
+      - {id: S03, name: "Select Billing and Payment > Deposit Accounts and click Attachments", type: userTask, lane: APP_IMPL, page: 21, next: [S04]}
+      - {id: S04, name: Click Add and choose the file to upload, type: userTask, lane: APP_IMPL, page: 21, next: [S05]}
+      - {id: S05, name: Optionally enter a Description and Category or Subcategory, type: userTask, lane: APP_IMPL, page: 21, next: [S06]}
+      - {id: S06, name: Click Upload, type: userTask, lane: APP_IMPL, page: 21, next: [E01]}
+      - {id: S07, name: "On the Attachments page, select an attachment to view its details", type: userTask, lane: APP_IMPL, page: 21, next: [E02]}
+      - {id: S09, name: Select an attachment and click Download, type: userTask, lane: APP_IMPL, page: 21, next: [S10]}
+      - {id: S10, name: Choose where to save the file, type: userTask, lane: APP_IMPL, page: 21, next: [E03]}
+      - {id: S11, name: Select an attachment and click Delete, type: userTask, lane: APP_IMPL, page: 21, next: [S12]}
+      - {id: S12, name: Click Delete to delete the file, type: userTask, lane: APP_IMPL, page: 21, next: [E04]}
+      - {id: E01, name: The attachment is uploaded, type: endEvent, lane: APP_IMPL, page: 21}
+      - {id: E02, name: The Attachment details drawer shows who uploaded the document and who last updated it, type: endEvent, lane: APP_IMPL, page: 21}
+      - {id: E03, name: The attachment is downloaded, type: endEvent, lane: APP_IMPL, page: 21}
+      - {id: E04, name: The attachment is deleted, type: endEvent, lane: APP_IMPL, page: 21}
+  - id: PFF-SDA-09
+    name: Managing Notifications
+    page: 22
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Deposit account notifications (page 22): templates by event code and the low-balance communication. Drafted by hand; unreviewed."
+    steps:
+      - {id: S01, name: Agency wants deposit account notifications, type: startEvent, lane: IT_APP_ADMIN, page: 22, next: [S02]}
+      - {id: S02, name: "Add, change or delete communication templates on the Communication Event Details page for the deposit event codes", type: userTask, lane: IT_APP_ADMIN, page: 22, notes: "Event codes: BNP-DEPOSIT-ACCESS, BNP-DEPOSIT-ACCOUNT, BNP-DEPOSIT-FUND, BNP-DEPOSIT-INVITE and BNP-DEPOSIT-RECEIVED. The template defines the content and recipients.", next: [S03]}
+      - {id: S03, name: Send the communication when a deposit account event occurs, type: serviceTask, lane: SYS_IT, page: 22, notes: "Events: access modified, account established, funds needed, user invited, first deposit received.", next: [S04]}
+      - {id: S04, name: "Available balance below the minimum balance?", type: exclusiveGateway, lane: SYS_IT, page: 22, notes: "Checked when an account is established, the minimum balance is updated, a fee is paid from deposit funds, or a deposit is reversed.", next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: Send a communication requesting the deposit of funds, type: serviceTask, lane: SYS_IT, page: 22, next: [S06]}
+      - {id: S06, name: View the notification on the Communication Center page, type: userTask, lane: IT_APP_ADMIN, page: 22, next: [E01]}
+      - {id: E01, name: Notification sent, type: endEvent, lane: IT_APP_ADMIN, page: 22}
+  - id: PFF-SDA-10
+    name: Managing Accounting
+    page: 22
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Deposit account accounting entries (page 22). The guide does not say whether entries are automatic; modelled as automatic. Drafted by hand; unreviewed."
+    steps:
+      - {id: S01, name: Deposit account transaction occurs, type: startEvent, lane: SYS_FIN, page: 22, next: [S02]}
+      - {id: S02, name: "Accounting event for the transaction enabled?", type: exclusiveGateway, lane: SYS_FIN, page: 22, notes: "Agency staff view, enable and disable accounting events on the Accounting Event page. Inferred: that a disabled event creates no entry is assumed; the guide does not say so.", next: [{to: S03, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S03, name: Create the accounting entry for the transaction, type: serviceTask, lane: SYS_FIN, page: 22, notes: "Entries cover a deposit received, a reversal of deposit, a fee paid with deposit funds, a reversal of fee, a refund of fee to the deposit account and a refund of the balance in the deposit account. The guide says agency staff can create these entries and does not say whether they are created automatically or by staff; modelled as automatic.", next: [E01]}
+      - {id: E01, name: Accounting handled, type: endEvent, lane: SYS_FIN, page: 22}
+  - id: PFF-SDA-11
+    name: Migrating Deposit Account Data
+    page: 22
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "No L4 flow built: Printed pages 22-23 list payload rules for the publicSectorDepositAccounts REST API. Migrated accounts need Verification Status Pending Verification, Funding Type Cash Deposit, a zero or positive balance, account and ownership information, and role PSC_MANAGE_MIGRATION. There is no click path. Printed page 24 is blank. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Migrating Deposit Account Data", type: startEvent, lane: FIN_APP_ADMIN, page: 23, next: [S01]}
+      - {id: S01, name: Prepare a JSON payload for account migration, type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: "Payload must contain only account and ownership information; all migrated accounts must have Verification Status = Pending Verification, Funding Type Value = Cash Deposit, and a zero or positive balance.", next: [S02]}
+      - {id: S02, name: Set required REST headers in the payload, type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: "Headers: REST-Framework-Version = 3; X-Psc-Rt-Save-Type = I.", next: [S03]}
+      - {id: S03, name: Migrate accounts via publicSectorDepositAccounts REST API, type: serviceTask, lane: SYS_IT, page: 23, app_service: publicSectorDepositAccounts REST API, next: [S04]}
+      - {id: S04, name: "Assign authorized users, projects and transactions after import", type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: These assignments are performed after the initial account migration., next: [E01]}
+      - {id: E01, name: Migration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 23}
+- id: PFF-SEF
+  name: Setting Up Fees
+  chapter: 4
+  page: 25
+  processes:
+  - id: PFF-SEF-01
+    name: Setting Up Fee Items
+    page: 25
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed page 25. Adding, modifying, and deleting fee items. Revenue code details are displayed only when there is integration with third-party payment systems, and the allocated percentages must sum to 100. The fee item name cannot be changed. Printed page 26 starts Setting Up Fee Schedules."
+    steps:
+      - {id: S01, name: A fee item needs to be maintained, type: startEvent, lane: APP_IMPL, page: 25, next: [S02]}
+      - {id: S02, name: "In the Functional Setup Manager, select Setup: Public Sector <Offering> > Functional Area: Fees and Payments > Task: Manage Fee Items", type: userTask, lane: APP_IMPL, page: 25, next: [S03]}
+      - {id: S03, name: "Which fee item action?", type: exclusiveGateway, lane: APP_IMPL, page: 25, next: [{to: S04, label: Adding Fee Items}, {to: S09, label: Modifying Fee Items}, {to: S11, label: Deleting Fee Items}]}
+      - {id: S04, name: "On the Fee Items page, click Add", type: userTask, lane: APP_IMPL, page: 25, next: [S05]}
+      - {id: S05, name: "On the New fee item drawer, enter a name, a description, and optionally a department", type: userTask, lane: APP_IMPL, page: 25, next: [S06]}
+      - {id: S06, name: Verify that the Enabled switch is turned on, type: userTask, lane: APP_IMPL, page: 25, next: [S07]}
+      - {id: S07, name: "In Revenue code details, add up to four unique revenue codes and percentage allocations that sum to 100", type: userTask, lane: APP_IMPL, page: 25, next: [S08]}
+      - {id: S08, name: Click Save, type: userTask, lane: APP_IMPL, page: 25, next: [E01]}
+      - {id: S09, name: "On the Fee Item page, select the fee item row", type: userTask, lane: APP_IMPL, page: 25, next: [S10]}
+      - {id: S10, name: "On the Fee Item Details page, change the description, department, enabled status, or revenue code details, then click Save", type: userTask, lane: APP_IMPL, page: 25, next: [E01]}
+      - {id: S11, name: "On the Fee Item page, select the fee item row", type: userTask, lane: APP_IMPL, page: 25, next: [S12]}
+      - {id: S12, name: "On the Fee item details drawer, click Delete", type: userTask, lane: APP_IMPL, page: 25, next: [E02]}
+      - {id: E01, name: The fee item is saved, type: endEvent, lane: APP_IMPL, page: 25}
+      - {id: E02, name: The fee item is deleted, type: endEvent, lane: APP_IMPL, page: 25}
+  - id: PFF-SEF-02
+    name: Setting Up Fee Schedules
+    page: 26
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 26-34. Fee items and OCI Process Automation decision models are prerequisites named here and set up in other sections. Community Development Code Enforcement supports only one fee item for each fee decision model. Adjustment, discount, and credit fee items are required only when the agency integrates with Oracle Receivables. Only the PSC System Administrator role can delete current or historical effective-dated rows or an entire fee schedule. Deleting an effective-dated entry also removes it from the fee mapping. After a definition is saved, end date fields are read-only. Changing Model Name, Version, Service Name, Map Fee Item, Map Fee Amount, or Mapping Source requires re-migrating the application type with Import Management from Functional Setup Manager. One line on printed page 30 is unreadable and is not a step. Code Enforcement Overdue Fees and Code Enforcement Violation Fees also need Map Fee Reference. Estimated fees apply only to the current license renewal activity. The Recalculate Fees button does not calculate estimated fees. Setting Up Agency Time Zone Conversion starts later on printed page 34."
+    steps:
+      - {id: S01, name: A fee schedule needs to be maintained, type: startEvent, lane: APP_IMPL, page: 26, next: [S02]}
+      - {id: S02, name: "Which fee schedule action?", type: exclusiveGateway, lane: APP_IMPL, page: 26, next: [{to: S03, label: Adding Fee Schedules}, {to: S08, label: Working with Effective Dates in Fee Schedules}, {to: S14, label: Modifying or Deleting Fee Schedules}, {to: S19, label: Modifying Fee Items on the Fee Schedule}, {to: S25, label: Deleting Fee Items from the Fee Schedule}, {to: S28, label: Adding Fee Items Based on Form Designer Attributes}, {to: S34, label: Adding Fee Items with Other Mapping Sources}, {to: S43, label: Estimating Fees for Renewal and Penalties}, {to: S48, label: Converting Estimated License Renewal Fees to Payable}, {to: S50, label: Using Separate Fee Models for Renewable Permits}]}
+      - {id: S03, name: "In the Functional Setup Manager, select Setup: Public Sector <Offering> > Functional Area: Fees and Payments > Task: Manage Fee Schedules", type: userTask, lane: APP_IMPL, page: 26, next: [S04]}
+      - {id: S04, name: "On the Fee Schedule page, click + Add", type: userTask, lane: APP_IMPL, page: 26, next: [S05]}
+      - {id: S05, name: "Enter the effective start date, fee schedule ID, description, and default fee item", type: userTask, lane: APP_IMPL, page: 26, next: [S06]}
+      - {id: S06, name: "Enter a refund fee item, and when the agency integrates with Oracle Receivables enter the adjustment, discount, and credit fee items", type: userTask, lane: APP_IMPL, page: 27, next: [S07]}
+      - {id: S07, name: Click Save, type: userTask, lane: APP_IMPL, page: 27, next: [E01]}
+      - {id: S08, name: Select a fee schedule on the Fee Schedule list page, type: userTask, lane: APP_IMPL, page: 27, next: [S09]}
+      - {id: S09, name: "On the Fee Schedule Details page, click Add New Effective Date", type: userTask, lane: APP_IMPL, page: 27, next: [S10]}
+      - {id: S10, name: Enter the effective start date, type: userTask, lane: APP_IMPL, page: 27, next: [S11]}
+      - {id: S11, name: "How are the fee items added?", type: exclusiveGateway, lane: APP_IMPL, page: 27, next: [{to: S12, label: add fee items}, {to: S13, label: Copy Previous Effective Date}]}
+      - {id: S12, name: "In the Fee items section, add fee items", type: userTask, lane: APP_IMPL, page: 27, next: [E02]}
+      - {id: S13, name: Click Copy Previous Effective Date, type: userTask, lane: APP_IMPL, page: 27, next: [E02]}
+      - {id: S14, name: "On the Fee Schedule page, select the fee schedule row", type: userTask, lane: APP_IMPL, page: 28, next: [S15]}
+      - {id: S15, name: "Modify or delete the fee schedule?", type: exclusiveGateway, lane: APP_IMPL, page: 28, next: [{to: S16, label: Modify}, {to: S18, label: Delete}]}
+      - {id: S16, name: "On the Fee Schedule Details page, change the description, default fee item, refund fee item, or Receivables adjustment fee items", type: userTask, lane: APP_IMPL, page: 28, next: [S17]}
+      - {id: S17, name: "If you made any changes, click Save", type: userTask, lane: APP_IMPL, page: 28, next: [E03]}
+      - {id: S18, name: "If you have permission to delete the fee schedule, click Delete", type: userTask, lane: APP_IMPL, page: 29, next: [E04]}
+      - {id: S19, name: Select the fee schedule associated with the fee item, type: userTask, lane: APP_IMPL, page: 29, next: [S20]}
+      - {id: S20, name: "In the Fee Items section, select the fee item", type: userTask, lane: APP_IMPL, page: 29, next: [S21]}
+      - {id: S21, name: "Which decision-model mapping?", type: exclusiveGateway, lane: APP_IMPL, page: 29, next: [{to: S22, label: Form Designer}, {to: S23, label: Map Fee Attribute}]}
+      - {id: S22, name: "For fees assessed during the application process, select Form Designer", type: userTask, lane: APP_IMPL, page: 29, next: [S24]}
+      - {id: S23, name: "For additional fees such as citation fees, click the Map Fee Attribute link and update the fee map definition", type: userTask, lane: APP_IMPL, page: 29, next: [S24]}
+      - {id: S24, name: "Turn the Pay Now switch on or off, and if you made any changes click Save", type: userTask, lane: APP_IMPL, page: 29, next: [E05]}
+      - {id: S25, name: Select the fee schedule associated with the fee item, type: userTask, lane: APP_IMPL, page: 29, next: [S26]}
+      - {id: S26, name: "In the Fee Items section, select the fee item", type: userTask, lane: APP_IMPL, page: 29, next: [S27]}
+      - {id: S27, name: "On the Fee item details drawer, click Delete", type: userTask, lane: APP_IMPL, page: 29, next: [E06]}
+      - {id: S28, name: Select a fee schedule on the Fee Schedule list page, type: userTask, lane: APP_IMPL, page: 30, next: [S29]}
+      - {id: S29, name: "On the Fee Schedule Details page, click + Add in the Fee items section", type: userTask, lane: APP_IMPL, page: 30, next: [S30]}
+      - {id: S30, name: "On the New fee item drawer, enter the model name, version, service name, map fee item, map fee amount, and Pay Now", type: userTask, lane: APP_IMPL, page: 30, next: [S31]}
+      - {id: S31, name: Applies to Type, type: exclusiveGateway, lane: APP_IMPL, page: 30, next: [{to: S32, label: Origination}, {to: S32, label: Amendment}, {to: S32, label: Renewal}, {to: S32, label: Renewal Estimate}]}
+      - {id: S32, name: Set Mapping Source to Form designer, type: userTask, lane: APP_IMPL, page: 30, next: [S33]}
+      - {id: S33, name: Click Save, type: userTask, lane: APP_IMPL, page: 30, next: [E07]}
+      - {id: S34, name: Select a fee schedule on the Fee Schedule list page, type: userTask, lane: APP_IMPL, page: 31, next: [S35]}
+      - {id: S35, name: "On the Fee Schedule Details page, click + Add in the Fee items section", type: userTask, lane: APP_IMPL, page: 31, next: [S36]}
+      - {id: S36, name: "On the Fee item details drawer, enter the model name, version, service name, map fee item, map fee amount, and Pay Now", type: userTask, lane: APP_IMPL, page: 31, next: [S37]}
+      - {id: S37, name: Applies to type, type: exclusiveGateway, lane: APP_IMPL, page: 31, next: [{to: S38, label: Origination}, {to: S38, label: Amendment}, {to: S38, label: Renewal}, {to: S38, label: Renewal Estimate}]}
+      - {id: S38, name: Mapping Source, type: exclusiveGateway, lane: APP_IMPL, page: 32, next: [{to: S40, label: Appeal for Planning Application}, {to: S40, label: District based}, {to: S40, label: Code Enforcement Case Fees}, {to: S39, label: Code Enforcement Overdue Fees}, {to: S39, label: Code Enforcement Violation Fees}, {to: S40, label: Time Recording for Planning Application}, {to: S40, label: Time Recording for Plan Review}, {to: S40, label: Time Recording for Inspection}, {to: S40, label: Time Recording for Code Enforcement Case}, {to: S40, label: Time Recording for Code Enforcement Inspection}]}
+      - {id: S39, name: Select Map Fee Reference, type: userTask, lane: APP_IMPL, page: 33, next: [S40]}
+      - {id: S40, name: Click the Map Fee Attributes link, type: userTask, lane: APP_IMPL, page: 33, next: [S41]}
+      - {id: S41, name: "Enter the effective start date, effective end date, and transaction attribute", type: userTask, lane: APP_IMPL, page: 33, next: [S42]}
+      - {id: S42, name: Click OK, type: userTask, lane: APP_IMPL, page: 33, next: [E08]}
+      - {id: S43, name: Go to the Fee Schedule list page and select or add a schedule, type: userTask, lane: APP_IMPL, page: 34, next: [S44]}
+      - {id: S44, name: Select or add a fee item row, type: userTask, lane: APP_IMPL, page: 34, next: [S45]}
+      - {id: S45, name: "Select the fee model, enable Renewal Estimate, and click Save", type: userTask, lane: APP_IMPL, page: 34, next: [S46]}
+      - {id: S46, name: Run the Generate Fees process for Business Licenses and select Estimated Renewal Fees, type: userTask, lane: APP_IMPL, page: 34, next: [S47]}
+      - {id: S47, name: "From the Permitting and Licensing home page, open the license and click the Fees and Payments tab", type: userTask, lane: APP_IMPL, page: 34, next: [E09]}
+      - {id: S48, name: Run the Generate Fees process for Business Licenses with Convert Estimated Fees to Payable, type: userTask, lane: APP_IMPL, page: 34, next: [S49]}
+      - {id: S49, name: "The business owner completes the renewal application, pays the fees, and submits the application", type: userTask, lane: CUSTOMER, page: 34, next: [E10]}
+      - {id: S50, name: "On the Fee Schedule Details page, select the fee model", type: userTask, lane: APP_IMPL, page: 34, next: [S51]}
+      - {id: S51, name: "For Applies to Type, select Renewal", type: userTask, lane: APP_IMPL, page: 34, next: [S52]}
+      - {id: S52, name: Click Save, type: userTask, lane: APP_IMPL, page: 34, next: [E11]}
+      - {id: E01, name: The fee schedule is saved, type: endEvent, lane: APP_IMPL, page: 27}
+      - {id: E02, name: The effective-dated fee schedule entry is added, type: endEvent, lane: APP_IMPL, page: 27}
+      - {id: E03, name: The fee schedule changes are saved, type: endEvent, lane: APP_IMPL, page: 28}
+      - {id: E04, name: The fee schedule is deleted, type: endEvent, lane: APP_IMPL, page: 29}
+      - {id: E05, name: The fee item on the fee schedule is saved, type: endEvent, lane: APP_IMPL, page: 29}
+      - {id: E06, name: The fee item is deleted from the fee schedule, type: endEvent, lane: APP_IMPL, page: 29}
+      - {id: E07, name: The form designer fee item is saved, type: endEvent, lane: APP_IMPL, page: 30}
+      - {id: E08, name: The fee attributes are mapped, type: endEvent, lane: APP_IMPL, page: 33}
+      - {id: E09, name: Estimated Fees is displayed on the Fees and Payments tab, type: endEvent, lane: APP_IMPL, page: 34}
+      - {id: E10, name: The renewal application is submitted and the fees are paid, type: endEvent, lane: CUSTOMER, page: 34}
+      - {id: E11, name: "When a permit renewal is submitted, fees are calculated", type: endEvent, lane: APP_IMPL, page: 34}
+  - id: PFF-SEF-03
+    name: Setting Up Agency Time Zone Conversion for Fee Calculations
+    page: 34
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 34-35. Enable Convert to Agency's Time Zone for Fee Calculation from the Permitting and Licensing homepage. If an agency opts out, Submit Date, Received Date, and Current Date continue to be converted to the agency time zone. No disable procedure is given."
+    steps:
+      - {id: S01, name: Agency time zone conversion for fee calculations needs to be enabled, type: startEvent, lane: APP_IMPL, page: 34, next: [S02]}
+      - {id: S02, name: "From the Permitting and Licensing homepage, select Setup and Maintenance of Offerings", type: userTask, lane: APP_IMPL, page: 35, next: [S03]}
+      - {id: S03, name: "From the Setup drop-down list, select your offering", type: userTask, lane: APP_IMPL, page: 35, next: [S04]}
+      - {id: S04, name: Select the Change Feature Opt In link, type: userTask, lane: APP_IMPL, page: 35, next: [S05]}
+      - {id: S05, name: "In the Public Sector offering row, click the pencil icon in the Features column", type: userTask, lane: APP_IMPL, page: 35, next: [S06]}
+      - {id: S06, name: "In the Convert to Agency's Time Zone for Fee Calculation row, select the Enable checkbox", type: userTask, lane: APP_IMPL, page: 35, next: [S07]}
+      - {id: S07, name: Click Done, type: userTask, lane: APP_IMPL, page: 35, next: [E01]}
+      - {id: E01, name: Agency time zone conversion for fee calculation is enabled, type: endEvent, lane: APP_IMPL, page: 35}
+  - id: PFF-SEF-04
+    name: Setting Up Global Fee Attributes
+    page: 35
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 35-38. The attribute name must begin with Global_ and match the fee decision model input, and both must be numeric. Global fee attributes are not mapped on fee mapping pages. A missing value for the applicable effective period is supplied as 0. The Fee Calculator uses the current effective-dated values. Navigation to the Global Fee Attributes page is not given, and the add procedure does not say to click Save. Only the PSC System Administrator role can delete current or historical rows or a whole global fee attribute. Migration between environments is described without a procedure. Printed page 39 starts Mapping Form Fields to Decision Model Attributes."
+    steps:
+      - {id: S01, name: A global fee attribute needs to be maintained, type: startEvent, lane: APP_IMPL, page: 35, next: [S02]}
+      - {id: S02, name: "Which global fee attribute action?", type: exclusiveGateway, lane: APP_IMPL, page: 36, next: [{to: S03, label: Adding Global Fee Attributes}, {to: S07, label: Add New Effective Date}, {to: S10, label: To modify a global fee attribute}, {to: S15, label: To delete a global fee attribute}]}
+      - {id: S03, name: "On the Global Fee Attributes page, click + Add", type: userTask, lane: APP_IMPL, page: 36, next: [S04]}
+      - {id: S04, name: "Enter classification Global, the effective start date, and a description", type: userTask, lane: APP_IMPL, page: 36, next: [S05]}
+      - {id: S05, name: "Click Add and enter an attribute name beginning with Global_, a description, and a value", type: userTask, lane: APP_IMPL, page: 36, next: [S06]}
+      - {id: S06, name: Turn on the Enabled switch, type: userTask, lane: APP_IMPL, page: 37, next: [E01]}
+      - {id: S07, name: "On the Global Fee Attributes page, click Add New Effective Date", type: userTask, lane: APP_IMPL, page: 37, next: [S08]}
+      - {id: S08, name: Enter the effective start date, type: userTask, lane: APP_IMPL, page: 37, next: [S09]}
+      - {id: S09, name: "How are the fee attributes added?", type: exclusiveGateway, lane: APP_IMPL, page: 37, next: [{to: S19, label: search for or add items}, {to: S20, label: Copy Previous Effective Date}]}
+      - {id: S10, name: Select the Date Range containing the attribute, type: userTask, lane: APP_IMPL, page: 38, next: [S11]}
+      - {id: S11, name: "In the Fee Attributes section, select the attribute row", type: userTask, lane: APP_IMPL, page: 38, next: [S12]}
+      - {id: S12, name: "Which field is updated?", type: exclusiveGateway, lane: APP_IMPL, page: 38, next: [{to: S13, label: Description}, {to: S13, label: Attribute Value}, {to: S13, label: Enabled status}]}
+      - {id: S13, name: Update the selected field, type: userTask, lane: APP_IMPL, page: 38, next: [S14]}
+      - {id: S14, name: Select Save, type: userTask, lane: APP_IMPL, page: 38, next: [E03]}
+      - {id: S15, name: Select the Date Range containing the attribute, type: userTask, lane: APP_IMPL, page: 38, next: [S16]}
+      - {id: S16, name: "In the Fee Attributes section, select the attribute row", type: userTask, lane: APP_IMPL, page: 38, next: [S17]}
+      - {id: S17, name: Select the Delete action for the attribute, type: userTask, lane: APP_IMPL, page: 38, next: [S18]}
+      - {id: S18, name: Select Save, type: userTask, lane: APP_IMPL, page: 38, next: [E04]}
+      - {id: S19, name: "In the Fee attributes section, search for or add items", type: userTask, lane: APP_IMPL, page: 37, next: [E02]}
+      - {id: S20, name: Click Copy Previous Effective Date, type: userTask, lane: APP_IMPL, page: 37, next: [E02]}
+      - {id: E01, name: The global fee attribute is enabled, type: endEvent, lane: APP_IMPL, page: 37}
+      - {id: E02, name: The effective-dated global fee attribute entry is added, type: endEvent, lane: APP_IMPL, page: 37}
+      - {id: E03, name: The global fee attribute changes are saved, type: endEvent, lane: APP_IMPL, page: 38}
+      - {id: E04, name: The global fee attribute is removed from the configuration, type: endEvent, lane: APP_IMPL, page: 38}
+  - id: PFF-SEF-05
+    name: Mapping Form Fields to Decision Model Attributes
+    page: 39
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 39-41. Map only the decision model attributes required for the current transaction type. Global fee attributes are not shown on the Fee Mapping page. A grid is mapped from Transaction Object and then Transaction Attribute. Printed page 42 has no procedure. Chapter 5 starts on printed page 43."
+    steps:
+      - {id: S01, name: Intake form fields need to be mapped to decision model attributes, type: startEvent, lane: APP_IMPL, page: 39, next: [S02]}
+      - {id: S02, name: "Which transaction type page?", type: exclusiveGateway, lane: APP_IMPL, page: 40, next: [{to: S03, label: "Business License Setup > Business License Type"}, {to: S04, label: "Permit Setup > Permit Type"}, {to: S05, label: "Planning and Zoning Setup > Planning Application Type"}, {to: S06, label: "Code Enforcement Setup > Issue Subtype"}]}
+      - {id: S03, name: "Open Business License Setup > Business License Type", type: userTask, lane: APP_IMPL, page: 40, next: [S07]}
+      - {id: S04, name: "Open Permit Setup > Permit Type", type: userTask, lane: APP_IMPL, page: 40, next: [S07]}
+      - {id: S05, name: "Open Planning and Zoning Setup > Planning Application Type", type: userTask, lane: APP_IMPL, page: 40, next: [S07]}
+      - {id: S06, name: "Open Code Enforcement Setup > Issue Subtype", type: userTask, lane: APP_IMPL, page: 40, next: [S07]}
+      - {id: S07, name: Select the transaction type to view in the designer, type: userTask, lane: APP_IMPL, page: 40, next: [S08]}
+      - {id: S08, name: Click Design Form, type: userTask, lane: APP_IMPL, page: 40, next: [S09]}
+      - {id: S09, name: Click Next while in the application form setup step, type: userTask, lane: APP_IMPL, page: 40, next: [S10]}
+      - {id: S10, name: "What is mapped?", type: exclusiveGateway, lane: APP_IMPL, page: 40, next: [{to: S11, label: Record Type Attribute}, {to: S12, label: Transaction Object}]}
+      - {id: S11, name: Select the record type attribute to map to the decision model attribute, type: userTask, lane: APP_IMPL, page: 41, next: [S13]}
+      - {id: S12, name: "Select the grid from Transaction Object, then select its attribute from Transaction Attribute", type: userTask, lane: APP_IMPL, page: 40, next: [S13]}
+      - {id: S13, name: Click Save, type: userTask, lane: APP_IMPL, page: 41, next: [E01]}
+      - {id: E01, name: The fee mapping is saved, type: endEvent, lane: APP_IMPL, page: 41}
+- id: PFF-SEP
+  name: Setting Up Payments
+  chapter: 5
+  page: 43
+  processes:
+  - id: PFF-SEP-01
+    name: Payment Setup Overview
+    page: 43
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "No L4 flow built: Overview of payment setup on printed page 43. The procedures are the later sections. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Payment Setup Overview", type: startEvent, lane: FIN_APP_ADMIN, page: 43, next: [S01]}
+      - {id: S01, name: Choose payment integration method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 43, next: [{to: S02, label: Integrate with Fusion Payments}, {to: S03, label: Integrate with Third-Party Payment providers}, {to: S04, label: "Record cash, checks, offline, and trust account payments"}]}
+      - {id: S02, name: Enable online credit card and electronic check processing via supported gateways, type: userTask, lane: FIN_APP_ADMIN, page: 43, notes: Enables payment through supported payment gateways., next: [S05]}
+      - {id: S03, name: Set up own Payment Gateways via OPAL REST APIs, type: userTask, lane: FIN_APP_ADMIN, page: 43, notes: Enables setup of custom gateways for third-party providers., next: [S05]}
+      - {id: S04, name: Enable manual recording in OPAL, type: userTask, lane: FIN_APP_ADMIN, page: 43, notes: "Covers cash, checks, offline, and trust account payments.", next: [S05]}
+      - {id: S05, name: Enable delivered payment gateways, type: userTask, lane: FIN_APP_ADMIN, page: 43, next: [S06]}
+      - {id: S06, name: Set up payment adapters, type: userTask, lane: FIN_APP_ADMIN, page: 43, next: [S07]}
+      - {id: S07, name: Set up payment options at agency and department level, type: userTask, lane: FIN_APP_ADMIN, page: 43, notes: Configuration required for both levels., next: [E01]}
+      - {id: E01, name: Payment setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 43}
+  - id: PFF-SEP-02
+    name: Managing Payment Gateways
+    page: 43
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 43-44. Enable or disable a delivered payment gateway on the Gateway page. Disabling a gateway also disables its payment adapters. The payment setup overview on this page is a separate section."
+    steps:
+      - {id: S01, name: A payment gateway needs to be enabled or disabled, type: startEvent, lane: APP_IMPL, page: 43, next: [S02]}
+      - {id: S02, name: "Select Payment Setup > Payment Gateway", type: userTask, lane: APP_IMPL, page: 43, next: [S03]}
+      - {id: S03, name: Click a row on the Gateway page, type: userTask, lane: APP_IMPL, page: 44, next: [S04]}
+      - {id: S04, name: "Enable or disable the payment gateway?", type: exclusiveGateway, lane: APP_IMPL, page: 44, next: [{to: S05, label: enable}, {to: S06, label: disable}]}
+      - {id: S05, name: "On the Summary tab, turn the Enabled switch on", type: userTask, lane: APP_IMPL, page: 44, next: [E01]}
+      - {id: S06, name: "On the Summary tab, turn the Enabled switch off", type: userTask, lane: APP_IMPL, page: 44, next: [E02]}
+      - {id: E01, name: The payment gateway is enabled, type: endEvent, lane: APP_IMPL, page: 44}
+      - {id: E02, name: The payment gateway is disabled, type: endEvent, lane: APP_IMPL, page: 44}
+  - id: PFF-SEP-03
+    name: Setting Up Payment Adapters
+    page: 44
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 44-46. Add, modify, or delete payment adapters. Adapter mode is Live or Test. Configuration IDs described here are TIMEOUT, HELPDESK, MAX_LIMIT_AMT, MAX_LIMIT_CURR, and REFUND_PERIOD. The Adapter Name cannot be edited. Setting Up Agency Payment Options starts on printed page 46."
+    steps:
+      - {id: S01, name: A payment adapter needs to be maintained, type: startEvent, lane: APP_IMPL, page: 44, next: [S02]}
+      - {id: S02, name: "Which payment adapter action?", type: exclusiveGateway, lane: APP_IMPL, page: 44, next: [{to: S03, label: Adding a Payment Adapter}, {to: S12, label: Modifying a Payment Adapter}, {to: S14, label: Deleting Payment Adapters}]}
+      - {id: S03, name: "Select Payment Setup > Payment Adapter", type: userTask, lane: APP_IMPL, page: 44, next: [S04]}
+      - {id: S04, name: "On the Payment Adapter page, click Add", type: userTask, lane: APP_IMPL, page: 44, next: [S05]}
+      - {id: S05, name: Enter a Payment Adapter ID and select the payment gateway, type: userTask, lane: APP_IMPL, page: 44, next: [S06]}
+      - {id: S06, name: Adapter Mode, type: exclusiveGateway, lane: APP_IMPL, page: 44, next: [{to: S07, label: Live}, {to: S07, label: Test}]}
+      - {id: S07, name: Turn the Enabled switch on, type: userTask, lane: APP_IMPL, page: 44, next: [S08]}
+      - {id: S08, name: "On the Adapter Configuration tab, click Add and enter an ID, name, and value", type: userTask, lane: APP_IMPL, page: 44, next: [S09]}
+      - {id: S09, name: "On the Adapter Method tab, click Add", type: userTask, lane: APP_IMPL, page: 45, next: [S10]}
+      - {id: S10, name: Select a Payment Method and turn the Enabled switch on, type: userTask, lane: APP_IMPL, page: 46, next: [S11]}
+      - {id: S11, name: Click Save, type: userTask, lane: APP_IMPL, page: 46, next: [E01]}
+      - {id: S12, name: "Select Payment Setup > Payment Adapter and click a row", type: userTask, lane: APP_IMPL, page: 46, next: [S13]}
+      - {id: S13, name: "Update the adapter summary, configuration, or payment method, or delete the adapter, then click Save", type: userTask, lane: APP_IMPL, page: 46, next: [E01]}
+      - {id: S14, name: "Select Payment Setup > Payment Adapter", type: userTask, lane: APP_IMPL, page: 46, next: [S15]}
+      - {id: S15, name: "Click Edit, select the payment adapters, and click Delete", type: userTask, lane: APP_IMPL, page: 46, next: [E02]}
+      - {id: E01, name: The payment adapter is saved, type: endEvent, lane: APP_IMPL, page: 46}
+      - {id: E02, name: The payment adapters are deleted, type: endEvent, lane: APP_IMPL, page: 46}
+  - id: PFF-SEP-04
+    name: Setting Up Agency Payment Options
+    page: 46
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 46-49. CASH is the cash drawer method and uses cash, personal checks, or cashier's checks. Payment Adapter ID is unavailable for CASH. Cashier session, cash receipt, and deposit slip number rules, Reopen Cashier Session, Require ID Verification, and Default Payment apply only to CASH. Default Payment values are CASH, CSCK, and PRCK. Turning the reinstate fee switch off allows a void. Turning it on allows a reverse and shows Returned Payment Fee ID, Refund Fee Item ID, Returned Payment Fee Amount, and Fee Currency. Agency ID and Payment Method cannot be edited. Department payment options start on printed page 49."
+    steps:
+      - {id: S01, name: An agency payment option needs to be maintained, type: startEvent, lane: APP_IMPL, page: 46, next: [S02]}
+      - {id: S02, name: "Which agency payment option action?", type: exclusiveGateway, lane: APP_IMPL, page: 46, next: [{to: S03, label: Adding Agency Payment Options}, {to: S12, label: Modifying Agency Payment Options}, {to: S14, label: Deleting Agency Payment Options}]}
+      - {id: S03, name: "Select Payment Setup > Agency Payment Options", type: userTask, lane: APP_IMPL, page: 46, next: [S04]}
+      - {id: S04, name: "On the Agency Payment Options page, click Add", type: userTask, lane: APP_IMPL, page: 46, next: [S05]}
+      - {id: S05, name: Select the Agency ID and Payment Method, type: userTask, lane: APP_IMPL, page: 46, next: [S06]}
+      - {id: S06, name: Enabled User, type: exclusiveGateway, lane: APP_IMPL, page: 47, next: [{to: S07, label: Agency Staff}, {to: S07, label: All Users}, {to: S07, label: Public User}]}
+      - {id: S07, name: "Enter the payment adapter, or for CASH the number rules, payment reference prefix, and default payment", type: userTask, lane: APP_IMPL, page: 47, next: [S08]}
+      - {id: S08, name: Reinstate Fee, type: exclusiveGateway, lane: APP_IMPL, page: 48, next: [{to: S11, label: void the payment}, {to: S09, label: reverse the payment}]}
+      - {id: S09, name: Enter Returned Payment Fee ID and Refund Fee Item ID, type: userTask, lane: APP_IMPL, page: 48, next: [S10]}
+      - {id: S10, name: Enter Returned Payment Fee Amount and Fee Currency, type: userTask, lane: APP_IMPL, page: 49, next: [S11]}
+      - {id: S11, name: Click Save, type: userTask, lane: APP_IMPL, page: 49, next: [E01]}
+      - {id: S12, name: "Select Payment Setup > Agency Payment Options and click a row", type: userTask, lane: APP_IMPL, page: 49, next: [S13]}
+      - {id: S13, name: "Update the payment option fields or delete the payment option, then click Save", type: userTask, lane: APP_IMPL, page: 49, next: [E01]}
+      - {id: S14, name: "Select Payment Setup > Agency Payment Options", type: userTask, lane: APP_IMPL, page: 49, next: [S15]}
+      - {id: S15, name: "Click Select Multiple, select the agency payment options, and click Delete", type: userTask, lane: APP_IMPL, page: 49, next: [E02]}
+      - {id: E01, name: The agency payment option is saved, type: endEvent, lane: APP_IMPL, page: 49}
+      - {id: E02, name: The agency payment options are deleted, type: endEvent, lane: APP_IMPL, page: 49}
+  - id: PFF-SEP-05
+    name: Setting Up Department Payment Options
+    page: 49
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 49-50. Department payment options. Payment Adapter ID is unavailable for CASH. Cash Receipts Number Rule is available only for CASH. The default payment reference prefix is EPAY. Cash drawers start on printed page 51."
+    steps:
+      - {id: S01, name: A department payment option needs to be maintained, type: startEvent, lane: APP_IMPL, page: 49, next: [S02]}
+      - {id: S02, name: "Which department payment option action?", type: exclusiveGateway, lane: APP_IMPL, page: 49, next: [{to: S03, label: Adding Department Payment Options}, {to: S07, label: Modifying Department Payment Options}, {to: S09, label: Deleting Department Payment Options}]}
+      - {id: S03, name: "Select Payment Setup > Department Payment Options", type: userTask, lane: APP_IMPL, page: 49, next: [S04]}
+      - {id: S04, name: "On the Department Payment Options page, click Add", type: userTask, lane: APP_IMPL, page: 49, next: [S05]}
+      - {id: S05, name: Select the Agency ID and Department, type: userTask, lane: APP_IMPL, page: 49, next: [S06]}
+      - {id: S06, name: "Select the Payment Method, Payment Adapter ID or Cash Receipts Number Rule, and Payment Reference Prefix, then click Save", type: userTask, lane: APP_IMPL, page: 50, next: [E01]}
+      - {id: S07, name: "Select Payment Setup > Department Payment Options and click a row", type: userTask, lane: APP_IMPL, page: 50, next: [S08]}
+      - {id: S08, name: "Update the payment option fields or delete the payment option, then click Save", type: userTask, lane: APP_IMPL, page: 50, next: [E01]}
+      - {id: S09, name: "Select Payment Setup > Department Payment Options", type: userTask, lane: APP_IMPL, page: 50, next: [S10]}
+      - {id: S10, name: "Click Edit, select the department payment options, and click Delete", type: userTask, lane: APP_IMPL, page: 50, next: [E02]}
+      - {id: E01, name: The department payment option is saved, type: endEvent, lane: APP_IMPL, page: 50}
+      - {id: E02, name: The department payment options are deleted, type: endEvent, lane: APP_IMPL, page: 50}
+  - id: PFF-SEP-06
+    name: Setting Up Cash Drawers
+    page: 51
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 51-52. Cash drawers are logical and are not linked to a physical drawer. New rows are enabled by default. Tolerance Amount is the overage or shortage a cashier can reconcile without a manager. Fields and Save are unavailable when the drawer is assigned to an open cashier session. Delete is unavailable when the drawer is assigned to a cashier session. Only one cashier session can be open at a time. Bank reconciliation options start on printed page 52."
+    steps:
+      - {id: S01, name: A cash drawer needs to be maintained, type: startEvent, lane: CASH_MGR, page: 51, next: [S02]}
+      - {id: S02, name: "Which cash drawer action?", type: exclusiveGateway, lane: CASH_MGR, page: 51, next: [{to: S03, label: Adding a Cash Drawer}, {to: S08, label: Modifying or Deleting a Cash Drawer}]}
+      - {id: S03, name: "In the Functional Setup Manager, select Setup: Public Sector <Offering> > Functional Area: Fees and Payments > Task: Manage Cash Drawers", type: userTask, lane: CASH_MGR, page: 51, next: [S04]}
+      - {id: S04, name: "On the Cash Drawer page, click Add", type: userTask, lane: CASH_MGR, page: 51, next: [S05]}
+      - {id: S05, name: "Enter the cash drawer ID, description, currency, and tolerance amount", type: userTask, lane: CASH_MGR, page: 51, next: [S06]}
+      - {id: S06, name: Cash Reconciliation, type: exclusiveGateway, lane: CASH_MGR, page: 51, next: [{to: S07, label: One Cashier Session per Cash Drawer}, {to: S07, label: Multiple Cashier Sessions per Cash Drawer}]}
+      - {id: S07, name: Click Save, type: userTask, lane: CASH_MGR, page: 51, next: [E01]}
+      - {id: S08, name: "On the Cash Drawer page, select the cash drawer row", type: userTask, lane: CASH_MGR, page: 51, next: [S09]}
+      - {id: S09, name: "What change is made on the Cash drawer details page?", type: exclusiveGateway, lane: CASH_MGR, page: 52, next: [{to: S10, label: Update the cash drawer field values}, {to: S11, label: Enable or disable}, {to: S12, label: Delete}]}
+      - {id: S10, name: Update the cash drawer field values and click Save, type: userTask, lane: CASH_MGR, page: 52, next: [E02]}
+      - {id: S11, name: Enable or disable the cash drawer and click Save, type: userTask, lane: CASH_MGR, page: 52, next: [E02]}
+      - {id: S12, name: Click Delete, type: userTask, lane: CASH_MGR, page: 52, next: [E03]}
+      - {id: E01, name: The cash drawer is saved, type: endEvent, lane: CASH_MGR, page: 51}
+      - {id: E02, name: The cash drawer changes are saved, type: endEvent, lane: CASH_MGR, page: 52}
+      - {id: E03, name: The cash drawer is deleted, type: endEvent, lane: CASH_MGR, page: 52}
+  - id: PFF-SEP-07
+    name: Setting Up Bank Reconciliation Options
+    page: 52
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 52-53. Configure OPAL bank reconciliation options. Bank statement reconciliation is performed in Oracle Cash Management, and this section does not give that procedure. Options are required for both Payment and Refund and for every payment method the agency uses. Cash is not valid for refunds. Start Date is unavailable when Cash Management is not selected. The only reconciliation system code named is Cash Management. Transaction type must be an enabled lookup from Manage Cash Management lookups. Third-party payments start on printed page 53."
+    steps:
+      - {id: S01, name: Bank reconciliation options need to be configured, type: startEvent, lane: CASH_MGR, page: 52, next: [S02]}
+      - {id: S02, name: "Select Payment Setup > Bank Reconciliation Options", type: userTask, lane: CASH_MGR, page: 52, next: [S03]}
+      - {id: S03, name: "On the Bank Reconciliations Options page, click Add", type: userTask, lane: CASH_MGR, page: 52, next: [S04]}
+      - {id: S04, name: Transaction Category, type: exclusiveGateway, lane: CASH_MGR, page: 52, next: [{to: S05, label: Payment}, {to: S05, label: Refund}]}
+      - {id: S05, name: Payment Method, type: exclusiveGateway, lane: CASH_MGR, page: 52, next: [{to: S06, label: Cash}, {to: S06, label: Check}, {to: S06, label: Cashier check}, {to: S06, label: Credit Card}, {to: S06, label: Debit Card}, {to: S06, label: Offline}]}
+      - {id: S06, name: "Enable the option, select Cash Management, and enter the start date and bank account", type: userTask, lane: CASH_MGR, page: 52, next: [S07]}
+      - {id: S07, name: Select the business unit and enter a transaction type lookup code, type: userTask, lane: CASH_MGR, page: 53, next: [S08]}
+      - {id: S08, name: Reference Text, type: exclusiveGateway, lane: CASH_MGR, page: 53, next: [{to: S09, label: Check number}, {to: S09, label: Payment reference ID}, {to: S09, label: Payment transaction ID}, {to: S09, label: Refund reference ID}, {to: S09, label: Refund transaction ID}, {to: S09, label: Deposit slip number}, {to: S09, label: a static value}]}
+      - {id: S09, name: Description Text Option Code, type: exclusiveGateway, lane: CASH_MGR, page: 53, next: [{to: S10, label: Check number}, {to: S10, label: Payment reference ID}, {to: S10, label: Payment transaction ID}, {to: S10, label: Refund reference ID}, {to: S10, label: Refund transaction ID}, {to: S10, label: Deposit slip number}, {to: S10, label: a static value}]}
+      - {id: S10, name: Error Handling Option Code, type: exclusiveGateway, lane: CASH_MGR, page: 53, next: [{to: S11, label: Continue on error}, {to: S11, label: Stop on error}]}
+      - {id: S11, name: Click Save, type: userTask, lane: CASH_MGR, page: 53, next: [E01]}
+      - {id: E01, name: The bank reconciliation option is saved, type: endEvent, lane: CASH_MGR, page: 53}
+  - id: PFF-SEP-08
+    name: Setting Up Third-Party Payments
+    page: 53
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: review
+    relevance_note: Not the operational system. POSSE is the system of record (2026-10-17).
+    status: l4-draft
+    notes: "Printed pages 53-55. Preliminary third-party setup is in My Oracle Support Doc ID KB104180, which is not a procedure in this section. The guide does not say to click Save after entering the options. Punch-out to a third-party page needs the additional configuration in that document. Contextual help applies when users choose between Oracle payment methods and third-party methods. Printed page 56 has no procedure. Chapter 6 starts on printed page 57."
+    steps:
+      - {id: S01, name: Third-party payments need to be set up or viewed, type: startEvent, lane: APP_IMPL, page: 53, next: [S02]}
+      - {id: S02, name: "Which third-party payment action?", type: exclusiveGateway, lane: APP_IMPL, page: 53, next: [{to: S03, label: Configuring Third Party Payment Options}, {to: S08, label: Viewing Third Party Payments}]}
+      - {id: S03, name: "Select Payment Setup > Third Party Payment Options", type: userTask, lane: APP_IMPL, page: 53, next: [S04]}
+      - {id: S04, name: "On the Third Party Payment Options page, click Add", type: userTask, lane: APP_IMPL, page: 53, next: [S05]}
+      - {id: S05, name: "Enter the payment reference prefix and the fee, refund, and disclaimer options", type: userTask, lane: APP_IMPL, page: 54, next: [S06]}
+      - {id: S06, name: Punch-out User, type: exclusiveGateway, lane: APP_IMPL, page: 54, next: [{to: S07, label: No User}, {to: S07, label: Public User}, {to: S07, label: Agency Staff}, {to: S07, label: All Users}]}
+      - {id: S07, name: "From the page finder, open the Contextual Help page and define the contextual help for the payment method list", type: userTask, lane: APP_IMPL, page: 55, next: [E01]}
+      - {id: S08, name: "Go to Billing and Payment > Third Party Payments", type: userTask, lane: APP_IMPL, page: 55, next: [E02]}
+      - {id: E01, name: The third-party payment options are entered, type: endEvent, lane: APP_IMPL, page: 55}
+      - {id: E02, name: Third-party payments are displayed, type: endEvent, lane: APP_IMPL, page: 55}
+- id: PFF-INR
+  name: Integrating with Oracle Receivables
+  chapter: 6
+  page: 57
+  processes:
+  - id: PFF-INR-01
+    name: Oracle Receivables Integration Overview
+    page: 57
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 57-58. Enable Financials Cloud Applications for the accounting framework. Update the delivered transaction source ORA_PSCR to accept values instead of IDs for payment terms, transaction types, and memo line rules. Billing accounts, fee schedules, and the later receivable option sections are named without procedures here. After setup, the guide names Invoice Fees and Fines, Sync Invoice Status, and Create Oracle Receivable Receipt, without a run procedure. Setting Up Agency Receivable Options starts on printed page 59."
+    steps:
+      - {id: S01, name: The accounting framework needs to use Oracle Financials Cloud Accounting, type: startEvent, lane: GL_MGR, page: 57, next: [S02]}
+      - {id: S02, name: Navigate to Setup and Maintenance and select the Permitting and Licensing offering, type: userTask, lane: GL_MGR, page: 57, next: [S03]}
+      - {id: S03, name: Select the Accounting functional area, type: userTask, lane: GL_MGR, page: 57, next: [S04]}
+      - {id: S04, name: Select Change Feature Selection, type: userTask, lane: GL_MGR, page: 57, next: [S05]}
+      - {id: S05, name: "Click the pencil icon, select Financials Cloud Applications, and click Save and Close", type: userTask, lane: GL_MGR, page: 57, next: [E01]}
+      - {id: E01, name: Financials Cloud Applications is enabled, type: endEvent, lane: GL_MGR, page: 57}
+  - id: PFF-INR-02
+    name: Setting Up Agency Receivable Options
+    page: 59
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 59-60. Agency receivable options in Functional Setup Manager. Receivable activity names must match Oracle Receivables exactly. The Enabled switch turns the integration on. Profile Class Name is optional when late charges and penalties are the same for every application type. Oracle Permitting and Licensing generates negative miscellaneous receipts for refunds. Receipt options are the next section."
+    steps:
+      - {id: S01, name: Agency receivable options need to be defined, type: startEvent, lane: APP_IMPL, page: 59, next: [S02]}
+      - {id: S02, name: Select the Setup and Maintenance tile on the Agency Springboard, type: userTask, lane: APP_IMPL, page: 59, next: [S03]}
+      - {id: S03, name: "From the Setup drop-down list, select your offering", type: userTask, lane: APP_IMPL, page: 59, next: [S04]}
+      - {id: S04, name: Select Accounting from Functional Areas and then the Manage Agency Receivable Options task, type: userTask, lane: APP_IMPL, page: 59, next: [S05]}
+      - {id: S05, name: "On the Receivable Options for Agency page, click Add", type: userTask, lane: APP_IMPL, page: 59, next: [S06]}
+      - {id: S06, name: "Enter the Receivables system, business unit, reference data set, invoicing values, and receivable activity name", type: userTask, lane: APP_IMPL, page: 59, next: [S07]}
+      - {id: S07, name: Turn on Enabled and enter the on-account and refund receivable activities and optional profile class, type: userTask, lane: APP_IMPL, page: 60, next: [S08]}
+      - {id: S08, name: Click Save, type: userTask, lane: APP_IMPL, page: 60, next: [E01]}
+      - {id: E01, name: The agency receivable options are saved, type: endEvent, lane: APP_IMPL, page: 60}
+  - id: PFF-INR-03
+    name: Setting Up Agency Receivable Receipt Options
+    page: 60
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 60-61. Define receivable receipt options for each payment method. Receipt method name and remittance account name must match Oracle Receivables exactly. Record type receivable options start on printed page 61."
+    steps:
+      - {id: S01, name: Agency receivable receipt options need to be maintained, type: startEvent, lane: APP_IMPL, page: 60, next: [S02]}
+      - {id: S02, name: "Which receivable receipt option action?", type: exclusiveGateway, lane: APP_IMPL, page: 60, next: [{to: S03, label: Adding Receivable Receipt Options}, {to: S10, label: Modifying or Deleting Receivable Receipt Options}]}
+      - {id: S03, name: Select the Setup and Maintenance tile on the Agency Springboard, type: userTask, lane: APP_IMPL, page: 60, next: [S04]}
+      - {id: S04, name: "From the Setup drop-down list, select your offering", type: userTask, lane: APP_IMPL, page: 60, next: [S05]}
+      - {id: S05, name: "Select Accounting, Fees and Payments and then the Manage Agency Receivable Receipt Options task", type: userTask, lane: APP_IMPL, page: 60, next: [S06]}
+      - {id: S06, name: "On the Receivable Receipt Options page, click Add", type: userTask, lane: APP_IMPL, page: 60, next: [S07]}
+      - {id: S07, name: Select the Oracle Receivables system and the payment method, type: userTask, lane: APP_IMPL, page: 61, next: [S08]}
+      - {id: S08, name: Enter the receipt method name and remittance account name, type: userTask, lane: APP_IMPL, page: 61, next: [S09]}
+      - {id: S09, name: Click Save, type: userTask, lane: APP_IMPL, page: 61, next: [E01]}
+      - {id: S10, name: "On the Receivable Receipt Options for Agency page, select the row", type: userTask, lane: APP_IMPL, page: 61, next: [S11]}
+      - {id: S11, name: "Edit or delete the receipt options?", type: exclusiveGateway, lane: APP_IMPL, page: 61, next: [{to: S12, label: Edit}, {to: S13, label: Delete}]}
+      - {id: S12, name: Edit the receivable receipt options fields and click Save, type: userTask, lane: APP_IMPL, page: 61, next: [E01]}
+      - {id: S13, name: Delete the receipt options and click Save, type: userTask, lane: APP_IMPL, page: 61, next: [E02]}
+      - {id: E01, name: The receivable receipt options are saved, type: endEvent, lane: APP_IMPL, page: 61}
+      - {id: E02, name: The receivable receipt options are deleted, type: endEvent, lane: APP_IMPL, page: 61}
+  - id: PFF-INR-04
+    name: Setting Up Record Type Receivable Options
+    page: 61
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 61-62. The guide also gives Billing Setup > Record Type Receivable Options as the way to open the page, and a Functional Setup Manager task under Permit Types. Classification and Record Type cannot be changed. Profile Class Name is optional when late charges and penalties are the same for every application type. Fee item receivable options start on printed page 63."
+    steps:
+      - {id: S01, name: Record type receivable options need to be maintained, type: startEvent, lane: BILL_SPEC, page: 61, next: [S02]}
+      - {id: S02, name: "Which record type receivable action?", type: exclusiveGateway, lane: BILL_SPEC, page: 61, next: [{to: S03, label: Adding Receivable Options for a Record Type}, {to: S11, label: Modifying or Deleting Receivable Options for a Record Type}]}
+      - {id: S03, name: "How is the page opened?", type: exclusiveGateway, lane: BILL_SPEC, page: 61, next: [{to: S04, label: "Billing Setup > Record Type Receivable Options"}, {to: S05, label: Manage Record Type Receivable Options}]}
+      - {id: S04, name: "Select Billing Setup > Record Type Receivable Options", type: userTask, lane: BILL_SPEC, page: 61, next: [S07]}
+      - {id: S05, name: Select the Setup and Maintenance tile on the Agency Springboard and select your offering, type: userTask, lane: BILL_SPEC, page: 61, next: [S06]}
+      - {id: S06, name: Select Permit Types and then the Manage Record Type Receivable Options task, type: userTask, lane: BILL_SPEC, page: 61, next: [S07]}
+      - {id: S07, name: "On the Receivable Options for Record Types page, click Add", type: userTask, lane: BILL_SPEC, page: 61, next: [S08]}
+      - {id: S08, name: Classification, type: exclusiveGateway, lane: BILL_SPEC, page: 62, next: [{to: S09, label: "LIC (Business Licenses)"}, {to: S09, label: "PMT (Permits)"}, {to: S09, label: "PZ (Planning and Zoning)"}, {to: S09, label: "CE (Code Enforcement)"}]}
+      - {id: S09, name: "Select the record type, payment term, memo line identifier, receivable activity name, and optional profile class", type: userTask, lane: BILL_SPEC, page: 62, next: [S10]}
+      - {id: S10, name: Click Save, type: userTask, lane: BILL_SPEC, page: 62, next: [E01]}
+      - {id: S11, name: "On the Receivable Options for Record Types page, select the record type receivable options", type: userTask, lane: BILL_SPEC, page: 62, next: [S12]}
+      - {id: S12, name: "Edit or delete the receivable options?", type: exclusiveGateway, lane: BILL_SPEC, page: 62, next: [{to: S13, label: Edit}, {to: S14, label: Delete}]}
+      - {id: S13, name: Edit the receivable options fields and click Save, type: userTask, lane: BILL_SPEC, page: 62, next: [E01]}
+      - {id: S14, name: Delete the receivable options and click Save, type: userTask, lane: BILL_SPEC, page: 62, next: [E02]}
+      - {id: E01, name: The record type receivable options are saved, type: endEvent, lane: BILL_SPEC, page: 62}
+      - {id: E02, name: The record type receivable options are deleted, type: endEvent, lane: BILL_SPEC, page: 62}
+  - id: PFF-INR-05
+    name: Setting Up Fee Item Receivable Options
+    page: 63
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 63-64. The task is under Planning Application Types. Record Type is unavailable when All Record Types is on. Classification cannot be changed. Migrating customer accounts starts on printed page 64."
+    steps:
+      - {id: S01, name: Fee item receivable options need to be maintained, type: startEvent, lane: APP_IMPL, page: 63, next: [S02]}
+      - {id: S02, name: "Which fee item receivable action?", type: exclusiveGateway, lane: APP_IMPL, page: 63, next: [{to: S03, label: Adding Receivable Options for a Fee Item}, {to: S09, label: Modifying or Deleting Receivable Options for a Fee Item}]}
+      - {id: S03, name: "In the Functional Setup Manager, select your offering", type: userTask, lane: APP_IMPL, page: 63, next: [S04]}
+      - {id: S04, name: Select Planning Application Types and then the Manage Fee Item Receivable Options task, type: userTask, lane: APP_IMPL, page: 63, next: [S05]}
+      - {id: S05, name: "On the Receivable Options for Fee Items page, click Add", type: userTask, lane: APP_IMPL, page: 63, next: [S06]}
+      - {id: S06, name: Classification, type: exclusiveGateway, lane: APP_IMPL, page: 63, next: [{to: S07, label: "LIC (Business Licenses)"}, {to: S07, label: "PMT (Permits)"}, {to: S07, label: "PZ (Planning and Zoning)"}, {to: S07, label: "CE (Code Enforcement)"}]}
+      - {id: S07, name: "All Record Types or a record type?", type: exclusiveGateway, lane: APP_IMPL, page: 63, next: [{to: S08, label: All Record Types}, {to: S11, label: Record Type}]}
+      - {id: S08, name: "Select the fee item, enter the memo line identifier and receivable activity name, and click Save", type: userTask, lane: APP_IMPL, page: 63, next: [E01]}
+      - {id: S09, name: "On the Receivable Options for Fee Items page, select the fee item receivable options", type: userTask, lane: APP_IMPL, page: 63, next: [S10]}
+      - {id: S10, name: "Edit or delete the receivable options?", type: exclusiveGateway, lane: APP_IMPL, page: 64, next: [{to: S13, label: Edit}, {to: S14, label: Delete}]}
+      - {id: S11, name: Select the record type, type: userTask, lane: APP_IMPL, page: 63, next: [S12]}
+      - {id: S12, name: "Select the fee item, enter the memo line identifier and receivable activity name, and click Save", type: userTask, lane: APP_IMPL, page: 63, next: [E01]}
+      - {id: S13, name: Edit the receivable options fields and click Save, type: userTask, lane: APP_IMPL, page: 64, next: [E01]}
+      - {id: S14, name: Delete the receivable options and click Save, type: userTask, lane: APP_IMPL, page: 64, next: [E02]}
+      - {id: E01, name: The fee item receivable options are saved, type: endEvent, lane: APP_IMPL, page: 63}
+      - {id: E02, name: The fee item receivable options are deleted, type: endEvent, lane: APP_IMPL, page: 64}
+  - id: PFF-INR-06
+    name: Migrating Customer Accounts and Invoices
+    page: 64
+    node_type: process
+    primary_role: IT_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Printed pages 64-65. The seven migration steps are in order. Configure the invoice grouping rule, transaction source, and RA_INTERFACE_LINES context ORA_PSCR_MIGR before importing legacy invoices. Import Management screens are in Migrating Data Using Import Management, not in this section. Printed page 66 has no further procedure."
+    steps:
+      - {id: S01, name: Legacy customer accounts and invoices need to be migrated, type: startEvent, lane: AR_SPEC, page: 64, next: [S02]}
+      - {id: S02, name: "Create an invoice grouping rule for INTERFACE_LINE_ATTRIBUTE2, INTERFACE_LINE_ATTRIBUTE5, and INTERFACE_LINE_ATTRIBUTE12", type: userTask, lane: AR_SPEC, page: 64, next: [S03]}
+      - {id: S03, name: Create a transaction source using the agency receivable options transaction source set and legal entity, type: userTask, lane: AR_SPEC, page: 64, next: [S04]}
+      - {id: S04, name: "Set Type to Imported, enable automatic transaction numbering, use values for the attributes, and assign the invoice grouping rule", type: userTask, lane: AR_SPEC, page: 65, next: [S05]}
+      - {id: S05, name: "Search for flexfield code RA_INTERFACE_LINES and add context ORA_PSCR_MIGR for the record type, agency, record number, and fee record identifier", type: userTask, lane: AR_SPEC, page: 65, next: [S06]}
+      - {id: S06, name: Migrate or create customer accounts in Fusion Receivables for legacy data, type: userTask, lane: AR_SPEC, page: 64, next: [S07]}
+      - {id: S07, name: Migrate or create invoices in Fusion Receivables for legacy data, type: userTask, lane: AR_SPEC, page: 64, next: [S08]}
+      - {id: S08, name: "Migrate planning applications, permits, and business licenses transactions data", type: userTask, lane: APP_IMPL, page: 64, next: [S09]}
+      - {id: S09, name: Migrate references to customer accounts in Fusion Receivables and application data, type: userTask, lane: APP_IMPL, page: 64, next: [S10]}
+      - {id: S10, name: Migrate fee records with references to invoices in Fusion Receivables, type: userTask, lane: APP_IMPL, page: 64, next: [S11]}
+      - {id: S11, name: Migrate payment records with references to invoices in Fusion Receivables, type: userTask, lane: APP_IMPL, page: 64, next: [S12]}
+      - {id: S12, name: Migrate billing contacts in Fusion Receivables to Permitting and Licensing contacts, type: userTask, lane: APP_IMPL, page: 64, next: [E01]}
+      - {id: E01, name: "Legacy accounts, invoices, and billing contacts are migrated", type: endEvent, lane: APP_IMPL, page: 64}

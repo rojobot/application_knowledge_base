@@ -1,0 +1,1381 @@
+# Process catalog -- Lease Accounting (LSA). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: LSA
+  name: Lease Accounting
+  product: Oracle Fusion Cloud Financials
+  title: Using Lease Accounting
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/faula/using-lease-accounting.pdf
+  source_part_no: G59642-01
+  source_file: faula_26d_using-lease-accounting.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/faula/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/lsa_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: LSA-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: LSA-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: LSA-ILA
+  name: Introduction to Lease Accounting
+  chapter: 1
+  page: 1
+  processes:
+  - id: LSA-ILA-01
+    name: Overview of Lease Accounting
+    page: 1
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: LSA-ILA-02
+    name: Key Features
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is a feature overview rather than a procedure; therefore, it is modeled as a configuration flow of the system options and amortization methods described on pages 1–2."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 1, next: [S02]}
+      - {id: S02, name: "Which system option to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 1, next: [{to: S03, label: Business Unit and Ledger}, {to: S04, label: Accounting Standards}, {to: S05, label: Amortization Method}, {to: S06, label: Currency Conversion Type}, {to: S07, label: Auto-numbering}, {to: S08, label: Inventory Organization}, {to: S09, label: GL Calendar}, {to: S10, label: Payables Integration}]}
+      - {id: S03, name: Set Business Unit and Ledger, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: Required for all major calculation options., next: [E01]}
+      - {id: S04, name: Set Accounting Standards, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "Options are IFRS16 or ASC842; if both apply, primary and secondary must be specified.", next: [E01]}
+      - {id: S05, name: Select Amortization Method, type: userTask, lane: FIN_APP_ADMIN, page: 2, notes: "Methods are 'Daily' or 'Periodical'. Currently only 'Daily Compounding Interest' is supported.", next: [E01]}
+      - {id: S06, name: Set Currency Conversion Type, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: Uses the conversion type on the lease for foreign exchange payments., next: [E01]}
+      - {id: S07, name: Enable Auto-numbering, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: Required for both leases and assets., next: [E01]}
+      - {id: S08, name: Provide Inventory Organization, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: Required for leasing from the inventory master., next: [E01]}
+      - {id: S09, name: Select GL Calendar, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: "If not selected, the primary ledger's calendar is used.", next: [E01]}
+      - {id: S10, name: Set Payables Integration, type: userTask, lane: FIN_APP_ADMIN, page: 1, notes: Must be set to Yes for the accounting processes to begin., next: [E01]}
+      - {id: E01, name: System options configured, type: endEvent, lane: FIN_APP_ADMIN, page: 2}
+  - id: LSA-ILA-03
+    name: Key Implementation Steps
+    page: 2
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that Payables Financials options must be set up before system options; this is reflected in the sequence of S02 and S03. The 'Overview of Lease Landing Page' section was excluded per instructions."
+    steps:
+      - {id: S01, name: Complete product setups for expense and revenue leases, type: startEvent, lane: FIN_APP_ADMIN, page: 2, next: [S02]}
+      - {id: S02, name: Set up Payables Financials options, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S03]}
+      - {id: S03, name: Configure system options, type: userTask, lane: FIN_APP_ADMIN, page: 2, notes: "Set business unit, ledger, accounting standards (IFRS16/ASC842), amortization method, currency conversion type, auto-numbering, inventory organization, GL calendar, and Payables Integration option.", next: [S04]}
+      - {id: S04, name: Define discount rate indexes, type: userTask, lane: FIN_APP_ADMIN, page: 3, notes: "Provide business unit, name, description, effective start date, and a series of nonoverlapping Effective From/To dates.", next: [S05]}
+      - {id: S05, name: Create payment term templates, type: userTask, lane: FIN_APP_ADMIN, page: 3, notes: "Provide name, description, purpose/type, frequency, supplier details, accounting classes (Right-of-Use, Liability, Expenses, Gain/Loss, Foreign Exchange), and balance agreements.", next: [S06]}
+      - {id: S06, name: Assign document sequence to business unit, type: userTask, lane: FIN_APP_ADMIN, page: 4, notes: Enables auto-numbering functionality for leases and assets., next: [E01]}
+      - {id: E01, name: All required setups complete, type: endEvent, lane: FIN_APP_ADMIN, page: 4}
+  - id: LSA-ILA-04
+    name: Overview of Lease Landing Page
+    page: 4
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: LSA-ILA-05
+    name: Overview of Lease Creation
+    page: 7
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: LSA-ILA-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: LSA-EXL
+  name: Expense Leases
+  chapter: 2
+  page: 11
+  processes:
+  - id: LSA-EXL-01
+    name: Create Expense Leases
+    page: 11
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two ways to start (Actions menu or (+) button), which are modeled as a choice at the beginning. The 'Create Lease' page is treated as one step with all required fields listed in notes. Saving and continuing leads to the Overview tab where several sections exist; these are grouped into three logical steps: Lease Details, Term Details, and Amortizations (which includes the discount rate logic). Document Details and Migration/Project sections are combined since they are additional detail on the same page. The system automatically calculates liability, ROU balances, and amortization expense after the amortization start date is entered."
+    steps:
+      - {id: S01, name: Start lease creation, type: startEvent, lane: FIN_APP_ADMIN, page: 11, next: [S02]}
+      - {id: S02, name: Choose entry method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 11, next: [{to: S03, label: Actions menu}, {to: S04, label: "(+) button"}]}
+      - {id: S03, name: Open Create Lease page via Actions, type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [S05]}
+      - {id: S04, name: "Open Create Lease page via (+)", type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [S05]}
+      - {id: S05, name: Enter lease information, type: userTask, lane: FIN_APP_ADMIN, page: 11, notes: "Fields: Business Unit, Lease Type (Expense), Asset Type (Equipment or Property), Legal Entity, Lease Number, Lease Start Date, Lease End Date, Party Name, Primary Accounting Classification (Exempt, Finance, or Operating), Discount Rate Index", next: [S06]}
+      - {id: S06, name: Save and continue to Overview tab, type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [S07]}
+      - {id: S07, name: Complete Lease Details section, type: userTask, lane: FIN_APP_ADMIN, page: 12, notes: "Includes Legal Entity, Lease Name, Party Name, Asset Type, Options Class (Lease or Asset level), Description, and Payment Increase toggle. If payment increase is enabled, the Payments tab becomes available.", next: [S08]}
+      - {id: S08, name: Complete Term Details section, type: userTask, lane: FIN_APP_ADMIN, page: 13, notes: "Includes Lease Start Date, Lease End Date, signed date. System displays calculated lease term in Years/Months/Days.", next: [S09]}
+      - {id: S09, name: Complete Amortizations section, type: userTask, lane: FIN_APP_ADMIN, page: 13, notes: "Includes amortization start/end dates (default to lease dates), proration method, and discount rate index. Discount Rate fields are not available for Exempt classification.", next: [S10]}
+      - {id: S10, name: System calculates amortization schedule, type: serviceTask, lane: SYS_FIN, page: 14, app_service: Lease Amortization Engine, notes: "Calculates lease liability, ROU balance (straight-line for migrated with ROU value; discounted otherwise), amortization expense, and applicable discount rates.", next: [S11]}
+      - {id: S11, name: "Complete Document, Migration, and Project sections", type: userTask, lane: FIN_APP_ADMIN, page: 15, notes: "Includes Document Start/End dates, Abstracted By, Assigned To; Migration (Migrated checkbox, basis, date); Project Number and Expenditure Organization.", next: [E01]}
+      - {id: E01, name: Expense lease created, type: endEvent, lane: SYS_FIN, page: 15}
+  - id: LSA-EXL-02
+    name: Create Assets for Expense Leases
+    page: 15
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration options (Migration, Project, Note Type, Milestone Type, Notice Frequency) which are modeled as a 'Which asset type to create?' gateway; the later section on Payment Terms is excluded per instructions."
+    steps:
+      - {id: S01, name: Start asset creation for expense lease, type: startEvent, lane: FIN_APP_ADMIN, page: 15, next: [S02]}
+      - {id: S02, name: "Which asset type to create?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 15, next: [{to: S03, label: Property}, {to: S04, label: Equipment}]}
+      - {id: S03, name: Enter property asset details, type: userTask, lane: FIN_APP_ADMIN, page: 16, notes: "Includes Location, Asset Start Date (defaults to lease start), and Asset End Date.", next: [S05]}
+      - {id: S04, name: Enter equipment asset details, type: userTask, lane: FIN_APP_ADMIN, page: 18, notes: "Includes Item, Model, Location, Asset Start Date, Asset End Date, and Units.", next: [S05]}
+      - {id: S05, name: Save asset creation, type: userTask, lane: FIN_APP_ADMIN, page: 16, next: [S06]}
+      - {id: S06, name: "Add asset notes (optional)", type: userTask, lane: FIN_APP_ADMIN, page: 17, notes: "Note type defaults to Asset; can be set to Compliance, General, Leasing Activities, or Legal.", next: [S07]}
+      - {id: S07, name: ": Add asset milestones (optional)", type: userTask, lane: FIN_APP_ADMIN, page: 18, notes: "Milestone types: Asset Expiry, Lease Expiry, Option Exercise. Notice Frequency options: One Time, Daily, Weekly, Monthly, Quarterly, Semi Annual, Annual.", next: [E01]}
+      - {id: E01, name: Asset created for expense lease, type: endEvent, lane: FIN_APP_ADMIN, page: 20}
+  - id: LSA-EXL-03
+    name: Create Payment Terms for Expense Leases
+    page: 21
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process includes a notice frequency selection (One Time, Daily, Weekly, Monthly, Quarterly, Semi Annual, Annual) and multiple payment purpose/type options with the ability to add more values. The system enforces mutually exclusive inputs for Number of Payments vs Payment End Date; if both are provided, only one can be used for schedule generation. For equipment leases, stubs are always in the last period; for property leases, they may appear in first, last, or both periods based on partial months."
+    steps:
+      - {id: S00, name: "Start: Create Payment Terms for Expense Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 21, next: [S01]}
+      - {id: S01, name: Select notice frequency, type: userTask, lane: FIN_APP_ADMIN, page: 21, next: [S02]}
+      - {id: S02, name: Enter payment details on Payments tab, type: userTask, lane: FIN_APP_ADMIN, page: 21, notes: "Fields: Payment Template, Supplier, Supplier Site, Asset Number, Start Date, End Date (mutually exclusive with Number of Payments), Amount", next: [S03]}
+      - {id: S03, name: Set arrears and payment purpose, type: userTask, lane: FIN_APP_ADMIN, page: 22, next: [S04]}
+      - {id: S04, name: Select payment type and frequency, type: userTask, lane: FIN_APP_ADMIN, page: 22, next: [S05]}
+      - {id: S05, name: Enter currency and save, type: userTask, lane: FIN_APP_ADMIN, page: 23, next: [E01]}
+      - {id: E01, name: Payment terms created, type: endEvent, lane: SYS_FIN, page: 23}
+  - id: LSA-EXL-04
+    name: Create Payment Increase Agreements for Expense Leases
+    page: 30
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct paths: a fixed increase (the only path with specific fields in the creation section) and an index-based approach (described in the generation process). The flow branches at 'Select payment increase method' to reflect these two options. For the index branch, the system automatically resolves missing values using the 'Contingent' logic described on page 33."
+    steps:
+      - {id: S00, name: "Start: Create Payment Increase Agreements for Expense Leases", type: startEvent, lane: AP_SPEC, page: 31, next: [S01]}
+      - {id: S01, name: Open Payment Increase Agreement page, type: userTask, lane: AP_SPEC, page: 31, next: [S02]}
+      - {id: S02, name: Select payment increase method, type: exclusiveGateway, lane: AP_SPEC, page: 31, next: [{to: S03, label: Fixed}, {to: S04, label: Index}]}
+      - {id: S03, name: Enter fixed increase details, type: userTask, lane: AP_SPEC, page: 31, notes: "Set Agreement Template Name, Agreement Name, Supplier, Default Relation Type. Enter either Fixed Increase Percentage (with Basis Adjustment Factor) or Fixed Increase Amount.", next: [S05]}
+      - {id: S04, name: Configure index-based parameters, type: userTask, lane: AP_SPEC, page: 31, notes: "Select the Rent Increase Index (e.g., CPI or WPI). The system uses 'Contingent' logic for missing index values.", next: [S05]}
+      - {id: S05, name: Set agreement terms and save, type: userTask, lane: AP_SPEC, page: 31, notes: "Enter First Assessment Date, Termination Date, Assessment Frequency (Annual/Semiannual), Currency, Assess in Years, and Payment Purpose.", next: [S06]}
+      - {id: S06, name: Generate payment increase schedules, type: userTask, lane: AP_SPEC, page: 33, notes: Select Generate Payment Increase from the Actions menu., next: [S07]}
+      - {id: S07, name: System generates assessment periods and schedules, type: serviceTask, lane: SYS_FIN, page: 33, app_service: Generate Payment Increase Schedules, notes: "Uses first/termination dates as start/end of assessment periods. For index-based: runs the Process Index-based Assessments program to finalize and recalculate based on known index values.", next: [E01]}
+      - {id: E01, name: Payment increase agreement created, type: endEvent, lane: SYS_FIN, page: 33}
+  - id: LSA-EXL-05
+    name: Create Options for Expense Leases
+    page: 34
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a list of selectable values for Option Type (Adjustment, Allowance, Bargain Purchase, Construction Warranty, Early Termination, Expansion, Fair Market Value, Holdover, Purchase, Renewal, Residual) and Payment Purpose (Base Rent, Cleaning, Depreciation, Insurance, Operating Expense, Rent, Percentage, Allowance, Purchase). The process also includes a sub-task for creating notes."
+    steps:
+      - {id: S00, name: "Start: Create Options for Expense Leases", type: startEvent, lane: AP_SPEC, page: 34, next: [S01]}
+      - {id: S01, name: "Open the Options tab and select New (+)", type: userTask, lane: AP_SPEC, page: 34, next: [S02]}
+      - {id: S02, name: Enter option details, type: userTask, lane: AP_SPEC, page: 34, notes: "Fields include Payment Template, Supplier, Supplier Site, Option Type (see list in notes), Start Date, End Date, Amount, Arrears, Payment Purpose (see list in notes), Frequency, Number of Payments, and Currency.", next: [S03]}
+      - {id: S03, name: Select Save and Close, type: userTask, lane: AP_SPEC, page: 35, next: [S04]}
+      - {id: S04, name: "Option: Create a note (optional)", type: userTask, lane: AP_SPEC, page: 36, notes: "Select the Note icon and select New (+). Fields include Type (Leasing Activities default), Private checkbox.", next: [S05]}
+      - {id: S05, name: "Option: Add more options via Actions menu", type: userTask, lane: AP_SPEC, page: 37, notes: Use the actions menu to add additional payment lines., next: [S06]}
+      - {id: S06, name: Configure accounting and compliance fields, type: userTask, lane: AP_SPEC, page: 37, notes: "Includes Right-of-Use (checkbox for non-liability items), Liability, Intercompany, Discount Rate, Rate Adder, Migration Balances (for migrated leases with Op/Fin ROU amounts), Ledger Name, Account Name, and Code Combination.", next: [E01]}
+      - {id: E01, name: Option created successfully, type: endEvent, lane: AP_SPEC, page: 38}
+  - id: LSA-EXL-06
+    name: Create Milestones for Expense Leases
+    page: 39
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several fields available during creation (Milestone Type, Object Type, Payment Term, Option, Object Number, Milestone Date, First Notice Date, Notification Frequency). The steps group these into one configuration step with the field details in notes. The 'Overview' section is a reference table of viewable/editable fields and statuses without a procedure to follow, so it is not modeled."
+    steps:
+      - {id: S00, name: "Start: Create Milestones for Expense Leases", type: startEvent, lane: AP_MGR, page: 39, next: [S01]}
+      - {id: S01, name: "Select New (+) on Milestones tab", type: userTask, lane: AP_MGR, page: 39, next: [S02]}
+      - {id: S02, name: Configure milestone fields, type: userTask, lane: AP_MGR, page: 39, notes: "Fields: Milestone Type (Lease Expiration, Asset Expiration); Object Type (Lease, Asset); Payment Term; Option; Object Number (displayed by Oracle); Milestone Date (due date for action); First Notice Date (cannot be after milestone date; if blank and frequency is One Time, no notification sent); Notification Frequency (One Time, Daily, Weekly, Monthly, Quarterly, Semi Annual, Annual)", next: [S03]}
+      - {id: S03, name: Select Save and Close, type: userTask, lane: AP_MGR, page: 40, next: [E01]}
+      - {id: E01, name: Milestone created, type: endEvent, lane: AP_MGR, page: 40}
+  - id: LSA-EXL-07
+    name: Create Rights for Expense Leases
+    page: 41
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Create Obligations for Expense Leases' is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Create Rights for Expense Leases", type: startEvent, lane: AP_MGR, page: 41, next: [S01]}
+      - {id: S01, name: Navigate to Rights and Obligations tab, type: userTask, lane: AP_MGR, page: 41, next: [S02]}
+      - {id: S02, name: "Select New (+)", type: userTask, lane: AP_MGR, page: 41, next: [S03]}
+      - {id: S03, name: "Which right type to configure?", type: exclusiveGateway, lane: SYS_FIN, page: 42, next: [{to: S04, label: Parking}, {to: S05, label: Holdover}, {to: S06, label: Lease Audit}, {to: S07, label: Sub Lease}, {to: S08, label: First Right of Refusal}, {to: S09, label: Alterations}, {to: S10, label: Roof Rights}]}
+      - {id: S04, name: Set Right Type to Parking, type: userTask, lane: AP_MGR, page: 42, notes: Right type selected from the list on page 42., next: [S11]}
+      - {id: S05, name: Set Right Type to Holdover, type: userTask, lane: AP_MGR, page: 42, notes: Right type selected from the list on page 42., next: [S11]}
+      - {id: S06, name: Set Right Type to Lease Audit, type: userTask, lane: AP_MGR, page: 42, notes: Right type selected from the list on page 42., next: [S11]}
+      - {id: S07, name: Set Right Type to Sub Lease, type: userTask, lane: AP_MGR, page: 42, notes: Right type selected from the list on page 42., next: [S11]}
+      - {id: S08, name: Set Right Type to First Right of Refusal, type: userTask, lane: AP_MGR, page: 42, notes: Right type selected from the list on page 42., next: [S11]}
+      - {id: S09, name: Set Right Type to Alterations, type: userTask, lane: AP_MGR, page: 42, notes: Right type selected from the list on page 42., next: [S11]}
+      - {id: S10, name: Set Right Type to Roof Rights, type: userTask, lane: AP_MGR, page: 42, notes: Right type selected from the list on page 42., next: [S11]}
+      - {id: S11, name: "Which grant type to configure?", type: exclusiveGateway, lane: SYS_FIN, page: 42, next: [{to: S12, label: Consult Legal}, {to: S13, label: Silent}, {to: S14, label: "Yes"}, {to: S15, label: "No"}]}
+      - {id: S12, name: Set Grant Type to Consult Legal, type: userTask, lane: AP_MGR, page: 42, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S13, name: Set Grant Type to Silent, type: userTask, lane: AP_MGR, page: 42, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S14, name: Set Grant Type to Yes, type: userTask, lane: AP_MGR, page: 42, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S15, name: Set Grant Type to No, type: userTask, lane: AP_MGR, page: 42, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S16, name: Enter optional details and key date, type: userTask, lane: AP_MGR, page: 42, notes: "Reference field for extra detail; Key Date is any important date for the right.", next: [S17]}
+      - {id: S17, name: Select Save and Close, type: userTask, lane: AP_MGR, page: 42, next: [E01]}
+      - {id: E01, name: Rights created successfully, type: endEvent, lane: SYS_FIN, page: 42}
+  - id: LSA-EXL-08
+    name: Create Obligations for Expense Leases
+    page: 43
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two sets of choices (Obligation Type and Responsibility Type) which are modeled as a configuration flow under 'Which obligation type to set?'. The later section on the Obligations Subtab is omitted because it describes viewing/editing existing records rather than the creation process."
+    steps:
+      - {id: S01, name: Start obligation creation, type: startEvent, lane: AP_MGR, page: 43, next: [S02]}
+      - {id: S02, name: Open Create Rights and Obligations page, type: userTask, lane: AP_MGR, page: 43, next: [S03]}
+      - {id: S03, name: "Which obligation type to set?", type: exclusiveGateway, lane: AP_MGR, page: 43, next: [{to: S04, label: Health Club}, {to: S05, label: Maintenance Related}, {to: S06, label: Parking}, {to: S07, label: Roof Rights}, {to: S08, label: Security Services}, {to: S09, label: TI Allowance}]}
+      - {id: S04, name: Set obligation type to Health Club, type: userTask, lane: AP_MGR, page: 43, notes: "Selection: Health Club", next: [S10]}
+      - {id: S05, name: Set obligation type to Maintenance Related, type: userTask, lane: AP_MGR, page: 43, notes: "Selection: Maintenance Related", next: [S10]}
+      - {id: S06, name: Set obligation type to Parking, type: userTask, lane: AP_MGR, page: 43, notes: "Selection: Parking", next: [S10]}
+      - {id: S07, name: Set obligation type to Roof Rights, type: userTask, lane: AP_MGR, page: 43, notes: "Selection: Roof Rights", next: [S10]}
+      - {id: S08, name: Set obligation type to Security Services, type: userTask, lane: AP_MGR, page: 43, notes: "Selection: Security Services", next: [S10]}
+      - {id: S09, name: Set obligation type to TI Allowance, type: userTask, lane: AP_MGR, page: 43, notes: "Selection: TI Allowance", next: [S10]}
+      - {id: S10, name: Set responsibility type, type: userTask, lane: AP_MGR, page: 43, notes: "Options: Electric, Elevator, Exterior Paint, Fences, Fuel, HVAC, Insurance, Interior Alterations, Janitorial, Lighting, Landscaping, Parking Lot Major, Parking Lot Patch, Roof Repair", next: [S11]}
+      - {id: S11, name: Set Paid By and Reference, type: userTask, lane: AP_MGR, page: 44, notes: "Select the party responsible for paying (Lessee or Manager) and enter additional details in Reference.", next: [S12]}
+      - {id: S12, name: "Enter supplier, amount, and currency", type: userTask, lane: AP_MGR, page: 44, next: [S13]}
+      - {id: S13, name: Save and Close, type: userTask, lane: AP_MGR, page: 44, next: [E01]}
+      - {id: E01, name: Obligation created, type: endEvent, lane: AP_MGR, page: 44}
+- id: LSA-REL
+  name: Revenue Leases
+  chapter: 3
+  page: 45
+  processes:
+  - id: LSA-REL-01
+    name: Create Revenue Leases
+    page: 45
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at 'Save and Continue' on page 45 as the subsequent sections (Overview, Term Details, Amortizations, Key Calculations, Document Details, Migration) are descriptive information about what is displayed or calculated rather than a procedure to follow. The section starting on page 48 belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Create Revenue Leases", type: startEvent, lane: AR_SPEC, page: 45, next: [S01]}
+      - {id: S01, name: Navigate to the Lease landing page, type: userTask, lane: AR_SPEC, page: 45, next: [S02]}
+      - {id: S02, name: Choose a creation method, type: exclusiveGateway, lane: AR_SPEC, page: 45, next: [{to: S03, label: "Actions menu > New"}, {to: S04, label: "(+) from the menu"}]}
+      - {id: S03, name: Open Create Lease page via Actions, type: userTask, lane: AR_SPEC, page: 45, next: [S05]}
+      - {id: S04, name: "Open Create Lease page via (+) menu", type: userTask, lane: AR_SPEC, page: 45, next: [S05]}
+      - {id: S05, name: Enter lease information on Create Lease page, type: userTask, lane: AR_SPEC, page: 45, notes: "Fields to set: Business Unit, Lease Type (Revenue), Legal Entity, Lease Number, Lease Start Date, Lease End Date, Party Name. Accounting Classification defaults to Operating Lease.", next: [E01]}
+      - {id: E01, name: Save and Continue, type: endEvent, lane: AR_SPEC, page: 45}
+  - id: LSA-REL-02
+    name: Create Assets for Revenue Leases
+    page: 48
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several fields in Document Details and Migration sections that are viewed or added during setup; these are grouped into one configuration step. The asset creation flow includes a choice for note type with five options, and the milestone creation section is modeled as a sequence of three steps (type selection, date/notice entry, and final confirmation)."
+    steps:
+      - {id: S00, name: "Start: Create Assets for Revenue Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 48, next: [S01]}
+      - {id: S01, name: Configure lease document details, type: userTask, lane: FIN_APP_ADMIN, page: 48, next: [S02]}
+      - {id: S02, name: Select asset creation page, type: userTask, lane: FIN_APP_ADMIN, page: 49, next: [S03]}
+      - {id: S03, name: Enter asset details, type: userTask, lane: FIN_APP_ADMIN, page: 49, next: [S04]}
+      - {id: S04, name: Create asset note, type: userTask, lane: FIN_APP_ADMIN, page: 49, next: [S05]}
+      - {id: S05, name: Select note type, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 49, next: [{to: S06, label: Asset}, {to: S07, label: Compliance}, {to: S08, label: General}, {to: S09, label: Leasing Activities}, {to: S10, label: Legal}]}
+      - {id: S06, name: Save note as Asset type, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S11]}
+      - {id: S07, name: Save note as Compliance type, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S11]}
+      - {id: S08, name: Save note as General type, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S11]}
+      - {id: S09, name: Save note as Leasing Activities type, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S11]}
+      - {id: S10, name: Save note as Legal type, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S11]}
+      - {id: S11, name: Create milestone, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S12]}
+      - {id: S12, name: Enter milestone details, type: userTask, lane: FIN_APP_ADMIN, page: 51, next: [E01]}
+      - {id: E01, name: Asset and milestone creation complete, type: endEvent, lane: FIN_APP_ADMIN, page: 51}
+  - id: LSA-REL-03
+    name: Create Payment Terms for Revenue Leases
+    page: 51
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that Number of Payments and payment end date cannot both be entered; if one is used, the other must be omitted. The accounting section includes a table of default accounts for primary/secondary ledgers (Accrued Asset, Receivables, Receivables Clearing, Revenue) and five predefined SLA event classes (Lease Booking, Lease Expense, Lease Revision, Lease Payments Approval, Lease Termination)."
+    steps:
+      - {id: S00, name: "Start: Create Payment Terms for Revenue Leases", type: startEvent, lane: AR_SPEC, page: 52, next: [S01]}
+      - {id: S01, name: Open Create Payment page, type: userTask, lane: AR_SPEC, page: 52, next: [S02]}
+      - {id: S02, name: Enter payment term details, type: userTask, lane: AR_SPEC, page: 53, notes: "Fields include Payment Template, Customer Name, Bill-to Site, Asset Number, Ship-to Site (view only), Start Date, End Date, Amount, Arrears, Payment Purpose (choices: Base Rent, Cleaning, Depreciation, Insurance, Operating Expense, Rent, Percentage, Allowance, Purchase), Payment Type (various options including Abatement, Deposit, Escalation, etc.), Frequency, Number of Payments or payment end date, and Currency", next: [S03]}
+      - {id: S03, name: Create a note for the payment term, type: userTask, lane: AR_SPEC, page: 54, notes: "Select Note icon and New (+). Default type is Leasing Activities; can set to Compliance, General, Legal, or Private.", next: [S04]}
+      - {id: S04, name: Configure accounting information, type: userTask, lane: AR_SPEC, page: 56, notes: "Includes Revenue Method (Lease or Nonlease), Tax fields (Primary Intended Use, Tax Classification, Tax Included, Product Category/Type, Transaction Business Category), and Migration Balances for migrated leases. Default accounts are listed on page 57.", next: [S05]}
+      - {id: S05, name: Create payment milestones, type: userTask, lane: AR_SPEC, page: 57, notes: "Select New (+) on the Milestones tab. Fields: Milestone Type (Asset Expiry, Lease Expiry, Option Exercise), Object Type, Object Number, Milestone Date, First Notice Date, and Notice Frequency.", next: [E01]}
+      - {id: E01, name: Payment terms created, type: endEvent, lane: AR_SPEC, page: 58}
+  - id: LSA-REL-04
+    name: Create Payment Increase Agreements for Revenue Leases
+    page: 58
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as a configuration flow because it involves selecting and setting multiple parameters (milestone date, notice frequency, agreement fields). The 'Generate Payment Increase' action is represented by the system automatically creating assessment periods based on the defined dates and cycle. Per the rules, the section after page 62 is excluded."
+    steps:
+      - {id: S00, name: "Start: Create Payment Increase Agreements for Revenue Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 58, next: [S01]}
+      - {id: S01, name: Select agreement parameters, type: userTask, lane: FIN_APP_ADMIN, page: 58, notes: "Set Milestone Date, First Notice Date (if required), and Notice Frequency (One Time, Daily, Weekly, Monthly, Quarterly, Semi Annual, or Annual).", next: [S02]}
+      - {id: S02, name: Choose payment increase method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 58, next: [{to: S03, label: Fixed Increase}, {to: S04, label: Index-linked Increase}]}
+      - {id: S03, name: Configure fixed increase, type: userTask, lane: FIN_APP_ADMIN, page: 60, notes: "Enter either Fixed Increase Percentage (with Basis Adjustment Factor) or Fixed Increase Amount.", next: [S05]}
+      - {id: S04, name: Configure index-linked increase, type: userTask, lane: FIN_APP_ADMIN, page: 62, notes: "Tie payment increases to a user-built index (e.g., CPI Index, Gold Price Index) and select Contingent/Noncontingent status.", next: [S05]}
+      - {id: S05, name: Enter agreement details, type: userTask, lane: FIN_APP_ADMIN, page: 60, notes: "Select Agreement Template Name, enter Agreement Name, select Supplier and Default Relation Type.", next: [S06]}
+      - {id: S06, name: Set assessment schedule, type: userTask, lane: FIN_APP_ADMIN, page: 60, notes: "Enter First Assessment Date, Termination Date, Assessment Frequency (annual/semiannual), Currency, and Assess in Years.", next: [S07]}
+      - {id: S07, name: Select payment purpose, type: userTask, lane: FIN_APP_ADMIN, page: 60, notes: "Choose from Base Rent, Cleaning, Depreciation, Insurance, Operating Expense, Rent, Percentage, Allowance, Purchase (or add more).", next: [S08]}
+      - {id: S08, name: Save and close agreement, type: userTask, lane: FIN_APP_ADMIN, page: 60, next: [S09]}
+      - {id: S09, name: Generate payment increase schedules, type: serviceTask, lane: SYS_FIN, page: 61, app_service: Payment Increase Generation, notes: System generates assessment periods from first/termination dates and calculates final payments on the Payments tab., next: [E01]}
+      - {id: E01, name: Agreement saved and schedules generated, type: endEvent, lane: SYS_FIN, page: 62}
+  - id: LSA-REL-05
+    name: Create Options for Revenue Leases
+    page: 62
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a detailed list of fields available during option creation (Payment Template, Supplier, Option Type with 11 predefined choices; Payment Purpose with 8 choices), and the ability to add custom values for both. The guide also describes how to create notes on options and mentions that some sections like Migration Balances only appear for migrated leases."
+    steps:
+      - {id: S00, name: "Start: Create Options for Revenue Leases", type: startEvent, lane: AR_SPEC, page: 62, next: [S01]}
+      - {id: S01, name: Open Options tab, type: userTask, lane: AR_SPEC, page: 62, next: [S02]}
+      - {id: S02, name: "Select New (+) to open Create Option page", type: userTask, lane: AR_SPEC, page: 63, next: [S03]}
+      - {id: S03, name: Enter option details, type: userTask, lane: AR_SPEC, page: 63, notes: "Fields include Payment Template, Supplier, Supplier Site, Option Type (11 standard choices), Start Date, End Date, Amount, Arrears, Payment Purpose (8 standard choices), Frequency, Number of Payments, and Currency.", next: [S04]}
+      - {id: S04, name: Select Save and Close, type: userTask, lane: AR_SPEC, page: 64, next: [E01]}
+      - {id: E01, name: Option created, type: endEvent, lane: AR_SPEC, page: 64}
+  - id: LSA-REL-06
+    name: Create Milestones for Revenue Leases
+    page: 67
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several fields available during creation (Milestone Type, Object Type, Object Number, Milestone Date, First Notice Date, Notification Frequency). The 'Overview' section describes viewable/editable fields after creation and the possible statuses (Pending, Notified, Past Due, Completed, Canceled), which are not part of the creation procedure. Creation can also be done directly from Assets, Payment, or Options tabs via a Milestones subtab; this path is omitted in favor of the primary Create Milestones page flow."
+    steps:
+      - {id: S00, name: "Start: Create Milestones for Revenue Leases", type: startEvent, lane: BILL_SPEC, page: 68, next: [S01]}
+      - {id: S01, name: Open Create Milestones page, type: userTask, lane: BILL_SPEC, page: 68, next: [S02]}
+      - {id: S02, name: Select the milestone type, type: userTask, lane: BILL_SPEC, page: 67, notes: "Choices: Asset Expiry, Lease Expiry, Option Exercise (p.68 also lists Lease Expiration, Asset Expiration, Exercise Option)", next: [S03]}
+      - {id: S03, name: Select the object type, type: userTask, lane: BILL_SPEC, page: 68, notes: "Choices: Lease, Asset, Payment Term, Option", next: [S04]}
+      - {id: S04, name: Set the milestone date, type: userTask, lane: BILL_SPEC, page: 68, notes: This is the due date for the action associated with the milestone type., next: [S05]}
+      - {id: S05, name: Set the first notice date, type: userTask, lane: BILL_SPEC, page: 68, notes: "Date when the first notification is sent; cannot be after the milestone date. If frequency is One Time, default is the milestone date.", next: [S06]}
+      - {id: S06, name: Enter notification frequency, type: userTask, lane: BILL_SPEC, page: 68, notes: "Default is One Time. Choices: One Time, Daily, Weekly, Monthly, Quarterly, Semi Annual, Annual", next: [S07]}
+      - {id: S07, name: Save and close, type: userTask, lane: BILL_SPEC, page: 69, next: [E01]}
+      - {id: E01, name: Milestone created, type: endEvent, lane: BILL_SPEC, page: 69}
+  - id: LSA-REL-07
+    name: Create Rights for Revenue Leases
+    page: 70
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create Rights for Revenue Leases", type: startEvent, lane: AR_SPEC, page: 70, next: [S01]}
+      - {id: S01, name: Open the Rights and Obligations tab in a lease, type: userTask, lane: AR_SPEC, page: 70, next: [S02]}
+      - {id: S02, name: "Select New (+)", type: userTask, lane: AR_SPEC, page: 70, next: [S03]}
+      - {id: S03, name: "Which right type to configure?", type: exclusiveGateway, lane: AR_SPEC, page: 70, next: [{to: S04, label: Parking}, {to: S05, label: Holdover}, {to: S06, label: Lease Audit}, {to: S07, label: Sub Lease}, {to: S08, label: First Right of Refusal}, {to: S09, label: Alterations}, {to: S10, label: Roof Rights}]}
+      - {id: S04, name: Set Right Type to Parking, type: userTask, lane: AR_SPEC, page: 70, notes: Parking right type selected from the list of available rights., next: [S11]}
+      - {id: S05, name: Set Right Type to Holdover, type: userTask, lane: AR_SPEC, page: 70, notes: Holdover right type selected from the list of available rights., next: [S11]}
+      - {id: S06, name: Set Right Type to Lease Audit, type: userTask, lane: AR_SPEC, page: 70, notes: Lease Audit right type selected from the list of available rights., next: [S11]}
+      - {id: S07, name: Set Right Type to Sub Lease, type: userTask, lane: AR_SPEC, page: 70, notes: Sub Lease right type selected from the list of available rights., next: [S11]}
+      - {id: S08, name: Set Right Type to First Right of Refusal, type: userTask, lane: AR_SPEC, page: 70, notes: First Right of Refusal right type selected from the list of available rights., next: [S11]}
+      - {id: S09, name: Set Right Type to Alterations, type: userTask, lane: AR_SPEC, page: 70, notes: Alterations right type selected from the list of available rights., next: [S11]}
+      - {id: S10, name: Set Right Type to Roof Rights, type: userTask, lane: AR_SPEC, page: 70, notes: Roof Rights right type selected from the list of available rights., next: [S11]}
+      - {id: S11, name: "Which grant type to configure?", type: exclusiveGateway, lane: AR_SPEC, page: 70, next: [{to: S12, label: Consult Legal}, {to: S13, label: Silent}, {to: S14, label: "Yes"}, {to: S15, label: "No"}]}
+      - {id: S12, name: Set Grant Type to Consult Legal, type: userTask, lane: AR_SPEC, page: 70, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S13, name: Set Grant Type to Silent, type: userTask, lane: AR_SPEC, page: 70, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S14, name: Set Grant Type to Yes, type: userTask, lane: AR_SPEC, page: 70, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S15, name: Set Grant Type to No, type: userTask, lane: AR_SPEC, page: 70, notes: Grant type indicates whether the lease specifically grants the right upon the tenant., next: [S16]}
+      - {id: S16, name: Enter optional details and key date, type: userTask, lane: AR_SPEC, page: 70, notes: "Reference field for extra detail; Key Date is any important date for the right.", next: [S17]}
+      - {id: S17, name: Save and Close, type: userTask, lane: AR_SPEC, page: 70, next: [E01]}
+      - {id: E01, name: Right created and visible in Details section, type: endEvent, lane: AR_SPEC, page: 71}
+  - id: LSA-REL-08
+    name: Create Obligations for Revenue Leases
+    page: 71
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a configuration flow for obligation types and responsibility types, followed by a procedure to create an obligation."
+    steps:
+      - {id: S00, name: "Start: Create Obligations for Revenue Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 71, next: [S01]}
+      - {id: S01, name: "Which obligation type?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 71, next: [{to: S02, label: Health Club}, {to: S03, label: Maintenance Related}, {to: S04, label: Parking}, {to: S05, label: Roof Rights}, {to: S06, label: Security Services}, {to: S07, label: TI Allowance}]}
+      - {id: S02, name: Set Health Club type, type: userTask, lane: FIN_APP_ADMIN, page: 71, notes: Select the obligation type as Health Club, next: [S08]}
+      - {id: S03, name: Set Maintenance Related type, type: userTask, lane: FIN_APP_ADMIN, page: 71, notes: Select the obligation type as Maintenance Related, next: [S08]}
+      - {id: S04, name: Set Parking type, type: userTask, lane: FIN_APP_ADMIN, page: 71, notes: Select the obligation type as Parking, next: [S08]}
+      - {id: S05, name: Set Roof Rights type, type: userTask, lane: FIN_APP_ADMIN, page: 71, notes: Select the obligation type as Roof Rights, next: [S08]}
+      - {id: S06, name: Set Security Services type, type: userTask, lane: FIN_APP_ADMIN, page: 71, notes: Select the obligation type as Security Services, next: [S08]}
+      - {id: S07, name: Set TI Allowance type, type: userTask, lane: FIN_APP_ADMIN, page: 71, notes: Select the obligation type as TI Allowance, next: [S08]}
+      - {id: S08, name: "Which responsibility type?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 72, next: [{to: S09, label: Electric}, {to: S10, label: Elevator}, {to: S11, label: Exterior Paint}, {to: S12, label: Fences}, {to: S13, label: Fuel}, {to: S14, label: HVAC}, {to: S15, label: Insurance}, {to: S16, label: Interior Alterations}, {to: S17, label: Janitorial}, {to: S18, label: Lighting}, {to: S19, label: Landscaping}, {to: S20, label: Parking Lot Major}, {to: S21, label: Parking Lot Patch}, {to: S22, label: Plumbing}, {to: S23, label: Roof Repair}]}
+      - {id: S09, name: Set Electric type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Electric, next: [S25]}
+      - {id: S10, name: Set Elevator type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Elevator, next: [S25]}
+      - {id: S11, name: Set Exterior Paint type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Exterior Paint, next: [S25]}
+      - {id: S12, name: Set Fences type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Fences, next: [S25]}
+      - {id: S13, name: Set Fuel type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Fuel, next: [S25]}
+      - {id: S14, name: Set HVAC type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as HVAC, next: [S25]}
+      - {id: S15, name: Set Insurance type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Insurance, next: [S25]}
+      - {id: S16, name: Set Interior Alterations type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Interior Alterations, next: [S25]}
+      - {id: S17, name: Set Janitorial type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Janitorial, next: [S25]}
+      - {id: S18, name: Set Lighting type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Lighting, next: [S25]}
+      - {id: S19, name: Set Landscaping type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Landscaping, next: [S25]}
+      - {id: S20, name: Set Parking Lot Major type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Parking Lot Major, next: [S25]}
+      - {id: S21, name: Set Parking Lot Patch type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Parking Lot Patch, next: [S25]}
+      - {id: S22, name: Set Plumbing type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Plumbing, next: [S25]}
+      - {id: S23, name: Set Roof Repair type, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Select the responsibility type as Roof Repair, next: [S25]}
+      - {id: S25, name: Enter obligation details, type: userTask, lane: FIN_APP_ADMIN, page: 73, notes: "Fields: Reference (optional), Start Date, End Date, Supplier, Obligation Amount", next: [S26]}
+      - {id: S26, name: Set Paid By and Supplier, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: "Paid By options: Lessee, Manager; also select the supplier name", next: [S27]}
+      - {id: S27, name: Enter obligation amount and currency, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Set the obligation amount and its currency, next: [S28]}
+      - {id: S28, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 72, next: [E01]}
+      - {id: E01, name: Obligation created successfully, type: endEvent, lane: FIN_APP_ADMIN, page: 73}
+- id: LSA-ELP
+  name: Expense Lease Processes
+  chapter: 4
+  page: 75
+  processes:
+  - id: LSA-ELP-01
+    name: Overview of the Lease Processes
+    page: 75
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: LSA-ELP-02
+    name: Validate Leases
+    page: 75
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what specific changes are required when a warning or error is present; it only notes that they must be made before revalidating."
+    steps:
+      - {id: S00, name: "Start: Validate Leases", type: startEvent, lane: AP_MGR, page: 75, next: [S01]}
+      - {id: S01, name: Select Actions, type: userTask, lane: AP_MGR, page: 75, next: [S02]}
+      - {id: S02, name: Choose validation action, type: exclusiveGateway, lane: SYS_FIN, page: 75, next: [{to: S03, label: Payment increase selected}, {to: S04, label: Other}]}
+      - {id: S03, name: Select Generate Payment Increase, type: userTask, lane: AP_MGR, page: 75, notes: Used when payment increase was selected in the previous step, next: [S05]}
+      - {id: S04, name: Select Validate, type: userTask, lane: AP_MGR, page: 75, notes: Used when payment increase was not selected, next: [S05]}
+      - {id: S05, name: Receive validation confirmation, type: serviceTask, lane: SYS_FIN, page: 75, app_service: Lease Validation, notes: "Confirmation message appears in the Validation tab of the Lease page; status becomes Validated version and Draft lease", next: [E01]}
+      - {id: E01, name: Lease validated, type: endEvent, lane: SYS_FIN, page: 75}
+  - id: LSA-ELP-03
+    name: Generate Lease Schedules
+    page: 75
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several reasons to run these actions: amendment, termination, impairment, or option exercise; and a list of amortization methods (Daily Compounding Interest / Daily Amortization) with an irregular calendar option."
+    steps:
+      - {id: S00, name: "Start: Generate Lease Schedules", type: startEvent, lane: AP_MGR, page: 75, next: [S01]}
+      - {id: S01, name: Validate the lease, type: userTask, lane: AP_MGR, page: 75, next: [S02]}
+      - {id: S02, name: Select action type for validation, type: exclusiveGateway, lane: SYS_FIN, page: 75, next: [{to: S03, label: payment increase}, {to: S04, label: otherwise}]}
+      - {id: S03, name: Select Generate Payment Increase, type: userTask, lane: AP_MGR, page: 75, next: [S05]}
+      - {id: S04, name: Select Validate, type: userTask, lane: AP_MGR, page: 75, next: [S05]}
+      - {id: S05, name: Confirm validation status, type: serviceTask, lane: SYS_FIN, page: 75, app_service: Validation Check, next: [S06]}
+      - {id: S06, name: Select Generate Schedules, type: userTask, lane: AP_MGR, page: 75, next: [E01]}
+      - {id: E01, name: Schedules generated and attached, type: endEvent, lane: SYS_FIN, page: 76}
+  - id: LSA-ELP-04
+    name: Activate Leases
+    page: 77
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes several independent tasks with no stated order (activation, expense generation, payment processing). These are modeled as parallel branches from a single start event so every step is reachable."
+    steps:
+      - {id: S01, name: Start lease activation and post-activation activities, type: startEvent, lane: AR_MGR, page: 77, next: [S02, S06, S08]}
+      - {id: S02, name: Enable Activate Lease Contract feature, type: userTask, lane: FIN_APP_ADMIN, page: 77, notes: Required configuration in the Lease Accounting functional area before activation can occur., next: [S03]}
+      - {id: S03, name: Select Actions and Activate, type: userTask, lane: AR_MGR, page: 77, next: [S04]}
+      - {id: S04, name: "Generate Lease Details Report (optional)", type: userTask, lane: AR_MGR, page: 77, notes: "Select Attach Lease Details Report to generate and attach the report; system notifies after completion.", next: [S05]}
+      - {id: S05, name: System processes lease actions, type: serviceTask, lane: SYS_FIN, page: 77, app_service: Process Lease Actions, notes: Background program generates the report and moves status from Booked to Finalized., next: [S07]}
+      - {id: S06, name: Run Process Lease Accounting with Accruals, type: userTask, lane: AR_MGR, page: 78, notes: "Schedule via Oracle Enterprise Scheduler; requires Business Unit (required), Lease Number, and Period.", next: [S09]}
+      - {id: S07, name: Confirm activation and select Done, type: userTask, lane: AR_MGR, page: 78, next: [E01]}
+      - {id: S08, name: Process Lease Payments, type: userTask, lane: AR_MGR, page: 78, notes: "Approves payments, generates payment approval accounting, and transfers info to Payables.", next: [E02]}
+      - {id: S09, name: Create Accounting for lease events, type: serviceTask, lane: SYS_FIN, page: 78, app_service: Create Accounting, notes: Accounts for all accounting events generated during Lease Booking in Draft or Final status., next: [E03]}
+      - {id: E01, name: Lease activated, type: endEvent, lane: AR_MGR, page: 78}
+      - {id: E02, name: Payments processed and transferred to Payables, type: endEvent, lane: AR_MGR, page: 78}
+      - {id: E03, name: Expense transactions generated, type: endEvent, lane: SYS_FIN, page: 78}
+  - id: LSA-ELP-05
+    name: Add Attachments to a Lease
+    page: 78
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at 'Select Delete' as the following section is a different procedure."
+    steps:
+      - {id: S00, name: "Start: Add Attachments to a Lease", type: startEvent, lane: AP_MGR, page: 78, next: [S01]}
+      - {id: S01, name: Open Attachments tab and select Add from Actions menu, type: userTask, lane: AP_MGR, page: 78, next: [S02]}
+      - {id: S02, name: Select the type of attachment, type: exclusiveGateway, lane: AP_MGR, page: 78, next: [{to: S03, label: File}, {to: S04, label: Text}, {to: S05, label: URL}]}
+      - {id: S03, name: Enter file via Select File, type: userTask, lane: AP_MGR, page: 78, notes: Use the Select File option for a File attachment type., next: [S06]}
+      - {id: S04, name: Enter information in text box, type: userTask, lane: AP_MGR, page: 78, notes: For a Text attachment type., next: [S06]}
+      - {id: S05, name: Enter URL path in box, type: userTask, lane: AP_MGR, page: 78, notes: For a URL attachment type., next: [S06]}
+      - {id: S06, name: Enter title and description, type: userTask, lane: AP_MGR, page: 78, next: [S07]}
+      - {id: S07, name: Select Save, type: userTask, lane: AP_MGR, page: 78, next: [S08]}
+      - {id: S08, name: Remove attachment if required, type: userTask, lane: AP_MGR, page: 78, notes: Select Delete from Actions menu. Cannot delete after lease is active., next: [E01]}
+      - {id: E01, name: Attachment added or removed, type: endEvent, lane: AP_MGR, page: 78}
+  - id: LSA-ELP-06
+    name: Lease History
+    page: 78
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains four independent tasks with no stated order: Create Accounting, Process Lease Payments, Add Attachments to a Lease, and view the History Tab. Each is modeled as an alternative branch from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: View lease history, type: startEvent, lane: PUBLIC_USER, page: 78, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: PUBLIC_USER, page: 78, next: [{to: S03, label: Create Accounting}, {to: S04, label: Process Lease Payments}, {to: S05, label: Add Attachments to a Lease}, {to: S06, label: View History Tab}]}
+      - {id: S03, name: Generate lease expenses, type: serviceTask, lane: SYS_FIN, page: 78, app_service: Create Accounting, notes: The program generates the lease expenses for the business unit and all accounting standards if there are multiple ledgers., next: [E01]}
+      - {id: S04, name: Complete payment actions, type: userTask, lane: PAY_PROC, page: 78, notes: "Use the Process Lease Payments side panel to: approve payments; generate 'Payment Approval' accounting; transfer information to Payables and import for invoice generation.", next: [E01]}
+      - {id: S05, name: Add attachment, type: userTask, lane: PUBLIC_USER, page: 78, notes: "Go to Attachments tab → Actions → Add. Choose type (File with Select File; Text in text box; URL in path box). Enter title and description.", next: [E02]}
+      - {id: S06, name: View lease history tab, type: userTask, lane: PUBLIC_USER, page: 78, notes: "Search for a lease → Open by Lease Number. View Version number (each amendment is a new version).", next: [E03]}
+      - {id: E01, name: Accounting generated or payments processed, type: endEvent, lane: SYS_FIN, page: 78}
+      - {id: E02, name: Attachment saved, type: endEvent, lane: PUBLIC_USER, page: 78, notes: Deletion is only possible before the lease is active.}
+      - {id: E03, name: History viewed, type: endEvent, lane: PUBLIC_USER, page: 78}
+  - id: LSA-ELP-07
+    name: Cancel Leases
+    page: 79
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Cancel Leases", type: startEvent, lane: AP_MGR, page: 79, next: [S01]}
+      - {id: S01, name: Navigate to the Lease landing page, type: userTask, lane: AP_MGR, page: 79, next: [S02]}
+      - {id: S02, name: "Search for a lease that hasn't been finalized or booked", type: userTask, lane: AP_MGR, page: 79, next: [S03]}
+      - {id: S03, name: Select the lease, type: userTask, lane: AP_MGR, page: 79, next: [S04]}
+      - {id: S04, name: Select Cancel Lease from the Actions menu to discard the lease, type: userTask, lane: AP_MGR, page: 79, next: [E01]}
+      - {id: E01, name: Lease discarded, type: endEvent, lane: AP_MGR, page: 79}
+- id: LSA-ASP
+  name: Activity Side Panel Operations
+  chapter: 5
+  page: 81
+  processes:
+  - id: LSA-ASP-01
+    name: Import Expense Leases
+    page: 81
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several optional parameters under Basic Options (Action Type, Import Type with its subcategories of changes, Business Unit, Load Request Identifier, and the two Interface Lease options). These are grouped into one configuration step."
+    steps:
+      - {id: S00, name: "Start: Import Expense Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 81, next: [S01]}
+      - {id: S01, name: Select Import Expense Leases from side panel, type: userTask, lane: FIN_APP_ADMIN, page: 81, next: [S02]}
+      - {id: S02, name: Configure Basic Options, type: userTask, lane: FIN_APP_ADMIN, page: 81, notes: "Parameters include Action Type (Import), Import Type (Lease Amendments with various change types, Lease Impairments, Manage Options and Terminations, Miscellaneous Payments, New Leases), Business Unit, Load Request Identifier, and optional Interface Lease from/to identifier settings.", next: [S03]}
+      - {id: S03, name: Select Submit to run the process, type: userTask, lane: FIN_APP_ADMIN, page: 81, next: [S04]}
+      - {id: S04, name: Notify completion if checkbox is checked, type: serviceTask, lane: SYS_FIN, page: 81, app_service: Oracle Lease Accounting Notification, next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: SYS_FIN, page: 82}
+  - id: LSA-ASP-02
+    name: Import Property Revenue Leases
+    page: 82
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several mutually exclusive import paths under Action Type and Subaction Type; these are modeled as branches from a 'Which import path?' gateway. The optional interface identifier selections are included in the configuration step notes."
+    steps:
+      - {id: S00, name: "Start: Import Property Revenue Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 82, next: [S01]}
+      - {id: S01, name: Open Import Property Revenue Leases, type: userTask, lane: FIN_APP_ADMIN, page: 82, next: [S02]}
+      - {id: S02, name: "Which import path?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 82, next: [{to: S03, label: Import Revenue Leases}, {to: S04, label: Lease Amendments}, {to: S05, label: Manage Options and Terminations}, {to: S06, label: Miscellaneous Payments}, {to: S07, label: New Leases}]}
+      - {id: S03, name: Configure full revenue lease import, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Action Type set to Import Revenue Leases; imports all property revenue leases.", next: [S08]}
+      - {id: S04, name: Configure lease amendments import, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Subaction Type set to Lease Amendments; includes Scope Changes (e.g. adding assets), No Scope Changes (e.g. residual option), Payment Changes, and Edit Nonfinancial Changes.", next: [S08]}
+      - {id: S05, name: Configure terminated leases/options import, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Subaction Type set to Manage Options and Terminations; imports all terminated leases and options in leases that have been changed.", next: [S08]}
+      - {id: S06, name: Configure miscellaneous payments import, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Subaction Type set to Miscellaneous Payments; imports all leases with miscellaneous payments.", next: [S08]}
+      - {id: S07, name: Configure new leases import, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Subaction Type set to New Leases; imports all new leases.", next: [S08]}
+      - {id: S08, name: Set common import parameters, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Configure Business Unit, Load Request Identifier, and optional Interface Lease from/to identifier.", next: [S09]}
+      - {id: S09, name: Submit import process, type: userTask, lane: FIN_APP_ADMIN, page: 82, next: [S10]}
+      - {id: S10, name: Notify on completion, type: serviceTask, lane: SYS_FIN, page: 82, app_service: Oracle Lease Accounting Notification, notes: System notifies when process completes if notify checkbox was selected., next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: SYS_FIN, page: 82}
+  - id: LSA-ASP-03
+    name: Update Expense Lease Status
+    page: 82
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two distinct operations under this heading: 'Import Property Revenue Leases' and 'Update Expense Lease Status'. The third section is a different process and is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Update Expense Lease Status", type: startEvent, lane: FIN_APP_ADMIN, page: 82, next: [S01]}
+      - {id: S01, name: Choose operation from side panel, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 82, next: [{to: S02, label: Import Property Revenue Leases}, {to: S04, label: Update Expense Lease Status}]}
+      - {id: S02, name: Configure Import parameters, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Action Type (Import Revenue Leases), Subaction Type (Lease Amendments, Manage Options and Terminations, Miscellaneous Payments, or New Leases), Business Unit, Load Request Identifier, Interface Lease from/to identifier. Notify checkbox optional.", next: [S03]}
+      - {id: S03, name: Submit import process, type: userTask, lane: FIN_APP_ADMIN, page: 82, next: [E01]}
+      - {id: S04, name: Configure Update Expense parameters, type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: "Action Type (Update Lease Status), Subaction Type (Generate Schedules, Activate Leases, Cancel Lease, Discard Amendment, Attach Lease Detail Report), Business Unit, Party Name, Process Type, New Leases/Lease Amendments/Manage Options and Termination/Lease Impairments, Abstracted or Prepared By, Version Status, From/To Lease Number.", next: [S05]}
+      - {id: S05, name: Submit update process, type: userTask, lane: FIN_APP_ADMIN, page: 83, next: [E02]}
+      - {id: E01, name: Import complete, type: endEvent, lane: SYS_FIN, page: 83}
+      - {id: E02, name: Update complete, type: endEvent, lane: SYS_FIN, page: 83}
+  - id: LSA-ASP-04
+    name: Update Lease Status for Property Revenue Leases
+    page: 83
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several subaction types (Generate Schedules, Activate Leases, Cancel Lease, Discard Amendment, Attach Lease Detail Report) and multiple process type options (New Leases, Lease Amendments, Manage Options and Termination, Lease Impairments). These are grouped into one configuration step with the full list in notes."
+    steps:
+      - {id: S00, name: "Start: Update Lease Status for Property Revenue Leases", type: startEvent, lane: AP_MGR, page: 83, next: [S01]}
+      - {id: S01, name: Select Update Lease Status for Property Revenue Leases from the side panel, type: userTask, lane: AP_MGR, page: 83, next: [S02]}
+      - {id: S02, name: Configure Basic Options, type: userTask, lane: AP_MGR, page: 83, notes: "Parameters include Action Type (Update Lease Status), Subaction Type (Generate Schedules, Activate Leases, Cancel Lease, Discard Amendment, Attach Lease Detail Report), Business Unit, Party Name, Process Type (New Leases, Lease Amendments, Manage Options and Termination, Lease Impairments), Abstracted or Prepared By, Version Status, From Lease Number, To Lease Number", next: [S03]}
+      - {id: S03, name: Select Submit to run the process, type: userTask, lane: AP_MGR, page: 84, next: [S04]}
+      - {id: S04, name: System notifies completion if notify checkbox is checked, type: serviceTask, lane: SYS_FIN, page: 83, app_service: Oracle Lease Accounting Notification, next: [E01]}
+      - {id: E01, name: Process complete, type: endEvent, lane: SYS_FIN, page: 84}
+  - id: LSA-ASP-05
+    name: Process Expense Lease Expiration
+    page: 84
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several actions (Attach Lease Detail Report, Cancel Lease, Discard Amendment) and a detailed 'Generate Schedules' option with multiple sub-parameters; these are grouped into one configuration step. The two Action Type modes (Review vs Update) are modeled as an exclusive gateway for the user to choose before submission."
+    steps:
+      - {id: S00, name: "Start: Process Expense Lease Expiration", type: startEvent, lane: AP_MGR, page: 84, next: [S01]}
+      - {id: S01, name: Select Process Expense Lease Expiration from the panel, type: userTask, lane: AP_MGR, page: 84, next: [S02]}
+      - {id: S02, name: Configure basic options and actions, type: userTask, lane: AP_MGR, page: 84, notes: "Includes: Attach Lease Detail Report; Cancel Lease; Discard Amendment; Generate Schedules (with Business Unit, Party Name, Process Type); New Leases; Lease Amendments; Manage Options and Termination (with Abstracted or Prepared By, Version Status, From/To Lease Number).", next: [S03]}
+      - {id: S03, name: "Which Action Type to use?", type: exclusiveGateway, lane: SYS_PAY, page: 85, next: [{to: S04, label: Review Mode}, {to: S05, label: Update Mode}]}
+      - {id: S04, name: Set to Lease Expiration in Review Mode, type: userTask, lane: AP_MGR, page: 85, notes: Generates the list of expired expense leases for the selected business unit., next: [S06]}
+      - {id: S05, name: Set to Lease Expiration in Update Mode, type: userTask, lane: AP_MGR, page: 85, notes: Removes the expired expense leases after review for the selected business unit., next: [S06]}
+      - {id: S06, name: Select Submit to run the process, type: userTask, lane: AP_MGR, page: 85, next: [S07]}
+      - {id: S07, name: Notify completion if checkbox is checked, type: serviceTask, lane: SYS_PAY, page: 85, app_service: Oracle Lease Accounting Notification, next: [E01]}
+      - {id: E01, name: Process complete, type: endEvent, lane: SYS_PAY, page: 85}
+  - id: LSA-ASP-06
+    name: Process Expirations for Property Revenue Leases
+    page: 85
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two ways to run this process from the side panel; both paths converge at a common configuration step before submission."
+    steps:
+      - {id: S00, name: "Start: Process Expirations for Property Revenue Leases", type: startEvent, lane: SYS_FIN, page: 85, next: [S01]}
+      - {id: S01, name: Select expiration method, type: exclusiveGateway, lane: SYS_FIN, page: 85, next: [{to: S02, label: Operating Lease}, {to: S03, label: Process Property Revenue Lease Expiration}]}
+      - {id: S02, name: Set Operating Lease parameters, type: userTask, lane: SYS_FIN, page: 85, notes: "Parameters: Party Name (select party for expired expense leases), Lease Number (select specific lease to expire)", next: [S04]}
+      - {id: S03, name: Set Property Revenue Expiration parameters, type: userTask, lane: SYS_FIN, page: 85, notes: "Parameters: Action Type (Review or Update Mode), Business Unit, Legal Entity, Party Name, Lease Number", next: [S04]}
+      - {id: S04, name: Configure notification and submit, type: userTask, lane: SYS_FIN, page: 85, notes: "Check the notify checkbox for completion notice; select Submit to run the process", next: [S05]}
+      - {id: S05, name: Run expiration process, type: serviceTask, lane: SYS_FIN, page: 85, app_service: Lease Expiration Engine, next: [E01]}
+      - {id: E01, name: Expiration complete, type: endEvent, lane: SYS_FIN, page: 85}
+  - id: LSA-ASP-07
+    name: Process Milestone Notifications
+    page: 85
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three distinct processes under this heading (Operating Lease, Process Expirations for Property Revenue Leases, and Process Milestone Notifications). Each is modeled as a separate branch from the 'Which process?' gateway. The Notify checkbox option is noted in each relevant path."
+    steps:
+      - {id: S01, name: Start milestone notification processing, type: startEvent, lane: FIN_APP_ADMIN, page: 85, next: [S02]}
+      - {id: S02, name: "Which process?", type: exclusiveGateway, lane: SYS_FIN, page: 85, next: [{to: S03, label: Operating Lease}, {to: S04, label: Property Revenue Expirations}, {to: S05, label: Milestone Notifications}]}
+      - {id: S03, name: Configure Operating Lease parameters, type: userTask, lane: FIN_APP_ADMIN, page: 85, notes: Set Party Name and/or Lease Number. Check notify checkbox for completion notification., next: [S06]}
+      - {id: S04, name: Configure Property Revenue Expirations parameters, type: userTask, lane: FIN_APP_ADMIN, page: 85, notes: "Set Action Type (Review or Update), Business Unit, Legal Entity, Party Name, and/or Lease Number. Check notify checkbox.", next: [S06]}
+      - {id: S05, name: Configure Milestone Notifications parameters, type: userTask, lane: FIN_APP_ADMIN, page: 85, notes: "Set Process Type (Milestone Notifications), Business Unit, Lease Number, and Period. Check notify checkbox.", next: [S06]}
+      - {id: S06, name: Submit process, type: userTask, lane: FIN_APP_ADMIN, page: 85, next: [E01]}
+      - {id: E01, name: Process submitted, type: endEvent, lane: SYS_FIN, page: 85}
+  - id: LSA-ASP-08
+    name: Extract Expense Lease Schedules
+    page: 86
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three Action Type options under Basic Options; these are modeled as branches from a gateway. The 'notify' checkbox is mentioned twice in the guide but not given a specific action, so it is included in the notes for the submission step."
+    steps:
+      - {id: S01, name: Start extraction process, type: startEvent, lane: AP_MGR, page: 86, next: [S02]}
+      - {id: S02, name: Select Action Type, type: exclusiveGateway, lane: AP_MGR, page: 86, next: [{to: S03, label: Extract Schedules- Full}, {to: S04, label: Extract Schedules- Incremental}, {to: S05, label: Purge Schedules}]}
+      - {id: S03, name: Configure full extraction, type: userTask, lane: AP_MGR, page: 86, notes: "Set Business Unit, Lease Number, and Extract to Date in Basic Options.", next: [S06]}
+      - {id: S04, name: Configure incremental extraction, type: userTask, lane: AP_MGR, page: 86, notes: "Set Business Unit, Lease Number, and Extract to Date in Basic Options.", next: [S06]}
+      - {id: S05, name: Configure purge operation, type: userTask, lane: AP_MGR, page: 86, notes: Purge schedules for all expense leases., next: [S06]}
+      - {id: S06, name: Submit extraction, type: userTask, lane: AP_MGR, page: 86, notes: Select Submit to run the process. Check notify if notification on completion is desired., next: [S07]}
+      - {id: S07, name: System processes extraction, type: serviceTask, lane: SYS_FIN, page: 86, app_service: Expense Lease Extraction, next: [E01]}
+      - {id: E01, name: Extraction complete, type: endEvent, lane: SYS_FIN, page: 86}
+  - id: LSA-ASP-09
+    name: Extract Schedules for Property Revenue Leases
+    page: 86
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three independent extraction tasks with no stated order; each is modeled as a branch from the start. For 'Extract Schedules', the guide does not list specific Basic Options beyond the general parameter set used by the other two extractions."
+    steps:
+      - {id: S01, name: Select which extraction task to run, type: startEvent, lane: AP_MGR, page: 86, next: [{to: S02, label: Extract Schedules}, {to: S04, label: Extract Expense Lease Schedules}, {to: S07, label: Extract Property Revenue Lease Schedules}]}
+      - {id: S02, name: Configure and run Extract Schedules, type: userTask, lane: AP_MGR, page: 86, notes: "Set Business Unit, Lease Number, Period; check notify checkbox for completion notice.", next: [E01]}
+      - {id: S04, name: Choose Action Type for Expense Lease Schedules, type: exclusiveGateway, lane: AP_MGR, page: 86, next: [{to: S05, label: Full}, {to: S06, label: Incremental}, {to: S08, label: Purge}]}
+      - {id: S05, name: Set Full extraction parameters, type: userTask, lane: AP_MGR, page: 86, notes: "Action Type: Extract Schedules-Full; set Business Unit, Lease Number, and optionally check notify.", next: [S09]}
+      - {id: S06, name: Set Incremental extraction parameters, type: userTask, lane: AP_MGR, page: 86, notes: "Action Type: Extract Schedules-Incremental; set Business Unit, Lease Number, and optionally check notify.", next: [S09]}
+      - {id: S07, name: Configure and run Property Revenue Lease Schedules, type: userTask, lane: AP_MGR, page: 86, notes: "Set Action Type (Full/Incremental), Business Unit, Lease Number, Extract to Date; check notify checkbox.", next: [E02]}
+      - {id: S08, name: Purge schedules for all expense leases, type: userTask, lane: AP_MGR, page: 86, notes: "Action Type: Purge Schedules; no other parameters listed.", next: [S09]}
+      - {id: S09, name: Submit Expense Lease extraction, type: userTask, lane: AP_MGR, page: 86, notes: Select Submit to run the process., next: [E03]}
+      - {id: E01, name: "Extraction complete (Schedules)", type: endEvent, lane: SYS_FIN, page: 86}
+      - {id: E02, name: "Extraction complete (Property Revenue)", type: endEvent, lane: SYS_FIN, page: 87}
+      - {id: E03, name: "Extraction complete (Expense Lease)", type: endEvent, lane: SYS_FIN, page: 87}
+  - id: LSA-ASP-10
+    name: Process Expense Lease Payments
+    page: 87
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration options under Basic Options (Process Type, Business Unit, Lease Number, Period, From/To Payment Due Date, Payment Type, Payment Purpose, Supplier Name, Supplier Site). The Payables processing and export statuses are also listed as selectable parameters. A mandatory post-process step is noted: the user must run Create Accounting after the update."
+    steps:
+      - {id: S00, name: "Start: Process Expense Lease Payments", type: startEvent, lane: FIN_APP_ADMIN, page: 87, next: [S01]}
+      - {id: S01, name: Select which rule to configure, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 87, next: [{to: S02, label: Basic Options}, {to: S03, label: Payables Export Options}]}
+      - {id: S02, name: Configure basic options, type: userTask, lane: FIN_APP_ADMIN, page: 87, notes: "Includes Process Type (Lease Payments), Business Unit, Lease Number, Period, From/To Payment Due Date, Payment Type, Payment Purpose, Supplier Name, and Supplier Site.", next: [S04]}
+      - {id: S03, name: Configure payables export options, type: userTask, lane: FIN_APP_ADMIN, page: 88, notes: "Includes Payments Processing (Approve/Hold/Release Hold), Export to Payables (Yes/No/Hold), and Launch Import Payables Invoice (Yes/No).", next: [S04]}
+      - {id: S04, name: Run the process, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S05]}
+      - {id: S05, name: Run Create Accounting, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: Required after the update., next: [E01]}
+      - {id: E01, name: Process complete, type: endEvent, lane: FIN_APP_ADMIN, page: 89}
+  - id: LSA-ASP-11
+    name: Manage Expense Payments
+    page: 89
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains two distinct operational flows: 'Import Payables Invoice' and 'Manage Expense Payments'. The former is a sequential import process with an optional notification; the latter is a multi-action menu where actions are independent. Configuration details for missing accounts (Payables Clearing, Liability, Noncompliance Expense, Accued Liability) and miscellaneous payment fields are included in the relevant steps."
+    steps:
+      - {id: S01, name: "Start: Manage Expense Payments", type: startEvent, lane: AP_MGR, page: 89, next: [S02]}
+      - {id: S02, name: Choose operation, type: exclusiveGateway, lane: AP_MGR, page: 89, next: [{to: S03, label: Import Payables Invoice}, {to: S12, label: Manage Expense Payments}]}
+      - {id: S03, name: Select Release Hold to release export, type: userTask, lane: AP_MGR, page: 89, next: [S04]}
+      - {id: S04, name: Launch Import Payables Invoice, type: userTask, lane: AP_MGR, page: 89, next: [S05]}
+      - {id: S05, name: Choose to launch or stop import, type: exclusiveGateway, lane: AP_MGR, page: 89, next: [{to: S06, label: "Yes"}, {to: E03, label: "No"}]}
+      - {id: S06, name: Run the process with optional notification, type: userTask, lane: AP_MGR, page: 89, notes: "If notify checkbox is checked, Oracle Lease Accounting notifies when complete.", next: [S07]}
+      - {id: S07, name: Run Create Accounting after update, type: userTask, lane: AP_MGR, page: 89, next: [E01]}
+      - {id: S12, name: Search and manage payments, type: userTask, lane: AP_MGR, page: 90, notes: "Basic search: Business Unit, Lease Number, Lease Name, Supplier. Advanced options on pages 91-93.", next: [S13]}
+      - {id: S13, name: Select payment action, type: exclusiveGateway, lane: AP_MGR, page: 91, next: [{to: S14, label: Approve/Hold}, {to: S15, label: Create Miscellaneous Payment}]}
+      - {id: S14, name: Perform approval or hold actions, type: userTask, lane: AP_MGR, page: 91, notes: "Options: Approve, Hold Approval, Hold Export, Release Approval Hold.", next: [E02]}
+      - {id: S15, name: Create miscellaneous payment, type: userTask, lane: AP_MGR, page: 93, notes: "Requires fields: Business Unit, Lease Number, Payment Template, Supplier, Asset Number, Amount, Purpose (Base Rent, Cleaning, etc.), Type, Frequency, Currency.", next: [E02]}
+      - {id: E01, name: Import process complete, type: endEvent, lane: AP_MGR, page: 89}
+      - {id: E02, name: Payment action completed, type: endEvent, lane: AP_MGR, page: 93}
+      - {id: E03, name: Import stopped by user, type: endEvent, lane: AP_MGR, page: 89}
+  - id: LSA-ASP-12
+    name: Process Index-based Assessments
+    page: 93
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several independent actions (Add Miscellaneous Payment, Delete Miscellaneous Payment, Update Payments, Reprocess Payments) and a separate configuration flow for running the 'Process Index-based Assessments' program via the side panel. Both paths are modeled from a single start point."
+    steps:
+      - {id: S01, name: Select action from side panel, type: startEvent, lane: PUBLIC_USER, page: 93, next: [{to: S02, label: Add Miscellaneous Payment}, {to: S03, label: Delete Miscellaneous Payment}, {to: S04, label: Update Payments}, {to: S05, label: Reprocess Payments}, {to: S06, label: Run Index-based Assessments program}]}
+      - {id: S02, name: Enter payment details and save, type: userTask, lane: PUBLIC_USER, page: 93, notes: "Set Project Number, Task Number, Expenditure Type, Expenditure Organization (Project section); set Noncompliance Expense and Payables Liability accounts (Accounting section). Save and Close.", next: [E01]}
+      - {id: S03, name: Delete Miscellaneous Payment, type: userTask, lane: PUBLIC_USER, page: 93, notes: Select an expense lease and select Delete Miscellaneous Payment., next: [E01]}
+      - {id: S04, name: Update multiple payments, type: userTask, lane: PUBLIC_USER, page: 93, notes: "Select multiple payments; update amount (noncompliance only), supplier invoice numbers, and notes. Link Payables invoice/line numbers directly if integration is off.", next: [E01]}
+      - {id: S05, name: Reprocess multiple payments, type: userTask, lane: PUBLIC_USER, page: 93, notes: Select multiple payments and reprocess them simultaneously., next: [E01]}
+      - {id: S06, name: Configure assessment parameters, type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: "Set Action Type (Process Index-based Assessments), Business Unit, Legal Entity, Lease Number, To Assessment Date. Check notify box for completion notification.", next: [S07]}
+      - {id: S07, name: Submit assessment run, type: userTask, lane: FIN_APP_ADMIN, page: 94, next: [S08]}
+      - {id: S08, name: System runs assessment program, type: serviceTask, lane: SYS_FIN, page: 94, app_service: Index-based Assessment Engine, next: [S09]}
+      - {id: S09, name: Run Create Accounting after update, type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: Required step after the assessment process completes., next: [E02]}
+      - {id: E01, name: Payment operation complete, type: endEvent, lane: PUBLIC_USER, page: 93}
+      - {id: E02, name: Assessment process complete, type: endEvent, lane: FIN_APP_ADMIN, page: 94}
+  - id: LSA-ASP-13
+    name: Process Payments for Property Revenue Leases
+    page: 94
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two sets of parameters (Basic Options and Process Payments for Property Revenue Leases); both are consolidated into one configuration step with details in notes. The optional completion notification is modeled as a conditional branch after submission, and the required 'Create Accounting' step follows regardless of whether a notification was sent."
+    steps:
+      - {id: S00, name: "Start: Process Payments for Property Revenue Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 94, next: [S01]}
+      - {id: S01, name: Configure payment processing parameters, type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: "Parameters include: Action Type (Process Index-based Assessments), Business Unit, Legal Entity, Lease Number, To Assessment Date, Process Type (Lease Payments), Period, From/To Payment Due Date, Payment Type (Abatement, Appliance Rental, Base Rent, Common Area Maintenance, Cleaning, Deposit, Depreciation, Direct, Escalation, Payment of Option), Payment Purpose (Base Rent, Cleaning, Depreciation, Insurance, Operating Expense, Percentage, Rent), Customer Name, Bill-to Site, Payments Processing (Approve/Hold/Release Hold), Export to Receivables (Yes/No/Hold/Release Hold), and Launch Import AutoInvoice (Yes/No).", next: [S02]}
+      - {id: S02, name: Submit the process, type: userTask, lane: FIN_APP_ADMIN, page: 95, next: [S03]}
+      - {id: S03, name: "Notify on completion?", type: exclusiveGateway, lane: SYS_FIN, page: 95, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: Send completion notification, type: serviceTask, lane: SYS_FIN, page: 95, app_service: Oracle Lease Accounting Notification, next: [S05]}
+      - {id: S05, name: Run Create Accounting after update, type: userTask, lane: FIN_APP_ADMIN, page: 95, notes: Required step after the payment processing run., next: [E01]}
+      - {id: E01, name: Accounting created, type: endEvent, lane: FIN_APP_ADMIN, page: 95}
+  - id: LSA-ASP-14
+    name: Manage Revenue Lease Payments
+    page: 95
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several independent actions (Approve, Hold Approval, Hold Export, Release Approval Hold, Create Miscellaneous Payment, Delete Miscellaneous Payment) with no stated order; these are modeled as branches from a 'Which action?' gateway. The miscellaneous payment creation flow includes the required fields and two confirmation steps before completion."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: AR_SPEC, page: 95, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: AR_SPEC, page: 97, next: [{to: S03, label: Approve}, {to: S04, label: Hold Approval}, {to: S05, label: Hold Export}, {to: S06, label: Release Approval Hold}, {to: S07, label: Create Miscellaneous Payment}, {to: S10, label: Delete Miscellaneous Payment}]}
+      - {id: S03, name: Approve payments, type: userTask, lane: AR_SPEC, page: 97, next: [E01]}
+      - {id: S04, name: Hold approval, type: userTask, lane: AR_SPEC, page: 97, next: [E01]}
+      - {id: S05, name: Hold export to Payables, type: userTask, lane: AR_SPEC, page: 97, next: [E01]}
+      - {id: S06, name: Release approval hold, type: userTask, lane: AR_SPEC, page: 97, next: [E01]}
+      - {id: S07, name: Create miscellaneous payment, type: userTask, lane: AR_SPEC, page: 97, notes: "Fields: Business Unit, Lease Number, Payment Template, Customer, Bill-to Site, Ship-to Site, Asset Number, Payment Due Date, Payment Amount, Payment Purpose (options on p.98)", next: [S08]}
+      - {id: S08, name: Confirm miscellaneous payment details, type: userTask, lane: AR_SPEC, page: 98, notes: "Verify Payment Type, Frequency, Currency, Receivables account, and Revenue account (added as one-time noncompliance payments)", next: [S09]}
+      - {id: S09, name: Save and close miscellaneous payment, type: userTask, lane: AR_SPEC, page: 98, next: [E01]}
+      - {id: S10, name: Delete miscellaneous payment, type: userTask, lane: AR_SPEC, page: 99, next: [E02]}
+      - {id: E01, name: Action complete, type: endEvent, lane: AR_SPEC, page: 97}
+      - {id: E02, name: Deletion complete, type: endEvent, lane: AR_SPEC, page: 99}
+  - id: LSA-ASP-15
+    name: Process Payment Tiebacks for Property Revenue Leases
+    page: 99
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which business unit should be selected; that is a user decision based on operational needs."
+    steps:
+      - {id: S00, name: "Start: Process Payment Tiebacks for Property Revenue Leases", type: startEvent, lane: PAY_PROC, page: 99, next: [S01]}
+      - {id: S01, name: Select Import Expense Leases from the side panel, type: userTask, lane: PAY_PROC, page: 99, next: [S02]}
+      - {id: S02, name: Configure Basic Options, type: userTask, lane: PAY_PROC, page: 99, notes: Set Action Type to Lease Payments Tiebacks and select the appropriate Business Unit., next: [S03]}
+      - {id: S03, name: Submit the process, type: userTask, lane: PAY_PROC, page: 99, next: [S04]}
+      - {id: S04, name: "Notify on completion (optional)", type: serviceTask, lane: SYS_FIN, page: 99, app_service: Oracle Lease Accounting Notification, notes: The system sends a notification only if the notify checkbox was selected during submission., next: [E01]}
+      - {id: E01, name: Payment tiebacks processed, type: endEvent, lane: SYS_FIN, page: 99}
+  - id: LSA-ASP-16
+    name: Create Accounting
+    page: 99
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several independent tasks under Activity Side Panel Operations; each is modeled as a branch from a 'Which task?' gateway rather than a single sequence."
+    steps:
+      - {id: S01, name: Start Create Accounting process, type: startEvent, lane: FIN_APP_ADMIN, page: 99, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SYS_FIN, page: 99, next: [{to: S03, label: Delete Miscellaneous Payment}, {to: S04, label: Process Payment Tiebacks}, {to: S05, label: Create Accounting}, {to: S06, label: Review Journal Entries}, {to: S07, label: Process Expense Lease Accruals}]}
+      - {id: S03, name: Delete Miscellaneous Payment, type: userTask, lane: FIN_APP_ADMIN, page: 99, notes: Select an revenue lease and select Delete Miscellaneous Payment to delete a miscellaneous payment., next: [E01]}
+      - {id: S04, name: Process Payment Tiebacks for Property Revenue Leases, type: userTask, lane: FIN_APP_ADMIN, page: 99, notes: "Select Import Expense Leases from the side panel. Parameters: Action Type (Lease Payments Tiebacks), Business Unit.", next: [S08]}
+      - {id: S05, name: Create Accounting via Side Panel, type: userTask, lane: FIN_APP_ADMIN, page: 99, notes: "Select Create Accounting from the panel. Parameters: Subledger Application, Ledger, End Date, Accounting Mode, Process Events, Report Style, Transfer to General Ledger, Post in General Ledger, Include User Transaction Identifiers.", next: [S08]}
+      - {id: S06, name: Review Journal Entries from Side Panel, type: userTask, lane: FIN_APP_ADMIN, page: 100, notes: "Select Review Journal Entries link; search for journal information and select entry to edit/duplicate/delete.", next: [E02]}
+      - {id: S07, name: Process Expense Lease Accruals, type: userTask, lane: FIN_APP_ADMIN, page: 100, notes: "Select Process Expense Lease Accruals. Parameters: Process Type (Accruals), Business Unit, Lease Number, Period.", next: [S08]}
+      - {id: S08, name: Submit process and receive notification, type: userTask, lane: FIN_APP_ADMIN, page: 100, notes: "Select Submit to run the process. If notify checkbox is checked, Oracle Lease Accounting notifies when complete.", next: [E03]}
+      - {id: E01, name: Miscellaneous payment deleted, type: endEvent, lane: SYS_FIN, page: 99}
+      - {id: E02, name: Journal entries reviewed, type: endEvent, lane: SYS_FIN, page: 100}
+      - {id: E03, name: Process submitted successfully, type: endEvent, lane: SYS_FIN, page: 100}
+  - id: LSA-ASP-17
+    name: Create Adjustment Journal
+    page: 100
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific subledger information fields are required; only that they must be entered."
+    steps:
+      - {id: S00, name: "Start: Create Adjustment Journal", type: startEvent, lane: PUBLIC_USER, page: 100, next: [S01]}
+      - {id: S01, name: Select Create Adjustment Journals, type: userTask, lane: PUBLIC_USER, page: 100, next: [S02]}
+      - {id: S02, name: Enter subledger information, type: userTask, lane: PUBLIC_USER, page: 100, next: [S03]}
+      - {id: S03, name: Select Save, type: userTask, lane: PUBLIC_USER, page: 100, next: [S04]}
+      - {id: S04, name: Select Post to General Ledger, type: userTask, lane: PUBLIC_USER, page: 100, notes: Oracle Lease Accounting displays projected balances during posting., next: [E01]}
+      - {id: E01, name: Journal posted to General Ledger, type: endEvent, lane: SYS_GL, page: 100}
+  - id: LSA-ASP-18
+    name: Review Journal Entries
+    page: 100
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific journal information fields are required in step S03; it only mentions searching by that information."
+    steps:
+      - {id: S00, name: "Start: Review Journal Entries", type: startEvent, lane: PUBLIC_USER, page: 100, next: [S01]}
+      - {id: S01, name: Select Review Journal Entries from the side panel, type: userTask, lane: PUBLIC_USER, page: 100, next: [S02]}
+      - {id: S02, name: Search for the journal information, type: userTask, lane: PUBLIC_USER, page: 100, next: [S03]}
+      - {id: S03, name: "Select a journal entry to edit, duplicate or delete", type: userTask, lane: PUBLIC_USER, page: 100, next: [S04]}
+      - {id: S04, name: Select Create from the Actions menu to create a new entry, type: userTask, lane: PUBLIC_USER, page: 100, next: [S05]}
+      - {id: S05, name: Select Done to return to the Lease Landing page, type: userTask, lane: PUBLIC_USER, page: 100, next: [E01]}
+      - {id: E01, name: Returned to Lease Landing page, type: endEvent, lane: PUBLIC_USER, page: 100}
+  - id: LSA-ASP-19
+    name: Process Expense Lease Accruals
+    page: 100
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several independent tasks (Create Adjustment Journal, Review Journal Entries, and Process Expense Lease Accruals) with no stated order; each is modeled as a separate branch from the start. The 'Process Expense Lease Accruals' path includes the system-side notification when the notify checkbox is used."
+    steps:
+      - {id: S01, name: Select which task to perform, type: startEvent, lane: PUBLIC_USER, page: 100, next: [{to: S02, label: Create Adjustment Journal}, {to: S03, label: Review Journal Entries}, {to: S04, label: Process Expense Lease Accruals}]}
+      - {id: S02, name: Create Adjustment Journal, type: userTask, lane: PUBLIC_USER, page: 100, notes: "Steps: Select Create Adjustment Journals; enter subledger information; select Save; select Post to post the entry to General Ledger.", next: [E02]}
+      - {id: S03, name: Review Journal Entries, type: userTask, lane: PUBLIC_USER, page: 100, notes: "Steps: Select Review Journal Entries; search for the journal information; select a journal entry that you want to edit, duplicate, or delete.", next: [E03]}
+      - {id: S04, name: Configure and run the accruals program, type: userTask, lane: PUBLIC_USER, page: 100, notes: "Parameters in Basic Options: Process Type (Accruals), Business Unit, Lease Number, Period. Notify checkbox may be checked.", next: [S05]}
+      - {id: S05, name: Run the program, type: userTask, lane: PUBLIC_USER, page: 100, next: [S06]}
+      - {id: S06, name: "Notify completion (if configured)", type: serviceTask, lane: SYS_FIN, page: 100, app_service: Accrual Completion Notification, next: [S07]}
+      - {id: S07, name: Run Create Accounting after the update, type: userTask, lane: PUBLIC_USER, page: 100, next: [E04]}
+      - {id: E02, name: Adjustment Journal created and posted, type: endEvent, lane: PUBLIC_USER, page: 100}
+      - {id: E03, name: Journal entries reviewed, type: endEvent, lane: PUBLIC_USER, page: 100}
+      - {id: E04, name: Expense lease accruals processed, type: endEvent, lane: PUBLIC_USER, page: 100}
+  - id: LSA-ASP-20
+    name: Process Accruals for Property Revenue Leases
+    page: 101
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which user role performs these actions; all steps are assigned to a generic lane. The 'Reclassify Lease Liability' checkbox in system setup is mentioned as a prerequisite for the reclassification rules but is not part of this operational flow."
+    steps:
+      - {id: S00, name: "Start: Process Accruals for Property Revenue Leases", type: startEvent, lane: PUBLIC_USER, page: 102, next: [S01]}
+      - {id: S01, name: Select Process Accruals for Property Revenue Leases from the side panel, type: userTask, lane: PUBLIC_USER, page: 102, next: [S02]}
+      - {id: S02, name: Enter Basic Options in the search panel, type: userTask, lane: PUBLIC_USER, page: 102, notes: "Parameters: Process Type (Revenue Accruals), Business Unit, Lease Number, To Period, and Accrual Date.", next: [S03]}
+      - {id: S03, name: Select Submit to run the process, type: userTask, lane: PUBLIC_USER, page: 102, next: [S04]}
+      - {id: S04, name: Receive completion notification if configured, type: serviceTask, lane: SYS_FIN, page: 102, app_service: Oracle Lease Accounting Notification, next: [S05]}
+      - {id: S05, name: Run Create Accounting after the update, type: userTask, lane: PUBLIC_USER, page: 102, next: [E01]}
+      - {id: E01, name: Accruals processed and accounting created, type: endEvent, lane: SYS_FIN, page: 102}
+  - id: LSA-ASP-21
+    name: Manage Accounting Errors
+    page: 103
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section on 'Secondary Ledger Calendar' describes a background accounting rule and is not part of the user procedure; it is omitted from the flow."
+    steps:
+      - {id: S00, name: "Start: Manage Accounting Errors", type: startEvent, lane: FIN_APP_ADMIN, page: 103, next: [S01]}
+      - {id: S01, name: Open Manage Accounting Errors page, type: userTask, lane: FIN_APP_ADMIN, page: 103, next: [S02]}
+      - {id: S02, name: Configure search parameters, type: userTask, lane: FIN_APP_ADMIN, page: 103, notes: "Parameters in the Search panel: Ledger, Journal Source, Error Category, Action (Yes/No), and Transaction Information.", next: [S03]}
+      - {id: S03, name: Run Manage Accounting Errors program from side panel, type: userTask, lane: FIN_APP_ADMIN, page: 103, next: [S04]}
+      - {id: S04, name: View journal entry with errors, type: userTask, lane: FIN_APP_ADMIN, page: 103, next: [S05]}
+      - {id: S05, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 103, next: [E01]}
+      - {id: E01, name: Accounting errors managed, type: endEvent, lane: FIN_APP_ADMIN, page: 103}
+  - id: LSA-ASP-22
+    name: Sweep Lease Transactions
+    page: 103
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific parameters (Ledger, Journal Source, Error Category, Action, Transaction Information) are required for the 'Manage Accounting Errors' path; only that they are available in the Search panel. The process ends after the mandatory Create Accounting step."
+    steps:
+      - {id: S00, name: "Start: Sweep Lease Transactions", type: startEvent, lane: AP_MGR, page: 103, next: [S01]}
+      - {id: S01, name: Select Sweep Lease Transactions from the side panel, type: userTask, lane: AP_MGR, page: 103, next: [S02]}
+      - {id: S02, name: Choose the Sweep Accounting process type, type: exclusiveGateway, lane: AP_MGR, page: 103, next: [{to: S03, label: Review Mode}, {to: S04, label: Update Mode}]}
+      - {id: S03, name: Sweep all unposted transactions into the next open period, type: userTask, lane: AP_MGR, page: 103, notes: Used when GL period is closed for some reason and transactions need to move to the next open period., next: [S05]}
+      - {id: S04, name: Update transaction dates in the stuck period to the next open period, type: userTask, lane: AP_MGR, page: 104, notes: Updates all transaction dates in the stuck period to dates in the next open period., next: [S05]}
+      - {id: S05, name: Set Basic Options and submit, type: userTask, lane: AP_MGR, page: 104, notes: "Parameters include Business Unit, Lease Number, Period, and an optional notify checkbox.", next: [S06]}
+      - {id: S06, name: Run Create Accounting after the update, type: userTask, lane: AP_MGR, page: 104, notes: Mandatory step to run after the sweep process., next: [E01]}
+      - {id: E01, name: Sweep completed, type: endEvent, lane: AP_MGR, page: 104}
+- id: LSA-LAD
+  name: Lease Accounting Dashboard
+  chapter: 6
+  page: 105
+  processes:
+  - id: LSA-LAD-01
+    name: Viewing Lease Accounting Dashboard
+    page: 105
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a dashboard with multiple independent areas (Booking, Terminations and Options, Payables Transactions Requiring Attention, Milestones, Process Requests) rather than one sequential procedure; each is modeled as an alternative branch from the entry point."
+    steps:
+      - {id: S00, name: "Start: Viewing Lease Accounting Dashboard", type: startEvent, lane: AR_SPEC, page: 105, next: [S01]}
+      - {id: S01, name: Navigate to Lease Accounting Dashboard, type: userTask, lane: AR_SPEC, page: 105, next: [{to: S02, label: "Leases: Booking"}, {to: S03, label: "Leases: Terminations and Options"}, {to: S04, label: Payables Transactions Requiring Attention}, {to: S05, label: "Leases: Milestones"}, {to: S06, label: Process Requests}]}
+      - {id: S02, name: View Booking tabs, type: userTask, lane: AR_SPEC, page: 105, notes: "Tabs: Requiring Attention (unfinalized), Recently Finalized, Import Exceptions (import errors)", next: [E02]}
+      - {id: S03, name: View Terminations and Options tabs, type: userTask, lane: AR_SPEC, page: 105, notes: "Tabs: Approaching Expiration (upcoming expiration), Upcoming Options (upcoming option dates), Recently Terminated", next: [E03]}
+      - {id: S04, name: View Payables errors and process requests, type: userTask, lane: AR_SPEC, page: 105, notes: "Shows exported payables with errors; can view status of process requests", next: [E04]}
+      - {id: S05, name: View Milestones tabs, type: userTask, lane: AR_SPEC, page: 105, notes: "Tabs: Upcoming Milestones (upcoming milestones), Recently Notified", next: [E05]}
+      - {id: S06, name: View and filter Process Requests, type: userTask, lane: AR_SPEC, page: 105, notes: "Lists submitted requests; viewable in flat or hierarchy views; can limit by status or time range", next: [E06]}
+      - {id: E02, name: "End: Booking view", type: endEvent, lane: AR_SPEC, page: 105}
+      - {id: E03, name: "End: Terminations and Options view", type: endEvent, lane: AR_SPEC, page: 105}
+      - {id: E04, name: "End: Payables attention view", type: endEvent, lane: AR_SPEC, page: 105}
+      - {id: E05, name: "End: Milestones view", type: endEvent, lane: AR_SPEC, page: 105}
+      - {id: E06, name: "End: Process Requests view", type: endEvent, lane: AR_SPEC, page: 105}
+- id: LSA-LLP
+  name: Lease Lifecycle Processes
+  chapter: 7
+  page: 107
+  processes:
+  - id: LSA-LLP-01
+    name: Create Lease Amendment
+    page: 107
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which user role performs these actions; all steps are assigned to a generic lease manager lane."
+    steps:
+      - {id: S01, name: Start from Lease Landing page, type: startEvent, lane: CUSTOMER, page: 107, next: [S02]}
+      - {id: S02, name: Search and select the lease to amend, type: userTask, lane: CUSTOMER, page: 107, next: [S03]}
+      - {id: S03, name: Select Amend Lease from Actions menu, type: userTask, lane: CUSTOMER, page: 107, next: [S04]}
+      - {id: S04, name: Enter amendment details on Amend Lease page, type: userTask, lane: CUSTOMER, page: 107, notes: "Fields include Amendment Name, Subtype of Amendment (Scope Increase, Scope Decrease, No Scope Change, Edit Nonfinancial Data), Amendment Commencement Date, Prepared By, and Notes.", next: [S05]}
+      - {id: S05, name: Select Save and Continue, type: userTask, lane: CUSTOMER, page: 108, next: [S06]}
+      - {id: S06, name: Choose an action for the amendment, type: exclusiveGateway, lane: CUSTOMER, page: 108, next: [{to: S07, label: Validate}, {to: S08, label: Generate Schedules}, {to: S09, label: Activate}, {to: E01, label: Discard}]}
+      - {id: S07, name: Validate the amendment, type: userTask, lane: CUSTOMER, page: 108, next: [E02]}
+      - {id: S08, name: Generate Schedules to update schedules, type: userTask, lane: CUSTOMER, page: 108, next: [E03]}
+      - {id: S09, name: Activate the amendment, type: userTask, lane: CUSTOMER, page: 108, next: [E04]}
+      - {id: E02, name: Amendment validated, type: endEvent, lane: CUSTOMER, page: 108}
+      - {id: E03, name: Schedules generated and ready for review, type: endEvent, lane: CUSTOMER, page: 108}
+      - {id: E04, name: "Amendment activated; lease is now Finalized and Active", type: endEvent, lane: CUSTOMER, page: 108}
+      - {id: E01, name: "Amendment discarded; amendment abandoned", type: endEvent, lane: CUSTOMER, page: 108}
+  - id: LSA-LLP-02
+    name: Resume Changes
+    page: 108
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two independent paths from the Lease Landing page: one path to continue an existing amendment (Resume Changes) and another to discard uncommitted changes before activation."
+    steps:
+      - {id: S01, name: Start at Lease Landing page, type: startEvent, lane: AP_MGR, page: 108, next: [{to: S02, label: Resume existing amendment}, {to: S03, label: Discard uncommitted changes}]}
+      - {id: S02, name: Select the lease and Resume Changes from Actions menu, type: userTask, lane: AP_MGR, page: 108, next: [S04]}
+      - {id: S03, name: Select the lease and select Discard Changes from Actions menu, type: userTask, lane: AP_MGR, page: 109, next: [E02]}
+      - {id: S04, name: Choose action to finalize amendment, type: exclusiveGateway, lane: AP_MGR, page: 108, next: [{to: S05, label: Validate}, {to: S06, label: Generate Schedules}, {to: S07, label: Activate}, {to: E01, label: Discard}]}
+      - {id: S05, name: Validate the amendment, type: userTask, lane: AP_MGR, page: 108, next: [S06]}
+      - {id: S06, name: Generate Schedules to update and review schedules, type: userTask, lane: AP_MGR, page: 108, next: [S07]}
+      - {id: S07, name: Activate the amendment, type: userTask, lane: AP_MGR, page: 108, next: [E03]}
+      - {id: E01, name: Amendment discarded, type: endEvent, lane: AP_MGR, page: 108}
+      - {id: E02, name: Uncommitted changes discarded, type: endEvent, lane: AP_MGR, page: 109}
+      - {id: E03, name: Amendment activated and finalized, type: endEvent, lane: AP_MGR, page: 108}
+  - id: LSA-LLP-03
+    name: Review Changes
+    page: 109
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct paths for handling amendments: a choice between Validate/Activate/Discard, and a multi-step procedure to review changes before activation. These are modeled as parallel branches from the start event so all steps remain reachable."
+    steps:
+      - {id: S01, name: Start amendment action, type: startEvent, lane: AP_MGR, page: 109, next: [S02, S06]}
+      - {id: S02, name: "Which action to take?", type: exclusiveGateway, lane: SYS_FIN, page: 109, next: [{to: S03, label: Validate}, {to: S04, label: Activate}, {to: S05, label: Discard}]}
+      - {id: S03, name: Validate the amendment, type: userTask, lane: AP_MGR, page: 109, next: [E01]}
+      - {id: S04, name: Activate the amendment, type: userTask, lane: AP_MGR, page: 109, next: [E02]}
+      - {id: S05, name: Discard the amendment changes, type: userTask, lane: AP_MGR, page: 109, next: [E03]}
+      - {id: S06, name: Search and select the lease, type: userTask, lane: AP_MGR, page: 109, next: [S07]}
+      - {id: S07, name: Open the Lease page via View Changes, type: userTask, lane: AP_MGR, page: 109, next: [S08]}
+      - {id: S08, name: Review lease data and schedules, type: userTask, lane: AP_MGR, page: 109, notes: "Includes reviewing the Modification Summary in the Schedules tab (available after schedule generation but before activation) and viewing older versions in the History tab.", next: [E04]}
+      - {id: E01, name: Amendment validated, type: endEvent, lane: SYS_FIN, page: 109}
+      - {id: E02, name: "Amendment activated (Finalized and Active)", type: endEvent, lane: SYS_FIN, page: 109}
+      - {id: E03, name: Changes discarded, type: endEvent, lane: SYS_FIN, page: 109}
+      - {id: E04, name: Review complete, type: endEvent, lane: AP_MGR, page: 109}
+  - id: LSA-LLP-04
+    name: Discard Changes
+    page: 109
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three mutually exclusive actions under 'Discard Changes': Validate, Activate (which moves status to Finalized and Active), or Discard (to abandon the amendment). The review steps are omitted as they describe viewing rather than a decision path for discarding."
+    steps:
+      - {id: S00, name: "Start: Discard Changes", type: startEvent, lane: AP_MGR, page: 109, next: [S01]}
+      - {id: S01, name: Select the lease, type: userTask, lane: AP_MGR, page: 109, next: [S02]}
+      - {id: S02, name: Choose action for amendment, type: exclusiveGateway, lane: AP_MGR, page: 109, next: [{to: S03, label: Validate}, {to: S04, label: Activate}, {to: S05, label: Discard}]}
+      - {id: S03, name: Validate the amendment, type: userTask, lane: AP_MGR, page: 109, next: [E01]}
+      - {id: S04, name: Activate the amendment, type: userTask, lane: AP_MGR, page: 109, notes: The lease moves to Finalized version status and Active status., next: [E02]}
+      - {id: S05, name: ": Discard the amendment", type: userTask, lane: AP_MGR, page: 109, notes: "Abandon the changes made during amendments, cancellation or exercise of an option, or lease termination.", next: [E03]}
+      - {id: E01, name: Amendment validated, type: endEvent, lane: AP_MGR, page: 109}
+      - {id: E02, name: Amendment activated, type: endEvent, lane: AP_MGR, page: 109}
+      - {id: E03, name: Changes discarded, type: endEvent, lane: AP_MGR, page: 109}
+  - id: LSA-LLP-05
+    name: Cancel Options
+    page: 109
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which user role performs these actions; all are modeled as a lease administrator (LEASE_ADMIN). The 'Discard Changes' and 'Review Changes' sections describe alternative paths for handling amendments rather than the primary option cancellation flow, so they are omitted from this process. The system automatically updates the option status to 'Canceled', stops amortization, and closes carrying values after the final step."
+    steps:
+      - {id: S00, name: "Start: Cancel Options", type: startEvent, lane: BILL_SPEC, page: 110, next: [S01]}
+      - {id: S01, name: Search for a lease with an option to cancel, type: userTask, lane: BILL_SPEC, page: 110, next: [S02]}
+      - {id: S02, name: Select the lease, type: userTask, lane: BILL_SPEC, page: 110, next: [S03]}
+      - {id: S03, name: Select Manage Options from the Actions menu, type: userTask, lane: BILL_SPEC, page: 110, next: [S04]}
+      - {id: S04, name: Enter option cancellation details, type: userTask, lane: BILL_SPEC, page: 110, notes: "Set Manage Option to 'Cancel Option', select the option type, enter an effective date on or before the earliest start date of all open options, and provide prepared by/notes.", next: [S05]}
+      - {id: S05, name: Select Save and Continue, type: userTask, lane: BILL_SPEC, page: 110, next: [S06]}
+      - {id: S06, name: Select Cancel and Review, type: userTask, lane: BILL_SPEC, page: 110, next: [S07]}
+      - {id: S07, name: Validate the changes, type: userTask, lane: BILL_SPEC, page: 110, next: [S08]}
+      - {id: S08, name: Generate Schedules, type: userTask, lane: BILL_SPEC, page: 110, next: [S09]}
+      - {id: S09, name: Activate the lease, type: userTask, lane: BILL_SPEC, page: 110, next: [S10]}
+      - {id: S10, name: Attach Lease Details Report, type: userTask, lane: BILL_SPEC, page: 110, next: [S11]}
+      - {id: S11, name: Select Done, type: userTask, lane: BILL_SPEC, page: 110, next: [E01]}
+      - {id: E01, name: Option status updated to Canceled, type: endEvent, lane: SYS_FIN, page: 110}
+  - id: LSA-LLP-06
+    name: Exercise Options
+    page: 111
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several option types (Adjustment, Allowance, Bargain Purchase, Construction Warranty, Early Termination, Expansion, Fair Market Value, Holdover, Purchase, Renewal, Residual) which are grouped into one configuration step. The process ends at 'Done' as the next section is a different procedure."
+    steps:
+      - {id: S00, name: "Start: Exercise Options", type: startEvent, lane: BILL_SPEC, page: 111, next: [S01]}
+      - {id: S01, name: Search for and select lease, type: userTask, lane: BILL_SPEC, page: 111, next: [S02]}
+      - {id: S02, name: Open Manage Options from Actions menu, type: userTask, lane: BILL_SPEC, page: 111, next: [S03]}
+      - {id: S03, name: Configure option details, type: userTask, lane: BILL_SPEC, page: 111, notes: "Set Manage Option to Exercise Option; select the applicable Option Type (Adjustment, Allowance, Bargain Purchase, Construction Warranty, Early Termination, Expansion, Fair Market Value, Holdover, Purchase, Renewal, or Residual); set Effective Date on/before earliest start date of open options; retain/modify Prepared By; enter relevant notes", next: [S04]}
+      - {id: S04, name: Save and Continue, type: userTask, lane: BILL_SPEC, page: 112, next: [S05]}
+      - {id: S05, name: Select Exercise and Review, type: userTask, lane: BILL_SPEC, page: 112, next: [S06]}
+      - {id: S06, name: Validate changes, type: userTask, lane: BILL_SPEC, page: 112, next: [S07]}
+      - {id: S07, name: Generate Schedules, type: userTask, lane: BILL_SPEC, page: 112, next: [S08]}
+      - {id: S08, name: Activate lease, type: userTask, lane: BILL_SPEC, page: 112, next: [S09]}
+      - {id: S09, name: Attach Lease Details Report, type: userTask, lane: BILL_SPEC, page: 112, next: [E01]}
+      - {id: E01, name: Done, type: endEvent, lane: BILL_SPEC, page: 112}
+  - id: LSA-LLP-07
+    name: Terminate a Lease or an Asset
+    page: 113
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which user role performs these actions; they are modeled as a general administrator or specialist. The 'Discard' option is omitted from the flow as it abort the process rather than advance it."
+    steps:
+      - {id: S00, name: "Start: Terminate a Lease or an Asset", type: startEvent, lane: FIN_APP_ADMIN, page: 113, next: [S01]}
+      - {id: S01, name: Search for lease or asset, type: userTask, lane: FIN_APP_ADMIN, page: 113, next: [S02]}
+      - {id: S02, name: Select the lease or asset to terminate, type: userTask, lane: FIN_APP_ADMIN, page: 113, next: [S03]}
+      - {id: S03, name: Choose termination path, type: exclusiveGateway, lane: SYS_FIN, page: 113, next: [{to: S04, label: Lease}, {to: S05, label: Asset}]}
+      - {id: S04, name: Enter termination details for lease, type: userTask, lane: FIN_APP_ADMIN, page: 113, notes: "Fields: Termination Type (Lease or Asset), Effective Date (must be after amortization date), Prepared By, and Notes.", next: [S06]}
+      - {id: S05, name: Enter termination details for asset, type: userTask, lane: FIN_APP_ADMIN, page: 113, notes: "Fields: Termination Type (Lease or Asset), Effective Date (must be after amortization date), Prepared By, and Notes.", next: [S06]}
+      - {id: S06, name: Validate termination, type: userTask, lane: FIN_APP_ADMIN, page: 113, next: [S07]}
+      - {id: S07, name: Generate schedules, type: userTask, lane: FIN_APP_ADMIN, page: 113, next: [S08]}
+      - {id: S08, name: Activate the lease, type: userTask, lane: FIN_APP_ADMIN, page: 113, notes: Moves status to Finalized version and Active lease., next: [S09]}
+      - {id: S09, name: Attach Lease Details Report, type: userTask, lane: FIN_APP_ADMIN, page: 114, next: [E01]}
+      - {id: E01, name: Termination complete, type: endEvent, lane: SYS_FIN, page: 114}
+  - id: LSA-LLP-08
+    name: Lease Supplier Amendments
+    page: 114
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct paths: a manual amendment flow and an option to use FBDI bulk amendments; both are modeled as branches from the 'Choose amendment method' gateway."
+    steps:
+      - {id: S01, name: Start Lease Supplier Amendment, type: startEvent, lane: AP_MGR, page: 114, next: [S02]}
+      - {id: S02, name: Choose amendment method, type: exclusiveGateway, lane: AP_MGR, page: 114, next: [{to: S03, label: Manual}, {to: S04, label: "Bulk (FBDI)"}]}
+      - {id: S03, name: Update supplier and site fields in Payments tab, type: userTask, lane: AP_MGR, page: 114, notes: "Fields include Supplier, Supplier Site, Purchase Order Reference Number, Purchase Order Number, Purchase Order Line, and Payment Term.", next: [S05]}
+      - {id: S04, name: Upload bulk amendments via FBDI flow, type: userTask, lane: FIN_APP_ADMIN, page: 114, notes: Use the Lease Supplier Amendment FBDI flow., next: [S05]}
+      - {id: S05, name: System regenerates payables invoices and debit memos, type: serviceTask, lane: SYS_PAY, page: 115, app_service: Invoice Regeneration Service, notes: "Invoices before ACD are regenerated with new supplier info; systematic Debit Memos are generated for those prior invoices. Invoices after ACD use latest information.", next: [E01]}
+      - {id: E01, name: Amendment complete, type: endEvent, lane: AP_MGR, page: 115}
+- id: LSA-PRO
+  name: Properties
+  chapter: 8
+  page: 117
+  processes:
+  - id: LSA-PRO-01
+    name: Review Properties
+    page: 117
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Review Properties", type: startEvent, lane: PUBLIC_USER, page: 117, next: [S01]}
+      - {id: S01, name: Open Review Properties page, type: userTask, lane: PUBLIC_USER, page: 117, next: [S02]}
+      - {id: S02, name: Search for a property, type: userTask, lane: PUBLIC_USER, page: 117, notes: "Use one or more of the following fields as search parameters: Business Unit, Property Type, Property Code, Property Start Date, Property End Date, Property Name, Property Parent Code, Location, Status, Contacts, Leasable.", next: [S03]}
+      - {id: S03, name: Display search results, type: serviceTask, lane: SYS_FIN, page: 117, app_service: Oracle Lease Accounting, next: [S04]}
+      - {id: S04, name: Save search information, type: userTask, lane: PUBLIC_USER, page: 117, next: [S05]}
+      - {id: S05, name: "Reset search information (optional)", type: userTask, lane: PUBLIC_USER, page: 117, notes: Only performed if needed to clear the search information., next: [S06]}
+      - {id: S06, name: Use Advanced Search for specific property info, type: userTask, lane: PUBLIC_USER, page: 118, next: [E01]}
+      - {id: E01, name: Review completed, type: endEvent, lane: PUBLIC_USER, page: 118}
+  - id: LSA-PRO-02
+    name: Import Properties
+    page: 118
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several required fields (Create or Update, Business Unit, Interface Property ID, etc.) and specific validation rules for each; these are included in the configuration step."
+    steps:
+      - {id: S00, name: "Start: Import Properties", type: startEvent, lane: FIN_APP_ADMIN, page: 118, next: [S01]}
+      - {id: S01, name: Prepare the Property Definitions Import template, type: userTask, lane: FIN_APP_ADMIN, page: 118, next: [S02]}
+      - {id: S02, name: " Configure the import fields and validations", type: userTask, lane: FIN_APP_ADMIN, page: 118, notes: "Fields include Create or Update (required), Business Unit, Interface Property ID (unique), Interface Parent Property ID (except top-level), Property Description, Property Number (auto-derived), Property Type Name/Level, Location Name/Code, Property Code (11 chars, unique per parent), Start Date, End Date, Tenure (Leased/Owned/Managed), Parent Property Number, Size, Responsible User, and Status.", next: [S03]}
+      - {id: S03, name: " Upload the template to mass import properties", type: userTask, lane: FIN_APP_ADMIN, page: 118, next: [E01]}
+      - {id: E01, name: " Properties imported successfully", type: endEvent, lane: FIN_APP_ADMIN, page: 120}
+- id: LSA-REP
+  name: Reports
+  chapter: 9
+  page: 121
+  processes:
+  - id: LSA-REP-01
+    name: Generate Lease Liability Analysis Report
+    page: 121
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state who performs these actions; they are modeled as a userTask for an administrator or specialist."
+    steps:
+      - {id: S00, name: "Start: Generate Lease Liability Analysis Report", type: startEvent, lane: FIN_APP_ADMIN, page: 121, next: [S01]}
+      - {id: S01, name: Open Generate Lease Liability Analysis Report from the side panel, type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [S02]}
+      - {id: S02, name: Configure Basic Options, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: Set Action Type to Lease Liability Report and select the Business Unit., next: [S03]}
+      - {id: S03, name: "Optional: Check notify checkbox", type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: "If checked, Oracle Lease Accounting notifies when the process completes.", next: [S04]}
+      - {id: S04, name: Submit to run the process, type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [S05]}
+      - {id: S05, name: System generates report with discounted and nondiscounted cash flows, type: serviceTask, lane: SYS_FIN, page: 121, app_service: Lease Liability Report Generation, notes: "Discounted flows are split into current/noncurrent; nondiscounted flows are bucketed by due date (e.g., quarter-end, year-end).", next: [E01]}
+      - {id: E01, name: Report generated successfully, type: endEvent, lane: SYS_FIN, page: 121}
+  - id: LSA-REP-02
+    name: Generate Lease Transactions and Balances Report
+    page: 121
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which business unit or month should be selected; these are user inputs at runtime."
+    steps:
+      - {id: S00, name: "Start: Generate Lease Transactions and Balances Report", type: startEvent, lane: FIN_APP_ADMIN, page: 121, next: [S01]}
+      - {id: S01, name: Select Generate Lease Transactions and Balances Report from the side panel, type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [S02]}
+      - {id: S02, name: Set Basic Options, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: "Action Type: Lease Transactions and Balances Report; Business Unit: select business unit; To: month up to which the report should run", next: [S03]}
+      - {id: S03, name: Optionally check notify checkbox, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: "If checked, Oracle Lease Accounting notifies when the process completes", next: [S04]}
+      - {id: S04, name: Select Submit to run the process, type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [S05]}
+      - {id: S05, name: Generate report and summarize balances, type: serviceTask, lane: SYS_FIN, page: 122, app_service: Lease Report Generation, notes: "Derives accounting balances as closing of the latest fiscal year; runs until current period ends; scheduled balances are summarized from transactions (beginning balance +/- interest/payments/amortization/adjustments)", next: [E01]}
+      - {id: E01, name: Report generated with ROU and Liability sections, type: endEvent, lane: SYS_FIN, page: 122}
+  - id: LSA-REP-03
+    name: Generate Lease Abstraction Report for Property Revenue Leases
+    page: 122
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what happens after submission other than a possible completion notification; the process ends at Submit."
+    steps:
+      - {id: S00, name: "Start: Generate Lease Abstraction Report for Property Revenue Leases", type: startEvent, lane: PUBLIC_USER, page: 123, next: [S01]}
+      - {id: S01, name: Choose how to access the report, type: exclusiveGateway, lane: PUBLIC_USER, page: 123, next: [{to: S02, label: From side panel link}, {to: S04, label: Directly from the lease}]}
+      - {id: S02, name: Select Generate Lease Abstraction Report for Property Revenue Leases from side panel, type: userTask, lane: PUBLIC_USER, page: 123, next: [S03]}
+      - {id: S03, name: Configure Basic Options and Submit, type: userTask, lane: PUBLIC_USER, page: 123, notes: "Set Action Type to Lease Abstraction Details Report; select Business Unit; search/select Lease Number; choose Version Type (Draft or Current); optionally check notify checkbox before clicking Submit.", next: [S05]}
+      - {id: S04, name: Select Attach Lease Reports from the active lease, type: userTask, lane: PUBLIC_USER, page: 123, next: [E01]}
+      - {id: S05, name: System processes report generation, type: serviceTask, lane: SYS_FIN, page: 123, app_service: Lease Abstraction Generation, notes: "If notify was checked, Oracle Lease Accounting notifies when complete.", next: [E02]}
+      - {id: E01, name: Report generated from lease, type: endEvent, lane: PUBLIC_USER, page: 123}
+      - {id: E02, name: Report submitted via side panel, type: endEvent, lane: SYS_FIN, page: 123}
+  - id: LSA-REP-04
+    name: Generate Lease Abstraction Report for Expense Leases
+    page: 123
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two ways to run this report: via the side panel program or directly from an active lease; both paths converge at the same parameter configuration and submission step."
+    steps:
+      - {id: S00, name: "Start: Generate Lease Abstraction Report for Expense Leases", type: startEvent, lane: FIN_APP_ADMIN, page: 123, next: [S01]}
+      - {id: S01, name: Choose how to start the report, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 123, next: [{to: S02, label: From side panel}, {to: S04, label: From active lease}]}
+      - {id: S02, name: Select Generate Lease Abstraction Report for Expense Leases from the side panel, type: userTask, lane: FIN_APP_ADMIN, page: 123, next: [S05]}
+      - {id: S04, name: Select Generate Lease Abstraction Report for Expense Leases link or the Attach Lease Reports button from the active lease, type: userTask, lane: FIN_APP_ADMIN, page: 123, next: [S05]}
+      - {id: S05, name: Configure Basic Options and submit, type: userTask, lane: FIN_APP_ADMIN, page: 123, notes: "Set Action Type to Lease Abstraction Details Report; select Business Unit; search/select the expense lease number; choose Version Type (Draft or Current); optionally check notify for completion notification.", next: [S06]}
+      - {id: S06, name: Run the report process, type: serviceTask, lane: SYS_FIN, page: 123, app_service: Generate Lease Abstraction Report for Expense Leases, next: [E01]}
+      - {id: E01, name: Report generation complete, type: endEvent, lane: SYS_FIN, page: 123}
+  - id: LSA-REP-05
+    name: Generate Lease Disclosures Report
+    page: 124
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which user role performs these actions; a general business user is assumed."
+    steps:
+      - {id: S00, name: "Start: Generate Lease Disclosures Report", type: startEvent, lane: PUBLIC_USER, page: 124, next: [S01]}
+      - {id: S01, name: Open Generate Lease Disclosures Report link, type: userTask, lane: PUBLIC_USER, page: 124, next: [S02]}
+      - {id: S02, name: Select Generate Lease Disclosures Analysis Report from side panel, type: userTask, lane: PUBLIC_USER, page: 124, next: [S03]}
+      - {id: S03, name: Configure Basic Options, type: userTask, lane: PUBLIC_USER, page: 124, notes: "Parameters include Action Type (Lease Disclosures Report), Business Unit, Ledger, and Financial Year.", next: [S04]}
+      - {id: S04, name: Select notify checkbox if completion notification is desired, type: userTask, lane: PUBLIC_USER, page: 124, next: [S05]}
+      - {id: S05, name: Submit to run the process, type: userTask, lane: PUBLIC_USER, page: 124, next: [S06]}
+      - {id: S06, name: System runs report generation, type: serviceTask, lane: SYS_FIN, page: 124, app_service: Lease Accounting Report Generation, next: [S07]}
+      - {id: S07, name: System notifies user on completion if checkbox was selected, type: serviceTask, lane: SYS_FIN, page: 124, app_service: Lease Accounting Notification Service, next: [E01]}
+      - {id: E01, name: Report generated and available for review, type: endEvent, lane: SYS_FIN, page: 124}
+  - id: LSA-REP-06
+    name: Generate Lease Impairments Report
+    page: 124
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two distinct report generation paths under 'Generate Lease Impairments Report': a general link and an Analysis Report with specific parameters."
+    steps:
+      - {id: S01, name: Start impairment reporting, type: startEvent, lane: AR_SPEC, page: 124, next: [S02]}
+      - {id: S02, name: Choose report type, type: exclusiveGateway, lane: AR_SPEC, page: 124, next: [{to: S03, label: Standard link}, {to: S04, label: Analysis Report}]}
+      - {id: S03, name: Use Generate Lease Impairments Report link, type: userTask, lane: AR_SPEC, page: 124, next: [E01]}
+      - {id: S04, name: Configure Analysis Report parameters, type: userTask, lane: AR_SPEC, page: 125, notes: "Parameters: Action Type (Lease Impairments Report), Business Unit, To Period, Legal Entity (if required), Lease Number (if required), From Period (if required).", next: [S05]}
+      - {id: S05, name: Submit the report request, type: userTask, lane: AR_SPEC, page: 125, notes: Check notify checkbox for completion notification., next: [E02]}
+      - {id: E01, name: Standard report generated, type: endEvent, lane: AR_SPEC, page: 124}
+      - {id: E02, name: Analysis report submitted, type: endEvent, lane: AR_SPEC, page: 125}
+- id: LSA-FBD
+  name: File-Based Data Import Operations
+  chapter: 10
+  page: 127
+  processes:
+  - id: LSA-FBD-01
+    name: Bulk Leases
+    page: 127
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide states that if there are fundamental data errors, Lease Accounting rejects the whole CSV file; a later step also mentions that all errors are listed in the Import Exceptions tab on the dashboard."
+    steps:
+      - {id: S00, name: "Start: Bulk Leases", type: startEvent, lane: AP_MGR, page: 127, next: [S01]}
+      - {id: S01, name: Prepare MS Excel spreadsheet and convert to CSV, type: userTask, lane: AP_MGR, page: 127, notes: "Download the Lease Accounting FBDI spreadsheet, fill all required information in various tabs, then use the Generate CSV button on the first tab.", next: [S02]}
+      - {id: S02, name: Load data into interface tables, type: userTask, lane: AP_MGR, page: 127, notes: "Run the schedule process 'Load Interface File for Import' with a Process Lease Actions parameter and provide the CSV file.", next: [S03]}
+      - {id: S03, name: Convert data from CSV to interface tables, type: serviceTask, lane: SYS_FIN, page: 127, app_service: Load Interface File for Import, notes: Oracle Lease Accounting uses control files to convert the data from the CSV file and insert it into Lease Accounting Interface tables., next: [S04]}
+      - {id: S04, name: Start the Import process, type: userTask, lane: AP_MGR, page: 127, notes: "Run the Import Leases program from the side-panel with parameters: Action Type (Import Leases), Import Type (Select New Leases), Business Unit, load request identifier, and optional Interface Lease from/to identifiers.", next: [S05]}
+      - {id: S05, name: Validate data during import, type: serviceTask, lane: SYS_FIN, page: 128, app_service: Import Leases, notes: Lease Accounting validates the data during the import into the Lease Accounting tables., next: [S06]}
+      - {id: S06, name: Start the Post Import process, type: userTask, lane: AP_MGR, page: 128, notes: Process the lease further to the finalized stage., next: [S07]}
+      - {id: S07, name: Run additional processes, type: userTask, lane: AP_MGR, page: 128, notes: The Process Lease Actions picks up the leases and attaches the Lease Details Report to each lease., next: [E01]}
+      - {id: E01, name: Bulk Leases imported successfully, type: endEvent, lane: SYS_FIN, page: 128}
+  - id: LSA-FBD-02
+    name: Bulk Amendments
+    page: 128
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists five supported amendment types (Edit Nonfinancial Information, Scope Increase, Scope Decrease, Scope No Change with enhancements for discount/index changes). The import process requires a CSV generated from the Lease Accounting FBDI spreadsheet. If the amendment is Draft during Post Import, the system increments version and sets status to Active; if Active, background steps run instead."
+    steps:
+      - {id: S00, name: "Start: Bulk Amendments", type: startEvent, lane: AP_MGR, page: 128, next: [S01]}
+      - {id: S01, name: Prepare MS Excel spreadsheet, type: userTask, lane: AP_MGR, page: 128, next: [S02]}
+      - {id: S02, name: Convert to CSV, type: userTask, lane: AP_MGR, page: 128, notes: Use the Generate CSV button on the first tab of the spreadsheet., next: [S03]}
+      - {id: S03, name: Run Load Interface File for Import, type: userTask, lane: AP_MGR, page: 129, notes: Use the Process Lease Actions parameter. The system converts CSV data to interface tables and purges records with fundamental errors., next: [S04]}
+      - {id: S04, name: Run Import Leases program, type: userTask, lane: AP_MGR, page: 129, notes: Set Action Type to Import Leases and Import Type to Lease Amendments. Select the business unit and load request identifier., next: [S05]}
+      - {id: S05, name: Run Post Import process, type: userTask, lane: AP_MGR, page: 129, next: [S06]}
+      - {id: S06, name: Execute Post Import logic, type: serviceTask, lane: SYS_FIN, page: 129, app_service: Post Import Processing, notes: "If amendment is Draft: increment version and set status to Active. If Active: run background steps.", next: [S07]}
+      - {id: S07, name: Run additional processes, type: userTask, lane: AP_MGR, page: 130, notes: Process Lease Actions picks up leases and attaches the Lease Details Report., next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: SYS_FIN, page: 130}
+  - id: LSA-FBD-03
+    name: Bulk Terminations
+    page: 130
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which business unit to select in Step 2; that is a user decision based on the specific portfolio being processed."
+    steps:
+      - {id: S00, name: "Start: Bulk Terminations", type: startEvent, lane: AP_MGR, page: 130, next: [S01]}
+      - {id: S01, name: Prepare MS Excel spreadsheet, type: userTask, lane: AP_MGR, page: 130, notes: "Download the Lease Accounting FBDI spreadsheet and fill all required information in various tabs; convert to CSV using Generate CSV on the first tab.", next: [S02]}
+      - {id: S02, name: Load data into interface tables, type: userTask, lane: AP_MGR, page: 130, notes: "Run schedule process 'Load Interface File for Import' with parameter 'Process Lease Actions'; provide CSV and select parameters.", next: [S03]}
+      - {id: S03, name: Validate load results, type: serviceTask, lane: SYS_FIN, page: 130, app_service: Load Interface File for Import, notes: "Oracle rejects the whole CSV if fundamental data errors exist; records with errors are purged from interface tables.", next: [S04]}
+      - {id: S04, name: Start the Import process, type: userTask, lane: AP_MGR, page: 131, notes: "Run 'Import Leases' from side-panel with Action Type: Import Leases; Import Type: Manage Options and Terminations; select Business Unit and load request identifier.", next: [S05]}
+      - {id: S05, name: Validate import data, type: serviceTask, lane: SYS_FIN, page: 131, app_service: Import Leases, notes: Lease Accounting validates the data during the import into Lease Accounting tables., next: [S06]}
+      - {id: S06, name: Start the Post Import process, type: userTask, lane: AP_MGR, page: 131, notes: "Run post import; if termination is Draft, system increments version and sets status to Active; if already Active, background steps run.", next: [S07]}
+      - {id: S07, name: Run additional processes, type: userTask, lane: AP_MGR, page: 131, notes: Process Lease Actions picks up leases and attaches the Lease Details Report to each lease., next: [E01]}
+      - {id: E01, name: Bulk termination complete, type: endEvent, lane: SYS_FIN, page: 131}
+  - id: LSA-FBD-04
+    name: Manage Options Modifications
+    page: 131
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct import paths: one via a scheduled load process and another directly through the Import Leases program from the side panel; both share common validation, post-import logic (Draft vs. Active), and error reporting in the dashboard."
+    steps:
+      - {id: S00, name: "Start: Manage Options Modifications", type: startEvent, lane: FIN_APP_ADMIN, page: 132, next: [S01]}
+      - {id: S01, name: Prepare MS Excel spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 132, notes: "Download the Oracle Lease Accounting FBDI spreadsheet, fill required tabs, and convert to CSV using the Generate CSV button on the first tab.", next: [S02]}
+      - {id: S02, name: Choose import method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 132, next: [{to: S03, label: Scheduled Load}, {to: S04, label: Direct Import}]}
+      - {id: S03, name: Run scheduled load process, type: userTask, lane: FIN_APP_ADMIN, page: 132, notes: "Run the schedule 'Load Interface File for Import' with parameter 'Process Lease Actions'. System converts CSV and inserts into interface tables; rejects whole file on fundamental errors.", next: [S05]}
+      - {id: S04, name: Run direct import from side panel, type: userTask, lane: FIN_APP_ADMIN, page: 131, notes: "Use the Import Leases program from the side-panel with parameters: Action Type (Import Leases), Import Type (Terminations and Manage Options), Business Unit, load request identifier, and optional interface identifiers.", next: [S05]}
+      - {id: S05, name: Validate data during import, type: serviceTask, lane: SYS_FIN, page: 131, app_service: Lease Accounting Validation, next: [S06]}
+      - {id: S06, name: Run Post Import process, type: userTask, lane: FIN_APP_ADMIN, page: 131, notes: "If status is Draft: system sets Lease Version to incremented, Status to Active, and Version Status to Working. If Active, all steps run in the background.", next: [S07]}
+      - {id: S07, name: Run additional processes, type: userTask, lane: FIN_APP_ADMIN, page: 131, notes: Process Lease Actions picks up leases and attaches the Lease Details Report. Errors are listed in the Import Exceptions tab of the dashboard., next: [E01]}
+      - {id: E01, name: Options modified successfully, type: endEvent, lane: SYS_FIN, page: 132}
+  - id: LSA-FBD-05
+    name: Bulk Impairments
+    page: 133
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Bulk Impairments", type: startEvent, lane: FIN_APP_ADMIN, page: 133, next: [S01]}
+      - {id: S01, name: Prepare MS Excel spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 133, next: [S02]}
+      - {id: S02, name: Convert spreadsheet to CSV, type: userTask, lane: FIN_APP_ADMIN, page: 133, next: [S03]}
+      - {id: S03, name: Run Load Interface File for Import with Process Lease Actions parameter, type: userTask, lane: FIN_APP_ADMIN, page: 134, next: [S04]}
+      - {id: S04, name: Validate CSV and purge error records, type: serviceTask, lane: SYS_FIN, page: 134, app_service: Load Interface File for Import, next: [S05]}
+      - {id: S05, name: Run the Import Leases program from the side-panel, type: userTask, lane: FIN_APP_ADMIN, page: 134, next: [S06]}
+      - {id: S06, name: Validate data during import and set target status, type: serviceTask, lane: SYS_FIN, page: 134, app_service: Import Leases, next: [S07]}
+      - {id: S07, name: "Which target status to set?", type: exclusiveGateway, lane: SYS_FIN, page: 134, next: [{to: S08, label: Draft}, {to: S10, label: Active}]}
+      - {id: S08, name: Increment lease version and set status to Active/Working, type: serviceTask, lane: SYS_FIN, page: 134, app_service: "Post Import (Draft)", next: [S09]}
+      - {id: S09, name: Run additional processes to attach Lease Details Report, type: userTask, lane: FIN_APP_ADMIN, page: 135, next: [E01]}
+      - {id: S10, name: Perform all steps in the background, type: serviceTask, lane: SYS_FIN, page: 134, app_service: "Post Import (Active)", next: [S09]}
+      - {id: E01, name: "Bulk impairment complete; check Import Exceptions tab for errors", type: endEvent, lane: SYS_FIN, page: 135}

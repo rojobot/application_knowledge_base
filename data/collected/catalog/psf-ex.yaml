@@ -1,0 +1,394 @@
+# Process catalog -- Oracle PeopleSoft Expenses (PSF-EX). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its Expenses processes map to the
+# replacement processes in Oracle Expenses (EXP, data/collected/catalog/exp.yaml) and, for payment, Oracle Payables
+# and Payments (I2P, data/collected/catalog/i2p.yaml).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, PeopleSoft Expenses, Update Image
+# 9.2.056), not from the business's configuration: no current-state document has been supplied. Every process is
+# l4-draft with relevance review until the business confirms it.
+# Time reports, post-payment audit, VAT, per diem rules, corporate card issuer (company pay) payments and the
+# classic (non-Fluid) pages are not modelled.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-EX
+  name: PeopleSoft Expenses (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Expenses (legacy)
+  title: Travel authorization and expense report to approved, paid and posted expenses in PeopleSoft Expenses
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 9.2.056"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, PeopleSoft Expenses
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (PeopleSoft Expenses, Update Image
+    9.2.056). The business's PeopleSoft image, whether the Fluid or classic pages are used, the active approver types,
+    receipt rules, whether travel authorizations, cash advances and Commitment Control budget checking are used,
+    whether employees are reimbursed through Payables or Payroll, and the card issuers loaded are not confirmed.
+    Time reports, post-payment audit, VAT, per diem rules and corporate card issuer (company pay) payments are not
+    modelled. Unreviewed.
+
+refs:
+  ex_prepare_reports:
+    title: "PeopleSoft Expenses: Understanding How to Prepare Expense Reports"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/understanding-how-prepare-expense-reports.html
+  ex_fluid_reports:
+    title: "PeopleSoft Expenses: Creating and Modifying Expense Reports Using PeopleSoft Fluid"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/creating-modifying-expense-reports-using-peoplesoft-fluid.html
+  ex_receipts_fluid:
+    title: "PeopleSoft Expenses: Attaching Receipts in PeopleSoft Fluid"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/attaching-receipts-peoplesoft-fluid.html
+  ex_wallet_import:
+    title: "PeopleSoft Expenses: Importing My Wallet Data into an Expense Report using PeopleSoft Fluid"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/importing-my-wallet-data-into-expense-report-using-peoplesoft-fluid.html
+  ex_approvals:
+    title: "PeopleSoft Expenses: Understanding Approvals in PeopleSoft Expenses"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/understanding-approvals-peoplesoft-expenses.html
+  ex_approver_types:
+    title: "PeopleSoft Expenses: Understanding Approver Types"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/understanding-approver-types.html
+  ex_approve_fluid:
+    title: "PeopleSoft Expenses: Approving Expense Reports Using PeopleSoft Fluid User Interface"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/approving-expense-reports-using-peoplesoft-fluid-user-interface.html
+  ex_receipts_verify:
+    title: "PeopleSoft Expenses: Managing Expense Receipts"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/managing-expense-receipts.html
+  ex_travel_auth:
+    title: "PeopleSoft Expenses: Understanding Travel Authorizations"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/understanding-travel-authorizations.html
+  ex_travel_auth_fluid:
+    title: "PeopleSoft Expenses: Creating Travel Authorizations Using PeopleSoft Fluid"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/creating-travel-authorizations-using-peoplesoft-fluid.html
+  ex_ta_approve:
+    title: "PeopleSoft Expenses: Approving Travel Authorizations Using PeopleSoft Fluid User Interface"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/approving-travel-authorizations-using-peoplesoft-fluid-user-interface.html
+  ex_ta_associate:
+    title: "PeopleSoft Expenses: Associating Travel Authorizations to Expense Reports in PeopleSoft Fluid"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/associating-travel-authorizations-expense-reports-peoplesoft-fluid.html
+  ex_cash_advance_intro:
+    title: "PeopleSoft Expenses: Understanding How to Prepare Cash Advances"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/understanding-how-prepare-cash-advances.html
+  ex_cash_advance:
+    title: "PeopleSoft Expenses: Creating and Modifying Cash Advances"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/creating-modifying-cash-advances.html
+  ex_ca_approve:
+    title: "PeopleSoft Expenses: Approving Cash Advances Using PeopleSoft Fluid User Interface"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/approving-cash-advances-using-peoplesoft-fluid-user-interface.html
+  ex_ca_apply:
+    title: "PeopleSoft Expenses: Applying Cash Advances to Expense Reports using PeopleSoft Fluid"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/applying-cash-advances-expense-reports-using-peoplesoft-fluid.html
+  ex_ca_reconcile:
+    title: "PeopleSoft Expenses: Reconciling Cash Advances"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/reconciling-cash-advances.html
+  ex_expense_processes:
+    title: "PeopleSoft Expenses: Running Expense Transaction Processes (Expense Processes page)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/running-expense-transaction-processes1.html
+  ex_payments:
+    title: "PeopleSoft Expenses: Understanding Expense Payments"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/understanding-expense-payments.html
+  ex_staging:
+    title: "PeopleSoft Expenses: Staging Payments"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/staging-payments.html
+  ex_staged_review:
+    title: "PeopleSoft Expenses: Reviewing Staged Payments"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/reviewing-staged-payments.html
+  ex_generating_payments:
+    title: "PeopleSoft Expenses: Generating Payments"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/generating-payments.html
+  ex_post_liabilities:
+    title: "PeopleSoft Expenses: Posting Expense Report Liabilities"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/posting-expense-report-liabilities.html
+  ex_post_payments:
+    title: "PeopleSoft Expenses: Posting Payments"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/posting-payments.html
+  ex_gl:
+    title: "PeopleSoft Expenses: Integrating With PeopleSoft General Ledger"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/integrating-peoplesoft-general-ledger.html
+  ex_card_loads:
+    title: "PeopleSoft Expenses: Understanding Credit Card Data Loads"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/understanding-credit-card-data-loads.html
+  ex_card_errors:
+    title: "PeopleSoft Expenses: Resolving Credit Card Transaction Errors"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-expenses/resolving-credit-card-transaction-errors.html
+  replacement:
+    title: EXP and I2P, Oracle Expenses and Oracle Payables and Payments (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/exp.yaml
+
+areas:
+- id: PSF-EX-ERE
+  name: Expense reports
+  chapter: 1
+  processes:
+  - id: PSF-EX-ERE-01
+    name: "Create and submit an expense report"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether the Fluid pages are used, receipt rules and whether travel authorizations and cash advances are used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [EXP-ERE-24, EXP-ERE-23, EXP-CAR-02, EXP-TRA-03]
+    notes: >-
+      The employee (or a delegate) creates an expense report from the Create Expense Report tile with defaults from
+      the employee profile, links an approved travel authorization, imports My Wallet entries such as corporate card
+      transactions, adds expense lines, attaches receipts and applies outstanding cash advances. Review and Submit
+      shows the Expense Summary page; a report with errors cannot be submitted, and once submitted it cannot be
+      changed. In the replacement the employee creates expense items and a report in Oracle Expenses, where policy
+      violations need justification. Unreviewed.
+    steps:
+      - {id: S01, name: "An employee has business expenses to claim", type: startEvent, lane: EMPLOYEE, ref: ex_prepare_reports,
+         maps_to: [EXP-ERE-24/S01], next: [S02]}
+      - {id: S02, name: "Create an expense report from the Create Expense Report tile; header fields default from the employee profile user defaults", type: userTask, lane: EMPLOYEE, ref: ex_prepare_reports,
+         maps_to: [EXP-ERE-24/S02], next: [S03]}
+      - {id: S03, name: "Copy or associate an approved travel authorization to the report (Travel Authorization page, EX_ASSOC_TA_SCF), where one exists", type: userTask, lane: EMPLOYEE, ref: ex_ta_associate,
+         maps_to: [EXP-TRA-03/S05], next: [S04]}
+      - {id: S04, name: "Import My Wallet entries, such as loaded corporate card transactions, into the report (My Wallet page, EX_TRANS_DTL_SCF)", type: userTask, lane: EMPLOYEE, ref: ex_wallet_import,
+         maps_to: [EXP-ERE-23/S03, EXP-ERE-23/S04], next: [S05]}
+      - {id: S05, name: "Add expense lines with expense type, date, amount and accounting details", type: userTask, lane: EMPLOYEE, ref: ex_fluid_reports,
+         maps_to: [EXP-ERE-24/S03, EXP-ERE-24/S04, EXP-ERE-24/S05, EXP-ERE-24/S06, EXP-ERE-24/S07, EXP-ERE-24/S08, EXP-ERE-24/S10], next: [S06]}
+      - {id: S06, name: "Attach receipt images to the report or to the expense lines", type: userTask, lane: EMPLOYEE, ref: ex_receipts_fluid,
+         maps_to: [EXP-ERE-24/S09, EXP-ERE-24/S18, EXP-ERE-24/S19], next: [S07]}
+      - {id: S07, name: "Apply outstanding cash advances; if one is not applied and cash advance enforcement is on, give a reason for the approver", type: userTask, lane: EMPLOYEE, ref: ex_ca_apply,
+         maps_to: [EXP-CAR-02/S02, EXP-CAR-02/S03, EXP-CAR-02/S04, EXP-CAR-02/S05], next: [S08]}
+      - {id: S08, name: "Select Review and Submit to open the Expense Summary page", type: userTask, lane: EMPLOYEE, ref: ex_fluid_reports,
+         maps_to: [EXP-ERE-24/S16, EXP-ERE-24/S17], next: [S09]}
+      - {id: S09, name: "Errors on the report?", type: exclusiveGateway, lane: EMPLOYEE, ref: ex_fluid_reports,
+         maps_to: [EXP-ERE-24/S11], next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+      - {id: S10, name: "Correct the errors flagged on the expense lines, or save the report and finish it later", type: userTask, lane: EMPLOYEE, ref: ex_fluid_reports,
+         maps_to: [EXP-ERE-24/S12, EXP-ERE-24/S14, EXP-ERE-24/S15], next: [S08]}
+      - {id: S11, name: "Submit the report for approval; it can no longer be changed", type: userTask, lane: EMPLOYEE, ref: ex_fluid_reports,
+         maps_to: [EXP-ERE-24/S20, EXP-CAR-02/S06, EXP-CAR-02/S07], next: [E01]}
+      - {id: E01, name: "Expense report submitted: to PSF-EX-ERE-02 approval", type: endEvent, lane: EMPLOYEE, ref: ex_fluid_reports,
+         maps_to: [EXP-ERE-24/E01, EXP-CAR-02/E01]}
+
+  - id: PSF-EX-ERE-02
+    name: "Approve and audit an expense report"
+    node_type: process
+    primary_role: LINE_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Active approver types, approver lists, summary and email approvals, receipt verification and budget checking during approval are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [EXP-ERA-01, EXP-ERA-03, EXP-EXR-13, EXP-EXR-01]
+    notes: >-
+      A submitted report is routed through the Approval Framework to the active approver types: reviewer, receipt
+      verifier, HR supervisor or expense manager, project manager and prepayment auditor. Approvers act from the
+      Pending Approvals pages, worklist or email and can approve, deny, send back or hold, by report or by line. At
+      the last stage the status becomes Approved for Payment. Post-payment audit is not modelled. In the replacement
+      the manager approves in the worklist and the expense auditor audits the report before reimbursement.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "An expense report is submitted", type: startEvent, lane: EMPLOYEE, ref: ex_approvals,
+         maps_to: [EXP-ERA-01/S00, EXP-ERA-01/S01], next: [S02]}
+      - {id: S02, name: "The Approval Framework routes the report to the active approver types (reviewer, HR supervisor or expense manager, project manager)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_approver_types,
+         maps_to: [EXP-ERA-01/S02, EXP-ERA-01/S03], next: [S03]}
+      - {id: S03, name: "Review the report on Pending Approvals, the worklist or email: lines, receipt required and attached flags, exception comments and risks, approval chain", type: userTask, lane: LINE_MGR, ref: ex_approve_fluid,
+         maps_to: [EXP-ERA-01/S04, EXP-ERA-01/S06, EXP-ERA-03/S02], next: [S04]}
+      - {id: S04, name: "Approver action?", type: exclusiveGateway, lane: LINE_MGR, ref: ex_approvals,
+         maps_to: [EXP-ERA-03/S03], next: [{to: S05, label: "Approve"}, {to: S03, label: "Hold"}, {to: E02, label: "Send Back"}, {to: E03, label: "Deny"}]}
+      - {id: S05, name: "Further approval stages (receipt verifier, prepayment auditor)?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ex_approvals,
+         maps_to: [], notes: "No stage loop in the mapped flows; Oracle runs manager approval and then the expense audit (EXP-EXR-13).", next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S06, name: "The receipt verifier or prepayment auditor checks the report and confirms receipts received (Verify Expense Receipts, TE_SHEET_LINES) and approves it", type: userTask, lane: EXPENSE_AUDITOR, ref: ex_receipts_verify,
+         maps_to: [EXP-EXR-13/S03, EXP-EXR-13/S04, EXP-EXR-13/S06, EXP-EXR-13/S07], next: [S05]}
+      - {id: E01, name: "Approved for Payment: to PSF-EX-PAY-01", type: endEvent, lane: SYS_PEOPLESOFT, ref: ex_approvals,
+         maps_to: [EXP-ERA-01/E01, EXP-EXR-13/E01]}
+      - {id: E02, name: "Sent back to the employee", type: endEvent, lane: LINE_MGR, ref: ex_approvals,
+         maps_to: [EXP-EXR-01/S03], notes: "PeopleBooks does not describe the employee's resubmission in these pages."}
+      - {id: E03, name: "Denied", type: endEvent, lane: LINE_MGR, ref: ex_approvals,
+         maps_to: [EXP-ERA-01/E01]}
+
+- id: PSF-EX-TAC
+  name: Travel authorizations and cash advances
+  chapter: 2
+  processes:
+  - id: PSF-EX-TAC-01
+    name: "Create and approve a travel authorization"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether travel authorizations are used, and whether they are budget-checked, is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [EXP-TRA-03]
+    notes: >-
+      For pre-trip approval the employee creates a travel authorization of estimated costs, with defaults from the
+      user profile, templates or Quick-Fill, reviews the accounting and can create a cash advance from it. With
+      Commitment Control the travel authorization is budget-checked. Approvers approve it from Pending Approvals;
+      the approved authorization is later copied or associated to the expense report. In the replacement a spend
+      authorization is created, approved and attached to expense items. Unreviewed.
+    steps:
+      - {id: S01, name: "An employee plans business travel that needs pre-trip approval", type: startEvent, lane: EMPLOYEE, ref: ex_travel_auth,
+         maps_to: [EXP-TRA-03/S01], next: [S02]}
+      - {id: S02, name: "Add a travel authorization on the Travel Authorization page (EX_TAUTH_FL), populated from user defaults, a template or Quick-Fill", type: userTask, lane: EMPLOYEE, ref: ex_travel_auth_fluid,
+         maps_to: [EXP-TRA-03/S02, EXP-TRA-03/S03], next: [S03]}
+      - {id: S03, name: "Enter the estimated expense lines and review the accounting defaults and distribution", type: userTask, lane: EMPLOYEE, ref: ex_travel_auth_fluid,
+         maps_to: [EXP-TRA-03/S03], next: [S04]}
+      - {id: S04, name: "Enter comments for non-preferred merchants or amounts over the authorized location amount", type: userTask, lane: EMPLOYEE, ref: ex_travel_auth_fluid,
+         maps_to: [EXP-TRA-03/S03], next: [S05]}
+      - {id: S05, name: "Cash advance needed for the trip?", type: exclusiveGateway, lane: EMPLOYEE, ref: ex_travel_auth_fluid,
+         maps_to: [], notes: "No equivalent: an Oracle spend authorization does not create a cash advance; cash advances are requested separately.", next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Create a cash advance from the travel authorization: to PSF-EX-TAC-02", type: userTask, lane: EMPLOYEE, ref: ex_travel_auth_fluid,
+         maps_to: [], notes: "No equivalent in the mapped spend authorization flow; see the cash advance flows (EXP-CAR-09).", next: [S07]}
+      - {id: S07, name: "Submit the travel authorization for approval, or save it to finish later", type: userTask, lane: EMPLOYEE, ref: ex_travel_auth,
+         maps_to: [EXP-TRA-03/S03], next: [S08]}
+      - {id: S08, name: "Budget-check the travel authorization against Commitment Control budgets, where used", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_travel_auth,
+         maps_to: [], notes: "No budget check step in the mapped spend authorization flow.", next: [S09]}
+      - {id: S09, name: "Approver reviews the travel authorization on Pending Approvals (EOAWMA_MAIN_FL) with its exception comments and risks", type: userTask, lane: LINE_MGR, ref: ex_ta_approve,
+         maps_to: [EXP-TRA-03/S04], next: [S10]}
+      - {id: S10, name: "Approved?", type: exclusiveGateway, lane: LINE_MGR, ref: ex_ta_approve,
+         maps_to: [EXP-TRA-03/S04], next: [{to: E01, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: E01, name: "Travel authorization approved: copied or associated to the expense report in PSF-EX-ERE-01", type: endEvent, lane: EMPLOYEE, ref: ex_ta_associate,
+         maps_to: [EXP-TRA-03/E02]}
+      - {id: E02, name: "Travel authorization denied or sent back", type: endEvent, lane: LINE_MGR, ref: ex_approvals,
+         maps_to: [], notes: "The mapped spend authorization flow models only the approved outcome."}
+
+  - id: PSF-EX-TAC-02
+    name: "Request, approve, pay and reconcile a cash advance"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether cash advances are used, the cash advance sources and the reconciliation grace period are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [EXP-CAR-09, EXP-CAR-07, EXP-CAR-01]
+    notes: >-
+      The employee requests a cash advance on Create Cash Advance (TE_ADVANCE), choosing the source and amount, and
+      submits it. After approval it is staged and paid like an expense report. The employee applies it to an expense
+      report; any unused balance repaid by personal cheque is recorded on Reconcile Cash Advance Report. A paid
+      advance with nothing due is Reconciled. In the replacement the employee requests the advance, the manager and
+      auditor approve it, Payables pays it and it is applied to later expense reports. Unreviewed.
+    steps:
+      - {id: S01, name: "An employee needs a cash advance for business travel", type: startEvent, lane: EMPLOYEE, ref: ex_cash_advance_intro,
+         maps_to: [EXP-CAR-09/S01], next: [S02]}
+      - {id: S02, name: "Create the cash advance on Create Cash Advance (TE_ADVANCE): source, amount and accounting details; optionally import an ATM advance", type: userTask, lane: EMPLOYEE, ref: ex_cash_advance,
+         maps_to: [EXP-CAR-09/S02, EXP-CAR-09/S03], next: [S03]}
+      - {id: S03, name: "Submit the cash advance for approval (Submit Confirmation, EX_SUBMIT_CONF_CA)", type: userTask, lane: EMPLOYEE, ref: ex_cash_advance,
+         maps_to: [EXP-CAR-09/S03, EXP-CAR-01/S01], next: [S04]}
+      - {id: S04, name: "Approver reviews and approves the cash advance on Pending Approvals", type: userTask, lane: LINE_MGR, ref: ex_ca_approve,
+         maps_to: [EXP-CAR-07/S02, EXP-CAR-07/S03, EXP-CAR-01/S02], next: [S05]}
+      - {id: S05, name: "Approved for Payment?", type: exclusiveGateway, lane: LINE_MGR, ref: ex_approvals,
+         maps_to: [EXP-CAR-07/S03], next: [{to: S06, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S06, name: "The cash advance is staged and paid through Payables (PSF-EX-PAY-01)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_payments,
+         maps_to: [EXP-CAR-01/S04], next: [S07]}
+      - {id: S07, name: "Apply the cash advance to the expense report (Apply Cash Advance(s) page)", type: userTask, lane: EMPLOYEE, ref: ex_ca_reconcile,
+         maps_to: [EXP-CAR-01/S05], next: [S08]}
+      - {id: S08, name: "Record any personal cheque the employee returns for the unused balance on Reconcile Cash Advance Report (EX_ADV_RECON)", type: userTask, lane: EXPENSE_AUDITOR, ref: ex_ca_reconcile,
+         maps_to: [], notes: "No step in the mapped cash advance flows for recording an employee's repayment. PeopleBooks names no role; EXPENSE_AUDITOR is the nearest.", next: [S09]}
+      - {id: S09, name: "A paid cash advance with nothing due to the company is set to Reconciled; Post Liabilities posts the reconciled cash advance entries", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_ca_reconcile,
+         maps_to: [EXP-CAR-01/S08], next: [E01]}
+      - {id: E01, name: "Cash advance reconciled", type: endEvent, lane: SYS_PEOPLESOFT, ref: ex_ca_reconcile,
+         maps_to: [EXP-CAR-01/E01]}
+      - {id: E02, name: "Cash advance not approved", type: endEvent, lane: LINE_MGR, ref: ex_approvals,
+         maps_to: [], notes: "The mapped cash advance flows model only the approved outcome."}
+
+- id: PSF-EX-PAY
+  name: Payment and posting
+  chapter: 3
+  processes:
+  - id: PSF-EX-PAY-01
+    name: "Stage, pay and post approved expense reports and cash advances"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether employees are reimbursed through Payables or Payroll, the expense pay cycles used and the Journal Generator template are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [EXP-EXP-01, I2P-INV-26, I2P-PAY-10]
+    notes: >-
+      Expense Processes (RUN_EXTRNPRC, EX_TRAN_PRCS) stages approved expense reports and cash advances for payment
+      and posts their liabilities to EX_ACCTG_LINE. Staged payments can be reviewed and held, then paid by the
+      Payables pay cycle (EX-ER, EX-CA or CA-ER), or published to Payroll. Post Payments records the cash entries
+      and sets the transactions to Paid; Journal Generator creates the general ledger journals. In the replacement
+      Process Expense Reimbursements creates payment requests in Payables, which are validated, accounted and paid
+      by a payment process request. Unreviewed.
+    steps:
+      - {id: S01, name: "Expense reports and cash advances reach Approved for Payment", type: startEvent, lane: AP_SPEC, ref: ex_payments,
+         maps_to: [EXP-EXP-01/S01], next: [S02]}
+      - {id: S02, name: "Run Expense Processes (RUN_EXTRNPRC) with Stage Payments and Post Liabilities selected", type: userTask, lane: AP_SPEC, ref: ex_expense_processes,
+         maps_to: [EXP-EXP-01/S03], next: [S03]}
+      - {id: S03, name: "Staging loads approved payments into EX_SHEET_PYMNT and EX_ADVNCE_PYMNT, skipping employees whose bank account has Hold Payment", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_staging,
+         maps_to: [EXP-EXP-01/S06, EXP-EXP-01/S07], next: [S04]}
+      - {id: S04, name: "Post Liabilities debits the expense ChartFields and credits the expenses accrual account in EX_ACCTG_LINE", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_post_liabilities,
+         maps_to: [I2P-INV-26/S50, I2P-INV-26/S54], next: [S05]}
+      - {id: S05, name: "Reimburse through Payables or Payroll?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ex_staging,
+         maps_to: [], notes: "No equivalent: Oracle Expenses reimburses through Payables payment requests only in the mapped flows.", next: [{to: S07, label: "Payables"}, {to: S06, label: "Payroll"}]}
+      - {id: S06, name: "Publish to Payroll sends the reimbursement request to the payroll system", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_staging,
+         maps_to: [], notes: "No equivalent in the mapped replacement flows; payroll reimbursement would need a decision.", next: [E02]}
+      - {id: S07, name: "Review staged payments (Update Staged Payments): change bank information or hold a payment until the next staging run", type: userTask, lane: AP_SPEC, ref: ex_staged_review,
+         maps_to: [I2P-INV-26/S12, I2P-INV-26/S14], next: [S08]}
+      - {id: S08, name: "Run the expense pay cycle (EX-ER, EX-CA or CA-ER) in Pay Cycle Manager, from Transfer to Pay Cycle", type: userTask, lane: AP_SPEC, ref: ex_generating_payments,
+         maps_to: [I2P-PAY-10/S03, I2P-PAY-10/S05, I2P-PAY-10/S08, I2P-PAY-10/S19, I2P-PAY-10/S21], next: [S09]}
+      - {id: S09, name: "Run Expense Processes with Post Payments: credits cash, debits the expenses accrual and sets the transactions from Staged to Paid", type: userTask, lane: AP_SPEC, ref: ex_post_payments,
+         maps_to: [], notes: "No payment accounting step in the mapped expense flows; Oracle creates payment accounting in Payables.", next: [S10]}
+      - {id: S10, name: "Journal Generator picks up EX_ACCTG_LINE and creates general ledger journals", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_gl,
+         maps_to: [I2P-INV-26/S54], next: [E01]}
+      - {id: E01, name: "Employees paid and expenses posted to the general ledger", type: endEvent, lane: AP_SPEC, ref: ex_post_payments,
+         maps_to: [I2P-PAY-10/E01, I2P-INV-26/E01]}
+      - {id: E02, name: "Reimbursement handed to payroll", type: endEvent, lane: SYS_PEOPLESOFT, ref: ex_staging,
+         maps_to: [], notes: "No equivalent in the mapped replacement flows."}
+
+- id: PSF-EX-CCD
+  name: Corporate cards
+  chapter: 4
+  processes:
+  - id: PSF-EX-CCD-01
+    name: "Load corporate card transactions into My Wallet"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Card issuers, file frequency and who runs the load are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [EXP-TRA-01, EXP-CCD-02]
+    notes: >-
+      The card issuer's transaction file is loaded by Load External Data (RUN_EXDATALD), which maps the issuer's
+      codes to PeopleSoft Expenses payment types, merchant categories, expense types, currencies and locations.
+      Enhanced hotel data can wait for the delay days. Rows that fail (for example a card number not assigned to an
+      employee) go to issuer-specific error tables, are corrected and reprocessed. Loaded transactions appear in
+      the employee's My Wallet for import into expense reports. In the replacement corporate card files are uploaded
+      and the transactions appear as expense items. Issuer payment for company-pay cards is not modelled.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The card issuer's transaction file is available", type: startEvent, lane: AP_SPEC, ref: ex_card_loads,
+         maps_to: [EXP-TRA-01/S01], notes: "PeopleBooks names no role for running the load; AP_SPEC is the nearest.", next: [S02]}
+      - {id: S02, name: "Run Load External Data (RUN_EXDATALD) for the issuer file", type: userTask, lane: AP_SPEC, ref: ex_card_errors,
+         maps_to: [EXP-TRA-01/S03, EXP-CCD-02/S04], next: [S03]}
+      - {id: S03, name: "Load External Data maps the issuer codes and loads the transactions; enhanced data waits in staging until the delay days are reached", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_card_loads,
+         maps_to: [EXP-CCD-02/S04], next: [S04]}
+      - {id: S04, name: "Load errors?", type: exclusiveGateway, lane: AP_SPEC, ref: ex_card_errors,
+         maps_to: [EXP-TRA-01/S06], next: [{to: S05, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S05, name: "Resolve the errors on the Credit Card Transaction Errors pages (for example EX_VISA_STG_ERR) and select the rows to reprocess", type: userTask, lane: AP_SPEC, ref: ex_card_errors,
+         maps_to: [EXP-TRA-01/S05, EXP-TRA-01/S06], next: [S06]}
+      - {id: S06, name: "Rerun Load External Data with Reprocess Corporate Card Errors", type: userTask, lane: AP_SPEC, ref: ex_card_errors,
+         maps_to: [EXP-TRA-01/S03], next: [S03]}
+      - {id: S07, name: "Transactions move into the employee's My Wallet, split into expense lines from the enhanced data", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ex_card_loads,
+         maps_to: [], notes: "No step in the mapped upload flows shows the transactions reaching the employee; in Oracle they appear as corporate card expense items.", next: [E01]}
+      - {id: E01, name: "Card transactions in My Wallet, ready to import into an expense report in PSF-EX-ERE-01", type: endEvent, lane: EMPLOYEE, ref: ex_wallet_import,
+         maps_to: [EXP-TRA-01/E01, EXP-CCD-02/E02]}

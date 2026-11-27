@@ -1,0 +1,541 @@
+# Process catalog -- Redwood Extensibility with Visual Builder Studio (VBS). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: VBS
+  name: Redwood Extensibility with Visual Builder Studio
+  product: Oracle Fusion Cloud HCM and SCM
+  title: Extending Redwood Applications for HCM and SCM Using Visual Builder Studio
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/fauvb/extending-redwood-applications-for-hcm-and-scm-using-visual-builder-studio.pdf
+  source_part_no: G34703-07
+  source_file: fauvb_extending-redwood-applications-for-hcm-and-scm-using-visual-builder-studio.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/fauvb/index.html
+  version_note: 'Skeleton built 2026-10-20 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: VBS-UVB
+  name: Understanding Visual Builder Studio Express
+  chapter: 1
+  page: 1
+  processes:
+  - id: VBS-UVB-01
+    name: Set Up Visual Builder Studio
+    page: 1
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Redwood pages are to be extended with Visual Builder Studio, type: startEvent, lane: HR_APP_ADMIN, page: 1, next: [S02]}
+      - {id: S02, name: System administrator completes the initial VB Studio setup, type: userTask, lane: HR_APP_ADMIN, page: 1, notes: "Instructions are in Set Up VB Studio to Extend Oracle Cloud Applications, outside this guide. The FAQ (p.68) says a systems administrator sets up the environment and the user needs the Human Capital Management Application Administrator role", next: [E01]}
+      - {id: E01, name: VB Studio ready for functional administrators, type: endEvent, lane: HR_APP_ADMIN, page: 1, notes: The setup steps themselves are not given in this guide}
+  - id: VBS-UVB-02
+    name: Components of Visual Builder Studio Express
+    page: 1
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Administrator opens a page in VB Studio Express mode, type: startEvent, lane: HR_APP_ADMIN, page: 1, next: [S02]}
+      - {id: S02, name: "Use the toolbar and pages list to choose the mode, view and page", type: userTask, lane: HR_APP_ADMIN, page: 1, notes: "Toolbar shows the modes (Express is the default), live and design views, preview and publish, undo and redo", next: [S03]}
+      - {id: S03, name: "Which kind of change is needed?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 1, next: [{to: S04, label: Fields and regions}, {to: S05, label: Validation}, {to: S06, label: Page behaviour}]}
+      - {id: S04, name: Use Configure Fields and Regions, type: userTask, lane: HR_APP_ADMIN, page: 1, next: [E01]}
+      - {id: S05, name: Use Validate Field Values to configure an error or warning, type: userTask, lane: HR_APP_ADMIN, page: 1, next: [E01]}
+      - {id: S06, name: Use the Page Properties pane, type: userTask, lane: HR_APP_ADMIN, page: 1, notes: "A page property is a value used in HCM, SCM and PRC applications to control or extend page behaviour", next: [E01]}
+      - {id: E01, name: Component chosen for the change, type: endEvent, lane: HR_APP_ADMIN, page: 1}
+  - id: VBS-UVB-03
+    name: How do I navigate the Visual Builder Studio documentation?
+    page: 1
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+  - id: VBS-UVB-04
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields,
+      page layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: VBS-ORA
+  name: Overview of Redwood Application Extensions
+  chapter: 2
+  page: 3
+  processes:
+  - id: VBS-ORA-01
+    name: Overview of Redwood Application Extension
+    page: 3
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+  - id: VBS-ORA-02
+    name: Express Mode in VB Studio
+    page: 5
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A Redwood page needs to be changed to fit the business, type: startEvent, lane: HR_APP_ADMIN, page: 5, next: [S02]}
+      - {id: S02, name: "Is the change available through setup tasks or does it need an application extension?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 4, notes: "Configuration is done in setup tasks in Setup and Maintenance, for example enabling a descriptive flexfield; extension uses VB Studio, for example showing a new DFF only for one country", next: [{to: S03, label: Setup task}, {to: S04, label: Extension}]}
+      - {id: S03, name: Configure in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 4, next: [E01]}
+      - {id: S04, name: Open the page in Express mode, type: userTask, lane: HR_APP_ADMIN, page: 5, notes: "Express mode is the only mode supported by HCM, SCM and Procurement. If it is not available the page is not ready to be extended in this release", next: [S05]}
+      - {id: S05, name: Use Business Rules or Page Properties, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 5, next: [{to: S06, label: "Fields, regions, defaults"}, {to: S07, label: Data quality}, {to: S08, label: Page behaviour}]}
+      - {id: S06, name: Configure Fields and Regions, type: userTask, lane: HR_APP_ADMIN, page: 5, notes: "Use delivered best practices or own rules by country, business unit and so on; required or optional, read-only or editable, show or hide, default values", next: [E01]}
+      - {id: S07, name: Validate Field Values, type: userTask, lane: HR_APP_ADMIN, page: 5, notes: Default and validate rules can be used together on the same fields, next: [E01]}
+      - {id: S08, name: Set page properties, type: userTask, lane: HR_APP_ADMIN, page: 5, notes: For example hide the evaluation panel in Connections, next: [E01]}
+      - {id: E01, name: Page change identified, type: endEvent, lane: HR_APP_ADMIN, page: 5, notes: "Not every change is available on every Redwood page (p.4)"}
+  - id: VBS-ORA-03
+    name: Comparison of Express Mode, HCM Experience Design Studio, and Page Composer
+    page: 6
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: the source is a table or guideline list, not a sequence of steps."
+  - id: VBS-ORA-04
+    name: Examples of Configuration and Extension, and the Tools to Use
+    page: 8
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: the source is a table or guideline list, not a sequence of steps."
+- id: VBS-WCF
+  name: Working with Configure Fields and Regions
+  chapter: 3
+  page: 13
+  processes:
+  - id: VBS-WCF-01
+    name: Field and Region Display Control
+    page: 13
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: introductory text; the procedures are WCF-02 to WCF-06."
+  - id: VBS-WCF-02
+    name: Hide or Show a Region
+    page: 14
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A region must be hidden or shown depending on conditions, type: startEvent, lane: HR_APP_ADMIN, page: 14, next: [S02]}
+      - {id: S02, name: Open the page and choose Edit Page in Visual Builder Studio from Settings and Actions, type: userTask, lane: HR_APP_ADMIN, page: 14, next: [S03]}
+      - {id: S03, name: "Select an existing project or create one, and ensure Express mode", type: userTask, lane: HR_APP_ADMIN, page: 14, next: [S04]}
+      - {id: S04, name: "Open Configure Fields and Regions and click + under Extension Rules", type: userTask, lane: HR_APP_ADMIN, page: 14, next: [S05]}
+      - {id: S05, name: Enter the rule details and click Create, type: userTask, lane: HR_APP_ADMIN, page: 15, next: [S06]}
+      - {id: S06, name: Edit the conditions, type: userTask, lane: HR_APP_ADMIN, page: 15, notes: "For example Country is France and Mexico, or User Roles is Human Resource Specialist", next: [S07]}
+      - {id: S07, name: Set the region to Hidden or Visible under Regions and Fields, type: userTask, lane: HR_APP_ADMIN, page: 15, next: [S08]}
+      - {id: S08, name: Preview and publish, type: userTask, lane: HR_APP_ADMIN, page: 16, next: [E01]}
+      - {id: E01, name: Region display rule published, type: endEvent, lane: HR_APP_ADMIN, page: 16}
+  - id: VBS-WCF-03
+    name: Hide or Show a Field
+    page: 16
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A field must be hidden or shown depending on conditions, type: startEvent, lane: HR_APP_ADMIN, page: 16, next: [S02]}
+      - {id: S02, name: "Open the page and choose Edit Page in Visual Builder Studio, select or create a project, ensure Express mode", type: userTask, lane: HR_APP_ADMIN, page: 16, next: [S03]}
+      - {id: S03, name: "Open Configure Fields and Regions and click + under Extension Rules, enter the rule details and Create", type: userTask, lane: HR_APP_ADMIN, page: 16, next: [S04]}
+      - {id: S04, name: Edit the conditions, type: userTask, lane: HR_APP_ADMIN, page: 16, next: [S05]}
+      - {id: S05, name: Set the field to Hidden or Visible under Regions and Fields, type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S06]}
+      - {id: S06, name: Preview and publish, type: userTask, lane: HR_APP_ADMIN, page: 17, next: [E01]}
+      - {id: E01, name: Field display rule published, type: endEvent, lane: HR_APP_ADMIN, page: 17}
+  - id: VBS-WCF-04
+    name: Make a Field Read-Only
+    page: 17
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A field must be read-only under certain conditions, type: startEvent, lane: HR_APP_ADMIN, page: 17, next: [S02]}
+      - {id: S02, name: "Open the page and choose Edit Page in Visual Builder Studio, select or create a project, ensure Express mode", type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S03]}
+      - {id: S03, name: Open Configure Fields and Regions and create an extension rule with its conditions, type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S04]}
+      - {id: S04, name: Set the field to Read Only under Regions and Fields, type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S05]}
+      - {id: S05, name: Preview and publish, type: userTask, lane: HR_APP_ADMIN, page: 18, next: [E01]}
+      - {id: E01, name: Read-only rule published, type: endEvent, lane: HR_APP_ADMIN, page: 18}
+  - id: VBS-WCF-05
+    name: Hide or Show a Developer Descriptive Flexfield Segment
+    page: 18
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A developer descriptive flexfield segment must be hidden or shown, type: startEvent, lane: HR_APP_ADMIN, page: 18, next: [S02]}
+      - {id: S02, name: "Open the page and choose Edit Page in Visual Builder Studio, select or create a project, ensure Express mode", type: userTask, lane: HR_APP_ADMIN, page: 18, next: [S03]}
+      - {id: S03, name: Open Configure Fields and Regions and create an extension rule with its conditions, type: userTask, lane: HR_APP_ADMIN, page: 18, next: [S04]}
+      - {id: S04, name: Set the DFF segment to Hidden or Visible, type: userTask, lane: HR_APP_ADMIN, page: 18, next: [S05]}
+      - {id: S05, name: Preview and publish, type: userTask, lane: HR_APP_ADMIN, page: 18, next: [E01]}
+      - {id: E01, name: DFF segment rule published, type: endEvent, lane: HR_APP_ADMIN, page: 18}
+  - id: VBS-WCF-06
+    name: Hide or Show an Extensible Flexfield Context
+    page: 18
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: An extensible flexfield context must be hidden or shown, type: startEvent, lane: HR_APP_ADMIN, page: 18, next: [S02]}
+      - {id: S02, name: Refresh and deploy the flexfield offline in Manage Extensible Flexfields, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: Needed first so the context appears in VB Studio, next: [S03]}
+      - {id: S03, name: "Open the page and choose Edit Page in Visual Builder Studio, select or create a project, ensure Express mode", type: userTask, lane: HR_APP_ADMIN, page: 19, next: [S04]}
+      - {id: S04, name: Open Configure Fields and Regions and create an extension rule with its conditions, type: userTask, lane: HR_APP_ADMIN, page: 19, next: [S05]}
+      - {id: S05, name: Set the EFF context to Hidden or Visible, type: userTask, lane: HR_APP_ADMIN, page: 19, next: [S06]}
+      - {id: S06, name: Preview and publish, type: userTask, lane: HR_APP_ADMIN, page: 19, next: [E01]}
+      - {id: E01, name: EFF context rule published, type: endEvent, lane: HR_APP_ADMIN, page: 19}
+- id: VBS-WFV
+  name: Working with FIeld Validations
+  chapter: 4
+  page: 21
+  processes:
+  - id: VBS-WFV-01
+    name: Validate Field Values
+    page: 21
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Field values must be validated with a warning or error, type: startEvent, lane: HR_APP_ADMIN, page: 21, next: [S02]}
+      - {id: S02, name: "Is Validate Field Values available for the page?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 21, notes: "Validation rules are supported only for a listed set of HCM Redwood pages (p.21-22)", next: [{to: S03, label: Supported page}, {to: E02, label: Not supported}]}
+      - {id: S03, name: Build the rule conditions with the condition builder, type: userTask, lane: HR_APP_ADMIN, page: 22, notes: "Conditions can use only fields and direct attributes listed in Regions and Fields. Use advanced expressions when operators are not enough or data must be transformed; JavaScript is limited to data transformation such as substring", next: [S04]}
+      - {id: S04, name: "Author the validation message (WFV-02)", type: userTask, lane: HR_APP_ADMIN, page: 23, next: [E01]}
+      - {id: E01, name: Validation rule defined, type: endEvent, lane: HR_APP_ADMIN, page: 23, notes: Publish steps for validation rules are not given in this section}
+      - {id: E02, name: No validation rule can be created for the page, type: endEvent, lane: HR_APP_ADMIN, page: 21}
+  - id: VBS-WFV-02
+    name: Author Validation Messages
+    page: 23
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A validation message must be shown at runtime, type: startEvent, lane: HR_APP_ADMIN, page: 23, next: [S02]}
+      - {id: S02, name: Write the message and choose severity Error or Warning, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Only these two severities are supported and they are page-specific. Error code is not supported for HCM, SCM and Procurement", next: [S03]}
+      - {id: S03, name: Select at least one target field, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "A field in the rule logic and in the region where the message should appear; if the rule combines fields from different regions, select all of them", next: [E01]}
+      - {id: E01, name: Validation message authored, type: endEvent, lane: HR_APP_ADMIN, page: 23}
+- id: VBS-IDV
+  name: Implementing Defaulting and Validation Rules for HCM Redwood Pages
+  chapter: 5
+  page: 25
+  processes:
+  - id: VBS-IDV-01
+    name: Guidelines for Implementing Defaulting and Validation Rules
+    page: 25
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+  - id: VBS-IDV-02
+    name: Add Person
+    page: 25
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-03
+    name: Compensation
+    page: 27
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-04
+    name: Document Records
+    page: 27
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-05
+    name: Employment
+    page: 27
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-06
+    name: Payroll
+    page: 27
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-07
+    name: Person
+    page: 29
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-08
+    name: Recruiting
+    page: 38
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-09
+    name: Talent Management
+    page: 43
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+  - id: VBS-IDV-10
+    name: Workforce Structures
+    page: 51
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: attribute and implementation-guideline tables for defaulting and validation rules, not a process."
+- id: VBS-WPP
+  name: Working with Page Properties
+  chapter: 6
+  page: 53
+  processes:
+  - id: VBS-WPP-01
+    name: Configuration of Processes Using Page Properties
+    page: 53
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: introduction to page properties; the examples are WPP-02 to WPP-06."
+  - id: VBS-WPP-02
+    name: Connections Profile Extension
+    page: 54
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Connections profile cards or the person pronoun must be changed, type: startEvent, lane: HR_APP_ADMIN, page: 54, next: [S02]}
+      - {id: S02, name: "Show or hide a card?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 54, next: [{to: S03, label: Hide or show a card}, {to: S04, label: Show person pronoun}]}
+      - {id: S03, name: "Select or clear the card's page property, for example showExperienceCard", type: userTask, lane: HR_APP_ADMIN, page: 54, notes: "If the page does not show in the Page Designer, test in Play mode", next: [E01]}
+      - {id: S04, name: Configure Person Name Styles for each required country, type: userTask, lane: HR_APP_ADMIN, page: 54, notes: "Store the pronoun in Person Name Information 15 to 30, and use the same field for all countries (example uses 16)", next: [S05]}
+      - {id: S05, name: "Set pronounNameAttribute to the technical name, for example NameInformation16", type: userTask, lane: HR_APP_ADMIN, page: 54, next: [E01]}
+      - {id: E01, name: Connections profile changed, type: endEvent, lane: HR_APP_ADMIN, page: 54, notes: Publish steps are not stated for this topic}
+  - id: VBS-WPP-03
+    name: Control Display of Tabs in My Journeys
+    page: 54
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Tabs in My Journeys must be reordered or removed, type: startEvent, lane: HR_APP_ADMIN, page: 55, next: [S02]}
+      - {id: S02, name: "Click Me > Journeys, then Edit Page in Visual Builder Studio from Settings and Actions", type: userTask, lane: HR_APP_ADMIN, page: 55, next: [S03]}
+      - {id: S03, name: Select or create a project and ensure Express mode, type: userTask, lane: HR_APP_ADMIN, page: 56, next: [S04]}
+      - {id: S04, name: "In Page Properties find listOfTab and click + to add tabs using the values in its description", type: userTask, lane: HR_APP_ADMIN, page: 56, notes: "Default tabs: Explore, My Journeys, My Tasks, Assigned Journeys, Activity", next: [S05]}
+      - {id: S05, name: "Drag to reorder, or use the delete icon to remove a tab", type: userTask, lane: HR_APP_ADMIN, page: 56, next: [S06]}
+      - {id: S06, name: Preview and publish, type: userTask, lane: HR_APP_ADMIN, page: 56, next: [E01]}
+      - {id: E01, name: My Journeys tabs updated, type: endEvent, lane: HR_APP_ADMIN, page: 56}
+  - id: VBS-WPP-04
+    name: Control Display of Additional Attributes in Personal Payment Method Details
+    page: 56
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Additional bank account attributes must be shown on Payment Method Details, type: startEvent, lane: HR_APP_ADMIN, page: 56, next: [S02]}
+      - {id: S02, name: "Open My Client Groups > Payroll > Personal Payment Methods, select the person and click Add", type: userTask, lane: HR_APP_ADMIN, page: 56, next: [S03]}
+      - {id: S03, name: "Click Edit Page in Visual Builder Studio, select or create a project, ensure Express mode", type: userTask, lane: HR_APP_ADMIN, page: 56, next: [S04]}
+      - {id: S04, name: "In Page Properties set the property for the attribute, for example Show Verify Account Number Field to True", type: userTask, lane: HR_APP_ADMIN, page: 56, notes: "Each extensible attribute has its own page property; the info icon explains its valid values", next: [S05]}
+      - {id: S05, name: Preview and publish, type: userTask, lane: HR_APP_ADMIN, page: 56, next: [E01]}
+      - {id: E01, name: Attribute shown on the payment method page, type: endEvent, lane: HR_APP_ADMIN, page: 56}
+  - id: VBS-WPP-05
+    name: Control Display of Guided Journey Based on User Roles
+    page: 56
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A guided journey must show only to users with a given role, type: startEvent, lane: HR_APP_ADMIN, page: 56, next: [S02]}
+      - {id: S02, name: "Open the page, for example Change Assignment, in Express mode", type: userTask, lane: HR_APP_ADMIN, page: 56, next: [S03]}
+      - {id: S03, name: Set the page-level guided journeys code to a role expression, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "[[ $application.user.roles.includes('HR_SPECIALIST_-_VIEW_ALL_DATA') ? 'GUIDED_JOURNEY_FOR_CHANGE_ASSIGNMENT' : null ]] shows all tasks of the journey to HR specialists", next: [S04]}
+      - {id: S04, name: "Show only some tasks?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 57, next: [{to: S05, label: Subset of tasks}, {to: E01, label: All tasks}]}
+      - {id: S05, name: Set the page-level task codes with the same role expression, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "For example 'KNOW_BEFORE_YOU_START'. Role is the only condition available across applications", next: [E01]}
+      - {id: E01, name: Guided journey limited by role, type: endEvent, lane: HR_APP_ADMIN, page: 57, notes: Preview and publish are not restated in this topic}
+  - id: VBS-WPP-06
+    name: Control Display of Add Action in Personal Info Pages Based on User Role
+    page: 57
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "The Add action on a Personal Info page must depend on the user's role", type: startEvent, lane: HR_APP_ADMIN, page: 57, next: [S02]}
+      - {id: S02, name: "Click My Client Groups > Contact Info and select the person", type: userTask, lane: HR_APP_ADMIN, page: 57, next: [S03]}
+      - {id: S03, name: "Click Edit Page in Visual Builder Studio, select or create a project, ensure Express mode", type: userTask, lane: HR_APP_ADMIN, page: 57, next: [S04]}
+      - {id: S04, name: Enter a condition in the Show Add Icon in the Address Section page property, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "[[ $base.variables.ElevatedUser.includes('OTHERS') ? 'Y' : 'N' ]] shows it to professionals in My Client Groups. Conditions are limited to own record, another person's record, or specific roles. Set N to hide it for all", next: [S05]}
+      - {id: S05, name: "Preview and publish, then check both My Client Groups and the Me tab", type: userTask, lane: HR_APP_ADMIN, page: 57, next: [E01]}
+      - {id: E01, name: Add action controlled by role, type: endEvent, lane: HR_APP_ADMIN, page: 58}
+- id: VBS-AOC
+  name: Adding Your Own Content in Redwood Pages
+  chapter: 7
+  page: 59
+  processes:
+  - id: VBS-AOC-01
+    name: Add Your Own Content in Redwood Pages
+    page: 59
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: overview; see AOC-02 to AOC-04."
+  - id: VBS-AOC-02
+    name: Guided Journeys Configuration Using Page Properties
+    page: 59
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Tutorials, policies or best practices must be embedded in a page or section", type: startEvent, lane: HR_APP_ADMIN, page: 59, next: [S02]}
+      - {id: S02, name: Set ORA_PER_JOURNEYS_ENABLED and ORA_PER_GUIDED_JOURNEYS_ENABLED to Y at site level, type: userTask, lane: HR_APP_ADMIN, page: 60, notes: Manage Administrator Profile Values task in Setup and Maintenance, next: [S03]}
+      - {id: S03, name: Find the journey code and task codes in the guided journey template, type: userTask, lane: HR_APP_ADMIN, page: 60, notes: "HCM: My Client Groups > Employment > Checklist Templates. SCM and Procurement: Guided Journeys task under Application Extensions", next: [S04]}
+      - {id: S04, name: Open the page in Express mode and find the guided journey page properties, type: userTask, lane: HR_APP_ADMIN, page: 61, notes: If they are not listed the feature is not yet supported for the page, next: [S05]}
+      - {id: S05, name: "Set PageJourneyCode, PageTaskCodes, and the section-level journey and task code properties", type: userTask, lane: HR_APP_ADMIN, page: 61, notes: Use a comma to separate several task codes, next: [E01]}
+      - {id: E01, name: Guided journey shown on the page, type: endEvent, lane: HR_APP_ADMIN, page: 61, notes: Preview and publish are not restated in this topic}
+  - id: VBS-AOC-03
+    name: Nudges Configuration Using Page Properties
+    page: 61
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Managers and employees must be reminded of important tasks, type: startEvent, lane: HR_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: Open the page in Express mode and find the renderNudges page property, type: userTask, lane: HR_APP_ADMIN, page: 62, notes: If it is not available the feature is not supported for the page yet, next: [S03]}
+      - {id: S03, name: Set renderNudges to on or off, type: userTask, lane: HR_APP_ADMIN, page: 62, notes: "Nudges show as cards; clicking one opens the page where the task is done. The criteria and priority of nudges are defined elsewhere (Overview of Nudges)", next: [E01]}
+      - {id: E01, name: Nudges shown or hidden on the page, type: endEvent, lane: HR_APP_ADMIN, page: 62}
+  - id: VBS-AOC-04
+    name: Add Your Own Content in Review Employee Resources
+    page: 62
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Enterprise policies, documents or videos must appear on Review Employee Resources", type: startEvent, lane: HR_APP_ADMIN, page: 62, notes: "A Benefits page, empty by default and built with a dynamic container", next: [S02]}
+      - {id: S02, name: "Click Me > Show More > Review Employee Resources, then Edit Page in Visual Builder Studio", type: userTask, lane: HR_APP_ADMIN, page: 63, next: [S03]}
+      - {id: S03, name: Select or create a project and switch to Advanced mode, type: userTask, lane: HR_APP_ADMIN, page: 63, notes: "The only scenario where Advanced mode is needed; it may require technical skills", next: [S04]}
+      - {id: S04, name: "Open the ruleSetEmployee dynamic container and add your own cases, sections and conditions", type: userTask, lane: HR_APP_ADMIN, page: 64, notes: Case 1 is Oracle-delivered and read-only, next: [E01]}
+      - {id: E01, name: Own content added to the page, type: endEvent, lane: HR_APP_ADMIN, page: 64, notes: Preview and publish are not stated in this topic}
+- id: VBS-MUI
+  name: Modifying User Interface Text
+  chapter: 8
+  page: 65
+  processes:
+  - id: VBS-MUI-01
+    name: How You Modify User Interface Text
+    page: 65
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: the source only says User Interface Text, not VB Studio, is the tool for changing terminology; no steps are given."
+- id: VBS-FAQ
+  name: FAQs
+  chapter: 9
+  page: 67
+  processes:
+  - id: VBS-FAQ-01
+    name: Branding
+    page: 67
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: FAQ answers, not a process."
+  - id: VBS-FAQ-02
+    name: Express Mode and Business Rules
+    page: 67
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: FAQ answers, not a process."
+  - id: VBS-FAQ-03
+    name: Delivered Rules for HCM Redwood Pages
+    page: 68
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: FAQ answers, not a process."
+  - id: VBS-FAQ-04
+    name: VB Studio
+    page: 68
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: FAQ answers, not a process."
+  - id: VBS-FAQ-05
+    name: Page Composer and Transaction Design Studio
+    page: 69
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Existing Page Composer or Transaction Design Studio personalizations must work on Redwood pages, type: startEvent, lane: HR_APP_ADMIN, page: 69, next: [S02]}
+      - {id: S02, name: Run the HCM Redwood Personalization Helper in Report Only mode, type: userTask, lane: HR_APP_ADMIN, page: 69, notes: Lists personalized pages in PDF or XLS and shows which personalizations can convert to VB Studio Express, next: [S03]}
+      - {id: S03, name: Run it in Migrate and Report mode to convert and package into a VB Studio workspace, type: userTask, lane: HR_APP_ADMIN, page: 69, next: [S04]}
+      - {id: S04, name: Import the workspace into a test environment and validate on Redwood pages, type: userTask, lane: HR_APP_ADMIN, page: 69, notes: "No sandbox or Customization Set Migration is needed; deployment and rollback are managed in VB Studio", next: [E01]}
+      - {id: E01, name: Personalizations validated on Redwood pages, type: endEvent, lane: HR_APP_ADMIN, page: 69}
+  - id: VBS-FAQ-06
+    name: Support
+    page: 70
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: FAQ answers, not a process."
+  - id: VBS-FAQ-07
+    name: Migration and Patching
+    page: 70
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "Retyped to reference: FAQ answers, not a process."

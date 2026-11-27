@@ -1,0 +1,208 @@
+# Application connections for the overview graphic (owner, 2026-11-07).
+# Rule: Microsoft product integrations use Azure Integration Services (AIS): API Management, Logic Apps, Service Bus,
+# Event Grid and Data Factory. Oracle integrations use Oracle Integration Cloud (OIC). A connection with Oracle at one end
+# uses OIC. Every other connection to a Microsoft product uses AIS. `direct` is a link between two Microsoft products
+# that needs no hub (the Dataverse link to Fabric; Purview to Fabric). This agrees with the Octave EAM note in applications.yaml.
+# Owner 2026-11-10: use the direct connection between two applications when one is available (`direct`); the hubs carry
+# the rest. The ArcGIS links are direct: the Octave EAM GIS integration and the POSSE Esri integration read and write
+# ArcGIS feature services. A connection modelled in an application's own catalog names its `areas` (area IDs).
+# Legacy (2026-11-11): a link between two legacy applications (NetSuite and Basware) is direct, today's vendor connector.
+# Microsoft Fabric receives reporting data and shares master data; Microsoft Purview governs Fabric.
+#
+# from / to: an application ID in applications.yaml (REX is not drawn), PURVIEW (the PUR-GOV module inside FABRIC), or ALL
+#   (every application that subscribes to the master data, subscribers TBD). OIC and AIS are hubs, not applications.
+# via: OIC, AIS or direct.   what: the text shown on hover and in the list.   catalog: the XAP module the flow is modelled in.
+# Connections were checked against data/collected/catalog/xap-*.yaml on 2026-11-07.
+#
+# tiers: the columns of the drawing, left to right, and the applications in each, top to bottom. The integration tools (OIC,
+# AIS) are drawn as bars below the tiers: every line runs from its application down to its tool and up to its target.
+# An application no tier lists is drawn in the back office. nodes: the short label on each box.
+tiers:
+  - {id: front, name: Front office, apps: [D365, POSSE, CISCO]}
+  # Online services (2026-11-11): placeholders for the public-facing applications the client's public web site names.
+  - {id: online, name: Online services, apps: [PERFECTMIND, BIDTENDER, ESCRIBE, ENGAGEHQ, ENVOKE, PASSPORT, GTECHNA,
+                                               PAYTICKETS, PRESTO, ONDEMAND, RECYCLECOACH, TAXEBILL, DYEDURHAM, EPROVAL,
+                                               SMAPPLY, MISSIONCSO, SSPORTAL, QUALTRICS, BAMBOOHR]}
+  - {id: middle, name: Middle office, apps: [ARCGIS]}
+  - {id: back, name: Back office, apps: [OFC, EAM, UKG, UTILBILL, NEPTUNE, SHAREPOINT]}
+  - {id: reporting, name: Reporting and analytics, apps: [FABRIC, PURVIEW]}
+  - {id: delivery, name: Change and delivery, apps: [PPM, ADO, ITSM]}
+  # Legacy applications (owner, 2026-11-11): being replaced (applications.yaml legacy), drawn in a column of their own.
+  - {id: legacy, name: Legacy (being replaced), apps: [NETSUITE, BASWARE, PSFIN, PEOPLESOFT]}
+nodes:
+  OFC: {label: Oracle Fusion Cloud}
+  EAM: {label: Octave EAM}
+  UKG: {label: UKG}
+  D365: {label: Dynamics 365}
+  POSSE: {label: POSSE}
+  ARCGIS: {label: ArcGIS}
+  FABRIC: {label: Microsoft Fabric}
+  PURVIEW: {label: Microsoft Purview}
+  ITSM: {label: ITSM}
+  PPM: {label: PPM}
+  ADO: {label: Azure DevOps}
+  PERFECTMIND: {label: PerfectMind}
+  BIDTENDER: {label: Bids&Tenders}
+  ESCRIBE: {label: eSCRIBE}
+  ENGAGEHQ: {label: EngagementHQ}
+  ENVOKE: {label: Envoke}
+  PASSPORT: {label: Passport Parking}
+  GTECHNA: {label: gTechna}
+  PAYTICKETS: {label: Paytickets.ca}
+  PRESTO: {label: PRESTO}
+  ONDEMAND: {label: Transit on-demand}
+  RECYCLECOACH: {label: Recycle Coach}
+  UTILBILL: {label: Utility billing}
+  NEPTUNE: {label: Neptune AMI}
+  TAXEBILL: {label: Tax eBilling}
+  DYEDURHAM: {label: Dye & Durham}
+  EPROVAL: {label: Eproval}
+  SMAPPLY: {label: SM Apply}
+  MISSIONCSO: {label: Mission CSO}
+  SSPORTAL: {label: Benefits portal}
+  QUALTRICS: {label: Qualtrics}
+  BAMBOOHR: {label: BambooHR}
+  CISCO: {label: Cisco contact centre}
+  PEOPLESOFT: {label: PeopleSoft HR (legacy)}
+  PSFIN: {label: PeopleSoft Financials (legacy)}
+  NETSUITE: {label: NetSuite (legacy)}
+  BASWARE: {label: Basware (legacy)}
+  SHAREPOINT: {label: SharePoint intranet}
+hubs:
+  - {id: OIC, name: Oracle Integration Cloud, services: [Integrations, Adapters, Process Automation]}
+  - {id: AIS, name: Azure Integration Services, services: [API Management, Logic Apps, Service Bus, Event Grid, Data Factory]}
+# identity (ISC-01, 2026-11-08): how each application signs its users in through Microsoft Entra ID and how its accounts
+# are created. Every applications.yaml application except XAP, REX and ENTRA (the provider itself) has one entry, and so does
+# PURVIEW, drawn as its own box. protocol: native (a Microsoft product that uses Entra ID directly), saml, oidc, or open
+# (to confirm). provisioning: scim, native, none or open. note: the hover and list text. The Map draws one band across the
+# top of the drawing, not a line per application. Owner, 2026-11-08: every application is SaaS and supports single sign-on
+# and automatic account creation, the directory is cloud-only, and Oracle HCM is the source of truth for the workforce.
+identity:
+  - {app: D365, protocol: native, provisioning: native, note: "Microsoft products use Entra ID directly"}
+  - {app: FABRIC, protocol: native, provisioning: native, note: "Microsoft products use Entra ID directly"}
+  - {app: PURVIEW, protocol: native, provisioning: native, note: "Microsoft products use Entra ID directly"}
+  - {app: ADO, protocol: native, provisioning: native, note: "Microsoft products use Entra ID directly"}
+  - {app: OFC, protocol: saml, provisioning: scim, note: "Oracle Fusion single sign-on federated with Entra ID; users provisioned from Entra ID. Owner 2026-11-10: Oracle roles stay in the Oracle Security Console and are shared so other applications can link functionality and reporting to them."}
+  - {app: UKG, protocol: saml, provisioning: scim, note: "The owner confirmed (2026-11-08) that every application supports single sign-on and automatic account creation. SAML or OIDC is set per product at set-up; SAML is recorded."}
+  - {app: EAM, protocol: saml, provisioning: scim, note: "The owner confirmed (2026-11-08) that every application supports single sign-on and automatic account creation. SAML or OIDC is set per product at set-up; SAML is recorded."}
+  - {app: POSSE, protocol: saml, provisioning: scim, note: "The owner confirmed (2026-11-08) that every application supports single sign-on and automatic account creation. SAML or OIDC is set per product at set-up; SAML is recorded."}
+  - {app: PPM, protocol: saml, provisioning: scim, note: "The owner confirmed (2026-11-08) that every application supports single sign-on and automatic account creation. SAML or OIDC is set per product at set-up; SAML is recorded."}
+  - {app: ITSM, protocol: saml, provisioning: scim, note: "The owner confirmed (2026-11-08) that every application supports single sign-on and automatic account creation. SAML or OIDC is set per product at set-up; SAML is recorded."}
+  - {app: ARCGIS, protocol: saml, provisioning: native, note: "ArcGIS Online SAML login federated with Entra ID. The Entra gallery app has no SCIM provisioning (Microsoft Learn, arcgis-tutorial); members are added in ArcGIS Online or join automatically at first sign-in."}
+  # Placeholders 2026-11-11 (the client's public web site): staff sign-in and account creation to confirm; public users
+  # keep the product's own accounts.
+  - {app: SHAREPOINT, protocol: native, provisioning: native, note: "Microsoft products use Entra ID directly"}
+  - {app: PERFECTMIND, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; the public keep their own accounts."}
+  - {app: BIDTENDER, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; vendors keep their own accounts."}
+  - {app: ESCRIBE, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; the public site needs no sign-in."}
+  - {app: ENGAGEHQ, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; the public keep their own accounts."}
+  - {app: ENVOKE, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm."}
+  - {app: PASSPORT, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; the public keep their own accounts."}
+  - {app: GTECHNA, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; the public look up notices without an account."}
+  - {app: PAYTICKETS, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; the public pay without an account."}
+  - {app: PRESTO, protocol: open, provisioning: open, note: "Placeholder - run by a regional transit agency; staff access to confirm."}
+  - {app: ONDEMAND, protocol: open, provisioning: open, note: "Placeholder - vendor and staff sign-in to confirm; riders keep their own accounts."}
+  - {app: RECYCLECOACH, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; the app needs no public sign-in."}
+  - {app: UTILBILL, protocol: open, provisioning: open, note: "Placeholder - the billing product is not named; sign-in to confirm."}
+  - {app: NEPTUNE, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm."}
+  - {app: TAXEBILL, protocol: open, provisioning: open, note: "Placeholder - custom web applications; staff sign-in to confirm."}
+  - {app: DYEDURHAM, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; requesters keep their own accounts."}
+  - {app: EPROVAL, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; applicants keep their own accounts."}
+  - {app: SMAPPLY, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; applicants keep their own accounts."}
+  - {app: MISSIONCSO, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; applicants keep their own accounts."}
+  - {app: SSPORTAL, protocol: open, provisioning: open, note: "Placeholder - custom web application; staff sign-in to confirm."}
+  - {app: QUALTRICS, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm."}
+  - {app: BAMBOOHR, protocol: open, provisioning: open, note: "Placeholder - staff sign-in and account creation to confirm; candidates keep their own accounts."}
+  - {app: CISCO, protocol: open, provisioning: open, note: "Placeholder - agent sign-in and account creation to confirm."}
+  - {app: PEOPLESOFT, protocol: open, provisioning: open, note: "Placeholder - legacy, retired when Oracle Fusion Cloud goes live; no new sign-in work."}
+  - {app: PSFIN, protocol: open, provisioning: open, note: "Legacy, retired when Oracle Fusion Cloud goes live; no new sign-in work."}
+  - {app: NETSUITE, protocol: open, provisioning: open, note: "Legacy, retired when Oracle Fusion Cloud goes live; no new sign-in work."}
+  - {app: BASWARE, protocol: open, provisioning: open, note: "Legacy, retired with NetSuite; no new sign-in work."}
+
+connections:
+  # XAP-EAM: Option A and Option B both run through OIC (Octave REST, Connector Grid or Databridge).
+  - {from: EAM, to: OFC, via: OIC, what: "Requisitions from Octave to the Oracle requisition import; receipts too in Option B", catalog: XAP-EAM}
+  - {from: OFC, to: EAM, via: OIC, what: "Requisition rejections, purchase order number and status, receipts (Option A), paid invoice or voucher lines", catalog: XAP-EAM}
+  # XAP-EAM-WRK-01 (Entra identity spec, 2026-11-08): Octave work orders name employees and organizations taken from Oracle.
+  - {from: OFC, to: EAM, via: OIC, what: "Employees and organizations (departments, cost centres) for work orders", catalog: XAP-EAM}
+  - {from: EAM, to: OFC, via: OIC, what: "Subledger journals for month-end close", catalog: XAP-FIN}
+  - {from: D365, to: OFC, via: OIC, what: "Commerce subledger journals", catalog: XAP-FIN}
+  - {from: POSSE, to: OFC, via: OIC, what: "Fees and receivables subledger journals", catalog: XAP-FIN}
+  - {from: OFC, to: UKG, via: OIC, what: "Workers, assignments, organizations", catalog: XAP-UKG}
+  - {from: UKG, to: OFC, via: OIC, what: "Approved time for payroll; approved absence and balances", catalog: XAP-UKG}
+  - {from: D365, to: EAM, via: AIS, what: "Customer cases to Octave service requests; the service request number is written back to the case", catalog: XAP-SVC}
+  - {from: EAM, to: D365, via: AIS, what: "Work order number and status returned to the case", catalog: XAP-SVC}
+  - {from: OFC, to: FABRIC, via: OIC, what: "Reporting data (BICC extracts) to Bronze", catalog: XAP-RPT}
+  - {from: EAM, to: FABRIC, via: AIS, what: "Reporting data to Bronze", catalog: XAP-RPT}
+  - {from: UKG, to: FABRIC, via: AIS, what: "Reporting data to Bronze", catalog: XAP-RPT}
+  - {from: D365, to: FABRIC, via: direct, what: "Dataverse link to Fabric", catalog: XAP-RPT}
+  - {from: POSSE, to: FABRIC, via: AIS, what: "Reporting data to Bronze", catalog: XAP-RPT}
+  - {from: FABRIC, to: OFC, via: OIC, what: "Golden master data to Oracle, if subscribed (subscribers TBD)", catalog: XAP-RPT}
+  - {from: FABRIC, to: ALL, via: AIS, what: "Golden master data: GL account, cost centre, employee, asset, customer, location to other subscribers (TBD)", catalog: XAP-RPT}
+  - {from: PURVIEW, to: FABRIC, via: direct, what: "Governance and control: catalog, lineage, labels, DLP, access, quality, audit", catalog: XAP-RPT}
+  # ITSM-SVM (ITIL-18, 2026-11-08): tickets name catalog CIs; the ITSM imports the CMDB export.
+  - {from: ITSM, to: ALL, via: AIS, what: "Tickets reference CMDB CIs (the catalog export)", catalog: ITSM-SVM}
+  # XAP-PPM (Projects spec, 2026-11-08): projects from Oracle to the portfolio tool (PPM), their scope to Azure DevOps (ADO).
+  - {from: OFC, to: PPM, via: OIC, what: "Project created in Oracle Project Management", catalog: XAP-PPM}
+  - {from: PPM, to: ADO, via: AIS, what: "Business process scope published as Azure Boards work items", catalog: XAP-PPM}
+  - {from: ADO, to: PPM, via: AIS, what: "Work item status and progress", catalog: XAP-PPM}
+  - {from: PPM, to: OFC, via: OIC, what: "Percent complete and milestone status for the Oracle project", catalog: XAP-PPM}
+  # ArcGIS (owner 2026-11-10): direct connections, modelled in the applications' own GIS areas. ArcGIS Address Manager owns
+  # addresses and is the final input to the MDM Location golden record (MDM open question 4, Fabric open question 6).
+  - {from: EAM, to: ARCGIS, via: direct, what: "Equipment linked to GIS features; equipment and attributes synchronized to ArcGIS (EAM GIS extension and ArcGIS Pro add-in)", catalog: ATN-EAM, areas: [ATN-EAM-GLK, ATN-EAM-GSY, ATN-EAM-GCF]}
+  - {from: ARCGIS, to: EAM, via: direct, what: "GIS features and maps for equipment, work orders, map search and work scheduling", catalog: ATN-EAM, areas: [ATN-EAM-GSY, ATN-EAM-GMS, ATN-EAM-GVW, ATN-EAM-GCM]}
+  - {from: ARCGIS, to: POSSE, via: direct, what: "Real-time Esri GIS: addresses and parcels for permits, licences and inspections", catalog: POS-PLS, areas: [POS-PLS-GIS]}
+  - {from: ARCGIS, to: FABRIC, via: direct, what: "Addresses from ArcGIS Address Manager for the MDM Location golden record (SLV-06); feature services read by ArcGIS GeoAnalytics for Fabric", catalog: XAP-RPT}
+  # Sample integrations 2026-11-11 for the placeholders the client's public web site names. Not modelled: `catalog` is
+  # the nearest existing XAP module (XAP-FIN money, XAP-SVC customer service, XAP-RPT reporting and master data, XAP-IAM
+  # hires). Same rule: OIC with Oracle at one end, direct for ArcGIS feature services, AIS for the rest.
+  - {from: PERFECTMIND, to: OFC, via: OIC, what: "Sample: registration and facility booking revenue, refunds and deposits as subledger journals", catalog: XAP-FIN}
+  - {from: PERFECTMIND, to: D365, via: AIS, what: "Sample: customer and household accounts matched to CRM contacts", catalog: XAP-SVC}
+  - {from: ARCGIS, to: PERFECTMIND, via: direct, what: "Sample: facility and park locations for bookings", catalog: XAP-RPT}
+  - {from: PERFECTMIND, to: FABRIC, via: AIS, what: "Sample: registrations, bookings and attendance to Bronze", catalog: XAP-RPT}
+  - {from: OFC, to: BIDTENDER, via: OIC, what: "Sample: suppliers and commodity codes for bid postings", catalog: XAP-FIN}
+  - {from: BIDTENDER, to: OFC, via: OIC, what: "Sample: awarded bids and new bidder registrations to Oracle Procurement (contracts and suppliers)", catalog: XAP-FIN}
+  - {from: ESCRIBE, to: SHAREPOINT, via: AIS, what: "Sample: approved reports, agendas and minutes filed to the records library", catalog: XAP-RPT}
+  - {from: ARCGIS, to: ENGAGEHQ, via: direct, what: "Sample: project map layers and place pins for consultations", catalog: XAP-RPT}
+  - {from: ENGAGEHQ, to: FABRIC, via: AIS, what: "Sample: consultation and survey results to Bronze", catalog: XAP-RPT}
+  - {from: D365, to: ENVOKE, via: AIS, what: "Sample: subscriber consent and contact lists", catalog: XAP-SVC}
+  - {from: PASSPORT, to: OFC, via: OIC, what: "Sample: parking session revenue and processor settlement as journals", catalog: XAP-FIN}
+  - {from: ARCGIS, to: PASSPORT, via: direct, what: "Sample: parking zones and lot locations", catalog: XAP-RPT}
+  - {from: PASSPORT, to: GTECHNA, via: AIS, what: "Sample: paid sessions by plate for enforcement checks", catalog: XAP-SVC}
+  - {from: GTECHNA, to: OFC, via: OIC, what: "Sample: penalty notice revenue and receivables", catalog: XAP-FIN}
+  - {from: PAYTICKETS, to: OFC, via: OIC, what: "Sample: fine payments as receipts", catalog: XAP-FIN}
+  - {from: PRESTO, to: OFC, via: OIC, what: "Sample: fare revenue settlement as journals", catalog: XAP-FIN}
+  - {from: SSPORTAL, to: PRESTO, via: AIS, what: "Sample: approved fare-assistance concessions loaded to the rider's card", catalog: XAP-SVC}
+  - {from: ARCGIS, to: ONDEMAND, via: direct, what: "Sample: stops and the on-demand service zone", catalog: XAP-RPT}
+  - {from: ONDEMAND, to: FABRIC, via: AIS, what: "Sample: trips and ridership to Bronze", catalog: XAP-RPT}
+  - {from: ARCGIS, to: RECYCLECOACH, via: direct, what: "Sample: collection zones and addresses", catalog: XAP-RPT}
+  - {from: RECYCLECOACH, to: D365, via: AIS, what: "Sample: missed-collection reports as customer cases", catalog: XAP-SVC}
+  - {from: NEPTUNE, to: UTILBILL, via: AIS, what: "Sample: meter reads from the AMI head-end for billing", catalog: XAP-SVC}
+  - {from: NEPTUNE, to: EAM, via: AIS, what: "Sample: meter and transmitter alarms as work requests", catalog: XAP-SVC}
+  - {from: UTILBILL, to: OFC, via: OIC, what: "Sample: billing, payments and receivables as subledger journals", catalog: XAP-FIN}
+  - {from: UTILBILL, to: D365, via: AIS, what: "Sample: account balance and bills shown in the customer portal", catalog: XAP-SVC}
+  - {from: UTILBILL, to: FABRIC, via: AIS, what: "Sample: accounts, consumption and billing to Bronze", catalog: XAP-RPT}
+  - {from: TAXEBILL, to: D365, via: AIS, what: "Sample: eBilling enrolment linked to the customer's portal account", catalog: XAP-SVC}
+  - {from: TAXEBILL, to: FABRIC, via: AIS, what: "Sample: enrolments and calculator use to Bronze", catalog: XAP-RPT}
+  - {from: DYEDURHAM, to: OFC, via: OIC, what: "Sample: tax certificate fees (card payments) as receipts", catalog: XAP-FIN}
+  - {from: EPROVAL, to: OFC, via: OIC, what: "Sample: film permit fees as receipts", catalog: XAP-FIN}
+  - {from: ARCGIS, to: EPROVAL, via: direct, what: "Sample: filming locations and road closure layers", catalog: XAP-RPT}
+  - {from: SMAPPLY, to: PERFECTMIND, via: AIS, what: "Sample: approved tournament requests booked as facility bookings", catalog: XAP-SVC}
+  - {from: MISSIONCSO, to: OFC, via: OIC, what: "Sample: approved subsidy payments to operators as payables invoices", catalog: XAP-FIN}
+  - {from: SSPORTAL, to: OFC, via: OIC, what: "Sample: approved benefit payments as payables invoices", catalog: XAP-FIN}
+  - {from: SSPORTAL, to: D365, via: AIS, what: "Sample: applicants matched to CRM contacts", catalog: XAP-SVC}
+  - {from: QUALTRICS, to: FABRIC, via: AIS, what: "Sample: survey responses to Bronze", catalog: XAP-RPT}
+  - {from: OFC, to: BAMBOOHR, via: OIC, what: "Sample: approved vacant positions to post", catalog: XAP-IAM}
+  - {from: BAMBOOHR, to: OFC, via: OIC, what: "Sample: hired candidates as pending workers in Oracle HCM (the joiner event starts there)", catalog: XAP-IAM}
+  - {from: CISCO, to: D365, via: AIS, what: "Sample: caller details and call recording link on the customer case", catalog: XAP-SVC}
+  - {from: PEOPLESOFT, to: OFC, via: OIC, what: "Sample: one-time conversion of workers, jobs and pay history", catalog: XAP-RPT}
+  - {from: PEOPLESOFT, to: FABRIC, via: AIS, what: "Sample: historic HR and payroll kept for reporting after retirement", catalog: XAP-RPT}
+  # Legacy (2026-11-11). NetSuite and Basware today, modelled in NS-PRO; the conversion to Oracle is a sample.
+  - {from: NETSUITE, to: BASWARE, via: direct, what: "Purchase orders, item receipts, vendors and accounts for invoice matching (legacy)", catalog: NS-PRO, areas: [NS-PRO-REQ, NS-PRO-RCV]}
+  - {from: BASWARE, to: NETSUITE, via: direct, what: "Approved invoices as vendor bills (legacy)", catalog: NS-PRO, areas: [NS-PRO-INV]}
+  # Interim (owner, 2026-11-11): Octave EAM live before Oracle, integrated with NetSuite through AIS (no Oracle Fusion end).
+  - {from: EAM, to: NETSUITE, via: AIS, what: "Interim: requisitions, blanket order releases, receipts and journals", catalog: XAP-NSI}
+  - {from: NETSUITE, to: EAM, via: AIS, what: "Interim: purchase orders, blanket orders and balances, and the paid voucher copy", catalog: XAP-NSI}
+  - {from: NETSUITE, to: OFC, via: OIC, what: "Sample: one-time conversion of vendors, open purchase orders and open payables", catalog: XAP-EAM}
+  - {from: PSFIN, to: OFC, via: OIC, what: "Sample: one-time conversion of balances and open transactions", catalog: XAP-FIN}
+  - {from: FABRIC, to: SHAREPOINT, via: AIS, what: "Sample: Power BI reports embedded on intranet pages", catalog: XAP-RPT}

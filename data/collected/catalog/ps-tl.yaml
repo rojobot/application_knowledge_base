@@ -1,0 +1,219 @@
+# Process catalog -- Oracle PeopleSoft HCM 9.2 Time and Labor (PS-TL). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM 9.2 is being replaced by Oracle Fusion Cloud HCM. Owner decision 2026-11-12: time maps
+# to UKG Pro Workforce Management (UKG-WFM) and the UKG integrations (XAP-UKG), not to Oracle Time and Labor; absence maps
+# to UKG as well (PS-ABS, owner 2026-11-12). Both agree with decision A5 (UKG owns time, scheduling and time off).
+# Drafted from Oracle's public PeopleSoft HCM 9.2 PeopleBooks, not from the business's configuration: no current-state
+# document has been supplied. Every process is l4-draft with relevance review until the business confirms it.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# The UKG-WFM processes are cataloged from titles only and have no steps yet, so a step whose only equivalent is a
+# UKG-WFM process has maps_to: [] and names that process in its notes. XAP-UKG steps are design proposals.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-TL
+  name: PeopleSoft Time and Labor (legacy)
+  product: Oracle PeopleSoft HCM 9.2 Time and Labor (legacy)
+  title: Schedule and reported time to payable time paid in payroll in PeopleSoft Time and Labor
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: PeopleSoft HCM 9.2 PeopleBooks (Time and Labor)
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from public PeopleSoft HCM 9.2 PeopleBooks. Time reporter types, workgroups and rules,
+    approval settings, exception severities and the PeopleSoft payroll that takes payable time are not confirmed for
+    this business. Unreviewed.
+
+refs:
+  ps_tl_emp:
+    title: "PeopleSoft Time and Labor 9.2, Using PeopleSoft Fluid User Interface for Time Reporting as an Employee"
+    release: HCM 9.2 Update Image 55
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-time-and-labor/using-peoplesoft-fluid-user-interface-time-reporting-employee.html
+  ps_tl_mgr:
+    title: "PeopleSoft Time and Labor 9.2, Using PeopleSoft Fluid User Interface for Time Management as a Manager"
+    release: unrecorded
+    url: https://docs.oracle.com/cd/F95822_01/hcm92pbr49/eng/hcm/htlr/UsingPeopleSoftFluidUserInterfaceForTimeManagementAsAManager.html
+  ps_tl_apv:
+    title: "PeopleSoft Time and Labor 9.2, Approving Time Using Fluid Approvals"
+    release: HCM 9.2 Update Image 55
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-time-and-labor/approving-time-using-fluid-approvals.html
+  ps_tl_apr:
+    title: "PeopleSoft Time and Labor 9.2, Understanding the Approval Process in Time and Labor"
+    release: HCM 9.2 Update Image 55
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-time-and-labor/understanding-approval-process-time-labor.html
+  ps_tl_book:
+    title: "PeopleSoft HCM 9.2: Time and Labor (PDF; time reporters, schedules, Time Administration, exceptions, payable time and payroll)"
+    release: unrecorded
+    url: https://docs.oracle.com/cd/F17867_02/psft/pdf/hcm92htlr-b062019.pdf
+  replacement:
+    title: UKG-WFM, UKG Pro Workforce Management (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/ukg-wfm.yaml
+  replacement_xap:
+    title: XAP-UKG, UKG and Oracle HCM and payroll integrations (the replacement hand-offs)
+    release: not-applicable
+    url: data/collected/catalog/xap-ukg.yaml
+
+areas:
+- id: PS-TL-SCH
+  name: Time reporters and schedules
+  chapter: 1
+  processes:
+  - id: PS-TL-SCH-01
+    name: "Enroll a time reporter and assign a work schedule"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Workgroups, taskgroups and schedules are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [XAP-UKG-WRK-01, UKG-WFM-SCH-01, UKG-WFM-SCH-03]
+    notes: >-
+      An employee who reports time is enrolled as a time reporter (elapsed or punch) in a workgroup, which carries the
+      rules applied by Time Administration, and a taskgroup, and is given a work schedule. In the replacement Oracle HCM
+      sends the worker to UKG, where the worker is placed in the business structure, schedule group and pay rule
+      (XAP-UKG-WRK-01) and given a schedule pattern (UKG-WFM-SCH-01, -03, titles only). Who maintains time reporter data
+      today is not recorded. Unreviewed.
+    steps:
+      - {id: S01, name: "An employee who must report time is hired or changes job", type: startEvent, lane: HR_SPEC, ref: ps_tl_book,
+         maps_to: [XAP-UKG-WRK-01/S01], next: [S02]}
+      - {id: S02, name: "Enroll the employee as a time reporter: elapsed or punch, workgroup and taskgroup", type: userTask, lane: HR_SPEC, ref: ps_tl_book,
+         maps_to: [XAP-UKG-WRK-01/S02, XAP-UKG-WRK-01/S07], notes: "In the replacement the worker comes from Oracle HCM and the pay rule is set in UKG.", next: [S03]}
+      - {id: S03, name: "Assign a work schedule to the employee", type: userTask, lane: HR_SPEC, ref: ps_tl_book,
+         maps_to: [XAP-UKG-WRK-01/S07], notes: "UKG-WFM-SCH-01 Assign a schedule pattern has no steps yet.", next: [S04]}
+      - {id: S04, name: "Does the schedule change for a period?", type: exclusiveGateway, lane: LINE_MGR, ref: ps_tl_book,
+         maps_to: [], notes: "UKG-WFM-SCH-03 Edit schedule patterns has no steps yet.", next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: "Override the employee's schedule for the days affected", type: userTask, lane: LINE_MGR, ref: ps_tl_book,
+         maps_to: [], notes: "UKG-WFM-SCH-03 Edit schedule patterns has no steps yet. Who changes schedules today is not recorded.", next: [E01]}
+      - {id: E01, name: "Schedule in place for time reporting and Time Administration", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [XAP-UKG-WRK-01/E01]}
+
+- id: PS-TL-RPT
+  name: Reporting and approving time
+  chapter: 2
+  processes:
+  - id: PS-TL-RPT-01
+    name: "Report time on the timesheet or Web Clock"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Time reporting templates, pre-population and punch use are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [UKG-WFM-TKP-02, UKG-WFM-TKP-12]
+    notes: >-
+      Elapsed time reporters enter quantities by time reporting code on Weekly Time or Enter Time; punch time reporters
+      punch on Report Time (Web Clock). A manager can report or adjust time for the team. In the replacement time is
+      recorded in UKG timecards (UKG-WFM-TKP-02, -12), which have no steps yet, so no step here is mapped. Unreviewed.
+    steps:
+      - {id: S01, name: "Work is done in the time period", type: startEvent, lane: EMPLOYEE, ref: ps_tl_emp,
+         maps_to: [], notes: "UKG-WFM-TKP-02 Employee Timecards page has no steps yet.", next: [S02]}
+      - {id: S02, name: "Elapsed or punch time reporter?", type: exclusiveGateway, lane: EMPLOYEE, ref: ps_tl_emp,
+         maps_to: [], notes: "UKG timekeeping has no steps yet.", next: [{to: S03, label: "Punch"}, {to: S04, label: "Elapsed"}]}
+      - {id: S03, name: "Punch In, Out, Meal, Break or Transfer on Report Time (Web Clock)", type: userTask, lane: EMPLOYEE, ref: ps_tl_emp,
+         maps_to: [], notes: "UKG punching is not cataloged with steps. A punch declined location sharing is recorded and flagged as an exception where geofencing is used.", next: [S06]}
+      - {id: S04, name: "Open Weekly Time and pre-populate the period: Apply Schedule, Copy from previous week or Manual Entry", type: userTask, lane: EMPLOYEE, ref: ps_tl_emp,
+         maps_to: [], notes: "UKG-WFM-TKP-02 has no steps yet.", next: [S05]}
+      - {id: S05, name: "Enter quantities by time reporting code, then save for later or submit the period", type: userTask, lane: EMPLOYEE, ref: ps_tl_emp,
+         maps_to: [], notes: "UKG-WFM-TKP-02 has no steps yet.", next: [S06]}
+      - {id: S06, name: "Does the manager need to report or correct the time?", type: exclusiveGateway, lane: LINE_MGR, ref: ps_tl_mgr,
+         maps_to: [], notes: "UKG-WFM-TKP-12 Correct a missed punch has no steps yet.", next: [{to: S07, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S07, name: "Report or adjust the team member's time from Manager Self Service", type: userTask, lane: LINE_MGR, ref: ps_tl_mgr,
+         maps_to: [], notes: "UKG-WFM-TKP-12 has no steps yet.", next: [E01]}
+      - {id: E01, name: "Time reported, ready for approval and Time Administration", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_tl_emp,
+         maps_to: [], notes: "UKG-WFM-TKP-02 has no steps yet."}
+
+  - id: PS-TL-RPT-02
+    name: "Approve reported time"
+    node_type: process
+    primary_role: LINE_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Whether reported time, payable time or both need approval is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [XAP-UKG-PAY-01, UKG-WFM-TKP-10]
+    notes: >-
+      Approval can be set for reported time, payable time, or both. Managers act on reported time from the Approvals
+      tile (approve, deny or push back), and workflow notifications tell the employee. In the replacement the manager
+      or timekeeper approves the UKG timecard (XAP-UKG-PAY-01 S02; UKG-WFM-TKP-10, titles only). Unreviewed.
+    steps:
+      - {id: S01, name: "Reported time is submitted and needs approval", type: startEvent, lane: LINE_MGR, ref: ps_tl_apr,
+         maps_to: [XAP-UKG-PAY-01/S01], notes: "UKG approval is at pay period end (XAP-UKG-PAY-01 S01).", next: [S02]}
+      - {id: S02, name: "Review the reported time on Pending Approvals: quantity for approval, submitted, denied and scheduled", type: userTask, lane: LINE_MGR, ref: ps_tl_apv,
+         maps_to: [XAP-UKG-PAY-01/S02], next: [S03]}
+      - {id: S03, name: "Approve, deny or push back?", type: exclusiveGateway, lane: LINE_MGR, ref: ps_tl_apv,
+         maps_to: [XAP-UKG-PAY-01/S02], next: [{to: S05, label: "Approve"}, {to: S04, label: "Deny or push back"}]}
+      - {id: S04, name: "PeopleSoft notifies the employee that the time was denied or pushed back", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_tl_apr,
+         maps_to: [], notes: "UKG-WFM-TKP-11 Remove timecard approval has no steps yet; denial of a timecard is not modelled in XAP-UKG.", next: [E02]}
+      - {id: S05, name: "PeopleSoft records the approval and notifies the employee", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_tl_apr,
+         maps_to: [XAP-UKG-PAY-01/S03], next: [E01]}
+      - {id: E01, name: "Reported time approved", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_tl_apv,
+         maps_to: [], notes: "UKG-WFM-TKP-10 Approve an individual timecard has no steps yet."}
+      - {id: E02, name: "Time returned to the employee", type: endEvent, lane: EMPLOYEE, ref: ps_tl_apv,
+         maps_to: [], notes: "No equivalent end event in XAP-UKG."}
+
+- id: PS-TL-ADM
+  name: Time Administration and payable time
+  chapter: 3
+  processes:
+  - id: PS-TL-ADM-01
+    name: "Run Time Administration, resolve exceptions and approve payable time"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Rules, exception severities, the run schedule and who runs Time Administration are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [XAP-UKG-PAY-01, UKG-WFM-TKP-22, UKG-WFM-TKP-23]
+    notes: >-
+      Time Administration applies the workgroup's rules to reported time and schedules and creates payable time, the end
+      product of Time and Labor, raising exceptions where time breaks a rule. Payable time starts as Estimated, or Needs
+      Approval when the workgroup or time reporting code requires approval. In the replacement UKG applies its pay rules
+      and calculates hours by pay code (XAP-UKG-PAY-01 S05); UKG exception handling (UKG-WFM-TKP-22, -23) has no steps
+      yet. Unreviewed.
+    steps:
+      - {id: S01, name: "Reported time is ready to be processed", type: startEvent, lane: PAYROLL_MGR, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S01], next: [S02]}
+      - {id: S02, name: "Time Administration applies the workgroup's rules to reported time and schedules and creates payable time", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S05], next: [S03]}
+      - {id: S03, name: "Exceptions raised?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ps_tl_emp,
+         maps_to: [], notes: "UKG-WFM-TKP-23 Respond to single punch exceptions has no steps yet.", next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Review the exceptions, correct the reported time or allow the exception, and process again", type: userTask, lane: LINE_MGR, ref: ps_tl_emp,
+         maps_to: [XAP-UKG-PAY-01/S02], notes: "Employees and managers see exceptions on View Exceptions. Who resolves exceptions today is not recorded.", next: [S02]}
+      - {id: S05, name: "Does the payable time need approval?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [], notes: "UKG approves the timecard, not a separate payable time (XAP-UKG-PAY-01 S02).", next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S06, name: "Approve or deny the payable time on Pending Approvals, Payable Time", type: userTask, lane: LINE_MGR, ref: ps_tl_apv,
+         maps_to: [XAP-UKG-PAY-01/S02], next: [E01]}
+      - {id: E01, name: "Payable time ready for payroll", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S05]}
+
+  - id: PS-TL-ADM-02
+    name: "Send payable time to payroll"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Which PeopleSoft payroll takes payable time is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [XAP-UKG-PAY-01]
+    notes: >-
+      The payroll system (Global Payroll or Payroll for North America) selects the payable time and sets it to Sent to
+      Payroll, which freezes it; time that payroll refuses becomes Rejected by Payroll. After the pay run payroll sends
+      the labor costs back to Time and Labor, which distributes them across the payable time. In the replacement UKG
+      hours are converted to Oracle payroll element entries and loaded with HCM Data Loader, and costing stays in Oracle
+      payroll (XAP-UKG-PAY-01). The payroll load step name is not confirmed from the pages read. Unreviewed.
+    steps:
+      - {id: S01, name: "Payable time for the pay period is ready for payroll", type: startEvent, lane: PAYROLL_MGR, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S01], next: [S02]}
+      - {id: S02, name: "The payroll system selects the payable time and sets it to Sent to Payroll, frozen", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S06, XAP-UKG-PAY-01/S07], next: [S03]}
+      - {id: S03, name: "Rejected by payroll?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S08], next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Correct the cause of the rejected payable time and send it again", type: userTask, lane: PAYROLL_MGR, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S09], notes: "Rejected time is set to Rejected by Payroll with reason Payroll Not Processed unless the ignore option is set.", next: [S02]}
+      - {id: S05, name: "Run the payroll that pays the time", type: userTask, lane: PAYROLL_MGR, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S10], next: [S06]}
+      - {id: S06, name: "Payroll sends the labor costs back to Time and Labor, which distributes them across the payable time", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/S11], notes: "In the replacement costing is done in Oracle payroll; UKG does not receive costs back.", next: [E01]}
+      - {id: E01, name: "Time paid and costed", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_tl_book,
+         maps_to: [XAP-UKG-PAY-01/E01]}

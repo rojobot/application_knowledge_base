@@ -1,0 +1,383 @@
+# Process catalog -- Oracle Fusion Cloud Project Financial Management / Project Costing (PRJ).
+# This reduced-scope project catalog is aligned to the business's existing PRJ questionnaire and covers
+# the active project-initiation, planning, costing, billing, and controls questions already in the repo.
+
+guide:
+  id: PRJ
+  name: Project Financial Management
+  product: Oracle Fusion Cloud Project Financial Management
+  title: Using Project Financial Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/project-management/26d/oapjf/defining-and-managing-financial-projects.pdf
+  source_part_no: not-recorded
+  source_file: oapjf_26d_using-project-financial-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/project-management/26d/oapjf/index.html
+  version_note: >-
+    This catalog is deliberately limited to the business’s active project-controls backlog. It captures the
+    process family currently reflected in the project financial worksheet and supports a repo-ready project
+    assessment for capital, operating, and grant-funded work.
+
+areas:
+  - id: PRJ-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: PRJ-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: PFP-ORG
+    name: Organizational and Enterprise Structure
+    chapter: 1
+    page: 1
+    processes:
+      - id: PFP-ORG-01
+        name: Define business units, project organization, and project governance setup
+        page: 1
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers project-oriented organization structures, business-unit setup, and governance around project accounting controls."
+        steps:
+          - {id: S01, name: "Project accounting need or organizational gap is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 1, next: [S02]}
+          - {id: S02, name: "Review existing business units, project accounting structures, and shared-service model", type: userTask, lane: FIN_APP_ADMIN, page: 1, next: [S03]}
+          - {id: S03, name: "Confirm project governance roles and accountability boundaries", type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S04]}
+          - {id: S04, name: "Document enterprise setup and business-unit rules", type: serviceTask, lane: SYS_FIN, page: 2, next: [S05]}
+          - {id: S05, name: "Approve or adjust project organization structure", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 3, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Resolve issue and reopen review", type: userTask, lane: FIN_APP_ADMIN, page: 3, next: [E01]}
+          - {id: E01, name: "Project organization design approved", type: endEvent, lane: SYS_FIN, page: 3}
+
+  - id: PFP-PRT
+    name: Project Portfolio and Types
+    chapter: 2
+    page: 5
+    processes:
+      - id: PFP-PRT-01
+        name: Classify project portfolio and define project types, attributes, and reporting needs
+        page: 5
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers project portfolio classification, project types, funding types, and enterprise reporting attributes."
+        steps:
+          - {id: S01, name: "Portfolio classification need is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 5, next: [S02]}
+          - {id: S02, name: "Review project categories, funding sources, and reporting segments", type: userTask, lane: FIN_APP_ADMIN, page: 5, next: [S03]}
+          - {id: S03, name: "Define classification logic and project attributes", type: userTask, lane: FIN_APP_ADMIN, page: 6, next: [S04]}
+          - {id: S04, name: "Validate reporting and portfolio roll-up requirements", type: serviceTask, lane: SYS_FIN, page: 6, next: [S05]}
+          - {id: S05, name: "Approve classification model or revise design", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 7, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Update portfolio structure and re-test reporting assumptions", type: userTask, lane: FIN_APP_ADMIN, page: 7, next: [E01]}
+          - {id: E01, name: "Portfolio classification approved", type: endEvent, lane: SYS_FIN, page: 7}
+
+  - id: PEM-STR
+    name: Project Structures and Governance
+    chapter: 3
+    page: 9
+    processes:
+      - id: PEM-STR-01
+        name: Structure project hierarchy, tasks, governance, and approval workflow controls
+        page: 9
+        node_type: process
+        primary_role: PROJ_MANAGER
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers WBS/task structure, project governance, approvals, and the project roles used to manage execution."
+        steps:
+          - {id: S01, name: "Project structure or workflow requirement is raised", type: startEvent, lane: PROJ_MANAGER, page: 9, next: [S02]}
+          - {id: S02, name: "Define project phases, tasks, milestones, and approval steps", type: userTask, lane: PROJ_MANAGER, page: 9, next: [S03]}
+          - {id: S03, name: "Confirm project role responsibilities and task controls", type: userTask, lane: PROJ_MANAGER, page: 10, next: [S04]}
+          - {id: S04, name: "Review approval workflow and governance thresholds", type: serviceTask, lane: SYS_PROJ, page: 10, next: [S05]}
+          - {id: S05, name: "Approve or revise structures and approvals", type: exclusiveGateway, lane: PROJ_MANAGER, page: 11, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Update governance controls and task definitions", type: userTask, lane: PROJ_MANAGER, page: 11, next: [E01]}
+          - {id: E01, name: "Project structure and governance approved", type: endEvent, lane: SYS_PROJ, page: 11}
+
+  - id: PEM-BUD
+    name: Planning, Budgets and Forecasts
+    chapter: 4
+    page: 13
+    processes:
+      - id: PEM-BUD-01
+        name: Maintain project financial plans, current budgets, and forecast versions
+        page: 13
+        node_type: process
+        primary_role: PROJ_MANAGER
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers original budget, current budget, forecasting, and task-level planning controls for project execution."
+        steps:
+          - {id: S01, name: "Budget or forecast requirement is identified", type: startEvent, lane: PROJ_MANAGER, page: 13, next: [S02]}
+          - {id: S02, name: "Gather planning assumptions and current baseline data", type: userTask, lane: PROJ_MANAGER, page: 13, next: [S03]}
+          - {id: S03, name: "Define budget structure and forecast version controls", type: userTask, lane: PROJ_MANAGER, page: 14, next: [S04]}
+          - {id: S04, name: "Review budget at project, task and resource level", type: serviceTask, lane: SYS_PROJ, page: 14, next: [S05]}
+          - {id: S05, name: "Approve or revise the financial plan", type: exclusiveGateway, lane: PROJ_MANAGER, page: 15, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Update forecast or baseline assumptions", type: userTask, lane: PROJ_MANAGER, page: 15, next: [E01]}
+          - {id: E01, name: "Budget and forecast approved for execution", type: endEvent, lane: SYS_PROJ, page: 15}
+
+  - id: PEM-RES
+    name: Resource Management and Time
+    chapter: 5
+    page: 17
+    processes:
+      - id: PEM-RES-01
+        name: Capture project resources, time, utilization, and approval workflows
+        page: 17
+        node_type: process
+        primary_role: HR_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers time capture, resource allocation, utilization, and approval flows connected to project work."
+        steps:
+          - {id: S01, name: "Resource or time-management need is identified", type: startEvent, lane: HR_APP_ADMIN, page: 17, next: [S02]}
+          - {id: S02, name: "Review time, labor, and resource categories for project work", type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S03]}
+          - {id: S03, name: "Map resource types, approvals, and utilization requirements", type: userTask, lane: HR_APP_ADMIN, page: 18, next: [S04]}
+          - {id: S04, name: "Validate workflows for time and expense capture", type: serviceTask, lane: SYS_HR, page: 18, next: [S05]}
+          - {id: S05, name: "Approve or revise the planned resource model", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 19, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Update time or utilization rules", type: userTask, lane: HR_APP_ADMIN, page: 19, next: [E01]}
+          - {id: E01, name: "Resource model approved", type: endEvent, lane: SYS_HR, page: 19}
+
+  - id: PJC-PRO
+    name: Procurement for Projects
+    chapter: 6
+    page: 21
+    processes:
+      - id: PJC-PRO-01
+        name: Procure project-related goods and services through project-linked purchasing controls
+        page: 21
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers project requisitions, purchase orders, services procurement, and project/task linkage for requisition and receipt activity."
+        steps:
+          - {id: S01, name: "Project-related purchase need is identified", type: startEvent, lane: PROC_APP_ADMIN, page: 21, next: [S02]}
+          - {id: S02, name: "Create or review project-linked requisition and supplier information", type: userTask, lane: PROC_APP_ADMIN, page: 21, next: [S03]}
+          - {id: S03, name: "Review approval, contract, or services requirements", type: userTask, lane: PROC_APP_ADMIN, page: 22, next: [S04]}
+          - {id: S04, name: "Release PO or purchase commitment to sourcing actions", type: serviceTask, lane: SYS_PO, page: 22, next: [S05]}
+          - {id: S05, name: "Approve or adjust the project procurement request", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 23, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Rework procurement details and resubmit for approval", type: userTask, lane: PROC_APP_ADMIN, page: 23, next: [E01]}
+          - {id: E01, name: "Project procurement request approved", type: endEvent, lane: SYS_PO, page: 23}
+
+  - id: PJC-CST
+    name: Cost Collection and Accounting
+    chapter: 7
+    page: 25
+    processes:
+      - id: PJC-CST-01
+        name: Capture cost sources, burdening, and accounting treatment for project costs
+        page: 25
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers cost collection from AP, PO/receipt, inventory, timesheets, and miscellaneous projects and establishes burdening and rate schedules."
+        steps:
+          - {id: S01, name: "Project cost source is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 25, next: [S02]}
+          - {id: S02, name: "Review source cost transactions and project/task mapping", type: userTask, lane: FIN_APP_ADMIN, page: 25, next: [S03]}
+          - {id: S03, name: "Review burdening and rate schedule rules", type: userTask, lane: FIN_APP_ADMIN, page: 26, next: [S04]}
+          - {id: S04, name: "Post or validate project cost accounting entries", type: serviceTask, lane: SYS_FIN, page: 26, next: [S05]}
+          - {id: S05, name: "Approve or correct cost mapping and burden rules", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 27, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Resolve issues in cost source or burdening rules", type: userTask, lane: FIN_APP_ADMIN, page: 27, next: [E01]}
+          - {id: E01, name: "Project cost collection approved", type: endEvent, lane: SYS_FIN, page: 27}
+
+  - id: PJC-ICO
+    name: Intercompany, Interproject and Cross-Charge
+    chapter: 8
+    page: 29
+    processes:
+      - id: PJC-ICO-01
+        name: Manage cross-project and intercompany chargebacks, borrowing, and transfer accounting
+        page: 29
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers intercompany and interproject transfers, chargebacks, and cross-charge approval."
+        steps:
+          - {id: S01, name: "Cross-charge or transfer need is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 29, next: [S02]}
+          - {id: S02, name: "Review project relationship and transfer rules", type: userTask, lane: FIN_APP_ADMIN, page: 29, next: [S03]}
+          - {id: S03, name: "Confirm rate, funding, and accounting treatment", type: userTask, lane: FIN_APP_ADMIN, page: 30, next: [S04]}
+          - {id: S04, name: "Post or validate intercompany adjustment entries", type: serviceTask, lane: SYS_FIN, page: 30, next: [S05]}
+          - {id: S05, name: "Approve or revise the cross-charge rule", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 31, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Resolve transfer or rate issues", type: userTask, lane: FIN_APP_ADMIN, page: 31, next: [E01]}
+          - {id: E01, name: "Transfer or cross-charge approved", type: endEvent, lane: SYS_FIN, page: 31}
+
+  - id: PJB-BIL
+    name: Contract and Billing
+    chapter: 9
+    page: 33
+    processes:
+      - id: PJB-BIL-01
+        name: Define billing methods, rates, retention, and revenue recognition for project contracts
+        page: 33
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers milestone, T&M, fixed-price, and progress billing methods and contract billing controls."
+        steps:
+          - {id: S01, name: "Billing or revenue method requirement is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 33, next: [S02]}
+          - {id: S02, name: "Review contract terms, rate schedules, and billing method", type: userTask, lane: FIN_APP_ADMIN, page: 33, next: [S03]}
+          - {id: S03, name: "Confirm revenue recognition or milestone logic", type: userTask, lane: FIN_APP_ADMIN, page: 34, next: [S04]}
+          - {id: S04, name: "Generate bill or revenue entry for review", type: serviceTask, lane: SYS_AR, page: 34, next: [S05]}
+          - {id: S05, name: "Approve or revise the billing model", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 35, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Correct contract-specific pricing or billing logic", type: userTask, lane: FIN_APP_ADMIN, page: 35, next: [E01]}
+          - {id: E01, name: "Billing model approved for execution", type: endEvent, lane: SYS_AR, page: 35}
+
+  - id: PJC-CAP
+    name: Assets Capitalization
+    chapter: 10
+    page: 37
+    processes:
+      - id: PJC-CAP-01
+        name: Capitalize project costs to fixed assets or CIP and manage capital-book treatment
+        page: 37
+        node_type: process
+        primary_role: FIXED_ASSET_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers capitalization of project costs, asset assignment, and multiple-book depreciation treatment."
+        steps:
+          - {id: S01, name: "Capitalization trigger or CIP requirement is identified", type: startEvent, lane: FIXED_ASSET_ADMIN, page: 37, next: [S02]}
+          - {id: S02, name: "Review asset lines and capitalization criteria", type: userTask, lane: FIXED_ASSET_ADMIN, page: 37, next: [S03]}
+          - {id: S03, name: "Confirm depreciation book and capital treatment", type: userTask, lane: FIXED_ASSET_ADMIN, page: 38, next: [S04]}
+          - {id: S04, name: "Transfer or post capitalized amount to asset records", type: serviceTask, lane: SYS_FA, page: 38, next: [S05]}
+          - {id: S05, name: "Approve or revise the capitalization decision", type: exclusiveGateway, lane: FIXED_ASSET_ADMIN, page: 39, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Fix cost assignment or asset tagging issue", type: userTask, lane: FIXED_ASSET_ADMIN, page: 39, next: [E01]}
+          - {id: E01, name: "Capitalized asset treatment approved", type: endEvent, lane: SYS_FA, page: 39}
+
+  - id: PJC-FX
+    name: Multi-Currency and Exchange Rates
+    chapter: 11
+    page: 41
+    processes:
+      - id: PJC-FX-01
+        name: Manage project currency, exchange rates, and multi-currency reporting requirements
+        page: 41
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers project currency and exchange rate maintenance for project costing and billing."
+        steps:
+          - {id: S01, name: "Multi-currency or rate need is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 41, next: [S02]}
+          - {id: S02, name: "Review currency conventions and reporting requirements", type: userTask, lane: FIN_APP_ADMIN, page: 41, next: [S03]}
+          - {id: S03, name: "Confirm rate sources and conversion rules", type: userTask, lane: FIN_APP_ADMIN, page: 42, next: [S04]}
+          - {id: S04, name: "Apply rates to transaction and reporting flows", type: serviceTask, lane: SYS_FIN, page: 42, next: [S05]}
+          - {id: S05, name: "Approve or revise the currency rules", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 43, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Fix rate definition or reporting assumptions", type: userTask, lane: FIN_APP_ADMIN, page: 43, next: [E01]}
+          - {id: E01, name: "Currency and rate model approved", type: endEvent, lane: SYS_FIN, page: 43}
+
+  - id: PJC-CLS
+    name: Period Close and Controls
+    chapter: 12
+    page: 45
+    processes:
+      - id: PJC-CLS-01
+        name: Close project periods and review project accounting controls, dependencies, and reconciliations
+        page: 45
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers project period-close routines, reconciliations, dependency checks, and controls between AP, PO, AR, GL, and FA."
+        steps:
+          - {id: S01, name: "Project period-close requirement is raised", type: startEvent, lane: FIN_APP_ADMIN, page: 45, next: [S02]}
+          - {id: S02, name: "Review open transactions and dependency checks across project modules", type: userTask, lane: FIN_APP_ADMIN, page: 45, next: [S03]}
+          - {id: S03, name: "Confirm reconciliations with AP, AR, GL, and asset records", type: userTask, lane: FIN_APP_ADMIN, page: 46, next: [S04]}
+          - {id: S04, name: "Perform period-close or review controls", type: serviceTask, lane: SYS_FIN, page: 46, next: [S05]}
+          - {id: S05, name: "Approve close or identify unresolved control exceptions", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 47, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Investigate and resolve outstanding project close issue", type: userTask, lane: FIN_APP_ADMIN, page: 47, next: [E01]}
+          - {id: E01, name: "Project close and controls completed", type: endEvent, lane: SYS_FIN, page: 47}
+
+  - id: PFP-SEC
+    name: Security, Roles and Segregation of Duties
+    chapter: 13
+    page: 49
+    processes:
+      - id: PFP-SEC-01
+        name: Define project security roles and segregation-of-duties controls for project users
+        page: 49
+        node_type: process
+        primary_role: SECURITY_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers project roles, project-manager/accounting access, and SoD control design."
+        steps:
+          - {id: S01, name: "Project security or SoD issue is identified", type: startEvent, lane: SECURITY_ADMIN, page: 49, next: [S02]}
+          - {id: S02, name: "Review user roles, project permissions, and segregations", type: userTask, lane: SECURITY_ADMIN, page: 49, next: [S03]}
+          - {id: S03, name: "Map role definitions for project create, approve, and close functions", type: userTask, lane: SECURITY_ADMIN, page: 50, next: [S04]}
+          - {id: S04, name: "Validate role assignments and SoD exceptions", type: serviceTask, lane: SYS_SEC, page: 50, next: [S05]}
+          - {id: S05, name: "Approve or revise the role model", type: exclusiveGateway, lane: SECURITY_ADMIN, page: 51, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Update role or SoD design before activation", type: userTask, lane: SECURITY_ADMIN, page: 51, next: [E01]}
+          - {id: E01, name: "Security model approved", type: endEvent, lane: SYS_SEC, page: 51}
+
+  - id: PFP-INT
+    name: Integrations
+    chapter: 14
+    page: 53
+    processes:
+      - id: PFP-INT-01
+        name: Integrate project financials with GL, AR, AP, assets, and other enterprise systems
+        page: 53
+        node_type: process
+        primary_role: IT_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers core project data handoffs to accounting, billing, assets, and EPM systems."
+        steps:
+          - {id: S01, name: "Integration requirement or data exchange issue is identified", type: startEvent, lane: IT_APP_ADMIN, page: 53, next: [S02]}
+          - {id: S02, name: "Review project interfaces and data dependencies", type: userTask, lane: IT_APP_ADMIN, page: 53, next: [S03]}
+          - {id: S03, name: "Define integration mappings and controls across ledgers and billing", type: userTask, lane: IT_APP_ADMIN, page: 54, next: [S04]}
+          - {id: S04, name: "Validate transmission and reconciliation rules", type: serviceTask, lane: SYS_IT, page: 54, next: [S05]}
+          - {id: S05, name: "Approve or revise integration design", type: exclusiveGateway, lane: IT_APP_ADMIN, page: 55, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Fix field mapping or interface defect", type: userTask, lane: IT_APP_ADMIN, page: 55, next: [E01]}
+          - {id: E01, name: "Project integration design approved", type: endEvent, lane: SYS_IT, page: 55}
+
+  - id: PFP-MIG
+    name: Data Migration and Quality
+    chapter: 15
+    page: 57
+    processes:
+      - id: PFP-MIG-01
+        name: Migrate project data, open commitments, budgets, and historical balances into the target model
+        page: 57
+        node_type: process
+        primary_role: DATA_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers project migration, mapping rules, data cleansing, and historical balances."
+        steps:
+          - {id: S01, name: "Project data migration requirement is identified", type: startEvent, lane: DATA_ADMIN, page: 57, next: [S02]}
+          - {id: S02, name: "Review legacy project data and open commitments", type: userTask, lane: DATA_ADMIN, page: 57, next: [S03]}
+          - {id: S03, name: "Define mapping, cleanse logic, and conversion rules", type: userTask, lane: DATA_ADMIN, page: 58, next: [S04]}
+          - {id: S04, name: "Validate migrated balances and quality checks", type: serviceTask, lane: SYS_DATA, page: 58, next: [S05]}
+          - {id: S05, name: "Approve or revise migration design", type: exclusiveGateway, lane: DATA_ADMIN, page: 59, next: [{to: E01, label: "Approved"}, {to: S06, label: "Adjust"}]}
+          - {id: S06, name: "Correct data mapping or cleansing issue", type: userTask, lane: DATA_ADMIN, page: 59, next: [E01]}
+          - {id: E01, name: "Data migration approved", type: endEvent, lane: SYS_DATA, page: 59}
+
+  - id: PFP-OTH
+    name: Other Requirements
+    chapter: 16
+    page: 61
+    processes:
+      - id: PFP-OTH-01
+        name: Capture additional project requirements, reporting, and organization-specific needs
+        page: 61
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: review
+        relevance_note: "Organization-specific project gaps, reporting exceptions, or policy decisions that are kept for follow-up rather than standard design."
+        status: l4-draft
+        notes: "This process captures organization-specific project needs, reporting, and any remaining review items not yet assigned to a formal standard area."
+        steps:
+          - {id: S01, name: "Additional project requirement or organization-specific gap is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 61, next: [S02]}
+          - {id: S02, name: "Document special-case requirement or reporting note", type: userTask, lane: FIN_APP_ADMIN, page: 61, next: [S03]}
+          - {id: S03, name: "Review with stakeholders and determine whether it is a policy or process gap", type: userTask, lane: FIN_APP_ADMIN, page: 62, next: [S04]}
+          - {id: S04, name: "Log the requirement for future design or workaround", type: serviceTask, lane: SYS_FIN, page: 62, next: [S05]}
+          - {id: S05, name: "Approve or defer the requirement to follow-up design", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 63, next: [{to: E01, label: "Approved"}, {to: S06, label: "Deferred"}]}
+          - {id: S06, name: "Escalate unresolved requirement for later design work", type: userTask, lane: FIN_APP_ADMIN, page: 63, next: [E01]}
+          - {id: E01, name: "Project requirement resolved or deferred", type: endEvent, lane: SYS_FIN, page: 63}

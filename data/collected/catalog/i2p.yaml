@@ -1,0 +1,1522 @@
+# Process catalog -- Payables Invoice to Pay (I2P). Same schema as catalog/c2c.yaml; see README.
+# L3 below chapter-section level is a PROCESS split of Oracle's coarse table of contents
+# ("Receive and Process Invoices" alone runs ~136 pages). Pages marked "provisional" point to the
+# section start and get confirmed when the wave that reads that content runs.
+# Chapter 4 (Cash Management and Banking) is identical in structure to C2C chapter 8, so it is modeled
+# once, in the C2C catalog, and referenced here (shared_with).
+
+guide:
+  id: I2P
+  name: Invoice to Pay
+  product: Oracle Fusion Cloud Financials
+  title: Using Payables Invoice to Pay
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/using-payables-invoice-to-pay.pdf?download=1
+  source_part_no: not-recorded
+  source_file: fappp_26d_using-payables-invoice-to-pay.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/index.html
+  version_note: >-
+    The latest retrievable full source PDF available from Oracle is the 26D I2P guide.
+    The direct 27A PDF URL currently resolves to the docs landing page rather than a full guide PDF,
+    so the 26D PDF was used as the current validated baseline. Page counts and chapter structure were
+    rechecked against the 26D PDF before using the existing citations.
+
+refs:
+  inv_validate: {title: "How Invoices Are Validated", release: 25D, url: "https://docs.oracle.com/en/cloud/saas/financials/25d/fappp/how-invoices-are-validated.html"}
+  hold_types: {title: "Types of Holds", release: 26D, url: "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/types-of-holds.html"}
+  udh_release: {title: "How User-Defined Holds Are Released", release: 26D, url: "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/how-user-defined-holds-are-released.html"}
+  hold_def: {title: "Invoice Holds and Releases", release: 26D, url: "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/invoice-holds-and-releases.html"}
+  matching_hold_rpt: {title: "Payables Matching Hold Detail Report", release: 26A, url: "https://docs.oracle.com/en/cloud/saas/financials/26a/fappp/payables-matching-hold-detail-report.html"}
+  inv_appr_actions: {title: "Considerations for Approval Actions", release: 26D, url: "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/considerations-for-approval-actions.html"}
+  inv_appr_spreadsheet: {title: "How You Create Invoice Approval Rules Using a Spreadsheet", release: 26D, url: "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/how-you-create-invoice-approval-rules-using-a-spreadsheet.html"}
+  inv_appr_example: {title: "Simplified Rule Configuration Example for Invoice Approval", release: 26D, url: "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/simplified-rule-configuration-example-for-invoice-approval.html"}
+  ppr_process: {title: "How Payment Process Requests Are Processed", release: 26B, url: "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-payment-process-requests-are-processed.html"}
+  check_payments: {title: "Set Up and Make Check Payments", release: 26B, url: "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/set-up-and-make-check-payments.html"}
+  elec_payments: {title: "Set Up and Make Electronic Payments (Implementing Payables)", release: 26C, url: "https://docs.oracle.com/en/cloud/saas/financials/26c/faipp/set-up-and-make-electronic-payments.html"}
+  pay_actions_legacy: {title: "Using Payables Invoice to Pay - payment approval and payment actions (stop, void; see PDF pp. 75, 231-233, 249-252)", release: 26D, guide: "Using Payables Invoice to Pay", file: fappp_26d_using-payables-invoice-to-pay.pdf, url: "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/using-payables-invoice-to-pay.pdf?download=1"}
+  nv_apprv: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Approve Supplier Invoice (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  nv_acct_inv: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Create Accounting for Supplier Invoice (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  nv_hold: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Manage Manual Hold on Supplier Invoice (login required)", release: "May update, 2026", url: "https://navigator.oracle.com"}
+  nv_correct: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review and Correct Supplier Invoice (login required)", release: "2024, v3", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_16: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Cancel Supplier Invoice (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_bal_07: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Close Accounts Payable Period (login required)", release: "May update, 2026", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_17: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Create PO Matched Supplier Invoice (login required)", release: "26B June update, 2026", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_18: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Create PO Matched Supplier Invoice for Asset (login required)", release: "Revised, 2025", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_19: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Create PO Matched Supplier Invoice for Service with Project Detail (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_20: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Import Scanned Supplier Invoice (IDR) (login required)", release: "Revised, 2025", url: "https://navigator.oracle.com"}
+  sg_i2p_pay_06: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Initiate Quick Payment (login required)", release: "March Update, 2026", url: "https://navigator.oracle.com"}
+  sg_i2p_bal_08: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Open Accounts Payable Period (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_pay_07: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Record Manual Payment (login required)", release: "Revised, 2025", url: "https://navigator.oracle.com"}
+  sg_i2p_pay_08: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Record Supplier Refund (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_21: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review Supplier Invoice with Amount Tolerance Violation against Purchase Order (2-Way Matching) and Verify Hold Resolution Workflow (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_22: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review Supplier Invoice with Quantity Tolerance Violation (3-Way Matching) and Verify Hold Resolution Workflow (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_23: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review Supplier Invoice with Tolerance Violation due to Quality Inspection (4-Way Matching) (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_24: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review and Process Customer Refund Invoice (login required)", release: "Revised, 2025", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_25: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review and Process Debit Memo from Return to Settlement (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_26: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review and Process Employee Expense Invoice (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_27: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Review and Process Employee Expense with Project Detail (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_bal_09: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Run Accounts Payable Aging Reports (login required)", release: "v3, 2024", url: "https://navigator.oracle.com"}
+  sg_i2p_bal_10: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Run Accounts Payable Accounting and Reconciliation Reports (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_bal_11: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Run Accounts Payable Period Close Reports (login required)", release: "May update, 2026", url: "https://navigator.oracle.com"}
+  sg_i2p_pay_09: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Submit Electronic Payment Request for Customer Refund (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_i2p_pay_10: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Submit Electronic Payment Request for Employee Expense (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_pay_11: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Submit Request for Check Payment (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_pay_12: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Submit Request for Supplier Invoice Electronic Payment (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_i2p_inv_28: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: Track Scanned Supplier Invoice (IDR) Status (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_i2p_bal_12: {title: "Oracle Navigator step guide, Supplier Invoice to Payment: View Accounts Payable to General Ledger Reconciliation Dashboard (login required)", release: "2026", url: "https://navigator.oracle.com"}
+
+areas:
+  - id: I2P-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: I2P-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: I2P-INV
+    name: Invoices
+    chapter: 1
+    page: 1
+    processes:
+      - id: I2P-INV-01
+        name: Enter and Match Invoices
+        page: 27
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Manual entry; matching to PO, receipt, receipt charges, consumption advice; Match in Full (p.29); invoice types (p.3); document sequencing (p.4)"
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Enter and Match Invoices", type: startEvent, lane: AP_SPEC, page: 27, next: [S01]}
+          - {id: S01, name: Enter invoice with Identifying PO, type: userTask, lane: AP_SPEC, page: 27, notes: Entering the purchase order number in the Identifying PO field automatically populates legal entity and supplier information., next: [S02]}
+          - {id: S02, name: ": Which line type to configure?", type: exclusiveGateway, lane: SYS_PAY, page: 27, next: [{to: S03, label: Item}, {to: S04, label: Freight}, {to: S05, label: Miscellaneous}, {to: S06, label: Prepayment}]}
+          - {id: S03, name: Configure Item lines, type: userTask, lane: SYS_PAY, page: 27, notes: Details of goods and services., next: [S07]}
+          - {id: S04, name: Configure Freight lines, type: userTask, lane: SYS_PAY, page: 27, notes: "Charges for freight; can be allocated to Item lines.", next: [S07]}
+          - {id: S05, name: Configure Miscellaneous lines, type: userTask, lane: SYS_PAY, page: 27, notes: "Charges such as installation or service; can be allocated to Item lines.", next: [S07]}
+          - {id: S06, name: Configure Prepayment lines, type: userTask, lane: SYS_PAY, page: 27, notes: "Lines for prepayment application or unapplication; automatically created.", next: [S07]}
+          - {id: S07, name: Match invoice lines to purchase order, type: userTask, lane: AP_SPEC, page: 27, notes: Matching can be many-to-one or one-to-many. Matching a schedule with multiple distributions automatically prorates the matched amount across all distributions., next: [S08]}
+          - {id: S08, name: System creates lines and updates PO, type: serviceTask, lane: SYS_PAY, page: 27, app_service: Invoice Matching Engine, notes: "Creates invoice lines/distributions from purchase order info; updates billed quantities and amounts on purchase order schedules and distributions.", next: [E01]}
+          - {id: E01, name: Invoice matched successfully, type: endEvent, lane: SYS_PAY, page: 27}
+      - id: I2P-INV-02
+        name: Import Invoices and Correct Errors
+        page: 8
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Create Invoice in Spreadsheet (p.8); FBDI Payables Standard Invoice Import (p.9-12); Correct Import Errors spreadsheet (p.12)"
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Import Invoices and Correct Errors", type: startEvent, lane: AP_SPEC, page: 8, next: [S01]}
+          - {id: S01, name: Choose import method, type: exclusiveGateway, lane: AP_SPEC, page: 8, next: [{to: S02, label: Create Recurring Invoices}, {to: S03, label: Use FBDI Import}]}
+          - {id: S02, name: Enter recurring invoice details, type: userTask, lane: AP_SPEC, page: 8, notes: "Set Supplier, Supplier Site, Invoice Currency (USD), Calendar Name (Monthly), From Period (Apr-14), To Period (Mar-15), and Distribution Set (Rent Expense)", next: [S04]}
+          - {id: S03, name: Configure import parameters, type: userTask, lane: AP_SPEC, page: 9, notes: "Set Business Unit, Ledger, Source (External), Import Set, Invoice Group, Hold/Hold Reason, Accounting Date, Purge, Summarize Report, Calculate Tax During Import, and Attachments.", next: [S04]}
+          - {id: S04, name: Execute import process, type: userTask, lane: AP_SPEC, page: 12, notes: "Generate CSV from the template; run Load Interface File for Import with the .zip file; then submit Import Payables Invoices.", next: [S05]}
+          - {id: S05, name: Review results and validate, type: userTask, lane: AP_SPEC, page: 8, next: [S06]}
+          - {id: S06, name: Correct import errors, type: userTask, lane: AP_SPEC, page: 12, notes: Use the Correct Import Errors spreadsheet to search for and fix issues identified in the report before re-submitting., next: [S07]}
+          - {id: S07, name: Re-submit after correction, type: userTask, lane: AP_SPEC, page: 12, next: [E01]}
+          - {id: E01, name: Invoices ready for use, type: endEvent, lane: AP_SPEC, page: 8}
+      - id: I2P-INV-03
+        name: Import One-Time Payment Requests
+        page: 14
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Payment requests from external systems without a supplier record; payees and bank accounts created on import. Also the channel for Receivables refunds and Expenses payment requests (p.4)."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Import One-Time Payment Requests", type: startEvent, lane: AP_SPEC, page: 14, next: [S01]}
+          - {id: S01, name: Prepare the data using the predefined XLSM template, type: userTask, lane: AP_SPEC, page: 14, next: [S02]}
+          - {id: S02, name: Generate the CSV file, type: userTask, lane: AP_SPEC, page: 14, next: [S03]}
+          - {id: S03, name: "Which import method?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 14, next: [{to: S04, label: FBDI}, {to: S05, label: ERP Integration web service}]}
+          - {id: S04, name: Load via FBDI, type: userTask, lane: FIN_APP_ADMIN, page: 14, notes: "Uses the Load Interface File for Import scheduled process; requires Common Options and optional PPR template configuration.", next: [S06]}
+          - {id: S05, name: Import via ERP Integration web service, type: userTask, lane: FIN_APP_ADMIN, page: 14, notes: Achieves automated processing through the ERP Integration web service., next: [S06]}
+          - {id: S06, name: Validate and create payment requests, type: serviceTask, lane: SYS_PAY, page: 14, app_service: Payment Request Import, notes: "Transactions are validated automatically after import; payees, parties, and bank accounts created automatically.", next: [E01]}
+          - {id: E01, name: "Import complete: search for payment requests in Payables to pay the invoices", type: endEvent, lane: AP_MGR, page: 14}
+      - id: I2P-INV-04
+        name: Create Recurring Invoices
+        page: 7
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: Recurring invoices by spreadsheet against a Payables calendar and distribution set
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Create Recurring Invoices", type: startEvent, lane: AP_SPEC, page: 7, next: [S01]}
+          - {id: S01, name: Open Create Recurring Invoices task, type: userTask, lane: AP_SPEC, page: 7, next: [S02]}
+          - {id: S02, name: Connect to the application, type: userTask, lane: AP_SPEC, page: 7, next: [S03]}
+          - {id: S03, name: Sign in to Oracle Fusion Applications, type: userTask, lane: AP_SPEC, page: 7, next: [S04]}
+          - {id: S04, name: Complete the required fields, type: userTask, lane: AP_SPEC, page: 7, notes: "Fields include Business Unit, Invoice Number (RENT), Invoice Amount (12,000), Supplier, Supplier Site, Invoice Currency (USD), Calendar Name (Monthly), From/To Period, and Distribution Set (Rent Expense).", next: [S05]}
+          - {id: S05, name: Create Recurring Invoices, type: userTask, lane: AP_SPEC, page: 8, next: [S06]}
+          - {id: S06, name: Review upload results and confirmation message, type: userTask, lane: AP_SPEC, page: 8, next: [S07]}
+          - {id: S07, name: Validate the invoices, type: userTask, lane: AP_SPEC, page: 8, notes: Validation can be performed from the Manage Invoices page or through the Validate Payables Invoices process., next: [E01]}
+          - {id: E01, name: Invoices validated, type: endEvent, lane: AP_SPEC, page: 8}
+      - id: I2P-INV-05
+        name: Manage Prepayments
+        page: 24
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Temporary vs permanent prepayments; apply and unapply"
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 24, next: [S02]}
+          - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 24, next: [{to: S03, label: JobRoleAssignmentRule}, {to: S04, label: Calculation Point Options}]}
+          - {id: S03, name: Configure JobRoleAssignmentRule, type: userTask, lane: FIN_APP_ADMIN, page: 24, notes: Identifies the approval reason to display in the approval history diagram., next: [S05]}
+          - {id: S04, name: Configure Calculation Point Options, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 24, next: [{to: S06, label: Inclusive}, {to: S07, label: Exclusive}]}
+          - {id: S05, name: Edit rule condition via Condition Browser, type: userTask, lane: FIN_APP_ADMIN, page: 24, notes: "Start a search in the IF section; select the attribute to use in the condition.", next: [E01]}
+          - {id: S06, name: Set Included on Invoice option, type: userTask, lane: FIN_APP_ADMIN, page: 25, notes: Used when the supplier reduces the invoice amount by the prepayment and associated tax., next: [E01]}
+          - {id: S07, name: Set exclusive option, type: userTask, lane: FIN_APP_ADMIN, page: 25, notes: The unpaid invoice amount is reduced by the amount of the prepayment., next: [E01]}
+          - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 25}
+      - id: I2P-INV-06
+        name: Correct Invoices
+        page: 25
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Price, quantity and amount corrections; credit and debit memos"
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start correction process, type: startEvent, lane: AP_MGR, page: 25, next: [S02]}
+          - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SYS_PAY, page: 26, next: [{to: S03, label: Unapply a prepayment}, {to: S04, label: Price correction}, {to: S05, label: Quantity correction}, {to: S06, label: Amount correction}, {to: S07, label: Supplier portal management}, {to: S08, label: "Distributions"}]}
+          - {id: S03, name: Unapply the prepayment, type: userTask, lane: AP_MGR, page: 25, notes: The prepayment is then available for application to another invoice., next: [E01]}
+          - {id: S04, name: Perform price correction, type: userTask, lane: AP_MGR, page: 26, notes: "For a decrease: create credit or debit memo. For an increase: create standard invoice.", next: [E02]}
+          - {id: S05, name: Perform quantity correction, type: userTask, lane: AP_MGR, page: 26, notes: Create a credit or debit memo. You can allocate purchase order distributions., next: [E03]}
+          - {id: S06, name: Perform amount correction, type: userTask, lane: AP_MGR, page: 27, notes: "For a negative correction: create credit or debit memo. For a positive correction: create standard invoice.", next: [E04]}
+          - {id: S07, name: Manage Supplier Portal invoices, type: userTask, lane: AP_MGR, page: 31, notes: "Includes actions: Save and Edit (incomplete status), Override tax percentage/rate, Cancel Standard Invoice Request, and edit rejected invoices.", next: [E05]}
+          - {id: E01, name: Unapplied, type: endEvent, lane: AP_MGR, page: 25}
+          - {id: E02, name: Price corrected, type: endEvent, lane: AP_MGR, page: 26}
+          - {id: E03, name: Quantity corrected, type: endEvent, lane: AP_MGR, page: 26}
+          - {id: E04, name: Amount corrected, type: endEvent, lane: AP_MGR, page: 27}
+          - {id: E05, name: Supplier portal actions complete, type: endEvent, lane: AP_MGR, page: 31}
+          - {id: S08, name: "Correct the distributions: Payables > Invoices > Manage Invoices, search, open the invoice number, Actions > Edit, Collapse Line, Distributions; add, delete or reverse a distribution line, Adjust Tax Recovery; Save and Close twice", type: userTask, lane: AP_MGR, ref: nv_correct, next: [E06]}
+          - {id: E06, name: "Distributions corrected", type: endEvent, lane: AP_MGR, ref: nv_correct}
+      - id: I2P-INV-07
+        name: Derive Accounts and Route for Account Coding
+        page: 34
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Distributions and distribution sets (p.34); intelligent account defaulting (p.35); Transaction Account Definition (p.38); invoice account coding workflow (p.44)"
+        status: l4-draft
+        steps:
+          - {id: S01, name: Identify the account defaulting method, type: startEvent, lane: AP_SPEC, page: 35, next: [S02]}
+          - {id: S02, name: Choose the account defaulting approach, type: exclusiveGateway, lane: AP_SPEC, page: 35, next: [{to: S03, label: Intelligent Account Combination Defaulting}, {to: S04, label: "Transaction Account Definition (TAD)"}]}
+          - {id: S03, name: Use Intelligent Account Combination Defaulting, type: userTask, lane: AP_SPEC, page: 35, notes: "AI and machine learning algorithms predict segment values on unmatched lines. Users can review highlighted fields and manually override segments; corrections are used to retrain the algorithm.", next: [E01]}
+          - {id: S04, name: "Use Transaction Account Definition (TAD)", type: userTask, lane: AP_SPEC, page: 38, notes: Configurable rules in SLA derive accounts based on sources. Applicable for non-matched Item/Freight/Miscellaneous lines where distributions are not yet generated., next: [S05]}
+          - {id: S05, name: "Force TAD derivation (manual option)", type: userTask, lane: AP_SPEC, page: 39, notes: "Select lines and click Derive Account. Clears existing account/distribution set; applicability criteria still apply.", next: [S06]}
+          - {id: S06, name: "System derives accounts via TAD (automatic)", type: serviceTask, lane: SYS_PAY, page: 39, app_service: TAD Account Derivation, notes: Triggered during Invoice Import or validation for eligible lines., next: [S07]}
+          - {id: S07, name: "System defaults multiperiod accrual account via TAD (automatic)", type: serviceTask, lane: SYS_PAY, page: 40, app_service: TAD Multiperiod Accrual Defaulting, notes: Only when the multiperiod accrual account field is left blank during import or validation., next: [S08]}
+          - {id: S08, name: System places hold if MPA cannot be defaulted, type: serviceTask, lane: SYS_PAY, page: 40, app_service: Hold Placement Service, notes: Lines where TAD fails to derive the multiperiod accrual account are placed on a Multiperiod Accrual Account Required hold., next: [S09]}
+          - {id: S09, name: User manually resolves MPA hold, type: userTask, lane: AP_SPEC, page: 40, notes: Manually enter the missing account on the line or review TAD setups via Manage Holds., next: [E02]}
+          - {id: E01, name: "End: Intelligent Defaulting used", type: endEvent, lane: AP_SPEC, page: 35}
+          - {id: E02, name: "End: TAD-based derivation complete", type: endEvent, lane: SYS_PAY, page: 40}
+      - id: I2P-INV-08
+        name: Validate Invoices and Manage Holds
+        page: 41
+        node_type: process
+        primary_role: AP_SUPV
+        relevance: standard
+        status: l4-draft
+        notes: "User-defined holds (p.41). Holds resolution workflow for manually releasable holds."
+        steps:
+          - {id: S01, name: "Invoice saved (entered, imported or captured)", type: startEvent, lane: AP_SPEC, ref: inv_validate, next: [S02]}
+          - {id: S02, name: "Validate invoice: matching, tax, distributions, budget", type: serviceTask, lane: SYS_AP, ref: inv_validate, app_service: Invoice Validation,
+             notes: "Validate action or the Validate Payables Invoices process. Reserves funds and places insufficient-funds holds when budgetary control is enabled (POL-PRC-04).", next: [S03]}
+          - {id: S03, name: "Evaluate user-defined hold rules (e.g. non-PO invoice over a threshold)", type: serviceTask, lane: SYS_AP, ref: udh_release, app_service: Invoice Validation,
+             notes: "Candidate control for POL-AP-13. Not evaluated for incomplete IDR invoices, one-time payments or refunds created as validated.", next: [S04]}
+          - {id: S04, name: "Holds placed?", type: exclusiveGateway, lane: SYS_AP, ref: inv_validate,
+             next: [{to: E01, label: "No"}, {to: S05, label: "Yes"}]}
+          - {id: S05, name: "Hold type?", type: exclusiveGateway, lane: SYS_AP, ref: hold_types, notes: "Run the Matching Hold Detail report before payment runs (matching_hold_rpt)", next: [{to: S06, label: "System hold"}, {to: S07, label: "Manually releasable"}, {to: S09, label: "Manual hold"}]}
+          - {id: S06, name: "Correct the invoice or PO (e.g. price or quantity correction)", type: userTask, lane: AP_SPEC, ref: inv_validate, next: [S02]}
+          - {id: S07, name: "Route through holds resolution workflow", type: serviceTask, lane: SYS_AP, ref: hold_def, app_service: Holds Resolution Workflow, next: [S08]}
+          - {id: S08, name: "Review and release the hold with a release reason", type: userTask, lane: AP_SUPV, ref: hold_def, next: [S02]}
+          - {id: S09, name: "Place a manual hold: Payables > Invoices > Manage Invoices, search by supplier or party, open the invoice number, Actions > Edit, Invoice Actions > Manage Holds, Create, select the Hold Name, Save and Close, Save", type: userTask, lane: AP_SPEC, ref: nv_hold, next: [S10]}
+          - {id: S10, name: "Release the hold: Invoice Actions > Manage Holds, release the Hold Name, Save and Close; the invoice status returns to Validated", type: userTask, lane: AP_SUPV, ref: nv_hold, next: [E01]}
+          - {id: E01, name: "Validated: to I2P-INV-14 Approve Invoices and payment", type: endEvent, lane: SYS_AP, ref: inv_validate}
+      - id: I2P-INV-09
+        name: Calculate Taxes and Withholding on Invoices
+        page: 46
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Oracle Tax integration: recoverable / nonrecoverable, self-assessed, inclusive taxes (p.46); withholding tax (p.47) likely relevant only to non-resident payments"
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start invoice processing, type: startEvent, lane: AP_SPEC, page: 46, next: [S02, S03, S04]}
+          - {id: S02, name: Reassign the task to another user, type: userTask, lane: AP_SPEC, page: 46, notes: The account coding status remains as Initiated because the invoice is still in workflow., next: [E01]}
+          - {id: S03, name: Return assignment to Payables users, type: userTask, lane: AP_SPEC, page: 46, notes: "Used when the assignee is incorrect or key information is missing; account coding status changes from Initiated to returned.", next: [E02]}
+          - {id: S04, name: System supports various tax types, type: serviceTask, lane: SYS_PAY, page: 46, app_service: Tax Calculation Engine, notes: "Includes self-assessed, recoverable/nonrecoverable, inclusive/exclusive, withholding taxes, exemptions, and exceptions.", next: [E03]}
+          - {id: E01, name: Task reassigned, type: endEvent, lane: AP_SPEC, page: 46}
+          - {id: E02, name: Assignment returned, type: endEvent, lane: AP_SPEC, page: 46}
+          - {id: E03, name: Tax types supported, type: endEvent, lane: SYS_PAY, page: 46}
+      - id: I2P-INV-10
+        name: Process Supplier Portal Invoices
+        page: 29
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Supplier-entered invoices and invoice requests; save, edit, withdraw, force approve"
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Process Supplier Portal Invoices", type: startEvent, lane: FIN_APP_ADMIN, page: 29, next: [S01]}
+          - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 29, next: [{to: S02, label: Delete an Invoice}, {to: S03, label: Cancel an Invoice}, {to: S04, label: Cancel an Invoice Line}, {to: S05, label: New Tax Driver on Invoice Lines}, {to: S06, label: "Quantity, Unit Price, and UOM on Invoice Lines"}, {to: S07, label: Recalculate Taxes}]}
+          - {id: S02, name: Configure Delete an Invoice, type: userTask, lane: FIN_APP_ADMIN, page: 29, notes: "Remove invoice from application; cannot delete if Document Sequence is applied or lines are saved.", next: [E01]}
+          - {id: S03, name: Configure Cancel an Invoice, type: userTask, lane: FIN_APP_ADMIN, page: 29, notes: "Set amounts to zero; cannot edit or submit after cancellation.", next: [E01]}
+          - {id: S04, name: Configure Cancel an Invoice Line, type: userTask, lane: FIN_APP_ADMIN, page: 29, notes: "Set line amount to zero; adjust billed quantity on purchase order if matched.", next: [E01]}
+          - {id: S05, name: Configure New Tax Driver on Invoice Lines, type: userTask, lane: FIN_APP_ADMIN, page: 30, notes: "Apply different taxes per line using a Tax Classification Code for Item, Freight, and Miscellaneous lines.", next: [E01]}
+          - {id: S06, name: "Configure Quantity, Unit Price, and UOM on Invoice Lines", type: userTask, lane: FIN_APP_ADMIN, page: 30, notes: "Enter details for unmatched item lines; system derives the third field from any two entered.", next: [E01]}
+          - {id: S07, name: Configure Recalculate Taxes, type: userTask, lane: FIN_APP_ADMIN, page: 30, notes: "Recalculate tax multiple times before submission; override calculated amount if needed.", next: [E01]}
+          - {id: E01, name: Configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 32}
+      - id: I2P-INV-11
+        name: "Transfer Invoice Data to Assets, Projects and Costing"
+        page: 32
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Track as Asset (p.32); project information (p.33); Cost Management transfer (p.33); landed cost (p.34) is inventory-oriented"
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Transfer Invoice Data to Assets", type: startEvent, lane: FIN_APP_ADMIN, page: 32, next: [S01]}
+          - {id: S01, name: Activate Supplier Portal Invoicing Enhancement, type: userTask, lane: FIN_APP_ADMIN, page: 32, notes: "Enable the Opt-in feature: Supplier Portal Invoicing Enhancement. No other setups are required.", next: [S02]}
+          - {id: S02, name: "Which account type to use?", type: exclusiveGateway, lane: AP_SPEC, page: 32, next: [{to: S03, label: Asset accounts}, {to: S04, label: Expense accounts}]}
+          - {id: S03, name: Enter Asset account type on line or distribution, type: userTask, lane: AP_SPEC, page: 32, notes: "If entered on a line with a distribution set, tracking is automatically enabled on the Asset account distributions.", next: [S05]}
+          - {id: S04, name: Enable tracking option on Expense line, type: userTask, lane: AP_SPEC, page: 32, notes: The generated distributions are automatically enabled for asset tracking., next: [S05]}
+          - {id: S05, name: System enables Track as Asset on distribution, type: serviceTask, lane: SYS_PAY, page: 32, app_service: Invoice Distribution Generation, notes: The system automatically sets the option on the generated invoice distribution., next: [S06]}
+          - {id: S06, name: Run Create Mass Additions, type: userTask, lane: SYS_PAY, page: 32, notes: The process checks that all conditions are met before importing the distribution into Assets., next: [E01]}
+          - {id: E01, name: Invoice information sent to Oracle Fusion Assets, type: endEvent, lane: SYS_PAY, page: 32}
+      - id: I2P-INV-12
+        name: Cross Charge Invoices Between Entities
+        page: 21
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Automated intercompany cross charge assumes several legal entities; the business is currently one legal entity (depends on GL's business unit and legal entity design)"
+        status: l4-draft
+        notes: "The section describes three independent processes with no stated order, so they are modeled as parallel branches from a single start event. Drafted from truncated source text."
+        steps:
+          - {id: S01, name: Start cross charge invoice process, type: startEvent, lane: AP_SPEC, page: 28, next: [S02, S13, S25]}
+          - {id: S02, name: Create an intercompany cross charge invoice, type: userTask, lane: AP_SPEC, page: 28, notes: "Select the Intercompany Cross Charge checkbox in the Invoice Header section on Create or Edit Invoice pages; can also be done during import via FBDI/ADFDI.", next: [S03]}
+          - {id: S03, name: Validate the invoice, type: serviceTask, lane: SYS_PAY, page: 53, app_service: Invoice Validation Engine, notes: "Validation calculates tax, checks matching variances against tolerance limits, and applies holds for exception conditions.", next: [E01]}
+          - {id: S13, name: Enable the Invoice Account Coding workflow, type: userTask, lane: FIN_APP_ADMIN, page: 51, notes: "Enabled on the Manage Invoice Options page for a business unit; can use default or custom rules.", next: [S14]}
+          - {id: S14, name: Enter the distribution information, type: userTask, lane: AP_SPEC, page: 51, notes: "Performed on the Edit Distributions page after receiving a workflow notification; completion updates accounting info automatically.", next: [E02]}
+          - {id: S25, name: Prepare the User-Defined Holds template, type: userTask, lane: AP_SPEC, page: 43, notes: "Download the template from Manage User-Defined Rules for Payables; clear default rules and add new ones (e.g., Amount Limit or Asset Details).", next: [S26]}
+          - {id: S26, name: Upload the hold rules file, type: userTask, lane: AP_SPEC, page: 43, notes: "Upload the completed spreadsheet to the Manage User-Defined Rules task; system verifies configuration during upload.", next: [E03]}
+          - {id: E01, name: Invoice validated and cross-charge eligible, type: endEvent, lane: SYS_PAY, page: 53}
+          - {id: E02, name: Account coding completed, type: endEvent, lane: AP_SPEC, page: 51}
+          - {id: E03, name: User-defined holds configured, type: endEvent, lane: AP_SPEC, page: 43}
+      - id: I2P-INV-13
+        name: Scan Invoices Using IDR
+        page: 137
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Integrated invoice imaging (p.16) and routing of incomplete invoices (p.22). Scope depends on whether Basware (interim AP automation) continues."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Select setup task, type: startEvent, lane: FIN_APP_ADMIN, page: 140, next: [S02]}
+          - {id: S02, name: "Which setup task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 140, next: [{to: S03, label: Scanner Settings}, {to: S04, label: IDR Options}, {to: S05, label: Default Business Unit}, {to: S06, label: Email Mapping}, {to: S07, label: Schedule Import}, {to: S08, label: Routing Rules}]}
+          - {id: S03, name: Configure Scanner Settings, type: userTask, lane: FIN_APP_ADMIN, page: 140, notes: "Set resolution to 300 DPI with CCITT Group IV compression; use Letter or A4 page size.", next: [E01]}
+          - {id: S04, name: Manage IDR Options, type: userTask, lane: FIN_APP_ADMIN, page: 141, notes: "Navigate to Setup and Maintenance > Financials > Payables > Manage Intelligent Document Recognition Options; select options and click Save or Activate.", next: [E02]}
+          - {id: S05, name: Set Default Business Unit profile option, type: userTask, lane: FIN_APP_ADMIN, page: 143, notes: "Navigate to Manage Administrator Profile Values; set DEFAUL T_ORG_ID at the User level.", next: [E03]}
+          - {id: S06, name: Create Email Mapping, type: userTask, lane: FIN_APP_ADMIN, page: 144, notes: "Use the mapping icon next to Override Default Business Unit; add rows for sender or recipient email addresses.", next: [E04]}
+          - {id: S07, name: Schedule Import Payables Invoices, type: userTask, lane: FIN_APP_ADMIN, page: 156, notes: "Navigate to Navigator > Payables > Invoices; select Import Invoices with Source as Invoice Image and leave Business Unit blank.", next: [E05]}
+          - {id: S08, name: Configure Routing Rules, type: userTask, lane: FIN_APP_ADMIN, page: 157, notes: "Use the BPM Worklist via the Notifications icon; open FinApincompleteInvoiceHold and modify or add rules in the IncompleteInvoiceRuleSet.", next: [E06]}
+          - {id: E01, name: "End: Scanner Settings", type: endEvent, lane: FIN_APP_ADMIN, page: 140}
+          - {id: E02, name: "End: IDR Options", type: endEvent, lane: FIN_APP_ADMIN, page: 141}
+          - {id: E03, name: "End: Default Business Unit", type: endEvent, lane: FIN_APP_ADMIN, page: 143}
+          - {id: E04, name: "End: Email Mapping", type: endEvent, lane: FIN_APP_ADMIN, page: 144}
+          - {id: E05, name: "End: Schedule Import", type: endEvent, lane: FIN_APP_ADMIN, page: 156}
+          - {id: E06, name: "End: Routing Rules", type: endEvent, lane: FIN_APP_ADMIN, page: 157}
+      - id: I2P-INV-14
+        name: Approve Invoices
+        page: 174
+        node_type: process
+        primary_role: INV_APPROVER
+        relevance: standard
+        status: l4-draft
+        notes: "Policy: position limits and minimum approvals by payment type (facts invoice_approval_limits, invoice_min_approvals; POL-AP-05..08)."
+        steps:
+          - {id: S01, name: "Invoice requires approval", type: startEvent, lane: SYS_AP, ref: inv_appr_actions, next: [S10]}
+          - {id: S10, name: "Urgent payment needed?", type: exclusiveGateway, lane: AP_SPEC, ref: inv_appr_actions,
+             next: [{to: S02, label: "No"}, {to: S09, label: "Yes (force approve)"}]}
+          - {id: S02, name: "Initiate approval (status Required to Initiated)", type: userTask, lane: AP_SPEC, ref: inv_appr_actions,
+             notes: "An invoice can also be held from approval and initiated later", next: [S03]}
+          - {id: S03, name: "Evaluate approval rules on header, line and distribution attributes", type: serviceTask, lane: SYS_AP, ref: inv_appr_spreadsheet, app_service: Invoice Approval Workflow,
+             notes: "Oracle's sample rules skip approval for PO-matched invoices and set supervisory levels by pay group and amount. Pay groups per policy payment type could carry the minimum approvals (inv_appr_example).", next: [S04]}
+          - {id: S04, name: "Approval required?", type: exclusiveGateway, lane: SYS_AP, ref: inv_appr_example,
+             next: [{to: E01, label: "No (e.g. PO matched)"}, {to: S05, label: "Yes"}]}
+          - {id: S05, name: "Approve or reject in worklist notification", type: userTask, lane: INV_APPROVER, ref: inv_appr_actions, notes: "Navigator guide: the approver opens the Notifications (bell) link, reviews the invoice and selects Approve or Reject.", next: [S06]}
+          - {id: S06, name: "Decision?", type: exclusiveGateway, lane: INV_APPROVER, ref: inv_appr_actions,
+             next: [{to: S07, label: "Approve"}, {to: S08, label: "Reject"}]}
+          - {id: S07, name: "More approvers required?", type: exclusiveGateway, lane: SYS_AP, ref: inv_appr_spreadsheet, next: [{to: S05, label: "Yes"}, {to: S13, label: "No"}]}
+          - {id: S13, name: "Verify the approval: open the invoice, Invoice Actions > View Approval and Notification History", type: userTask, lane: AP_SPEC, ref: nv_apprv, next: [E01]}
+          - {id: S08, name: "Correct invoice and resubmit for approval", type: userTask, lane: AP_SPEC, ref: inv_appr_actions, notes: "Navigator guide: after a rejection the AP specialist opens the invoice from Invoices, makes the changes, then Actions > Approval > Resubmit; the approver approves from the new notification.", next: [S03]}
+          - {id: S09, name: "Force approve (privilege plus Allow force approval option)", type: userTask, lane: AP_SUPV, ref: inv_appr_actions,
+             notes: "Bypasses the policy's minimum approvals; restrict and report (control risk)", next: [E02]}
+          - {id: E01, name: "Approved: eligible for payment once validated", type: endEvent, lane: SYS_AP, ref: inv_appr_actions}
+          - {id: E02, name: "Manually approved", type: endEvent, lane: AP_SUPV, ref: inv_appr_actions}
+
+      - id: I2P-INV-15
+        name: "Create Accounting for Supplier Invoices"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        status: l4-draft
+        doc: nv_acct_inv
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF stays in the git-ignored inbox and is not committed). It is a click-path walkthrough dated 2024, while the catalog guide is 26D, so screens may differ. Unreviewed. The guide only says to enter the mandatory information, with no parameter detail."
+        steps:
+          - {id: S01, name: "Supplier invoices are waiting to be accounted", type: startEvent, lane: AP_SPEC, ref: nv_acct_inv, next: [S02]}
+          - {id: S02, name: "Open Tools > Scheduled Processes, click Schedule New Process, search for Create Accounting and select it, then OK", type: userTask, lane: AP_SPEC, ref: nv_acct_inv, next: [S03]}
+          - {id: S03, name: "Enter all the mandatory information, click Submit and OK", type: userTask, lane: AP_SPEC, ref: nv_acct_inv, next: [S04]}
+          - {id: S04, name: "Select the process name and download the output through the Attachment link", type: userTask, lane: AP_SPEC, ref: nv_acct_inv, next: [E01]}
+          - {id: E01, name: "Invoice accounting created", type: endEvent, lane: AP_SPEC, ref: nv_acct_inv}
+      - id: I2P-INV-16
+        name: "Cancel Supplier Invoice"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_16
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Cancel Supplier Invoice", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S02]}
+          - {id: S02, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S03]}
+          - {id: S03, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S04]}
+          - {id: S04, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S05]}
+          - {id: S05, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S06]}
+          - {id: S06, name: "Select Manage Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S07]}
+          - {id: S07, name: "Enter the mandatory fields and select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S08]}
+          - {id: S08, name: "Select Invoice Number Link that needs to be edited.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S09]}
+          - {id: S09, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S10]}
+          - {id: S10, name: "Select Cancel Invoice.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S11]}
+          - {id: S11, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S12]}
+          - {id: S12, name: "Select Navigator. - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S13]}
+          - {id: S13, name: "Select Payables. - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S14]}
+          - {id: S14, name: "Select Invoices. - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S15]}
+          - {id: S15, name: "Select Tasks. - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S16]}
+          - {id: S16, name: "Select Manage Invoices. - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S17]}
+          - {id: S17, name: "Enter all the mandatory details and select Search. - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S18]}
+          - {id: S18, name: "Select the Invoice Number Link. - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [S19]}
+          - {id: S19, name: "Review that status of the Invoice is Cancelled (visible next to Action Menu). - AP Specialist", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_16, next: [E01]}
+          - {id: E01, name: "Cancel Supplier Invoice complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_16}
+      - id: I2P-INV-17
+        name: "Create PO Matched Supplier Invoice"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (26B June update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_17
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Create PO Matched Supplier Invoice", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoice > Tasks > Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S03]}
+          - {id: S03, name: "Select PO number by selecting PO from Indentifying PO and also populate the all mandatory fields.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S04]}
+          - {id: S04, name: "Click on the (→) arrow beside Match Invoice Lines to match the invoice to the PO and Receipt (for 3 way matching).", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S05]}
+          - {id: S05, name: "Tick the Match radio button to select the details of the PO and Receipt that needs to be matched to the Invoice. Update the Line section (Quantity, Unit Price, Amount) if necessary based on the Invoice details. Click on the Apply button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S06]}
+          - {id: S06, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S07]}
+          - {id: S07, name: "Select Distributions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S08]}
+          - {id: S08, name: "Review the Distributions details and then select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S09]}
+          - {id: S09, name: "Update the header level amount as per the Total Amount.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S10]}
+          - {id: S10, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S11]}
+          - {id: S11, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S12]}
+          - {id: S12, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S13]}
+          - {id: S13, name: "Select Approval.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S14]}
+          - {id: S14, name: "Select Initiate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S15]}
+          - {id: S15, name: "Select Navigator. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S16]}
+          - {id: S16, name: "Select Payables. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S17]}
+          - {id: S17, name: "Select Invoice. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S18]}
+          - {id: S18, name: "Select Tasks. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S19]}
+          - {id: S19, name: "Select Create Invoice. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S20]}
+          - {id: S20, name: "Select Show More. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S21]}
+          - {id: S21, name: "Select PO number by selecting PO from Indentifying PO and also populate the all mandatory fields. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S22]}
+          - {id: S22, name: "Select Additional Information. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S23]}
+          - {id: S23, name: "Select No from Enable Collection Document Processing drop-down. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S24]}
+          - {id: S24, name: "Click on the (→) arrow beside Match Invoice Lines to match the invoice to the PO and Receipt (for 3 way matching). Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S25]}
+          - {id: S25, name: "Tick the Match radio button to select the details of the PO and Receipt that needs to be matched to the Invoice. Update the Line section (Quantity, Unit Price, Amount) if necessary based on the Invoice details. Click on the Apply button Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S26]}
+          - {id: S26, name: "Select OK. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S27]}
+          - {id: S27, name: "Select Distributions. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S28]}
+          - {id: S28, name: "Review the Distributions details and then select Save and Close. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S29]}
+          - {id: S29, name: "Select Calculate Tax. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S30]}
+          - {id: S30, name: "Select Validate. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S31]}
+          - {id: S31, name: "Click on the Needs Revalidation status. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S32]}
+          - {id: S32, name: "Click the number link beside any of the Hold fields. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S33]}
+          - {id: S33, name: "Release all Holds and then select Save and Close. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S34]}
+          - {id: S34, name: "Select Validate. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S35]}
+          - {id: S35, name: "Select Approval. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S36]}
+          - {id: S36, name: "Select Initiate. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S37]}
+          - {id: S37, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S38]}
+          - {id: S38, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S39]}
+          - {id: S39, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S40]}
+          - {id: S40, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S41]}
+          - {id: S41, name: "Select Manage Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S42]}
+          - {id: S42, name: "Enter the invoice number that you created and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S43]}
+          - {id: S43, name: "Select Invoice Number Link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S44]}
+          - {id: S44, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S45]}
+          - {id: S45, name: "Select Account in Draft.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S46]}
+          - {id: S46, name: "Select View Accounting to review the accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S47]}
+          - {id: S47, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S48]}
+          - {id: S48, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S49]}
+          - {id: S49, name: "Select Post to Ledger.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S50]}
+          - {id: S50, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S51]}
+          - {id: S51, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S52]}
+          - {id: S52, name: "Select Validated.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S53]}
+          - {id: S53, name: "Select on \"Accounted\" to view the accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S54]}
+          - {id: S54, name: "Review and expand the Accounting Line to note 'Journal Entry', 'Journal Batch' details", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S55]}
+          - {id: S55, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S56]}
+          - {id: S56, name: "Select Navigator. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S57]}
+          - {id: S57, name: "Select Payables. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S58]}
+          - {id: S58, name: "Select Invoices. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S59]}
+          - {id: S59, name: "Select Task Panel. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S60]}
+          - {id: S60, name: "Select Review Journal Entries. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S61]}
+          - {id: S61, name: "Enter the Details and click on Search. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S62]}
+          - {id: S62, name: "Select View Journal Entry. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [S63]}
+          - {id: S63, name: "Select View Transaction. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_17, next: [E01]}
+          - {id: E01, name: "Create PO Matched Supplier Invoice complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_17}
+      - id: I2P-INV-18
+        name: "Create PO Matched Supplier Invoice for Asset"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Revised, 2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_18
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Create PO Matched Supplier Invoice for Asset", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoices > Tasks > Create Invoices", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S03]}
+          - {id: S03, name: "Enter all the mandatory details. Note: Enter Identifying PO as Asset related PO.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S04]}
+          - {id: S04, name: "Additional fields can be displayed by clicking Show More.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S05]}
+          - {id: S05, name: "Enter the Asset related Purchase Order, select Search then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S06]}
+          - {id: S06, name: "Select the (→) arrow beside Match Invoice Lines.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S07]}
+          - {id: S07, name: "Tick the Match radio button to select the details of the PO and Receipt that needs to be matched to the Invoice. Update the Line section (Quantity, Unit Price, Amount) if necessary based on the Invoice details. Click on the Apply button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S08]}
+          - {id: S08, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S09]}
+          - {id: S09, name: "Select Distributions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S10]}
+          - {id: S10, name: "Scroll horizontally and observe that Track as Asset is enabled and Asset Book then select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S11]}
+          - {id: S11, name: "Make a note of the Total amount and enter the same amount value in Amount field in Invoice Header section.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S12]}
+          - {id: S12, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S13]}
+          - {id: S13, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S14]}
+          - {id: S14, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S15]}
+          - {id: S15, name: "Select Approval.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S16]}
+          - {id: S16, name: "Select Initiate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S17]}
+          - {id: S17, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S18]}
+          - {id: S18, name: "Select Navigator. Brazil - Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S19]}
+          - {id: S19, name: "Select Payables. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S20]}
+          - {id: S20, name: "Select Invoices. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S21]}
+          - {id: S21, name: "Select Tasks. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S22]}
+          - {id: S22, name: "Select Create Invoices. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S23]}
+          - {id: S23, name: "Enter the mandatory fields. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S24]}
+          - {id: S24, name: "Additional fields can be displayed by clicking Show More. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S25]}
+          - {id: S25, name: "Select Show More. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S26]}
+          - {id: S26, name: "Select Additional Information. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S27]}
+          - {id: S27, name: "Select No from Enable Collection Document Processing drop-down. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S28]}
+          - {id: S28, name: "Expand Lines. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S29]}
+          - {id: S29, name: "Enter the all mandatory details in Lines fields. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S30]}
+          - {id: S30, name: "Enable the Track as Asset. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S31]}
+          - {id: S31, name: "If Asset Book and Asset Category fields are missing then select Show All under Columns in View dropdown. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S32]}
+          - {id: S32, name: "Select Invoice Actions. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S33]}
+          - {id: S33, name: "Select Validate. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S34]}
+          - {id: S34, name: "Check the Validation Status. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S35]}
+          - {id: S35, name: "If it is Needs Revalidation check it and change the required function. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S36]}
+          - {id: S36, name: "Select Invoice Actions. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S37]}
+          - {id: S37, name: "Select Approval. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S38]}
+          - {id: S38, name: "Select Initiate. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [S39]}
+          - {id: S39, name: "Select Save and Close. Brazil -", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_18, next: [E01]}
+          - {id: E01, name: "Create PO Matched Supplier Invoice for Asset complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_18}
+      - id: I2P-INV-19
+        name: "Create PO Matched Supplier Invoice for Service with Project Detail"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_19
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Create PO Matched Supplier Invoice for Service with Project Detail", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S02]}
+          - {id: S02, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S03]}
+          - {id: S03, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S04]}
+          - {id: S04, name: "Select Invoice.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S05]}
+          - {id: S05, name: "Select Task .", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S06]}
+          - {id: S06, name: "Select Create Invoice.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S07]}
+          - {id: S07, name: "Select Show More.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S08]}
+          - {id: S08, name: "Select PO number by selecting PO from Identifying PO and also populate all the mandatory fields. Note: Select Identifying PO as Service PO.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S09]}
+          - {id: S09, name: "Click on the (→) arrow beside Match Invoice Lines to match the invoice to the PO.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S10]}
+          - {id: S10, name: "Tick the Match radio button to select the details of the PO and that needs to be matched to the Invoice. Click on the Apply button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S11]}
+          - {id: S11, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S12]}
+          - {id: S12, name: "Select Distributions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S13]}
+          - {id: S13, name: "Select View.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S14]}
+          - {id: S14, name: "Select Columns.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S15]}
+          - {id: S15, name: "Select Show All.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S16]}
+          - {id: S16, name: "Enter the Project Number, Task Number, Expenditure Type, Expenditure Organization.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S17]}
+          - {id: S17, name: "Search by entering the Value and highlight the same then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S18]}
+          - {id: S18, name: "Review the Distributions details and then select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S19]}
+          - {id: S19, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S20]}
+          - {id: S20, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S21]}
+          - {id: S21, name: "Click on the Needs Revalidation status.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S22]}
+          - {id: S22, name: "Click the number link beside any of the Hold fields.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S23]}
+          - {id: S23, name: "Release all Holds and then select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S24]}
+          - {id: S24, name: "Update the Amount according to the Total Amount.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S25]}
+          - {id: S25, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S26]}
+          - {id: S26, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S27]}
+          - {id: S27, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S28]}
+          - {id: S28, name: "Select Approval.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S29]}
+          - {id: S29, name: "Select Initiate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S30]}
+          - {id: S30, name: "Select Navigator. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S31]}
+          - {id: S31, name: "Select Payables. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S32]}
+          - {id: S32, name: "Select Invoices. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S33]}
+          - {id: S33, name: "Select Task . - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S34]}
+          - {id: S34, name: "Select Manage Invoices. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S35]}
+          - {id: S35, name: "Enter the Business Unit Invoice Number, Supplier and Supplier Number and then select Search. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S36]}
+          - {id: S36, name: "Search the Supplier details and then highlight the Supplier line and then select OK. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S37]}
+          - {id: S37, name: "Select Invoice Number link which is in Validated Status and Workflow approved. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S38]}
+          - {id: S38, name: "Select Actions. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S39]}
+          - {id: S39, name: "Select Account in Draft. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S40]}
+          - {id: S40, name: "Select View Accounting. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S41]}
+          - {id: S41, name: "Review the Accounting details and the select Done. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S42]}
+          - {id: S42, name: "Select Actions. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S43]}
+          - {id: S43, name: "Select Post to Ledger. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S44]}
+          - {id: S44, name: "Select View Accounting. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S45]}
+          - {id: S45, name: "Review the Accounting details and the select Done. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S46]}
+          - {id: S46, name: "Select Validated link. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S47]}
+          - {id: S47, name: "Select Accounted link. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S48]}
+          - {id: S48, name: "Review the Accounting details and the select Done. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S49]}
+          - {id: S49, name: "Select Navigator. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S50]}
+          - {id: S50, name: "Select Payables. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S51]}
+          - {id: S51, name: "Select Invoices. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S52]}
+          - {id: S52, name: "Select Task . - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S53]}
+          - {id: S53, name: "Select Review Journal Entries. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S54]}
+          - {id: S54, name: "Enter the Ledger, Journal Source, Transaction Number and select on Search. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S55]}
+          - {id: S55, name: "Select View Journal Entry. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [S56]}
+          - {id: S56, name: "Select View Transaction. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_19, next: [E01]}
+          - {id: E01, name: "Create PO Matched Supplier Invoice for Service with Project Detail complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_19}
+      - id: I2P-INV-20
+        name: "Import Scanned Supplier Invoice (IDR)"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Revised, 2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_20
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. Guide notes: Note: Send email to the Oracle given IDR email id attaching Invoice pdf. Import Scanned Payables Invoice (IDR) Create Invoice Import Scanned Payables Invoice (IDR) Create Invoice"
+        steps:
+          - {id: S01, name: "Start: Import Scanned Supplier Invoice (IDR)", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S03]}
+          - {id: S03, name: "Type Import Payables Invoices in Name field then press Enter or Tab key from your keyboard, highlight Import Payables Invoices and select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S04]}
+          - {id: S04, name: "Complete the required fields and then select Submit. Note: Hover over the help icon for further details.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S05]}
+          - {id: S05, name: "Select Invoice Image from Source dropdown.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S06]}
+          - {id: S06, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S07]}
+          - {id: S07, name: "Select Refresh Icon and select Import Payables Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S08]}
+          - {id: S08, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S09]}
+          - {id: S09, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S10]}
+          - {id: S10, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S11]}
+          - {id: S11, name: "Select Task Panel.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S12]}
+          - {id: S12, name: "Select Correct Import Errors.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S13]}
+          - {id: S13, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S14]}
+          - {id: S14, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S15]}
+          - {id: S15, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S16]}
+          - {id: S16, name: "Select Task Panel.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S17]}
+          - {id: S17, name: "Select Manage Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S18]}
+          - {id: S18, name: "Enter the Invoice Number and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S19]}
+          - {id: S19, name: "Select Period and then select Go.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S20]}
+          - {id: S20, name: "Highlight the Invoice Number line.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S21]}
+          - {id: S21, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S22]}
+          - {id: S22, name: "Select Pay in Full.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S23]}
+          - {id: S23, name: "Enter the mandatory fields then select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S24]}
+          - {id: S24, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S25]}
+          - {id: S25, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S26]}
+          - {id: S26, name: "Select Create Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S27]}
+          - {id: S27, name: "Enter all the mandatory fields then select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S28]}
+          - {id: S28, name: "Select Detail from Report Style dropdown.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S29]}
+          - {id: S29, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S30]}
+          - {id: S30, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S31]}
+          - {id: S31, name: "Select Tools.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S32]}
+          - {id: S32, name: "Select Scheduled Processes.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S33]}
+          - {id: S33, name: "Select Refresh until Create Accounting Execution Report is Succeeded.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S34]}
+          - {id: S34, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S35]}
+          - {id: S35, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S36]}
+          - {id: S36, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S37]}
+          - {id: S37, name: "Select Scanned.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S38]}
+          - {id: S38, name: "Select the Invoice line with Not Validated status.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S39]}
+          - {id: S39, name: "Verify Invoice Details with Incomplete.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S40]}
+          - {id: S40, name: "Red Highlighted Fields - Valid Value to be provided by the Accounts Payable Supervisor or any one processing the invoices Place the mouse pointer in the highlighted (Red) Field in the Invoice page Orange highlighted Fields - System has derived the values and Accounts payables Supervisor should verify them before Validating the invoice Place the mouse pointer in the highlighted (Orange) Field in the Invoice page", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S41]}
+          - {id: S41, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S42]}
+          - {id: S42, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S43]}
+          - {id: S43, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S44]}
+          - {id: S44, name: "Select Approval.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S45]}
+          - {id: S45, name: "Select Initiate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S46]}
+          - {id: S46, name: "Select Notifications.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [S47]}
+          - {id: S47, name: "Select Notification Link to the view invoice information and select Approve.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_20, next: [E01]}
+          - {id: E01, name: "Import Scanned Supplier Invoice (IDR) complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_20}
+      - id: I2P-INV-21
+        name: "Review Supplier Invoice with Amount Tolerance Violation against Purchase Order (2-Way Matching) and Verify Hold Resolution Workflow"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_21
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Supplier Invoice with Amount Tolerance Violation against Purchase Order (2-Way Matching) and Verify Hold Resolution Workflow", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoices > Tasks > Manage Invoices", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S03]}
+          - {id: S03, name: "Enter Invoice Number and then select Search. Note: You can also search with Invoice Date or Supplier Name / Number.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S04]}
+          - {id: S04, name: "Select Yes.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S05]}
+          - {id: S05, name: "Select the Invoice Number link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S06]}
+          - {id: S06, name: "Select Needs revalidation.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S07]}
+          - {id: S07, name: "Review the System Holds and then select Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S08]}
+          - {id: S08, name: "Select Holds and Approvals.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S09]}
+          - {id: S09, name: "Review the hold reason and verify the hold resolution workflow assigned to the approver. Once the approver takes action on the hold resolution workflow, the hold will be released.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [S10]}
+          - {id: S10, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_21, next: [E01]}
+          - {id: E01, name: "Review Supplier Invoice with Amount Tolerance Violation against Purchase Order (2-Way Matching) and Verify Hold Resolution Workflow complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_21}
+      - id: I2P-INV-22
+        name: "Review Supplier Invoice with Quantity Tolerance Violation (3-Way Matching) and Verify Hold Resolution Workflow"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_22
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Supplier Invoice with Quantity Tolerance Violation (3-Way Matching) and Verify Hold Resolution Workflow", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoices > Task > Manage Invoices", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [S03]}
+          - {id: S03, name: "Enter Invoice Number and then select Search. Note: You can also search with Invoice Date or Supplier Name / Number.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [S04]}
+          - {id: S04, name: "Select Yes.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [S05]}
+          - {id: S05, name: "Select the Invoice Number link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [S06]}
+          - {id: S06, name: "Select Holds and Approvals.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [S07]}
+          - {id: S07, name: "Review the hold reasons and verify the hold resolution workflow assigned to the approvers. Once the approvers take appropriate action on the hold resolution workflow, the hold will be released.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [S08]}
+          - {id: S08, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_22, next: [E01]}
+          - {id: E01, name: "Review Supplier Invoice with Quantity Tolerance Violation (3-Way Matching) and Verify Hold Resolution Workflow complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_22}
+      - id: I2P-INV-23
+        name: "Review Supplier Invoice with Tolerance Violation due to Quality Inspection (4-Way Matching)"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_23
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Supplier Invoice with Tolerance Violation due to Quality Inspection (4-Way Matching)", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoices > Task > Manage Invoices", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S03]}
+          - {id: S03, name: "Enter Invoice Number and then select Search. Note: You can also search with Invoice Date or Supplier Name / Number.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S04]}
+          - {id: S04, name: "Select Yes.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S05]}
+          - {id: S05, name: "Select the Invoice Number link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S06]}
+          - {id: S06, name: "Select Needs revalidation.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S07]}
+          - {id: S07, name: "Review the System Holds and then select Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S08]}
+          - {id: S08, name: "Select Holds and Approvals.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S09]}
+          - {id: S09, name: "Review the hold reason and verify the built quantity exceeds accepted quantity. Once the accepted quantity is matched with the invoice built quantity, the hold will be released.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [S10]}
+          - {id: S10, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_23, next: [E01]}
+          - {id: E01, name: "Review Supplier Invoice with Tolerance Violation due to Quality Inspection (4-Way Matching) complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_23}
+      - id: I2P-INV-24
+        name: "Review and Process Customer Refund Invoice"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Revised, 2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_24
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review and Process Customer Refund Invoice", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoices > Tasks > Manage Invoices", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S03]}
+          - {id: S03, name: "Enter the Invoice Number and select Search, or select the Advanced button to filter by Invoice Type as Payment Request. Note: If the Invoice Type field is not visible, select Add Fields to include it.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S04]}
+          - {id: S04, name: "Select the Invoice Number link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S05]}
+          - {id: S05, name: "Review the Invoice details.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S06]}
+          - {id: S06, name: "Select Navigator. - Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S07]}
+          - {id: S07, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S08]}
+          - {id: S08, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S09]}
+          - {id: S09, name: "Select Task .", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S10]}
+          - {id: S10, name: "Select Manage Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S11]}
+          - {id: S11, name: "Enter the Business Unit Invoice Number, Supplier and Supplier Number and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S12]}
+          - {id: S12, name: "Search the Supplier details and then highlight the Supplier line and then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S13]}
+          - {id: S13, name: "Select Invoice Number link which is in Validated Status.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S14]}
+          - {id: S14, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S15]}
+          - {id: S15, name: "Select Account in Draft.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S16]}
+          - {id: S16, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S17]}
+          - {id: S17, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S18]}
+          - {id: S18, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S19]}
+          - {id: S19, name: "Select Post to Ledger.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S20]}
+          - {id: S20, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [S21]}
+          - {id: S21, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_24, next: [E01]}
+          - {id: E01, name: "Review and Process Customer Refund Invoice complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_24}
+      - id: I2P-INV-25
+        name: "Review and Process Debit Memo from Return to Settlement"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_25
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review and Process Debit Memo from Return to Settlement", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S02]}
+          - {id: S02, name: "Navigate: Payables > Invoices > Task > Manage Invoices", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S03]}
+          - {id: S03, name: "Select Purchase Order from the Saved Search drop down.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S04]}
+          - {id: S04, name: "Select the Purchase Order which you want to review and debit memo from return settlement and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S05]}
+          - {id: S05, name: "Select the Invoice Number link for which Invoice type is Standard.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S06]}
+          - {id: S06, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S07]}
+          - {id: S07, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S08]}
+          - {id: S08, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S09]}
+          - {id: S09, name: "Select Approval.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S10]}
+          - {id: S10, name: "Select Initiate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S11]}
+          - {id: S11, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S12]}
+          - {id: S12, name: "Select the Invoice Number link for which Invoice type is Debit memo.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S13]}
+          - {id: S13, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S14]}
+          - {id: S14, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [S15]}
+          - {id: S15, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_25, next: [E01]}
+          - {id: E01, name: "Review and Process Debit Memo from Return to Settlement complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_25}
+      - id: I2P-INV-26
+        name: "Review and Process Employee Expense Invoice"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_26
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review and Process Employee Expense Invoice", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S02]}
+          - {id: S02, name: "Select Navigator. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S03]}
+          - {id: S03, name: "Select Payables. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S04]}
+          - {id: S04, name: "Select Invoices. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S05]}
+          - {id: S05, name: "Select Task . - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S06]}
+          - {id: S06, name: "Select Manage Invoices. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S07]}
+          - {id: S07, name: "Enter the Employee Expense Invoice Number and then select Search. Note: You can also search with Invoice Date or Supplier or Party Name. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S08]}
+          - {id: S08, name: "Search the Supplier details and then highlight the Supplier line and then select OK. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S09]}
+          - {id: S09, name: "Highlight the Invoice line and then select Actions. Note: Invoice Type should be Payment request. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S10]}
+          - {id: S10, name: "Select Edit. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S11]}
+          - {id: S11, name: "Select Expand Lines. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S12]}
+          - {id: S12, name: "Review the Distribution details. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S13]}
+          - {id: S13, name: "Select Invoice Actions. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S14]}
+          - {id: S14, name: "Select Validate. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S15]}
+          - {id: S15, name: "Select Save and Close. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S16]}
+          - {id: S16, name: "- Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S17]}
+          - {id: S17, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S18]}
+          - {id: S18, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S19]}
+          - {id: S19, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S20]}
+          - {id: S20, name: "Select Task .", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S21]}
+          - {id: S21, name: "Select Manage Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S22]}
+          - {id: S22, name: "Enter the Employee Expense Invoice Number and then select Search. Note: You can also search with Invoice Date or Supplier or Party Name.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S23]}
+          - {id: S23, name: "Search the Supplier details and then highlight the Supplier line and then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S24]}
+          - {id: S24, name: "Highlight the Invoice line and then select Actions. Note: Invoice Type should be Payment request.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S25]}
+          - {id: S25, name: "Select Edit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S26]}
+          - {id: S26, name: "Select Expand Lines.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S27]}
+          - {id: S27, name: "Review the Distribution details.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S28]}
+          - {id: S28, name: "Select Invoice Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S29]}
+          - {id: S29, name: "Select Validate.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S30]}
+          - {id: S30, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S31]}
+          - {id: S31, name: "- Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S32]}
+          - {id: S32, name: "Select Navigator. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S33]}
+          - {id: S33, name: "Select Payables. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S34]}
+          - {id: S34, name: "Select Invoices. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S35]}
+          - {id: S35, name: "Select Task . - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S36]}
+          - {id: S36, name: "Select Review Journal Entries. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S37]}
+          - {id: S37, name: "Enter the Ledger, Journal Source and select on Search. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S38]}
+          - {id: S38, name: "Select View Journal Entry. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S39]}
+          - {id: S39, name: "Select View Transaction. - Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S40]}
+          - {id: S40, name: "- Drill to GL", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S41]}
+          - {id: S41, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S42]}
+          - {id: S42, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S43]}
+          - {id: S43, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S44]}
+          - {id: S44, name: "Select Task .", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S45]}
+          - {id: S45, name: "Select Manage Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S46]}
+          - {id: S46, name: "Enter the Business Unit Invoice Number, Supplier and Supplier Number and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S47]}
+          - {id: S47, name: "Search the Supplier details and then highlight the Supplier line and then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S48]}
+          - {id: S48, name: "Select Invoice Number link which is in Validated Status.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S49]}
+          - {id: S49, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S50]}
+          - {id: S50, name: "Select Account in Draft.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S51]}
+          - {id: S51, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S52]}
+          - {id: S52, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S53]}
+          - {id: S53, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S54]}
+          - {id: S54, name: "Select Post to Ledger.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S55]}
+          - {id: S55, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S56]}
+          - {id: S56, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S57]}
+          - {id: S57, name: "Select Validated link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S58]}
+          - {id: S58, name: "Select Accounted link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S59]}
+          - {id: S59, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [S60]}
+          - {id: S60, name: "- Create Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_26, next: [E01]}
+          - {id: E01, name: "Review and Process Employee Expense Invoice complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_26}
+      - id: I2P-INV-27
+        name: "Review and Process Employee Expense with Project Detail"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_27
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review and Process Employee Expense with Project Detail", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S02]}
+          - {id: S02, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S03]}
+          - {id: S03, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S04]}
+          - {id: S04, name: "Select Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S05]}
+          - {id: S05, name: "Select Task .", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S06]}
+          - {id: S06, name: "Select Manage Invoices.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S07]}
+          - {id: S07, name: "Enter the Business Unit Invoice Number, Supplier and Supplier Number and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S08]}
+          - {id: S08, name: "Search the Supplier details and then highlight the Supplier line and then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S09]}
+          - {id: S09, name: "Select Invoice Number link which is in Validated Status.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S10]}
+          - {id: S10, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S11]}
+          - {id: S11, name: "Select Account in Draft.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S12]}
+          - {id: S12, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S13]}
+          - {id: S13, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S14]}
+          - {id: S14, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S15]}
+          - {id: S15, name: "Select Post to Ledger.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S16]}
+          - {id: S16, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S17]}
+          - {id: S17, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S18]}
+          - {id: S18, name: "Select Validated link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S19]}
+          - {id: S19, name: "Select Accounted link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S20]}
+          - {id: S20, name: "Review the Accounting details and the select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S21]}
+          - {id: S21, name: "Select Navigator. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S22]}
+          - {id: S22, name: "Select Payables. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S23]}
+          - {id: S23, name: "Select Invoices. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S24]}
+          - {id: S24, name: "Select Task . - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S25]}
+          - {id: S25, name: "Select Manage Invoices. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S26]}
+          - {id: S26, name: "Enter the Business Unit, Invoice Number, Supplier and Supplier Number and then select Search. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S27]}
+          - {id: S27, name: "Search the Supplier details and then highlight the Supplier line and then select OK. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S28]}
+          - {id: S28, name: "Highlight the Invoice line which Invoice Type as Payment request and then select Actions. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S29]}
+          - {id: S29, name: "Select Edit. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S30]}
+          - {id: S30, name: "Select Expand Lines. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S31]}
+          - {id: S31, name: "Review the Distribution details. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S32]}
+          - {id: S32, name: "Review the Project details. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S33]}
+          - {id: S33, name: "Select Invoice Actions. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S34]}
+          - {id: S34, name: "Select Validate. - Create Invoice", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S35]}
+          - {id: S35, name: "Select Navigator. - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S36]}
+          - {id: S36, name: "Select Payables. - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S37]}
+          - {id: S37, name: "Select Invoices. - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S38]}
+          - {id: S38, name: "Select Task . - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S39]}
+          - {id: S39, name: "Select Review Journal Entries. - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S40]}
+          - {id: S40, name: "Enter the Ledger, Journal Source and select on Search. - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S41]}
+          - {id: S41, name: "Select View Journal Entry. - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [S42]}
+          - {id: S42, name: "Select View Transaction. - Drill to GL Journal", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_27, next: [E01]}
+          - {id: E01, name: "Review and Process Employee Expense with Project Detail complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_27}
+      - id: I2P-INV-28
+        name: "Track Scanned Supplier Invoice (IDR) Status"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_inv_28
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Track Scanned Supplier Invoice (IDR) Status", type: startEvent, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Schedule Processes > Schedule New Process > Name drop-down", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S03]}
+          - {id: S03, name: "Select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S04]}
+          - {id: S04, name: "Enter Invoice Documents in the Name box and select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S05]}
+          - {id: S05, name: "Select the Invoice Documents Recognition Tracking report and click OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S06]}
+          - {id: S06, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S07]}
+          - {id: S07, name: "Enter the parameters and select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S08]}
+          - {id: S08, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S09]}
+          - {id: S09, name: "Click on Refresh icon to see updated status of the process. select Invoice Document Recognition Tracking Report process should be tagged as Succeeded.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [S10]}
+          - {id: S10, name: "Download the Tracking report and review.", type: userTask, lane: AP_SPEC, ref: sg_i2p_inv_28, next: [E01]}
+          - {id: E01, name: "Track Scanned Supplier Invoice (IDR) Status complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_inv_28}
+  - id: I2P-PAY
+    name: Payments
+    chapter: 2
+    page: 207
+    processes:
+      - id: I2P-PAY-01
+        name: Run Payment Process Requests
+        page: 207
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        status: l4-draft
+        notes: "Interim: three-level payment release approval; EFT (ACH094) and payee-match files to RBC by SFTP (I2P-PAY-Q17, I2P-PAY-Q23)."
+        steps:
+          - {id: S01, name: "Payment run due (scheduled or on request)", type: startEvent, lane: AP_SPEC, ref: ppr_process, next: [S02]}
+          - {id: S02, name: "Submit payment process request: selection criteria, disbursement bank account, payment process profile, review options", type: userTask, lane: AP_SPEC, ref: check_payments, next: [S03]}
+          - {id: S03, name: "Select installments by business unit, currency and payment method", type: serviceTask, lane: SYS_AP, ref: ppr_process, app_service: Payment Process Request, next: [S04]}
+          - {id: S04, name: "Review installments?", type: exclusiveGateway, lane: AP_SPEC, ref: ppr_process,
+             next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+          - {id: S05, name: "Review selected installments; add or remove documents", type: userTask, lane: AP_SPEC, ref: ppr_process, next: [S06]}
+          - {id: S06, name: "Validate documents and build proposed payments", type: serviceTask, lane: SYS_PAY, ref: ppr_process, app_service: Build Payments,
+             notes: "Failures reject documents or stop the request for review, per its handling options", next: [S07]}
+          - {id: S07, name: "Validation errors?", type: exclusiveGateway, lane: SYS_PAY, ref: ppr_process,
+             next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+          - {id: S08, name: "Resolve errors (remove documents or payments) and retry", type: userTask, lane: AP_SPEC, ref: ppr_process, next: [S06]}
+          - {id: S09, name: "Review and approve proposed payments", type: userTask, lane: AP_MGR, ref: pay_actions_legacy,
+             notes: "With payment approval enabled the run stops here; approvers can remove payments. Levels are open question I2P-PAY-Q23.", next: [S10]}
+          - {id: S10, name: "Create payment file or print cheques; create positive pay file", type: serviceTask, lane: SYS_PAY, ref: check_payments, app_service: Payment Files, next: [S11]}
+          - {id: S11, name: "Transmit payment and positive pay files to the bank", type: serviceTask, lane: SYS_PAY, ref: elec_payments, app_service: Payment Files, next: [E01]}
+          - {id: E01, name: "Payments issued", type: endEvent, lane: BANK, ref: elec_payments}
+      - id: I2P-PAY-02
+        name: Record Manual and Single Payments
+        page: 207
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: Page provisional
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start payment process request, type: startEvent, lane: PAY_PROC, page: 207, next: [S02]}
+          - {id: S02, name: Choose submission method, type: exclusiveGateway, lane: PAY_PROC, page: 207, next: [{to: S03, label: Direct Submission}, {to: S04, label: Use Template}]}
+          - {id: S03, name: Submit payment process request directly, type: userTask, lane: PAY_PROC, page: 207, next: [E01]}
+          - {id: S04, name: Create payment process request template, type: userTask, lane: PAY_PROC, page: 207, next: [S05]}
+          - {id: S05, name: Configure selection criteria on template, type: userTask, lane: PAY_PROC, page: 207, notes: "Set Pay through date (latest due), Pay from date (earliest due), From payment priority (lowest), and To payment priority (highest)", next: [S06]}
+          - {id: S06, name: Schedule the template for later submission, type: userTask, lane: PAY_PROC, page: 207, next: [E01]}
+          - {id: E01, name: Payment process request submitted, type: endEvent, lane: PAY_PROC, page: 207}
+      - id: I2P-PAY-03
+        name: Void, Stop and Reissue Payments
+        page: 207
+        node_type: process
+        primary_role: AP_SUPV
+        relevance: standard
+        status: l4-draft
+        notes: "Interim: void cheque process map P2P-NS141 and report CR10 (I2P-PAY-Q15)."
+        steps:
+          - {id: S01, name: "Payment problem (lost or stale cheque, wrong payee, supplier request)", type: startEvent, lane: AP_SPEC, ref: pay_actions_legacy, next: [S02]}
+          - {id: S02, name: "Action?", type: exclusiveGateway, lane: AP_SPEC, ref: pay_actions_legacy,
+             next: [{to: S03, label: "Stop payment"}, {to: S06, label: "Void"}]}
+          - {id: S03, name: "Ask the bank to stop the payment", type: manualTask, lane: AP_SPEC, ref: pay_actions_legacy, next: [S04]}
+          - {id: S04, name: "Record stop payment (status Stop initiated)", type: userTask, lane: AP_SPEC, ref: pay_actions_legacy, next: [S05]}
+          - {id: S05, name: "Bank confirms stop?", type: exclusiveGateway, lane: AP_SPEC, ref: pay_actions_legacy,
+             next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+          - {id: S07, name: "Cancel stop", type: userTask, lane: AP_SPEC, ref: pay_actions_legacy, next: [E02]}
+          - {id: S06, name: "Void payment (void date and accounting date)", type: userTask, lane: AP_SUPV, ref: pay_actions_legacy, next: [S08]}
+          - {id: S08, name: "Reissue?", type: exclusiveGateway, lane: AP_SUPV, ref: pay_actions_legacy,
+             next: [{to: E03, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: E01, name: "Payment voided", type: endEvent, lane: AP_SUPV, ref: pay_actions_legacy}
+          - {id: E02, name: "Payment stands", type: endEvent, lane: AP_SPEC, ref: pay_actions_legacy}
+          - {id: E03, name: "Pay again: to I2P-PAY-01 or I2P-PAY-02", type: endEvent, lane: AP_SUPV, ref: pay_actions_legacy}
+      - id: I2P-PAY-04
+        name: Record Accounting for Payments
+        page: 254
+        node_type: process
+        primary_role: AP_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "The section contains several independent configuration areas: predefined event classes/types (p254), missing conversion rate settings (p255), cross-currency accounting rules (p256), and accrual method differences (p257). Each is modeled as a branch from the 'Which setup area?' gateway."
+        steps:
+          - {id: S01, name: Start accounting configuration, type: startEvent, lane: SYS_FIN, page: 254, next: [S02]}
+          - {id: S02, name: "Which setup area?", type: exclusiveGateway, lane: SYS_FIN, page: 254, next: [{to: S03, label: Event Classes and Types}, {to: S04, label: Missing Conversion Rates}, {to: S05, label: Cross-Currency Accounting}, {to: S06, label: Accrual Methods}]}
+          - {id: S03, name: Configure event classes and types, type: userTask, lane: SYS_FIN, page: 254, notes: "Includes Adjustment Entry, Bills Payable, Credit/Debit Memos, Escheated Payments, Invoices, Payments, Prepayment Applications, Prepayments, Reconciled Payments, Refunds, and Third-Party Merge.", next: [E01]}
+          - {id: S04, name: Configure missing conversion rate settings, type: userTask, lane: SYS_FIN, page: 255, notes: "Set 'Require conversion rate entry' on the Manage Common Options for Payables and Procurement page.", next: [E01]}
+          - {id: S05, name: Configure cross-currency accounting, type: userTask, lane: SYS_FIN, page: 256, notes: Defines how entries are recorded in both invoice and payment currencies using conversion rates., next: [E01]}
+          - {id: S06, name: Configure accrual methods, type: userTask, lane: SYS_FIN, page: 257, notes: "Choose between perpetual (accrued on receipt) and period end (no accounting at receipt; requires manual reversal process).", next: [E01]}
+          - {id: E01, name: Accounting configuration complete, type: endEvent, lane: SYS_FIN, page: 257}
+      - id: I2P-PAY-05
+        name: Process Payment Files
+        page: 258
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: standard
+        notes: "Payment formats, transmission, positive pay; split confirmed in Wave 4"
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 258, next: [S02]}
+          - {id: S02, name: "Which profile type to create?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 258, next: [{to: S03, label: "ISO (Electronic/Printed)"}, {to: S14, label: Payment Process Request}]}
+          - {id: S03, name: Create ISO payment process profile, type: userTask, lane: FIN_APP_ADMIN, page: 258, notes: "Set Name to ISO_PPP_XXX, Code to ISO_Code_XXX, From Date today, Payment File Format to ISO20022 Common Global Implementation Format, Processing Type to Electronic or Printed (see page 264), and select appropriate tabs for grouping rules", next: [S04]}
+          - {id: S04, name: Configure payment system settings, type: userTask, lane: FIN_APP_ADMIN, page: 259, notes: "Set Payment System to ISO20022 Payment System; for Settings_CGI use ISO_UCM_Upload; for Settings_SEPA enter today's date in To Date", next: [S05]}
+          - {id: S05, name: Set grouping and reporting rules, type: userTask, lane: FIN_APP_ADMIN, page: 259, notes: "Enable all options on Usage Rules; select required check boxes on Payment File tab (Overrides/Delivery Channel); set Reporting to Payment File Register Format with Document Detail and E-Mail delivery method", next: [S06]}
+          - {id: S06, name: Save and close profile, type: userTask, lane: FIN_APP_ADMIN, page: 259, next: [E01]}
+          - {id: E01, name: "End: ISO profile created", type: endEvent, lane: FIN_APP_ADMIN, page: 259}
+          - {id: S08, name: Submit payment process request, type: userTask, lane: AP_SPEC, page: 260, notes: "Enter Name ISO_PPRXXX and Invoice Group 129Group; select BofA-204 bank account and the created payment process profile; set conversion to Corporate; enable review options and stop on failure", next: [S09]}
+          - {id: S09, name: Monitor submission status, type: serviceTask, lane: SYS_PAY, page: 260, app_service: Payment Submission Monitoring, notes: Refresh until Succeeded is displayed for both Initiate Payment Process Request and Payables Selected Installments Report processes, next: [S10]}
+          - {id: S10, name: Review selected installments, type: userTask, lane: AP_SPEC, page: 261, notes: "On the Review Installments page click Submit and confirm with OK; status changes to Pending proposed payment review", next: [S11]}
+          - {id: S11, name: Review proposed payments, type: userTask, lane: AP_SPEC, page: 261, notes: "On the Review Proposed Payments page click Resume Payment Process and confirm with OK; status changes to Payments completed", next: [S12]}
+          - {id: S12, name: Transmit payment files, type: userTask, lane: AP_SPEC, page: 261, notes: "Enter the payment process request name and click the payment file number; view invoices via the eyeglasses icon", next: [E02]}
+          - {id: E02, name: "End: Payment files transmitted", type: endEvent, lane: AP_SPEC, page: 261}
+          - {id: S14, name: Alternative path to submission, type: userTask, lane: AP_SPEC, page: 260, notes: Direct branch for submitting a payment process request without prior profile creation steps in this flow, next: [S08]}
+      - id: I2P-PAY-06
+        name: "Initiate Quick Payment"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (March Update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_pay_06
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Initiate Quick Payment", type: startEvent, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Payments > Tasks > Create Payment", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S03]}
+          - {id: S03, name: "Fill the mandatory fields. Note: Select Type as Quick.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S04]}
+          - {id: S04, name: "Select Add Icon.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S05]}
+          - {id: S05, name: "Search for Invoices and select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S06]}
+          - {id: S06, name: "Select Invoice and select Apply.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S07]}
+          - {id: S07, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S08]}
+          - {id: S08, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S09]}
+          - {id: S09, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S10]}
+          - {id: S10, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S11]}
+          - {id: S11, name: "Select Manage Payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S12]}
+          - {id: S12, name: "Select Payment Type as Quick and select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S13]}
+          - {id: S13, name: "Select Payment Number.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S14]}
+          - {id: S14, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S15]}
+          - {id: S15, name: "Select Account in Draft.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S16]}
+          - {id: S16, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S17]}
+          - {id: S17, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S18]}
+          - {id: S18, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S19]}
+          - {id: S19, name: "Select Post to Ledger.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S20]}
+          - {id: S20, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [S21]}
+          - {id: S21, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_06, next: [E01]}
+          - {id: E01, name: "Initiate Quick Payment complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_pay_06}
+      - id: I2P-PAY-07
+        name: "Record Manual Payment"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Revised, 2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_pay_07
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Record Manual Payment", type: startEvent, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Payments > Tasks > Create Payment > Type as Manual", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S03]}
+          - {id: S03, name: "Enter the mandatory fields in Create Payment.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S04]}
+          - {id: S04, name: "Select Manual- All Currency for Payment Process Profile.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S05]}
+          - {id: S05, name: "Select Add.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S06]}
+          - {id: S06, name: "Search for invoices and select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S07]}
+          - {id: S07, name: "Select Invoice and select Apply.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S08]}
+          - {id: S08, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S09]}
+          - {id: S09, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S10]}
+          - {id: S10, name: "Please note down the payment Number Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S11]}
+          - {id: S11, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S12]}
+          - {id: S12, name: "Select Manage Payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S13]}
+          - {id: S13, name: "Enter the payment number that you noted and select Search", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S14]}
+          - {id: S14, name: "Select Payment Number.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S15]}
+          - {id: S15, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S16]}
+          - {id: S16, name: "Select Account in Draft.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S17]}
+          - {id: S17, name: "Select View Accounting", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S18]}
+          - {id: S18, name: "Review the Payment and then Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S19]}
+          - {id: S19, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S20]}
+          - {id: S20, name: "Select Post to ledger.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [S21]}
+          - {id: S21, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_07, next: [E01]}
+          - {id: E01, name: "Record Manual Payment complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_pay_07}
+      - id: I2P-PAY-08
+        name: "Record Supplier Refund"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_pay_08
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Record Supplier Refund", type: startEvent, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Payments > Tasks > Create Payment", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [S03]}
+          - {id: S03, name: "Fill the Mandatory Payments Details and select Add Icon.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [S04]}
+          - {id: S04, name: "Search for invoices and select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [S05]}
+          - {id: S05, name: "Select Invoices. Note: the total payment amount must be in negative.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [S06]}
+          - {id: S06, name: "Select Apply.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [S07]}
+          - {id: S07, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [S08]}
+          - {id: S08, name: "Select Save and Close.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_08, next: [E01]}
+          - {id: E01, name: "Record Supplier Refund complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_pay_08}
+      - id: I2P-PAY-09
+        name: "Submit Electronic Payment Request for Customer Refund"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_pay_09
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Submit Electronic Payment Request for Customer Refund", type: startEvent, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Payments > Tasks", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S03]}
+          - {id: S03, name: "Select Submit Payment Process Request.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S04]}
+          - {id: S04, name: "Enter a Name for the PPR, select a PPR Template as Customer Refund Electronic.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S05]}
+          - {id: S05, name: "Select Payment and Processing Options.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S06]}
+          - {id: S06, name: "Enable Review installments and Review proposed payments then select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S07]}
+          - {id: S07, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S08]}
+          - {id: S08, name: "Select Manage Payment Process Requests.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S09]}
+          - {id: S09, name: "Search for the PPR submitted by populating the necessary search parameters. Click Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S10]}
+          - {id: S10, name: "Check the Status of the PPR submitted. If actions are required to be done, an arrow (→) will appear under the Action column.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S11]}
+          - {id: S11, name: "Review Installments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S12]}
+          - {id: S12, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S13]}
+          - {id: S13, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S14]}
+          - {id: S14, name: "Select Payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S15]}
+          - {id: S15, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S16]}
+          - {id: S16, name: "Select Manage Payment Process Requests.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S17]}
+          - {id: S17, name: "Enter the required fields and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S18]}
+          - {id: S18, name: "Check the Status of the PPR submitted. If actions are required to be done, an arrow (→) will appear under the Action column.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S19]}
+          - {id: S19, name: "Review Installments and then select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S20]}
+          - {id: S20, name: "Select the Refresh icon to update the stage and status of the PPR until the arrow appears.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S21]}
+          - {id: S21, name: "Check the Status of the PPR submitted. If actions are required to be done, an arrow (→) will appear under the Action column.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S22]}
+          - {id: S22, name: "Review Proposed Payments and then select Resume Payment Process.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S23]}
+          - {id: S23, name: "Select Refresh icon to update the stage and status of the PPR until its completed.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S24]}
+          - {id: S24, name: "Select the Number link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S25]}
+          - {id: S25, name: "Scroll down and copy the Paper Document number for the required Business Unit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S26]}
+          - {id: S26, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S27]}
+          - {id: S27, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S28]}
+          - {id: S28, name: "Select Tasks.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S29]}
+          - {id: S29, name: "Select Manage Payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S30]}
+          - {id: S30, name: "Enter the Payment Number which you copied then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S31]}
+          - {id: S31, name: "Select the Payment Number link.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S32]}
+          - {id: S32, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S33]}
+          - {id: S33, name: "Select Account in Draft.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S34]}
+          - {id: S34, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S35]}
+          - {id: S35, name: "Review the Accounting details then select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S36]}
+          - {id: S36, name: "Select Actions.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S37]}
+          - {id: S37, name: "Select Post to Ledger.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S38]}
+          - {id: S38, name: "Select View Accounting.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S39]}
+          - {id: S39, name: "Review the Accounting details then select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S40]}
+          - {id: S40, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [S41]}
+          - {id: S41, name: "Select Done.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_09, next: [E01]}
+          - {id: E01, name: "Submit Electronic Payment Request for Customer Refund complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_pay_09}
+      - id: I2P-PAY-10
+        name: "Submit Electronic Payment Request for Employee Expense"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_pay_10
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Submit Electronic Payment Request for Employee Expense", type: startEvent, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Payments > Task", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S03]}
+          - {id: S03, name: "Select Submit Payment Process Request.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S04]}
+          - {id: S04, name: "Enter the Name for PPR.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S05]}
+          - {id: S05, name: "Select Templete type as US Employee Expense Electronic from the drop-down.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S06]}
+          - {id: S06, name: "Fill all the details and then select Payment and Processing Options.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S07]}
+          - {id: S07, name: "Enable Review installments and Review Proposed Payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S08]}
+          - {id: S08, name: "Select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S09]}
+          - {id: S09, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S10]}
+          - {id: S10, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S11]}
+          - {id: S11, name: "Select Payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S12]}
+          - {id: S12, name: "Select Task .", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S13]}
+          - {id: S13, name: "Select Manage Payment Process Request.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S14]}
+          - {id: S14, name: "Fill all the mandatory fields the select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S15]}
+          - {id: S15, name: "Check the Status of the PPR submitted. If actions are required to be done, an arrow (→) will appear under the Action column.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S16]}
+          - {id: S16, name: "Review Installments and then select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S17]}
+          - {id: S17, name: "Select Refresh icon to update the stage and status of the PPR.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S18]}
+          - {id: S18, name: "Check the Status of the PPR submitted. If actions are required to be done, an arrow (→) will appear under the Action column.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S19]}
+          - {id: S19, name: "Review Proposed Payments and then select Resume Payment Process", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S20]}
+          - {id: S20, name: "Select Refresh icon to update the stage and status of the PPR.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [S21]}
+          - {id: S21, name: "Payment file Creation - Automatic submission If PPR was submitted with \"Create Payment Files Immediately\" = Yes, process will automatically proceed with payment file creation. Once Format Payment File process has been completed, electronic payment files will be created.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_10, next: [E01]}
+          - {id: E01, name: "Submit Electronic Payment Request for Employee Expense complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_pay_10}
+      - id: I2P-PAY-11
+        name: "Submit Request for Check Payment"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_pay_11
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Submit Request for Check Payment", type: startEvent, lane: AP_SPEC, ref: sg_i2p_pay_11, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Payments > Tasks", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_11, next: [S03]}
+          - {id: S03, name: "Select Submit Payment Process Request.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_11, next: [S04]}
+          - {id: S04, name: "Enter the Name for PPR.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_11, next: [S05]}
+          - {id: S05, name: "Select Templet type as Check from the drop-down.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_11, next: [S06]}
+          - {id: S06, name: "Fill all the mandatory fields and select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_11, next: [E01]}
+          - {id: E01, name: "Submit Request for Check Payment complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_pay_11}
+      - id: I2P-PAY-12
+        name: "Submit Request for Supplier Invoice Electronic Payment"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_pay_12
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Submit Request for Supplier Invoice Electronic Payment", type: startEvent, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Payments > Tasks", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S03]}
+          - {id: S03, name: "Select Submit Payment Process Request.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S04]}
+          - {id: S04, name: "Enter the Name for PPR.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S05]}
+          - {id: S05, name: "Select Template type as Electronic from the drop-down.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S06]}
+          - {id: S06, name: "Select Payment and Processing Options.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S07]}
+          - {id: S07, name: "Enable Review installments and Review proposed payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S08]}
+          - {id: S08, name: "Complete the required fields and then select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S09]}
+          - {id: S09, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S10]}
+          - {id: S10, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S11]}
+          - {id: S11, name: "Select Payments.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S12]}
+          - {id: S12, name: "Select Task.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S13]}
+          - {id: S13, name: "Select Manage Payment Process Request.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S14]}
+          - {id: S14, name: "Enter the required fields and then select Search.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S15]}
+          - {id: S15, name: "Check the Status of the PPR submitted. If actions are required to be done, an arrow (→) will appear under the Action column.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S16]}
+          - {id: S16, name: "Select Refresh icon to update the stage and status of the PPR.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [S17]}
+          - {id: S17, name: "Payment file Creation - Automatic submission If PPR was submitted with \"Create Payment Files Immediately\" = Yes, process will automatically proceed with payment file creation. Once Format Payment File process has been completed, electronic payment files will be created.", type: userTask, lane: AP_SPEC, ref: sg_i2p_pay_12, next: [E01]}
+          - {id: E01, name: "Submit Request for Supplier Invoice Electronic Payment complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_pay_12}
+
+  - id: I2P-BAL
+    name: Accounts Payable Balances
+    chapter: 3
+    page: 345
+    processes:
+      - id: I2P-BAL-01
+        name: Review Payables Reports
+        page: 345
+        node_type: inquiry
+        primary_role: AP_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "The section lists several predefined reports across multiple categories (Invoices, Payments, Payables to Ledger Reconciliation, Period Close, Prepayments, Income Tax and Withholding, Netting). The guide also mentions that reports can be scheduled via Scheduled Processes or accessed in the Reports and Analytics work area. A configuration flow is modeled for selecting which report type to run."
+        steps:
+          - {id: S01, name: Select a predefined Payables report category, type: startEvent, lane: AP_MGR, page: 345, next: [S02]}
+          - {id: S02, name: "Which report type to run?", type: exclusiveGateway, lane: SYS_FIN, page: 345, next: [{to: S03, label: Invoices}, {to: S04, label: Payments}, {to: S05, label: Payables to Ledger Reconciliation}, {to: S06, label: Period Close}, {to: S07, label: Prepayments}, {to: S08, label: Income Tax and Withholding}, {to: S09, label: Netting}]}
+          - {id: S03, name: Select an Invoice report, type: userTask, lane: AP_MGR, page: 345, notes: "Options include: Import Payables Invoices Report; Payables Credit Memo Matching Report; Payables Invoice Aging Report; Supplier Balance Aging Report; Payables Invoice Audit by Voucher Number; Payables Invoice Audit Listing; Payables Invoice Register.", next: [E01]}
+          - {id: S04, name: Select a Payments report, type: userTask, lane: AP_MGR, page: 346, notes: "Options include: Payables Cash Requirement Report; Payables Payment Requests Import Report; Payables Discounts taken and Lost Report; Payables Payment Register; Payables Selected Installments Report; Payment Audit by Voucher Number Report; Update Matured Bills Payable Status report; Escheated Payments Listing Report.", next: [E01]}
+          - {id: S05, name: Select a Payables to Ledger Reconciliation report, type: userTask, lane: AP_MGR, page: 346, notes: "Option: Payables to Ledger Reconciliation Report.", next: [E01]}
+          - {id: S06, name: Select a Period Close report, type: userTask, lane: AP_MGR, page: 347, notes: "Options include: Payables Open Items Revaluation Report; Payables Period Close Exceptions Report; Payables Posted Invoice Register; Payables Posted Payment Register; Payables Trial Balance Report; Payables Unaccounted Transactions and Sweep Report.", next: [E01]}
+          - {id: S07, name: Select a Prepayments report, type: userTask, lane: AP_MGR, page: 347, notes: "Option: Prepayment Remittance Notice.", next: [E01]}
+          - {id: S08, name: Select an Income Tax and Withholding report, type: userTask, lane: AP_MGR, page: 347, notes: "Options include: Payables Withholding Tax by Tax Authority; Payables Withholding Tax Letter; Payables Withholding Tax Report; Update and Report Income Tax Details.", next: [E01]}
+          - {id: S09, name: Select a Netting report, type: userTask, lane: AP_MGR, page: 348, notes: "Options include: Netting Settlement Letter; Netting Reversal Letter; Netting Settlement Report; Netting Settlement Listing.", next: [E01]}
+          - {id: E01, name: Run report from Scheduled Processes or Reports and Analytics, type: endEvent, lane: SYS_FIN, page: 345}
+      - id: I2P-BAL-02
+        name: Submit Invoice Reports
+        page: 351
+        node_type: report
+        primary_role: AP_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "The section contains a list of independent reports with different execution methods (Reports and Analytics vs Scheduled Processes). The process is modeled as an exclusive gateway over the report choice, each branch ending in its own end event. Parameters for each report are included in the notes for that step."
+        steps:
+          - {id: S01, name: Select which invoice report to run, type: startEvent, lane: AP_MGR, page: 351, next: [S02]}
+          - {id: S02, name: Choose report type, type: exclusiveGateway, lane: SYS_PAY, page: 351, next: [{to: S03, label: Payables Negative Supplier Balance Report}, {to: S04, label: Payables Invoice Aging Report}, {to: S05, label: Supplier Balance Aging Report}, {to: S06, label: Payables Key Indicators Report}, {to: S07, label: Workflow Rules Report}, {to: S08, label: Approval Groups Report}, {to: S09, label: Payables Matched and Modified Receipts Report}, {to: S10, label: Payables Matching Detail Report}, {to: S11, label: Payables Matching Hold Detail Report}, {to: S12, label: Payables Invoice Audit Listing}, {to: S13, label: Payables Invoice Audit by Voucher Number Listing}, {to: S14, label: Payables Invoice Register}, {to: S15, label: Prepayment Remittance Notice}, {to: S16, label: Payables Credit Memo Matching Report}, {to: S17, label: Import Payables Invoices Report}]}
+          - {id: S03, name: Run Negative Supplier Balance report from Reports and Analytics, type: userTask, lane: AP_MGR, page: 351, notes: "Navigate to Shared Folders > Financials > Payables > Invoices. Parameters: Business Unit, As-of Accounting Date, Include Write Offs, Supplier, Liability Account.", next: [E01]}
+          - {id: S04, name: Run Invoice Aging report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 353, notes: "Schedule and run from Scheduled Processes work area. Parameters: Business Unit, Sort Invoices By (Invoice type/trading partner), Include Invoice Detail, Include Supplier Site Detail, Minimum Amount Due, Maximum Amount Due, Invoice Type, Supplier or Party, Aging Period.", next: [E02]}
+          - {id: S05, name: Run Supplier Balance Aging report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 355, notes: "Schedule and run from Scheduled Processes work area. Parameters: Ledger (Required), Business Unit, Include Invoice Detail, Include Supplier Site Detail, Invoice Type, Party Name, Aging Period (Required), Balance As-of Date (Required), Account Range.", next: [E03]}
+          - {id: S06, name: Run Key Indicators report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 359, notes: "Schedule and run from Scheduled Processes work area. Parameters: Business Unit, Period Name, Include Invoice Details, Invoice Entered By.", next: [E04]}
+          - {id: S07, name: Run Workflow Rules report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 360, notes: "Schedule and run from Scheduled Processes work area. Parameter: Workflow.", next: [E05]}
+          - {id: S08, name: Run Approval Groups report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 362, notes: Schedule and run from Scheduled Processes work area. No parameters required., next: [E06]}
+          - {id: S09, name: Run Matched/Modified Receipts report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 363, notes: "Schedule and run from Scheduled Processes work area. Parameters: Business Unit, Supplier Name, Supplier Site, Invoice Status, From/To Receipt Modification Date.", next: [E07]}
+          - {id: S10, name: Run Matching Detail report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 365, notes: "Schedule and run from Scheduled Processes work area. Parameters: Business Unit (mandatory), Invoice Number, Purchase Order Number, Receipt Number, Consumption Advice Number.", next: [E08]}
+          - {id: S11, name: Run Matching Hold Detail report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 367, notes: "Schedule and run from Scheduled Processes work area. Parameters: Business Unit, Matching Hold Status (Hold/Release), Supplier Name, From/To Hold or Release Date, Report Type.", next: [E09]}
+          - {id: S12, name: Run Invoice Audit Listing from Reports and Analytics, type: userTask, lane: AP_MGR, page: 368, notes: "Navigate to Shared Folders > Financials > Payables > Invoices. Parameters: Business Unit, Invoice Type, Begin Invoice Date, Minimum Invoice Amount.", next: [E10]}
+          - {id: S13, name: Run Audit by Voucher Number from Reports and Analytics, type: userTask, lane: AP_MGR, page: 371, notes: "Navigate to Shared Folders > Financials > Payables > Invoices. Parameters: Business Unit, Sequence, Voucher Number.", next: [E11]}
+          - {id: S14, name: Run Invoice Register from Scheduled Processes or Reports and Analytics, type: userTask, lane: AP_MGR, page: 373, notes: "Schedule via Scheduled Processes (Analytics Publisher) or navigate to Shared Folders > Financials > Payables > Invoices (Transactional Business Intelligence). Parameters: Business Unit, Supplier, Entered By, Invoice Group, Invoice Type, Canceled/Unvalidated filters.", next: [E12]}
+          - {id: S15, name: Run Prepayment Remittance Notice from Scheduled Processes, type: userTask, lane: AP_MGR, page: 376, notes: "Schedule and run from Scheduled Processes work area. Parameters: Business Unit, Supplier Name, Invoice Number, Prepayment Number, From/To Date, Sender Name, Sender Title, Sender Phone.", next: [E13]}
+          - {id: S16, name: Run Credit Memo Matching report from Reports and Analytics, type: userTask, lane: AP_MGR, page: 379, notes: "Navigate to Shared Folders > Financials > Payables > Invoices. Parameters: Business Unit, Supplier Type, Supplier, Supplier Number, Currency, Invoice Amount Between, Accounting Date Between, Credit Memo Date Between.", next: [E14]}
+          - {id: S17, name: Run Import Payables Invoices report from Scheduled Processes, type: userTask, lane: AP_MGR, page: 380, notes: Schedule and run from Scheduled Processes work area. Automatically generated by the Import Payables Invoices process., next: [E15]}
+          - {id: E01, name: "End: Negative Supplier Balance Report", type: endEvent, lane: SYS_PAY, page: 352}
+          - {id: E02, name: "End: Invoice Aging Report", type: endEvent, lane: SYS_PAY, page: 354}
+          - {id: E03, name: "End: Supplier Balance Aging Report", type: endEvent, lane: SYS_PAY, page: 356}
+          - {id: E04, name: "End: Key Indicators Report", type: endEvent, lane: SYS_PAY, page: 359}
+          - {id: E05, name: "End: Workflow Rules Report", type: endEvent, lane: SYS_PAY, page: 361}
+          - {id: E06, name: "End: Approval Groups Report", type: endEvent, lane: SYS_PAY, page: 362}
+          - {id: E07, name: "End: Matched and Modified Receipts Report", type: endEvent, lane: SYS_PAY, page: 363}
+          - {id: E08, name: "End: Matching Detail Report", type: endEvent, lane: SYS_PAY, page: 365}
+          - {id: E09, name: "End: Matching Hold Detail Report", type: endEvent, lane: SYS_PAY, page: 367}
+          - {id: E10, name: "End: Invoice Audit Listing", type: endEvent, lane: SYS_PAY, page: 368}
+          - {id: E11, name: "End: Audit by Voucher Number Listing", type: endEvent, lane: SYS_PAY, page: 371}
+          - {id: E12, name: "End: Invoice Register", type: endEvent, lane: SYS_PAY, page: 374}
+          - {id: E13, name: "End: Prepayment Remittance Notice", type: endEvent, lane: SYS_PAY, page: 377}
+          - {id: E14, name: "End: Credit Memo Matching Report", type: endEvent, lane: SYS_PAY, page: 380}
+          - {id: E15, name: "End: Import Payables Invoices Report", type: endEvent, lane: SYS_PAY, page: 380}
+      - id: I2P-BAL-03
+        name: Submit Payments Reports
+        page: 381
+        node_type: report
+        primary_role: AP_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "The section contains multiple independent report definitions (Payables Cash Requirement, Import, Discounts Taken and Lost, Payment Register, Audit by Voucher Number, Selected Installments, Update Matured Bills Payable Status). Each is modeled as a separate branch from the 'Which report?' gateway. The Escheated Payments Listing Report includes an explicit 4-step procedure which is preserved in its branch."
+        steps:
+          - {id: S01, name: Start submission process, type: startEvent, lane: AP_MGR, page: 381, next: [S02]}
+          - {id: S02, name: "Which report?", type: exclusiveGateway, lane: AP_MGR, page: 381, next: [{to: S03, label: Cash Requirement}, {to: S04, label: Import}, {to: S05, label: Discounts Taken and Lost}, {to: S06, label: Payment Register}, {to: S07, label: Audit by Voucher Number}, {to: S08, label: Selected Installments}, {to: S09, label: Update Matured Bills Payable Status}, {to: S10, label: Escheated Payments Listing}]}
+          - {id: S03, name: Run Payables Cash Requirement Report, type: userTask, lane: AP_MGR, page: 382, notes: "Parameters: Payment Business Unit, Template, Pay Through Date, Payment Date, Summary Option (No/Yes), Include Unvalidated Invoices, Include Unapproved Invoices, Included Selected Invoices.", next: [E01]}
+          - {id: S04, name: Run Payables Payment Requests Import Report, type: userTask, lane: AP_MGR, page: 384, notes: "Required parameter: Request ID.", next: [E02]}
+          - {id: S05, name: Run Payables Discounts Taken and Lost Report, type: userTask, lane: AP_MGR, page: 387, notes: "Parameters: Business Unit, Supplier Type, Supplier, Payment Date Between (OTBI only), Accounting Date Between (OTBI only), Payment Amount Between (OTBI only), Supplier Number (OTBI only), Currency (OTBI only), View Selector (OTBI only).", next: [E03]}
+          - {id: S06, name: Run Payables Payment Register, type: userTask, lane: AP_MGR, page: 390, notes: "Parameters: Business Unit, Payment Type, Supplier Type, Supplier, Supplier Number, Bank, Bank Branch, Bank Account, Payment Amount Between, Business Unit Context (Analytics Publisher only), From Date/To Date.", next: [E04]}
+          - {id: S07, name: Run Payment Audit by Voucher Number Report, type: userTask, lane: AP_MGR, page: 392, notes: "Parameters: Business Unit, Document Sequence Name, From/To Voucher Number.", next: [E05]}
+          - {id: S08, name: Run Payables Selected Installments Report, type: userTask, lane: AP_MGR, page: 393, next: [E06]}
+          - {id: S09, name: Run Update Matured Bills Payable Status Report, type: userTask, lane: AP_MGR, page: 394, next: [E07]}
+          - {id: S10, name: Run Escheated Payments Listing Report, type: userTask, lane: AP_MGR, page: 394, notes: "Procedure: Navigator > Tools > Scheduled Processes; Schedule New Process; select report; enter parameters.", next: [S11]}
+          - {id: S11, name: Set Escheated Parameters, type: userTask, lane: AP_MGR, page: 394, notes: "Parameters: Business Unit, Supplier (optional), From/To Payment Date, Payment Status (optional).", next: [E08]}
+          - {id: E01, name: End Cash Requirement, type: endEvent, lane: AP_MGR, page: 382}
+          - {id: E02, name: End Import, type: endEvent, lane: AP_MGR, page: 384}
+          - {id: E03, name: End Discounts Taken and Lost, type: endEvent, lane: AP_MGR, page: 387}
+          - {id: E04, name: End Payment Register, type: endEvent, lane: AP_MGR, page: 390}
+          - {id: E05, name: End Audit by Voucher Number, type: endEvent, lane: AP_MGR, page: 392}
+          - {id: E06, name: End Selected Installments, type: endEvent, lane: AP_MGR, page: 393}
+          - {id: E07, name: End Update Matured Bills Payable Status, type: endEvent, lane: AP_MGR, page: 394}
+          - {id: E08, name: End Escheated Payments Listing, type: endEvent, lane: AP_MGR, page: 394}
+      - id: I2P-BAL-04
+        name: Submit Withholding Tax Reports
+        page: 395
+        node_type: report
+        primary_role: AP_MGR
+        relevance: review
+        relevance_note: Withholding tax likely limited to non-resident payments for the business
+        status: l4-draft
+        notes: "This process combines three distinct reports described in the guide: Remittance of Payments to Escheatment Authority Listing Report, Payables Withholding Tax Report (with two views), and Payables Withholding Tax by Tax Authority Report. The letter section is excluded as it belongs to a different report type."
+        steps:
+          - {id: S00, name: "Start: Submit Withholding Tax Reports", type: startEvent, lane: AP_MGR, page: 395, next: [S01]}
+          - {id: S01, name: Select which withholding tax report to run, type: exclusiveGateway, lane: AP_MGR, page: 395, next: [{to: S02, label: Escheatment Authority}, {to: S04, label: Payables Withholding Tax}, {to: S07, label: Tax Authority}]}
+          - {id: S02, name: Run Remittance of Payments to Escheatment Authority Listing Report, type: userTask, lane: AP_MGR, page: 395, notes: "Navigate to Scheduled Processes and select this report. Parameters: Business Unit, optional Escheatment Authority, From Payment Date, To Payment Date.", next: [E01]}
+          - {id: S04, name: Run Payables Withholding Tax Report, type: userTask, lane: AP_MGR, page: 397, notes: "Navigate to Reports and Analytics. Parameters: Business Unit, Currency, Invoice Date range, Invoice Group (optional), Invoice Type, Supplier/Supplier Number.", next: [S05]}
+          - {id: S05, name: Select report view for Payables Withholding Tax Report, type: userTask, lane: AP_MGR, page: 398, notes: "Choose 'Withholding Tax by Invoice' (if Apply Withholding Tax is set to At invoice validation) or 'Withholding Tax by Supplier'.", next: [E01]}
+          - {id: S07, name: Run Payables Withholding Tax by Tax Authority Report, type: userTask, lane: AP_MGR, page: 400, notes: "Navigate to Reports and Analytics. Parameters: Business Unit, Currency, Invoice Date, Invoice Group, Invoice Type, Supplier, Supplier Number, Tax Authority Name, Tax Authority Site, Withholding Tax Name (blank for all codes).", next: [E01]}
+          - {id: E01, name: Withholding tax reports submitted, type: endEvent, lane: AP_MGR, page: 402}
+      - id: I2P-BAL-05
+        name: Submit US 1096 and 1099 Reports
+        page: 402
+        node_type: report
+        primary_role: AP_MGR
+        relevance: review
+        relevance_note: "US payer reporting; Canadian information slips are not covered in this guide - confirm obligations with Tax"
+        status: l4-draft
+        notes: "The process is divided into three main reporting paths: US 1096, US 1099 Forms (Comma Delimited), and US 1099 Payments. Each path has specific pre-requisites mentioned in the guide (e.g. running exception reports first). The 'Update and Report Income Tax Details' section is excluded as it belongs to a different process."
+        steps:
+          - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 402, next: [S02]}
+          - {id: S02, name: "Which report to run?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 402, next: [{to: S03, label: US 1096}, {to: S08, label: "US 1099 Forms (Comma Delimited)"}, {to: S13, label: US 1099 Payments}]}
+          - {id: S03, name: Run US 1096 Exception Reports, type: userTask, lane: FIN_APP_ADMIN, page: 405, notes: Required before running the main 1096 report. Includes Invoice Exceptions and Supplier Exceptions reports., next: [S04]}
+          - {id: S04, name: Run US 1096 Report, type: userTask, lane: FIN_APP_ADMIN, page: 402, notes: "Ensure withholding tax was calculated on all applicable invoices first. Parameters: Business Unit, From/To Date, Supplier range, Supplier Type, Name of Sender, Title of Sender.", next: [E01]}
+          - {id: E01, name: "End: US 1096 completed", type: endEvent, lane: FIN_APP_ADMIN, page: 402}
+          - {id: S08, name: "Run US 1099 Forms (Comma Delimited)", type: userTask, lane: FIN_APP_ADMIN, page: 412, notes: Lists total US 1099 miscellaneous tax type payments in comma delimited format., next: [E02]}
+          - {id: E02, name: "End: Comma Delimited report completed", type: endEvent, lane: FIN_APP_ADMIN, page: 412}
+          - {id: S13, name: Run US 1099 Payments Report, type: userTask, lane: FIN_APP_ADMIN, page: 418, notes: "Review payments made to reportable suppliers. Parameters include Group By (Income Tax Region/Type/Supplier), Reporting Method (Detail/Summary).", next: [E03]}
+          - {id: E03, name: "End: Payments report completed", type: endEvent, lane: FIN_APP_ADMIN, page: 418}
+      - id: I2P-BAL-06
+        name: Close Payables Period
+        page: 423
+        node_type: process
+        primary_role: AP_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "The process is modeled as a sequence of closing activities leading to the final reconciliation step; several reports and setup considerations are omitted per scope."
+        steps:
+          - {id: S00, name: "Start: Close Payables Period", type: startEvent, lane: AP_MGR, page: 423, next: [S01]}
+          - {id: S01, name: Complete and approve all transactions and payment files, type: userTask, lane: AP_MGR, page: 423, next: [S02]}
+          - {id: S02, name: Reconcile payments to bank statement activity, type: userTask, lane: AP_MGR, page: 423, next: [S03]}
+          - {id: S03, name: Transfer all approved invoices and payments to the general ledger, type: userTask, lane: AP_MGR, page: 424, next: [S04]}
+          - {id: S04, name: Submit the Unaccounted Transactions and Sweep process, type: userTask, lane: AP_MGR, page: 425, next: [S05]}
+          - {id: S05, name: Close the current Payables period, type: userTask, lane: AP_MGR, page: 425, next: [S06]}
+          - {id: S06, name: Reconcile Payables activity for the period, type: userTask, lane: AP_MGR, page: 425, next: [E01]}
+          - {id: E01, name: Payables period closed and reconciled, type: endEvent, lane: AP_MGR, page: 425}
+      - id: I2P-BAL-07
+        name: "Close Accounts Payable Period"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (May update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_bal_07
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Close Accounts Payable Period", type: startEvent, lane: AP_SPEC, ref: sg_i2p_bal_07, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoices > Tasks > Manage Accounting Periods", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_07, next: [S03]}
+          - {id: S03, name: "Select Ledger link to view all the Accounting Periods.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_07, next: [S04]}
+          - {id: S04, name: "Select Refresh icon to see the updated status of the periods under Status column.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_07, next: [S05]}
+          - {id: S05, name: "Select the period that needs to be closed then select Close Period button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_07, next: [E01]}
+          - {id: E01, name: "Close Accounts Payable Period complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_bal_07}
+      - id: I2P-BAL-08
+        name: "Open Accounts Payable Period"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_bal_08
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Open Accounts Payable Period", type: startEvent, lane: AP_SPEC, ref: sg_i2p_bal_08, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Payables > Invoices > Tasks > Manage Accounting Periods", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_08, next: [S03]}
+          - {id: S03, name: "Select Ledger link to view all the Accounting Periods.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_08, next: [S04]}
+          - {id: S04, name: "Select Refresh Icon to see the updated status of the periods.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_08, next: [S05]}
+          - {id: S05, name: "Select the period that needs to be opened then click on Open Period button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_08, next: [E01]}
+          - {id: E01, name: "Open Accounts Payable Period complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_bal_08}
+      - id: I2P-BAL-09
+        name: "Run Accounts Payable Aging Reports"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (v3, 2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_bal_09
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Run Accounts Payable Aging Reports", type: startEvent, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S03]}
+          - {id: S03, name: "Type the standard reports name as Supplier Balance Aging Report and press enter then, select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S04]}
+          - {id: S04, name: "Fill all the mandatory fields, Select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S05]}
+          - {id: S05, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S06]}
+          - {id: S06, name: "Select Schedule New Process.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S07]}
+          - {id: S07, name: "Type Payables Invoice Aging Report and press Enter then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S08]}
+          - {id: S08, name: "Fill mandatary fields and select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S09]}
+          - {id: S09, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S10]}
+          - {id: S10, name: "Select on Refresh Icon to see the update status of the process. Both Standard Report process should be tagged as Succeeded.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S11]}
+          - {id: S11, name: "Select the Standard Reports Process line. On the lower portion of the screen under Output section, click on Republish button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [S12]}
+          - {id: S12, name: "Click the gear icon then select Export > PDF or Excel (*.xlsx). Review and verify the standard report.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_09, next: [E01]}
+          - {id: E01, name: "Run Accounts Payable Aging Reports complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_bal_09}
+      - id: I2P-BAL-10
+        name: "Run Accounts Payable Accounting and Reconciliation Reports"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_bal_10
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Run Accounts Payable Accounting and Reconciliation Reports", type: startEvent, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S03]}
+          - {id: S03, name: "Select on Schedule New Process.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S04]}
+          - {id: S04, name: "Type the standard reports name as Supplier Balance Aging Report and press enter then, select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S05]}
+          - {id: S05, name: "Fill all the mandatory fields, Select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S06]}
+          - {id: S06, name: "Select Ok.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S07]}
+          - {id: S07, name: "Select Schedule New Process.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S08]}
+          - {id: S08, name: "Type Payables Invoice Aging Report and press Enter then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S09]}
+          - {id: S09, name: "Fill mandatary fields And select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S10]}
+          - {id: S10, name: "Select Ok.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S11]}
+          - {id: S11, name: "Select on Refresh Icon to see the update status of the process. Both Standard Report process should be tagged as Succeeded.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S12]}
+          - {id: S12, name: "Select the Standard Reports Process line. On the lower portion of the screen under Output section, click on Republish button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [S13]}
+          - {id: S13, name: "Click the gear icon then select Export > PDF or Excel (*.xlsx). Review and verify the standard report.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_10, next: [E01]}
+          - {id: E01, name: "Run Accounts Payable Accounting and Reconciliation Reports complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_bal_10}
+      - id: I2P-BAL-11
+        name: "Run Accounts Payable Period Close Reports"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (May update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_bal_11
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Run Accounts Payable Period Close Reports", type: startEvent, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S03]}
+          - {id: S03, name: "Type Payables Period Close Exceptions Report line and press Enter, then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S04]}
+          - {id: S04, name: "Enter the required parameters. Enter optional parameters to restrict the selection. Select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S05]}
+          - {id: S05, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S06]}
+          - {id: S06, name: "Select the Refresh icon to see an updated status of the process. Both Standard Report processes should be tagged as Succeeded.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S07]}
+          - {id: S07, name: "Select the Standard Report process line. On the lower portion of the screen under Output section, select the Republish button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S08]}
+          - {id: S08, name: "Select the gear icon and then select Export PDF or Excel (*.xlsx).", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S09]}
+          - {id: S09, name: "Select Schedule New Process.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S10]}
+          - {id: S10, name: "Type Payables Unaccounted Transactions and Sweep Report line and then press Enter, then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S11]}
+          - {id: S11, name: "Enter the required parameters. Enter optional parameters to restrict the selection. Select Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S12]}
+          - {id: S12, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S13]}
+          - {id: S13, name: "Select the Refresh icon to see an updated status of the process. Both Standard Report processes should be tagged as Succeeded.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S14]}
+          - {id: S14, name: "Select the Standard Report process line. On the lower portion of the screen under Output section, select the Republish button.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [S15]}
+          - {id: S15, name: "Select the gear icon and then select Export PDF or Excel (*.xlsx).", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_11, next: [E01]}
+          - {id: E01, name: "Run Accounts Payable Period Close Reports complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_bal_11}
+      - id: I2P-BAL-12
+        name: "View Accounts Payable to General Ledger Reconciliation Dashboard"
+        node_type: process
+        primary_role: AP_SPEC
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_i2p_bal_12
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: View Accounts Payable to General Ledger Reconciliation Dashboard", type: startEvent, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Schedule Processes > Schedule New Process", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S03]}
+          - {id: S03, name: "Type Prepare Payables to General Ledger Reconciliation, press Enter and then select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S04]}
+          - {id: S04, name: "Enter Process Parameters. Click on Submit.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S05]}
+          - {id: S05, name: "Select OK.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S06]}
+          - {id: S06, name: "Click on Refresh icon to see updated status of the process. Both 'Prepare Payables to General Ledger Reconciliation' and 'Prepare Payables to General Ledger Reconciliation: Subprocess' processes should be tagged as 'Succeeded'.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S07]}
+          - {id: S07, name: "Select Navigator.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S08]}
+          - {id: S08, name: "Select Payables.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S09]}
+          - {id: S09, name: "Select Invoices", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S10]}
+          - {id: S10, name: "Select Task Panel.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S11]}
+          - {id: S11, name: "Select Payables to Ledger Reconciliation.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S12]}
+          - {id: S12, name: "Select the Ledger and Request Name (Request name provided in previous steps) then select Apply.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S13]}
+          - {id: S13, name: "Review the Summary Reconciliation Results Any differences should be verified and adjusted, then repeat the steps till the differences are either accepted or corrected. For any row that represents period activity (like Invoices, Payments, Prepayments), you can click on the Receivables or Accounting Amount, to display the detail of such activity.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [S14]}
+          - {id: S14, name: "After corrections are made to address variances, re-run the Prepare Payables to General Ledger Reconciliation again to create a new reconciliation reflecting the corrections made.", type: userTask, lane: AP_SPEC, ref: sg_i2p_bal_12, next: [E01]}
+          - {id: E01, name: "View Accounts Payable to General Ledger Reconciliation Dashboard complete", type: endEvent, lane: AP_SPEC, ref: sg_i2p_bal_12}
+
+  - id: I2P-CSH
+    name: Cash Management and Banking
+    chapter: 4
+    page: 451
+    shared_with: C2C-CSH

@@ -1,0 +1,876 @@
+# Process catalog -- Shipping (SHP). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: SHP
+  name: Shipping
+  product: Oracle Fusion Cloud SCM
+  title: Using Shipping
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/famlo/using-shipping.pdf
+  source_part_no: G59767-01
+  source_file: famlo_26d_using-shipping.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/famlo/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/shp_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+  sg_shp_pcs_05: {title: "Oracle Navigator step guide, Material Request to Delivery: Confirm Shipment (login required)", release: "Nov Release, 2025", url: "https://navigator.oracle.com"}
+  sg_shp_mrp_06: {title: "Oracle Navigator step guide, Material Request to Delivery: Create and Manage Pick Waves (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_shp_mrp_07: {title: "Oracle Navigator step guide, Material Request to Delivery: Group Orders Through Release Rules (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_shp_pcs_06: {title: "Oracle Navigator step guide, Material Request to Delivery: Record Charges for Shipping Items (login required)", release: "26C Aug update, 2026", url: "https://navigator.oracle.com"}
+  sg_shp_rei_02: {title: "Oracle Navigator step guide, Material Request to Delivery: Reserve Inventory Against Orders (login required)", release: "26C Aug update, 2026", url: "https://navigator.oracle.com"}
+areas:
+- id: SHP-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: SHP-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: SHP-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: SHP-OVE-01
+    name: Overview of Tasks from the Inventory Management Work Area
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-OVE-02
+    name: Inventory Management Work Area
+    page: 6
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No shipping role is named in the source text, so the procurement application administrator lane is used for the person, as in other SCM modules."
+    steps:
+      - {id: S01, name: Warehouse operations need to be viewed and shipping tasks started, type: startEvent, lane: PROC_APP_ADMIN, page: 6, next: [S02]}
+      - {id: S02, name: "Confirm access to the Inventory Management work area, which depends on the products licensed and configured and the user's security privileges and roles", type: userTask, lane: PROC_APP_ADMIN, page: 6, next: [S03]}
+      - {id: S03, name: "Open Navigator > Supply Chain Execution > Inventory Management", type: userTask, lane: PROC_APP_ADMIN, page: 6, next: [S04]}
+      - {id: S04, name: "Review the infolet cards for picks, cycle counts, on-hand values, shipments and receipts; flip or expand a card and drill down to the manage pages", type: userTask, lane: PROC_APP_ADMIN, page: 7, next: [S05]}
+      - {id: S05, name: "Toggle and rearrange infolets with My Infolets and drag and drop, then start shipping tasks from the Task panel", type: userTask, lane: PROC_APP_ADMIN, page: 7, next: [E01]}
+      - {id: E01, name: Shipping tasks started from the work area, type: endEvent, lane: PROC_APP_ADMIN, page: 10}
+  - id: SHP-OVE-03
+    name: High-Level Tasks and Roles for Shipping
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source is a table of shipping tasks and roles with guide references; the flow follows the order of the shipping tasks."
+    steps:
+      - {id: S01, name: Sales order or transfer order lines are ready to be shipped, type: startEvent, lane: PROC_APP_ADMIN, page: 11, next: [S02]}
+      - {id: S02, name: Release the pick wave and manage and confirm pick slips, type: userTask, lane: PROC_APP_ADMIN, page: 11, next: [S03]}
+      - {id: S03, name: "Manage outbound shipments: create the shipment, pack and ship confirm", type: userTask, lane: PROC_APP_ADMIN, page: 11, next: [S04]}
+      - {id: S04, name: "Review shipping exceptions, and manage drop shipments and quick shipments where used", type: userTask, lane: PROC_APP_ADMIN, page: 11, next: [S05]}
+      - {id: S05, name: Print the shipping documents, type: userTask, lane: PROC_APP_ADMIN, page: 11, next: [E01]}
+      - {id: E01, name: Shipping tasks completed, type: endEvent, lane: PROC_APP_ADMIN, page: 12}
+  - id: SHP-OVE-04
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: SHP-MRP
+  name: Manage and Release Pick Waves
+  chapter: 2
+  page: 13
+  processes:
+  - id: SHP-MRP-01
+    name: Create Pick Wave
+    page: 13
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Shipment lines need to be released for picking together as a batch, type: startEvent, lane: PROC_APP_ADMIN, page: 13, next: [S02]}
+      - {id: S02, name: "Open Navigator > Inventory Management and click the Create Pick Wave task", type: userTask, lane: PROC_APP_ADMIN, page: 13, next: [S03]}
+      - {id: S03, name: "Use a release rule?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 14, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Select the release rule so its demand selection, fulfillment and processing criteria are applied", type: userTask, lane: PROC_APP_ADMIN, page: 14, next: [S06]}
+      - {id: S05, name: "Enter demand selection (organization, subinventory, sales order, customer, shipment set, dates, items), fulfillment and processing criteria directly", type: userTask, lane: PROC_APP_ADMIN, page: 15, next: [S06]}
+      - {id: S06, name: Review or modify the processing criteria on the Options tab, type: userTask, lane: PROC_APP_ADMIN, page: 16, next: [S07]}
+      - {id: S07, name: "Release the pick wave immediately or add it to the release schedule?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 13, next: [{to: S08, label: Release now}, {to: E01, label: Schedule}]}
+      - {id: S08, name: Release the pick wave and track it in the work area by wave number, type: serviceTask, lane: SYS_PO, page: 13, next: [E01]}
+      - {id: E01, name: Pick wave created, type: endEvent, lane: PROC_APP_ADMIN, page: 17}
+  - id: SHP-MRP-02
+    name: Schedule Pick Wave
+    page: 18
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Pick waves need to be created on a recurring schedule, type: startEvent, lane: PROC_APP_ADMIN, page: 18, next: [S02]}
+      - {id: S02, name: Define a release rule with the criteria to select the order lines, type: userTask, lane: PROC_APP_ADMIN, page: 18, next: [S03]}
+      - {id: S03, name: Submit the Schedule Pick Wave scheduled process with the release rule, type: userTask, lane: PROC_APP_ADMIN, page: 18, next: [S04]}
+      - {id: S04, name: The scheduled process creates the pick waves and releases the shipment lines, type: serviceTask, lane: SYS_PO, page: 18, next: [E01]}
+      - {id: E01, name: Pick waves released on schedule, type: endEvent, lane: SYS_PO, page: 18}
+  - id: SHP-MRP-03
+    name: Manage Pick Slips
+    page: 19
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Pick slips have been generated for a released pick wave, type: startEvent, lane: PROC_APP_ADMIN, page: 19, next: [S02]}
+      - {id: S02, name: Search for pick slips on the Manage Pick Slips page, type: userTask, lane: PROC_APP_ADMIN, page: 19, next: [S03]}
+      - {id: S03, name: Review and print the pick slips for the pickers, type: userTask, lane: PROC_APP_ADMIN, page: 19, next: [E01]}
+      - {id: E01, name: Pick slips ready for picking, type: endEvent, lane: PROC_APP_ADMIN, page: 19}
+  - id: SHP-MRP-04
+    name: Confirm Pick Slips
+    page: 20
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Items have been picked against a pick slip, type: startEvent, lane: PROC_APP_ADMIN, page: 20, next: [S02]}
+      - {id: S02, name: Open the pick slip on the Manage Pick Slips page, type: userTask, lane: PROC_APP_ADMIN, page: 20, next: [S03]}
+      - {id: S03, name: "Confirm the picked quantities, changing quantities, subinventory or locator where the pick differed", type: userTask, lane: PROC_APP_ADMIN, page: 20, next: [S04]}
+      - {id: S04, name: "Confirm the pick slip; the material is staged and the lines are ready to ship", type: serviceTask, lane: SYS_PO, page: 20, next: [E01]}
+      - {id: E01, name: Pick slip confirmed, type: endEvent, lane: PROC_APP_ADMIN, page: 20}
+  - id: SHP-MRP-05
+    name: Project-Specific Inventory
+    page: 21
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The extract has a short description only."
+    steps:
+      - {id: S01, name: Project-specific inventory must be picked for a project order, type: startEvent, lane: PROC_APP_ADMIN, page: 21, next: [S02]}
+      - {id: S02, name: "Release the pick wave for the project order lines, restricting selection to the project's inventory", type: userTask, lane: PROC_APP_ADMIN, page: 21, next: [S03]}
+      - {id: S03, name: Pick and confirm the project inventory against the project and task, type: userTask, lane: PROC_APP_ADMIN, page: 21, next: [E01]}
+      - {id: E01, name: Project inventory picked, type: endEvent, lane: PROC_APP_ADMIN, page: 21}
+  - id: SHP-MRP-06
+    name: "Create and Manage Pick Waves"
+    node_type: process
+    primary_role: SCM_OPS
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_shp_mrp_06
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. Guide notes: Note: Select the Close button only when all the above columns chexboxes are enabled."
+    steps:
+      - {id: S01, name: "Start: Create and Manage Pick Waves", type: startEvent, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S02]}
+      - {id: S02, name: "Navigate: New Pick Wave > View all actions", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S03]}
+      - {id: S03, name: "Search and select New Pick Wave.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S04]}
+      - {id: S04, name: "Select the Release Rule, Order Type as Sales Order, Order, Shipping Method details and then select Release Now.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S05]}
+      - {id: S05, name: "Select on View Details to review the pick wave.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S06]}
+      - {id: S06, name: "Select Home.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S07]}
+      - {id: S07, name: "Select Confirm Pick Slips.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S08]}
+      - {id: S08, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S09]}
+      - {id: S09, name: "Search and select Confirm Pick Slips.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S10]}
+      - {id: S10, name: "Select Open Pick Slips.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S11]}
+      - {id: S11, name: "Clear the Filters, Enter the required fields like Pick Slip number and then select the Search icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S12]}
+      - {id: S12, name: "Select the Pick Slip number link.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S13]}
+      - {id: S13, name: "Highlight and select the Edit icon under Actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S14]}
+      - {id: S14, name: "Enter the Picked Quantity and other required details and then select Update.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S15]}
+      - {id: S15, name: "Select Confirm Picks.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S16]}
+      - {id: S16, name: "Select Back.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S17]}
+      - {id: S17, name: "Select Order Management.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S18]}
+      - {id: S18, name: "Select Order Management.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S19]}
+      - {id: S19, name: "Select Create Order.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S20]}
+      - {id: S20, name: "Select a Customer from the drop-down values.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S21]}
+      - {id: S21, name: "You can select Awesomely Fit from the drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S22]}
+      - {id: S22, name: "Select the Order Type as Standard from the drop-down values.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S23]}
+      - {id: S23, name: "Select the Search icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S24]}
+      - {id: S24, name: "Enter any one of the following Item number in Item field and select Search.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S25]}
+      - {id: S25, name: "M1000020, or M1000021, or M1000026 And then select the desired Item row based on the Item number you have searched and select OK.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S26]}
+      - {id: S26, name: "Select Add.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S27]}
+      - {id: S27, name: "Scroll right and and select the Orange Arrow next to Primary Salesperson.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S28]}
+      - {id: S28, name: "Select Edit Tax Determinants.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S29]}
+      - {id: S29, name: "Select Transaction Business Category: Another Output of Goods or Provision of Services Not Specified - 5949, Product Fiscal Classification: 84328000, Intended Use: 0000 and then select OK.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S30]}
+      - {id: S30, name: "Select Shipment Details.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S31]}
+      - {id: S31, name: "Select the Shipping Method as DHL Air Next day air from the drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S32]}
+      - {id: S32, name: "Select Submit.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S33]}
+      - {id: S33, name: "Select OK.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S34]}
+      - {id: S34, name: "Select Apply Hold drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S35]}
+      - {id: S35, name: "Select Release Hold.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S36]}
+      - {id: S36, name: "Select the Hold Name, Release Reason and then select Save and Close.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S37]}
+      - {id: S37, name: "Select OK.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S38]}
+      - {id: S38, name: "Select Refresh until all the errors are cleared.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S39]}
+      - {id: S39, name: "Select Done.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S40]}
+      - {id: S40, name: "Now the Sales Order is created, log in as Warehouse Manager (Geraldo.Fasano) and perform the Brazil - process.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S41]}
+      - {id: S41, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S42]}
+      - {id: S42, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S43]}
+      - {id: S43, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S44]}
+      - {id: S44, name: "Select New Pick Wave.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S45]}
+      - {id: S45, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S46]}
+      - {id: S46, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S47]}
+      - {id: S47, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S48]}
+      - {id: S48, name: "Search and select New Pick Wave.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S49]}
+      - {id: S49, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S50]}
+      - {id: S50, name: "Select a Release Rule from the drop down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S51]}
+      - {id: S51, name: "Ex: SPI Pick Wave Release Rule.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S52]}
+      - {id: S52, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S53]}
+      - {id: S53, name: "Search and select the Order Number.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S54]}
+      - {id: S54, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S55]}
+      - {id: S55, name: "Scroll down and verify that Auto Confirm Pick Wave is Unchecked.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S56]}
+      - {id: S56, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S57]}
+      - {id: S57, name: "Select Release Now.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S58]}
+      - {id: S58, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S59]}
+      - {id: S59, name: "Note the pick wave number.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S60]}
+      - {id: S60, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S61]}
+      - {id: S61, name: "Select Home.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S62]}
+      - {id: S62, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S63]}
+      - {id: S63, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S64]}
+      - {id: S64, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S65]}
+      - {id: S65, name: "Select Confirm Pick Slips.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S66]}
+      - {id: S66, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S67]}
+      - {id: S67, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S68]}
+      - {id: S68, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S69]}
+      - {id: S69, name: "Search and select Confirm Pick Slips.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S70]}
+      - {id: S70, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S71]}
+      - {id: S71, name: "Remove the Due Date filter & then select the Sales Order number in the filter for which the pick was released.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S72]}
+      - {id: S72, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S73]}
+      - {id: S73, name: "Open the pick slip by clicking on the Hyperlink of the pick slip number.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S74]}
+      - {id: S74, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S75]}
+      - {id: S75, name: "Select Edit under actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S76]}
+      - {id: S76, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S77]}
+      - {id: S77, name: "Update the Picked Quantity as the Requested Quantity and then select Update.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S78]}
+      - {id: S78, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S79]}
+      - {id: S79, name: "Check the checkbox of the Line and then select Confirm Picks.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S80]}
+      - {id: S80, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S81]}
+      - {id: S81, name: "Select Home.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S82]}
+      - {id: S82, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S83]}
+      - {id: S83, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S84]}
+      - {id: S84, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S85]}
+      - {id: S85, name: "Select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S86]}
+      - {id: S86, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S87]}
+      - {id: S87, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S88]}
+      - {id: S88, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S89]}
+      - {id: S89, name: "Search and select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S90]}
+      - {id: S90, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S91]}
+      - {id: S91, name: "Select Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S92]}
+      - {id: S92, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S93]}
+      - {id: S93, name: "Clear the filters, enter the Order Number and then select Search.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S94]}
+      - {id: S94, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S95]}
+      - {id: S95, name: "Click and open the Shipment Number Hyperlink.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S96]}
+      - {id: S96, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S97]}
+      - {id: S97, name: "Select the Edit icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S98]}
+      - {id: S98, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S99]}
+      - {id: S99, name: "Enter the Shipping Method, enter the Weights in grams, Volume and then select Save, UOM will appear automatically.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S100]}
+      - {id: S100, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S101]}
+      - {id: S101, name: "Select Customize Columns.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S102]}
+      - {id: S102, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S103]}
+      - {id: S103, name: "Enter and search for the Taxation Country, Transaction Business Category, Product Fiscal Classification, Intended Use in the search field and enable the checkboxes.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S104]}
+      - {id: S104, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S105]}
+      - {id: S105, name: "Scroll right and make sure the below details are entered as given below Taxation Country - Brazil Transaction Business Category - Another Output of Goods or Provision of Services Not Specified / Code: 5949 Product Fiscal Classification - 84328000 Intended Use -RECOVERABLE_USE_CONSUMPTION Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S106]}
+      - {id: S106, name: "Select the Line Hyperlink.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S107]}
+      - {id: S107, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S108]}
+      - {id: S108, name: "Select the Edit icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S109]}
+      - {id: S109, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S110]}
+      - {id: S110, name: "Enter the Shipped Quantity and then select Save.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S111]}
+      - {id: S111, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S112]}
+      - {id: S112, name: "Select Back.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S113]}
+      - {id: S113, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S114]}
+      - {id: S114, name: "Select More Actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S115]}
+      - {id: S115, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S116]}
+      - {id: S116, name: "Select Request Fiscal Document.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S117]}
+      - {id: S117, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S118]}
+      - {id: S118, name: "Copy the Shipment Number.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S119]}
+      - {id: S119, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S120]}
+      - {id: S120, name: "Select Back.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S121]}
+      - {id: S121, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S122]}
+      - {id: S122, name: "Now the Pick Wave is created and the Pick Slip is Confirmed, log in as Shipping Agent (Ivo.Battelli) and perform the Brazil - Confirm Shipment process.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S123]}
+      - {id: S123, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S124]}
+      - {id: S124, name: "Brazil -", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S125]}
+      - {id: S125, name: "Select Manage Fiscal Document Status.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S126]}
+      - {id: S126, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S127]}
+      - {id: S127, name: "Search and select Manage Fiscal Document Status.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S128]}
+      - {id: S128, name: "Select/Enter the Brazil Business Unit, Transaction Number (Shipment Number) and then select Search.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S129]}
+      - {id: S129, name: "Select the line and then select Update Fiscal Attributes.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S130]}
+      - {id: S130, name: "Select the Payment Method as Check from the drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S131]}
+      - {id: S131, name: "Select Goods Series as 1 from the drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S132]}
+      - {id: S132, name: "Select Submit.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S133]}
+      - {id: S133, name: "Make sure the Fiscal Document status is Scheduled if the status is not Scheduled then wait for it to get changed by Refreshing/Searching again.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S134]}
+      - {id: S134, name: "Select the line and then select Generate Fiscal Document.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S135]}
+      - {id: S135, name: "Select OK.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S136]}
+      - {id: S136, name: "Make sure the Fiscal Document status is Generated if the status is not Generated then wait for it to get changed by Refreshing/Searching again.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S137]}
+      - {id: S137, name: "Copy the Fiscal Document Number.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S138]}
+      - {id: S138, name: "Select the line and then select Actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S139]}
+      - {id: S139, name: "Select Send Fiscal Documents to Tax Authority.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S140]}
+      - {id: S140, name: "Select the Business Unit, Legal Reporting Unit, Application Short Name - Inventory Management, From & to Transaction Number as Shipment Number, From & To Fiscal Document Number as Fiscal Document Number.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S141]}
+      - {id: S141, name: "Select Submit Request.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S142]}
+      - {id: S142, name: "Select OK.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S143]}
+      - {id: S143, name: "Make sure the Fiscal Document status is Sent if the status is not Sent then wait for it to get changed by Refreshing/Searching again.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S144]}
+      - {id: S144, name: "Select the line and then select Generate Fiscal Document drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S145]}
+      - {id: S145, name: "Select Capture Tax Authority Return Status.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S146]}
+      - {id: S146, name: "Select Status as Approved, Current Date and Time, Protocol Number (Any Unique Six Digits combination) and then select Apply.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S147]}
+      - {id: S147, name: "Select OK.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S148]}
+      - {id: S148, name: "Select Done.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S149]}
+      - {id: S149, name: "Select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S150]}
+      - {id: S150, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S151]}
+      - {id: S151, name: "Search and select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S152]}
+      - {id: S152, name: "Select Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S153]}
+      - {id: S153, name: "Clear the Filters, enter the Shipment Number / Order Number and then select the Search icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S154]}
+      - {id: S154, name: "Select the Shipment Number Hyperlink.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S155]}
+      - {id: S155, name: "Select Ship Confirm.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [S156]}
+      - {id: S156, name: "All the processes are now complete under Brazil - use case.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_06, next: [E01]}
+      - {id: E01, name: "Create and Manage Pick Waves complete", type: endEvent, lane: SCM_OPS, ref: sg_shp_mrp_06}
+  - id: SHP-MRP-07
+    name: "Group Orders Through Release Rules"
+    node_type: process
+    primary_role: SCM_OPS
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_shp_mrp_07
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Group Orders Through Release Rules", type: startEvent, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S02]}
+      - {id: S02, name: "Navigate: Supply Chain Execution > Inventory Management > Outbound Shipments", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S03]}
+      - {id: S03, name: "Search and select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S04]}
+      - {id: S04, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S05]}
+      - {id: S05, name: "Select Shipment Lines.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S06]}
+      - {id: S06, name: "Clear the Filters and then select the Search icon it will show all orders.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S07]}
+      - {id: S07, name: "Select Filters under the search bar and select Line Status as Ready to release and then select See Results.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S08]}
+      - {id: S08, name: "Select the required rows with same Shipping Method, Organization and Ship to Location that and need to be grouped or consolidated and then select Pick Release from the More Actions drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S09]}
+      - {id: S09, name: "It will diplay message Concurrent Request Submitted, Pick Release request id was created for the selected lines.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [S10]}
+      - {id: S10, name: "Same Shipment Number will be generated for both the orders.", type: userTask, lane: SCM_OPS, ref: sg_shp_mrp_07, next: [E01]}
+      - {id: E01, name: "Group Orders Through Release Rules complete", type: endEvent, lane: SCM_OPS, ref: sg_shp_mrp_07}
+- id: SHP-PCS
+  name: Process and Confirm Shipments
+  chapter: 3
+  page: 23
+  processes:
+  - id: SHP-PCS-01
+    name: Manage Outbound Shipments
+    page: 23
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Picked shipment lines are ready to be grouped into shipments, type: startEvent, lane: PROC_APP_ADMIN, page: 23, next: [S02]}
+      - {id: S02, name: "Group shipment lines into a shipment, manually or automatically, by ship-from and ship-to location and any additional criteria such as customer, freight terms, FOB and shipping method", type: userTask, lane: PROC_APP_ADMIN, page: 23, next: [S03]}
+      - {id: S03, name: Edit one or several shipments at once from the Manage Shipments page where attributes need to change, type: userTask, lane: PROC_APP_ADMIN, page: 24, next: [S04]}
+      - {id: S04, name: "Pack manually or automatically?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 25, next: [{to: S05, label: Manual}, {to: S06, label: Automatic}]}
+      - {id: S05, name: "From Manage Shipment Lines select Actions > Pack, create a packing unit in the Select and Pack dialog and pack lines or packing units into it", type: userTask, lane: PROC_APP_ADMIN, page: 25, next: [S07]}
+      - {id: S06, name: "From Manage Shipment Lines select Actions > Pack Automatically so lines are grouped and packed per the default packing configuration", type: userTask, lane: PROC_APP_ADMIN, page: 26, next: [S07]}
+      - {id: S07, name: "Ship confirm the shipment; approve with an e-signature where configured", type: userTask, lane: PROC_APP_ADMIN, page: 24, next: [S08]}
+      - {id: S08, name: Update inventory and the order to reflect the shipped items and close the shipment, type: serviceTask, lane: SYS_PO, page: 24, notes: "A confirmed shipment may be reopened; a closed shipment cannot.", next: [E01]}
+      - {id: E01, name: Shipment confirmed and closed, type: endEvent, lane: PROC_APP_ADMIN, page: 33}
+  - id: SHP-PCS-02
+    name: Review Shipping Exceptions
+    page: 33
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Shipping exceptions are raised during shipment processing, type: startEvent, lane: PROC_APP_ADMIN, page: 33, next: [S02]}
+      - {id: S02, name: Open the Review Shipping Exceptions task and search for exceptions, type: userTask, lane: PROC_APP_ADMIN, page: 33, next: [S03]}
+      - {id: S03, name: Correct the cause on the shipment or shipment line, type: userTask, lane: PROC_APP_ADMIN, page: 33, next: [S04]}
+      - {id: S04, name: Resolve the exception and continue shipping, type: userTask, lane: PROC_APP_ADMIN, page: 33, next: [E01]}
+      - {id: E01, name: Exception resolved, type: endEvent, lane: PROC_APP_ADMIN, page: 33}
+  - id: SHP-PCS-03
+    name: Manage Drop Shipments
+    page: 34
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A drop ship order has a supplier shipping directly to the customer, type: startEvent, lane: PROC_APP_ADMIN, page: 34, next: [S02]}
+      - {id: S02, name: A drop ship purchase order is placed with the supplier with shipping instructions, type: serviceTask, lane: SYS_PO, page: 34, next: [S03]}
+      - {id: S03, name: Record the drop ship shipment in Shipping as the supplier ships, type: userTask, lane: PROC_APP_ADMIN, page: 35, next: [S04]}
+      - {id: S04, name: Ship confirm the drop ship shipment to update the sales order, type: userTask, lane: PROC_APP_ADMIN, page: 36, next: [E01]}
+      - {id: E01, name: Drop shipment confirmed, type: endEvent, lane: PROC_APP_ADMIN, page: 36}
+  - id: SHP-PCS-04
+    name: Manage Quick Shipments
+    page: 37
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A shipment must be created and confirmed in a single step without pick release, type: startEvent, lane: PROC_APP_ADMIN, page: 37, next: [S02]}
+      - {id: S02, name: Open the Manage Quick Shipments task and enter the order lines and quantities to ship, type: userTask, lane: PROC_APP_ADMIN, page: 37, next: [S03]}
+      - {id: S03, name: "Submit; the shipment is created and ship confirmed", type: serviceTask, lane: SYS_PO, page: 37, next: [E01]}
+      - {id: E01, name: Quick shipment completed, type: endEvent, lane: PROC_APP_ADMIN, page: 38}
+  - id: SHP-PCS-05
+    name: "Confirm Shipment"
+    node_type: process
+    primary_role: SCM_OPS
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (Nov Release, 2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_shp_pcs_05
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Confirm Shipment", type: startEvent, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S02]}
+      - {id: S02, name: "Navigate: Supply Chain Execution > Inventory Management > Outbound Shipments > View all actions", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S03]}
+      - {id: S03, name: "Search and select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S04]}
+      - {id: S04, name: "Select Shipment Lines.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S05]}
+      - {id: S05, name: "Select Ask Oracle.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S06]}
+      - {id: S06, name: "Type a query (e.g: Give me the details of shipment 22001) and then select Send.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S07]}
+      - {id: S07, name: "Wait for an appropriate response by the Agent, once the response is generated, review the response and then select Next.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S08]}
+      - {id: S08, name: "Type a query (e.g: please do ship confirm for 22001 shipment) and then select Send.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S09]}
+      - {id: S09, name: "Review the response generated by the Agent, the Agent will ask your confirmation for the ship confirm, type a query (e.g: please continue) and then select Send.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S10]}
+      - {id: S10, name: "Wait for an appropriate response by the Agent, once the response is generated, select here to view the Shipment details.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S11]}
+      - {id: S11, name: "You can see that the shipment Status is changed to Closed, review the shipment details and then select Home.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S12]}
+      - {id: S12, name: "Select Supply Chain Execution.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S13]}
+      - {id: S13, name: "Select Inventory Management.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S14]}
+      - {id: S14, name: "Select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S15]}
+      - {id: S15, name: "Select View all actions.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S16]}
+      - {id: S16, name: "Search and select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S17]}
+      - {id: S17, name: "Select Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S18]}
+      - {id: S18, name: "Clear the Filters and enter the Shipment Number and then select the Search icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S19]}
+      - {id: S19, name: "Select the Shipment link.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S20]}
+      - {id: S20, name: "Select the Edit icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S21]}
+      - {id: S21, name: "Enter the Shipping Method, Waybill Number, Freight and other required details and then select Save.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S22]}
+      - {id: S22, name: "Select the Link number link under Shipment Lines.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S23]}
+      - {id: S23, name: "Select the Edit icon under Shipping Information.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S24]}
+      - {id: S24, name: "Enter the Ship Quantity and other required details and then select Save.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S25]}
+      - {id: S25, name: "Select Back.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S26]}
+      - {id: S26, name: "Select the More Actions on the top of the page next to ship confirm and then select Change Ship Confirm Options.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S27]}
+      - {id: S27, name: "Select the Ship Confirm Rule from the drop-down and then select Update and Close.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [S28]}
+      - {id: S28, name: "Select Ship Confirm.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_05, next: [E01]}
+      - {id: E01, name: "Confirm Shipment complete", type: endEvent, lane: SCM_OPS, ref: sg_shp_pcs_05}
+  - id: SHP-PCS-06
+    name: "Record Charges for Shipping Items"
+    node_type: process
+    primary_role: SCM_OPS
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (26C Aug update, 2026); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_shp_pcs_06
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Record Charges for Shipping Items", type: startEvent, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S02]}
+      - {id: S02, name: "Navigate: Supply Chain Execution > Inventory Management > Outbound Shipments > View all actions", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S03]}
+      - {id: S03, name: "Search and select Outbound Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S04]}
+      - {id: S04, name: "Select Shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S05]}
+      - {id: S05, name: "Select Ask Oracle of Outbound Compliance Advisor.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S06]}
+      - {id: S06, name: "Type a query (e.g: What is hazard compliance?) and then press Enter from your keyboard.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S07]}
+      - {id: S07, name: "Type a query (e.g: What is safety measures?) and then press Enter from your keyboard.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S08]}
+      - {id: S08, name: "Wait for an appropriate response by the Agent, once the response is generated, review the response and then select Close.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S09]}
+      - {id: S09, name: "Clear the Filters and then select the Search icon it will show all shipments.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S10]}
+      - {id: S10, name: "Select Filters under the search bar and select the Shipment Status as Open.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S11]}
+      - {id: S11, name: "Highlight the required row and then select Actions drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S12]}
+      - {id: S12, name: "Select Record Shipping Costs.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S13]}
+      - {id: S13, name: "Select Create.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S14]}
+      - {id: S14, name: "Select the Cost Type as STI Shipping Cost, Amount will be autopopulated as 12 change it to 14, rest all fields will be autopopulated and then select Create.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [S15]}
+      - {id: S15, name: "Select Back.", type: userTask, lane: SCM_OPS, ref: sg_shp_pcs_06, next: [E01]}
+      - {id: E01, name: "Record Charges for Shipping Items complete", type: endEvent, lane: SCM_OPS, ref: sg_shp_pcs_06}
+- id: SHP-ESD
+  name: Execute Shipping Documents
+  chapter: 4
+  page: 39
+  processes:
+  - id: SHP-ESD-01
+    name: Overview of Executing Shipping Documents
+    page: 39
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-ESD-02
+    name: Print Packing Slip Report
+    page: 39
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A packing slip must follow the goods being shipped, type: startEvent, lane: PROC_APP_ADMIN, page: 39, next: [S02]}
+      - {id: S02, name: "Define the shipment attributes such as packing slip status, transportation reason and shipment description", type: userTask, lane: PROC_APP_ADMIN, page: 39, next: [S03]}
+      - {id: S03, name: "Print the packing slip report detailing the contents of the package, carton, pallet or container", type: userTask, lane: PROC_APP_ADMIN, page: 39, next: [E01]}
+      - {id: E01, name: Packing slip printed, type: endEvent, lane: PROC_APP_ADMIN, page: 39}
+  - id: SHP-ESD-03
+    name: Print a Packing Slip Report as a Scheduled Process
+    page: 39
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A packing slip must be printed as a scheduled process, type: startEvent, lane: PROC_APP_ADMIN, page: 39, next: [S02]}
+      - {id: S02, name: "In the Navigator select Scheduled Processes > Schedule New Process and search for Print Packing Slip Report", type: userTask, lane: PROC_APP_ADMIN, page: 40, next: [S03]}
+      - {id: S03, name: Enter the process details specific to the shipment, type: userTask, lane: PROC_APP_ADMIN, page: 40, next: [S04]}
+      - {id: S04, name: "Print later or on a recurrence?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 40, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: Click Advanced and set the schedule, type: userTask, lane: PROC_APP_ADMIN, page: 40, next: [S06]}
+      - {id: S06, name: Submit the process, type: userTask, lane: PROC_APP_ADMIN, page: 40, next: [E01]}
+      - {id: E01, name: Packing slip report scheduled, type: endEvent, lane: PROC_APP_ADMIN, page: 40}
+  - id: SHP-ESD-04
+    name: Overview of Printing Shipping Documents for Configured Items
+    page: 40
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-ESD-05
+    name: Considerations for Printing Shipping Documents on RMAs
+    page: 40
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-ESD-06
+    name: Considerations for Printing Shipping Documents on Return to Supplier Transactions
+    page: 41
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-ESD-07
+    name: How Return to Supplier Transactions with Shipping Documents Are Processed
+    page: 42
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-ESD-08
+    name: Apply Document Job Set Rules and Output Preferences
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A shipment is confirmed, type: startEvent, lane: SYS_PO, page: 44, next: [S02]}
+      - {id: S02, name: Run Apply Document Job Set Rules and Output Preferences at ship confirm to find the document job set and output preferences, type: serviceTask, lane: SYS_PO, page: 44, next: [S03]}
+      - {id: S03, name: Submit the applicable document job set as a scheduled process, type: serviceTask, lane: SYS_PO, page: 44, next: [S04]}
+      - {id: S04, name: Run the process manually to override the document job set where needed, type: userTask, lane: PROC_APP_ADMIN, page: 44, next: [E01]}
+      - {id: E01, name: Shipping documents generated per the job set rules, type: endEvent, lane: SYS_PO, page: 44}
+  - id: SHP-ESD-09
+    name: Attach Shipping Documents to Shipment
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Attach Document is selected on the Manage Shipping Document Output Preferences page, type: startEvent, lane: PROC_APP_ADMIN, page: 44, next: [S02]}
+      - {id: S02, name: "At shipment confirmation, run Attach Shipping Documents to Shipment to attach the output of the document job set to the shipment", type: serviceTask, lane: SYS_PO, page: 44, next: [S03]}
+      - {id: S03, name: Run the process manually to attach the output of shipping reports where needed, type: userTask, lane: PROC_APP_ADMIN, page: 45, next: [E01]}
+      - {id: E01, name: Shipping documents attached to the shipment, type: endEvent, lane: SYS_PO, page: 45}
+  - id: SHP-ESD-10
+    name: Generate Remit-to Number with Shipments for Argentina
+    page: 45
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    steps:
+      - {id: S01, name: A remit-to number is needed for shipments reported to Argentinian authorities, type: startEvent, lane: PROC_APP_ADMIN, page: 45, next: [S02]}
+      - {id: S02, name: Select Enable Document Numbering in Manage Localization System Option for the Argentina business units, type: userTask, lane: FIN_APP_ADMIN, page: 45, next: [S03]}
+      - {id: S03, name: Set up the document sequence with Manage Document Sequences and Manage Document Sequence Categories, type: userTask, lane: FIN_APP_ADMIN, page: 45, next: [S04]}
+      - {id: S04, name: Generate the remit-to number with the shipment, type: serviceTask, lane: SYS_PO, page: 45, next: [E01]}
+      - {id: E01, name: Remit-to number generated, type: endEvent, lane: SYS_PO, page: 45}
+  - id: SHP-ESD-11
+    name: Generate Shipping Documents for Organizations in Portugal
+    page: 45
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A shipment is confirmed in a Portugal organization, type: startEvent, lane: PROC_APP_ADMIN, page: 45, next: [S02]}
+      - {id: S02, name: Assign users to the Portugal shipment processing duty roles and select Autogenerate e-signature in Manage Shipping Parameters, type: userTask, lane: PROC_APP_ADMIN, page: 46, notes: Order types can be excluded per document with the ORA_WSH_ORDR_TYP_EXCL lookups., next: [S03]}
+      - {id: S03, name: "Generate the e-signature from the confirm date, invoice number, gross amount and previous signature, with a gapless document sequence", type: serviceTask, lane: SYS_PO, page: 46, next: [S04]}
+      - {id: S04, name: Determine the job set rules and output preferences, type: serviceTask, lane: SYS_PO, page: 47, next: [S05]}
+      - {id: S05, name: "Run Ship Confirm Documents for Portugal in training or production mode to print the original, duplicate, triplicate and reprint, each with a QR code and ATCUD", type: serviceTask, lane: SYS_PO, page: 47, next: [E01]}
+      - {id: E01, name: Portugal shipping documents generated, type: endEvent, lane: SYS_PO, page: 50}
+  - id: SHP-ESD-12
+    name: FAQs for Execute Shipping Documents
+    page: 49
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-ESD-13
+    name: Drop Ship Transactions
+    page: 51
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A drop ship order ships directly from the supplier to the customer, type: startEvent, lane: PROC_APP_ADMIN, page: 51, next: [S02]}
+      - {id: S02, name: The drop ship purchase order and shipment are created for the order, type: serviceTask, lane: SYS_PO, page: 51, next: [S03]}
+      - {id: S03, name: Generate the shipping documents for the drop ship transaction, type: userTask, lane: PROC_APP_ADMIN, page: 51, next: [S04]}
+      - {id: S04, name: Ship confirm the drop ship shipment, type: userTask, lane: PROC_APP_ADMIN, page: 51, next: [E01]}
+      - {id: E01, name: Drop ship documents produced, type: endEvent, lane: PROC_APP_ADMIN, page: 51}
+- id: SHP-MOP
+  name: Manage Outside Processing Services
+  chapter: 5
+  page: 55
+  processes:
+  - id: SHP-MOP-01
+    name: Overview of Outside Processing
+    page: 55
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-MOP-02
+    name: How Outside Processing Works With Shipping
+    page: 56
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A work order operation is outsourced to an external service provider, type: startEvent, lane: PROC_APP_ADMIN, page: 56, next: [S02]}
+      - {id: S02, name: Manufacturing sends shipment lines for outside processing to Shipping through Supply Chain Orchestration shipment requests, type: serviceTask, lane: SYS_PO, page: 56, next: [S03]}
+      - {id: S03, name: "Import the shipment lines into Shipping; use the Manage Shipment Lines and Edit Shipment Line pages (warehouse manager and shipping manager roles) to create shipments to the supplier and print the packing slip and bill of lading", type: userTask, lane: PROC_APP_ADMIN, page: 56, notes: "Integration with Global Trade Management is available; integration with Transportation Management is not.", next: [S04]}
+      - {id: S04, name: "Pack and ship the lines to the supplier or manufacturing partner, who performs the service and sends the goods back", type: userTask, lane: PROC_APP_ADMIN, page: 56, next: [S05]}
+      - {id: S05, name: Receive the processed items back in Receiving and deliver them to the original manufacturer to progress the work order, type: userTask, lane: PROC_APP_ADMIN, page: 56, notes: "The original manufacturer keeps ownership of the goods throughout, and the work order and purchase order information follow them.", next: [E01]}
+      - {id: E01, name: Outside processing completed, type: endEvent, lane: PROC_APP_ADMIN, page: 57}
+  - id: SHP-MOP-03
+    name: How Shipping Accepts Shipment Lines for Shipment to Suppliers for Outside Processing
+    page: 57
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The extract has only the opening paragraph for this topic."
+    steps:
+      - {id: S01, name: Manufacturing sends shipment lines for outside processing, type: startEvent, lane: SYS_PO, page: 57, next: [S02]}
+      - {id: S02, name: "Manufacturing sends the shipment lines to Shipping by way of the supply chain orchestration shipment request, with work order and purchase order details", type: serviceTask, lane: SYS_PO, page: 57, next: [S03]}
+      - {id: S03, name: Shipping accepts the lines for shipment to the supplier, type: serviceTask, lane: SYS_PO, page: 57, next: [E01]}
+      - {id: E01, name: Shipment lines accepted for outside processing, type: endEvent, lane: SYS_PO, page: 57}
+  - id: SHP-MOP-04
+    name: Example of Confirming Shipment of Lines for a Work Order for Outside Processing
+    page: 58
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-MOP-05
+    name: FAQs for Manage Outside Processing Services
+    page: 59
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: SHP-IES
+  name: Integrate with External Systems
+  chapter: 6
+  page: 61
+  processes:
+  - id: SHP-IES-01
+    name: Manually Interface Shipment Lines to External Systems
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Shipment lines must be sent to an external system outside the regular processing steps, type: startEvent, lane: PROC_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: "Set the Reservation Behavior for Integration to External Systems shipping parameter to send fully reserved lines, partially reserved lines or all lines without checking availability", type: userTask, lane: PROC_APP_ADMIN, page: 61, next: [S03]}
+      - {id: S03, name: On the Create Outbound Shipment Request page from the Inventory Management work area select a pick wave release rule or enter a sales order to start the request, type: userTask, lane: PROC_APP_ADMIN, page: 61, notes: Shipping uses the Release Sequence Rule set on that page., next: [S04]}
+      - {id: S04, name: "To publish an event for lines ready to interface, open Tools > Scheduled Processes > Schedule New Process, search for Generate Shipment Request, select the release rule and click Submit", type: userTask, lane: PROC_APP_ADMIN, page: 61, next: [E01]}
+      - {id: E01, name: Shipment requests sent to the external system, type: endEvent, lane: PROC_APP_ADMIN, page: 61}
+  - id: SHP-IES-02
+    name: External System Shipping Integration Processes
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Requests to ship orders must reach execution partners and confirmations must come back, type: startEvent, lane: SYS_PO, page: 61, next: [S02]}
+      - {id: S02, name: "Run Generate Shipment Request, a manual process to reserve material and send shipment requests for regular organizations and those controlled by external systems, skipping the regular steps", type: serviceTask, lane: SYS_PO, page: 61, next: [S03]}
+      - {id: S03, name: Receive shipment confirmations into the open interface and process the pending records from regular and externally controlled organizations, type: serviceTask, lane: SYS_IT, page: 61, next: [S04]}
+      - {id: S04, name: "Run Perform Shipping Transactions, which validates the transaction records, leaves records with errors in the open interface so they can be fixed and reprocessed, and confirms the shipment, prints shipping documents and sends the shipment advice", type: serviceTask, lane: SYS_PO, page: 61, next: [E01]}
+      - {id: E01, name: Shipment integration processes completed, type: endEvent, lane: SYS_PO, page: 62}
+  - id: SHP-IES-03
+    name: External System Shipping Integration Statuses
+    page: 62
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Externally controlled shipment lines must be found by integration status, type: startEvent, lane: PROC_APP_ADMIN, page: 62, next: [S02]}
+      - {id: S02, name: Show the external system shipping integration status field on the shipping pages, type: userTask, lane: PROC_APP_ADMIN, page: 62, next: [S03]}
+      - {id: S03, name: Search for shipment lines in a specific integration status, type: userTask, lane: PROC_APP_ADMIN, page: 62, next: [E01]}
+      - {id: E01, name: Lines in the chosen integration status found, type: endEvent, lane: PROC_APP_ADMIN, page: 62}
+  - id: SHP-IES-04
+    name: Shipment Request Interface
+    page: 62
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The extract names the interface only; the table details are in the interface documentation."
+    steps:
+      - {id: S01, name: Shipment confirmations from an external system must be processed through the Shipment Request Interface, type: startEvent, lane: PROC_APP_ADMIN, page: 62, next: [S02]}
+      - {id: S02, name: Load the shipment request interface data, type: userTask, lane: PROC_APP_ADMIN, page: 62, next: [S03]}
+      - {id: S03, name: Run the shipment request interface process to validate and process the records, type: serviceTask, lane: SYS_PO, page: 62, next: [E01]}
+      - {id: E01, name: Shipment interface records processed, type: endEvent, lane: SYS_PO, page: 62}
+  - id: SHP-IES-05
+    name: FAQs for External System Integration
+    page: 63
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: SHP-REI
+  name: Reserve Inventory
+  chapter: 7
+  page: 65
+  processes:
+  - id: SHP-REI-01
+    name: FAQs for Reservations and Picks
+    page: 65
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SHP-REI-02
+    name: "Reserve Inventory Against Orders"
+    node_type: process
+    primary_role: SCM_OPS
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (26C Aug update, 2026); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_shp_rei_02
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. Guide notes: Note: Reservation Status should be Reserved."
+    steps:
+      - {id: S01, name: "Start: Reserve Inventory Against Orders", type: startEvent, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S02]}
+      - {id: S02, name: "Navigate: Supply Chain Execution > Inventory Management > Reservations > View all actions", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S03]}
+      - {id: S03, name: "Search and select Reservations.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S04]}
+      - {id: S04, name: "Select Ask Oracle.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S05]}
+      - {id: S05, name: "Type a query (eg: Show Reservation details of Sales Order US10001) and then press Enter from your keyboard.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S06]}
+      - {id: S06, name: "Wait for an appropriate response by the Agent, once the response is generated, review the response and then select Next.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S07]}
+      - {id: S07, name: "Ask few more queries (e.g: 1.Review Demand Documents 2.Create Reservation for sales Order US10005?)and then press Enter from your keyboard.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S08]}
+      - {id: S08, name: "Wait for an appropriate response by the Agent, once the response is generated, review the response and then select Close.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S09]}
+      - {id: S09, name: "Select Create.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S10]}
+      - {id: S10, name: "Enter the required fields like Sales Order Number and then select the Search icon.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S11]}
+      - {id: S11, name: "Validate Reservation Status.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S12]}
+      - {id: S12, name: "Select the View hyperlink for reservation details.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S13]}
+      - {id: S13, name: "Highlight the row and then select Actions drop-down.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S14]}
+      - {id: S14, name: "Select View Reservation Details.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [S15]}
+      - {id: S15, name: "Review the Reservation details.", type: userTask, lane: SCM_OPS, ref: sg_shp_rei_02, next: [E01]}
+      - {id: E01, name: "Reserve Inventory Against Orders complete", type: endEvent, lane: SCM_OPS, ref: sg_shp_rei_02}
+- id: SHP-MBO
+  name: Manage Brazil Outbound Shipments
+  chapter: 8
+  page: 67
+  processes:
+  - id: SHP-MBO-01
+    name: Overview of Brazil Outbound Shipment Fiscal Documents
+    page: 67
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+  - id: SHP-MBO-02
+    name: Brazil Outbound Shipment Flow
+    page: 67
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    steps:
+      - {id: S01, name: A shipment is created in a Brazil inventory organization, type: startEvent, lane: PROC_APP_ADMIN, page: 67, next: [S02]}
+      - {id: S02, name: Stage the outbound shipment, type: userTask, lane: PROC_APP_ADMIN, page: 67, next: [S03]}
+      - {id: S03, name: Click Request Fiscal Document on the shipment to start fiscal document generation, type: userTask, lane: PROC_APP_ADMIN, page: 67, next: [S04]}
+      - {id: S04, name: Fiscal document generation gets tax information and submits the document to the fiscal authority, type: serviceTask, lane: SYS_FIN, page: 68, next: [S05]}
+      - {id: S05, name: "Fiscal document approved?", type: exclusiveGateway, lane: SYS_FIN, page: 68, next: [{to: S06, label: Approved}, {to: S08, label: Rejected}]}
+      - {id: S06, name: The fiscal document status on the shipment becomes Approved and the Ship Confirm action is enabled, type: serviceTask, lane: SYS_PO, page: 68, next: [S07]}
+      - {id: S07, name: Ship confirm the shipment and print the fiscal document, type: userTask, lane: PROC_APP_ADMIN, page: 68, next: [E01]}
+      - {id: S08, name: Correct the rejection and request the fiscal document again, type: userTask, lane: PROC_APP_ADMIN, page: 68, next: [S03]}
+      - {id: E01, name: Brazil outbound shipment confirmed, type: endEvent, lane: PROC_APP_ADMIN, page: 68}
+  - id: SHP-MBO-03
+    name: How You Manage Brazil Outbound Shipments
+    page: 69
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    steps:
+      - {id: S01, name: Brazil outbound shipments need their fiscal document monitored, type: startEvent, lane: PROC_APP_ADMIN, page: 69, next: [S02]}
+      - {id: S02, name: Search for the shipment on the Manage Shipments page and review its fiscal document status, type: userTask, lane: PROC_APP_ADMIN, page: 69, next: [S03]}
+      - {id: S03, name: "Request, resubmit or review the fiscal document through the shipment actions", type: userTask, lane: PROC_APP_ADMIN, page: 69, next: [E01]}
+      - {id: E01, name: Fiscal document status current, type: endEvent, lane: PROC_APP_ADMIN, page: 69}
+  - id: SHP-MBO-04
+    name: Tax Authority Requirements in Brazil
+    page: 70
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    steps:
+      - {id: S01, name: Shipments from Brazil must meet the tax authority requirements, type: startEvent, lane: PROC_APP_ADMIN, page: 70, next: [S02]}
+      - {id: S02, name: Associate the inventory organization with a Brazilian business unit that has fiscal document generation enabled, type: userTask, lane: FIN_APP_ADMIN, page: 70, next: [S03]}
+      - {id: S03, name: Obtain a unique fiscal document for each shipment before it can be ship confirmed, type: serviceTask, lane: SYS_FIN, page: 70, next: [S04]}
+      - {id: S04, name: Retain the fiscal documents for tax authority inspection, type: manualTask, lane: FIN_APP_ADMIN, page: 70, next: [E01]}
+      - {id: E01, name: Tax authority requirements met, type: endEvent, lane: FIN_APP_ADMIN, page: 72}
+  - id: SHP-MBO-05
+    name: Fiscal Document Transaction Types
+    page: 72
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A fiscal document transaction type must be chosen for the shipment, type: startEvent, lane: PROC_APP_ADMIN, page: 72, next: [S02]}
+      - {id: S02, name: Review the fiscal document transaction types supported for outbound shipments, type: userTask, lane: PROC_APP_ADMIN, page: 72, next: [S03]}
+      - {id: S03, name: Apply the transaction type to the shipment when requesting the fiscal document, type: userTask, lane: PROC_APP_ADMIN, page: 72, next: [E01]}
+      - {id: E01, name: Transaction type applied, type: endEvent, lane: PROC_APP_ADMIN, page: 72}
+  - id: SHP-MBO-06
+    name: Fiscal Document Shipping Statuses
+    page: 72
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: The fiscal document is in progress for a shipment, type: startEvent, lane: SYS_FIN, page: 72, next: [S02]}
+      - {id: S02, name: "The fiscal document shipping status updates as the document is requested, approved or rejected", type: serviceTask, lane: SYS_FIN, page: 72, next: [S03]}
+      - {id: S03, name: Review the status on the shipment to decide the next action, type: userTask, lane: PROC_APP_ADMIN, page: 72, next: [E01]}
+      - {id: E01, name: Status reviewed, type: endEvent, lane: PROC_APP_ADMIN, page: 72}
+  - id: SHP-MBO-07
+    name: Fiscal Document Duty Job Role for Shipping Users
+    page: 72
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Shipping users need access to manage Brazil fiscal documents, type: startEvent, lane: IT_SEC_MGR, page: 72, next: [S02]}
+      - {id: S02, name: "Assign the fiscal document duty role to the shipping users' job role", type: userTask, lane: IT_SEC_MGR, page: 72, next: [E01]}
+      - {id: E01, name: Shipping users can manage fiscal documents, type: endEvent, lane: IT_SEC_MGR, page: 72}

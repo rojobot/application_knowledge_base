@@ -1,0 +1,793 @@
+# Process catalog -- Dynamic Skills (DSK). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: DSK
+  name: Dynamic Skills
+  product: Oracle Fusion Cloud Talent Management
+  title: Implementing Dynamic Skills
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/talent-management/faidy/implementing-dynamic-skills.pdf
+  source_part_no: G34427-05
+  source_file: faidy_implementing-dynamic-skills.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/talent-management/faidy/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  using_dynamic_skills:
+    title: Using Dynamic Skills
+    guide: Using Dynamic Skills
+    release: unversioned
+    part_no: G34435-02
+    file: faudy_using-dynamic-skills.pdf
+    url: https://docs.oracle.com/en/cloud/saas/talent-management/faudy/using-dynamic-skills.pdf
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: DSK-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: DSK-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: DSK-QSE
+  name: Quick Start for Enhanced Dynamic Skills
+  chapter: 1
+  page: 1
+  processes:
+  - id: DSK-QSE-01
+    name: Introduction
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: DSK-QSE-02
+    name: Bootstrap Enhanced Dynamic Skills
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Bootstrap Enhanced Dynamic Skills", type: startEvent, lane: HR_SPEC, page: 1, next: [S01]}
+      - {id: S01, name: Confirm Redwood profile options are enabled, type: userTask, lane: HR_SPEC, page: 1, notes: Ensure ORA_HRT_SETUP_REDWOOD_ENABLED and ORA_HRT_TRANSACTIONAL_REDWOOD_ENABLED are enabled., next: [S02]}
+      - {id: S02, name: Enable AI skill suggestions, type: userTask, lane: HR_SPEC, page: 1, notes: Enable ORA_HRT_AI_SKILLS_ASSISTANT to enable AI skill suggestions in Enhanced Skills Center., next: [S03]}
+      - {id: S03, name: Schedule new process for skills enrichment, type: userTask, lane: HR_SPEC, page: 1, notes: "Go to Tools > Scheduled Processes and select Schedule New Process.", next: [S04]}
+      - {id: S04, name: Select Prepare Application for Skills Enrichment, type: userTask, lane: HR_SPEC, page: 1, notes: Select the specific process from the scheduled processes list., next: [S05]}
+      - {id: S05, name: Set Run Mode to Preview Upgrade, type: userTask, lane: HR_SPEC, page: 1, notes: Set Run Mode to Preview Upgrade and set all other options to No., next: [S06]}
+      - {id: S06, name: Submit the process, type: userTask, lane: HR_SPEC, page: 1, notes: Submit the configured process., next: [S07]}
+      - {id: S07, name: Review log and correct issues, type: userTask, lane: HR_SPEC, page: 1, notes: Review the process log. Correct any reported issues and rerun the process if necessary., next: [S08]}
+      - {id: S08, name: Confirm skills enrichment enabled message, type: userTask, lane: HR_SPEC, page: 1, notes: "Confirm that the log includes the message: “The profile option ORA_HRT_SKILLS_ENRICHMENT_ENABLED will be set to Y.”", next: [S09]}
+      - {id: S09, name: Resubmit process with Run Upgrade mode, type: userTask, lane: HR_SPEC, page: 1, notes: Resubmit the process with Run Mode set to Run Upgrade., next: [E01]}
+      - {id: E01, name: Bootstrap Enhanced Dynamic Skills complete, type: endEvent, lane: HR_SPEC, page: 1, notes: "The process is complete. The section 'Set up Oracle Search' begins on the next page and is a separate process."}
+  - id: DSK-QSE-03
+    name: Set up Oracle Search
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Set up Oracle Search, type: startEvent, lane: HR_SPEC, page: 1, next: [S02]}
+      - {id: S02, name: Submit ESS job to create index definition and perform initial ingest, type: userTask, lane: HR_SPEC, page: 1, notes: "Go to Tools > Scheduled Processes and submit the ESS job. Set the Index Name to Reingest parameter to fa-hcm-contentitem.", next: [S03]}
+      - {id: S03, name: Confirm initial ingest completes successfully, type: userTask, lane: HR_SPEC, page: 1, notes: The initial ingest typically takes less than 10 minutes., next: [E01]}
+      - {id: E01, name: "Oracle Search set up: to Review skills libraries", type: endEvent, lane: HR_SPEC, page: 2}
+  - id: DSK-QSE-04
+    name: Review skills libraries
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Review skills libraries", type: startEvent, lane: HR_SPEC, page: 2, next: [S01]}
+      - {id: S01, name: Navigate to Item Catalogs, type: userTask, lane: HR_SPEC, page: 2, next: [S02]}
+      - {id: S02, name: Confirm URL includes -v2, type: userTask, lane: HR_SPEC, page: 2, notes: "The ORA_HRT_SKILLS_ENRICHMENT_ENABLED profile option is set by a database script, which requires your application cache to refresh. This can take several hours.", next: [S03]}
+      - {id: S03, name: Set Template filter to Skills, type: userTask, lane: HR_SPEC, page: 2, next: [S04]}
+      - {id: S04, name: Clear the active filter, type: userTask, lane: HR_SPEC, page: 2, next: [S05]}
+      - {id: S05, name: Review that the following catalogs exist, type: userTask, lane: HR_SPEC, page: 2, notes: "Oracle Dynamic Skills Library - Contains more than 11,000 skills to help you get started. You can update the description, business driver, and business capability for each skill in this library. To change other skill details, deactivate the skill and recreate it in your custom library.\nSkills Library - An empty library where you can add custom skills. You have full edit access here.\nNonlibrary Skills - An inactive catalog that contains free-text skills entered by users. These skills aren't searchable or suggested to other users. To offer a skill from this catalog to users, promote it to the Skills Library catalog.\nLightcast Skills Library - A delivered library from Lightcast, an Oracle skills library supplier. For details, see http://www.lightcast.io.\nLearning Provider Skills Library - Contains skills added by the Learning Provider skill import process, if it's run. This library is active by default. If you don't plan to use it, you can deactivate it.", next: [S06]}
+      - {id: S06, name: Define business drivers and business capabilities for skills, type: userTask, lane: HR_SPEC, page: 2, notes: "Create the lookup values in ORA_HRT_BUSINESS_DRIVER and ORA_HRT_BUSINESS_CAPABILITY lists of values (LOVs). These configurable LOVs let customers further classify skills.", next: [S07]}
+      - {id: S07, name: Enable Skills Center for Person profile type, type: userTask, lane: HR_SPEC, page: 2, notes: "Go to My Client Groups > Profiles > Profile Types and edit Person. Go to the Skills Center section and edit to open it. If the Active checkbox isn't selected, select it and then select Apply.", next: [S08]}
+      - {id: S08, name: Reopen Skills Center section on Person page, type: userTask, lane: HR_SPEC, page: 2, notes: "Go to the Skills Center section and edit to open it. On the Person page, reopen the Skills Center section.", next: [S09]}
+      - {id: S09, name: Select skill libraries to expose in Skills Center, type: userTask, lane: HR_SPEC, page: 2, notes: "In the Skill row, select the Edit icon. From Value Set Name, select the skill libraries that you want to expose in Skills Center. Only the libraries you select here are available to users. Use this setting when you add a custom library or change the libraries that you want to make available.", next: [S10]}
+      - {id: S10, name: Select Apply, type: userTask, lane: HR_SPEC, page: 2, notes: Select Apply., next: [S11]}
+      - {id: S11, name: Associate a rating model for skills, type: userTask, lane: HR_SPEC, page: 2, notes: "To associate a rating model for skills, select the Edit icon in the Skill Level row.", next: [E01]}
+      - {id: E01, name: Review Skills Center settings complete, type: endEvent, lane: HR_SPEC, page: 2}
+  - id: DSK-QSE-05
+    name: Review Skills Center settings
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Review Skills Center settings", type: startEvent, lane: HR_SPEC, page: 2, next: [S01]}
+      - {id: S01, name: "Go to My Client Groups > Profiles > Item Catalogs", type: userTask, lane: HR_SPEC, page: 2, next: [S02]}
+      - {id: S02, name: Confirm URL includes -v2, type: userTask, lane: HR_SPEC, page: 2, notes: "The ORA_HRT_SKILLS_ENRICHMENT_ENABLED profile option is set by a database script, which requires your application cache to refresh. This can take several hours.", next: [S03]}
+      - {id: S03, name: Set the Template filter to Skills, type: userTask, lane: HR_SPEC, page: 2, next: [S04]}
+      - {id: S04, name: Clear the active filter, type: userTask, lane: HR_SPEC, page: 2, next: [S05]}
+      - {id: S05, name: Review that the following catalogs exist, type: userTask, lane: HR_SPEC, page: 2, notes: "Oracle Dynamic Skills Library - Contains more than 11,000 skills to help you get started. You can update the description, business driver, and business capability for each skill in this library. You can update the description, business driver, and business capability for each skill in this library. To change other skill details, deactivate the skill and recreate it in your custom library.", next: [S06]}
+      - {id: S06, name: Review Skills Center settings, type: userTask, lane: HR_SPEC, page: 2, notes: "Go to My Client Groups > Profiles > Profile Types and edit Person. Go to the Skills Center section and edit to open it. If the Active checkbox isn't selected, select it and then select Apply. On the Person page, reopen the Skills Center section. In the Skill row, select the Edit icon. From Value Set Name, select the skill libraries that you want to expose in Skills Center. Only the libraries you select here are available to users. Use this setting when you add a custom library or change the libraries that you want to make available.", next: [S07]}
+      - {id: S07, name: Select Apply, type: userTask, lane: HR_SPEC, page: 2, next: [S08]}
+      - {id: S08, name: Select the Edit icon in the Skill Level row, type: userTask, lane: HR_SPEC, page: 2, notes: "In Value Set Name, select the rating model that you want to use. If you don't want to display skill levels, select Hide from the Display LOV. You can't change the rating model after you set it. If you don't plan to use skill levels now, consider associating a simple one-level rating model and hiding it. This gives you more flexibility later.", next: [S09]}
+      - {id: S09, name: Select the rating model or Hide from Display LOV, type: userTask, lane: HR_SPEC, page: 3, notes: "Rating Model Best Practice: Designing a skills rating model works best when the scale is intentionally small, behavior-based, and anchored to observable evidence. In practice, 3- and 5-point models are easier for employees and managers to apply consistently than wider scales (like 1-9), because they reduce false precision and limit debates about marginal differences.", next: [S10]}
+      - {id: S10, name: Configure rating models, type: userTask, lane: HR_SPEC, page: 3, notes: "Go to My Client Groups > Profiles > Profile Rating Models.", next: [S11]}
+      - {id: S11, name: "Set skill validation rules, enable adding nonlibrary skills, define the number of skills suggestions and attributes", type: userTask, lane: HR_SPEC, page: 3, notes: "Go to My Client Groups > Skills Settings. Review the selected rating model. If you want to validate skills, enable skill validation and set rules for when a skill is considered validated. Consider the requirement met only after the skill is validated and display only the validated skill in dark color – For enhanced skills center experience, enabling this setting will show a check mark on the skill when the requirement is met. This is valuable if you plan to require skills, and expectation of validation of those skills before the requirement can be considered met. Hide endorsement counts – Customers enable this if they're concerned with gamification of endorsement count and/or whether this advantages extroverted employees. Skill Endorsement Score – used to trigger when a skill becomes validated. The best practice is to treat validation points as a binary; for example, setting manager endorsement to 100 points and peer endorsement to 0. Enter nonlibrary skills – These skills aren't present in an existing library. This section lets you decide which components are allowed to accept nonlibrary skills as entries. Selecting Allow adding nonlibrary skills on any row will enable users of the skill component in an application to define a nonlibrary skill. Nonlibrary skills can be found in the 'Nonlibrary Skills' catalog. This catalog is inactive. To view it, you need to select catalogs with all statuses. Adding skills to others' profiles – If this is enabled, any employee can add a skill to another employee's profile. Note: This option is no longer available in Enhanced Skill Center. Skill suggestions – Lets you set the number of skill chips users see when looking at a skill river. Skill attributes – Lets you select the skill attributes a user sees when looking at a skill detail page and the skill ratings panel.", next: [E01]}
+      - {id: E01, name: Review Skills Center settings complete, type: endEvent, lane: HR_SPEC, page: 3}
+  - id: DSK-QSE-06
+    name: Configure Skill Settings Page
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Configure Skill Settings Page", type: startEvent, lane: HR_SPEC, page: 3, next: [S01]}
+      - {id: S01, name: Navigate to Skill Settings page, type: userTask, lane: HR_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: Select rating model in Value Set Name, type: userTask, lane: HR_SPEC, page: 3, notes: "If you don't want to display skill levels, select Hide from the Display LOV. You can't change the rating model after setting it. Best practice: Design a small, behavior-based scale (e.g., 3- or 5-point models).", next: [S03]}
+      - {id: S03, name: Review selected rating model, type: userTask, lane: HR_SPEC, page: 3, notes: "Go to My Client Groups > Profiles > Profile Rating Models.", next: [S04]}
+      - {id: S04, name: Configure skill validation rules, type: userTask, lane: HR_SPEC, page: 3, notes: "Enable skill validation and set rules for when a skill is considered validated. Options include: Consider requirement met only after skill is validated (shows check mark), Hide endorsement counts, Skill Endorsement Score (best practice: treat as binary).", next: [S05]}
+      - {id: S05, name: Configure nonlibrary skills, type: userTask, lane: HR_SPEC, page: 3, notes: "Select Allow adding nonlibrary skills on rows to enable users to define nonlibrary skills. Nonlibrary skills can be found in the inactive 'Nonlibrary Skills' catalog (view by selecting catalogs with all statuses).", next: [S06]}
+      - {id: S06, name: "Configure adding skills to others' profiles", type: userTask, lane: HR_SPEC, page: 3, notes: "Enable if any employee can add a skill to another employee's profile. Note: This option is no longer available in Enhanced Skill Center.", next: [S07]}
+      - {id: S07, name: Configure skill suggestions and attributes, type: userTask, lane: HR_SPEC, page: 3, notes: Set the number of skill chips users see when looking at a skill river. Select skill attributes a user sees on skill detail page and ratings panel., next: [E01]}
+      - {id: E01, name: Skill Settings configured, type: endEvent, lane: HR_SPEC, page: 4}
+  - id: DSK-QSE-07
+    name: Enable AI-based skill recommendations
+    page: 4
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    steps:
+      - {id: S01, name: Enable AI-based skill recommendations, type: startEvent, lane: HR_SPEC, page: 4, next: [S02]}
+      - {id: S02, name: Set Site value for ORA_WLF_AI_COMPANY_INFO, type: userTask, lane: HR_SPEC, page: 4, notes: "Set to the approved organization description with 1,000 characters or fewer.", next: [S03]}
+      - {id: S03, name: Run Create Summaries Using Generative AI process, type: userTask, lane: HR_SPEC, page: 4, notes: "Go to Tools > Scheduled Processes. Run the process with Run Type set to Full, Content Source set to Business Object, and Object Type set to Organization and Skills.", next: [S04]}
+      - {id: S04, name: Wait for process completion, type: userTask, lane: HR_SPEC, page: 4, notes: Wait for the Create Summaries Using Generative AI process to complete., next: [S05]}
+      - {id: S05, name: Schedule Create Summaries Using Generative AI process, type: userTask, lane: HR_SPEC, page: 4, notes: "Set Run Type to Incremental, Content Source to Business Object, Object Type to Skills, and Frequency to Weekly.", next: [S06]}
+      - {id: S06, name: Set Site value for ORA_HRT_SKILLS_CENTER_SUGGESTIONS, type: userTask, lane: HR_SPEC, page: 4, notes: Set to Next Generation., next: [S07]}
+      - {id: S07, name: Open Recommendation Profiles app, type: userTask, lane: HR_SPEC, page: 4, notes: "Go to My Client Groups > Show More and open the app.", next: [S08]}
+      - {id: S08, name: Add a recommendation profile, type: userTask, lane: HR_SPEC, page: 4, notes: "Enter a name and summary for the recommendation job. In Profile Type, select Identify Objectives Automatically.", next: [S09]}
+      - {id: S09, name: Select skill recommendation types, type: userTask, lane: HR_SPEC, page: 4, notes: "In Recommendations to Create, select the skill recommendation types you want to show in the skill river: Skills popular in the current role, Skills popular in careers of interest, Skills popular with the manager and peers, Skills based on nonskill attributes in the talent profile (uses AI semantic similarity match), Skills similar to skills in the talent profile (uses AI semantic similarity match), and Skills based on current role gaps.", next: [E01]}
+      - {id: E01, name: AI-based skill recommendations enabled, type: endEvent, lane: HR_SPEC, page: 4}
+  - id: DSK-QSE-08
+    name: Create skill recommendations
+    page: 4
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enable AI-based skill recommendations, type: startEvent, lane: HR_SPEC, page: 4, next: [S02]}
+      - {id: S02, name: Set Site value for ORA_WLF_AI_COMPANY_INFO, type: userTask, lane: HR_SPEC, page: 4, notes: "Set to the approved organization description with 1,000 characters or fewer.", next: [S03]}
+      - {id: S03, name: Run Create Summaries Using Generative AI process, type: userTask, lane: HR_SPEC, page: 4, notes: "Set Run Type to Full, Content Source to Business Object, and Object Type to Organization and Skills.", next: [S04]}
+      - {id: S04, name: Wait for process completion, type: userTask, lane: HR_SPEC, page: 4, notes: Wait for the Create Summaries Using Generative AI process to complete., next: [S05]}
+      - {id: S05, name: Schedule Create Summaries Using Generative AI process, type: userTask, lane: HR_SPEC, page: 4, notes: "Set Run Type to Incremental, Content Source to Business Object, Object Type to Skills, and Frequency to Weekly.", next: [S06]}
+      - {id: S06, name: Set Site value for ORA_HRT_SKILLS_CENTER_SUGGESTIONS, type: userTask, lane: HR_SPEC, page: 4, notes: Set to Next Generation., next: [S07]}
+      - {id: S07, name: Open Recommendation Profiles app, type: userTask, lane: HR_SPEC, page: 4, notes: "Go to My Client Groups > Show More and open the Recommendation Profiles app.", next: [S08]}
+      - {id: S08, name: Add a recommendation profile, type: userTask, lane: HR_SPEC, page: 4, notes: "A Learning license isn't required for Recommendation Profiles. If the quick action isn't available, use Manage Recommendation Profiles by Administrator and View and Respond to Recommendations by Administrator privileges.", next: [S09]}
+      - {id: S09, name: Enter name and summary for recommendation job, type: userTask, lane: HR_SPEC, page: 4, next: [S10]}
+      - {id: S10, name: Select Profile Type, type: userTask, lane: HR_SPEC, page: 4, notes: Select Identify Objectives Automatically., next: [S11]}
+      - {id: S11, name: Select skill recommendation types, type: userTask, lane: HR_SPEC, page: 4, notes: "Select the skill recommendation types to show in the skill river: Skills popular in the current role, Skills popular in careers of interest, Skills popular with the manager and peers, Skills based on nonskill attributes in the talent profile (uses AI semantic similarity match), Skills similar to skills in the talent profile (uses AI semantic similarity match), and Skills based on current role gaps.", next: [S12]}
+      - {id: S12, name: Select Recipient Info value, type: userTask, lane: HR_SPEC, page: 5, notes: "Select Recommend As. Although this value isn't currently displayed for skill recommendations, it's a required field. Use the most appropriate value. The lookup value code is ORA_WLF_RECOM_ATTR_LOOKUP.", next: [S13]}
+      - {id: S13, name: Decide on processing rule schedule, type: userTask, lane: HR_SPEC, page: 5, notes: Decide whether to run the job once or on a recurring schedule. We support setting a priority for these jobs., next: [S14]}
+      - {id: S14, name: Define audience, type: userTask, lane: HR_SPEC, page: 5, notes: Define the users who receive the recommendations., next: [S15]}
+      - {id: S15, name: Submit to start processing, type: userTask, lane: HR_SPEC, page: 5, next: [E01]}
+      - {id: E01, name: "Recommendation profile created: to GHR-DSK-QSE-08 Create skill recommendations", type: endEvent, lane: HR_SPEC, page: 5}
+  - id: DSK-QSE-09
+    name: Verify the setup
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Verify the setup", type: startEvent, lane: HR_SPEC, page: 5, next: [S01]}
+      - {id: S01, name: Select Recommend As in Recipient Info, type: userTask, lane: HR_SPEC, page: 5, notes: Required field. Use lookup value code ORA_WLF_RECOM_ATTR_LOOKUP., next: [S02]}
+      - {id: S02, name: Decide on Processing Rule schedule, type: userTask, lane: HR_SPEC, page: 5, notes: Choose to run the job once or on a recurring schedule. Priority settings are supported., next: [S03]}
+      - {id: S03, name: Define Audience for recommendations, type: userTask, lane: HR_SPEC, page: 5, notes: Specify the users who receive the recommendations., next: [S04]}
+      - {id: S04, name: Submit to start processing, type: userTask, lane: HR_SPEC, page: 5, notes: Starts the recommendation profile processing., next: [S05]}
+      - {id: S05, name: Verify setup as pilot employee, type: userTask, lane: HR_SPEC, page: 5, notes: Sign in with a role that includes ORA_HRT_ACCESS_SKILLS_CENTER privilege., next: [S06]}
+      - {id: S06, name: Open Skills Center and add a skill, type: userTask, lane: HR_SPEC, page: 5, notes: "Search for Skills Center in global search. Add an approved catalog skill, save changes, reopen to confirm availability.", next: [S07]}
+      - {id: S07, name: Verify access denial for non-launch role, type: userTask, lane: HR_SPEC, page: 5, notes: Sign in as a user not assigned to a launch role and confirm Skills Center access is denied., next: [E01]}
+      - {id: E01, name: "Setup verified: Recommendation Profiles ready for processing", type: endEvent, lane: HR_SPEC, page: 5, notes: "To manually run a recommendation profile after creation, use the Actions menu on the Recommendation Profiles listing page. To process recommendations automatically, schedule Process Recommendation Profiles via Tools > Scheduled Processes."}
+  - id: DSK-QSE-10
+    name: Using priority with recommendation profiles
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Configure priority groups and separate scheduled processes for recommendation profiles, type: startEvent, lane: HR_SPEC, page: 5, next: [S02]}
+      - {id: S02, name: Define priority naming convention and create scheduled processes, type: userTask, lane: HR_SPEC, page: 6, notes: "Use a clear naming convention (e.g., Group A, B, C). Create one scheduled Process Recommendation Profiles job for every configured priority value plus Default. Typical cadences: Daily, Weekly, Monthly.", next: [S03]}
+      - {id: S03, name: Create common lookups for priority values, type: userTask, lane: HR_SPEC, page: 6, notes: "Lookup type: ORA_WLF_RECOM_PRIORITY. Create values representing refresh groups (e.g., Group A, B, C). Include Default Priority: ORA_WLF_RECOM_PRIORITY_DEFAULT as fallback.", next: [S04]}
+      - {id: S04, name: Assign profiles to priority groups, type: userTask, lane: HR_SPEC, page: 6, notes: "Open each recurring recommendation profile. In Recipient Info, select the appropriate Priority value. Save the profile. Profiles sharing a priority are processed together by the scheduled process for that value.", next: [S05]}
+      - {id: S05, name: Schedule refresh processes per priority group, type: userTask, lane: HR_SPEC, page: 7, notes: "Go to Tools > Scheduled Processes and search for Process Recommendation Profiles. In Basic Options, select the priority value (e.g., Group A). Open Advanced scheduling options and set cadence (e.g., Daily at 2:05 AM). Add descriptive submission note (e.g., Process Group A - Daily). Submit process and repeat for every other priority group and Default.", next: [S06]}
+      - {id: S06, name: Validate the setup, type: userTask, lane: HR_SPEC, page: 7, notes: "Confirm Priority field is visible in Recipient Info when Processing Rule is set to Recurring. Confirm every active priority group has one matching scheduled Process Recommendation Profiles job. Confirm Default has a scheduled job so profiles without a Priority value aren't missed. Review submission notes to make each job's scope and cadence easy to identify.", next: [S07]}
+      - {id: S07, name: "Review existing recurring profiles (optional)", type: userTask, lane: HR_SPEC, page: 7, notes: "Use the query: select recommendation_profile_number, name, priority, status, schedule_type from wlf_recommendation_profiles where schedule_type = 'ORA_WLF_RECOM_PRULE_RECURRING'.", next: [E01]}
+      - {id: E01, name: "Priority configuration complete: to GHR-DSK-QSE-10 Using priority with recommendation profiles", type: endEvent, lane: HR_SPEC, page: 7}
+  - id: DSK-QSE-11
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: DSK-AIL
+  name: Advanced Implementation for Legacy Dynamic Skills
+  chapter: 2
+  page: 9
+  processes:
+  - id: DSK-AIL-01
+    name: Upgrade to Enhanced Dynamic Skills
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Upgrade to Enhanced Dynamic Skills", type: startEvent, lane: HR_SPEC, page: 9, next: [S01]}
+      - {id: S01, name: Run Prepare Application for Skills Enrichment job in Preview mode, type: userTask, lane: HR_SPEC, page: 9, notes: "Navigate to Tools > Scheduled Processes. Set parameters to No if the environment is new to Dynamic Skills and had no Skills section before the upgrade.", next: [S02]}
+      - {id: S02, name: Review logs for exceptions, type: userTask, lane: HR_SPEC, page: 9, notes: Ensure there are no issues in the logs., next: [S03]}
+      - {id: S03, name: Run job in Upgrade mode, type: userTask, lane: HR_SPEC, page: 9, notes: "Conditions: Enhanced Talent Profile Management must be enabled. All applications subscribed to the Skills Center-subscribed content section need to be on the Redwood user experience.", next: [S04]}
+      - {id: S04, name: Verify ORA_HRT_SKILLS_ENRICHMENT_ENABLED is set to Y, type: userTask, lane: HR_SPEC, page: 9, notes: "The job adds a Skill template in the item catalog with predefined catalogs: Oracle Dynamic Skills Seed Library.", next: [S05]}
+      - {id: S05, name: Schedule job to run daily, type: userTask, lane: HR_SPEC, page: 9, notes: "Job creates index definition and performs initial ingest to OSCS. Index: fa-hcm-contentitem.", next: [S06]}
+      - {id: S06, name: "Navigate to My Client Groups > Profiles > Item Catalogs", type: userTask, lane: HR_SPEC, page: 9, notes: Verify that the URL is ending with -v2., next: [S07]}
+      - {id: S07, name: Select only Skills in Template filter, type: userTask, lane: HR_SPEC, page: 9, next: [S08]}
+      - {id: S08, name: Ensure Oracle Dynamic Skills Library and Skills Library are active, type: userTask, lane: HR_SPEC, page: 9, next: [S09]}
+      - {id: S09, name: "Navigate to My Client Groups > Profiles > Profile Types", type: userTask, lane: HR_SPEC, page: 9, next: [S10]}
+      - {id: S10, name: Click Edit in Skills Center section, type: userTask, lane: HR_SPEC, page: 9, notes: Oracle Dynamic Skills Library and Skills Library are displayed in the skill attribute., next: [E01]}
+      - {id: E01, name: Upgrade to Enhanced Dynamic Skills complete, type: endEvent, lane: HR_SPEC, page: 9}
+  - id: DSK-AIL-02
+    name: Skills Enrichment
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Skills Enrichment", type: startEvent, lane: HR_SPEC, page: 9, next: [S01]}
+      - {id: S01, name: Run the job Prepare Application for Skills Enrichment in Preview mode, type: userTask, lane: HR_SPEC, page: 9, notes: "For more details, see Enabling the Components. If the environment is new to Dynamic Skills and didn't have a Skills section—whether for LinkedIn imports or other uses—set the parameters to No because no Skills data existed before the upgrade.", next: [S02]}
+      - {id: S02, name: Review log for any exceptions, type: userTask, lane: HR_SPEC, page: 9, notes: "Once everything appears to be in order, run the job again in Upgrade mode.", next: [S03]}
+      - {id: S03, name: Verify that ORA_HRT_SKILLS_ENRICHMENT_ENABLED is now set to Y, type: userTask, lane: HR_SPEC, page: 9, notes: "The job performs the following actions: Adds a Skill template in the item catalog with the following predefined catalogs: Oracle Dynamic Skills Seed Library, with a set of predefined skills; Skills Library, an empty catalog. If a Skills Center subscribed content section doesn't exist, it creates a new content section, Skills Center Skills, with the following characteristics: The content section is set to inactive, so you can activate it when appropriate. Skills Center is added as subscriber. The Oracle Dynamic Skills Seed Library and Skills Library catalogs are associated as a source of skills on the Skills Center content section. Sets the read-only profile option ORA_HRT_SKILLS_ENRICHMENT_ENABLED to Y to indicate the components have now been setup for skill catalog use and enrichment.", next: [S04]}
+      - {id: S04, name: Schedule the job to run daily, type: userTask, lane: HR_SPEC, page: 9, notes: "Job to create index definition and perform initial ingest to OSCS. Index: fa-hcm-contentitem.", next: [S05]}
+      - {id: S05, name: "Navigate to My Client Groups > Profiles > Item Catalogs", type: userTask, lane: HR_SPEC, page: 9, notes: Verify that the URL is ending with -v2., next: [S06]}
+      - {id: S06, name: "In the Template filter, select only Skills", type: userTask, lane: HR_SPEC, page: 9, next: [S07]}
+      - {id: S07, name: Ensure that Oracle Dynamic Skills Library and Skills Library are active, type: userTask, lane: HR_SPEC, page: 9, next: [S08]}
+      - {id: S08, name: "Navigate to My Client Groups > Profiles > Profile Types", type: userTask, lane: HR_SPEC, page: 9, next: [S09]}
+      - {id: S09, name: "In the Skills Center section, click Edit", type: userTask, lane: HR_SPEC, page: 9, notes: Oracle Dynamic Skills Library and Skills Library are displayed in the skill attribute., next: [S10]}
+      - {id: S10, name: Set Up the Skill Content Section for Person Profiles, type: userTask, lane: HR_SPEC, page: 13, notes: "You create a new content section using the Skill template to capture Skills Center skills or convert an existing Skills content section for Skills Center use. Navigate to My Client Groups > Profiles > Profile Types > Person. If you're using specific applications to integrate with Skills Center as a subscriber for the content section, select subscribers such as Learning Outcomes. To enable the usage of skill levels on skills, associate a rating model to the Skill Level attribute and make sure that the attribute isn't hidden. You can turn off skill levels later by hiding the attribute in the content section. You can create and use an N-level rating model as long as it has numerically increasing level values. The level ID with the highest numeric value is considered as the highest rating, and the level ID with the lowest numeric value is the lowest rating. The rating level ID can only go up to 9. It's set to Unspecified until the skill level is assigned. You can't change the rating model used in a Skills Center content section once you start adding skills in the content section.", next: [S11]}
+      - {id: S11, name: Enable the Use of AI Suggestions, type: userTask, lane: HR_SPEC, page: 16, notes: You perform these steps to ensure that the AI skill suggestions are presented accurately to users. You must have the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege to display AI skill suggestions on the Skills Center page., next: [S12]}
+      - {id: S12, name: Set Up Security for Skills Center, type: userTask, lane: HR_SPEC, page: 16, next: [S13]}
+      - {id: S13, name: Set Up Security for Team Skills Center, type: userTask, lane: HR_SPEC, page: 16, next: [S14]}
+      - {id: S14, name: Enable the Use of AI Suggestions, type: userTask, lane: HR_SPEC, page: 16, next: [S15]}
+      - {id: S15, name: Set Up the Skill Validation Scores, type: userTask, lane: HR_SPEC, page: 16, next: [S16]}
+      - {id: S16, name: Set Up Cleanup Process to Maintain Endorsement Requests, type: userTask, lane: HR_SPEC, page: 16, next: [S17]}
+      - {id: S17, name: Set Up Processes to Propagate and Maintain Core and Role Skills, type: userTask, lane: HR_SPEC, page: 16, next: [S18]}
+      - {id: S18, name: Set Up Suggested Career, type: userTask, lane: HR_SPEC, page: 16, next: [S19]}
+      - {id: S19, name: Set Up Career Ambassadors in Career Development, type: userTask, lane: HR_SPEC, page: 16, next: [S20]}
+      - {id: S20, name: End of Enable Skills Center for Dynamic Skills, type: endEvent, lane: HR_SPEC, page: 16}
+  - id: DSK-AIL-03
+    name: Enable Skills Center for Dynamic Skills
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Enable Skills Center for Dynamic Skills", type: startEvent, lane: HR_SPEC, page: 17, next: [S01]}
+      - {id: S01, name: Activate Oracle AI Apps for Talent Management, type: userTask, lane: HR_SPEC, page: 17, notes: "As part of configuring these features, you need to activate Oracle AI Apps that delivers machine learning workflows, models, and pipelines. See Activate Oracle AI Apps for Talent Management and Ingestion Steps for AI Apps Features.", next: [S02]}
+      - {id: S02, name: Set Up the Skill Content Section for Person Profiles, type: userTask, lane: HR_SPEC, page: 17, notes: "Navigate to My Client Groups > Profiles > Profile Types > Person. If using specific applications to integrate with Skills Center as a subscriber for the content section, select subscribers such as Learning Outcomes. To enable the usage of skill levels on skills, associate a rating model to the Skill Level attribute and make sure that the attribute isn't hidden. You can turn off skill levels later by hiding the attribute in the content section. You can create and use an N-level rating model as long as it has numerically increasing level values. The level ID with the highest numeric value is considered as the highest rating, and the level ID with the lowest numeric value is the lowest rating. The rating level ID can only go up to 9. It's set to Unspecified until the skill level is assigned. You can't change the rating model used in a Skills Center content section once you start adding skills in the content section.", next: [S03]}
+      - {id: S03, name: Set Up Security for Skills Center, type: userTask, lane: HR_SPEC, page: 17, notes: "Skills Center is available as a quick action through global search through a duty role Access Skills Center (ORA_HRT_ACCESS_SKILLS_CENTER), assigned to the Employee and Contingent Worker abstract roles (ORA_PER_EMPLOYEE_ABSTRACT and ORA_PER_CONTINGENT_WORKER_ABSTRACT). If you had made copies of the seeded employee and contingent worker roles, add ORA_HRT_ACCESS_SKILLS_CENTER to these copies. Also add View Skill Recommendations (HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV), Use REST service - Content Items List of Values (HRT_REST_SERVICE_ACCESS_CONTENT_ITEMS_LOV_PRIV), and Use REST service - Talent Profile Comparisons Read Only (ORA_HRT_REST_SERVICE_ACCESS_TALENT_PROFILE_COMPARISONS_RO). If you are using Connections, add HCM Connections REST Services (ORA_PER_CONNECTIONS_DUTY) as well. The HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV provides access to AI-backed skill recommendations and is associated with the Employee and Contingent worker abstract roles (ORA_PER_EMPLOYEE_ABSTRACT, ORA_PER_CONTINGENT_WORKER_ABSTRACT). If you had made copies of the seeded employee and contingent workers roles prior to this release, add HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV to these copies. If you choose not to have certain worker populations see AI-backed skill recommendations, you can remove this privilege from any custom role you create for them. After you have made these changes, you must regenerate the grants for the data role.", next: [S04]}
+      - {id: S04, name: Set Up Security for Team Skills Center, type: userTask, lane: HR_SPEC, page: 17, notes: "The Team Skills Center is available as a quick action through the duty roles ORA_HRT_VIEW_TEAM_SKILLS_AS_MANAGER and ORA_HRT_VIEW_TEAM_SKILLS_AS_HR. These roles are granted to the Line Manager role and HR Specialist role respectively (ORA_PER_LINE_MANAGER_ABSTRACT and ORA_PER_HUMAN_RESOURCE_SPECIALIST). If you had made copies of the predefined line manager and HR specialist roles, add ORA_HRT_VIEW_TEAM_SKILLS_AS_MANAGER and ORA_HRT_VIEW_TEAM_SKILLS_AS_HR respectively, to these copies. After you have made this change, you must regenerate the grants for the data role.", next: [S05]}
+      - {id: S05, name: Set Up the Use of AI Suggestions, type: userTask, lane: HR_SPEC, page: 18, notes: "You must have the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege to display AI skill suggestions on the Skills Center page. The ORA_PER_EMPLOYEE_ABSTRACT role is shipped with the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege. If you don't want certain users to access AI suggestions, make sure that they don't have the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege.", next: [S06]}
+      - {id: S06, name: Create a custom role based on the ORA_PER_EMPLOYEE_ABSTRACT role, type: userTask, lane: HR_SPEC, page: 18, notes: "Remove the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege in this role. Assign the new custom role to those specific users who shouldn't view the AI suggestions.", next: [S07]}
+      - {id: S07, name: Set Up Skill Validation Scores, type: userTask, lane: HR_SPEC, page: 19, notes: "As users take on skill development activities or receive endorsements for their skills, their skill proficiency can be validated. This validation is performed by adding credibility scores associated with each type of evidence obtained. You can adjust the scores applied to evidence of skill proficiency in the Skills Settings page anytime, so skill validations occur based on your specifications. The Skills Settings page is available as a quick action in My Client Groups > Talent through the duty role Configure Skills Settings (ORA_HRT_CONFIGURE_SKILLS_SETTINGS). This role is granted to the Human Capital Management Application Administrator. When the scores are adjusted, the background job Delete Skill Endorsements and Recalculate Skill Confirmations will be scheduled to run to apply those changes to worker skills.", next: [S08]}
+      - {id: S08, name: Set Up Cleanup Process to Maintain Endorsement Requests, type: userTask, lane: HR_SPEC, page: 20, notes: "You can schedule a recurrent process to clear stale skill endorsement requests to provide an uncluttered user experience. Sign in to Oracle HCM as an admin user with the PER_RUN_HR_PROCESSES_PRIV privilege. On the Tools tab in the navigator, choose Scheduled Processes. Choose Schedule New Process. Within the job type, search for the job name. The following ESS jobs are available: Purge Skill Endorsement Requests Job (Purge old endorsements. Specify the age of skill endorsement requests for purging. By default, endorsement requests older than 90 days will be purged.), Delete Skill Endorsements and Recalculate Skill Confirmations (Delete endorsements workers have received from terminated workers or purged workers and re-calculate any skill confirmations (if applicable), so that the worker can be better matched with career opportunities and skill-development resources.). You can change the frequency of the job run, pause, or re-start the process. You will see the number of deleted endorsement requests in the process log file.", next: [S09]}
+      - {id: S09, name: Set Up Processes to Propagate and Maintain Core and Role Skills, type: userTask, lane: HR_SPEC, page: 21, notes: "You can schedule a recurrent process to propagate, reconcile, and maintain core and role skills on employee profiles so they can then show up in their Skills Center pages. This process propagates any changes in the list of required skills (core or role) to the person profiles of the target population the changes apply to. Any additions or updates initiated by the manager on core skill assignments or skill levels required. Any additions or updates initiated by the HR Administrator to role skills, such as: Associating a job profile to or dissociating a job profile from a job, where the job profile specifies Skills Center skills; Adding or updating skills or skill levels on a job profile. Any employees that have had any of the following employment changes, thereby requiring updates to their required (core or role) skills: New hire; Primary assignment manager change; Termination; Job change. Sign in as an admin user with the PER_RUN_HR_PROCESSES_PRIV privilege. On the Tools tab in the navigator, choose Scheduled Processes. Choose Schedule New Process. Within job type, search for Propagate Dynamic Skills to Workers. You must specify the frequency for the process. We recommend the process be run daily in order to achieve optimum performance, and to keep role and core skills current on employee profiles. You can change the frequency of the job run, pause, or re-start the process.", next: [S10]}
+      - {id: S10, name: Set Up Suggested Career, type: userTask, lane: HR_SPEC, page: 21, notes: "Employees can plan for their career growth when they see appropriate suggestions when exploring careers. Before you configure the Suggested Career feature that provides Artificial Intelligence (AI) based career suggestions, these tasks must have been completed: Your organization should have migrated to Enhanced Talent Profiles. Job model profiles and person profiles must be set up. Job model profiles must be associated with jobs. Employees need to complete their talent profiles. Employees need to be assigned a job that's associated with a job model profile. AI apps must be activated, and ingestion of data must be complete. Use the Manage Administrator Profile Values task in the Setup and Maintenance work area to set the value of the profile options listed in this table: ORA_HRD_AI_BEST_ROLES (AI-Suggested Careers Enabled) Yes; HRC_ELASTIC_SEARCH_ENABLED (HRC: Enable Elastic Search) Y. Assign the delivered Manage Career by Worker Duty duty role to persons who need to view career suggestions. If you have custom roles that need to view career suggestions, ensure that you assign the privileges of the delivered Manage Career by Worker Duty duty role to these roles. To change the number of AI suggested careers shown, update the value of the ORA_HRD_AI_BEST_CAREER_RECOMMENDATIONS_LIMIT profile option. The default value for this profile option is 5. We recommend that you set a value that's less than 10.", next: [S11]}
+      - {id: S11, name: Set Up Career Ambassadors in Career Development, type: userTask, lane: HR_SPEC, page: 22, notes: "If you enable the Career Ambassadors feature, employees can view career ambassador suggestions on the Skills Center and the career details page. Employees can also sign up to be career ambassadors on their Connections profile page. Before you configure the Career Ambassadors feature, these tasks must have been completed: Your organization should have set up Connections. Your organization should have migrated to Enhanced Talent Profiles. Job model profiles and person profiles must be set up. Job model profiles must be associated with jobs. Employees need to complete their talent profiles. Employees need to be assigned a job that's associated with a job model profile. AI apps must be activated, and ingestion of data must be complete. Use the Manage Administrator Profile Values task in the Setup and Maintenance work area and configure the profile option listed in this table: ORA_HRD_CAREER_AMBASSADORS_ENABLED (Career Ambassadors Enabled) Site Yes.", next: [S12]}
+      - {id: S12, name: Enable Oracle Search for Exploring Careers, type: userTask, lane: HR_SPEC, page: 23, notes: "When you enable Oracle Search for exploring careers, your users can search for careers using search term suggestions. Your users can also see an improvement in the performance of search and more relevant search results. You need to configure profile options and run the initial data ingestion process to set up Oracle Search index, which is the foundation of Oracle Search. Set Profile Options for Oracle Search: Use the Manage Administrator Profile Values task in the Setup and Maintenance work area and configure the profile options listed in this table: ORA_FND_SEARCH_EXT_ENABLED (Enable/Disable Search) Ext Framework Oracle Middleware Extensions for Applications Oracle Middleware Extensions for Applications Site Yes; HRC_ELASTIC_SEARCH_ENABLED (HRC: Enable Elastic Search) HCM Common Architecture Search Framework Site Y; PER_SEARCH_LOGIN_EVENT_PUB (PER: User Login Event Publication for Search) Global Human Resources Security Site NONE. If advised by Oracle, you might also need to configure the profile options listed in this table: ORA_FND_SEARCH_INITIAL_INGEST_THREAD_COUNT (Number of threads used for initial ingest process) Oracle Middleware Extensions for Applications Oracle Middleware Extensions for Applications Site As recommended by Oracle; ORA_FND_SEARCH_FETCH_COUNT (Row fetch count for initial ingest process) Oracle Middleware Extensions for Applications Oracle Middleware Extensions for Applications Site As recommended by Oracle. Run Initial Data Ingestion: You need to run the initial data ingestion process for model profiles. To run the initial data ingestion process, your role needs to have the Manage Scheduled Job Definition (FND_MANAGE_SCHEDULED_JOB_DEFINITION_PRIV) function privilege. Navigate to Tools > Scheduled Processes. Search for and select the ESS job to create index definition and perform initial ingest to OSCS process. Submit the process with the parameter specified in this table: Index Name to Reingest fa-hcm-modelprofile. Note: You need to run the initial data ingestion process after every release version upgrade and P2T (production-to-test) process. Set Profile Options for Exploring Careers Using Oracle Search: Use the Manage Administrator Profile Values task in the Setup and Maintenance work area and configure the profile options listed in this table: HCM_RESPONSIVE_PAGES_ENABLED (Mobile-Responsive HCM Pages) Enabled Site Y; HRD_CAREER_DEVELOPMENT_RESPONSIVE_ENABLED (Mobile-Responsive Career Development Pages) Enabled Site Y; ORA_HRD_EXPLORE_CAREERS_ORACLE_SEARCH_ENABLED (Oracle Search Based Explore Careers) Enabled Site Y.", next: [S13]}
+      - {id: S13, name: Set Up Career Details in Career Development, type: userTask, lane: HR_SPEC, page: 24, notes: "Employees need to view career details when they click the career card on the Skills Center or when they select a career on the Explore Careers page. Ensure that these tasks are complete so that employees can view career details: Assign the delivered Manage Career by Worker Duty duty role to persons who need to view career details. If you have custom roles that need to view career details, ensure that you assign the privileges of the delivered Manage Career by Worker Duty duty role to these roles. Enable the Career Ambassadors feature to enable employees to view career ambassador suggestions on the career details page. For instructions on how to do this, refer to the Set Up Career Ambassadors in Career Development topic. Ensure that employees are associated with jobs that have a well-defined job model profile. Ensure that employees have up-to-date skills and qualification profiles.", next: [S14]}
+      - {id: S14, name: Enabling Skill Rating Advisor, type: userTask, lane: HR_SPEC, page: 25, notes: "Enable the below mentioned profile options to enable skill rating advisor. Specify whether to enable rating assessments for skills (ORA_WLF_SKILL_RATING_ASSESSMENTS_ENABLED) Yes; Enable skill rating questionnaires (ORA_HRT_SKILL_RATING_QUESTIONNAIRES_ENABLED) Y; Allows customers to provide alternative means access rating assessment creation and configuration (ORA_WLF_SKILL_RATING_ASSESSMENTS_QUICKACTION) Yes; Describe your company in about 1000 characters or less (ORA_WLF_AI_COMPANY_INFO) Oracle Corp.", next: [S15]}
+      - {id: S15, name: Creating Skill Rating Assessments, type: userTask, lane: HR_SPEC, page: 26, notes: "You create skill rating assessments that help employees select a rating level commensurate with their skill level. You create an assessment for a skill with the help of AI Assist or by creating your own questions. After you create the assessment, it's available on the Rating Guidance panel of a skill chip. Employees answer the questions included in the assessment, and AI suggests an appropriate rating level based on how well they answer the questions. To create or edit an assessment perform the following: Go to My Client Groups > Item Catalogs. Select a Skills catalog. In the Rating Assessment column, you'll see either Yes, preview or No, add one. To create a new rating assessment, click No, add one. This will open the skill rating assessment creation flow. If you choose to create the assessment using AI Assist, you'll get a predefined set of questions generated by AI. You can edit the question text and its responses, as necessary. You can also add more questions to this list by clicking the Add button. If you choose to create your own set of questions, you can select questions from an existing question library or create a question from scratch. If you create a question from scratch, you need to select the type of answer an employee can provide in response to the question. This can be a text-based response, a date response, a single choice response, or a multiple-choice response. For single-choice and multiple-choice responses, you can select the response options from a predefined set or create your own responses using the Add Option button. If you select an existing question from the question library, you'll see predefined answer choices for the question. You can edit both the question text and its answers. After you complete the questions, you need to submit the assessment for it to be accessible through a skill chip. To view all the skill rating assessments that have been created, go to My Client Groups > Questionnaires and select the subscriber as Learning Assessments. Select the Skill Rating Level Assessment folder in the Questionnaire Library folder to view the list of assessments.", next: [E01]}
+      - {id: E01, name: Skills Center for Dynamic Skills enabled and configured, type: endEvent, lane: HR_SPEC, page: 27}
+- id: DSK-ESA
+  name: Enable Skills Advisor for Candidates and Job Requisitions
+  chapter: 3
+  page: 27
+  processes:
+  - id: DSK-ESA-01
+    name: Enable Skills Advisor for Candidates and Job Requisitions
+    page: 27
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enable Skills Advisor for Candidates and Job Requisitions, type: startEvent, lane: HR_SPEC, page: 27, next: [S02]}
+      - {id: S02, name: Create the Profile Option for Skills Assistant, type: userTask, lane: HR_SPEC, page: 27, notes: Create and enable the profile option called ORA_HRT_AI_SKILLS_ASSISTANT. Enable it at the Site level., next: [S03]}
+      - {id: S03, name: Set Up the Skill Content Section for Person Profiles, type: userTask, lane: HR_SPEC, page: 27, notes: "Navigate to My Client Groups > Profiles > Profile Types > Person. If using specific applications to integrate with Skills Center as a subscriber, select subscribers such as Learning Outcomes. Associate a rating model to the Skill Level attribute and make sure that the attribute isn't hidden.", next: [S04]}
+      - {id: S04, name: Set Up the Skill Content Section for Job and Position Profiles, type: userTask, lane: HR_SPEC, page: 27, notes: "Add the Skills Center content section to the job and position profile type the same way as you'd add any other content section. It will enable the content section to define skill requirements for a job and other tasks such as creating learning item prerequisites.", next: [S05]}
+      - {id: S05, name: Configure the Skills Section in the Job Application Flow, type: userTask, lane: HR_SPEC, page: 28, notes: "If not already configured, add the Skills block in a job application flow. In the Setup and Maintenance work area, go to: Offering: Recruiting and Candidate Experience > Functional Area: Candidate Experience > Task: Job Application Flow Configuration. Select an application flow. Create a new version of the flow. Add the Skills block. Click Save and Activate.", next: [S06]}
+      - {id: S06, name: Display the Skills Section in Job Requisitions, type: userTask, lane: HR_SPEC, page: 28, notes: Create a rule in Transaction Design Studio to display the Skills section in job requisitions. Mark the Skills section as visible for Recruiting - Create Job Requisition and Recruiting - View and Edit Job Requisition., next: [S07]}
+      - {id: S07, name: Enable Recommended Skills, type: userTask, lane: HR_SPEC, page: 29, notes: "In the Setup and Maintenance work area, go to: Offering: Recruiting and Candidate Experience > Functional Area: Recruiting and Candidate Experience Management > Task: Enterprise Recruiting and Candidate Experience Information. Expand the AI Feature Integration section and click Edit. Select the Recommended Skills option. Click Save.", next: [E01]}
+      - {id: E01, name: Skills Advisor enabled for Candidates and Job Requisitions, type: endEvent, lane: HR_SPEC, page: 30}
+- id: DSK-ENS
+  name: Enable Skills Advisor for Job and Position Profiles in Profile Management
+  chapter: 4
+  page: 31
+  processes:
+  - id: DSK-ENS-01
+    name: Enable Skills Advisor for Job and Position Profiles in Profile Management
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enable Skills Advisor for Job and Position Profiles in Profile Management, type: startEvent, lane: HR_SPEC, page: 31, next: [S02]}
+      - {id: S02, name: Set Up the Skill Content Section for Person Profiles, type: userTask, lane: HR_SPEC, page: 31, notes: "Navigate to My Client Groups > Profiles > Profile Types > Person. If using specific applications to integrate with Skills Center as a subscriber, select subscribers such as Learning Outcomes. Associate a rating model to the Skill Level attribute and make sure that the attribute isn't hidden. You can turn off skill levels later by hiding the attribute in the content section. You can create and use an N-level rating model as long as it has numerically increasing level values. The level ID with the highest numeric value is considered as the highest rating, and the level ID with the lowest numeric value is the lowest rating. The rating level ID can only go up to 9. It's set to Unspecified until the skill level is assigned. You can't change the rating model used in a Skills Center content section once you start adding skills in the content section.", next: [S03]}
+      - {id: S03, name: Set Up the Skill Content Section for Job and Position Profiles, type: userTask, lane: HR_SPEC, page: 31, notes: "Add the Skills Center content section to the job and position profile type the same way as you'd add any other content section. It will enable the content section to define skill requirements for a job and other tasks such as creating learning item prerequisites. When the profile option is created, you need to enable it at the Site level.", next: [S04]}
+      - {id: S04, name: Enable the Use of AI Suggestions, type: userTask, lane: HR_SPEC, page: 31, notes: "You must have the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege to display AI skill suggestions on the Skills Center page. The ORA_PER_EMPLOYEE_ABSTRACT role is shipped with the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege. If you don't want certain users to access AI suggestions, make sure that they don't have the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege. Create a custom role based on the ORA_PER_EMPLOYEE_ABSTRACT role. Remove the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege in this role. Assign the new custom role to those specific users who shouldn't view the AI suggestions. Oracle recommends that your users have a job association to get the best skill suggestions.", next: [S05]}
+      - {id: S05, name: Set Up Skills Recommendation for Job and Position Profile, type: userTask, lane: HR_SPEC, page: 31, notes: "You need to enable the profile option ORA_HRT_AI_SKILLS_ASSISTANT to enable Skills Advisor in job profiles. In the Setup and Maintenance work area, click the Tasks icon. Click Search. Search for the task Manage Administrator Profile Values. Click the task name. On the Manage Administrator Profile Values page, search for the profile option code ORA_HRT_AI_SKILLS_ASSISTANT. In the Profile Values section, set the Profile Level field to Site. Set the Profile Value field to Y. Click Save and Close.", next: [E01]}
+      - {id: E01, name: Skills Advisor enabled for Job and Position Profiles in Profile Management, type: endEvent, lane: HR_SPEC, page: 34}
+- id: DSK-ESK
+  name: Enable Skills Advisor for Gigs
+  chapter: 5
+  page: 35
+  processes:
+  - id: DSK-ESK-01
+    name: Enable Skills Advisor for Gigs
+    page: 35
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Enable Skills Advisor for Gigs", type: startEvent, lane: HR_SPEC, page: 35, next: [S01]}
+      - {id: S01, name: Set Up the Skill Content Section for Person Profiles, type: userTask, lane: HR_SPEC, page: 35, notes: "Navigate to My Client Groups > Profiles > Profile Types > Person. If using specific applications to integrate with Skills Center as a subscriber, select subscribers such as Learning Outcomes. Associate a rating model to the Skill Level attribute and make sure that the attribute isn't hidden. Can turn off skill levels later by hiding the attribute in the content section. Create and use an N-level rating model as long as it has numerically increasing level values. The level ID with the highest numeric value is considered as the highest rating, and the level ID with the lowest numeric value is the lowest rating. The rating level ID can only go up to 9. It's set to Unspecified until the skill level is assigned. Can't change the rating model used in a Skills Center content section once you start adding skills in the content section.", next: [S02]}
+      - {id: S02, name: Set Up the Skill Content Section for Job and Position Profiles, type: userTask, lane: HR_SPEC, page: 36, notes: "Add the Skills Center content section to the job and position profile type the same way as you'd add any other content section. It will enable the content section to define skill requirements for a job and other tasks such as creating learning item prerequisites. When the profile option is created, need to enable it at the Site level.", next: [S03]}
+      - {id: S03, name: Enable the Use of AI Suggestions, type: userTask, lane: HR_SPEC, page: 36, notes: "Must have the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege to display AI skill suggestions on the Skills Center page. ORA_PER_EMPLOYEE_ABSTRACT role is shipped with the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege. If don't want certain users to access AI suggestions, make sure that they don't have the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege. Create a custom role based on the ORA_PER_EMPLOYEE_ABSTRACT role. Remove the HRT_VIEW_SKILL_RECOMMENDATIONS_PRIV privilege in this role. Assign the new custom role to those specific users who shouldn't view the AI suggestions. Oracle recommends that your users have a job association to get the best skill suggestions. An HR Specialist can: Navigate to My Client Groups > Person Management. Search and edit the configuration for the user.", next: [S04]}
+      - {id: S04, name: Set Up Skills Recommendation for Gigs Profile Option, type: userTask, lane: HR_SPEC, page: 37, notes: "Need to enable the profile option ORA_IRC_AI_GIG_SKILL_RECOMMENDATIONS to enable Skills Advisor in the gig creation page, in Opportunity Marketplace. In the Setup and Maintenance work area, click the Tasks icon. Click Search. Search for the task Manage Administrator Profile Values. Click the task name. On the Manage Administrator Profile Values page, search for the profile option code ORA_IRC_AI_GIG_SKILL_RECOMMENDATIONS. In the Profile Values section, set the Profile Level field to Site. Set the Profile Value field to Y. Click Save and Close.", next: [E01]}
+      - {id: E01, name: Skills Advisor for Gigs enabled, type: endEvent, lane: HR_SPEC, page: 37}
+- id: DSK-ENA
+  name: Enable Skills Advisor for Learning
+  chapter: 6
+  page: 39
+  processes:
+  - id: DSK-ENA-01
+    name: Enable Skills Advisor for Learning
+    page: 39
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enable Skills Advisor for Learning, type: startEvent, lane: HR_SPEC, page: 39, next: [S02]}
+      - {id: S02, name: Activate Oracle AI Apps for Talent Management, type: userTask, lane: HR_SPEC, page: 39, notes: Required step to enable Skills Advisor for Learning., next: [S03]}
+      - {id: S03, name: Run the Learning Skills Enrichment Agents, type: userTask, lane: HR_SPEC, page: 39, notes: Required step to enable Skills Advisor for Learning., next: [E01]}
+      - {id: E01, name: "Skills Advisor for Learning enabled: to GHR-ENA-02 Implement Oracle Grow", type: endEvent, lane: HR_SPEC, page: 39, notes: "The guide does not state the steps for implementing Oracle Grow, only that it requires Oracle Learning (Required) and Oracle Dynamic Skills (Recommended)."}
+- id: DSK-GDS
+  name: Using Grow with Dynamic Skills
+  chapter: 7
+  page: 41
+  processes:
+  - id: DSK-GDS-01
+    name: Overview of Oracle Grow
+    page: 41
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: DSK-GDS-02
+    name: Implement Oracle Grow
+    page: 41
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Implement Oracle Grow", type: startEvent, lane: APP_IMPL, page: 41, next: [S01]}
+      - {id: S01, name: Enable required products, type: userTask, lane: APP_IMPL, page: 41, notes: Oracle Learning is a required product for learning suggestions., next: [S02]}
+      - {id: S02, name: Enable recommended features, type: userTask, lane: APP_IMPL, page: 41, notes: "Includes Oracle Dynamic Skills (recommendations based on skill set), Career Development (comprehensive career view), and Profile Management (skills/competencies from talent profile).", next: [S03]}
+      - {id: S03, name: Configure optional modules, type: userTask, lane: APP_IMPL, page: 42, notes: "Optional features: Journeys (must be category Career Development), Opportunity Marketplace (job/gig learning recommendations), Oracle Recruiting Cloud, and Connections.", next: [S04]}
+      - {id: S04, name: Assign abstract role with Career Growth Access Worker duty, type: userTask, lane: APP_IMPL, page: 42, notes: "One of the following must be assigned: Contingent Worker (ORA_PER_CONTINGENT_WORKER_ABSTRACT) or Employee (ORA_PER_EMPLOYEE_ABSTRACT).", next: [E01]}
+      - {id: E01, name: Oracle Grow implemented, type: endEvent, lane: APP_IMPL, page: 42}
+- id: DSK-ODS
+  name: Overview of Dynamic Skills
+  chapter: 8
+  page: 1
+  doc: using_dynamic_skills
+  processes:
+  - id: DSK-ODS-01
+    name: Overview of Dynamic Skills
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: DSK-ODS-02
+    name: Components of Dynamic Skills
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: DSK-ODS-03
+    name: Skills Nexus
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: DSK-ODS-04
+    name: Skills Advisor
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Skills Advisor provides personalized skills recommendations, type: startEvent, lane: HR_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: Skills Nexus recommends consistent skills based on input data, type: serviceTask, lane: SYS_HCM, page: 3, app_service: Dynamic Skills, notes: Uses a deep learning engine with two components to generate recommendations., next: [S03]}
+      - {id: S03, name: Pass employee job title to Job Title Normalizer, type: serviceTask, lane: SYS_HCM, page: 3, app_service: Dynamic Skills, notes: Matches the job title in the Talent Profile to a small set of normalized job titles based on public and proprietary data., next: [S04]}
+      - {id: S04, name: Skills Inventory pipeline categorizes skills by job title and business domain, type: serviceTask, lane: SYS_HCM, page: 3, app_service: Dynamic Skills, notes: Uses normalized job titles to make skill recommendations., next: [S05]}
+      - {id: S05, name: Populate Skills section of UI with initial relevant skills, type: serviceTask, lane: SYS_HCM, page: 3, app_service: Dynamic Skills, notes: Results from the Skills Inventory pipeline processing., next: [S06]}
+      - {id: S06, name: Recognize skills already present in user profile or job description, type: serviceTask, lane: SYS_HCM, page: 3, app_service: Dynamic Skills, notes: Adjusts recommendations accordingly to be more relevant and targeted., next: [S07]}
+      - {id: S07, name: Search for skills dynamically using typed characters, type: userTask, lane: HR_SPEC, page: 3, notes: Skills Advisor presents job-relevant skills matching the characters typed. Allows tapping into thousands of available skills., next: [S08]}
+      - {id: S08, name: Introduce new skills not part of the inventory, type: userTask, lane: HR_SPEC, page: 3, notes: Skills Nexus uses Natural Language Processing to analyze new skills for potential addition to its current taxonomy., next: [S09]}
+      - {id: S09, name: Identify similar employees and recommend their skills, type: userTask, lane: HR_SPEC, page: 3, notes: Uses Skills Advisor to identify similar employees and recommend skills they have., next: [S10]}
+      - {id: S10, name: Recommend critical or required skills from other methods, type: userTask, lane: HR_SPEC, page: 3, notes: "Includes recommendations identified by a manager or through other methods as being critical for the employee's job or organization.", next: [E01]}
+      - {id: E01, name: Skills Advisor recommendations complete, type: endEvent, lane: HR_SPEC, page: 3}
+  - id: DSK-ODS-05
+    name: Data Used for Dynamic Skills Features
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: DSK-ODS-06
+    name: Welcome to Oracle AI Apps for Talent Management
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: DSK-ODS-07
+    name: Pathways to Enhanced Dynamic Skills
+    page: 8
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Review current Talent Profile Type configuration, type: startEvent, lane: HR_SPEC, page: 8, next: [S02]}
+      - {id: S02, name: Determine applicable pathway to Enhanced Dynamic Skills, type: exclusiveGateway, lane: HR_SPEC, page: 8, next: [{to: S03, label: "Pathway 1: No skills content section"}, {to: S04, label: "Pathway 2: One skills content section not subscribed to by Talent Profile or Skills Center"}, {to: S05, label: "Pathway 3: One or more skills content sections, Skills Center subscribed to one"}, {to: S06, label: "Pathway 4: One or more skills content sections, desired section subscribed to Talent Profile"}, {to: S07, label: "Pathway 5: One or more skills content sections, desired section not subscribed to Talent Profile"}]}
+      - {id: S03, name: Run Prepare Application for Skills Enrichment job, type: userTask, lane: HR_SPEC, page: 8, notes: Bootstraps the setup and configuration of the new Skills Center application., next: [E01]}
+      - {id: S04, name: Evaluate subscription status and security requirements for existing content section, type: exclusiveGateway, lane: HR_SPEC, page: 8, next: [{to: S08, label: "No: Run Prepare Application for Skills Enrichment job"}, {to: S09, label: "Yes or No: Apply security to existing content section? / Choose as Skills Center?"}]}
+      - {id: S08, name: Run Prepare Application for Skills Enrichment job, type: userTask, lane: HR_SPEC, page: 8, notes: Bootstraps the setup and configuration of the new Skills Center application., next: [E01]}
+      - {id: S09, name: Apply security to existing content section or add Skills Center as subscriber, type: userTask, lane: HR_SPEC, page: 8, notes: "If choosing the current content section as the Skills Center, run Prepare Application for Skills Enrichment job. If not choosing it, add Skills Center as a subscriber on this content section, then run Prepare Application for Skills Enrichment job.", next: [E01]}
+      - {id: S05, name: Run Prepare Application for Skills Enrichment job, type: userTask, lane: HR_SPEC, page: 8, notes: Upgrades the skills framework and any transactions in the Skills Center-subscribed content section., next: [E01]}
+      - {id: S06, name: "Evaluate data retention, subscription status, and security requirements for desired content section", type: exclusiveGateway, lane: HR_SPEC, page: 9, next: [{to: S10, label: Not eligible for Dynamic Skills}, {to: S11, label: Eligible for Dynamic Skills}]}
+      - {id: S10, name: Setup not yet eligible for Dynamic Skills, type: userTask, lane: HR_SPEC, page: 9, notes: "The setup isn't yet eligible for Dynamic Skills. Review requirements and re-evaluate.", next: [E01]}
+      - {id: S11, name: Run Prepare Application for Skills Enrichment job, type: userTask, lane: HR_SPEC, page: 9, notes: Bootstraps the setup and configuration of the new Skills Center application., next: [E01]}
+      - {id: S07, name: Refer to Pathway 2 for evaluation and steps, type: userTask, lane: HR_SPEC, page: 8, notes: "The content section you want to choose as the Skills Center content section isn't subscribed to by Talent Profile. Follow the considerations in Pathway 2.", next: [E01]}
+      - {id: E01, name: Enhanced Dynamic Skills setup complete or evaluation concluded, type: endEvent, lane: HR_SPEC, page: 8}
+- id: DSK-SKC
+  name: Skills Center
+  chapter: 9
+  page: 11
+  doc: using_dynamic_skills
+  processes:
+  - id: DSK-SKC-01
+    name: Understanding Skills Center
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Overview of Skills Center. The only procedure is how to open it (page 12), which the flow models. Drafted by hand; unreviewed."
+    steps:
+      - {id: S01, name: Employee wants to build or review a skill set, type: startEvent, lane: EMPLOYEE, page: 11, next: [S02]}
+      - {id: S02, name: "Whose Skills Center, and from where?", type: exclusiveGateway, lane: EMPLOYEE, page: 12, next: [{to: S03, label: "Own, from the Me menu"}, {to: S04, label: "Own, from global search"}, {to: S05, label: "Any worker, from Connections"}, {to: S08, label: "Peer, from global search"}]}
+      - {id: S03, name: Select the Skills Center quick action in the Me menu, type: userTask, lane: EMPLOYEE, page: 12, next: [S09]}
+      - {id: S04, name: Type Skills Center in the global search and open the application, type: userTask, lane: EMPLOYEE, page: 12, next: [S09]}
+      - {id: S05, name: "Choose Me > Connections and search for the worker's profile", type: userTask, lane: EMPLOYEE, page: 12, next: [S06]}
+      - {id: S06, name: Open the Skills and Development panel of the profile, type: userTask, lane: EMPLOYEE, page: 12, next: [S09]}
+      - {id: S08, name: "Enter the peer's name in the global search and open the Skills Center application available there", type: userTask, lane: EMPLOYEE, page: 12, notes: "Skills Center and the skills in it are public, so any worker's can be viewed.", next: [S09]}
+      - {id: S09, name: "Review required skills, skills to develop and Oracle HCM Skills Advisor suggestions", type: userTask, lane: EMPLOYEE, page: 11, notes: "Suggestions draw on the employee's job, careers of interest, peer skills and existing skills. Role skills come from the job profile and core skills from managers in the primary assignment hierarchy; both are added to the profile automatically.", next: [E01]}
+      - {id: E01, name: Skills Center open, type: endEvent, lane: EMPLOYEE, page: 12}
+  - id: DSK-SKC-02
+    name: Skill Types
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Worker accesses Skills Center, type: startEvent, lane: NEW_WORKER, page: 12, next: [S02]}
+      - {id: S02, name: Navigate to Skills and Development panel, type: userTask, lane: NEW_WORKER, page: 12, notes: "Choose Me > Connections. Search for the profile. Navigate to the Skills and Development panel.", next: [S03]}
+      - {id: S03, name: "View or search for a peer's Skills Center", type: userTask, lane: NEW_WORKER, page: 12, notes: "Enter the worker's name in the global search. Access the Skills Center application available to you from there.", next: [S04]}
+      - {id: S04, name: Review required skill types, type: userTask, lane: HR_SPEC, page: 12, notes: "Required skills include Role skills (specified in the job profile) and Core skills (assigned by a manager). These are automatically added to your profile.", next: [S05]}
+      - {id: S05, name: System resolves skill requirements on profile, type: serviceTask, lane: SYS_HCM, page: 12, app_service: Skills Center, notes: "If a skill doesn't exist, it's added as In Development. If below required level, it converts to In Development. If at or above, no change. If no level specified and exists as developed, no change. If no level specified and in development, no change.", next: [S06]}
+      - {id: S06, name: System resolves multiple skill contributions, type: serviceTask, lane: SYS_HCM, page: 12, app_service: Skills Center, notes: "Only one version of the skill requirement is applied. The highest required level across all role and core requirements is applied. If a skill stops being required, it stays in profile but ceases to show as required.", next: [S07]}
+      - {id: S07, name: Add other skills of own accord, type: userTask, lane: NEW_WORKER, page: 12, notes: Accept generated suggestions or manually enter skills. These can be claimed as developed and accrue evidence for confirmation., next: [S08]}
+      - {id: S08, name: Interact with different skill types, type: userTask, lane: NEW_WORKER, page: 12, notes: "Required skills cannot be voluntarily removed. Developing required skills can be self-rated and accrue evidence; cut over to developed when level achieved or if no level specified. Developed required skills lose evidence and convert back to developing if validation is revoked or confirmation fails.", next: [S09]}
+      - {id: S09, name: Claim non-required skills as developed, type: userTask, lane: NEW_WORKER, page: 12, notes: "For developing skills that aren't required, claim them as developed by self-rating or accruing evidence of a level.", next: [E01]}
+      - {id: E01, name: Skills Center interaction complete, type: endEvent, lane: NEW_WORKER, page: 13}
+  - id: DSK-SKC-03
+    name: Components of Skills Center
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Components of Skills Center", type: startEvent, lane: SYS_HCM, page: 13, next: [S01]}
+      - {id: S01, name: Resolve multiple skill requirements, type: serviceTask, lane: SYS_HCM, page: 13, app_service: Skill Requirement Resolution, notes: "Only one version is applied; the highest required level across all role and core sources is used. If a skill stops being required, it stays on the profile in its current state.", next: [S02]}
+      - {id: S02, name: Add or claim other skills, type: userTask, lane: EMPLOYEE, page: 13, notes: Non-required skills can be added manually or via generated suggestions and claimed as developed at any time by self-rating or accruing evidence., next: [S03]}
+      - {id: S03, name: Self-rate developing required skills, type: userTask, lane: EMPLOYEE, page: 13, notes: "Required skills only cut over to developed when the specified required level is achieved. If no required level exists, they cut over upon self-rating or any evidence.", next: [S04]}
+      - {id: S04, name: System validates skill and level, type: serviceTask, lane: SYS_HCM, page: 14, app_service: Skill Validation Engine, notes: "Validation is automatic based on evidence scores (Manager:100, Expert:75, Peer:25, Learning Item/Gig:50, Public:10). A skill or level is validated when the sum of evidence reaches 100 points.", next: [E01]}
+      - {id: E01, name: Skill status updated in Skills Center, type: endEvent, lane: SYS_HCM, page: 15}
+  - id: DSK-SKC-04
+    name: Add Your Skills
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Worker wants to add skills to their profile or a co-worker's profile", type: startEvent, lane: HR_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: Choose a method to add skills, type: exclusiveGateway, lane: HR_SPEC, page: 16, next: [{to: S03, label: System-generated suggestions}, {to: S04, label: Type the name of a skill}]}
+      - {id: S03, name: Select a skill from system-generated suggestions, type: userTask, lane: HR_SPEC, page: 16, notes: Skills are presented in various categories such as skills your peers have or skills from your careers of interest., next: [S05]}
+      - {id: S04, name: Type the name of a skill and select from suggestions, type: userTask, lane: HR_SPEC, page: 16, notes: "As you enter letters, skills matching the letters you entered are displayed. You can then select a skill from the suggested list.", next: [S05]}
+      - {id: S05, name: Add selected skill to profile, type: userTask, lane: HR_SPEC, page: 16, notes: "The worker adds the skill to their profile or a co-worker's profile.", next: [S06]}
+      - {id: S06, name: System calculates evidence scores for the skill, type: serviceTask, lane: SYS_HCM, page: 15, app_service: Skills Center, notes: "The system accumulates evidence scores from various sources (Manager: 100, Expert: 75, Peer: 25, Co-worker: 10, Public: Any other worker in the system: 10, Learning Item: 50, Gigs: 50). The threshold of 100 points for skill and skill level validation is fixed in the system.", next: [S07]}
+      - {id: S07, name: System validates skill or skill level if threshold reached, type: serviceTask, lane: SYS_HCM, page: 15, app_service: Skills Center, notes: "When the sum of evidence scores for a skill or skill level reaches 100 points, it is considered validated. If skill levels are enabled, a skill level is validated when 100 points are accrued. Subsequent validations for lower levels are recorded but only the highest level of achievement is presented to the user.", next: [S08]}
+      - {id: S08, name: Skill or skill level validated and displayed, type: endEvent, lane: SYS_HCM, page: 15, notes: The validated skill or highest validated skill level is presented to the user. The worker can add more skills or endorse co-workers as needed.}
+  - id: DSK-SKC-05
+    name: Skill Rating Advisor
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Worker accesses Skill Rating Advisor for a skill, type: startEvent, lane: EMPLOYEE, page: 16, next: [S02]}
+      - {id: S02, name: Worker clicks Rating Guidance link and Start Assessment, type: userTask, lane: EMPLOYEE, page: 16, notes: Accessed from Grow or Skills Center via the rating dialog box from the skill chip., next: [S03]}
+      - {id: S03, name: Worker completes skill-specific assessment questions, type: userTask, lane: EMPLOYEE, page: 16, notes: Workers answer a few skill-specific questions., next: [S04]}
+      - {id: S04, name: AI suggests appropriate rating level, type: serviceTask, lane: SYS_HCM, page: 16, app_service: Skill Rating Advisor, notes: "Based on how well they answer the questions, correctness of their responses, and the rating model associated with the skill.", next: [S05]}
+      - {id: S05, name: Worker reviews suggested rating and rationale, type: userTask, lane: EMPLOYEE, page: 16, notes: Provided in the Score detail section., next: [S06]}
+      - {id: S06, name: Worker selects suggested rating or own rating, type: userTask, lane: EMPLOYEE, page: 16, notes: Talent profile updates with the chosen rating., next: [E01]}
+      - {id: E01, name: "Skill Rating Advisor complete: worker's talent profile updated", type: endEvent, lane: SYS_HCM, page: 16}
+  - id: DSK-SKC-06
+    name: Endorse Skills
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A worker wants a coworker's skill recognized, or their own skills confirmed", type: startEvent, lane: EMPLOYEE, page: 16, next: [S02]}
+      - {id: S02, name: "Choose a system-suggested skill for the coworker, or type the skill name and pick it from the matches", type: userTask, lane: EMPLOYEE, page: 16, next: [S03]}
+      - {id: S03, name: "Endorse the skill, an existing skill on their profile or one they are developing, optionally giving a skill level", type: userTask, lane: EMPLOYEE, page: 16, next: [S04]}
+      - {id: S04, name: "The level is recorded as evidence; it becomes visible on the skill once enough evidence has accrued for the level to be validated", type: serviceTask, lane: SYS_HCM, page: 17, next: [S05]}
+      - {id: S05, name: "To get endorsements, request them from coworkers for skills already on the worker's profile by picking the endorsers", type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: E01, name: Skill endorsed, type: endEvent, lane: EMPLOYEE, page: 17}
+- id: DSK-TSC
+  name: Team Skills Center
+  chapter: 10
+  page: 17
+  doc: using_dynamic_skills
+  processes:
+  - id: DSK-TSC-01
+    name: Understanding Team Skills Center
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Understanding Team Skills Center", type: startEvent, lane: HR_MGR, page: 17, next: [S01]}
+      - {id: S01, name: Access Team Skills Center via Quick Action in My Team, type: userTask, lane: HR_MGR, page: 17, next: [S02]}
+      - {id: S02, name: Select a view of team skill progress, type: exclusiveGateway, lane: HR_MGR, page: 17, next: [{to: S03, label: Employee view}, {to: S04, label: Skill view}, {to: S05, label: Skill detail}]}
+      - {id: S03, name: View skill strength across team members, type: userTask, lane: HR_MGR, page: 17, next: [E01]}
+      - {id: S04, name: View skill spread across team members, type: userTask, lane: HR_MGR, page: 17, next: [E02]}
+      - {id: S05, name: View team member strength for a specific skill, type: userTask, lane: HR_MGR, page: 17, next: [E03]}
+      - {id: E01, name: End - Employee view, type: endEvent, lane: HR_MGR, page: 17}
+      - {id: E02, name: End - Skill view, type: endEvent, lane: HR_MGR, page: 17}
+      - {id: E03, name: End - Skill detail, type: endEvent, lane: HR_MGR, page: 17}
+  - id: DSK-TSC-02
+    name: Assigning Role Skills
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Manager needs to assess team skill strength and gaps, type: startEvent, lane: HR_MGR, page: 17, next: [S02]}
+      - {id: S02, name: Access Team Skills Center dashboard, type: userTask, lane: HR_MGR, page: 17, notes: "Use Quick Action available in My Team. Dashboard shows statistics for skill strength across roles, skills, and teams.", next: [S03]}
+      - {id: S03, name: View team skills summary, type: userTask, lane: HR_MGR, page: 17, notes: "View executive summary of skill development progress based on role requirements and organizational objectives. Available views: Employee view (skill strength across members), Skill view (skill spread), Skill detail (strength for specific skill). Can switch to dashboards of managers reporting into you via primary assignment.", next: [S04]}
+      - {id: S04, name: Evaluate team role skill strength and gaps, type: userTask, lane: HR_MGR, page: 17, notes: Assess preparedness for roles and identify gaps to fill. Role skills are specified in Skills Center content section on a job profile., next: [S05]}
+      - {id: S05, name: Understand role skill propagation process, type: serviceTask, lane: SYS_HCM, page: 17, app_service: Team Skills Center, notes: "Role skills are specified centrally by an HR representative and apply uniformly to all people in that role regardless of organization. Role skill additions/updates are queued for a background process scheduled by the Administrator, which propagates to impacted employee profiles.", next: [S06]}
+      - {id: S06, name: Update existing role skill levels if necessary, type: serviceTask, lane: SYS_HCM, page: 17, app_service: Team Skills Center, notes: "If the required skill already exists on a profile, the background process updates the required skill level to the highest level required among all specified levels.", next: [S07]}
+      - {id: S07, name: Assign core skills to team members, type: userTask, lane: HR_MGR, page: 18, notes: "Core skills are essential skills assigned based on team development and organizational objectives. Assignable to: Jobs (any jobs in application), People (reporting via primary assignment: Direct Reports, Organization, Specific people). Use type-ahead suggestions for skill selection. Can choose existing role skills or optionally set skill levels if available.", next: [S08]}
+      - {id: S08, name: Process core skill assignment through background process, type: serviceTask, lane: SYS_HCM, page: 18, app_service: Team Skills Center, notes: "Assignment is queued for a background process scheduled by the Administrator. Propagates to impacted employee profiles so assignments show in Skill Center pages. If skill exists on profile, updates required skill level to highest among all specified levels.", next: [S09]}
+      - {id: S09, name: Handle assignment errors or re-assignments, type: userTask, lane: HR_MGR, page: 18, notes: "If assignment errors out due to unexpected/severe application error, re-create the assignment for processing. To lower skill level, unassign and reassign with new rating.", next: [S10]}
+      - {id: S10, name: Review assignments in activity log, type: userTask, lane: HR_MGR, page: 18, notes: "View all created assignments, details, and status in the activity log on dashboard.", next: [E01]}
+      - {id: E01, name: Core skills assigned and propagated to employee profiles, type: endEvent, lane: HR_MGR, page: 18}
+  - id: DSK-TSC-03
+    name: Assigning Core Skills
+    page: 18
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A manager wants to set the skills the team must develop, type: startEvent, lane: LINE_MGR, page: 18, next: [S02]}
+      - {id: S02, name: "Choose who the core skill applies to: a job, direct reports (including those of lower-level managers) or the organization", type: userTask, lane: LINE_MGR, page: 18, next: [S03]}
+      - {id: S03, name: "Enter the skill, using the type-ahead suggestions or choosing a skill that is already a role skill", type: userTask, lane: LINE_MGR, page: 18, next: [S04]}
+      - {id: S04, name: "Choose the required skill level, if skill levels are available", type: userTask, lane: LINE_MGR, page: 18, next: [S05]}
+      - {id: S05, name: "Save the core skill; it applies to team members who report to the manager through a primary assignment", type: serviceTask, lane: SYS_HCM, page: 19, next: [S06]}
+      - {id: S06, name: "The team dashboard shows each member's achievement against the required level, using the highest level when several managers assigned the same skill", type: userTask, lane: LINE_MGR, page: 19, next: [E01]}
+      - {id: E01, name: Core skill assigned, type: endEvent, lane: LINE_MGR, page: 21}
+- id: DSK-DSS
+  name: Oracle Dynamic Skills and Skills Enrichment
+  chapter: 11
+  page: 21
+  doc: using_dynamic_skills
+  processes:
+  - id: DSK-DSS-01
+    name: Oracle Dynamic Skills and Skills Enrichment
+    page: 21
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Oracle Dynamic Skills and Skills Enrichment", type: startEvent, lane: HR_APP_ADMIN, page: 21, next: [S01]}
+      - {id: S01, name: "Which skill management feature to configure?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 21, next: [{to: S02, label: Maintain as item catalogs}, {to: S03, label: Use Seed Library}, {to: S04, label: Incorporate existing/third-party skills}, {to: S05, label: Enhanced catalog management and AI enrichment}, {to: S06, label: Associate catalogs to Skills Center}]}
+      - {id: S02, name: Maintain skill library as item catalogs, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: Manage skills the same way as competencies and licenses., next: [E01]}
+      - {id: S03, name: Use Oracle Dynamic Skills Seed Library, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: Use the predefined library to get started., next: [E01]}
+      - {id: S04, name: Incorporate existing or third-party skills, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: Add custom skills as item catalogs., next: [E01]}
+      - {id: S05, name: Enable enhanced catalog management and AI enrichment, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: Curate the library with AI-assisted capabilities., next: [E01]}
+      - {id: S06, name: Associate skill catalogs to Skills Center content section, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: Make the managed library available to users., next: [E01]}
+      - {id: E01, name: "End: Skill management configuration complete", type: endEvent, lane: HR_APP_ADMIN, page: 21}
+- id: DSK-CAD
+  name: Career Development
+  chapter: 12
+  page: 23
+  doc: using_dynamic_skills
+  processes:
+  - id: DSK-CAD-01
+    name: Explore Careers on Skills Center
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Explore Careers on Skills Center", type: startEvent, lane: EMPLOYEE, page: 23, next: [S01]}
+      - {id: S01, name: View career suggestions on Skills Center, type: userTask, lane: EMPLOYEE, page: 23, notes: "Navigate to the Career banner of your Skills Center. If AI-based career suggestions are enabled, you can view suitable career suggestions here.", next: [S02]}
+      - {id: S02, name: View more career suggestions if available, type: userTask, lane: EMPLOYEE, page: 23, notes: "If there are more suggestions, click the 'More career suggestions' link on the Career banner to view your current career and other appropriate suggestions on the Explore Careers page.", next: [S03]}
+      - {id: S03, name: Search for careers if no suggestion is visible, type: userTask, lane: EMPLOYEE, page: 23, notes: "If you don't see any suggestion on the banner in the Skills Center, click the banner and search for careers you're interested in on the Explore Careers page.", next: [S04]}
+      - {id: S04, name: Explore careers using suggestions or search, type: userTask, lane: EMPLOYEE, page: 23, notes: "On the Explore Careers page, suggestions are arranged in order of their suggestion scores and based on AI and machine-learning algorithms. You can also use the search field to find other careers you're interested in.", next: [S05]}
+      - {id: S05, name: Filter career search results, type: userTask, lane: EMPLOYEE, page: 23, notes: "Filter the career results of your search by job family, job function, and skills.", next: [S06]}
+      - {id: S06, name: View career details, type: userTask, lane: EMPLOYEE, page: 23, notes: Click a career card on the Explore Careers page to understand how well you qualify for that career and the resources you can use to close gaps. Career ambassador suggestions may appear in the Resources section., next: [S07]}
+      - {id: S07, name: Explore related topics for further guidance, type: userTask, lane: EMPLOYEE, page: 23, notes: "Review related topics such as Overview of Dynamic Skills, Understanding Skills Center, How You Connect with Career Ambassadors, Adding Content to an Employee's Profile: Procedure, and Using the LinkedIn Profile Import Feature.", next: [E01]}
+      - {id: E01, name: Career exploration complete, type: endEvent, lane: EMPLOYEE, page: 23}
+  - id: DSK-CAD-02
+    name: Sign Up to Be a Career Ambassador
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Sign Up to Be a Career Ambassador", type: startEvent, lane: NEW_WORKER, page: 23, next: [S01]}
+      - {id: S01, name: "Go to Me > Connections", type: userTask, lane: NEW_WORKER, page: 23, next: [S02]}
+      - {id: S02, name: Search your name and click the card with your name, type: userTask, lane: NEW_WORKER, page: 24, next: [S03]}
+      - {id: S03, name: Click Sign up to volunteer to be a career ambassador, type: userTask, lane: NEW_WORKER, page: 24, next: [S04]}
+      - {id: S04, name: Set Career Ambassador status as Active and enter an introduction about yourself describing your skills and current role, type: userTask, lane: NEW_WORKER, page: 24, notes: You must enter an introduction to be considered as a career ambassador., next: [S05]}
+      - {id: S05, name: Click Save, type: userTask, lane: NEW_WORKER, page: 24, notes: "After you sign up, other employees can see your name listed as a career ambassador on the Career Ambassador banner of the Skills Center, the Resources you can use section of the career details page for your current or past career, and the Skill details page of skills that the employee wants to develop for which you've been endorsed by others.", next: [S06]}
+      - {id: S06, name: System checks conditions and suggests career ambassador status, type: serviceTask, lane: SYS_HCM, page: 24, app_service: Dynamic Skills Career Suggestions, notes: "The system compares your Talent profile with profiles of persons who have careers you can move to or are interested in and who have volunteered to be career ambassadors. Your current or previous job title needs to closely match one of the employee's careers of interest or current job title. Your language, skills, and competency levels need to be higher than that of the employee. You need to have a role that's senior to that of the employee.", next: [S07]}
+      - {id: S07, name: View suitable career ambassadors on your Skills Center, type: userTask, lane: NEW_WORKER, page: 24, notes: "Click the suggested career ambassador's name to view the Connections profile page of that person.", next: [E01]}
+      - {id: E01, name: Career Ambassador sign up complete, type: endEvent, lane: NEW_WORKER, page: 24}
+  - id: DSK-CAD-03
+    name: How You Connect with Career Ambassadors
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Connect with Career Ambassadors", type: startEvent, lane: HR_SPEC, page: 24, next: [S01]}
+      - {id: S01, name: Search your name and click the card with your name, type: userTask, lane: HR_SPEC, page: 24, next: [S02]}
+      - {id: S02, name: Click Sign up to volunteer to be a career ambassador on the Skills and Development panel, type: userTask, lane: HR_SPEC, page: 24, next: [S03]}
+      - {id: S03, name: Set Career Ambassador status to Active and enter an introduction about yourself describing your skills and current role, type: userTask, lane: HR_SPEC, page: 24, notes: You must enter an introduction to be considered as a career ambassador., next: [S04]}
+      - {id: S04, name: Click Save, type: userTask, lane: HR_SPEC, page: 24, next: [E01]}
+      - {id: E01, name: "Career Ambassador status set to Active: You are listed as a career ambassador on the Skills Center banner, career details page resources section, and skill details pages where endorsed. You may be suggested as an ambassador if your title matches interests, language/skills/competency levels are higher, and role is senior. You can opt out anytime.", type: endEvent, lane: HR_SPEC, page: 24}
+- id: DSK-REC
+  name: Recruiting
+  chapter: 13
+  page: 27
+  doc: using_dynamic_skills
+  processes:
+  - id: DSK-REC-01
+    name: Skills Advisor for Gigs
+    page: 27
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Create a gig in Opportunity Marketplace, type: startEvent, lane: HR_SPEC, page: 27, notes: Applies when the organization enabled Dynamic Skills. Gig creators are recruiters or managers., next: [S02]}
+      - {id: S02, name: Recommend skills related to the gig title and description, type: serviceTask, lane: SYS_HCM, page: 27, notes: Skills Advisor AI recommendations., next: [S03]}
+      - {id: S03, name: Add recommended skills to the gig, type: userTask, lane: HR_SPEC, page: 27, next: [S04]}
+      - {id: S04, name: Recommend the gig to employees by location and skills, type: serviceTask, lane: SYS_HCM, page: 27, notes: "Shown on the Opportunity Marketplace dashboard; attracts seekers interested in the skills.", next: [E01]}
+      - {id: E01, name: Gig recommended to matching employees, type: endEvent, lane: SYS_HCM, page: 27}
+  - id: DSK-REC-02
+    name: Skills Advisor for Job Requisitions and Candidates
+    page: 27
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Organization has Dynamic Skills enabled, type: startEvent, lane: HR_SPEC, page: 27, next: [S02]}
+      - {id: S02, name: Recruiters add required skills for job requisitions using suggestions, type: userTask, lane: HR_SPEC, page: 27, notes: Enhances the richness of the job description by adding suggested skills related to gig titles and descriptions., next: [S03]}
+      - {id: S03, name: Candidates use suggested skills for a specific job based on their experience, type: userTask, lane: HR_SPEC, page: 27, notes: Helps candidates quickly select relevant skills and add details., next: [S04]}
+      - {id: S04, name: Skills Advisor provides AI recommendations for gig titles and descriptions, type: serviceTask, lane: SYS_HCM, page: 27, app_service: Dynamic Skills, notes: Uses location and skills as part of a matching algorithm to recommend gigs through the Opportunity Marketplace dashboard., next: [S05]}
+      - {id: S05, name: "Skills Advisor identifies, infers, and recommends skills for people, jobs, and resources", type: serviceTask, lane: SYS_HCM, page: 27, app_service: Dynamic Skills, notes: Provides a continuously updated view into the ever-evolving skills to effectively connect people to opportunities., next: [E01]}
+      - {id: E01, name: Skills Advisor for Job Requisitions and Candidates complete, type: endEvent, lane: HR_SPEC, page: 27}
+- id: DSK-LEA
+  name: Learning
+  chapter: 14
+  page: 29
+  doc: using_dynamic_skills
+  processes:
+  - id: DSK-LEA-01
+    name: Skills Advisor for Learning
+    page: 29
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Skills Advisor for Learning", type: startEvent, lane: HR_SPEC, page: 29, next: [S01]}
+      - {id: S01, name: Complete and save general information, type: userTask, lane: HR_SPEC, page: 29, notes: Required for all courses or specializations that need skills suggestions., next: [S02]}
+      - {id: S02, name: Run AI Suggested Skills for Learning Items process, type: serviceTask, lane: SYS_HCM, page: 29, app_service: Oracle Adaptive Intelligence, next: [S03]}
+      - {id: S03, name: Review and curate skill suggestions, type: userTask, lane: HR_SPEC, page: 29, notes: "Curate in the Excel workbook or on the Learning Outcomes tab. Setting curation status to Yes makes them learning outcomes that transfer to talent profiles; No keeps them only on the Learning Outcomes tab.", next: [E01]}
+      - {id: E01, name: Curated skills available as learning outcomes, type: endEvent, lane: SYS_HCM, page: 29}

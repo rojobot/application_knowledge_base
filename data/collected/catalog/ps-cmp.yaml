@@ -1,0 +1,131 @@
+# Process catalog -- PeopleSoft compensation and salary planning (PS-CMP). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM 9.2 is being replaced by Oracle Fusion Cloud HCM. Its salary change processes map to
+# the replacement processes in Oracle Compensation (CMP, data/collected/catalog/cmp.yaml).
+# Drafted from Oracle's public PeopleSoft HCM 9.2 PeopleBooks (Manage Base Compensation and Budgeting, eCompensation
+# Manager Desktop), not from the business's configuration: no current-state document has been supplied, and whether
+# group budgets and eCompensation Manager Desktop are in use is to confirm. Every process is l4-draft with relevance
+# review until the business confirms it.
+#
+# Salary plans, grades and steps are set up in PeopleSoft base compensation and used on Job Data; they are reference
+# data here, not a process. The compensation administrator has no lane of its own: it uses HR_SPEC.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-CMP
+  name: PeopleSoft compensation and salary planning (legacy)
+  product: Oracle PeopleSoft HCM 9.2 base compensation and eCompensation Manager Desktop (legacy)
+  title: Salary increase budgets and salary changes in PeopleSoft HCM
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: PeopleSoft HCM 9.2 PeopleBooks, Manage Base Compensation and Budgeting; eCompensation Manager Desktop
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks. Whether the business uses group budgets,
+    eCompensation Manager Desktop or ad hoc salary change requests, the approvers and the salary plans and grades
+    are not confirmed. Unreviewed.
+
+refs:
+  load_increases:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Loading Salary Changes to Compensation Records (Create/Approve Group Budget, Summarize and Approve Raises, Load Group Increases)"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/hhps/LoadingSalaryChangestoCompensationRecords-3e3e12.html
+  budgeted_changes:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, eCompensation Manager Desktop, Understanding Budgeted Salary Changes"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/hecm/UnderstandingBudgetedSalaryChanges-e37120.html
+  adhoc_change:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, eCompensation Manager Desktop, Changing Employee Salaries When No Allocated Budget Exists"
+    release: "HCM 9.2 PeopleBooks image 29"
+    url: https://docs.oracle.com/cd/F13810_02/hcm92pbr29/eng/hcm/hecm/task_ChangingEmployeeSalariesWhenNoAllocatedBudgetExists-e37126.html
+  replacement:
+    title: CMP, Oracle Compensation (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/cmp.yaml
+
+areas:
+- id: PS-CMP-GRP
+  name: Budgeted salary increases
+  chapter: 1
+  processes:
+  - id: PS-CMP-GRP-01
+    name: "Budgeted salary increase for a group, loaded to Job Data"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Whether salary increases are budgeted by group and entered by managers is not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [CMP-WCB-01, CMP-ATW-01, CMP-ATW-03, CMP-ATW-06, CMP-TWW-08, CMP-X01-01]
+    notes: >-
+      HR creates and approves a salary increase budget for a group; managers review their direct reports'
+      compensation history and enter salary changes against the budget in eCompensation Manager Desktop; approvers
+      accept or reject them; approved increases are loaded to Job and Compensation records by Load Group Increases.
+      PeopleBooks does not say in the pages read how manager requests reach Summarize and Approve Raises; that link
+      is to confirm. In the replacement a workforce compensation cycle builds manager worksheets, budgets are
+      published, managers allocate and submit, approvers approve, and Transfer Workforce Compensation Data to HR
+      posts the changes. Unreviewed.
+    steps:
+      - {id: S01, name: "A salary increase cycle is planned for a group of employees", type: startEvent, lane: HR_SPEC, ref: load_increases,
+         maps_to: [CMP-WCB-01/S01], next: [S02]}
+      - {id: S02, name: "Create the group budget and its parameters: anniversary-date basis, effective date, action and action reason of the increase", type: userTask, lane: HR_SPEC, ref: load_increases,
+         maps_to: [CMP-WCB-01/S02, CMP-WCB-01/S03, CMP-WCB-01/S05], notes: "Oracle builds manager worksheets for the plan and cycle; the PeopleSoft group budget has no worksheet.", next: [S03]}
+      - {id: S03, name: "Allocate and approve the group's salary increase budget (Salary Plan Approved on Create/Approve Group Budget - Budget Requested)", type: userTask, lane: HR_SPEC, ref: load_increases,
+         maps_to: [CMP-ATW-01/S06], next: [S04]}
+      - {id: S04, name: "Review each direct report's compensation history and enter salary changes against the allocated budget in eCompensation Manager Desktop", type: userTask, lane: LINE_MGR, ref: budgeted_changes,
+         maps_to: [CMP-ATW-03/S07, CMP-TWW-08/S04], next: [S05]}
+      - {id: S05, name: "Submit the salary change requests for approval", type: userTask, lane: LINE_MGR, ref: budgeted_changes,
+         maps_to: [CMP-TWW-08/S05], next: [S06]}
+      - {id: S06, name: "Salary change accepted by the approver?", type: exclusiveGateway, lane: LINE_MGR, ref: budgeted_changes,
+         maps_to: [CMP-ATW-06/S03, CMP-ATW-06/S04], notes: "Approval applies only if it is required; the routing is not described in the page read.", next: [{to: S04, label: "Rejected"}, {to: S07, label: "Accepted"}]}
+      - {id: S07, name: "Mark each approved increase Approved on Summarize and Approve Raises", type: userTask, lane: HR_SPEC, ref: load_increases,
+         maps_to: [CMP-TWW-08/S07], next: [S08]}
+      - {id: S08, name: "Run Load Group Increases for the group and budget period start date, after Refresh Anniversary Date for anniversary-based plans", type: userTask, lane: HR_SPEC, ref: load_increases,
+         maps_to: [CMP-X01-01/S05, CMP-X01-01/S06], next: [S09]}
+      - {id: S09, name: "The Load Salary Changes process inserts a Job and a Compensation row for each worker with the new rate, effective date, action and reason", type: serviceTask, lane: SYS_PEOPLESOFT, ref: load_increases,
+         maps_to: [CMP-X01-01/S07, CMP-TWW-08/S08], next: [E01]}
+      - {id: E01, name: "Salary increases loaded to Job Data", type: endEvent, lane: SYS_PEOPLESOFT, ref: load_increases,
+         maps_to: [CMP-X01-01/E01, CMP-TWW-08/E01]}
+
+- id: PS-CMP-ADH
+  name: Individual salary changes
+  chapter: 2
+  processes:
+  - id: PS-CMP-ADH-01
+    name: "Ad hoc salary change requested by a manager"
+    node_type: process
+    primary_role: LINE_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Whether managers request salary changes in self-service, and who approves, is not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [CMP-SRM-01, CMP-BAP-07]
+    notes: >-
+      A manager requests a salary change for a direct report outside an allocated budget, sees the change against
+      the grade's salary range, and submits it; the approver approves or denies it, and an administrator acts on
+      requests that need administrator action. PeopleBooks does not say which requests need administrator action or
+      whether amounts outside the range are blocked. In the replacement the manager changes the salary, Oracle warns
+      when it is outside the grade range, and the approver acts on it from Compensation Info. Unreviewed.
+    steps:
+      - {id: S01, name: "A manager wants to change a direct report's salary outside a budgeted cycle", type: startEvent, lane: LINE_MGR, ref: adhoc_change,
+         maps_to: [CMP-SRM-01/S01], next: [S02]}
+      - {id: S02, name: "Select the employee on Request Ad Hoc Salary Change", type: userTask, lane: LINE_MGR, ref: adhoc_change,
+         maps_to: [CMP-SRM-01/S05], next: [S03]}
+      - {id: S03, name: "Enter Change Percent, Change Amount or New Amount and check the grade's salary range (minimum, midpoint, maximum and compa-ratio)", type: userTask, lane: LINE_MGR, ref: adhoc_change,
+         maps_to: [CMP-SRM-01/S05, CMP-SRM-01/S06, CMP-SRM-01/S07], notes: "PeopleSoft shows the range on a slider; Oracle shows a warning when the salary is outside the range.", next: [S04]}
+      - {id: S04, name: "Submit the request", type: userTask, lane: LINE_MGR, ref: adhoc_change,
+         maps_to: [CMP-BAP-07/S01], next: [S05]}
+      - {id: S05, name: "Approved by the approver on Approve Ad Hoc Salary Change (with optional comments)?", type: exclusiveGateway, lane: LINE_MGR, ref: adhoc_change,
+         maps_to: [CMP-BAP-07/S02, CMP-BAP-07/S05], next: [{to: E02, label: "Denied"}, {to: S06, label: "Approved"}]}
+      - {id: S06, name: "Administer the request when its status is Administrator Action Required: approve and update the database, approve and update Job Data by hand, or cancel", type: userTask, lane: HR_SPEC, ref: adhoc_change,
+         maps_to: [], notes: "No equivalent in CMP: an approved salary change updates the salary record directly.", next: [S07]}
+      - {id: S07, name: "Update Job Data with the new salary (status Success)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: adhoc_change,
+         maps_to: [], notes: "Retired: Oracle stores the salary on the assignment when the change is approved; no separate update.", next: [E01]}
+      - {id: E01, name: "Salary changed", type: endEvent, lane: SYS_PEOPLESOFT, ref: adhoc_change,
+         maps_to: [CMP-SRM-01/E01, CMP-BAP-07/E01]}
+      - {id: E02, name: "Salary change denied", type: endEvent, lane: LINE_MGR, ref: adhoc_change,
+         maps_to: [CMP-BAP-07/E01]}

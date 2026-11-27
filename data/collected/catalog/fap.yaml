@@ -1,0 +1,286 @@
+# Process catalog -- Financials for Asia Pacific (FAP). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FAP
+  name: Financials for Asia Pacific
+  product: Oracle Fusion Cloud Financials
+  title: Using Financials for Asia/Pacific
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/fauap/using-financials-for-asia-pacific.pdf
+  source_part_no: G59649-01
+  source_file: fauap_26d_using-financials-for-asia-pacific.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/fauap/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/fap_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FAP-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: FAP-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: FAP-REC
+  name: Receivables
+  chapter: 1
+  page: 1
+  processes:
+  - id: FAP-REC-01
+    name: Manage Golden Tax Transactions
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "China only. The Golden Tax Adaptor converts Receivables transactions into VAT invoices for the Aisino Golden Tax system. Status values on page 3 (Draft, Generated, Completed, Canceled, Failed, Consolidated) describe the transaction, not a separate process. Consolidation rules are on pages 4-5 and are included in the review step."
+    steps:
+      - {id: S01, name: Receivables transactions are ready for Golden Tax invoicing, type: startEvent, lane: AR_SPEC, page: 1, next: [S02]}
+      - {id: S02, name: Create or import transactions in Receivables, type: userTask, lane: AR_SPEC, page: 1, next: [S03]}
+      - {id: S03, name: Transfer Receivables transactions to the Golden Tax Adaptor, type: userTask, lane: AR_SPEC, page: 1, notes: "Transfer creates Golden Tax transactions (child VAT invoices) in Draft status, using the transfer rule and Golden Tax system options.", next: [S04]}
+      - {id: S04, name: Review and update Golden Tax transactions before export, type: userTask, lane: AR_SPEC, page: 2, notes: "Header and line fields may be updated. An invoice can be deleted from the adaptor only, or a line disabled so it is excluded from export. Transactions that share the tax registration, customer, address, telephone, bank, and invoice type can be consolidated from the Consolidate window (pages 4-5). Masked bank account numbers block file generation.", next: [S05]}
+      - {id: S05, name: "How is the flat file generated?", type: exclusiveGateway, lane: AR_SPEC, page: 2, next: [{to: S06, label: Manage Golden Tax Transactions for China page}, {to: S07, label: Export Golden Tax Transactions for China program}]}
+      - {id: S06, name: Generate the file from the Manage Golden Tax Transactions for China page, type: userTask, lane: AR_SPEC, page: 2, notes: Select the transactions and click Generate File. Number the batch if necessary., next: [S08]}
+      - {id: S07, name: Run Export Golden Tax Transactions for China, type: userTask, lane: AR_SPEC, page: 2, notes: "Export for the business unit, tax registration number, and invoice type, plus any other parameters. Number the batch if necessary.", next: [S08]}
+      - {id: S08, name: Generate VAT invoices in the Aisino Golden Tax system, type: serviceTask, lane: AISINO_GT, page: 1, app_service: Generate VAT invoices, next: [S09]}
+      - {id: S09, name: "Did the VAT invoicing software import the transaction?", type: exclusiveGateway, lane: AR_SPEC, page: 3, next: [{to: S10, label: Imported}, {to: S11, label: Not imported}]}
+      - {id: S10, name: Import VAT invoice data into the Golden Tax Adaptor, type: userTask, lane: AR_SPEC, page: 6, notes: "Run Import VAT Invoices for China. A successful import sets the status to Completed. Review the VAT invoice, the Golden Tax transaction, and the original Receivables transaction.", next: [S12]}
+      - {id: S11, name: Set the Golden Tax status to Failed, type: userTask, lane: AR_SPEC, page: 3, notes: Enter Failed manually for a Generated transaction that the VAT invoicing software did not import., next: [S13]}
+      - {id: S12, name: "Review and correct discrepancies among Receivables, the adaptor, and the VAT invoice", type: userTask, lane: AR_SPEC, page: 5, notes: Use the Golden Tax Discrepancy Report for China. The three records must match. The source does not describe a separate path when they already match., next: [E01]}
+      - {id: S13, name: "Is the import error resolved?", type: exclusiveGateway, lane: AR_SPEC, page: 3, next: [{to: S14, label: Resolved}, {to: E02, label: Not resolved}]}
+      - {id: S14, name: Set the Golden Tax status to Draft and try the import again, type: userTask, lane: AR_SPEC, page: 3, next: [S08]}
+      - {id: E01, name: VAT invoice imported and compared, type: endEvent, lane: AR_SPEC, page: 6}
+      - {id: E02, name: Import failed and was not retried, type: endEvent, lane: AR_SPEC, page: 3, notes: The source does not state a further outcome.}
+  - id: FAP-REC-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FAP-COS
+  name: Country Specific
+  chapter: 2
+  page: 7
+  processes:
+  - id: FAP-COS-01
+    name: Bangladesh
+    page: 7
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "Bangladesh withholding tax and VAT for procure-to-pay. Slab rates on pages 10-16 are examples. The guide points at other documents for Fusion Tax troubleshooting and does not reproduce them."
+    steps:
+      - {id: S01, name: Bangladesh withholding tax and VAT are being configured for procure-to-pay, type: startEvent, lane: TAX_ADMIN, page: 7, next: [S02]}
+      - {id: S02, name: Assign the Tax Manager job role and complete the prerequisite setups, type: userTask, lane: TAX_ADMIN, page: 7, notes: "The guide says to assign the predefined Tax Manager job role. That name is not in the role library. Also required before transaction tax: enterprise structure, common Payables, Purchasing, and Landed Cost setups, and the cost accounting method. Those guides are not repeated here.", next: [S03]}
+      - {id: S03, name: Define the Payables special calendar, type: userTask, lane: TAX_ADMIN, page: 12, notes: "Setup and Maintenance, Financials and Transaction Tax, Manage Withholding Tax Calendar. Type is General Purpose. A special calendar is required for period-based thresholds.", next: [S04]}
+      - {id: S04, name: Create the Bangladesh vendor classification category and codes, type: userTask, lane: TAX_ADMIN, page: 12, notes: "The guide's example category is BD VENDOR TYPE on HZ_PARTIES where PARTY_TYPE is ORGANIZATION.", next: [S05]}
+      - {id: S05, name: Run Classification Hierarchy Generation, type: userTask, lane: TAX_ADMIN, page: 12, notes: The program must complete successfully., next: [S06]}
+      - {id: S06, name: Create the party fiscal classification and assign it at the vendor site, type: userTask, lane: TAX_ADMIN, page: 12, notes: Associate a tax regime and classification code. Different sites of one vendor may use different codes., next: [S07]}
+      - {id: S07, name: Set configuration owner tax options and the Bangladesh withholding tax regime, type: userTask, lane: TAX_ADMIN, page: 12, notes: "Enable standard invoices, and prepayment invoices if required. Enable Apply single rate on total taxable basis so tax can be calculated on older invoices when the period threshold is exceeded. Define a rate schedule for each vendor type, then the determining factor set, condition set, and applicability rule.", next: [S08]}
+      - {id: S08, name: Set the legal reporting unit withholding tax registration, type: userTask, lane: TAX_ADMIN, page: 12, notes: "Tax registration type Others, validation type ORA_IN_TAN, and the TAN in the registration number.", next: [S09]}
+      - {id: S09, name: "Is the vendor registered for VAT?", type: exclusiveGateway, lane: AP_SPEC, page: 16, next: [{to: S10, label: VAT with Mushak}, {to: S11, label: VAT without Mushak}]}
+      - {id: S10, name: "Default VAT on the purchase order, receipt, or Payables invoice", type: userTask, lane: AP_SPEC, page: 17, notes: "Configure regime-to-rate rules, including item category exemptions where needed. The user can change a defaulted tax, or insert a VAT tax line manually. The standard rate in the guide is 15 percent unless the transaction is exempt or reduced.", next: [E01]}
+      - {id: S11, name: Configure self-assessed VAT and create the Payables invoice, type: userTask, lane: AP_SPEC, page: 17, notes: "The buyer accounts for VAT when the vendor is not VAT registered. Create the first-party tax registration and a tax applicability rule. The guide's illustration is Payables Specialist, Payables, Invoices, Create Invoice.", next: [E01]}
+      - {id: E01, name: Bangladesh purchase tax is configured, type: endEvent, lane: TAX_ADMIN, page: 17, notes: The source does not state the later payment or remittance steps.}
+  - id: FAP-COS-02
+    name: China
+    page: 18
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "China enterprise financial-data export to the GB/T 24589-2010 XML format. Pages 21-72 are file contents and parameters, not further tasks. Cash-flow calculation and the revaluation template are part of setup, not a separate export."
+    steps:
+      - {id: S01, name: China statutory financial data is ready to export, type: startEvent, lane: FIN_APP_ADMIN, page: 18, next: [S02]}
+      - {id: S02, name: Complete the China export setup, type: userTask, lane: FIN_APP_ADMIN, page: 18, notes: "Define the accounting book, mark a chart-of-accounts segment as Local Use for cash flow, specify cash-flow statement rows, define subsidiary account sources, define depreciation-method text formulas, and specify descriptive flexfields. Define the revaluation template by currency for the cash-flow segment (page 76). The cash-flow amount is the period-to-date balance of that segment.", next: [S03]}
+      - {id: S03, name: Run Itemize Account and Journal for China, type: userTask, lane: FIN_APP_ADMIN, page: 19, notes: Run this for the ledger before exporting any financial data., next: [S04]}
+      - {id: S04, name: "Which China export is being run?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 19, next: [{to: S05, label: Export General Ledger Data for China}, {to: S06, label: Export Payables and Receivables Data for China}, {to: S07, label: Export Fixed Assets Data for China}, {to: S08, label: Export Shared Information Data for China}, {to: S09, label: General Ledger Journal and Subledger Transaction Mapping Report}]}
+      - {id: S05, name: Run Export General Ledger Data for China from Scheduled Processes, type: userTask, lane: FIN_APP_ADMIN, page: 20, notes: "Navigator, Tools, Scheduled Processes. A successful run writes an XML file for the legal entity.", next: [E01]}
+      - {id: S06, name: Run Export Payables and Receivables Data for China from Scheduled Processes, type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: A successful run writes an XML file for the legal entity., next: [E01]}
+      - {id: S07, name: Run Export Fixed Assets Data for China from Scheduled Processes, type: userTask, lane: FIN_APP_ADMIN, page: 27, notes: A successful run writes an XML file for the legal entity., next: [E01]}
+      - {id: S08, name: Run Export Shared Information Data for China from Scheduled Processes, type: userTask, lane: FIN_APP_ADMIN, page: 30, notes: A successful run writes an XML file for the legal entity., next: [E01]}
+      - {id: S09, name: Run the General Ledger Journal and Subledger Transaction Mapping Report, type: userTask, lane: FIN_APP_ADMIN, page: 73, notes: "Scheduled Processes from Navigator, Tools. The guide says this report is only for China localization.", next: [E02]}
+      - {id: E01, name: China XML file is exported, type: endEvent, lane: FIN_APP_ADMIN, page: 19, notes: "The source lists the exports as separate processes. It does not say that all of them must be run, or in an order after Itemize Account and Journal for China."}
+      - {id: E02, name: China journal and subledger mapping report is produced, type: endEvent, lane: FIN_APP_ADMIN, page: 73, notes: The source does not state a further outcome.}
+  - id: FAP-COS-03
+    name: India
+    page: 80
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "India chapter. The worked amounts, account combinations, and HSN examples are illustrations and are not steps. The guide says to sign in as Tax Manager or Cost Manager. Those job names are not in the role library."
+    steps:
+      - {id: S01, name: An India tax or import-cost process is required, type: startEvent, lane: TAX_ADMIN, page: 80, next: [S02]}
+      - {id: S02, name: "Which India process is being run?", type: exclusiveGateway, lane: TAX_ADMIN, page: 80, next: [{to: S03, label: GST compliance}, {to: S07, label: Withholding tax}, {to: S10, label: Payables document numbering}, {to: S12, label: Inbound charges}, {to: S16, label: Tax on advance receipts}, {to: S19, label: Tax on receipt accounting}]}
+      - {id: S03, name: Configure a legal reporting unit for each GST registration, type: userTask, lane: TAX_ADMIN, page: 81, notes: "Sign in as a Tax Manager. Setup and Maintenance, Financials, Transaction Tax. The guide's case study uses one registration number per state.", next: [S04]}
+      - {id: S04, name: Create the first-party tax registrations, type: userTask, lane: TAX_ADMIN, page: 82, notes: "Manage Tax Registrations, Legal Reporting Unit Tax Profiles, Tax Registrations, Create.", next: [S05]}
+      - {id: S05, name: Determine and calculate GST, type: serviceTask, lane: SYS_FIN, page: 84, app_service: Calculate GST, notes: "The guide's order is regime, place of supply and jurisdiction, applicability, registration, status, rate, taxable basis, calculate tax, tax point basis, and recovery rate. The amounts in the case study are an example.", next: [S06]}
+      - {id: S06, name: "Create the tax determining factor sets, condition sets, and tax rules", type: userTask, lane: TAX_ADMIN, page: 96, next: [E01]}
+      - {id: S07, name: Complete the India withholding-tax checklist, type: userTask, lane: TAX_ADMIN, page: 112, notes: "Enable India under Regional Localization. Set the withholding calendar, the configuration owner tax options, the buckets level, the taxes and period threshold, the rate, the formula for surcharge and cess, the TAN registration with validation type ORA_IN_TAN, the classification code, and a tax rule. The guide says to review the India withholding checklist before implementation.", next: [S08]}
+      - {id: S08, name: Record a receipt reduced by withholding and reconcile it to Form 26AS, type: userTask, lane: AR_SPEC, page: 113, notes: Create Receipt or Manage Receipts. Reconcile on the Withholding Reconciliation page or with Reconcile Withheld Amounts for Receipts. The withheld amount is treated as an advance payment to the tax authority., next: [S09]}
+      - {id: S09, name: Configure a supplier withholding threshold for a lower rate, type: userTask, lane: TAX_ADMIN, page: 161, notes: "Enable India in Regional Localizations, lookup ZX_37948616 on ORA_ERP_CONTROLLED_CONFIG, set the regime buckets level to the first-party tax registration number, allow withholding buckets based on exemptions, define the lower rate, and record the certificate as a tax exemption.", next: [E02]}
+      - {id: S10, name: Set up India Payables document sequences, type: userTask, lane: FIN_APP_ADMIN, page: 118, notes: "Manage Localization Document Numbering, searched for India, edited from the spreadsheet. Sequences cover the tax invoice, payment voucher, and refund voucher.", next: [S11]}
+      - {id: S11, name: Validate the Payables invoice so the tax invoice number is stamped, type: userTask, lane: AP_SPEC, page: 116, notes: "After validation, the number and date show on the Tax tab as Internal Sequence Number and Internal Recording Date. A later change sets the invoice to Needs Revalidation and does not issue a new number. Stamping depends on the supplier site registration conditions on this page.", next: [E03]}
+      - {id: S12, name: Define landed-cost charge names and the import tax setup, type: userTask, lane: FIN_APP_ADMIN, page: 122, notes: "Charge names, reference types, and compound tax on the assessable value. The guide says to sign in as Cost Manager for Manage Charge Names. Then create the tax regime, taxes, reporting authority, jurisdiction, status, rate, taxable basis formula, fiscal classifications, and tax rules (pages 122-129).", next: [S13]}
+      - {id: S13, name: Receive the import order and create the bill of entry and freight invoices, type: userTask, lane: AP_SPEC, page: 134, notes: "Create the purchase order, run Transfer Transactions from Receiving to Costing, create receipt accounting distributions, and run Send Pay on Receipt. Then create the bill-of-entry invoice and the freight invoices. The currency amounts in the guide are an example.", next: [S14]}
+      - {id: S14, name: Transfer the costs to Cost Management and review the allocation, type: userTask, lane: FIN_APP_ADMIN, page: 138, next: [E04]}
+      - {id: S16, name: Enable advance-receipt tax for India, type: userTask, lane: FIN_APP_ADMIN, page: 143, notes: "Set the receipt class Advance Receipt segment, enter the tax prepaid account, and assign the Manage Advance Receipt Tax for India privilege JA_MANAGE_ADVANCE_RECEIPT_TAX_FOR_IND.", next: [S17]}
+      - {id: S17, name: Create the sales order and the unapplied advance receipt, type: userTask, lane: AR_SPEC, page: 140, notes: "Manage Tax on Advance Receipts, then Complete to create the accounting.", next: [S18]}
+      - {id: S18, name: "Apply the receipt, or unapply, refund, or reverse it", type: userTask, lane: AR_SPEC, page: 146, notes: Offset for prepaid tax is the prepaid tax amount multiplied by the applied or entered receipt amount. These events reduce the prepaid-tax debit balance., next: [E05]}
+      - {id: S19, name: Enable tax calculation on receipt accounting distributions, type: userTask, lane: FIN_APP_ADMIN, page: 150, next: [S20]}
+      - {id: S20, name: "Create the purchase order, receipt, and Payables invoice", type: userTask, lane: AP_SPEC, page: 151, notes: "The guide then shows a tax rate variance between the receipt and the invoice. The rates and amounts are an example (page 155).", next: [E06]}
+      - {id: E01, name: India GST registration and tax rules are configured, type: endEvent, lane: TAX_ADMIN, page: 96, notes: The source does not state the later return-filing step.}
+      - {id: E02, name: India withholding is configured and a withheld receipt can be reconciled, type: endEvent, lane: TAX_ADMIN, page: 113, notes: The source does not state a further outcome.}
+      - {id: E03, name: India Payables tax invoice number is stamped, type: endEvent, lane: AP_SPEC, page: 116, notes: The source does not state a further outcome.}
+      - {id: E04, name: India import charges are allocated to cost, type: endEvent, lane: FIN_APP_ADMIN, page: 139, notes: The source does not state a further outcome.}
+      - {id: E05, name: India prepaid tax on the advance receipt is offset, type: endEvent, lane: AR_SPEC, page: 146, notes: The source does not state a further outcome.}
+      - {id: E06, name: Tax is calculated on the India receipt and invoice, type: endEvent, lane: AP_SPEC, page: 155, notes: The source does not state a further outcome.}
+  - id: FAP-COS-04
+    name: Japan
+    page: 161
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "Japan bank-charge deduction, and a separate upload of the Zengin bank master. The ranking table on pages 162-163 is how a charge is found. It is not a step."
+    steps:
+      - {id: S01, name: A Japan payment or bank-master update is required, type: startEvent, lane: AP_SPEC, page: 161, next: [S02]}
+      - {id: S02, name: "Which Japan process is being run?", type: exclusiveGateway, lane: AP_SPEC, page: 161, next: [{to: S03, label: Deduct bank charges from payments}, {to: S10, label: Upload banks and branches from the Zengin file}]}
+      - {id: S03, name: Create a bank charge definition on Manage Bank Charges, type: userTask, lane: FIN_APP_ADMIN, page: 161, notes: "If no definition matches the banks and branches, the search order on pages 162-163 may still apply a charge.", next: [S04]}
+      - {id: S04, name: Set Bank Charge Deduction Type on Manage Payment Options, type: userTask, lane: FIN_APP_ADMIN, page: 161, next: [S05]}
+      - {id: S05, name: Set Bank Charge Deduction Type on the supplier site, type: userTask, lane: AP_SPEC, page: 161, next: [S06]}
+      - {id: S06, name: Create the invoice and set a settlement priority on Manage Installments, type: userTask, lane: AP_SPEC, page: 162, next: [S07]}
+      - {id: S07, name: Validate and account for the invoice, type: userTask, lane: AP_SPEC, page: 162, next: [S08]}
+      - {id: S08, name: Pay the invoice with a payment process request, type: userTask, lane: AP_SPEC, page: 162, notes: "Specify a settlement priority override, or a payment process profile that groups by settlement priority. The charge basis is invoice amount minus withholding tax plus interest.", next: [S09]}
+      - {id: S09, name: Account for the payment and run the Payment Register with Bank Charges for Japan, type: userTask, lane: AP_SPEC, page: 167, notes: Submit the report from Manage Scheduled Processes. The guide says Financial Manager or Financial Specialist uses it. Those names are not in the role library., next: [E01]}
+      - {id: S10, name: "Run Upload Banks, Branches, and Accounts for the Japan Zengin file", type: userTask, lane: FIN_APP_ADMIN, page: 168, notes: "Tools, Scheduled Processes, Upload Banks, Branches, and Accounts, file type Japan Zengin File. New banks and branches are created, matches are ignored, missing ones are prefixed Deleted, and name changes are updated. Review ZenginResults.txt.", next: [E02]}
+      - {id: E01, name: Japan payment is accounted with bank charges, type: endEvent, lane: AP_SPEC, page: 162, notes: The source does not state a further outcome.}
+      - {id: E02, name: Japan bank and branch data is compared to the Zengin file, type: endEvent, lane: FIN_APP_ADMIN, page: 168, notes: The source does not state a further outcome.}
+  - id: FAP-COS-05
+    name: Korea
+    page: 173
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "Korea VAT reporting and Korea withholding-tax reporting are separate topics in one chapter. Report field layouts are not steps. Some click paths in the guide repeat the Security Console steps under a tax-status heading."
+    steps:
+      - {id: S01, name: Korea tax reporting is required, type: startEvent, lane: TAX_ADMIN, page: 173, next: [S02]}
+      - {id: S02, name: "Which Korea reporting process is being set up?", type: exclusiveGateway, lane: TAX_ADMIN, page: 173, next: [{to: S03, label: VAT reporting}, {to: S14, label: Withholding tax reporting}]}
+      - {id: S03, name: Confirm the Korea VAT prerequisites, type: userTask, lane: TAX_ADMIN, page: 173, notes: "Data security, geographies, enterprise structure, ledger, business unit, legal entity, and the common Receivables and Payables setups. The guide recommends that the implementation project is complete and does not repeat those setups.", next: [S04]}
+      - {id: S04, name: Create the Manage Asia Pacific financial reporting job role, type: userTask, lane: TAX_ADMIN, page: 174, notes: "Tools, Security Console. Role category Financials - Job Roles. The role must inherit ORA_JA_APAC_FINANCIAL_REPORTING_DUTY and ORA_JA_APAC_FINANCIAL_REPORTING_DUTY_OBI.", next: [S05]}
+      - {id: S05, name: Assign users to the job role, type: userTask, lane: TAX_ADMIN, page: 175, next: [S06]}
+      - {id: S06, name: Create the Korea legal reporting unit and its tax registration, type: userTask, lane: TAX_ADMIN, page: 175, notes: "Territory Korea, Republic of. A legal entity already creates a legal reporting unit of the same name. Then Manage Tax Registrations.", next: [S07]}
+      - {id: S07, name: Create the Korea VAT regime and enable tax reporting configuration, type: userTask, lane: TAX_ADMIN, page: 176, notes: Manage Tax Regimes. Enable Use tax reporting configuration on the first-party tax regime., next: [S08]}
+      - {id: S08, name: "Create input and output VAT taxes, jurisdictions, statuses, and rates", type: userTask, lane: TAX_ADMIN, page: 176, notes: "Input VAT also needs a recovery rate. The guide's steps under Create Tax Status and Create Output VAT Tax navigate to Security Console. That path is recorded as written and is not corrected here.", next: [S09]}
+      - {id: S09, name: Create the four Korea supplier tax reporting types, type: userTask, lane: TAX_ADMIN, page: 178, notes: "Resident individual, resident corporation, foreign individual, and foreign corporation. Enable Party Tax Profile on each.", next: [S10]}
+      - {id: S10, name: "Review the supplier payment method, address, site, and site assignment", type: userTask, lane: AP_SPEC, page: 179, next: [S11]}
+      - {id: S11, name: Run the VAT Tax Report for Korea, type: userTask, lane: TAX_ADMIN, page: 173, notes: "From Receivables, this process generates tax invoices and must run before Tax Invoice Summary by Customer.", next: [S12]}
+      - {id: S12, name: Run Tax Invoice Summary by Customer, type: userTask, lane: TAX_ADMIN, page: 173, next: [S13]}
+      - {id: S13, name: Run the remaining Korea VAT reports, type: userTask, lane: TAX_ADMIN, page: 173, notes: "Tax Invoice Summary by Supplier, Tax Summary by Customer Electronic Media, Tax Summary by Supplier Electronic Media, Exempt Tax Invoice by Supplier, and Exempt Tax Invoice by Customer.", next: [E01]}
+      - {id: S14, name: "Pay the supplier net, issue the withholding certificate, and remit the tax", type: userTask, lane: AP_SPEC, page: 186, notes: The guide says this is almost the standard Payables process and does not repeat it. Income withholding covers business and general withholding. Resident withholding is a surcharge. Normal operating expenses between companies are not subject to withholding., next: [S15]}
+      - {id: S15, name: Create the reporting job role and the withholding legal-reporting-unit registration, type: userTask, lane: TAX_ADMIN, page: 187, notes: "The guide's example regime code is KR_WHT. The duty-role names match the VAT reporting role.", next: [S16]}
+      - {id: S16, name: Create the KR Tax Authority and KR GU Office suppliers, type: userTask, lane: AP_SPEC, page: 187, notes: "Supplier type Tax Authority, business relationship Spend Authorized. Then check payments, addresses, sites, and site assignments.", next: [S17]}
+      - {id: S17, name: "Set up the KR_WHT regime, taxes, statuses, rates, formulas, and reporting types", type: userTask, lane: TAX_ADMIN, page: 188, notes: "Income tax taxable amount in the guide is 80 percent of the line amount. Also set Manage Tax Reporting and Withholding Tax Options for calculation at invoice validation, payment, or both (page 190).", next: [S18]}
+      - {id: S18, name: Enter the Payables invoice distributions, type: userTask, lane: AP_SPEC, page: 191, next: [S19]}
+      - {id: S19, name: Schedule the Korea withholding tax reports, type: userTask, lane: TAX_ADMIN, page: 191, notes: "Process Details. Parameters include legal entity, legal reporting unit, tax registration number, transaction dates, supplier, site, and invoice number. The report names are on page 186.", next: [E02]}
+      - {id: E01, name: Korea VAT reports have been run, type: endEvent, lane: TAX_ADMIN, page: 173, notes: The source does not state the filing step to the tax authority.}
+      - {id: E02, name: Korea withholding reports have been scheduled, type: endEvent, lane: TAX_ADMIN, page: 191, notes: The source does not state a further outcome.}
+  - id: FAP-COS-06
+    name: Singapore
+    page: 205
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "Singapore input and output tax gain and loss reports for IRAS. The output-report section repeats the same setup and transaction entry as the input report."
+    steps:
+      - {id: S01, name: Singapore tax gain and loss reporting is required, type: startEvent, lane: TAX_ADMIN, page: 205, next: [S02]}
+      - {id: S02, name: Define in-house daily conversion rates to SGD, type: userTask, lane: FIN_APP_ADMIN, page: 205, notes: "Setup and Maintenance, Manage Daily Rates. Foreign-currency transactions are converted to SGD with the in-house rate.", next: [S03]}
+      - {id: S03, name: Set tax reporting types and assign them to the GST tax rates, type: userTask, lane: TAX_ADMIN, page: 206, notes: Also assign a tax recoverable account to the ledger for the tax rate codes., next: [S04]}
+      - {id: S04, name: "Which transactions are being entered?", type: exclusiveGateway, lane: AP_SPEC, page: 206, next: [{to: S05, label: "Payables invoice, SGD ledger"}, {to: S06, label: "Payables invoice, non-SGD ledger"}, {to: S07, label: Receivables transaction}]}
+      - {id: S05, name: "Create, validate, account, and post the Payables invoice in an SGD ledger", type: userTask, lane: AP_SPEC, page: 206, notes: Tax point date is the invoice date unless another tax point is used. Domestic invoices use SGD. A foreign-currency invoice needs the supplier tax invoice conversion rate or the report shows Unspecified. Apply the Singapore GST rate., next: [S08]}
+      - {id: S06, name: "Create, validate, account, and post the Payables invoice in a non-SGD ledger", type: userTask, lane: AP_SPEC, page: 207, notes: An SGD invoice needs the corporate conversion rate into the primary ledger currency. A foreign-currency invoice needs the supplier tax invoice conversion rate. Apply the Singapore GST rate., next: [S08]}
+      - {id: S07, name: "Create, complete, account, and post the Receivables transaction", type: userTask, lane: AR_SPEC, page: 211, notes: "Set record type and reason, the transaction date, the lines, and the Singapore tax rate. A non-SGD primary ledger uses the in-house conversion rate (page 212). Transactions that are not completed, accounted, and posted are omitted.", next: [S08]}
+      - {id: S08, name: Run the Input Tax Gain and Loss Report for Singapore, type: userTask, lane: TAX_ADMIN, page: 208, notes: "Tools, Scheduled Processes. The layout depends on whether the primary ledger is SGD.", next: [S09]}
+      - {id: S09, name: Run the Output Tax Gain and Loss Report for Singapore, type: userTask, lane: TAX_ADMIN, page: 212, notes: "Tools, Scheduled Processes. The same setup and transaction entry apply.", next: [E01]}
+      - {id: E01, name: Singapore tax gain and loss reports are available for the IRAS return, type: endEvent, lane: TAX_ADMIN, page: 205, notes: The source says the reports help finalize the return. It does not state the filing step.}
+  - id: FAP-COS-07
+    name: Taiwan
+    page: 212
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "Taiwan e-GUI guidance from 1 Jan 2021. The source says it includes no software updates and no patch. Oracle recommends a Value-Added Service Center. The other two approaches are named and not given steps."
+    steps:
+      - {id: S01, name: Taiwan VAT invoices must be issued as electronic government uniform invoices, type: startEvent, lane: FIN_APP_ADMIN, page: 212, next: [S02]}
+      - {id: S02, name: "How will the electronic government uniform invoices be issued?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 212, next: [{to: E01, label: Manually on the MoF e-GUI platform}, {to: E02, label: Directly from ERP to the MoF e-GUI platform}, {to: S03, label: Through a Value-Added Service Center}]}
+      - {id: S03, name: Set up the Receivables and Payables descriptive flexfields for e-GUI, type: userTask, lane: FIN_APP_ADMIN, page: 214, notes: "Receivables invoice header: e-GUI Date, e-GUI Number, e-GUI Sales Amount, e-GUI Tax Amount. Payables invoice header: GUI Format Code.", next: [S04]}
+      - {id: S04, name: Build the BI Publisher reports for issuing and for tax filing, type: userTask, lane: FIN_APP_ADMIN, page: 213, notes: One report supplies invoice data to be issued. Two filing reports supply issued GUIs and received GUIs., next: [S05]}
+      - {id: S05, name: Value-Added Service Center issues the e-GUI and returns the data, type: serviceTask, lane: EXT_PORTAL, page: 213, app_service: Issue e-GUI, notes: "The center calls BI Publisher web services, validates the invoices, sends them to the MoF e-GUI platform, receives the issued data, and calls the receivables invoice REST API to update the flexfields.", next: [S06]}
+      - {id: S06, name: Value-Added Service Center prepares the GUI filing file, type: serviceTask, lane: EXT_PORTAL, page: 214, app_service: Prepare GUI filing file, notes: "The center calls BI Publisher web services for the filing reports, validates and consolidates issued and received GUIs, and generates the government filing format.", next: [S07]}
+      - {id: S07, name: Import the GUI filing data into the government filing software, type: userTask, lane: FIN_APP_ADMIN, page: 214, next: [E03]}
+      - {id: E01, name: Manual issuing on the MoF platform, type: endEvent, lane: FIN_APP_ADMIN, page: 212, notes: The source names this approach and does not give the steps.}
+      - {id: E02, name: Direct integration with the MoF platform, type: endEvent, lane: FIN_APP_ADMIN, page: 212, notes: The source names this approach and does not give the steps.}
+      - {id: E03, name: e-GUI issuing and filing are set up with no patch, type: endEvent, lane: FIN_APP_ADMIN, page: 214, notes: The source says there is no patch and to follow these implementation details. It states no further outcome.}
+  - id: FAP-COS-08
+    name: Thailand
+    page: 214
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for a non-Canadian region. Feature-level fit-gap decision for the workshop: record the target
+      jurisdiction and the reason.'
+    notes: "Thailand withholding tax certificate. The certificate is evidence of tax withheld from supplier payments and can be printed only in Thai."
+    steps:
+      - {id: S01, name: A supplier payment needs a Thailand withholding tax certificate, type: startEvent, lane: AP_SPEC, page: 214, next: [S02]}
+      - {id: S02, name: "Enter the withholding tax rate, product category, and payment condition", type: userTask, lane: AP_SPEC, page: 214, notes: "Withholding tax rate uses PND Type (ORA_TH_PND_TYPE) on the invoice line. Product category uses Revenue Type (ORA_TH_REVENUE_TYPE) on the invoice line. Payment condition is on the payment header under Regional Information. If it is set on the supplier profile, it is not entered on the payment.", next: [S03]}
+      - {id: S03, name: Select an implementation project, type: userTask, lane: FIN_APP_ADMIN, page: 215, notes: "Setup and Maintenance, then Manage Localization Document Numbering under Financials, Define Configuration for Regional Localization.", next: [S04]}
+      - {id: S04, name: Search Manage Fiscal Document Sequences for Thailand, type: userTask, lane: FIN_APP_ADMIN, page: 215, next: [S05]}
+      - {id: S05, name: Download the document numbering spreadsheet for the business unit and legal reporting unit, type: userTask, lane: FIN_APP_ADMIN, page: 215, next: [S06]}
+      - {id: S06, name: Enter the sequence row and upload it, type: userTask, lane: FIN_APP_ADMIN, page: 215, notes: "Legal reporting unit, PND type, sequence start value, prefix, start date, end date, and key.", next: [S07]}
+      - {id: S07, name: Print the Withholding Tax Certificate, type: userTask, lane: AP_SPEC, page: 215, notes: Thai language only. The certificate number can be given to the supplier while making the payment. The guide says the report user is a Tax Manager or the tax specialist who pays the supplier. That job name is not in the role library., next: [S08]}
+      - {id: S08, name: Run the Withholding Tax Certificate from Scheduled Processes, type: userTask, lane: AP_SPEC, page: 216, notes: "Navigator, Scheduled Processes. Oracle Analytics Publisher report.", next: [E01]}
+      - {id: E01, name: Certificate is available for the supplier payment, type: endEvent, lane: AP_SPEC, page: 216, notes: The source does not state a further outcome.}

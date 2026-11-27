@@ -1,0 +1,543 @@
+# Process catalog -- Financials for the Public Sector (FPS). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FPS
+  name: Financials for the Public Sector
+  product: Oracle Fusion Cloud Financials
+  title: Using Financials for the Public Sector
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/faups/using-financials-for-the-public-sector.pdf
+  source_part_no: G59672-01
+  source_file: faups_26d_using-financials-for-the-public-sector.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/faups/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/fps_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FPS-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: FPS-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: FPS-IBC
+  name: Introduction to Budgetary Control and Encumbrance Accounting
+  chapter: 1
+  page: 1
+  processes:
+  - id: FPS-IBC-01
+    name: Overview of Budgetary Control and Encumbrance Accounting
+    page: 1
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FPS-IBC-02
+    name: Difference between Budgetary Control and Encumbrance Accounting
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source contrasts two independent features; it is modelled as what each does when a transaction is processed."
+    steps:
+      - {id: S01, name: "A requisition, purchase order, invoice, receipt or journal is submitted or approved", type: startEvent, lane: SYS_GL, page: 1, next: [S02]}
+      - {id: S02, name: "Is Budgetary Control enabled?", type: exclusiveGateway, lane: SYS_GL, page: 1, next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: "Validate the transaction for sufficient funds against the control budget, perform funds check and funds reservation, and maintain budget, funds reserved (commitments, obligations, expenditures) and funds available balances for expense accounts without journal entries", type: serviceTask, lane: SYS_GL, page: 1, next: [S04]}
+      - {id: S04, name: "Is Encumbrance Accounting enabled?", type: exclusiveGateway, lane: SYS_GL, page: 1, next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: "Create encumbrance journal entries for requisitions and purchase orders, and actual entries for invoices and journals with the Standard Accrual with Encumbrances method when Create Accounting is submitted", type: serviceTask, lane: SYS_GL, page: 1, next: [S06]}
+      - {id: S06, name: "Store encumbrance and actual balances in General Ledger by the ledger accounting calendar and chart of accounts (funds available is not maintained in General Ledger)", type: serviceTask, lane: SYS_GL, page: 2, next: [E01]}
+      - {id: E01, name: Transaction controlled and accounted, type: endEvent, lane: SYS_GL, page: 2}
+  - id: FPS-IBC-03
+    name: Implementation Options
+    page: 2
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: An organization chooses which spending control and accounting features to use, type: startEvent, lane: FIN_APP_ADMIN, page: 2, next: [S02]}
+      - {id: S02, name: Implement Budgetary Control and Encumbrance Accounting together or independently according to business requirements, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S03]}
+      - {id: S03, name: "Is the need only budget and actual reporting from General Ledger?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 2, next: [{to: E02, label: "Yes, General Ledger alone is enough"}, {to: E01, label: "No, enable one or both features"}]}
+      - {id: E01, name: Implementation option selected, type: endEvent, lane: FIN_APP_ADMIN, page: 2}
+      - {id: E02, name: Neither Budgetary Control nor Encumbrance Accounting needed, type: endEvent, lane: FIN_APP_ADMIN, page: 2}
+  - id: FPS-IBC-04
+    name: Deciding Between Budgetary Control and Encumbrance Accounting
+    page: 2
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: The features to enable must be decided, type: startEvent, lane: FIN_APP_ADMIN, page: 2, next: [S02]}
+      - {id: S02, name: "Should transaction amounts from requisitions, purchase orders, invoices, receipts and journals be validated against a budget in real time?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 2, next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: Enable Budgetary Control, type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S04]}
+      - {id: S04, name: "Should General Ledger journals represent purchase order obligations or requisition commitments and be reported from General Ledger?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 2, next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: "Enable Encumbrance Accounting (alone, or together with Budgetary Control)", type: userTask, lane: FIN_APP_ADMIN, page: 3, next: [E01]}
+      - {id: E01, name: Features to enable decided, type: endEvent, lane: FIN_APP_ADMIN, page: 3}
+  - id: FPS-IBC-05
+    name: Enabling Budgetary Control and Encumbrance Accounting
+    page: 3
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Budgetary Control and Encumbrance Accounting must be enabled, type: startEvent, lane: FIN_APP_ADMIN, page: 3, next: [S02]}
+      - {id: S02, name: "In Functional Setup Manager select Financials, choose Actions > Go to Offerings and click Opt In Features", type: userTask, lane: FIN_APP_ADMIN, page: 3, next: [S03]}
+      - {id: S03, name: "Select Financials in the Opt In list, find the Budgetary Control and Encumbrance Accounting functional area and select Enable", type: userTask, lane: FIN_APP_ADMIN, page: 3, next: [S04]}
+      - {id: S04, name: "Select Financials in an implementation project to see the Budgetary Control and Encumbrance Accounting setup task, where enterprise, ledger and business unit options are configured", type: userTask, lane: FIN_APP_ADMIN, page: 3, next: [E01]}
+      - {id: E01, name: Functional area enabled, type: endEvent, lane: FIN_APP_ADMIN, page: 3}
+  - id: FPS-IBC-06
+    name: Enterprise Structures
+    page: 3
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The extract has only the heading for enterprise structures on page 3; the content is in the Implementing Enterprise Structures guide."
+    steps:
+      - {id: S01, name: Enterprise structures must be set up for Budgetary Control and Encumbrance Accounting, type: startEvent, lane: FIN_APP_ADMIN, page: 3, next: [S02]}
+      - {id: S02, name: "Set up the ledgers, business units and chart of accounts that Budgetary Control and Encumbrance Accounting options are applied to", type: userTask, lane: FIN_APP_ADMIN, page: 3, next: [E01]}
+      - {id: E01, name: Enterprise structures ready, type: endEvent, lane: FIN_APP_ADMIN, page: 3}
+  - id: FPS-IBC-07
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FPS-BUC
+  name: Budgetary Control
+  chapter: 2
+  page: 7
+  processes:
+  - id: FPS-BUC-01
+    name: Overview
+    page: 7
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FPS-BUC-02
+    name: Enterprise Options
+    page: 7
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enterprise-wide Budgetary Control options must be set, type: startEvent, lane: FIN_APP_ADMIN, page: 7, next: [S02]}
+      - {id: S02, name: Open the Enterprise Options region of the Manage Budgetary Control and Encumbrance Accounting task, type: userTask, lane: FIN_APP_ADMIN, page: 7, next: [S03]}
+      - {id: S03, name: Set the additional liquidation validation so a purchase order liquidation is validated against the budget period of the related prior transaction budget date, type: userTask, lane: FIN_APP_ADMIN, page: 7, next: [S04]}
+      - {id: S04, name: Secure control budget definitions and synchronize budgets, type: userTask, lane: FIN_APP_ADMIN, page: 9, next: [S05]}
+      - {id: S05, name: "Optionally enable Budget to Summary Accounts in General Ledger, which creates base balance members in the balances cube for summary accounts so General Ledger budgets at the same level as Budgetary Control", type: userTask, lane: FIN_APP_ADMIN, page: 9, notes: Do not enable it if values for the summary budget were already created., next: [E01]}
+      - {id: E01, name: Enterprise options saved, type: endEvent, lane: FIN_APP_ADMIN, page: 10}
+  - id: FPS-BUC-03
+    name: Ledger and Business Unit Options
+    page: 10
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Ledgers and business units must be enabled for budgetary control, type: startEvent, lane: FIN_APP_ADMIN, page: 10, next: [S02]}
+      - {id: S02, name: "Enable budgetary control for the ledger, business units, projects, transaction types, journal sources and categories", type: userTask, lane: FIN_APP_ADMIN, page: 10, notes: These choices decide how the budgetary control engine treats transactions., next: [S03]}
+      - {id: S03, name: "Choose whether transactions fail when the budget date is outside the valid budget date range, and set the default date rule, for example for purchase order liquidation budget date", type: userTask, lane: FIN_APP_ADMIN, page: 11, next: [S04]}
+      - {id: S04, name: "Set the Control Budget Filter (ledger only, project ledger or project, and so on) so the engine picks the applicable control budgets for each transaction", type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [S05]}
+      - {id: S05, name: "Enable cash controls and list the accounts in journals subject to cash controls, with remittance bank accounts setup", type: userTask, lane: FIN_APP_ADMIN, page: 14, next: [S06]}
+      - {id: S06, name: "Add journal source and category exceptions to exclude them from validation, or disable budgetary control for all journal sources and categories, adding any new predefined journal source to the ledger manually", type: userTask, lane: FIN_APP_ADMIN, page: 18, next: [E01]}
+      - {id: E01, name: Ledger and business unit options saved, type: endEvent, lane: FIN_APP_ADMIN, page: 18}
+  - id: FPS-BUC-04
+    name: Budgetary Control and Encumbrance Accounting Enablement Diagnostic Test
+    page: 18
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: The budgetary control and encumbrance accounting setup must be reviewed, type: startEvent, lane: FIN_APP_ADMIN, page: 18, next: [S02]}
+      - {id: S02, name: Sign in as the application diagnostics administrator and choose Run Diagnostics Tests from Troubleshooting on the profile menu, type: userTask, lane: FIN_APP_ADMIN, page: 18, next: [S03]}
+      - {id: S03, name: "Search for the Budgetary Control and Encumbrance Accounting Enablement Diagnostic, select it and click Add to Run", type: userTask, lane: FIN_APP_ADMIN, page: 18, next: [S04]}
+      - {id: S04, name: "Open Input Parameters from the warning icon, select Include for Ledger Name and click OK, then run the test", type: userTask, lane: FIN_APP_ADMIN, page: 18, next: [S05]}
+      - {id: S05, name: Review the diagnostic report of the setup, type: userTask, lane: FIN_APP_ADMIN, page: 18, next: [E01]}
+      - {id: E01, name: Enablement setup reviewed, type: endEvent, lane: FIN_APP_ADMIN, page: 19}
+  - id: FPS-BUC-05
+    name: Budgetary Control Validation Options
+    page: 19
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source spans about 10 pages on control budgets, account hierarchies, trees and supplemental rules; the flow follows the setup sequence."
+    steps:
+      - {id: S01, name: Control budgets must be defined for validating transactions, type: startEvent, lane: FIN_APP_ADMIN, page: 19, next: [S02]}
+      - {id: S02, name: "Define control budgets by processing type: procure to pay control budgets, or cash control budgets", type: userTask, lane: FIN_APP_ADMIN, page: 19, next: [S03]}
+      - {id: S03, name: "Choose the source budget type and name, and the account hierarchy", type: userTask, lane: FIN_APP_ADMIN, page: 20, next: [S04]}
+      - {id: S04, name: "Set up tree labels, trees and tree versions, noting whether a tree is for budgetary control reporting only or also for General Ledger allocation or reporting", type: userTask, lane: FIN_APP_ADMIN, page: 21, next: [S05]}
+      - {id: S05, name: "Define supplemental rules and revenue funding rules, and choose whether control budget processing updates budget balances at the control level", type: userTask, lane: FIN_APP_ADMIN, page: 24, next: [S06]}
+      - {id: S06, name: "Change budgetary control validations as needed, depending on whether the control budget is in use, in a redefining status or permanently closed", type: userTask, lane: FIN_APP_ADMIN, page: 27, notes: "After a tree change, balances are recalculated.", next: [S07]}
+      - {id: S07, name: Run the Control Budget Validation diagnostic, type: userTask, lane: FIN_APP_ADMIN, page: 29, next: [E01]}
+      - {id: E01, name: Control budgets defined and validated, type: endEvent, lane: FIN_APP_ADMIN, page: 29}
+  - id: FPS-BUC-06
+    name: Budget Entry
+    page: 29
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Budget balances must be loaded into Budgetary Control, type: startEvent, lane: FIN_APP_ADMIN, page: 29, next: [S02]}
+      - {id: S02, name: "Which source budget type?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 30, next: [{to: S03, label: EPM Financials module}, {to: S04, label: Project and others}, {to: S05, label: Flat file}, {to: S06, label: Revenue}]}
+      - {id: S03, name: "Prepare the budget in EPM Planning and load it using Data Exchange, synchronizing budget balances", type: userTask, lane: FIN_APP_ADMIN, page: 30, next: [E01]}
+      - {id: S04, name: "Let the control budget update automatically from the source (for example Project Control or procure to pay processing)", type: serviceTask, lane: SYS_GL, page: 31, next: [E01]}
+      - {id: S05, name: "Import budget data from a flat file with the Budgetary Control Budget Import FBDI template, run the Import Amounts process and review the Budget Import Results Report", type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [E01]}
+      - {id: S06, name: Create budget entries from revenue, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [E01]}
+      - {id: E01, name: Budget loaded or entered, type: endEvent, lane: FIN_APP_ADMIN, page: 34}
+  - id: FPS-BUC-07
+    name: Automated Funding of Expense Budgets from Revenue
+    page: 35
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Expense budgets should be funded automatically from revenue, type: startEvent, lane: FIN_APP_ADMIN, page: 35, next: [S02]}
+      - {id: S02, name: Define revenue funding rules with minimum threshold and maximum funding for the expense budget, type: userTask, lane: FIN_APP_ADMIN, page: 35, next: [S03]}
+      - {id: S03, name: Run the Create Budget Entry from Revenue process with its parameters, type: userTask, lane: FIN_APP_ADMIN, page: 35, next: [S04]}
+      - {id: S04, name: "Create budget entries from the revenue balance, within the threshold and maximum funding", type: serviceTask, lane: SYS_GL, page: 36, next: [S05]}
+      - {id: S05, name: Review the Budget Import Results Report and the Expense Budget Entry from Revenue Report, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [E01]}
+      - {id: E01, name: Expense budgets funded from revenue, type: endEvent, lane: FIN_APP_ADMIN, page: 37}
+  - id: FPS-BUC-08
+    name: Budgetary Control Validation on Transactions
+    page: 38
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A transaction is submitted for budgetary control validation, type: startEvent, lane: SYS_GL, page: 38, next: [S02]}
+      - {id: S02, name: "Determine the applicable control budgets from the settings (ledger, project, award, control budget filter) and the transaction budget date", type: serviceTask, lane: SYS_GL, page: 38, next: [S03]}
+      - {id: S03, name: "Check the budget period status (never opened, open, closed, permanently closed) and the funds available for each applicable control budget", type: serviceTask, lane: SYS_GL, page: 41, next: [S04]}
+      - {id: S04, name: "Does the transaction pass?", type: exclusiveGateway, lane: SYS_GL, page: 41, next: [{to: S05, label: "Yes"}, {to: S06, label: "No, funds status failure"}]}
+      - {id: S05, name: Reserve funds and update the funds reserved and funds available balances, type: serviceTask, lane: SYS_GL, page: 42, next: [E01]}
+      - {id: S06, name: "Show the failure with its description and corrective action: reduce the amount, ask the budget manager to open the period or adjust the budget, or fix missing currency conversion information", type: userTask, lane: FIN_APP_ADMIN, page: 44, next: [E01]}
+      - {id: E01, name: Transaction validated against the budget, type: endEvent, lane: SYS_GL, page: 46}
+  - id: FPS-BUC-09
+    name: Budgetary Control Validation of Cash Control Budgets
+    page: 47
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Cash transactions and Payables payments are subject to cash control budgets, type: startEvent, lane: SYS_GL, page: 47, next: [S02]}
+      - {id: S02, name: Validate the journal or payment against the cash control budget, type: serviceTask, lane: SYS_GL, page: 47, next: [S03]}
+      - {id: S03, name: Show failures requiring attention on the Failed Transactions tab and the Cash Budget Status Exceptions tab, type: userTask, lane: FIN_APP_ADMIN, page: 48, next: [S04]}
+      - {id: S04, name: "Resolve the failures and revalidate, including Payables payments", type: userTask, lane: FIN_APP_ADMIN, page: 49, next: [E01]}
+      - {id: E01, name: Cash control validation resolved, type: endEvent, lane: FIN_APP_ADMIN, page: 49}
+  - id: FPS-BUC-10
+    name: Inquiry and Reporting
+    page: 49
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Budget and spending information must be reviewed and reported, type: startEvent, lane: FIN_APP_ADMIN, page: 49, next: [S02]}
+      - {id: S02, name: "Choose the reporting feature by chart of account, award and project: Budget Monitor, General Accounting infolets, or Review Budgetary Control Balances", type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S03]}
+      - {id: S03, name: Design the drill path from total to segment values, type: userTask, lane: FIN_APP_ADMIN, page: 51, next: [S04]}
+      - {id: S04, name: "Run the predefined reports (Budget Import Analysis, Budgetary Control Results, Transactions Real Time, Budgetary Control Analysis) from Scheduled Processes or Reports and Analytics", type: userTask, lane: FIN_APP_ADMIN, page: 53, next: [S05]}
+      - {id: S05, name: "Use the Balances Real Time and Transactions Real Time subject areas, Financial Reporting with Smart View, and deep links to budget entries, transactions and balances", type: userTask, lane: FIN_APP_ADMIN, page: 61, next: [E01]}
+      - {id: E01, name: Budgetary control information reviewed, type: endEvent, lane: FIN_APP_ADMIN, page: 70}
+  - id: FPS-BUC-11
+    name: Budgetary Control Maintenance
+    page: 71
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Budgetary Control interface and funds check records must be cleaned up, type: startEvent, lane: FIN_APP_ADMIN, page: 71, next: [S02]}
+      - {id: S02, name: Run Clear Budgetary Control Budget Interface Records with its process parameters, type: userTask, lane: FIN_APP_ADMIN, page: 71, next: [S03]}
+      - {id: S03, name: "Run Clear Budgetary Control Funds Check or Failures Requests for a control budget, purging funds checked and failed funds reservation records", type: userTask, lane: FIN_APP_ADMIN, page: 72, next: [E01]}
+      - {id: E01, name: Budgetary Control records cleared, type: endEvent, lane: FIN_APP_ADMIN, page: 72}
+- id: FPS-ENA
+  name: Encumbrance Accounting
+  chapter: 3
+  page: 73
+  processes:
+  - id: FPS-ENA-01
+    name: Enable Encumbrance Accounting
+    page: 73
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Encumbrance journals must be created for ledgers, business units and transaction types", type: startEvent, lane: FIN_APP_ADMIN, page: 73, next: [S02]}
+      - {id: S02, name: "Enable encumbrance accounting for the ledger, the business units assigned to it and the transaction types", type: userTask, lane: FIN_APP_ADMIN, page: 73, next: [S03]}
+      - {id: S03, name: "Assign a predefined subledger accounting method that includes encumbrance accounting to the ledger, such as Accrual with encumbrance accounting", type: userTask, lane: FIN_APP_ADMIN, page: 73, notes: The method decides which requisition and purchase order journal entries are created., next: [E01]}
+      - {id: E01, name: Encumbrance accounting enabled, type: endEvent, lane: FIN_APP_ADMIN, page: 73}
+  - id: FPS-ENA-02
+    name: Budgetary Control and Encumbrance Accounting
+    page: 73
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A requisition or purchase order is accounted with encumbrance accounting, type: startEvent, lane: SYS_GL, page: 73, next: [S02]}
+      - {id: S02, name: "Subledger Accounting creates the encumbrance journal entries for requisitions and purchase orders, and the actual entries for receipts and invoices with the reversing encumbrance entries, when accounting is submitted", type: serviceTask, lane: SYS_GL, page: 73, next: [S03]}
+      - {id: S03, name: General Ledger stores the encumbrance and actual journal entries and updates account balances by the ledger accounting calendar for the account combinations and periods, type: serviceTask, lane: SYS_GL, page: 73, notes: "Budgetary Control balances (such as funds available) are separate and are not stored in General Ledger.", next: [E01]}
+      - {id: E01, name: Encumbrance and actual balances updated, type: endEvent, lane: SYS_GL, page: 73}
+  - id: FPS-ENA-03
+    name: Invoice Encumbrance Accounting
+    page: 74
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Actual balances must be reported at payment rather than at invoice, type: startEvent, lane: FIN_APP_ADMIN, page: 74, next: [S02]}
+      - {id: S02, name: "Copy the predefined subledger accounting method and journal entry rule set (unless a custom method already exists) and add the invoice encumbrance rules", type: userTask, lane: FIN_APP_ADMIN, page: 74, next: [S03]}
+      - {id: S03, name: "Create journal line rules for invoice encumbrance and its liquidation entries during payment accounting, and the equivalent rules for credit and debit memos", type: userTask, lane: FIN_APP_ADMIN, page: 74, next: [S04]}
+      - {id: S04, name: "On invoice validation record the invoice encumbrance and liquidate the purchase order obligation, with no expense entry for the invoice", type: serviceTask, lane: SYS_GL, page: 74, next: [S05]}
+      - {id: S05, name: On payment liquidate the invoice encumbrance and record the expense entry, type: serviceTask, lane: SYS_GL, page: 74, next: [E01]}
+      - {id: E01, name: Invoice encumbrance accounting in operation, type: endEvent, lane: SYS_GL, page: 74}
+- id: FPS-SBI
+  name: Source Budget Integration with Budgetary Control
+  chapter: 4
+  page: 83
+  processes:
+  - id: FPS-SBI-01
+    name: Project and Grants Management
+    page: 83
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Project spending must be monitored and controlled against project budgets, type: startEvent, lane: FIN_APP_ADMIN, page: 83, next: [S02]}
+      - {id: S02, name: Configure Project Control to manage the financial and budgeting aspects of a project, type: userTask, lane: FIN_APP_ADMIN, page: 83, next: [S03]}
+      - {id: S03, name: Create control budgets automatically in Budgetary Control from the settings of the financial plan type and the baseline budget version in Project Control, type: serviceTask, lane: SYS_GL, page: 83, next: [E01]}
+      - {id: E01, name: Project budgets monitored in Budgetary Control, type: endEvent, lane: SYS_GL, page: 83}
+  - id: FPS-SBI-02
+    name: Enterprise Performance Management
+    page: 83
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Budgets prepared in Enterprise Performance Management must reach Cloud Financials, type: startEvent, lane: FIN_APP_ADMIN, page: 83, next: [S02]}
+      - {id: S02, name: "Prepare the original budget in EPM with the Planning feature, and revise it with Planning or Budget Revisions", type: userTask, lane: FIN_APP_ADMIN, page: 83, next: [S03]}
+      - {id: S03, name: "Set up and run data integration with Data Exchange from the Planning application to Budgetary Control for validation, and optionally to General Ledger for reporting", type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: "Not needed for a budget already loaded to an EPM Financials module type control budget, which synchronizes with General Ledger.", next: [S04]}
+      - {id: S04, name: For budget revisions set up data integration from budget revision requests to Budgetary Control and initiate funds reserve from Manage Budget Revisions, type: userTask, lane: FIN_APP_ADMIN, page: 84, next: [S05]}
+      - {id: S05, name: "Load actual, encumbrance and consumption from Cloud Financials to EPM with Data Exchange to help prepare and revise the budget", type: serviceTask, lane: SYS_FIN, page: 83, next: [E01]}
+      - {id: E01, name: Budget data exchanged between EPM and Cloud Financials, type: endEvent, lane: SYS_FIN, page: 84}
+- id: FPS-BEP
+  name: Budget End Process
+  chapter: 5
+  page: 87
+  processes:
+  - id: FPS-BEP-01
+    name: Overview of Budget End Process
+    page: 87
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FPS-BEP-02
+    name: Control Budget Implementation
+    page: 87
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Control budgets must be ready for the end of the budget year, type: startEvent, lane: FIN_APP_ADMIN, page: 87, next: [S02]}
+      - {id: S02, name: Set up the control budgets so the budget end process can carry forward or cancel obligations at year end, type: userTask, lane: FIN_APP_ADMIN, page: 87, next: [S03]}
+      - {id: S03, name: "Plan the year-end sequence: clean up transactions, carry forward surplus funds and purchase orders, then report", type: userTask, lane: FIN_APP_ADMIN, page: 87, next: [E01]}
+      - {id: E01, name: Control budgets prepared for the budget end process, type: endEvent, lane: FIN_APP_ADMIN, page: 87}
+  - id: FPS-BEP-03
+    name: Accounts and Transactions That Should Not Be Carried Forward
+    page: 88
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open requisitions and purchase orders must be cleaned up before carry forward, type: startEvent, lane: FIN_APP_ADMIN, page: 88, next: [S02]}
+      - {id: S02, name: "Review each requisition and purchase order by status, deciding whether it should be carried forward", type: userTask, lane: FIN_APP_ADMIN, page: 88, notes: "For example a requisition is carried forward only until an associated purchase order exists; canceled transactions are not carried forward.", next: [S03]}
+      - {id: S03, name: "Invoice quantity that has been delivered but not billed, and cancel remaining quantity ordered but not delivered", type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S04]}
+      - {id: S04, name: Close purchase orders for receiving or finally close them when no more invoicing or receiving is expected, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S05]}
+      - {id: S05, name: "Approve, reject or cancel pending approval and pending acknowledgment orders according to the reservation point", type: userTask, lane: FIN_APP_ADMIN, page: 90, next: [E01]}
+      - {id: E01, name: Transactions cleaned up for year end, type: endEvent, lane: FIN_APP_ADMIN, page: 91}
+  - id: FPS-BEP-04
+    name: Surplus Funds to Carry Forward
+    page: 92
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Surplus funds must be carried forward to the next budget period, type: startEvent, lane: FIN_APP_ADMIN, page: 92, next: [S02]}
+      - {id: S02, name: "Run the Automated Surplus Funds Carry Forward process with parameters: From Control Budget, From Budget Period, Target Control Budget and Target Budget Period", type: userTask, lane: FIN_APP_ADMIN, page: 92, next: [S03]}
+      - {id: S03, name: Carry forward the surplus funds available from the source control budget into the target control budget and period, type: serviceTask, lane: SYS_GL, page: 93, next: [E01]}
+      - {id: E01, name: Surplus funds carried forward, type: endEvent, lane: SYS_GL, page: 93}
+  - id: FPS-BEP-05
+    name: Purchase Order Carry Forward
+    page: 93
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Purchase order obligations must continue into the new budget year, type: startEvent, lane: FIN_APP_ADMIN, page: 93, next: [S02]}
+      - {id: S02, name: Finally close the purchase order schedule in the old budget year and reopen it with a budget date in the new year, type: userTask, lane: FIN_APP_ADMIN, page: 93, next: [S03]}
+      - {id: S03, name: "Carry the remaining obligation amount into the new year's control budget", type: serviceTask, lane: SYS_GL, page: 93, next: [E01]}
+      - {id: E01, name: Purchase orders carried forward, type: endEvent, lane: SYS_GL, page: 93}
+  - id: FPS-BEP-06
+    name: Automated Purchase Order Carry Forward
+    page: 94
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Purchase orders must be carried forward in bulk at year end, type: startEvent, lane: FIN_APP_ADMIN, page: 94, next: [S02]}
+      - {id: S02, name: "Submit the Carry Forward Purchase Orders process with parameters such as the finally close through budget date, reopen budget date, charge account filters, whether to keep funds available unchanged and whether to include budget for purchase orders in the carried forward budget, classifying the carried forward budget", type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: Examples cover purchase orders with period-end accrual and with accrue at receipt., next: [S03]}
+      - {id: S03, name: Finally close each eligible schedule through the budget date and reopen it on the reopen budget date, type: serviceTask, lane: SYS_GL, page: 94, next: [S04]}
+      - {id: S04, name: Import the carried forward budget to the target control budget, type: serviceTask, lane: SYS_GL, page: 98, next: [S05]}
+      - {id: S05, name: "Review the Carry Forward Purchase Orders Control Budget Summary Report and act on budget not imported or failed schedules (validation errors, reopen failures, schedules that cannot be finally closed), then rerun the process", type: userTask, lane: FIN_APP_ADMIN, page: 98, next: [S06]}
+      - {id: S06, name: "Consume the carried forward budget by later transactions; projects and EPM control budgets are affected as described for each budget type", type: serviceTask, lane: SYS_GL, page: 102, next: [E01]}
+      - {id: E01, name: Purchase orders carried forward automatically, type: endEvent, lane: SYS_GL, page: 102}
+  - id: FPS-BEP-07
+    name: Encumbrance Accounting for the Budget End Process
+    page: 103
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Encumbrance accounting is used with the budget end process, type: startEvent, lane: SYS_GL, page: 103, next: [S02]}
+      - {id: S02, name: "Handle period-end accrual: encumbrance journals for purchase orders are reversed and recreated as the schedules are finally closed and reopened", type: serviceTask, lane: SYS_GL, page: 103, next: [S03]}
+      - {id: S03, name: Report other obligation balances for single accounting year control budgets and for cross accounting year control budgets, type: serviceTask, lane: SYS_GL, page: 103, next: [E01]}
+      - {id: E01, name: Encumbrance balances correct after the budget end process, type: endEvent, lane: SYS_GL, page: 104}
+  - id: FPS-BEP-08
+    name: Reporting and Inquiry for the Budget End Process
+    page: 104
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The extract has only the heading for reporting and inquiry (page 104 onward is mostly blank in the text)."
+    steps:
+      - {id: S01, name: The results of the budget end process must be reviewed, type: startEvent, lane: FIN_APP_ADMIN, page: 104, next: [S02]}
+      - {id: S02, name: "Use the budgetary control inquiry and reports, including the Carry Forward Purchase Orders Control Budget Summary Report, to review carried forward amounts and balances", type: userTask, lane: FIN_APP_ADMIN, page: 104, next: [E01]}
+      - {id: E01, name: Budget end process results reviewed, type: endEvent, lane: FIN_APP_ADMIN, page: 104}
+- id: FPS-CAS
+  name: Case Studies
+  chapter: 6
+  page: 107
+  processes:
+  - id: FPS-CAS-01
+    name: 'Budgetary Control Implementation: Vision City'
+    page: 107
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source is a case study of an imaginary city (Vision City); the flow follows its financial management cycle."
+    steps:
+      - {id: S01, name: "A city implements Budgetary Control for better planning, monitoring and reporting", type: startEvent, lane: FIN_APP_ADMIN, page: 107, next: [S02]}
+      - {id: S02, name: "Plan and budget: define strategic goals and objectives, prepare and review the budget for the next year", type: userTask, lane: FIN_APP_ADMIN, page: 109, next: [S03]}
+      - {id: S03, name: "Set up control budgets for the General Fund with annual control periods and monthly reporting periods, excluding revenue, asset and liability accounts and custodial funds such as the Waste Water Fund", type: userTask, lane: FIN_APP_ADMIN, page: 111, next: [S04]}
+      - {id: S04, name: "Enter and approve the budget, and handle budget adjustments as budget revisions", type: userTask, lane: FIN_APP_ADMIN, page: 110, next: [S05]}
+      - {id: S05, name: "Monitor expenditures: transactions are validated against the control budgets and failures are shown to transaction users", type: serviceTask, lane: SYS_GL, page: 111, next: [S06]}
+      - {id: S06, name: "Budget managers and department heads inquire with the Budgetary Control Exceptions report and the Funds Available Trend, View Funds Available and Account Activities layouts", type: userTask, lane: FIN_APP_ADMIN, page: 114, next: [S07]}
+      - {id: S07, name: Produce periodic and year-end public and management reports, type: userTask, lane: FIN_APP_ADMIN, page: 115, next: [E01]}
+      - {id: E01, name: Budget cycle completed for the year, type: endEvent, lane: FIN_APP_ADMIN, page: 115}
+  - id: FPS-CAS-02
+    name: 'Year-End Carry Forward with GL Account and Project Level Control: City of Sunshine'
+    page: 116
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A city must carry purchase orders forward at year end with control at GL account and project level, type: startEvent, lane: FIN_APP_ADMIN, page: 116, next: [S02]}
+      - {id: S02, name: "Prepare for the purchase order carry forward: budget manager, department end users, purchasing manager, accounts payable manager and general accounting manager each complete their cleanup tasks in the preparation stage", type: userTask, lane: FIN_APP_ADMIN, page: 117, next: [S03]}
+      - {id: S03, name: "Run the carry forward with the chosen options (keep funds available unchanged, include budget for purchase orders, classify the carried forward budget)", type: userTask, lane: FIN_APP_ADMIN, page: 119, next: [S04]}
+      - {id: S04, name: Review the carry forward results and confirm with each team that balances are right, type: userTask, lane: FIN_APP_ADMIN, page: 120, next: [E01]}
+      - {id: E01, name: Year-end carry forward completed, type: endEvent, lane: FIN_APP_ADMIN, page: 120}
+  - id: FPS-CAS-03
+    name: 'Year-End Carry Forward with Project Level Control: City of Marquee'
+    page: 121
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A city must carry purchase orders forward at year end with project level control, type: startEvent, lane: FIN_APP_ADMIN, page: 121, next: [S02]}
+      - {id: S02, name: "Preparation stage (from May 1 to July 24): the budget manager, department users, purchasing manager, payables manager and general accounting manager prepare, and unarchive the budgetary control data of the prior period", type: userTask, lane: FIN_APP_ADMIN, page: 122, next: [S03]}
+      - {id: S03, name: Receive confirmation from each team that its cleanup is complete, type: userTask, lane: FIN_APP_ADMIN, page: 124, next: [S04]}
+      - {id: S04, name: "Run the purchase order carry forward with the options for adjustment year, keep funds available and include budget", type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [S05]}
+      - {id: S05, name: Review budgetary control balances and notify users that they may resume transacting, type: userTask, lane: FIN_APP_ADMIN, page: 125, next: [E01]}
+      - {id: E01, name: Year-end carry forward with project level control completed, type: endEvent, lane: FIN_APP_ADMIN, page: 125}
+- id: FPS-APS
+  name: Additional Public Sector Accounting Considerations
+  chapter: 7
+  page: 127
+  processes:
+  - id: FPS-APS-01
+    name: Cash Basis Accounting
+    page: 127
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A government elects a cash or modified accrual budgetary basis, or a business needs cash basis reporting", type: startEvent, lane: FIN_APP_ADMIN, page: 127, next: [S02]}
+      - {id: S02, name: "Decide whether a cash basis ledger is needed, since cash basis is not generally accepted for main accounting but may be the budgetary basis for the Budgetary Comparison Report", type: userTask, lane: FIN_APP_ADMIN, page: 127, next: [S03]}
+      - {id: S03, name: "Use the delivered subledger accounting method Cash Basis for Secondary Ledger in a secondary ledger, or configure a cash basis method with subledger accounting rules in a primary ledger", type: userTask, lane: FIN_APP_ADMIN, page: 127, next: [S04]}
+      - {id: S04, name: "Post transactions to several ledgers at once on different bases of accounting; revenue is recognized when cash is received and expenses when cash is disbursed in the cash ledger", type: serviceTask, lane: SYS_GL, page: 127, next: [E01]}
+      - {id: E01, name: Cash basis ledger maintained alongside the accrual ledgers, type: endEvent, lane: SYS_GL, page: 127}
+  - id: FPS-APS-02
+    name: GASB 34 Asset Accounting
+    page: 127
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: GASB 34 is a US standard. The business follows PSAB, so this is a non-Canadian feature-level deferral.
+    steps:
+      - {id: S01, name: Fixed assets must be expensed for fund accounting and capitalized for GASB 34, type: startEvent, lane: FIN_APP_ADMIN, page: 127, next: [S02]}
+      - {id: S02, name: "Create two fixed assets books: a corporate book on the primary ledger (modified accrual) and a secondary tax book on the secondary ledger (full accrual)", type: userTask, lane: FIN_APP_ADMIN, page: 127, next: [S03]}
+      - {id: S03, name: "Expense asset purchases to capital outlay accounts in the primary ledger, subject to budgetary control", type: serviceTask, lane: SYS_GL, page: 127, next: [S04]}
+      - {id: S04, name: "In the secondary ledger place the purchases in an asset account, run Mass Additions to create the assets in Fixed Assets, and review and add them to the asset register", type: userTask, lane: FIN_APP_ADMIN, page: 127, next: [S05]}
+      - {id: S05, name: "Sync the secondary tax book with the corporate book by copying additions, adjustments and retirements, with journal entries posted in the secondary ledger only", type: serviceTask, lane: SYS_GL, page: 127, next: [E01]}
+      - {id: E01, name: GASB 34 asset accounting in place, type: endEvent, lane: SYS_GL, page: 127}

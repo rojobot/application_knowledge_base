@@ -1,0 +1,2183 @@
+# Process catalog -- Help Desk (HDK). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: HDK
+  name: Help Desk
+  product: Oracle Fusion Cloud Human Resources
+  title: Implementing Help Desk
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/implementing-help-desk.pdf
+  source_part_no: not-recorded
+  source_file: farhd_implementing-help-desk.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  using_help_desk:
+    title: Using Help Desk
+    guide: Using Help Desk
+    release: unversioned
+    part_no: not-recorded
+    file: faurd_using-help-desk.pdf
+    url: https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/using-help-desk.pdf
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: HDK-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: HDK-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: HDK-ATG
+  name: About This Guide
+  chapter: 1
+  page: 1
+  processes:
+  - id: HDK-ATG-01
+    name: Audience and Scope
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: HDK-ATG-02
+    name: Related Guides
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: HDK-ATG-03
+    name: Educational Resources
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Select educational resource path, type: startEvent, lane: HR_SPEC, page: 2, next: [{to: S02, label: Implementing Help Desk Course}, {to: S03, label: Implementation Foundation Course}, {to: S04, label: Oracle University Learning Subscriptions}]}
+      - {id: S02, name: Enroll in Implementing Help Desk Course, type: userTask, lane: HR_SPEC, page: 2, notes: "Covers enabling the offering, configuring request management, entitlements, queues, routing, agent assignment, email, knowledge articles, and productivity tools.", next: [E01]}
+      - {id: S03, name: Enroll in Implementation Foundation Course, type: userTask, lane: HR_SPEC, page: 2, notes: "Prerequisite for the Implementing Help Desk course; covers initial setup, setup users, security, profile options, lookups, Quick Setup pages, and migration tools.", next: [E02]}
+      - {id: S04, name: Sign up for Oracle Cloud Learning Subscriptions, type: userTask, lane: HR_SPEC, page: 3, notes: Access online courses at your own pace and work toward the Certified Implementation Professional credential., next: [E03]}
+      - {id: E01, name: "End: Implementing Help Desk enrollment", type: endEvent, lane: HR_SPEC, page: 2}
+      - {id: E02, name: "End: Implementation Foundation enrollment", type: endEvent, lane: HR_SPEC, page: 3}
+      - {id: E03, name: "End: Oracle University subscription", type: endEvent, lane: HR_SPEC, page: 3}
+  - id: HDK-ATG-04
+    name: What roles does the Help Desk product support?
+    page: 3
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-ATG-05
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: HDK-EHD
+  name: Enable Help Desk
+  chapter: 2
+  page: 5
+  processes:
+  - id: HDK-EHD-01
+    name: Steps to Enable Help Desk
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two distinct paths for enabling Elastic Search: one without Group By and one with it; both are modeled as branches from a decision point. The 'Grant job roles' step consolidates the multiple role assignments listed on pages 8-9 into one task."
+    steps:
+      - {id: S00, name: "Start: Steps to Enable Help Desk", type: startEvent, lane: APP_IMPL, page: 5, next: [S01]}
+      - {id: S01, name: Enable Help Desk offering and features, type: userTask, lane: APP_IMPL, page: 5, next: [S02]}
+      - {id: S02, name: "Set Global Locale for Knowledge (if applicable)", type: userTask, lane: APP_IMPL, page: 8, next: [S03]}
+      - {id: S03, name: Grant job roles to users for Help Desk access, type: userTask, lane: APP_IMPL, page: 9, notes: Assign Next Gen Human Resources Help Desk User/Agent/Manager/Administrator or Internal Help Desk equivalents as appropriate., next: [S04]}
+      - {id: S04, name: Enable Elastic Search via Configure Adaptive Search, type: userTask, lane: APP_IMPL, page: 7, next: [S05]}
+      - {id: S05, name: "Do you want to enable Group By?", type: exclusiveGateway, lane: APP_IMPL, page: 7, next: [{to: S06, label: "No"}, {to: S08, label: "Yes"}]}
+      - {id: S06, name: Run indexing and verify WAIT status, type: serviceTask, lane: SYS_HCM, page: 7, app_service: Elastic Search Indexing, next: [E01]}
+      - {id: S08, name: Configure Group By fields and save, type: userTask, lane: APP_IMPL, page: 7, next: [S09]}
+      - {id: S09, name: Perform Full Publish and run indexing, type: userTask, lane: APP_IMPL, page: 8, next: [S10]}
+      - {id: S10, name: Verify indexing is in WAIT status, type: serviceTask, lane: SYS_HCM, page: 8, app_service: Elastic Search Indexing, next: [E01]}
+      - {id: E01, name: Help Desk enabled, type: endEvent, lane: SYS_HCM, page: 8}
+- id: HDK-LPO
+  name: Lookups, Profile Options, and Scheduled Processes
+  chapter: 3
+  page: 11
+  processes:
+  - id: HDK-LPO-01
+    name: What are Lookups, Profile Options, and Scheduled Processes for Help Desk?
+    page: 11
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-LPO-02
+    name: Lookups
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Scheduled Processes' is excluded as it belongs to a different process starting on page 16."
+    steps:
+      - {id: S00, name: "Start: Lookups", type: startEvent, lane: HR_APP_ADMIN, page: 12, next: [S01]}
+      - {id: S01, name: Identify the lookup task, type: userTask, lane: HR_APP_ADMIN, page: 12, notes: "Lookups are accessed via Setup and Maintenance. Common lookups use Manage Common Lookups; application-specific ones use tasks like Define Help Desk Request Lookups or Manage Severity.", next: [S02]}
+      - {id: S02, name: Select the lookup code to modify, type: userTask, lane: HR_APP_ADMIN, page: 14, notes: "Navigate to Offering: Help Desk, Functional Area: Help Desk Request. Shared tasks (not marked Internal or HR) affect CRM/previous gen systems.", next: [S03]}
+      - {id: S03, name: Update lookup fields and save, type: userTask, lane: HR_APP_ADMIN, page: 14, notes: "Change fields to match needs; click Save and Close. Repeat for all required tasks.", next: [S04]}
+      - {id: S04, name: "Configure Channel Type Visibility (Optional)", type: userTask, lane: HR_APP_ADMIN, page: 15, notes: "Navigate to Offering: Service, Functional Area: Service Request. Set Property Value options on Manage Service Request Channel Type Visibility page.", next: [S05]}
+      - {id: S05, name: Configure prefix and radix for public unique ID, type: userTask, lane: HR_APP_ADMIN, page: 15, notes: "Navigate to Offering: Service, Functional Area: Productivity Tools. Set Prefix (e.g., HRHD-) and select radix type from drop-down.", next: [E01]}
+      - {id: E01, name: Lookups configured, type: endEvent, lane: HR_APP_ADMIN, page: 15}
+  - id: HDK-LPO-03
+    name: Scheduled Processes
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes two distinct activities: configuring a scheduled process via the UI and selecting which specific job process to configure from the provided table of help desk management jobs."
+    steps:
+      - {id: S01, name: Choose which job process to configure, type: startEvent, lane: HR_APP_ADMIN, page: 20, next: [{to: S02, label: Auto-Close Internal Help Desk Service Requests}, {to: S03, label: Auto-Close HR Help Desk Service Requests}, {to: S04, label: Delete Closed HR Help Desk Requests}, {to: S05, label: Delete Closed Internal Service Requests}, {to: S06, label: Purge Deleted Internal Help Desk Service Requests}, {to: S07, label: Purge Deleted HR Help Desk Service Requests}, {to: S08, label: Purge Inbound Messages}, {to: S09, label: Load and Update Cloud Metrics for Service}, {to: S10, label: Service Request Queue Assignment}, {to: S11, label: Service Configuration Setup}, {to: S12, label: Aggregate Service Requests}, {to: S13, label: Monitor Service Request Milestones}, {to: S14, label: Purge Service Event History}, {to: S15, label: Monitor Action Plan Actions}]}
+      - {id: S02, name: Configure Auto-Close Internal Help Desk Service Requests, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Uses profile options SVC_ISR_IN_RESOLVED_DAYS and SVC_ISR_IN_WAITING_DAYS to set the number of days for closing/resolving requests., next: [E02]}
+      - {id: S03, name: Configure Auto-Close HR Help Desk Service Requests, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Uses profile options SVC_HRHD_IN_RESOLVED_DAYS and SVC_HRHD_IN_WAITING_DAYS to set the number of days for closing/resolving requests., next: [E03]}
+      - {id: S04, name: Configure Delete Closed HR Help Desk Requests, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Uses profile option ORA_SVC_CLOSED_HRHD_RETENTION_DAYS to set the retention period., next: [E04]}
+      - {id: S05, name: Configure Delete Closed Internal Service Requests, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Uses profile option ORA_SVC_CLOSED_ISR_RETENTION_DAYS to set the retention period., next: [E05]}
+      - {id: S06, name: Configure Purge Deleted Internal Help Desk Service Requests, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Uses profile option SVC_ISR_IN_DELETED_DAYS to set the purge period., next: [E06]}
+      - {id: S07, name: Configure Purge Deleted HR Help Desk Service Requests, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Uses profile option SVC_HRHD_IN_DELETED_DAYS to set the purge period., next: [E07]}
+      - {id: S08, name: Configure Purge Inbound Messages, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: "Uses SVC_INBOUND_MSG_RETENTION_DAYS; if SVC_INBOUND_ENABLE_FAILED_MESSAGE_PURGE is set to Yes, also purges failed/unprocessed messages.", next: [E08]}
+      - {id: S09, name: Configure Load and Update Cloud Metrics for Service, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Performs incremental loading and updating of usage and business metrics., next: [E09]}
+      - {id: S10, name: Configure Service Request Queue Assignment, type: userTask, lane: HR_APP_ADMIN, page: 18, notes: "Requires setting Work Object Code (ORA_HRHD_Service_Request_Work_Object or ORA_ISR_Service_Request_Work_Object), Candidate Object Code, Assignment Mode (Matching only), View Criteria Name, Bind Variable, Metrics Logging Interval, and Diagnostic Mode.", next: [E10]}
+      - {id: S11, name: Configure Service Configuration Setup, type: userTask, lane: HR_APP_ADMIN, page: 18, notes: Must be run once during implementation before creating requests., next: [E11]}
+      - {id: S12, name: Configure Aggregate Service Requests, type: userTask, lane: HR_APP_ADMIN, page: 18, notes: "Recommended frequency: one hour. Increasing frequency impacts transaction system performance.", next: [E12]}
+      - {id: S13, name: Configure Monitor Service Request Milestones, type: userTask, lane: HR_APP_ADMIN, page: 18, notes: Ensures status is up-to-date and sends email notification for compliance issues or warning flags., next: [E13]}
+      - {id: S14, name: Configure Purge Service Event History, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: "Retains data for days specified in SVC_EVENT_HISTORY_DAYS_TO_KEEP; recommended frequency: daily.", next: [E14]}
+      - {id: S15, name: Configure Monitor Action Plan Actions, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: Evaluates the status of an action plan., next: [E15]}
+      - {id: E02, name: "End: Auto-Close Internal", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E03, name: "End: Auto-Close HR", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E04, name: "End: Delete Closed HR", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E05, name: "End: Delete Closed Internal", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E06, name: "End: Purge Deleted Internal", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E07, name: "End: Purge Deleted HR", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E08, name: "End: Purge Inbound Messages", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E09, name: "End: Load/Update Cloud Metrics", type: endEvent, lane: HR_APP_ADMIN, page: 17}
+      - {id: E10, name: "End: Queue Assignment", type: endEvent, lane: HR_APP_ADMIN, page: 18}
+      - {id: E11, name: "End: Service Configuration Setup", type: endEvent, lane: HR_APP_ADMIN, page: 18}
+      - {id: E12, name: "End: Aggregate Service Requests", type: endEvent, lane: HR_APP_ADMIN, page: 18}
+      - {id: E13, name: "End: Monitor Milestones", type: endEvent, lane: HR_APP_ADMIN, page: 18}
+      - {id: E14, name: "End: Purge Event History", type: endEvent, lane: HR_APP_ADMIN, page: 19}
+      - {id: E15, name: "End: Monitor Action Plan Actions", type: endEvent, lane: HR_APP_ADMIN, page: 19}
+  - id: HDK-LPO-04
+    name: Profile Options
+    page: 21
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several categories of profile options (user preferences, installation info, configuration choices, processing options, and Activity Stream). It also defines a three-level hierarchy with precedence: User > Product > Site. The procedure for enabling help desk options requires selecting the correct task based on whether internal or HR requests are being configured."
+    steps:
+      - {id: S00, name: "Start: Profile Options", type: startEvent, lane: HR_APP_ADMIN, page: 23, next: [S01]}
+      - {id: S01, name: Determine which profile option set to configure, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 23, next: [{to: S02, label: Internal Help Desk}, {to: S04, label: HR Help Desk}]}
+      - {id: S02, name: Configure internal help desk profile options, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Options include SVC_ISR_IN_RESOLVED_DAYS (set to 1+ for auto-close), SVC_ISR_IN_WAITING_DAYS (1+ for auto-resolve, 0 to disable), and several others including default severity/status codes and purge settings.", next: [S03]}
+      - {id: S03, name: Configure shared options for internal help desk, type: userTask, lane: HR_APP_ADMIN, page: 25, notes: "Includes SVC_ENABLE_AUDIT_IN_SR, SVC_ASSIGN_TO_QUEUE_ON_CREATE (ignored if Omnichannel is enabled), SVC_PUID_FORMAT, and others like SVC_ATTACHMENT_UI.", next: [E01]}
+      - {id: S04, name: Configure HR help desk profile options, type: userTask, lane: HR_APP_ADMIN, page: 24, notes: "Options include SVC_HRHD_IN_RESOLVED_DAYS (1+ for auto-close, 0 to disable), SVC_HRHD_IN_WAITING_DAYS, and several others including default severity/status codes and purge settings.", next: [S05]}
+      - {id: S05, name: Configure shared options for HR help desk, type: userTask, lane: HR_APP_ADMIN, page: 26, notes: Includes ORA_SVC_DELETE_CLOSED_SR_ENABLED and ORA_SVC_CLOSED_SR_RETENTION_DAYS., next: [E02]}
+      - {id: E01, name: Internal help desk profile options configured, type: endEvent, lane: HR_APP_ADMIN, page: 25}
+      - {id: E02, name: HR help desk profile options configured, type: endEvent, lane: HR_APP_ADMIN, page: 26}
+- id: HDK-USS
+  name: Users and Security
+  chapter: 4
+  page: 27
+  processes:
+  - id: HDK-USS-01
+    name: Overview of Users and Security for Help Desk
+    page: 27
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-02
+    name: Enter Your Company Information and Corporate Currency
+    page: 27
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that city and state should not be entered; only street address is required. The first and last name fields are prefilled with the signed-in user but can be edited."
+    steps:
+      - {id: S00, name: "Start: Enter Your Company Information and Corporate Currency", type: startEvent, lane: HR_SPEC, page: 27, next: [S01]}
+      - {id: S01, name: "Open the Company Profile task from Setup: Sales", type: userTask, lane: HR_SPEC, page: 27, next: [S02]}
+      - {id: S02, name: Enter company name and location details, type: userTask, lane: HR_SPEC, page: 27, notes: "Set Enterprise Name, country, and street address. Do not enter city or state.", next: [S03]}
+      - {id: S03, name: Submit company information, type: userTask, lane: HR_SPEC, page: 27, next: [S04]}
+      - {id: S04, name: Run background process to create enterprise structure and role-provisioning rules, type: serviceTask, lane: SYS_HCM, page: 27, app_service: Enterprise Structure Creation, next: [S05]}
+      - {id: S05, name: Optionally refresh to monitor progress, type: userTask, lane: HR_SPEC, page: 27, next: [S06]}
+      - {id: S06, name: Select corporate currency if different from US Dollar, type: userTask, lane: HR_SPEC, page: 28, next: [S07]}
+      - {id: S07, name: Record Legal Entity and Business Unit names for later import, type: userTask, lane: HR_SPEC, page: 28, notes: These are the system-generated names used when importing users., next: [S08]}
+      - {id: S08, name: Save and close, type: userTask, lane: HR_SPEC, page: 28, next: [E01]}
+      - {id: E01, name: Company information and currency configured, type: endEvent, lane: SYS_HCM, page: 28}
+  - id: HDK-USS-03
+    name: What are the roles for Help Desk?
+    page: 28
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-04
+    name: What high-level steps do I need to do for creating Help Desk users?
+    page: 29
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-05
+    name: Overview of Setting Up Users and Security
+    page: 30
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-06
+    name: Resource Team Information
+    page: 32
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Resource Team Information", type: startEvent, lane: HR_SPEC, page: 32, next: [S01]}
+      - {id: S01, name: Choose a team management action, type: exclusiveGateway, lane: HR_SPEC, page: 32, next: [{to: S02, label: Create Team}, {to: S04, label: Edit Existing Team}, {to: S10, label: Assign additional roles}]}
+      - {id: S02, name: Navigate to Manage Resource Teams, type: userTask, lane: HR_SPEC, page: 32, notes: "Navigator > Resource Directory > Tasks > Manage Resource Teams", next: [S03]}
+      - {id: S03, name: Enter team details and save, type: userTask, lane: HR_SPEC, page: 32, notes: "Click Create; enter name (optional description, usage, members, organization); click Save and Close", next: [E01]}
+      - {id: S04, name: Search for the resource team, type: userTask, lane: HR_SPEC, page: 32, notes: "Use name, number, usage or saved searches in Manage Resource Teams", next: [S05]}
+      - {id: S05, name: Select team and edit details, type: userTask, lane: HR_SPEC, page: 32, notes: "Click the name in Search Results; update name, description, usage, members or organization; click Save and Close", next: [E02]}
+      - {id: S10, name: Assign additional roles to a team member, type: userTask, lane: HR_SPEC, page: 34, notes: "Use Manage Resource Teams; select the resource and click Edit to add additional roles (a resource can have multiple roles)", next: [E03]}
+      - {id: E01, name: Team created successfully, type: endEvent, lane: HR_SPEC, page: 32}
+      - {id: E02, name: Existing team updated, type: endEvent, lane: HR_SPEC, page: 32}
+      - {id: E03, name: Additional roles assigned, type: endEvent, lane: HR_SPEC, page: 34}
+  - id: HDK-USS-07
+    name: What are the job and duty roles for Help Desk?
+    page: 34
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-08
+    name: Remove Data Security Policies from Users for Help Desk
+    page: 35
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Remove Data Security Policies from Users for Help Desk", type: startEvent, lane: HR_SPEC, page: 35, next: [S01]}
+      - {id: S01, name: Copy the predefined duty roles given to your users, type: userTask, lane: HR_SPEC, page: 35, next: [S02]}
+      - {id: S02, name: "Remove the data security policies that you don't want these users to have", type: userTask, lane: HR_SPEC, page: 35, next: [E01]}
+      - {id: E01, name: Data security policies removed from users, type: endEvent, lane: HR_SPEC, page: 35}
+  - id: HDK-USS-09
+    name: How do I set up a role with read-only access?
+    page: 35
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-10
+    name: Data Security Policies
+    page: 36
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains three distinct configuration paths: creating read-only roles via Security Console, activating predefined system access group rules (listed in the table on pages 37-38), and setting up custom access groups for messages or categories. The procedure to enable ORA_HELPDESK_CONTACT_DATASECURITY is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Data Security Policies", type: startEvent, lane: HR_APP_ADMIN, page: 36, next: [S01]}
+      - {id: S01, name: Create read-only duty and job roles, type: userTask, lane: HR_APP_ADMIN, page: 36, notes: "Copy HR Service Request Management (duty) and Next Gen Human Resource Help Desk Agent (job) with 'Copy Top Role'. Remove Edit privileges from the duty role. Delete the child role from the job role.", next: [S02]}
+      - {id: S02, name: Activate predefined system access group rules, type: userTask, lane: HR_APP_ADMIN, page: 37, notes: "System access groups are active by default but the predefined object-sharing rules (13 rules listed on pages 37-38) must be activated and enabled for each system group.", next: [S03]}
+      - {id: S03, name: Choose a custom policy path, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 38, next: [{to: S04, label: Messages}, {to: S05, label: Categories}]}
+      - {id: S04, name: Create custom access group for messages, type: userTask, lane: HR_APP_ADMIN, page: 39, notes: "If not using an existing group: create new access group, add members, and create an object-sharing rule for help desk request messages.", next: [E01]}
+      - {id: S05, name: Create custom access group for categories, type: userTask, lane: HR_APP_ADMIN, page: 39, notes: "If not using an existing group: create new access group, add members, and create an object-sharing rule for service categories.", next: [E01]}
+      - {id: E01, name: Data security policies configured, type: endEvent, lane: HR_APP_ADMIN, page: 39}
+  - id: HDK-USS-11
+    name: How do I restrict contact search results?
+    page: 39
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-12
+    name: How do I control user types displayed in the contact picker?
+    page: 40
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-USS-13
+    name: How do I synchronize worker data loaded through HDL in Help Desk?
+    page: 41
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-MCP
+  name: Manage Categories and Product Usage Groups
+  chapter: 5
+  page: 43
+  processes:
+  - id: HDK-MCP-01
+    name: How do I manage help desk request categories and product usage groups?
+    page: 43
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-MAO
+  name: Manage Assignment Objects and Assignment Rules
+  chapter: 6
+  page: 45
+  processes:
+  - id: HDK-MAO-01
+    name: What are work assignments?
+    page: 45
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-MAO-02
+    name: Assignment Mappings
+    page: 46
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that for a rule-based implementation, both Assignment Objects and Assignment Rules tasks must be in the project; default task/business object sequences should be retained."
+    steps:
+      - {id: S00, name: "Start: Assignment Mappings", type: startEvent, lane: APP_IMPL, page: 46, next: [S01]}
+      - {id: S01, name: Define an implementation project, type: userTask, lane: APP_IMPL, page: 46, next: [S02]}
+      - {id: S02, name: Create a configuration package, type: userTask, lane: APP_IMPL, page: 46, notes: "The export/import definition is generated by selecting the implementation project and creating this package; task order in the project determines the import/export sequence.", next: [S03]}
+      - {id: S03, name: Publish assignment objects and rules, type: userTask, lane: APP_IMPL, page: 46, notes: Must be done before exporting so the export captures a valid snapshot of the data., next: [S04]}
+      - {id: S04, name: Export the configuration package, type: userTask, lane: APP_IMPL, page: 46, next: [S05]}
+      - {id: S05, name: Download the compressed archive and move to target instance, type: userTask, lane: APP_IMPL, page: 46, next: [S06]}
+      - {id: S06, name: Upload and import the package in target instance, type: userTask, lane: APP_IMPL, page: 46, next: [S07]}
+      - {id: S07, name: Review and publish setup data in target instance, type: userTask, lane: APP_IMPL, page: 46, next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: APP_IMPL, page: 46}
+  - id: HDK-MAO-03
+    name: Assignment Rules
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The procedure is split into two main setup tasks: managing assignment objects (optional extra attributes) and defining the actual rules. The rule creation section includes a choice between using scoring or mutually exclusive conditions, which are modeled as an exclusive gateway."
+    steps:
+      - {id: S00, name: "Start: Assignment Rules", type: startEvent, lane: HR_SPEC, page: 48, next: [S01]}
+      - {id: S01, name: Navigate to Manage Service Assignment Objects, type: userTask, lane: HR_SPEC, page: 48, next: [S02]}
+      - {id: S02, name: Add queue attributes to the object, type: userTask, lane: HR_SPEC, page: 48, notes: "Select HR Help Desk Request Queue or Internal Service Queue; add via Attributes subtab using View Object Attribute.", next: [S03]}
+      - {id: S03, name: Add help desk request attributes to the object, type: userTask, lane: HR_SPEC, page: 48, notes: "Select HR Help Desk Request or Internal Service Request; add via Attributes subtab using View Object Attribute.", next: [S04]}
+      - {id: S04, name: Navigate to Manage Service Assignment Rules, type: userTask, lane: HR_SPEC, page: 49, next: [S05]}
+      - {id: S05, name: Select the rule category, type: userTask, lane: HR_SPEC, page: 49, notes: Choose HR Help Desk Request Queuing Rules or Internal Service Request Queuing Rules., next: [S06]}
+      - {id: S06, name: Create a new rule set, type: userTask, lane: HR_SPEC, page: 49, next: [S07]}
+      - {id: S07, name: "Which rule set approach to use?", type: exclusiveGateway, lane: HR_SPEC, page: 49, next: [{to: S08, label: Use Score}, {to: S12, label: Mutually Exclusive}]}
+      - {id: S08, name: Configure scoring rules and associate with queues, type: userTask, lane: HR_SPEC, page: 49, notes: "Set score increase for each rule; all rules run and highest total wins.", next: [S10]}
+      - {id: S12, name: Define mutually exclusive criteria per rule, type: userTask, lane: HR_SPEC, page: 49, notes: "Required when Use Score is not selected; ensures predictable assignment.", next: [S10]}
+      - {id: S10, name: Create rules with names and conditions, type: userTask, lane: HR_SPEC, page: 49, notes: "Set Rule Applies If to Any conditions met; select appropriate employee attributes (e.g. HR Help Desk Request or Internal Service Request).", next: [S11]}
+      - {id: S11, name: Assign queue and save/publish, type: userTask, lane: HR_SPEC, page: 50, notes: "Select target queue in Action Assign Queue; republish whenever rules or queues change.", next: [E01]}
+      - {id: E01, name: Assignment rule defined, type: endEvent, lane: HR_SPEC, page: 50}
+  - id: HDK-MAO-04
+    name: Work Assignments
+    page: 50
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Omnichannel' starting on page 56 is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Work Assignments", type: startEvent, lane: HR_SPEC, page: 50, next: [S01]}
+      - {id: S01, name: Add optional conditions and assign queue, type: userTask, lane: HR_SPEC, page: 50, notes: "Includes steps 8-9 (adding conditions), step 9 (selecting a queue in Action Assign Queue work area), and step 10 (Save and Publish).", next: [S02]}
+      - {id: S02, name: Enable defining of rules based on help desk request tags, type: userTask, lane: HR_SPEC, page: 50, notes: "Covers the multi-step procedure to create a child assignment object named 'Help Desk Request Tags' with View Object Instance SrTagRules and adding the Tag attribute.", next: [S03]}
+      - {id: S03, name: Set agent capacity at a global level, type: userTask, lane: HR_SPEC, page: 51, notes: "Configuration on the Manage Capacities page; defines maximum open work items per agent type.", next: [S04]}
+      - {id: S04, name: Set severity values for priority, type: userTask, lane: HR_SPEC, page: 52, notes: "Administrator sets Severity Ranking (lower = higher priority) and optional fields like Lookup Code, Meaning, Description, and Tag.", next: [S05]}
+      - {id: S05, name: Create queues with automatic distribution, type: userTask, lane: HR_SPEC, page: 53, notes: "Includes the multi-step process for naming, activating, setting Distribution to Automatic (Push), and adding agents.", next: [S06]}
+      - {id: S06, name: Enable the Assign Help Desk Request To Queue On Create profile option, type: userTask, lane: HR_SPEC, page: 54, notes: "Set SVC_ASSIGN_TO_QUEUE_ON_CREATE to Yes in Manage Administrator Profile Value; ignored if Omnichannel is enabled.", next: [E01]}
+      - {id: E01, name: Work assignment configuration complete, type: endEvent, lane: HR_SPEC, page: 54}
+  - id: HDK-MAO-05
+    name: Omnichannel
+    page: 56
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains four independent configuration tasks with no stated order: Tag setup (p.56), Routing Rule creation (p.56-57), Channel Capacity setup (p.57-58), and Presence/Availability privilege and profile option setup (p.58-59). Each is modeled as a branch from the 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Setup assignment tags, type: startEvent, lane: HR_SPEC, page: 56, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: HR_SPEC, page: 56, next: [{to: S03, label: Tag setup}, {to: S04, label: Routing rules}, {to: S05, label: Channel capacity}, {to: S06, label: Presence and availability}]}
+      - {id: S03, name: Configure tags for severity, type: userTask, lane: HR_SPEC, page: 56, notes: "Set a tag (e.g., COLOR=#ff0000,#FFFFFF) to differentiate request severity; add more lookup codes as required.", next: [E01]}
+      - {id: S04, name: Create a routing rule set, type: userTask, lane: HR_SPEC, page: 56, notes: "Navigate to Manage Service Assignment Rules; select Generic Queuing Rules category. Create a named rule set with name/description and optional dates.", next: [S07]}
+      - {id: S05, name: Define routing conditions, type: userTask, lane: HR_SPEC, page: 56, notes: "Add a rule with Object=Any and the relevant attribute. For ODA routes use Escalation Level = 0; for live agent queues use > 0.", next: [S08]}
+      - {id: S06, name: Grant presence privilege, type: userTask, lane: HR_SPEC, page: 58, notes: Assign Manage Omnichannel Presence and Availability to the required job roles in Security Console., next: [S11]}
+      - {id: S07, name: Publish routing rules, type: userTask, lane: HR_SPEC, page: 57, notes: "Save and Publish the rule set; click Refresh to confirm publication.", next: [E02]}
+      - {id: S08, name: Configure scoring or exclusivity, type: userTask, lane: HR_SPEC, page: 57, notes: "If Use Score is deselected, all rules in the set must have mutually exclusive criteria.", next: [S09]}
+      - {id: S09, name: Set channel capacity, type: userTask, lane: HR_SPEC, page: 57, notes: Navigate to Manage Capacities. Optionally enable override for individuals., next: [S10]}
+      - {id: S10, name: Define qualifying statuses, type: userTask, lane: HR_SPEC, page: 58, notes: "In Work Assignments region set capacity; in Qualifying Status Values move relevant statuses from No Effect to Adds to Workload.", next: [E03]}
+      - {id: S11, name: Create SVC_HD_SHOW_AVAILABILITY profile option, type: userTask, lane: HR_SPEC, page: 58, notes: "Navigate to Manage Profile Options; create with code SVC_HD_SHOW_AVAILABILITY and set Enabled/Updatable at Site level.", next: [S12]}
+      - {id: S12, name: Set profile option value to Y, type: userTask, lane: HR_SPEC, page: 59, notes: "Navigate to Manage Administrator Profile Values; set the Site value for SVC_HD_SHOW_AVAILABILITY to Y.", next: [E04]}
+      - {id: E01, name: Tag setup complete, type: endEvent, lane: HR_SPEC, page: 56}
+      - {id: E02, name: Routing rules published, type: endEvent, lane: HR_SPEC, page: 57}
+      - {id: E03, name: Channel capacity configured, type: endEvent, lane: HR_SPEC, page: 58}
+      - {id: E04, name: Presence and availability enabled, type: endEvent, lane: HR_SPEC, page: 59}
+  - id: HDK-MAO-06
+    name: Prevent Work Starvation
+    page: 59
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct configuration paths: one to enable availability in the UI and another to configure the four starvation prevention profile options. The first path is modeled as a sequence of three steps (enable/updatable, save/close, done). The second path uses an exclusive gateway for each of the five profile options listed; SVC_ENABLE_STARVATION_PREVENTION has its own branch with specific instructions to set Site Profile Level to Yes, while the other four share a branch where defaults may be retained or modified. The 'Set the Profile Option Value on the Newly Created Profile Option' section is omitted as it describes an unrelated task."
+    steps:
+      - {id: S00, name: "Start: Prevent Work Starvation", type: startEvent, lane: HR_SPEC, page: 59, next: [S01]}
+      - {id: S01, name: Enable and mark updatable at Site level, type: userTask, lane: HR_SPEC, page: 59, next: [S02]}
+      - {id: S02, name: Save and close, type: userTask, lane: HR_SPEC, page: 59, next: [S03]}
+      - {id: S03, name: Click Done, type: userTask, lane: HR_SPEC, page: 59, next: [S04]}
+      - {id: S04, name: "Which profile option to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 61, next: [{to: S05, label: SVC_ENABLE_STARVATION_PREVENTION}, {to: S06, label: SVC_STARVATION_PREVENTION_NRT_INTERVAL}, {to: S07, label: SVC_STARVATION_PREVENTION_NRT_STEP}, {to: S08, label: SVC_STARVATION_PREVENTION_RT_INTERVAL}, {to: S09, label: SVC_STARVATION_PREVENTION_RT_STEP}]}
+      - {id: S05, name: Set Site Profile Level to Yes for SVC_ENABLE_STARVATION_PREVENTION, type: userTask, lane: HR_SPEC, page: 61, next: [E01]}
+      - {id: S06, name: Set Site Profile Level for SVC_STARVATION_PREVENTION_NRT_INTERVAL, type: userTask, lane: HR_SPEC, page: 61, notes: "Retain default or modify per company requirement; must be greater than average handle time for non-real-time work.", next: [E02]}
+      - {id: S07, name: Set Site Profile Level for SVC_STARVATION_PREVENTION_NRT_STEP, type: userTask, lane: HR_SPEC, page: 61, notes: Retain default or modify per company requirement., next: [E03]}
+      - {id: S08, name: Set Site Profile Level for SVC_STARVATION_PREVENTION_RT_INTERVAL, type: userTask, lane: HR_SPEC, page: 61, notes: "Retain default or modify per company requirement; must be greater than average handle time for real-time work.", next: [E04]}
+      - {id: S09, name: Set Site Profile Level for SVC_STARVATION_PREVENTION_RT_STEP, type: userTask, lane: HR_SPEC, page: 61, notes: Retain default or modify per company requirement., next: [E05]}
+      - {id: E01, name: "End: SVC_ENABLE_STARVATION_PREVENTION configured", type: endEvent, lane: HR_SPEC, page: 61}
+      - {id: E02, name: "End: SVC_STARVATION_PREVENTION_NRT_INTERVAL configured", type: endEvent, lane: HR_SPEC, page: 61}
+      - {id: E03, name: "End: SVC_STARVATION_PREVENTION_NRT_STEP configured", type: endEvent, lane: HR_SPEC, page: 61}
+      - {id: E04, name: "End: SVC_STARVATION_PREVENTION_RT_INTERVAL configured", type: endEvent, lane: HR_SPEC, page: 61}
+      - {id: E05, name: "End: SVC_STARVATION_PREVENTION_RT_STEP configured", type: endEvent, lane: HR_SPEC, page: 61}
+  - id: HDK-MAO-07
+    name: FAQs About Help Desk Requests and Queues
+    page: 61
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-EMC
+  name: Email Channels
+  chapter: 7
+  page: 65
+  processes:
+  - id: HDK-EMC-01
+    name: How do I configure email for Help Desk?
+    page: 65
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-02
+    name: How are inbound messages processed?
+    page: 66
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-03
+    name: Enable Configuration of Email Communications
+    page: 68
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Enable Configuration of Email Communications", type: startEvent, lane: HR_APP_ADMIN, page: 68, next: [S01]}
+      - {id: S01, name: Sign in as administrator or setup user, type: userTask, lane: HR_APP_ADMIN, page: 68, next: [S02]}
+      - {id: S02, name: "Navigate to Setup and Maintenance > Help Desk", type: userTask, lane: HR_APP_ADMIN, page: 68, next: [S03]}
+      - {id: S03, name: Click Change Feature Opt In, type: userTask, lane: HR_APP_ADMIN, page: 68, next: [S04]}
+      - {id: S04, name: Enable E-mail Communications feature, type: userTask, lane: HR_APP_ADMIN, page: 68, notes: "Select the Enable checkbox for the E-mail Communications feature on the Opt In: Help Desk page", next: [S05]}
+      - {id: S05, name: Click Done, type: userTask, lane: HR_APP_ADMIN, page: 68, next: [E01]}
+      - {id: E01, name: Email communications enabled, type: endEvent, lane: HR_APP_ADMIN, page: 68}
+  - id: HDK-EMC-04
+    name: How do I configure an email channel?
+    page: 69
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-05
+    name: Inbound Message Filters
+    page: 71
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes three independent tasks: reordering existing filters, creating a new filter (with six possible types), and updating an existing filter. These are modeled as branches from the 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Inbound Message Filters setup, type: startEvent, lane: HR_SPEC, page: 71, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: HR_SPEC, page: 71, next: [{to: S03, label: Reorder existing filters}, {to: S04, label: Create a new filter}, {to: S15, label: Update an existing filter}]}
+      - {id: S03, name: Reorder filters by dragging rows, type: userTask, lane: HR_SPEC, page: 71, notes: "Filters are checked in descending order of priority; the topmost filter has the highest priority.", next: [E01]}
+      - {id: S04, name: Select a filter type, type: exclusiveGateway, lane: HR_SPEC, page: 72, next: [{to: S06, label: File attachment}, {to: S07, label: Header}, {to: S08, label: Mime attachment}, {to: S09, label: Reply to}, {to: S10, label: Sender}, {to: S11, label: Subject}]}
+      - {id: S06, name: Configure File attachment filter, type: userTask, lane: HR_SPEC, page: 72, notes: Prevents attachments from being added to a help desk request message., next: [S13]}
+      - {id: S07, name: Configure Header filter, type: userTask, lane: HR_SPEC, page: 72, notes: Field Name is required only for Header filters., next: [S13]}
+      - {id: S08, name: Configure Mime attachment filter, type: userTask, lane: HR_SPEC, page: 72, notes: " Prevents attachments from being added to a help desk request message.", next: [S13]}
+      - {id: S09, name: Configure Reply to filter, type: userTask, lane: HR_SPEC, page: 72, next: [S13]}
+      - {id: S10, name: Configure Sender filter, type: userTask, lane: HR_SPEC, page: 72, next: [S13]}
+      - {id: S11, name: Configure Subject filter, type: userTask, lane: HR_SPEC, page: 72, next: [S13]}
+      - {id: S13, name: Complete new filter creation, type: userTask, lane: HR_SPEC, page: 72, notes: "Set alphanumeric Filter Pattern and Action on Pattern Match (Accept/Reject). All filters enabled by default.", next: [E01]}
+      - {id: S15, name: Update existing filter properties, type: userTask, lane: HR_SPEC, page: 72, notes: "Cannot update the filter type; set Disabled to Yes if disabling.", next: [E01]}
+      - {id: E01, name: Inbound Message Filters configured, type: endEvent, lane: HR_SPEC, page: 73}
+  - id: HDK-EMC-06
+    name: How do I configure profile options for inbound and outbound email?
+    page: 73
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-07
+    name: How do I enable the ability to add all contacts and team members or add additional email recipients?
+    page: 79
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-08
+    name: How do I set the From Name in outbound emails?
+    page: 80
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-09
+    name: How do I define email templates?
+    page: 80
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-10
+    name: How do I change acknowledgment messages for inbound email?
+    page: 81
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-11
+    name: Enable Deep Links to KM Articles in Help Desk Outbound Emails
+    page: 82
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two distinct configuration paths: one via profile options and another through the Manage Service Request Dynamic Links task with different URL suffixes per link type."
+    steps:
+      - {id: S01, name: Enable deep links in outbound email, type: startEvent, lane: APP_IMPL, page: 82, next: [S02]}
+      - {id: S02, name: "Which configuration path to use?", type: exclusiveGateway, lane: APP_IMPL, page: 83, next: [{to: S03, label: Profile Option}, {to: S04, label: Manage Service Request Dynamic Links}]}
+      - {id: S03, name: Enable SVC_ENABLE_DEEPLINKS_IN_OUTBOUND_EMAIL profile option, type: userTask, lane: APP_IMPL, page: 82, notes: "See 'Configure Profile Options for Inbound and Outbound Email' in the guide.", next: [E01]}
+      - {id: S04, name: Select which link type to configure, type: exclusiveGateway, lane: APP_IMPL, page: 83, next: [{to: S05, label: ARTICLE_LINK}, {to: S06, label: KNOWLEDGE_ARTICLE}]}
+      - {id: S05, name: Configure ARTICLE_LINK for the BU, type: userTask, lane: APP_IMPL, page: 83, notes: "Use suffix: ?kmContentId={0}&page=shell&shell=knowledge-article. This applies when agents use 'Insert as link' or the 'Insert Knowledge' button.", next: [E01]}
+      - {id: S06, name: Configure KNOWLEDGE_ARTICLE for the BU, type: userTask, lane: APP_IMPL, page: 84, notes: "Use suffix: ?kmExternalId={0}&page=shell&shell=knowledge-article. This applies when agents reference a KM article by typed text (e.g., FAQ1234).", next: [E01]}
+      - {id: E01, name: Deep links enabled for outbound emails, type: endEvent, lane: APP_IMPL, page: 84}
+  - id: HDK-EMC-12
+    name: How do I hide previous responses in an email?
+    page: 84
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EMC-13
+    name: Access Point Setup for Inbound Emails
+    page: 84
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide includes several troubleshooting and interpretation tables (pages 87–90) which are not modeled as process steps; the flow follows the primary procedure for registering/unregistering access points. The section on 'How do I hide previous responses' is a separate configuration task and is excluded from this process."
+    steps:
+      - {id: S00, name: "Start: Access Point Setup for Inbound Emails", type: startEvent, lane: HR_SPEC, page: 85, next: [S01]}
+      - {id: S01, name: "Navigate to Manage Email Configuration, Registration, and Validation", type: userTask, lane: HR_SPEC, page: 85, next: [S02]}
+      - {id: S02, name: Validate the Email Configuration region, type: userTask, lane: HR_SPEC, page: 85, notes: "This validates Channel Setup (non-predefined channels and BU assignment), Profile Option (SVC_INBOUND_EMAIL_ADDRESSES), and Access Point Setup.", next: [S03]}
+      - {id: S03, name: Validate the Email Flow region, type: userTask, lane: HR_SPEC, page: 85, notes: "Enter a test mail ID in the Recipient field; validates both outbound and inbound email flow.", next: [S04]}
+      - {id: S04, name: Reset the recipient field, type: userTask, lane: HR_SPEC, page: 86, next: [S05]}
+      - {id: S05, name: Verify email addresses in the Access Point Setup region, type: userTask, lane: HR_SPEC, page: 87, notes: "Check that all addresses listed under 'Access Point Value' are correct.", next: [S06]}
+      - {id: S06, name: Update incorrect email addresses in SVC_INBOUND_EMAIL_ADDRESSES, type: userTask, lane: HR_SPEC, page: 87, next: [S07]}
+      - {id: S07, name: Refresh the Inbound Email Validation and Configuration page, type: userTask, lane: HR_SPEC, page: 87, next: [S08]}
+      - {id: S08, name: Register new access points, type: userTask, lane: HR_SPEC, page: 87, notes: Click Register for addresses that are not yet registered with UMS., next: [S09]}
+      - {id: S09, name: Unregister old or incorrect access points, type: userTask, lane: HR_SPEC, page: 87, notes: "Click Unregister for addresses that are wrong. If the button is grayed out, set ORA_SVC_UNREGISTER_INBOUND_ACCESS_POINT to Yes first.", next: [E01]}
+      - {id: E01, name: Access points registered and unregistered, type: endEvent, lane: HR_SPEC, page: 87}
+  - id: HDK-EMC-14
+    name: Process Inbound Emails Job
+    page: 91
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct activities: viewing existing results and configuring a new scheduled process; both are modeled as separate branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: EMPLOYEE, page: 91, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: EMPLOYEE, page: 91, next: [{to: S03, label: View results}, {to: S04, label: Configure new job}]}
+      - {id: S03, name: Click Search, type: userTask, lane: EMPLOYEE, page: 91, next: [S05]}
+      - {id: S04, name: Navigate to Scheduled Processes and select Schedule New Process, type: userTask, lane: EMPLOYEE, page: 92, next: [S06]}
+      - {id: S05, name: View details and take action, type: userTask, lane: EMPLOYEE, page: 91, notes: "Results are sorted by descending time; each record shows Message ID, Recipient, Date, and Status.", next: [E01]}
+      - {id: S06, name: Set Job type to Retrieve Inbound Email Messages, type: userTask, lane: EMPLOYEE, page: 92, next: [S07]}
+      - {id: S07, name: Configure advanced run options with frequency and start date, type: userTask, lane: EMPLOYEE, page: 92, notes: "Must select a frequency; manual runs without frequency may not retrieve all emails.", next: [S08]}
+      - {id: S08, name: Submit job, type: userTask, lane: EMPLOYEE, page: 92, next: [E02]}
+      - {id: E01, name: "End: View results complete", type: endEvent, lane: EMPLOYEE, page: 91}
+      - {id: E02, name: "End: Job scheduled", type: endEvent, lane: EMPLOYEE, page: 92}
+  - id: HDK-EMC-15
+    name: Display Email Thread in Preview and Outbound Email
+    page: 92
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into three independent configuration tasks: setting up inbound email processing, configuring profile options for thread display, and updating the help desk request template."
+    steps:
+      - {id: S00, name: "Start: Display Email Thread in Preview and Outbound Email", type: startEvent, lane: HR_SPEC, page: 92, next: [S01]}
+      - {id: S01, name: Schedule a job to process inbound emails, type: userTask, lane: HR_SPEC, page: 92, notes: "Navigate to Scheduled Processes > Schedule New Process. Select Job as Type and Retrieve Inbound Email Messages from the Name list. Set Run option to Using a schedule with Frequency and Start Date.", next: [S02]}
+      - {id: S02, name: "What configuration task?", type: exclusiveGateway, lane: HR_SPEC, page: 93, next: [{to: S03, label: Configure profile options for thread display}, {to: S04, label: Update email template with tag}]}
+      - {id: S03, name: Set profile values in Manage Administrator Profile Values, type: userTask, lane: HR_SPEC, page: 94, notes: "Search for %PAST_CONVERSATION% and set Site Profile Level values for SVC_EMAIL_ENABLE_PAST_CONVERSATIONS (Yes), SVC_EMAIL_NO_OF_PAST_CONVERSATIONS (1-10), SVC_EMAIL_PAST_CONVERSATION_START_MARKER, SVC_EMAIL_PAST_CONVERSATION_END_MARKER, ORA_SVC_EMAIL_DEFAULT_LANGUAGE, SVC_EMAIL_PAST_CONVERSATION_MSGTYPES, ORA_SVC_EMAIL_PAST_CONVERSATION_SHOW_MSG_TYPES, ORA_SVC_EMAIL_PAST_CONVERSATIONS_IN_OUTBOUND_MSGS, and ORA_SVC_EMAIL_PAST_CONVERSATION_CHAN_TYPES.", next: [E01]}
+      - {id: S04, name: "Insert #PastConversation# tag in Help Desk Request template", type: userTask, lane: HR_SPEC, page: 96, notes: "In Application Composer > Email Templates, select Help Desk Request (Active = Yes). Edit the template and insert the #PastConversation# tag in the Email Body region.", next: [E02]}
+      - {id: E01, name: Profile options configured for thread display, type: endEvent, lane: HR_SPEC, page: 94}
+      - {id: E02, name: Email template updated with conversation tag, type: endEvent, lane: HR_SPEC, page: 96}
+  - id: HDK-EMC-16
+    name: FAQs About Help Desk Emails
+    page: 98
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-SEE
+  name: Service Entitlements
+  chapter: 8
+  page: 101
+  processes:
+  - id: HDK-SEE-01
+    name: Overview of Service Entitlements
+    page: 101
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-SEE-02
+    name: Milestones and Coverages
+    page: 102
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists seven setup steps; this flow follows that sequence and includes optional tasks as userTask branches where a choice is presented (e.g., whether to configure extra fields or advanced workflow actions). The section on 'Set Up Additional Condition Columns' is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Milestones and Coverages", type: startEvent, lane: HR_SPEC, page: 102, next: [S01]}
+      - {id: S01, name: Manage milestone configuration, type: userTask, lane: HR_SPEC, page: 102, next: [S02]}
+      - {id: S02, name: Create a coverage schedule, type: userTask, lane: HR_SPEC, page: 103, next: [S03]}
+      - {id: S03, name: Create a standard coverage, type: userTask, lane: HR_SPEC, page: 106, next: [S04]}
+      - {id: S04, name: Apply the standard coverage as global and customer defaults, type: userTask, lane: HR_SPEC, page: 109, next: [S05]}
+      - {id: S05, name: Configure the scheduled process to monitor help desk milestones, type: userTask, lane: HR_SPEC, page: 110, next: [S06]}
+      - {id: S06, name: Add current milestone fields to the help desk request layout, type: userTask, lane: HR_SPEC, page: 102, notes: "Optional step; adds relevant fields directly to the help desk request.", next: [S07]}
+      - {id: S07, name: Configure email notifications or other event actions from an object workflow, type: userTask, lane: HR_SPEC, page: 110, notes: "Optional step; involves creating a template and defining the workflow with conditions like WarnedFlag==Y.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: HR_SPEC, page: 111}
+  - id: HDK-SEE-03
+    name: Set Up Additional Condition Columns for Standard Coverage Entitlement Rules
+    page: 111
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two main procedures: modifying the service mapping to add the custom attribute, and then creating/modifying a matrix class that uses that new attribute as a condition column. The guide also includes an extensive table on 'Allow Null' and 'Null is Wildcard' settings for the Severity example; those are summarized in step S07."
+    steps:
+      - {id: S00, name: "Start: Set Up Additional Condition Columns for Standard Coverage Entitlement Rules", type: startEvent, lane: HR_SPEC, page: 111, next: [S01]}
+      - {id: S01, name: Navigate to Manage Service Mappings, type: userTask, lane: HR_SPEC, page: 111, next: [S02]}
+      - {id: S02, name: Select Subscription Entitlements, type: userTask, lane: HR_SPEC, page: 111, next: [S03]}
+      - {id: S03, name: Add custom attribute to Entities tab, type: userTask, lane: HR_SPEC, page: 111, notes: "Select ServiceRequest; add row with suffix _Custom and ensure Write is disabled", next: [S04]}
+      - {id: S04, name: Map attribute in Sources tab, type: userTask, lane: HR_SPEC, page: 112, next: [S05]}
+      - {id: S05, name: "Map attribute in Entitlement: Details > Attribute Mappings", type: userTask, lane: HR_SPEC, page: 112, next: [S06]}
+      - {id: S06, name: Map attribute in Services tab, type: userTask, lane: HR_SPEC, page: 112, next: [S07]}
+      - {id: S07, name: Save and close service mapping, type: userTask, lane: HR_SPEC, page: 112, next: [S08]}
+      - {id: S08, name: Navigate to Manage Matrix Classes, type: userTask, lane: HR_SPEC, page: 113, next: [S09]}
+      - {id: S09, name: Duplicate or create matrix class, type: userTask, lane: HR_SPEC, page: 113, next: [S10]}
+      - {id: S10, name: Add new condition column in Condition Columns section, type: userTask, lane: HR_SPEC, page: 113, next: [S11]}
+      - {id: S11, name: Enter Name and Source Code Name for new column, type: userTask, lane: HR_SPEC, page: 113, next: [S12]}
+      - {id: S12, name: Set Compare to Attribute and Domain, type: userTask, lane: HR_SPEC, page: 113, next: [S13]}
+      - {id: S13, name: Configure Allow Null and Null is Wildcard, type: userTask, lane: HR_SPEC, page: 114, notes: "Configuration depends on whether blank values should be allowed or treated as a wildcard match (see table on pages 113-114)", next: [S14]}
+      - {id: S14, name: Save and close matrix class, type: userTask, lane: HR_SPEC, page: 114, next: [E01]}
+      - {id: E01, name: Matrix class available in Entitlement Type drop-down, type: endEvent, lane: HR_SPEC, page: 114}
+  - id: HDK-SEE-04
+    name: Set Up Administrator-Defined Milestones
+    page: 114
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into three main phases: adding result columns to the matrix class, modifying and publishing the algorithm, and registering the milestone in Manage Service Milestone Configuration. The guide specifies that unique names/codes must be saved from the matrix configuration for use in later steps."
+    steps:
+      - {id: S00, name: "Start: Set Up Administrator-Defined Milestones", type: startEvent, lane: HR_SPEC, page: 115, next: [S01]}
+      - {id: S01, name: Add result columns to the matrix class, type: userTask, lane: HR_SPEC, page: 115, notes: "Navigate via Subscription Configuration > Dynamic Matrix Configuration > Manage Matrix Classes. Duplicate an existing class or create a new one. Add rows in the Result Columns section with unique names and codes; set Domain to Number.", next: [S02]}
+      - {id: S02, name: Modify the algorithm to include new columns, type: userTask, lane: HR_SPEC, page: 115, notes: "Navigate via Subscription Configuration > Dynamic Matrix Configuration > Manage Algorithms. Create a new version of Get Subscription Entitlements (version 1). Append the required code block and replace placeholder names with values saved from step S01.", next: [S03]}
+      - {id: S03, name: Publish the modified algorithm, type: userTask, lane: HR_SPEC, page: 116, notes: "Select the new version of the algorithm and click Actions > Publish.", next: [S04]}
+      - {id: S04, name: Add milestone to Manage Service Milestone Configuration, type: userTask, lane: HR_SPEC, page: 116, notes: "Navigate via Setup and Maintenance > Offering: Help Desk > Functional Area: Service Entitlements. Create a new milestone with the label, code (from matrix), type (reopened/repeated/not repeated), threshold code, and optional agent completion/override settings.", next: [S05]}
+      - {id: S05, name: Enter milestone conditions, type: userTask, lane: HR_SPEC, page: 117, notes: "Define start/pause/complete criteria using attribute-operator-value rows, static conditions (e.g. Immediate), or Groovy object functions.", next: [E01]}
+      - {id: E01, name: Administrator-defined milestones set up, type: endEvent, lane: HR_SPEC, page: 117}
+  - id: HDK-SEE-05
+    name: Troubleshoot with Milestone Diagnostics
+    page: 117
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-ACP
+  name: Set Up Action Plans
+  chapter: 9
+  page: 119
+  processes:
+  - id: HDK-ACP-01
+    name: What are action plans?
+    page: 119
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-ACP-02
+    name: Manage Action Plan Profile Options
+    page: 120
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists five profile options with specific functional impacts and fallback behaviors (e.g., default calendar fallbacks when subscription schedules are not explicitly assigned). The process is modeled as a configuration flow where the administrator selects which option to configure."
+    steps:
+      - {id: S00, name: "Start: Manage Action Plan Profile Options", type: startEvent, lane: HR_APP_ADMIN, page: 120, next: [S01]}
+      - {id: S01, name: Navigate to Manage Action Plan Profile Options, type: userTask, lane: HR_APP_ADMIN, page: 120, next: [S02]}
+      - {id: S02, name: "Which profile option to configure?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 120, next: [{to: S03, label: SVC_ENABLE_ACTION_PLAN}, {to: S04, label: SVC_ENABLE_SUBSCRIPTION_SCHEDULES_IN_ACTION_PLANS}, {to: S05, label: ORA_SVC_DEFAULT_SUBSCRIPTION_SCHEDULE}, {to: S06, label: ORA_SVC_AP_PROCESS_METADATA_VALIDATION_ENABLED}, {to: S07, label: ORA_SVC_AP_DEFAULT_OBJECT_LINK_TYPE}, {to: S08, label: ORA_SVC_AP_ENABLE_OBJECT_LINK}]}
+      - {id: S03, name: Set SVC_ENABLE_ACTION_PLAN, type: userTask, lane: HR_APP_ADMIN, page: 120, notes: Specify if Action Plan is enabled for help desk requests., next: [E01]}
+      - {id: S04, name: Set SVC_ENABLE_SUBSCRIPTION_SCHEDULES_IN_ACTION_PLANS, type: userTask, lane: HR_APP_ADMIN, page: 120, notes: Enable calculation for action plan estimated completion times based on schedules defined in Subscription Cloud., next: [E01]}
+      - {id: S05, name: Set ORA_SVC_DEFAULT_SUBSCRIPTION_SCHEDULE, type: userTask, lane: HR_APP_ADMIN, page: 121, notes: "Specifies a default subscription schedule to use as a calendar if subscription schedules are enabled and the action plan template doesn't have an explicitly assigned subscription schedule.", next: [E01]}
+      - {id: S06, name: Set ORA_SVC_AP_PROCESS_METADATA_VALIDATION_ENABLED, type: userTask, lane: HR_APP_ADMIN, page: 121, notes: "Enable the validation of process metadata in action plan. Used for the Run Process through Action Plans feature; a subscription to Oracle Process Automation is required.", next: [E01]}
+      - {id: S07, name: Set ORA_SVC_AP_DEFAULT_OBJECT_LINK_TYPE, type: userTask, lane: HR_APP_ADMIN, page: 121, notes: The Object Link Type used when Object Links are created by Actions and Plans., next: [E01]}
+      - {id: S08, name: Set ORA_SVC_AP_ENABLE_OBJECT_LINK, type: userTask, lane: HR_APP_ADMIN, page: 121, notes: Enable the creation of object links between supported objects in actions and plans., next: [E01]}
+      - {id: E01, name: Profile option configured, type: endEvent, lane: HR_APP_ADMIN, page: 121}
+  - id: HDK-ACP-03
+    name: How do I manage action plan actions?
+    page: 121
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-ACP-04
+    name: How do I manage Action Plan templates?
+    page: 127
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-ACP-05
+    name: Map Action Plan Status Values
+    page: 129
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which action type to select; all seven listed types (Appointment, Case, HR Help Desk Request, Internal Service Request, Opportunity, Service Request, Task) are modeled as branches from the 'Which action type?' gateway. The note about user-defined values is included in the configuration step."
+    steps:
+      - {id: S00, name: "Start: Map Action Plan Status Values", type: startEvent, lane: HR_APP_ADMIN, page: 129, next: [S01]}
+      - {id: S01, name: Navigate to Manage Mapping of Action Plan Status Values, type: userTask, lane: HR_APP_ADMIN, page: 129, next: [S02]}
+      - {id: S02, name: "Which action type?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 129, next: [{to: S03, label: Appointment}, {to: S04, label: Case}, {to: S05, label: HR Help Desk Request}, {to: S06, label: Internal Service Request}, {to: S07, label: Opportunity}, {to: S08, label: Service Request}, {to: S09, label: Task}]}
+      - {id: S03, name: Configure Appointment status mapping, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: Configuration for the Appointment action type., next: [E01]}
+      - {id: S04, name: Configure Case status mapping, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: Configuration for the Case action type., next: [E01]}
+      - {id: S05, name: Configure HR Help Desk Request status mapping, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: Configuration for the HR Help Desk Request action type., next: [E01]}
+      - {id: S06, name: Configure Internal Service Request status mapping, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: Configuration for the Internal Service Request action type., next: [E01]}
+      - {id: S07, name: Configure Opportunity status mapping, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: Configuration for the Opportunity action type., next: [E01]}
+      - {id: S08, name: Configure Service Request status mapping, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: Configuration for the Service Request action type., next: [E01]}
+      - {id: S09, name: Configure Task status mapping, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: Configuration for the Task action type., next: [E01]}
+      - {id: E01, name: Status mapping configured, type: endEvent, lane: HR_APP_ADMIN, page: 129}
+- id: HDK-COR
+  name: Configure Outcomes and Resolutions
+  chapter: 10
+  page: 131
+  processes:
+  - id: HDK-COR-01
+    name: Outcomes and Resolutions
+    page: 131
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what happens after clicking Save and Continue in Step 6; it only describes how the Enabled checkbox affects list placement."
+    steps:
+      - {id: S00, name: "Start: Outcomes and Resolutions", type: startEvent, lane: HR_APP_ADMIN, page: 131, next: [S01]}
+      - {id: S01, name: Sign in as administrator, type: userTask, lane: HR_APP_ADMIN, page: 131, next: [S02]}
+      - {id: S02, name: Navigate to Manage Outcomes and Resolutions task, type: userTask, lane: HR_APP_ADMIN, page: 131, notes: "Path: Setup and Maintenance > Offering: Help Desk > Functional Area: Help Desk Request. Choice of Internal or HR task based on request type.", next: [S03]}
+      - {id: S03, name: Select the Outcome tab, type: userTask, lane: HR_APP_ADMIN, page: 131, next: [S04]}
+      - {id: S04, name: Add a new outcome, type: userTask, lane: HR_APP_ADMIN, page: 131, notes: "Click the Add icon. Recommendation: name lookup code starting with SVC_ to distinguish from ready-to-use outcomes.", next: [S05]}
+      - {id: S05, name: Enter outcome details, type: userTask, lane: HR_APP_ADMIN, page: 131, notes: "Fill fields: lookup code, display sequence, meaning, description, etc.", next: [S06]}
+      - {id: S06, name: Save and Continue, type: userTask, lane: HR_APP_ADMIN, page: 131, next: [E01]}
+      - {id: E01, name: Outcome added to list, type: endEvent, lane: HR_APP_ADMIN, page: 131}
+  - id: HDK-COR-02
+    name: Manage Outcomes and Resolutions
+    page: 131
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends naming custom outcome lookup codes with a SVC_ prefix; if Enabled is selected during creation, outcomes and resolutions are added to the lists used for mapping."
+    steps:
+      - {id: S00, name: "Start: Manage Outcomes and Resolutions", type: startEvent, lane: HR_APP_ADMIN, page: 131, next: [S01]}
+      - {id: S01, name: Navigate to Manage Outcomes and Resolutions task, type: userTask, lane: HR_APP_ADMIN, page: 131, next: [S02]}
+      - {id: S02, name: Add a new outcome, type: userTask, lane: HR_APP_ADMIN, page: 131, notes: "Enter fields like lookup code (recommended prefix SVC_), display sequence, meaning, and description; click Save and Continue.", next: [S03]}
+      - {id: S03, name: Add a new resolution, type: userTask, lane: HR_APP_ADMIN, page: 132, notes: "Enter fields such as lookup code, display sequence, meaning, and description; click Save and Continue.", next: [S04]}
+      - {id: S04, name: Map outcomes to resolutions, type: userTask, lane: HR_APP_ADMIN, page: 132, notes: "Select an outcome and move resolutions from Available Resolutions to Selected Resolutions; remove mappings by moving them back.", next: [S05]}
+      - {id: S05, name: Save and close the configuration, type: userTask, lane: HR_APP_ADMIN, page: 132, next: [E01]}
+      - {id: E01, name: Outcomes and resolutions available in Resolve Help Desk dialog, type: endEvent, lane: SYS_HCM, page: 132}
+  - id: HDK-COR-03
+    name: Ready to Use Outcomes and Resolutions for Help Desk
+    page: 132
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several ready-to-use outcomes (Issue Resolved, Solution Provided, Question Answered, FAQ, Knowledge Article, Employee Abandoned, Resolved by Employee, No response from Employee) and resolutions (Failed attempts to contact). These are the values that can be configured in the resolution fields."
+    steps:
+      - {id: S01, name: Start configuration of outcomes and resolutions, type: startEvent, lane: HR_APP_ADMIN, page: 132, next: [S02]}
+      - {id: S02, name: Add new resolutions, type: userTask, lane: HR_APP_ADMIN, page: 132, notes: "Navigate to the Resolution tab and use the Add icon. Enter fields like lookup code, display sequence, meaning, and description.", next: [S03]}
+      - {id: S03, name: Save resolution additions, type: userTask, lane: HR_APP_ADMIN, page: 132, notes: "Click Save and Continue. If Enabled is checked, the resolution appears in Available Resolutions.", next: [S04]}
+      - {id: S04, name: Map outcomes to resolutions, type: userTask, lane: HR_APP_ADMIN, page: 132, notes: "In the Map Resolutions to Outcomes section: select an outcome, move resolutions from Available to Selected (or vice versa to remove). The guide lists several ready-to-use outcomes and resolutions that can be used here.", next: [S05]}
+      - {id: S05, name: Save outcome mappings, type: userTask, lane: HR_APP_ADMIN, page: 132, notes: Click Save and Close. Outcomes and resolutions then appear in the Resolve Help Desk Request dialog box., next: [E01]}
+      - {id: E01, name: Outcomes and resolutions configured, type: endEvent, lane: HR_APP_ADMIN, page: 132}
+- id: HDK-ADI
+  name: Adaptive Intelligence
+  chapter: 11
+  page: 135
+  processes:
+  - id: HDK-ADI-01
+    name: Help Desk Request Classifications
+    page: 135
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process stops at 'Validate the Setup' on page 141 as the following section is a different procedure. The guide lists several configuration tables (Required Roles, Profile Options) which are incorporated into the setup steps rather than modeled as separate flows."
+    steps:
+      - {id: S00, name: "Start: Help Desk Request Classifications", type: startEvent, lane: HR_SPEC, page: 137, next: [S01]}
+      - {id: S01, name: Enable Request Classification, type: userTask, lane: HR_SPEC, page: 137, notes: "Navigate to Setup and Maintenance > Help Desk > Change Feature Opt In. Enable 'Help Desk Adaptive Intelligence', then edit the feature to enable HR or Internal classification and classify service email.", next: [S02]}
+      - {id: S02, name: Configure Profile Options, type: userTask, lane: HR_SPEC, page: 137, notes: "Set ORA_SVC_ENABLE_ATTR_DETECTION_MASTER_IDCS_APP to Yes (required). Set category/product prediction and threshold options for HR and Internal requests as per the tables on pages 137-139.", next: [S03]}
+      - {id: S03, name: Validate Authentication with AI App, type: userTask, lane: HR_SPEC, page: 140, notes: "Navigate to Manage Email Configuration, Registration, and Validation. In the Test Authentication area, click Validate to confirm a valid token can be generated.", next: [S04]}
+      - {id: S04, name: "Filter Data for ML Model (Optional)", type: userTask, lane: HR_SPEC, page: 139, notes: Create Ingestion Exclusion Rules in the SR Classification area to remove duplicate or inactive data from training., next: [S05]}
+      - {id: S05, name: Start Data Ingestion and Model Training, type: userTask, lane: HR_SPEC, page: 140, notes: "In AI Apps Administration: enter Fusion Service credentials (username, password, endpoint), optionally select biweekly retraining, then click Activate.", next: [S06]}
+      - {id: S06, name: Validate the Setup, type: userTask, lane: HR_SPEC, page: 141, notes: "In Manage Email Configuration, Registration, and Validation > Test SR Classification API: enter sample subject/body/stripe code/business unit/language and click Validate. A tick mark confirms the setup is working.", next: [E01]}
+      - {id: E01, name: Setup Validated, type: endEvent, lane: HR_SPEC, page: 141}
+- id: HDK-EPT
+  name: Enable Productivity Tools
+  chapter: 12
+  page: 149
+  processes:
+  - id: HDK-EPT-01
+    name: How do I enable productivity tools?
+    page: 149
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EPT-02
+    name: How do I manage SmartText entries?
+    page: 150
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EPT-03
+    name: What are the SmartText naming conventions?
+    page: 151
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-CON
+  name: Configure Notifications
+  chapter: 13
+  page: 153
+  processes:
+  - id: HDK-CON-01
+    name: Set Notification Triggers and Preferences
+    page: 153
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration options and a debugging procedure that are not modeled as part of the primary setup flow."
+    steps:
+      - {id: S00, name: "Start: Set Notification Triggers and Preferences", type: startEvent, lane: HR_APP_ADMIN, page: 153, next: [S01]}
+      - {id: S01, name: Enable notifications feature, type: userTask, lane: HR_APP_ADMIN, page: 153, notes: "Navigate to Setup and Maintenance > Help Desk > Change Feature Opt In. Check the Enable box in the Productivity Tools row.", next: [S02]}
+      - {id: S02, name: Enable notification delivery channels, type: userTask, lane: HR_APP_ADMIN, page: 153, notes: Edit the Productivity Tools row and check Use Email as a Notification Delivery Channel., next: [S03]}
+      - {id: S03, name: Define notification triggers in Application Composer, type: userTask, lane: HR_APP_ADMIN, page: 154, notes: "Create a Groovy trigger under Objects > Standard Objects > Internal Service Request or HR Help Desk Request > Server Scripts. Use After Changes Posted for general use; Before Insert is recommended for new objects.", next: [S04]}
+      - {id: S04, name: Configure notification preferences, type: userTask, lane: HR_APP_ADMIN, page: 155, notes: "Navigate to Tools > Notification Preferences. Select the object and add a new row with Enabled=Yes, OverrideFlag=No, and the selected Groovy trigger.", next: [S05]}
+      - {id: S05, name: Set recipient delivery options, type: userTask, lane: HR_APP_ADMIN, page: 156, notes: "For each recipient (Assigned To, Manager of Assigned To, Resource Team, Queue Owner, All Queue Members), select the delivery options. Bell Notifications are included if any method is selected.", next: [S06]}
+      - {id: S06, name: Configure additional notification features, type: userTask, lane: HR_APP_ADMIN, page: 157, notes: "Enable Follower support (set ORA_ENABLE_FOLLOW_NOTIFICATIONS to Yes) and enter the Notification Text via the New SmartText link.", next: [E01]}
+      - {id: E01, name: Notification setup complete, type: endEvent, lane: HR_APP_ADMIN, page: 158}
+  - id: HDK-CON-02
+    name: Sample Groovy Scripts for Notifications
+    page: 158
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains three independent tasks: managing notification preferences (delete/update), debugging Groovy scripts via Runtime Messages, and three sample script implementations for different scenarios. These are modeled as parallel branches from a single start event."
+    steps:
+      - {id: S01, name: Manage notification preference, type: startEvent, lane: HR_SPEC, page: 158, next: [{to: S02, label: Delete a preference}, {to: S03, label: Update notification text}, {to: S04, label: Debug Groovy script via Runtime Messages}, {to: S05, label: Implement sample scripts}]}
+      - {id: S02, name: Delete the selected row, type: userTask, lane: HR_SPEC, page: 158, notes: "Deletes both the preference and associated notification text; a new notification can be created on the same trigger if no other uses it.", next: [E01]}
+      - {id: S03, name: Click Update SmartText and Save, type: userTask, lane: HR_SPEC, page: 158, notes: Updates the notification text for the selected row., next: [E02]}
+      - {id: S04, name: Debug Groovy script via Runtime Messages, type: userTask, lane: HR_SPEC, page: 158, notes: "In a sandbox: navigate to Application Composer > Common Setup > Run Time Messages; enable logging; trigger notifications and view println outputs.", next: [E03]}
+      - {id: S05, name: Implement sample scripts, type: userTask, lane: HR_SPEC, page: 158, notes: "The guide provides three script implementations for different scenarios: assigned, resolved (requires SVC_ENABLE_RESOLVE_SR), and escalated.", next: [E04]}
+      - {id: E01, name: "End: Delete preference", type: endEvent, lane: HR_SPEC, page: 158}
+      - {id: E02, name: "End: Update text", type: endEvent, lane: HR_SPEC, page: 158}
+      - {id: E03, name: "End: Debug via Runtime Messages", type: endEvent, lane: HR_SPEC, page: 158}
+      - {id: E04, name: "End: Sample scripts implemented", type: endEvent, lane: HR_SPEC, page: 160}
+- id: HDK-ADS
+  name: Adaptive Search
+  chapter: 14
+  page: 161
+  processes:
+  - id: HDK-ADS-01
+    name: How do I use Adaptive Search for Help Desk?
+    page: 161
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-COS
+  name: Collaborate with Slack
+  chapter: 15
+  page: 163
+  processes:
+  - id: HDK-COS-01
+    name: How do I collaborate with Slack?
+    page: 163
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-COS-02
+    name: Create a Collaboration Action for Slack
+    page: 163
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists specific attribute settings (SrId, SrNumber, Title, Problem Description) that must be configured during step S11; these are included in the notes for that task."
+    steps:
+      - {id: S00, name: "Start: Create a Collaboration Action for Slack", type: startEvent, lane: HR_APP_ADMIN, page: 164, next: [S01]}
+      - {id: S01, name: Sign in as an administrator, type: userTask, lane: HR_APP_ADMIN, page: 164, next: [S02]}
+      - {id: S02, name: Navigate to Setup and Maintenance and open Tasks panel tab, type: userTask, lane: HR_APP_ADMIN, page: 164, next: [S03]}
+      - {id: S03, name: Search for and click Manage Collaboration Actions task, type: userTask, lane: HR_APP_ADMIN, page: 164, next: [S04]}
+      - {id: S04, name: Click Create Collaboration Action, type: userTask, lane: HR_APP_ADMIN, page: 164, next: [S05]}
+      - {id: S05, name: Specify Action Details, type: userTask, lane: HR_APP_ADMIN, page: 164, notes: "Set Action Name (e.g. Start Internal Conversation in SR), Description, Action Code, Business Object, and select Action Type: Start a Collaboration Conversation.", next: [S06]}
+      - {id: S06, name: Click Next, type: userTask, lane: HR_APP_ADMIN, page: 164, next: [S07]}
+      - {id: S07, name: Specify Request Details, type: userTask, lane: HR_APP_ADMIN, page: 164, notes: "Request End Point is auto-populated; append ?q=SrId=[[SrId]] or the internalServiceRequests variant. Request Payload may be skipped.", next: [S08]}
+      - {id: S08, name: Click Next, type: userTask, lane: HR_APP_ADMIN, page: 164, next: [S09]}
+      - {id: S09, name: Specify Response Details, type: userTask, lane: HR_APP_ADMIN, page: 164, notes: Set Response Visibility to Public and Response Type to Action Attributes., next: [S10]}
+      - {id: S10, name: Click Next, type: userTask, lane: HR_APP_ADMIN, page: 164, next: [S11]}
+      - {id: S11, name: Add Action Attributes, type: userTask, lane: HR_APP_ADMIN, page: 165, notes: "For each attribute: set Name, Display Name, Data Type, Default Value (Text Box), UI Component, and required switches (Business Object Identifier for SrId; Include in Response for SrNumber/Title/Problem Description). Use the specific deep links provided in the table.", next: [S12]}
+      - {id: S12, name: Click Save, type: userTask, lane: HR_APP_ADMIN, page: 165, next: [E01]}
+      - {id: E01, name: Collaboration Action created, type: endEvent, lane: HR_APP_ADMIN, page: 165}
+  - id: HDK-COS-03
+    name: Create a Child Action for a Collaboration Action for Slack
+    page: 166
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists specific values to use in the example of a 'Reply to Help Desk Request' button; these are included as notes in the configuration step."
+    steps:
+      - {id: S00, name: "Start: Create a Child Action for a Collaboration Action for Slack", type: startEvent, lane: HR_APP_ADMIN, page: 166, next: [S01]}
+      - {id: S01, name: Sign in and navigate to Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 166, next: [S02]}
+      - {id: S02, name: Open the Manage Collaboration Actions task, type: userTask, lane: HR_APP_ADMIN, page: 166, next: [S03]}
+      - {id: S03, name: Select the collaboration action to modify, type: userTask, lane: HR_APP_ADMIN, page: 166, next: [S04]}
+      - {id: S04, name: Click the plus symbol next to the action name, type: userTask, lane: HR_APP_ADMIN, page: 166, next: [S05]}
+      - {id: S05, name: Configure the child action details, type: userTask, lane: HR_APP_ADMIN, page: 166, notes: "Action Name: Reply to Help Desk Request; Action Code: reply-to-hdr; Business Object: Conversation Message; Action Type: Open a Dialog", next: [S06]}
+      - {id: S06, name: Configure the request and response regions, type: userTask, lane: HR_APP_ADMIN, page: 167, notes: "Request End Point is automatic; Response Details can be left blank for this action type", next: [S07]}
+      - {id: S07, name: Add the Message Content attribute, type: userTask, lane: HR_APP_ADMIN, page: 167, notes: "Attribute Name: MessageContent; Data Type: String; User Interface Component: Text Area; Included in Request switch set to true", next: [S08]}
+      - {id: S08, name: Save the child action, type: userTask, lane: HR_APP_ADMIN, page: 167, next: [E01]}
+      - {id: E01, name: Child action saved and available in Slack UI, type: endEvent, lane: HR_APP_ADMIN, page: 167}
+  - id: HDK-COS-04
+    name: Create a Second-Level Child Action for a Collaboration Action for Slack
+    page: 167
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes a configuration flow to set up the Submit Reply child action; fields populated automatically by the system are omitted from the user task steps."
+    steps:
+      - {id: S00, name: "Start: Create a Second-Level Child Action for a Collaboration Action for Slack", type: startEvent, lane: APP_IMPL, page: 167, next: [S01]}
+      - {id: S01, name: Set Action Details, type: userTask, lane: APP_IMPL, page: 167, notes: "Action Name: Submit Reply; Action Code: any value; Business Object: Conversation Message; Action Type: Call an API; Action Method: Post; Display Sequence: 1", next: [S02]}
+      - {id: S02, name: Configure Request Details, type: userTask, lane: APP_IMPL, page: 167, notes: "Request Content Type and End Point are populated automatically. Payload must be the JSON block starting with {\"MessageContent\": \"[[MessageContent]]\"}", next: [S03]}
+      - {id: S03, name: Set Response Details, type: userTask, lane: APP_IMPL, page: 168, notes: "Response Visibility: Public; Response Payload: {\"text\":\"[[MessageContent]]\"}; Response Type: User-Defined JSON Formatted Result; Request Content Type is automatic", next: [S04]}
+      - {id: S04, name: Set Action Attribute and Save, type: userTask, lane: APP_IMPL, page: 168, notes: "Ensure the Included in Request switch is selected for Message Content; click Save after all fields are set", next: [E01]}
+      - {id: E01, name: Submit Reply child action created, type: endEvent, lane: APP_IMPL, page: 168}
+  - id: HDK-COS-05
+    name: Add an Event to Capture Messages Mentioning Your Slack App
+    page: 168
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct configuration tasks: setting up a Slack event listener via the Slack app UI and configuring the 'Submit Reply' action in Oracle; both are modeled as parallel branches from one start point."
+    steps:
+      - {id: S01, name: Start adding events to capture Slack mentions, type: startEvent, lane: APP_IMPL, page: 168, next: [S02, S03]}
+      - {id: S02, name: Configure Slack app event subscription, type: userTask, lane: APP_IMPL, page: 168, next: [E01]}
+      - {id: S03, name: Configure Submit Reply action attributes, type: userTask, lane: APP_IMPL, page: 168, notes: "Set Response Payload to {\"text\":\"[[MessageContent]]\"}, select User-Defined JSON Formatted Result for Response Type, and set Included in Request switch; Response Content Type is auto-populated.", next: [E02]}
+      - {id: E01, name: Slack event subscription complete, type: endEvent, lane: APP_IMPL, page: 168}
+      - {id: E02, name: Submit Reply action configured, type: endEvent, lane: APP_IMPL, page: 168}
+- id: HDK-CMT
+  name: Collaborate with Microsoft Teams
+  chapter: 16
+  page: 169
+  processes:
+  - id: HDK-CMT-01
+    name: How do I Set Up a Microsoft Teams Channel?
+    page: 169
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-CMT-02
+    name: Create a Microsoft Teams App
+    page: 170
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several fields under App details (short/full names, identification with a Generate button, descriptions, developer info, partner information (optional), app URLs, and branding). These are grouped into one configuration step. Step 5 in the source text refers to the next process section which is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Create a Microsoft Teams App", type: startEvent, lane: APP_IMPL, page: 170, next: [S01]}
+      - {id: S01, name: Open Apps in Microsoft Teams and add Developer Portal, type: userTask, lane: APP_IMPL, page: 170, next: [S02]}
+      - {id: S02, name: Create a new app in Developer Portal, type: userTask, lane: APP_IMPL, page: 170, next: [S03]}
+      - {id: S03, name: Configure App details, type: userTask, lane: APP_IMPL, page: 170, notes: "Includes short/full names, identification (Generate ID), descriptions, developer info, partner information (optional), app URLs, and branding (two icons + accent color)", next: [S04]}
+      - {id: S04, name: Test and distribute the app, type: userTask, lane: APP_IMPL, page: 170, next: [S05]}
+      - {id: S05, name: Download the compressed app file, type: userTask, lane: APP_IMPL, page: 170, next: [E01]}
+      - {id: E01, name: App downloaded successfully, type: endEvent, lane: APP_IMPL, page: 170}
+  - id: HDK-CMT-03
+    name: Set Up a Bot User for Your Microsoft Teams App
+    page: 170
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct paths under 'Set up a bot user': creating a new bot or configuring an existing one; both branches converge at the password generation and endpoint configuration steps."
+    steps:
+      - {id: S00, name: "Start: Set Up a Bot User for Your Microsoft Teams App", type: startEvent, lane: HR_SPEC, page: 170, next: [S01]}
+      - {id: S01, name: "Navigate to Capabilities > Bots in Developer Portal", type: userTask, lane: HR_SPEC, page: 170, next: [S02]}
+      - {id: S02, name: "Which bot setup path?", type: exclusiveGateway, lane: HR_SPEC, page: 170, next: [{to: S03, label: New bot}, {to: S04, label: Existing bot}]}
+      - {id: S03, name: "Enter name, select messaging/calling regions and scopes for new bot", type: userTask, lane: HR_SPEC, page: 170, notes: "Scope must include Personal, Team, and Group Chat checkboxes.", next: [S05]}
+      - {id: S04, name: Select or enter Bot ID for existing bot, type: userTask, lane: HR_SPEC, page: 171, next: [S05]}
+      - {id: S05, name: Set messaging/calling regions and scopes for existing bot, type: userTask, lane: HR_SPEC, page: 171, notes: "Scope must include Personal, Team, and Group Chat checkboxes.", next: [S06]}
+      - {id: S06, name: Generate new app password, type: userTask, lane: HR_SPEC, page: 171, notes: This generated password is used later as the client secret., next: [S07]}
+      - {id: S07, name: Enter bot endpoint address, type: userTask, lane: HR_SPEC, page: 171, notes: "Example: https://environment-name/crmRestApi/collaborationResources/latest/activities", next: [E01]}
+      - {id: E01, name: Bot user setup complete, type: endEvent, lane: HR_SPEC, page: 171}
+  - id: HDK-CMT-04
+    name: Register Your Microsoft Teams App in the Azure Portal
+    page: 171
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Register Your Microsoft Teams App in the Azure Portal", type: startEvent, lane: APP_IMPL, page: 171, next: [S01]}
+      - {id: S01, name: Ensure Azure account exists, type: userTask, lane: APP_IMPL, page: 171, next: [S02]}
+      - {id: S02, name: Go to Azure Portal and view App registrations, type: userTask, lane: APP_IMPL, page: 171, next: [S03]}
+      - {id: S03, name: Select the Microsoft Teams app, type: userTask, lane: APP_IMPL, page: 171, next: [S04]}
+      - {id: S04, name: Configure Messaging and Calling bot regions, type: userTask, lane: APP_IMPL, page: 171, notes: Select relevant checkboxes in the Messaging bot and Calling bot regions., next: [S05]}
+      - {id: S05, name: Configure Scope region, type: userTask, lane: APP_IMPL, page: 171, notes: "Select the Personal, Team, and Group Chat checkboxes.", next: [S06]}
+      - {id: S06, name: Save configuration, type: userTask, lane: APP_IMPL, page: 171, next: [S07]}
+      - {id: S07, name: Generate new password in App passwords region, type: userTask, lane: APP_IMPL, page: 171, notes: This generated password is used later as the client secret when configuring MS Teams credentials., next: [S08]}
+      - {id: S08, name: Enter bot endpoint address in Messaging endpoint region, type: userTask, lane: APP_IMPL, page: 171, notes: "Use the environment-specific URL (e.g., https://environment-name/crmRestApi/collaborationResources/latest/activities).", next: [S09]}
+      - {id: S09, name: Collect Essentials region information, type: userTask, lane: APP_IMPL, page: 171, notes: "Copy the Application (client) ID and Directory (tenant) ID for later use in FSM.", next: [E01]}
+      - {id: E01, name: Azure registration complete, type: endEvent, lane: APP_IMPL, page: 171}
+  - id: HDK-CMT-05
+    name: Update Functional Setup Manager with Credentials of Your Microsoft Teams App
+    page: 171
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific checkboxes in Messaging/Calling or Scope are relevant; only that they must be selected before saving the bot configuration."
+    steps:
+      - {id: S00, name: "Start: Update Functional Setup Manager with Credentials of Your Microsoft Teams App", type: startEvent, lane: APP_IMPL, page: 171, next: [S01]}
+      - {id: S01, name: Configure bot regions and scope, type: userTask, lane: APP_IMPL, page: 171, notes: "Select relevant checkboxes in Messaging/Calling bot regions; select Personal, Team, and Group Chat in Scope region.", next: [S02]}
+      - {id: S02, name: Save bot configuration, type: userTask, lane: APP_IMPL, page: 171, next: [S03]}
+      - {id: S03, name: Generate new password in App passwords region, type: userTask, lane: APP_IMPL, page: 171, notes: This generated password is used later as the client secret when configuring MS Teams credentials., next: [S04]}
+      - {id: S04, name: Enter bot endpoint address in Messaging endpoint region, type: userTask, lane: APP_IMPL, page: 171, notes: "Use the environment-specific URL (e.g., https://environment-name/crmRestApi/collaborationResources/latest/activities).", next: [S05]}
+      - {id: S05, name: Sign in as setup user or administrator, type: userTask, lane: APP_IMPL, page: 172, next: [S06]}
+      - {id: S06, name: Navigate to Manage Microsoft Teams Credentials task, type: userTask, lane: APP_IMPL, page: 172, next: [S07]}
+      - {id: S07, name: Enter Client ID and Client Secret in Collaboration Network Application Credentials region, type: userTask, lane: APP_IMPL, page: 172, notes: "Client ID is from Azure portal; Client Secret is the password generated in step S03.", next: [E01]}
+      - {id: E01, name: Credentials saved and closed, type: endEvent, lane: APP_IMPL, page: 172}
+  - id: HDK-CMT-06
+    name: Create a Microsoft Teams Channel
+    page: 172
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create a Microsoft Teams Channel", type: startEvent, lane: HR_APP_ADMIN, page: 172, next: [S01]}
+      - {id: S01, name: Sign in as administrator or setup user, type: userTask, lane: HR_APP_ADMIN, page: 172, next: [S02]}
+      - {id: S02, name: Open Tasks panel in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 172, next: [S03]}
+      - {id: S03, name: Search and select Manage Communication Channels, type: userTask, lane: HR_APP_ADMIN, page: 172, next: [S04]}
+      - {id: S04, name: Click Create Channel on Service Channels page, type: userTask, lane: HR_APP_ADMIN, page: 172, next: [S05]}
+      - {id: S05, name: Set Stripe Code to CRM and Purpose to Collaboration, type: userTask, lane: HR_APP_ADMIN, page: 172, next: [S06]}
+      - {id: S06, name: Set Channel Type to Microsoft Teams and enter directory tenant ID in Account Name, type: userTask, lane: HR_APP_ADMIN, page: 172, next: [S07]}
+      - {id: S07, name: Verify or modify autogenerated Channel Code, type: userTask, lane: HR_APP_ADMIN, page: 172, notes: "Leave unchanged if unique; append characters to make unique.", next: [S08]}
+      - {id: S08, name: Enter Display Name and select Business Unit, type: userTask, lane: HR_APP_ADMIN, page: 172, notes: Business Unit field only visible if multiple business units are enabled., next: [S09]}
+      - {id: S09, name: Select Active checkbox and click Save and Close, type: userTask, lane: HR_APP_ADMIN, page: 172, next: [E01]}
+      - {id: E01, name: Channel created successfully, type: endEvent, lane: HR_APP_ADMIN, page: 172}
+  - id: HDK-CMT-07
+    name: Enable Notifications to Microsoft Teams
+    page: 172
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two independent configuration tasks: setting up Azure credentials and creating a collaboration action. The guide does not specify which administrator or setup user performs each task, so both are assigned to HR_APP_ADMIN."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: HR_APP_ADMIN, page: 172, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 172, next: [{to: S03, label: Enable Notifications}, {to: S08, label: Create Collaboration Action}]}
+      - {id: S03, name: Enter Azure credentials and save, type: userTask, lane: HR_APP_ADMIN, page: 172, notes: "Set Client ID from Azure portal; set Client Secret from the App passwords region of the Bots page.", next: [E03]}
+      - {id: S08, name: Navigate to Manage Collaboration Actions, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S09]}
+      - {id: S09, name: Create Collaboration Action, type: userTask, lane: HR_APP_ADMIN, page: 173, notes: "Set Action Name (e.g. Start Internal Conversation in help desk request), Description, Action Code, Business Object, and select Start a Collaboration Conversation as the Action Type.", next: [S10]}
+      - {id: S10, name: Set Request Details, type: userTask, lane: HR_APP_ADMIN, page: 173, notes: "Enter the endpoint: /crmRestApi/resources/latest/hrHelpDeskRequests?q=SrId=[[SrId] or /crmRestApi/resources/latest/internalServiceRequests?q=SrId=[[SrId]", next: [E08]}
+      - {id: E03, name: Notifications enabled, type: endEvent, lane: HR_APP_ADMIN, page: 172}
+      - {id: E08, name: Collaboration action created, type: endEvent, lane: HR_APP_ADMIN, page: 173}
+  - id: HDK-CMT-08
+    name: Create a Collaboration Action
+    page: 173
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists specific required settings for common attributes: SrId (set Business Object Identifier), SrNumber (set Include in Response and provide a deep link), Title (set Included in Response), and Problem Description (set Included in Response). The examples of child actions are omitted as they belong to the next process."
+    steps:
+      - {id: S00, name: "Start: Create a Collaboration Action", type: startEvent, lane: HR_APP_ADMIN, page: 173, next: [S01]}
+      - {id: S01, name: Sign in as an administrator, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S02]}
+      - {id: S02, name: Navigate to Setup and Maintenance and open Tasks panel tab, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S03]}
+      - {id: S03, name: Search for and click Manage Collaboration Actions task, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S04]}
+      - {id: S04, name: Click Create Collaboration Action, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S05]}
+      - {id: S05, name: Specify Action Details, type: userTask, lane: HR_APP_ADMIN, page: 173, notes: "Set Action Name (e.g. Start Internal Conversation in help desk request), Description, and Action Code (e.g. start-collab-on-SR). Select the business object and set Action Type to Start a Collaboration Conversation.", next: [S06]}
+      - {id: S06, name: Click Next, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S07]}
+      - {id: S07, name: Specify Request Details, type: userTask, lane: HR_APP_ADMIN, page: 173, notes: Request Content Type is auto-populated. Enter the required endpoint with the appended query string for Help Desk or internal service requests., next: [S08]}
+      - {id: S08, name: Click Next, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S09]}
+      - {id: S09, name: Specify Response Details, type: userTask, lane: HR_APP_ADMIN, page: 174, notes: Set Response Visibility to Public and Response Type to Action Attributes., next: [S10]}
+      - {id: S10, name: Click Next, type: userTask, lane: HR_APP_ADMIN, page: 174, next: [S11]}
+      - {id: S11, name: Add Action Attributes, type: userTask, lane: HR_APP_ADMIN, page: 174, notes: "Click Add Attribute and enter Name, Display Name, Data Type, Default Value, UI Component (default Text Box), Display Sequence, Business Object Identifier, Included in Request/Response, End Point, Option Label/Value, and Deep Link.", next: [S12]}
+      - {id: S12, name: Click Save, type: userTask, lane: HR_APP_ADMIN, page: 175, next: [E01]}
+      - {id: E01, name: Collaboration Action created, type: endEvent, lane: HR_APP_ADMIN, page: 175}
+  - id: HDK-CMT-09
+    name: Create a Child Action for a Collaboration Action
+    page: 175
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create a Child Action for a Collaboration Action", type: startEvent, lane: HR_APP_ADMIN, page: 175, next: [S01]}
+      - {id: S01, name: Sign in as an administrator, type: userTask, lane: HR_APP_ADMIN, page: 175, next: [S02]}
+      - {id: S02, name: Navigate to Setup and Maintenance and select Service offering, type: userTask, lane: HR_APP_ADMIN, page: 175, next: [S03]}
+      - {id: S03, name: Open the Tasks panel tab, type: userTask, lane: HR_APP_ADMIN, page: 175, next: [S04]}
+      - {id: S04, name: Search for and click Manage Collaboration Actions, type: userTask, lane: HR_APP_ADMIN, page: 175, next: [S05]}
+      - {id: S05, name: Select the collaboration action to add a child to, type: userTask, lane: HR_APP_ADMIN, page: 175, next: [S06]}
+      - {id: S06, name: Click the plus symbol next to the collaboration action name, type: userTask, lane: HR_APP_ADMIN, page: 175, next: [S07]}
+      - {id: S07, name: Configure child action details, type: userTask, lane: HR_APP_ADMIN, page: 176, notes: "Set Action Name (e.g. Reply to Service Request), Action Code, Business Object (Conversation Message), and Action Type (Open a Dialog). Leave Response Details blank.", next: [S08]}
+      - {id: S08, name: Add the Message Content attribute, type: userTask, lane: HR_APP_ADMIN, page: 176, notes: "Set Attribute Name to MessageContent, Data Type to String, User Interface Component to Text Area, and select Included in Request.", next: [S09]}
+      - {id: S09, name: Save the child action, type: userTask, lane: HR_APP_ADMIN, page: 176, next: [E01]}
+      - {id: E01, name: Child action created and saved, type: endEvent, lane: HR_APP_ADMIN, page: 176}
+  - id: HDK-CMT-10
+    name: Create a Child Action for the Reply to Request Child Action
+    page: 176
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct configuration tasks: creating 'Reply to Service Request' and 'Submit Reply'. The latter includes a specific JSON payload in the Request Payload field."
+    steps:
+      - {id: S01, name: Start action setup, type: startEvent, lane: APP_IMPL, page: 176, next: [S02]}
+      - {id: S02, name: "Which action to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 176, next: [{to: S03, label: Reply to Service Request}, {to: S04, label: Submit Reply}]}
+      - {id: S03, name: Configure Reply to Service Request details, type: userTask, lane: APP_IMPL, page: 176, notes: "Action Name: Reply to Service Request; Action Code: reply-to-sr; Business Object: Conversation Message; Action Type: Open a Dialog. Response Details can be left blank.", next: [S05]}
+      - {id: S04, name: Configure Submit Reply details, type: userTask, lane: APP_IMPL, page: 177, notes: "Action Name: Submit Reply; Business Object: Conversation Message; Action Type: Call an API; Action Method: Post; Display Sequence: 1. Response Visibility: Public; Response Payload: {\"text\":\"[[MessageContent]]\"}; Response Type: User-Defined JSON Formatted Result.", next: [S05]}
+      - {id: S05, name: Configure shared attributes and save, type: userTask, lane: APP_IMPL, page: 176, notes: "For both actions: Add Message Content attribute (Name: MessageContent; Data Type: String; UI Component: Text Area) and set Included in Request switch. For Submit Reply only, add the JSON payload to Request Payload.", next: [E01]}
+      - {id: E01, name: Actions saved, type: endEvent, lane: APP_IMPL, page: 177}
+  - id: HDK-CMT-11
+    name: Configure the FND_IDP_PROXY_USER_WHITELIST Profile Option
+    page: 177
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes two distinct configuration tasks: creating a collaboration action and setting the FND_IDP_PROXY_USER_WHITELIST profile option. The first task is modeled as a single step with all fields in notes; the second is modeled as a sequential setup procedure."
+    steps:
+      - {id: S00, name: "Start: Configure the FND_IDP_PROXY_USER_WHITELIST Profile Option", type: startEvent, lane: HR_SPEC, page: 177, next: [S01]}
+      - {id: S01, name: Create Submit Reply collaboration action, type: userTask, lane: HR_SPEC, page: 177, notes: "Set Action Name to Submit Reply; select Conversation Message as Business Object; set Action Type to Call an API and Method to Post; set Display Sequence to 1. Set Request Payload with the JSON blob from the guide. Set Response Visibility to Public, Response Type to User-Defined JSON Formatted Result, and ensure Message Content is marked Included in Request.", next: [S02]}
+      - {id: S02, name: Save collaboration action, type: userTask, lane: HR_SPEC, page: 178, next: [S03]}
+      - {id: S03, name: Navigate to Manage Administrator Profile Values, type: userTask, lane: HR_SPEC, page: 178, notes: "Sign in as setup user/admin; go to Setup and Maintenance; search for and select the task.", next: [S04]}
+      - {id: S04, name: Search for FND_IDP_PROXY_USER_WHITELIST option, type: userTask, lane: HR_SPEC, page: 178, notes: Enter FND_IDP_PROXY_USER_WHITELIST in the Profile Option Code field and click Search., next: [S05]}
+      - {id: S05, name: Set Site Profile Level value to FUSION_APPS_CRM_SOA_APPID, type: userTask, lane: HR_SPEC, page: 178, notes: "In the FND_IDP_PROXY_USER_WHITELIST: Profile Values region, ensure the Site Profile Level value is set to FUSION_APPS_CRM_SOA_APPID.", next: [S06]}
+      - {id: S06, name: Save profile option, type: userTask, lane: HR_SPEC, page: 178, next: [E01]}
+      - {id: E01, name: Collaboration action and profile option configured, type: endEvent, lane: HR_SPEC, page: 178}
+  - id: HDK-CMT-12
+    name: Upload Your Microsoft Teams App
+    page: 178
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The optional configuration of FND_IDP_PROXY_USER_WHITELIST is modeled as a setup branch before the upload process; the guide notes this option may sometimes be blank instead of the default."
+    steps:
+      - {id: S00, name: "Start: Upload Your Microsoft Teams App", type: startEvent, lane: SYS_HCM, page: 178, next: [S01]}
+      - {id: S01, name: Check if FND_IDP_PROXY_VER_USER_WHITELIST needs configuration, type: exclusiveGateway, lane: SYS_HCM, page: 178, next: [{to: S02, label: Value is blank or not FUSION_APPS_CRM_SOA_APPID}, {to: S10, label: Default value is set}]}
+      - {id: S02, name: Navigate to Manage Administrator Profile Values task, type: userTask, lane: HR_APP_ADMIN, page: 178, notes: "Sign in as setup user/administrator; go to Setup and Maintenance > Tasks panel tab > Search", next: [S03]}
+      - {id: S03, name: Search for FND_IDP_PROXY_USER_WHITELIST, type: userTask, lane: HR_APP_ADMIN, page: 178, notes: "In the Search region on Manage Administrator Profile Values page, enter code in Profile Option Code field and click Search", next: [S04]}
+      - {id: S04, name: Set Site Profile Level to FUSION_APPS_CRM_SOA_APPID, type: userTask, lane: HR_APP_ADMIN, page: 178, notes: "In the FND_IDP_PROXY_USER_WHITELIST: Profile Values region, ensure Site Profile Level is set to FUSION_APPS_CRM_SOA_APPID and click Save", next: [S05]}
+      - {id: S05, name: Proceed to upload the Teams app, type: userTask, lane: HR_APP_ADMIN, page: 178, next: [S06]}
+      - {id: S06, name: Open the Microsoft Teams Apps page, type: userTask, lane: EMPLOYEE, page: 178, notes: "In the Microsoft Teams navigation pane, click Apps", next: [S07]}
+      - {id: S07, name: Select Upload a custom app from the list, type: userTask, lane: EMPLOYEE, page: 178, next: [S08]}
+      - {id: S08, name: Click Upload for the specific app name, type: userTask, lane: EMPLOYEE, page: 178, notes: "'app name' refers to the name of the Teams app created for Oracle Help Desk", next: [S09]}
+      - {id: S09, name: Select the compressed file in the Open dialog, type: userTask, lane: EMPLOYEE, page: 178, notes: "Search for and select the compressed file downloaded during the 'Create a Microsoft Teams App' process; click Open", next: [S10]}
+      - {id: S10, name: App is uploaded to Microsoft Teams, type: serviceTask, lane: SYS_HCM, page: 178, app_service: Teams App Upload, next: [E01]}
+      - {id: E01, name: Upload complete, type: endEvent, lane: SYS_HCM, page: 178}
+  - id: HDK-CMT-13
+    name: How do I install the Microsoft Teams app and add it to my team?
+    page: 178
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-BIR
+  name: Build Insightful Reporting with Help Desk Analytics
+  chapter: 17
+  page: 181
+  processes:
+  - id: HDK-BIR-01
+    name: How do I view analyses using OTBI?
+    page: 181
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-BIR-02
+    name: What are the analytics roles in Help Desk?
+    page: 181
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-BIR-03
+    name: What subject areas are available in Help Desk Analytics?
+    page: 183
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-BIR-04
+    name: Help Desk Analytics Saved Queries
+    page: 184
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Help Desk Analytics Saved Queries", type: startEvent, lane: HR_SPEC, page: 184, next: [S01]}
+      - {id: S01, name: Navigate to Reports and Analytics, type: userTask, lane: HR_SPEC, page: 184, next: [S02]}
+      - {id: S02, name: Browse Catalog, type: userTask, lane: HR_SPEC, page: 184, next: [S03]}
+      - {id: S03, name: Select the saved query folder, type: userTask, lane: HR_SPEC, page: 184, notes: "Navigate to Shared Folders > Service > Subject Area Contents and choose either Saved Queries - OTBI HR HelpDesk - New or Saved Queries - OTBI Internal HelpDesk", next: [S04]}
+      - {id: S04, name: "Which saved query to use?", type: exclusiveGateway, lane: HR_SPEC, page: 184, next: [{to: S05, label: "Top Five Queues by Unassigned SRs (Next Gen)"}, {to: S06, label: "Top Five Queues by Unassigned SRs (Internal)"}]}
+      - {id: S05, name: Use Next Gen Help Desk query, type: userTask, lane: HR_SPEC, page: 184, notes: "Available to Help Desk Administrator, Manager, Agent, and User roles in the OTBI HR HelpDesk - New folder", next: [E01]}
+      - {id: S06, name: Use Internal Help Desk query, type: userTask, lane: HR_SPEC, page: 184, notes: "Available to Internal Help Desk Manager, Agent, User, and Administrator in the OTBI Internal HelpDesk folder", next: [E02]}
+      - {id: E01, name: End - Next Gen query selected, type: endEvent, lane: HR_SPEC, page: 184}
+      - {id: E02, name: End - Internal query selected, type: endEvent, lane: HR_SPEC, page: 184}
+- id: HDK-IME
+  name: Import and Export
+  chapter: 18
+  page: 185
+  processes:
+  - id: HDK-IME-01
+    name: What's Import and Export Management?
+    page: 185
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-IME-02
+    name: Use Functional Setup Manager to Import, Export, and Compare Categories Between Environments
+    page: 186
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that a user must have the Application Implementation Consultant role to perform these actions. The section on 'Before You Import' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Use Functional Setup Manager to Import, Export, and Compare Categories Between Environments", type: startEvent, lane: HR_SPEC, page: 186, next: [S01]}
+      - {id: S01, name: Compare exported test data with existing production data, type: userTask, lane: HR_SPEC, page: 186, next: [S02]}
+      - {id: S02, name: Preview how production setup data will change after import, type: userTask, lane: HR_SPEC, page: 186, next: [S03]}
+      - {id: S03, name: Select the import path, type: exclusiveGateway, lane: HR_SPEC, page: 186, next: [{to: S04, label: Import}, {to: S05, label: Export}]}
+      - {id: S04, name: Set up import options and upload file, type: userTask, lane: HR_SPEC, page: 187, notes: "Includes selecting the object, specifying format/options, and uploading (ZIP or JAR for attachments). Options vary by object.", next: [E01]}
+      - {id: S05, name: Perform bulk export of objects, type: userTask, lane: HR_SPEC, page: 186, notes: "Navigate to Tools > Export Management > Export Objects. Can be a full set or incremental extracts.", next: [E02]}
+      - {id: E01, name: Import complete, type: endEvent, lane: HR_SPEC, page: 187}
+      - {id: E02, name: Export complete, type: endEvent, lane: HR_SPEC, page: 186}
+  - id: HDK-IME-03
+    name: Before You Import
+    page: 187
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists nine dependent objects (Contacts, Resources, Product Groups, Products, Asset, Categories, Queues, Channels, and Tags) that must be imported before help desk requests can be processed. Each object refers to a separate import procedure in another guide."
+    steps:
+      - {id: S00, name: "Start: Before You Import", type: startEvent, lane: APP_IMPL, page: 187, next: [S01]}
+      - {id: S01, name: Import dependent objects, type: userTask, lane: APP_IMPL, page: 187, notes: "The administrator must import the following before importing help desk requests: Contacts, Resources, Product Groups, Products, Asset, Categories, Queues, Channels, and Tags.", next: [S02]}
+      - {id: S02, name: Set up the import options, type: userTask, lane: APP_IMPL, page: 187, notes: "Select the object being imported, specify the file format and applicable import options (e.g. ZIP or JAR for attachments), then upload the data file.", next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: APP_IMPL, page: 187}
+  - id: HDK-IME-04
+    name: Import Objects
+    page: 187
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that queues and categories must be imported before help desk requests; a list of eight dependent objects (Contacts, Resources, Product Groups, Products, Asset, Categories, Queues, Channels, Tags) is listed as required prior to importing the target object. The guide also mentions using predefined .csv templates for requests, queues, and categories."
+    steps:
+      - {id: S00, name: "Start: Import Objects", type: startEvent, lane: APP_IMPL, page: 187, next: [S01]}
+      - {id: S01, name: Import dependent objects, type: userTask, lane: APP_IMPL, page: 187, notes: "Must import Contacts, Resources, Product Groups, Products, Asset, Categories, Queues, and Channels before importing the target object.", next: [S02]}
+      - {id: S02, name: Set up import options, type: userTask, lane: APP_IMPL, page: 187, notes: "Select the object, specify file format and other options; some objects permit ZIP or JAR uploads for attachments.", next: [S03]}
+      - {id: S03, name: Map the fields, type: userTask, lane: APP_IMPL, page: 188, notes: "Create a mapping of file data to application attributes; new mappings are automatically saved and can be reused.", next: [S04]}
+      - {id: S04, name: Schedule the import, type: userTask, lane: APP_IMPL, page: 188, notes: Choose to run immediately or at a specified time., next: [S05]}
+      - {id: S05, name: Review and activate the import activity, type: userTask, lane: APP_IMPL, page: 188, next: [E01]}
+      - {id: E01, name: Import activity activated, type: endEvent, lane: APP_IMPL, page: 188}
+  - id: HDK-IME-05
+    name: Overview of Bulk Data Export
+    page: 188
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-MAK
+  name: Manage Knowledge
+  chapter: 19
+  page: 191
+  processes:
+  - id: HDK-MAK-01
+    name: Implement Knowledge for Help Desk
+    page: 191
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents two mutually exclusive implementation paths based on whether Knowledge was already implemented for HR Help Desk; both paths converge at the common step of adding agent roles."
+    steps:
+      - {id: S01, name: Determine existing setup, type: startEvent, lane: HR_APP_ADMIN, page: 191, next: [S02]}
+      - {id: S02, name: "Which implementation path?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 191, next: [{to: S03, label: Not previously implemented}, {to: S04, label: Already implemented}]}
+      - {id: S03, name: Perform B2B Service setup tasks, type: userTask, lane: HR_APP_ADMIN, page: 191, notes: Follow the Oracle Fusion Cloud B2B Service Implementing Knowledge Management guide., next: [S05]}
+      - {id: S04, name: Use existing HR Help Desk implementation, type: userTask, lane: HR_APP_ADMIN, page: 191, notes: Reuse the already implemented Knowledge for HR Help Desk., next: [S05]}
+      - {id: S05, name: Add specific roles for agents, type: userTask, lane: HR_APP_ADMIN, page: 191, notes: Enable agents to use knowledge in Help Desk requests., next: [E01]}
+      - {id: E01, name: Implementation complete, type: endEvent, lane: HR_APP_ADMIN, page: 192}
+- id: HDK-ICH
+  name: Implement Cases for Help Desk
+  chapter: 20
+  page: 193
+  processes:
+  - id: HDK-ICH-01
+    name: What's Case Management?
+    page: 193
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-AAW
+  name: Associate Assets and Work Orders to Help Desk Requests
+  chapter: 21
+  page: 195
+  processes:
+  - id: HDK-AAW-01
+    name: How do I associate assets and work orders to Help Desk work requests?
+    page: 195
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-AAW-02
+    name: Enable the Maintenance Help Desk Profile Option for REST API
+    page: 196
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct configuration paths to enable REST API access: one via Profile Options and one by adding a category code; both are modeled as parallel branches from the same start point."
+    steps:
+      - {id: S01, name: Start profile option setup, type: startEvent, lane: APP_IMPL, page: 196, next: [{to: S02, label: Via Profile Options}, {to: S03, label: Via Profile Categories}]}
+      - {id: S02, name: Search and open Manage Administrator Profile Values, type: userTask, lane: APP_IMPL, page: 196, next: [S04]}
+      - {id: S03, name: Search and open Manage Profile Categories, type: userTask, lane: APP_IMPL, page: 196, next: [S05]}
+      - {id: S04, name: Search for Profile Option Code SVC_NG_ENABLE_MAINTENANCE_HELPDESK, type: userTask, lane: APP_IMPL, page: 196, next: [S06]}
+      - {id: S05, name: Add Category Code ORA_FND_AUTH_REST_ACCESS, type: userTask, lane: APP_IMPL, page: 196, next: [S07]}
+      - {id: S06, name: Set Profile Value to Y and save, type: userTask, lane: APP_IMPL, page: 196, next: [E02]}
+      - {id: S07, name: Add Profile Name SVC_NG_ENABLE_MAINTENANCE_HELPDESK under the new category, type: userTask, lane: APP_IMPL, page: 196, next: [E03]}
+      - {id: E02, name: Profile Option enabled via search path, type: endEvent, lane: APP_IMPL, page: 196}
+      - {id: E03, name: Profile Option enabled via category path, type: endEvent, lane: APP_IMPL, page: 196}
+- id: HDK-MDA
+  name: Manage Digital Assistant for Help Desk
+  chapter: 22
+  page: 197
+  processes:
+  - id: HDK-MDA-01
+    name: How do I manage Digital Assistant for Help Desk?
+    page: 197
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-CHC
+  name: Channels for Collaboration
+  chapter: 23
+  page: 199
+  processes:
+  - id: HDK-CHC-01
+    name: How do I control the display of channels used only for internal conversations?
+    page: 199
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-CHC-02
+    name: How do I create an email channel for collaboration or internal conversations?
+    page: 200
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HDK-EXH
+  name: Extend Help Desk
+  chapter: 24
+  page: 201
+  processes:
+  - id: HDK-EXH-01
+    name: Using Visual Builder Studio
+    page: 201
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: HDK-EXH-02
+    name: How do I extend my application?
+    page: 201
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EXH-03
+    name: Extensibility at a Glance
+    page: 201
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes four distinct extension paths (UI extensions via VB Studio, model changes in Application Composer, third-party integration via UI Events Framework, and the CX Service UI Extension App). These are modeled as parallel branches from a 'Which extension path?' gateway. The guidance on one active extension is included in the relevant branch notes."
+    steps:
+      - {id: S01, name: Identify required extension type, type: startEvent, lane: HR_SPEC, page: 201, next: [S02]}
+      - {id: S02, name: "Which extension path?", type: exclusiveGateway, lane: HR_SPEC, page: 201, next: [{to: S03, label: "UI Extension (VB Studio)"}, {to: S04, label: Object Model Change}, {to: S05, label: Third-party Integration}, {to: S06, label: CX Service UI Extension App}]}
+      - {id: S03, name: Create and preview UI extension in VB Studio, type: userTask, lane: HR_SPEC, page: 201, notes: Use the designer to modify forms or embed custom content. Use a sandbox for changes impacting the data model., next: [E01]}
+      - {id: S04, name: Extend objects in Application Composer, type: userTask, lane: HR_SPEC, page: 202, notes: Add/remove fields or create smart actions. Changes are reflected in the RESTful API for use by VB Studio., next: [E01]}
+      - {id: S05, name: Implement bidirectional communication via UI Events Framework, type: userTask, lane: HR_SPEC, page: 202, notes: Use the client-side library for third-party apps to listen to or populate Service Center fields., next: [E01]}
+      - {id: S06, name: Create pages and flows via CX Service UI Extension App, type: userTask, lane: HR_SPEC, page: 202, notes: Use this app for ready-to-use pages instead of manual VB Studio page creation., next: [E01]}
+      - {id: E01, name: Extension defined and prepared, type: endEvent, lane: HR_SPEC, page: 203}
+  - id: HDK-EXH-04
+    name: How do I configure Visual Builder Studio for Help Desk?
+    page: 203
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-EXH-05
+    name: Set Up Visual Builder Studio
+    page: 204
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends having only one deployed extension to avoid lost changes; this is not modeled as a decision branch but noted in the setup step."
+    steps:
+      - {id: S00, name: "Start: Set Up Visual Builder Studio", type: startEvent, lane: APP_IMPL, page: 204, next: [S01]}
+      - {id: S01, name: Complete Essential Set-up Tasks, type: userTask, lane: APP_IMPL, page: 204, notes: Per the Administering Visual Builder Studio guide., next: [S02]}
+      - {id: S02, name: Read Set Up VB Studio instructions, type: userTask, lane: APP_IMPL, page: 204, notes: From the Administering Visual Builder Studio guide., next: [S03]}
+      - {id: S03, name: Access Visual Builder for your instance, type: userTask, lane: APP_IMPL, page: 204, next: [S04]}
+      - {id: S04, name: Click Create, type: userTask, lane: APP_IMPL, page: 204, next: [S05]}
+      - {id: S05, name: Enter project name and select security level, type: userTask, lane: APP_IMPL, page: 204, notes: Choose Private or Shared in the Security area., next: [S06]}
+      - {id: S06, name: Click Next, type: userTask, lane: APP_IMPL, page: 204, next: [S07]}
+      - {id: S07, name: Select Application Extension and click Next, type: userTask, lane: APP_IMPL, page: 204, next: [S08]}
+      - {id: S08, name: "Select development instance, base application and template", type: userTask, lane: APP_IMPL, page: 204, notes: "For the Service Center, select Oracle CX Service UI Extension.", next: [S09]}
+      - {id: S09, name: Click Next and Finish, type: userTask, lane: APP_IMPL, page: 204, next: [E01]}
+      - {id: E01, name: VB Studio setup complete, type: endEvent, lane: APP_IMPL, page: 204}
+  - id: HDK-EXH-06
+    name: How to Provision a VB Studio Project Using an Application Template
+    page: 204
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends having only one deployed extension to avoid lost changes; setup tasks in 'Administering Visual Builder Studio' are prerequisites not modeled here."
+    steps:
+      - {id: S00, name: "Start: How to Provision a VB Studio Project Using an Application Template", type: startEvent, lane: APP_IMPL, page: 204, next: [S01]}
+      - {id: S01, name: Access Visual Builder for your instance, type: userTask, lane: APP_IMPL, page: 204, next: [S02]}
+      - {id: S02, name: Click Create, type: userTask, lane: APP_IMPL, page: 204, next: [S03]}
+      - {id: S03, name: Enter project name and select security level, type: userTask, lane: APP_IMPL, page: 204, notes: Choose Private or Shared in the Security area based on needs., next: [S04]}
+      - {id: S04, name: Click Next, type: userTask, lane: APP_IMPL, page: 204, next: [S05]}
+      - {id: S05, name: Select Application Extension and click Next, type: userTask, lane: APP_IMPL, page: 204, next: [S06]}
+      - {id: S06, name: "Select development instance, base application and template", type: userTask, lane: APP_IMPL, page: 204, notes: For Service Center use Oracle CX Service UI Extension., next: [S07]}
+      - {id: S07, name: Click Next and Finish, type: userTask, lane: APP_IMPL, page: 204, next: [E01]}
+      - {id: E01, name: VB Studio project provisioned, type: endEvent, lane: APP_IMPL, page: 204}
+  - id: HDK-EXH-07
+    name: Work with Dynamic UI
+    page: 205
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The procedure ends at page 213 before the 'Work with Dynamic Forms' section begins."
+    steps:
+      - {id: S00, name: "Start: Work with Dynamic UI", type: startEvent, lane: HR_SPEC, page: 205, next: [S01]}
+      - {id: S01, name: Open the form in VB Studio Designer, type: userTask, lane: HR_SPEC, page: 205, next: [S02]}
+      - {id: S02, name: Open the Edit Page in Visual Builder, type: userTask, lane: HR_SPEC, page: 206, next: [S03]}
+      - {id: S03, name: Expand the helpdesk app extension in the explorer, type: userTask, lane: HR_SPEC, page: 206, notes: "Path: App UIs > Oracle Fusion Helpdesk UI Extensions App > helpdesk", next: [E01]}
+      - {id: E01, name: End of Work with Dynamic UI process, type: endEvent, lane: HR_SPEC, page: 206}
+  - id: HDK-EXH-08
+    name: Work with Dynamic Forms
+    page: 213
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains several independent tasks with no stated order: duplicating a form, adding conditions to a form, adding/hiding/reordering fields, creating and adding custom fields (via Application Composer or VB Studio), making fields read-only or required, and creating field groups. Each is modeled as an alternative branch from the start."
+    steps:
+      - {id: S01, name: Choose which task to perform, type: startEvent, lane: HR_SPEC, page: 213, next: [{to: S02, label: Duplicate a form}, {to: S07, label: Add conditions to a form}, {to: S13, label: "Add, hide, or rearrange fields"}, {to: S21, label: Create and add custom field via Application Composer}, {to: S29, label: Add read-only custom field in VB Studio}, {to: S37, label: Make fields read only or required}, {to: S45, label: Create a field group}]}
+      - {id: S02, name: Navigate to the form in App UIs tab and open Rule Set Editor, type: userTask, lane: HR_SPEC, page: 213, next: [S03]}
+      - {id: S03, name: Select the default layout and click Duplicate, type: userTask, lane: HR_SPEC, page: 213, next: [E02]}
+      - {id: E02, name: Form duplicated successfully, type: endEvent, lane: HR_SPEC, page: 213}
+      - {id: S07, name: Click the Click to add condition link and enter values for Attribute and Value, type: userTask, lane: HR_SPEC, page: 214, next: [S08]}
+      - {id: S08, name: Add categoryId and categoryName values for conditional rendering, type: userTask, lane: HR_SPEC, page: 214, next: [E07]}
+      - {id: E07, name: Conditions added to form, type: endEvent, lane: HR_SPEC, page: 214}
+      - {id: S13, name: Select the New Help Desk Request form and duplicate a layout, type: userTask, lane: HR_SPEC, page: 215, next: [S14]}
+      - {id: S14, name: "Add fields via checkbox, reorder by dragging, or hide with X icon", type: userTask, lane: HR_SPEC, page: 215, next: [E13]}
+      - {id: E13, name: Fields added/hidden/reordered, type: endEvent, lane: HR_SPEC, page: 215}
+      - {id: S21, name: Create a custom field in Application Composer, type: userTask, lane: HR_SPEC, page: 216, next: [S22]}
+      - {id: S22, name: "Set Display Label, character count, and Searchable option in Create Text Field screen", type: userTask, lane: HR_SPEC, page: 216, next: [E22]}
+      - {id: E22, name: Custom field created in Application Composer, type: endEvent, lane: HR_SPEC, page: 216}
+      - {id: S29, name: Add the custom field to a layout in VB Studio and position it, type: userTask, lane: HR_SPEC, page: 217, next: [E29]}
+      - {id: E29, name: Custom field added to layout in VB Studio, type: endEvent, lane: HR_SPEC, page: 217}
+      - {id: S37, name: Set Read Only or Required via checkboxes and use Expression Editor for conditional required, type: userTask, lane: HR_SPEC, page: 219, next: [E37]}
+      - {id: E37, name: Field properties updated, type: endEvent, lane: HR_SPEC, page: 219}
+      - {id: S45, name: "Create a new field group and set label, maximum columns, and colspan", type: userTask, lane: HR_SPEC, page: 221, next: [E45]}
+      - {id: E45, name: Field group created and configured, type: endEvent, lane: HR_SPEC, page: 221}
+  - id: HDK-EXH-09
+    name: Work with Dynamic Tables
+    page: 222
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what happens after clicking Preview; it is assumed that a successful preview completes the extension process."
+    steps:
+      - {id: S00, name: "Start: Work with Dynamic Tables", type: startEvent, lane: APP_IMPL, page: 222, next: [S01]}
+      - {id: S01, name: Open the dynamic table, type: userTask, lane: APP_IMPL, page: 222, next: [S02]}
+      - {id: S02, name: Duplicate the default layout, type: userTask, lane: APP_IMPL, page: 222, notes: "Required if not already done; creates a working copy for changes.", next: [S03]}
+      - {id: S03, name: Open the copied layout, type: userTask, lane: APP_IMPL, page: 222, next: [S04]}
+      - {id: S04, name: Remove the unwanted field, type: userTask, lane: APP_IMPL, page: 222, notes: Hover over the field and click the X icon., next: [S05]}
+      - {id: S05, name: Locate new fields in explorer, type: userTask, lane: APP_IMPL, page: 222, next: [S06]}
+      - {id: S06, name: Select the new field, type: userTask, lane: APP_IMPL, page: 222, notes: "Click the checkbox; the field is then added and can be moved.", next: [S07]}
+      - {id: S07, name: Preview changes, type: userTask, lane: APP_IMPL, page: 222, next: [E01]}
+      - {id: E01, name: Table extended successfully, type: endEvent, lane: APP_IMPL, page: 222}
+  - id: HDK-EXH-10
+    name: Work with Dynamic Containers
+    page: 223
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains three independent procedures: 'Configure a Dynamic Container', 'Move or Remove a Template in a Container', and 'Add a Container'. These are modeled as branches from an exclusive gateway. The guide also defines the concept of cases (condition + template) which informs the configuration steps."
+    steps:
+      - {id: S01, name: Select task to perform on dynamic container, type: startEvent, lane: APP_IMPL, page: 223, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: APP_IMPL, page: 223, next: [{to: S03, label: Configure a Dynamic Container}, {to: S04, label: Move or Remove a Template in a Container}, {to: S05, label: Add a Container}]}
+      - {id: S03, name: Configure the container rule for case details panel, type: userTask, lane: APP_IMPL, page: 223, notes: "Navigate to App UIs > Oracle Fusion Service Extensions App > Service > ...; duplicate the existing rule and rename it; add the condition [role != 'Sales Representative']; remove documentsSectionTemplate.", next: [E01]}
+      - {id: S04, name: Move or remove a template in the container, type: userTask, lane: APP_IMPL, page: 224, notes: "Navigate to App UIs > Oracle Fusion Service UI Extension App > Service > ec ...; hover over a template and use up/down arrows to move or the Remove Item icon.", next: [E02]}
+      - {id: S05, name: Add a new case with templates, type: userTask, lane: APP_IMPL, page: 224, notes: "In the Dynamic Container explorer click + Case; set title via Edit icon; use Expression Editor or Select Variable for the expression; add a template using the Add Template (+) button.", next: [E03]}
+      - {id: E01, name: Configuration complete, type: endEvent, lane: APP_IMPL, page: 223}
+      - {id: E02, name: Layout updated, type: endEvent, lane: APP_IMPL, page: 224}
+      - {id: E03, name: New case added, type: endEvent, lane: APP_IMPL, page: 225}
+  - id: HDK-EXH-11
+    name: Preview, Share, and Publish an Application Extension
+    page: 225
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three actions (Preview, Share, Publish) but does not provide a procedure for each; instead it refers to external links. The flow represents the choice between those three paths."
+    steps:
+      - {id: S01, name: Select action to perform, type: startEvent, lane: HR_SPEC, page: 225, next: [{to: S02, label: Preview}, {to: S03, label: Share}, {to: S04, label: Publish}]}
+      - {id: S02, name: Preview the layout, type: userTask, lane: HR_SPEC, page: 225, notes: Use the Preview action to view your application extensions., next: [E01]}
+      - {id: S03, name: Share with team, type: userTask, lane: HR_SPEC, page: 225, notes: Use the Share action to have your team view your application extensions., next: [E01]}
+      - {id: S04, name: Publish extension, type: userTask, lane: HR_SPEC, page: 225, notes: Use the Publish action to make your extensions available., next: [E01]}
+      - {id: E01, name: "Extension previewed, shared or published", type: endEvent, lane: HR_SPEC, page: 226}
+- id: HDK-CHP
+  name: Configure HCM Pages with the Help Desk Link
+  chapter: 25
+  page: 227
+  processes:
+  - id: HDK-CHP-01
+    name: How to Provide User Access to Help Desk
+    page: 227
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three independent methods to provide Help Desk access: via a Springboard icon, as a Quick Action, or by adding a link directly on an HCM page. Each method is modeled under its own branch from the 'Which entry point?' gateway."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: HR_APP_ADMIN, page: 227, next: [S02]}
+      - {id: S02, name: "Which entry point?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 227, next: [{to: S03, label: Springboard}, {to: S14, label: Quick Action}, {to: S21, label: HCM Page}]}
+      - {id: S03, name: Add Help Desk as a Springboard icon, type: userTask, lane: HR_APP_ADMIN, page: 227, notes: "Includes entering sandbox with Structure/Page Composer, selecting the group, creating page entry, setting name/icon/group, and configuring visibility (Navigator, Springboard, Mobile), link type, secure destination, and URL.", next: [S13]}
+      - {id: S13, name: Verify on Navigation Configuration page, type: userTask, lane: HR_APP_ADMIN, page: 227, next: [E01]}
+      - {id: S14, name: Add Help Desk as a Quick Action, type: userTask, lane: HR_APP_ADMIN, page: 227, notes: "Includes entering sandbox with Structure/Page Composer, selecting the group and top-level group, creating under the Quick Action tab, setting name/icon/group, visibility, link type, secure destination, and URL.", next: [S20]}
+      - {id: S20, name: Verify on Quick Actions page, type: userTask, lane: HR_APP_ADMIN, page: 228, next: [E02]}
+      - {id: S21, name: Add link to a Page Composer-enabled HCM page, type: userTask, lane: HR_APP_ADMIN, page: 227, notes: "Navigate to the target page, open Structure via Page Composer, enter edit mode on the area, and add the Next Gen Help Desk link in the <Hyperlink> component.", next: [E03]}
+      - {id: E01, name: Springboard entry verified, type: endEvent, lane: HR_APP_ADMIN, page: 227}
+      - {id: E02, name: Quick Action verified, type: endEvent, lane: HR_APP_ADMIN, page: 228}
+      - {id: E03, name: HCM page link added, type: endEvent, lane: HR_APP_ADMIN, page: 227}
+- id: HDK-ABT
+  name: About This Guide
+  chapter: 26
+  page: 1
+  doc: using_help_desk
+  processes:
+  - id: HDK-ABT-01
+    name: Audience and Scope
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: HDK-ABT-02
+    name: Related Guides
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+- id: HDK-BAS
+  name: The Basics
+  chapter: 27
+  page: 3
+  doc: using_help_desk
+  processes:
+  - id: HDK-BAS-01
+    name: Navigating Help Desk
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several actions available on the My Help and Help Desk Requests pages (e.g., browse popular articles, save a new search, drill into details) which are grouped under the landing page steps; the dashboard section is included as it describes navigation to role-specific infolets."
+    steps:
+      - {id: S01, name: Start on the Home page, type: startEvent, lane: EMPLOYEE, page: 3, next: [S02]}
+      - {id: S02, name: Choose navigation path to Help Desk, type: exclusiveGateway, lane: EMPLOYEE, page: 3, next: [{to: S03, label: Click Help Desk and My Help}, {to: S04, label: "Use Navigator > Help Desk"}]}
+      - {id: S03, name: Land on the My Help page, type: userTask, lane: EMPLOYEE, page: 4, notes: "Employees can browse popular articles, search knowledge, view/search requests, and use Create Request.", next: [S05]}
+      - {id: S04, name: Land on the Help Desk Requests page, type: userTask, lane: EMPLOYEE, page: 3, notes: Agents can select saved searches and search for help desk requests., next: [S05]}
+      - {id: S05, name: Perform Help Desk actions, type: userTask, lane: EMPLOYEE, page: 5, notes: "Includes refreshing the page, creating a new request, saving a search, viewing open requests, and drilling into details.", next: [S06]}
+      - {id: S06, name: Open Dashboard via dashboard icon, type: userTask, lane: EMPLOYEE, page: 6, notes: "Opens a new tab showing role-specific infolets (e.g., Pending My Actions, Team Resolve Time).", next: [E01]}
+      - {id: E01, name: Navigation complete, type: endEvent, lane: EMPLOYEE, page: 6}
+  - id: HDK-BAS-02
+    name: Notifications
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific notifications are configured by an administrator or manager; it only notes that they are predefined. The Groovy script mentioned is a separate configuration item and is not part of the user procedure."
+    steps:
+      - {id: S00, name: "Start: Notifications", type: startEvent, lane: EMPLOYEE, page: 7, next: [S01]}
+      - {id: S01, name: Start on the Home page, type: userTask, lane: EMPLOYEE, page: 7, next: [S02]}
+      - {id: S02, name: "Click Notifications (the bell icon)", type: userTask, lane: EMPLOYEE, page: 7, notes: Opens the Notifications window. Requires SVC_NAVIGATE_TO_SERVICE_CENTER_FROM_NOTIFICATIONS_PRIV privilege., next: [S03]}
+      - {id: S03, name: Choose an action for a bell notification, type: exclusiveGateway, lane: EMPLOYEE, page: 7, next: [{to: S04, label: Search}, {to: S05, label: Take further action on a record}, {to: S06, label: Dismiss}]}
+      - {id: S04, name: Search for notifications by keyword, type: userTask, lane: EMPLOYEE, page: 7, next: [E01]}
+      - {id: S05, name: Click a notification link to take further action, type: userTask, lane: EMPLOYEE, page: 7, notes: "Marks the notification as read and clears it from the list. For escalated help desk requests, this takes you to the activity feed.", next: [E01]}
+      - {id: S06, name: Click Dismiss, type: userTask, lane: EMPLOYEE, page: 8, notes: Marks the notification as read and removes it from the list., next: [E01]}
+      - {id: E01, name: Bell notification action complete, type: endEvent, lane: EMPLOYEE, page: 8}
+- id: HDK-MHE
+  name: My Help for Employees
+  chapter: 28
+  page: 9
+  doc: using_help_desk
+  processes:
+  - id: HDK-MHE-01
+    name: Knowledge
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at step S04 because the section from page 13 onward belongs to a different process ('My Help Desk Requests'). The guidance on creating a new request is included in the notes for steps S02 and S04."
+    steps:
+      - {id: S01, name: Start at My Help page, type: startEvent, lane: EMPLOYEE, page: 9, next: [S02]}
+      - {id: S02, name: Browse Popular Articles, type: userTask, lane: EMPLOYEE, page: 9, notes: Use the arrow icon to scroll or click an article to view details. Creating a new request from here defaults category/product to the same as the article., next: [S03]}
+      - {id: S03, name: Search Knowledge, type: userTask, lane: EMPLOYEE, page: 10, notes: "If no relevant popular article is found, search by topic.", next: [S04]}
+      - {id: S04, name: Enter a topic in the search bar, type: userTask, lane: EMPLOYEE, page: 11, notes: "Filters below show open requests, resolved requests, and knowledge articles. Clicking an article shows details; creating a new request from here defaults category/product to the same as the article.", next: [E01]}
+      - {id: E01, name: End of Knowledge process, type: endEvent, lane: EMPLOYEE, page: 12}
+  - id: HDK-MHE-02
+    name: My Help Desk Requests
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes four independent tasks: View/Search, Create, Update/Close, and Copy a request; these are modeled as branches from an exclusive gateway. The 'Create' path includes the configuration of fields (Subject, Severity, Category, Product Group, Primary Point of Contact, Installed Base Asset) in its notes."
+    steps:
+      - {id: S01, name: Start at My Help page, type: startEvent, lane: EMPLOYEE, page: 13, next: [S02]}
+      - {id: S02, name: "Which action do you want to perform?", type: exclusiveGateway, lane: EMPLOYEE, page: 13, next: [{to: S03, label: View or Search}, {to: S04, label: Create a new request}, {to: S05, label: Update an existing request}, {to: S06, label: Copy an existing request}]}
+      - {id: S03, name: View or search for a request, type: userTask, lane: EMPLOYEE, page: 14, notes: "Click the name in the list on My Help; if not found, enter terms in the search bar and click the icon.", next: [E01]}
+      - {id: S04, name: Create a new help desk request, type: userTask, lane: EMPLOYEE, page: 17, notes: "Click Create Request (select type if dropdown is shown). Fields: Subject (required), Severity, Category, Product Group, Primary Point of Contact, Installed Base Asset (if applicable), Detailed Description, and Attachments.", next: [E02]}
+      - {id: S05, name: Update or close a request, type: userTask, lane: EMPLOYEE, page: 19, notes: "Use the bullet list icon to edit details/messages; select Close Help Desk Request from the Assistant drop-down and enter a description before saving.", next: [E03]}
+      - {id: S06, name: Copy an existing request, type: userTask, lane: EMPLOYEE, page: 21, notes: "Open Overview page; enter Copy (or Clone/Duplicate) in the Action Bar; select Copy Help Desk Request from suggestions.", next: [S07]}
+      - {id: S07, name: Fill new copy details and submit, type: userTask, lane: EMPLOYEE, page: 22, notes: "Enter a new Title (required), modify other fields as needed, select the Assigned To employee, optionally check Copy All Contacts, then click Copy.", next: [E04]}
+      - {id: E01, name: View/Search complete, type: endEvent, lane: EMPLOYEE, page: 21}
+      - {id: E02, name: New request saved and visible on My Help list, type: endEvent, lane: EMPLOYEE, page: 18}
+      - {id: E03, name: Request status updated to resolved on My Help page, type: endEvent, lane: EMPLOYEE, page: 21}
+      - {id: E04, name: New copied request created in new tab, type: endEvent, lane: EMPLOYEE, page: 22}
+- id: HDK-HDR
+  name: Help Desk Requests for Agents
+  chapter: 29
+  page: 23
+  doc: using_help_desk
+  processes:
+  - id: HDK-HDR-01
+    name: Saved Searches
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct tasks with no stated order: switching a saved search, creating a new one, and managing existing searches (including admin-only steps). Each is modeled as an independent branch from the start event."
+    steps:
+      - {id: S01, name: Switch to a Different Saved Search, type: startEvent, lane: EMPLOYEE, page: 23, next: [E01, S02, S03]}
+      - {id: E01, name: Switch Saved Search Complete, type: endEvent, lane: EMPLOYEE, page: 23}
+      - {id: S02, name: Create a New Saved Search, type: userTask, lane: EMPLOYEE, page: 23, notes: "Steps: select starting search on list page; add filters in Search bar; adjust columns/order via Actions icon; Save with name.", next: [E02]}
+      - {id: E02, name: New Saved Search Created, type: endEvent, lane: EMPLOYEE, page: 24}
+      - {id: S03, name: Manage Existing Saved Searches, type: userTask, lane: HR_APP_ADMIN, page: 24, notes: "Includes admin-only visibility filter; actions to rename, share (self/everyone/roles), delete, set as default, and hide/show from list.", next: [E03]}
+      - {id: E03, name: Saved Search Management Complete, type: endEvent, lane: HR_APP_ADMIN, page: 25}
+  - id: HDK-HDR-02
+    name: Lists
+    page: 25
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: An agent needs to find help desk requests in a list, type: startEvent, lane: HR_SPEC, page: 25, next: [S02]}
+      - {id: S02, name: "Choose the saved search to start from, which sets the scope, such as All Open HR Help Desk Requests or My Open HR Help Desk Requests", type: userTask, lane: HR_SPEC, page: 25, next: [S03]}
+      - {id: S03, name: "Enter one or more complete words in the Search bar, which matches the title and related information such as the contact name or request number, and press Enter", type: userTask, lane: HR_SPEC, page: 25, next: [S04]}
+      - {id: S04, name: "Refine the search with partial words, exact phrases and operators", type: userTask, lane: HR_SPEC, page: 26, next: [S05]}
+      - {id: S05, name: "Save the search for reuse, or delete a saved search with Actions > Delete, then click Done", type: userTask, lane: HR_SPEC, page: 25, next: [E01]}
+      - {id: E01, name: Requests found, type: endEvent, lane: HR_SPEC, page: 30}
+  - id: HDK-HDR-03
+    name: Help Desk Request List Page
+    page: 30
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Help Desk Request List Page", type: startEvent, lane: EMPLOYEE, page: 30, next: [S01]}
+      - {id: S01, name: Navigate to Help Desk Requests, type: userTask, lane: EMPLOYEE, page: 30, next: [S02]}
+      - {id: S02, name: Select a saved search or create one, type: userTask, lane: EMPLOYEE, page: 31, notes: "The default view is 'My Open Help Desk Requests'. The Search bar lists available searches and actions.", next: [S03]}
+      - {id: S03, name: Apply filters to the list, type: userTask, lane: EMPLOYEE, page: 31, notes: "Remove criteria by clicking the x icon; add new terms via the Search bar.", next: [S04]}
+      - {id: S04, name: Manage list display and export, type: userTask, lane: EMPLOYEE, page: 31, notes: "Actions include saving search criteria, exporting to CSV/XLS, adding or hiding columns.", next: [S05]}
+      - {id: S05, name: Refresh the list, type: userTask, lane: EMPLOYEE, page: 31, next: [S06]}
+      - {id: S06, name: Open Analytics dashboard, type: userTask, lane: EMPLOYEE, page: 31, next: [S07]}
+      - {id: S07, name: Create a new Help Desk request, type: userTask, lane: EMPLOYEE, page: 31, next: [S08]}
+      - {id: S08, name: Manage columns and sort by relevance, type: userTask, lane: EMPLOYEE, page: 32, notes: Columns can be reordered by dragging or resized. Sort by relevance is an option., next: [S09]}
+      - {id: S09, name: Assign a request to yourself, type: userTask, lane: EMPLOYEE, page: 32, next: [S10]}
+      - {id: S10, name: Group requests by attributes, type: userTask, lane: EMPLOYEE, page: 32, notes: Results are displayed in a summarized group that can be expanded., next: [E01]}
+      - {id: E01, name: List page overview complete, type: endEvent, lane: EMPLOYEE, page: 32}
+  - id: HDK-HDR-04
+    name: Help Desk Request Details Page
+    page: 32
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Click a Request Number on the Help Desk Request List page, type: startEvent, lane: HR_SPEC, page: 32, notes: The Help Desk Request Details page opens. Next and Back arrows move through the list of requests., next: [S02]}
+      - {id: S02, name: Review Summary and Pinned regions, type: userTask, lane: HR_SPEC, page: 34, notes: "Summary shows key fields that have values; the Pinned region keeps the problem description visible.", next: [S03]}
+      - {id: S03, name: Review Pending and Recommendation regions, type: userTask, lane: HR_SPEC, page: 34, notes: "Open actions, plans and knowledge articles; actions due in the next 24 hours show first.", next: [S04]}
+      - {id: S04, name: Update the action or plan or link a recommended knowledge article, type: userTask, lane: HR_SPEC, page: 34, notes: Completed items move to the Activity stream., next: [S05]}
+      - {id: S05, name: Review related information, type: userTask, lane: HR_SPEC, page: 34, notes: "Contacts, milestones, attachments, team members, actions and plans; click a link to view and edit the related fields.", next: [S06]}
+      - {id: S06, name: Reply to messages or start a conversation, type: userTask, lane: HR_SPEC, page: 34, notes: "Reply in-line; the conversations tab starts a conversation with someone not on the request team.", next: [S07]}
+      - {id: S07, name: Open full details to edit multiple fields, type: userTask, lane: HR_SPEC, page: 35, next: [E01]}
+      - {id: E01, name: Help desk request reviewed, type: endEvent, lane: HR_SPEC, page: 35}
+  - id: HDK-HDR-05
+    name: Create a Help Desk Request
+    page: 36
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create a Help Desk Request", type: startEvent, lane: EMPLOYEE, page: 36, next: [S01]}
+      - {id: S01, name: Navigate to Help Desk Request List and click Create Request, type: userTask, lane: EMPLOYEE, page: 36, next: [S02]}
+      - {id: S02, name: Enter a Subject, type: userTask, lane: EMPLOYEE, page: 36, notes: This is the only required field on this page., next: [S03]}
+      - {id: S03, name: Select a Primary Point of Contact, type: userTask, lane: EMPLOYEE, page: 36, next: [S04]}
+      - {id: S04, name: Select a Queue or leave blank for auto-assignment, type: userTask, lane: EMPLOYEE, page: 36, next: [S05]}
+      - {id: S05, name: Select a Severity level, type: userTask, lane: EMPLOYEE, page: 36, next: [S06]}
+      - {id: S06, name: Select an Assigned To person or leave blank for auto-assignment, type: userTask, lane: EMPLOYEE, page: 36, next: [S07]}
+      - {id: S07, name: Select a Category, type: userTask, lane: EMPLOYEE, page: 36, next: [S08]}
+      - {id: S08, name: Select a Product Group, type: userTask, lane: EMPLOYEE, page: 36, next: [S09]}
+      - {id: S09, name: Select the Installed Base Asset, type: userTask, lane: EMPLOYEE, page: 36, notes: Type at least three characters to see results., next: [S10]}
+      - {id: S10, name: Select the Channel Type, type: userTask, lane: EMPLOYEE, page: 36, next: [S11]}
+      - {id: S11, name: Turn on the Critical switch if applicable, type: userTask, lane: EMPLOYEE, page: 36, next: [S12]}
+      - {id: S12, name: Enter the Detailed Description, type: userTask, lane: EMPLOYEE, page: 36, notes: "Use # to insert SmartText or use type-ahead search.", next: [S13]}
+      - {id: S13, name: Attach files and add a URL if needed, type: userTask, lane: EMPLOYEE, page: 36, notes: "Drag and drop or use Add (+) for attachments; enter the URL then click Add URL.", next: [S14]}
+      - {id: S14, name: Click Save, type: userTask, lane: EMPLOYEE, page: 36, next: [E01]}
+      - {id: E01, name: Help Desk Request Details page is displayed, type: endEvent, lane: EMPLOYEE, page: 36}
+  - id: HDK-HDR-06
+    name: Copy a Help Desk Request
+    page: 36
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Copy a Help Desk Request", type: startEvent, lane: EMPLOYEE, page: 36, next: [S01]}
+      - {id: S01, name: Open the Help Desk Request to copy, type: userTask, lane: EMPLOYEE, page: 36, next: [S02]}
+      - {id: S02, name: Enter Copy in the Assistant, type: userTask, lane: EMPLOYEE, page: 36, notes: Synonyms Clone or Duplicate are also accepted, next: [S03]}
+      - {id: S03, name: Select Copy Help Desk Request from the suggested actions list, type: userTask, lane: EMPLOYEE, page: 36, next: [E01]}
+      - {id: E01, name: Copy Help Desk Request page displayed in a new tab with pre-populated data, type: endEvent, lane: EMPLOYEE, page: 37}
+  - id: HDK-HDR-07
+    name: Edit a Help Desk Request Using the Details Page
+    page: 37
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A help desk request needs to be changed or copied, type: startEvent, lane: HR_SPEC, page: 37, next: [S02]}
+      - {id: S02, name: "Copy the request or edit it?", type: exclusiveGateway, lane: HR_SPEC, page: 37, next: [{to: S03, label: Copy}, {to: S08, label: Edit}]}
+      - {id: S03, name: "Open the Copy Help Desk Request page, which opens in a new tab with the request's data", type: userTask, lane: HR_SPEC, page: 37, next: [S04]}
+      - {id: S04, name: "Enter a title, the only required field, and modify other fields as needed", type: userTask, lane: HR_SPEC, page: 37, next: [S05]}
+      - {id: S05, name: Select the agent to assign the request to, type: userTask, lane: HR_SPEC, page: 37, next: [S06]}
+      - {id: S06, name: Select Copy All Contacts and Copy All Team Members if wanted, type: userTask, lane: HR_SPEC, page: 37, next: [S07]}
+      - {id: S07, name: "Click Copy; the Overview page shows the new request", type: userTask, lane: HR_SPEC, page: 37, next: [E01]}
+      - {id: S08, name: "Use the Action Bar on the Details page: place the cursor in it, pick a frequently used action or type an action or search word and select a suggestion", type: userTask, lane: HR_SPEC, page: 38, next: [S09]}
+      - {id: S09, name: Edit the fields of the selected request and save, type: userTask, lane: HR_SPEC, page: 39, next: [E01]}
+      - {id: E01, name: Help desk request copied or edited, type: endEvent, lane: HR_SPEC, page: 40}
+  - id: HDK-HDR-08
+    name: Edit a Help Desk Request Using the Full Details Page
+    page: 40
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as a series of independent tasks since no order is stated; each branch from the 'Which task?' gateway leads to its own end event."
+    steps:
+      - {id: S00, name: "Start: Edit a Help Desk Request Using the Full Details Page", type: startEvent, lane: EMPLOYEE, page: 40, next: [S01]}
+      - {id: S01, name: Navigate to Full Details page, type: userTask, lane: EMPLOYEE, page: 40, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: EMPLOYEE, page: 41, next: [{to: S03, label: Update Summary}, {to: S04, label: Update Solution Details}, {to: S05, label: Update Milestones}, {to: S06, label: Update Contacts}, {to: S07, label: Update Attachments}, {to: S08, label: Update Team}, {to: S09, label: Update Asset and Work Order}]}
+      - {id: S03, name: Update Summary fields, type: userTask, lane: EMPLOYEE, page: 41, notes: "Fields include Subject, Status, Severity, Category, Product Group, Primary Point of Contact, Queue, Assigned To, Channel Type, Detailed Description; select Critical checkbox for reporting.", next: [E02]}
+      - {id: S04, name: Update Solution Details, type: userTask, lane: EMPLOYEE, page: 41, notes: "Only available after Resolve Service Request action; fields are Outcome, Resolution, and Solution Description.", next: [E03]}
+      - {id: S05, name: Update Milestones, type: userTask, lane: EMPLOYEE, page: 42, notes: "Edit Due Date via the date picker; use Agent Completed slider to acknowledge completion and enter comments.", next: [E04]}
+      - {id: S06, name: Manage Contacts, type: userTask, lane: EMPLOYEE, page: 43, notes: "Add via Add Contact; set access to Regular or None for non-primary contacts; cannot delete a primary contact.", next: [E05]}
+      - {id: S07, name: Manage Attachments, type: userTask, lane: EMPLOYEE, page: 43, notes: "Drag files to attach; use Add URL for URLs; edit or remove via the ellipsis button.", next: [E06]}
+      - {id: S08, name: Manage Team members, type: userTask, lane: EMPLOYEE, page: 43, notes: "Add via Add Team Member; remove with trash can icon; only one resource may be assigned to the request.", next: [E07]}
+      - {id: S09, name: Update Asset and Work Order, type: userTask, lane: EMPLOYEE, page: 43, next: [S10]}
+      - {id: S10, name: Search and select asset, type: userTask, lane: EMPLOYEE, page: 50, next: [S11]}
+      - {id: S11, name: Create and save Work Order, type: userTask, lane: EMPLOYEE, page: 50, notes: "Fields: Work Order Type, Work Order Sub Type, Organization Code, Maintenance Work Definition, Start Date, Priority, Description.", next: [E08]}
+      - {id: E02, name: Summary updated, type: endEvent, lane: EMPLOYEE, page: 41}
+      - {id: E03, name: Solution Details updated, type: endEvent, lane: EMPLOYEE, page: 41}
+      - {id: E04, name: Milestones updated, type: endEvent, lane: EMPLOYEE, page: 42}
+      - {id: E05, name: Contacts updated, type: endEvent, lane: EMPLOYEE, page: 43}
+      - {id: E06, name: Attachments updated, type: endEvent, lane: EMPLOYEE, page: 43}
+      - {id: E07, name: Team members updated, type: endEvent, lane: EMPLOYEE, page: 43}
+      - {id: E08, name: Asset and Work Order saved, type: endEvent, lane: EMPLOYEE, page: 50}
+  - id: HDK-HDR-09
+    name: Resolve a Help Desk Request
+    page: 44
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A help desk request is ready to be resolved, type: startEvent, lane: HR_SPEC, page: 44, next: [S02]}
+      - {id: S02, name: "Open the Help Desk Request Details page and review the recommended knowledge articles, which match the request's category and product", type: userTask, lane: HR_SPEC, page: 44, next: [S03]}
+      - {id: S03, name: "Link the article to the request, share it by email (with optional inline attachments, previewing the email), or dismiss it as Not Helpful", type: userTask, lane: HR_SPEC, page: 44, next: [S04]}
+      - {id: S04, name: "Asset related? Search for the asset by entering three or more characters in IB Asset Information and select it", type: userTask, lane: HR_SPEC, page: 44, next: [S05]}
+      - {id: S05, name: "Add a maintenance work order in the Maintenance Work Orders section, complete its fields and save", type: userTask, lane: HR_SPEC, page: 44, next: [S06]}
+      - {id: S06, name: "Set the request's status and resolution details and close it", type: userTask, lane: HR_SPEC, page: 46, next: [E01]}
+      - {id: E01, name: Help desk request resolved, type: endEvent, lane: HR_SPEC, page: 47}
+- id: HDK-MEC
+  name: Message Center
+  chapter: 30
+  page: 47
+  doc: using_help_desk
+  processes:
+  - id: HDK-MEC-01
+    name: Internal Conversations
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which user role performs these actions; they are modeled as a general user task. The 'Reply to Messages' section is split into three parallel branches based on the channel type chosen during creation."
+    steps:
+      - {id: S00, name: "Start: Internal Conversations", type: startEvent, lane: EMPLOYEE, page: 47, next: [S01]}
+      - {id: S01, name: Open Help Desk Request Overview and select Start Internal Conversation, type: userTask, lane: EMPLOYEE, page: 47, next: [S02]}
+      - {id: S02, name: Select Channel Type and corresponding Channel, type: userTask, lane: EMPLOYEE, page: 47, notes: "Options: Email (Email channel), Slack (Slack workspace), Web (Web), Microsoft Teams (Microsoft Teams)", next: [S03]}
+      - {id: S03, name: Set recipients and content, type: userTask, lane: EMPLOYEE, page: 47, notes: "Use To field (Cc/Bcc for Email); use # for SmartText; attach files via Attachment icon", next: [S04]}
+      - {id: S04, name: Click Send, type: userTask, lane: EMPLOYEE, page: 48, next: [S05]}
+      - {id: S05, name: "Which channel type to reply?", type: exclusiveGateway, lane: EMPLOYEE, page: 48, next: [{to: S06, label: Email}, {to: S07, label: Slack}, {to: S08, label: Microsoft Teams}, {to: S09, label: Web}]}
+      - {id: S06, name: Reply via email client, type: userTask, lane: EMPLOYEE, page: 48, next: [E01]}
+      - {id: S07, name: Reply via Slack app, type: userTask, lane: EMPLOYEE, page: 48, notes: "Two options: use 'Reply to Help Desk Request' button or native Reply with @AppName mention", next: [E01]}
+      - {id: S08, name: Reply via Microsoft Teams app, type: userTask, lane: EMPLOYEE, page: 49, notes: "Two options: use 'Reply to Help Desk Request' button or native Reply with @AppName mention", next: [E01]}
+      - {id: S09, name: Navigate to My New Messages and reply, type: userTask, lane: EMPLOYEE, page: 49, notes: "Path: Help Desk > Quick Actions > My New Messages; click Reply on the message; enter content and Send", next: [E01]}
+      - {id: E01, name: Conversation thread added to activity feed, type: endEvent, lane: EMPLOYEE, page: 49}
+- id: HDK-APL
+  name: Actions and Plans
+  chapter: 31
+  page: 51
+  doc: using_help_desk
+  processes:
+  - id: HDK-APL-01
+    name: Overview of Actions and Plans
+    page: 51
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-APL-02
+    name: Actions
+    page: 51
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "An individual task, appointment or other event must be done to close a help desk request", type: startEvent, lane: HR_SPEC, page: 51, next: [S02]}
+      - {id: S02, name: Open the Help Desk Request Detail page of the request, type: userTask, lane: HR_SPEC, page: 51, next: [S03]}
+      - {id: S03, name: "In the Action Bar enter Add Action and press Enter, or select it from the suggestions", type: userTask, lane: HR_SPEC, page: 51, next: [S04]}
+      - {id: S04, name: "Select the action type from the list: task, activity, appointment, case, opportunity, help desk request or service request", type: userTask, lane: HR_SPEC, page: 52, next: [S05]}
+      - {id: S05, name: Review the field values used to create the action in the Pending region and change any that are wrong, type: userTask, lane: HR_SPEC, page: 52, next: [S06]}
+      - {id: S06, name: "Click Submit; the action appears in the Pending or Recommendation region", type: userTask, lane: HR_SPEC, page: 52, next: [E01]}
+      - {id: E01, name: Action added to the request, type: endEvent, lane: HR_SPEC, page: 53}
+  - id: HDK-APL-03
+    name: Plans
+    page: 53
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several independent tasks (Update notes for an action, Modify details of an action, Dismiss a recommendation, Add a plan, View diagram, Refresh a plan, Update notes for a plan, Edit actions in a plan). These are modeled as parallel branches from the start."
+    steps:
+      - {id: S01, name: Select an action management task, type: startEvent, lane: HR_SPEC, page: 53, next: [{to: S02, label: Update notes for an action}, {to: S03, label: Modify details of an action}, {to: S04, label: Dismiss a recommendation}, {to: S05, label: Add a plan}, {to: S06, label: View diagram of the plan}, {to: S07, label: Refresh the plan}, {to: S08, label: Update notes for a plan}, {to: S09, label: Edit actions in a plan}]}
+      - {id: S02, name: Enter notes and save, type: userTask, lane: HR_SPEC, page: 53, notes: "Navigation depends on region: Pending (More > Update Notes), Recommendation (drop-down list), or Actions and Plans panel (More > Update Notes).", next: [E01]}
+      - {id: S03, name: Edit fields and save, type: userTask, lane: HR_SPEC, page: 53, notes: "Navigation depends on region: Pending (Edit or Edit in Browser Tab), Recommendation (drop-down list), Actions and Plans panel (More > View Details).", next: [E01]}
+      - {id: S04, name: Dismiss recommendation, type: userTask, lane: HR_SPEC, page: 53, notes: "Clicked in Recommendation region; dismissed items move to Pending.", next: [E01]}
+      - {id: S05, name: Add plan via Action Bar, type: userTask, lane: HR_SPEC, page: 53, notes: "Navigate to Details page; enter Add Action Plan in Action Bar and select from list.", next: [E01]}
+      - {id: S06, name: View plan diagram, type: userTask, lane: HR_SPEC, page: 54, notes: "Enter show Actions and Plans in Action Bar; select More > View Diagram.", next: [E01]}
+      - {id: S07, name: Refresh plan with latest updates, type: userTask, lane: HR_SPEC, page: 54, notes: "Select More > Refresh.", next: [E01]}
+      - {id: S08, name: Update notes for a plan, type: userTask, lane: HR_SPEC, page: 54, notes: "Select More > Update Notes.", next: [E01]}
+      - {id: S09, name: Expand and edit actions in plan, type: userTask, lane: HR_SPEC, page: 54, notes: "Click arrow to expand; mark complete or update notes/details per action guidance.", next: [E01]}
+      - {id: E01, name: Task completed, type: endEvent, lane: HR_SPEC, page: 54}
+- id: HDK-ACH
+  name: 'APPENDIX: Using Classic HR Help Desk'
+  chapter: 32
+  page: 55
+  doc: using_help_desk
+  processes:
+  - id: HDK-ACH-01
+    name: Create and Edit HR Service Requests
+    page: 55
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Overview and Default Queue' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Create and Edit HR Service Requests", type: startEvent, lane: HR_SPEC, page: 55, next: [S01]}
+      - {id: S01, name: Open HR Service Requests page, type: userTask, lane: HR_SPEC, page: 55, next: [S02]}
+      - {id: S02, name: "Choose action: Create or Edit", type: exclusiveGateway, lane: HR_SPEC, page: 55, next: [{to: S03, label: Create}, {to: S08, label: Edit}]}
+      - {id: S03, name: Fill out new SR details, type: userTask, lane: HR_SPEC, page: 55, notes: "Includes title, primary contact (with terminated worker option), severity, category, product, queue, assigned resource, channel type, and detail text.", next: [S04]}
+      - {id: S04, name: Attach documentation, type: userTask, lane: HR_SPEC, page: 55, next: [S05]}
+      - {id: S05, name: Save and Continue or Save and Close, type: exclusiveGateway, lane: HR_SPEC, page: 55, next: [{to: E01, label: Save and Close}, {to: S06, label: Save and Continue}]}
+      - {id: S06, name: Re-enter core fields on Edit page, type: userTask, lane: HR_SPEC, page: 56, notes: "Steps 2 through 4 of the 'Edit' section: title, primary contact, severity, and category.", next: [E02]}
+      - {id: S08, name: Open existing SR for editing, type: userTask, lane: HR_SPEC, page: 56, next: [S07]}
+      - {id: S07, name: Perform optional tab actions, type: userTask, lane: HR_SPEC, page: 56, notes: "Optional: add contacts (Contacts), team members (Team), link articles (Linked Articles), or view audit history.", next: [S09]}
+      - {id: S09, name: Perform actions from menu, type: userTask, lane: HR_SPEC, page: 56, notes: "Optional: Get Link, Run Queue Assignment, or Update Service Request Milestones.", next: [E03]}
+      - {id: E01, name: New SR saved and closed, type: endEvent, lane: HR_SPEC, page: 56}
+      - {id: E02, name: Existing SR updated via continuation, type: endEvent, lane: HR_SPEC, page: 56}
+      - {id: E03, name: Existing SR saved and closed, type: endEvent, lane: HR_SPEC, page: 56}
+  - id: HDK-ACH-02
+    name: Overview and Default Queue
+    page: 57
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HDK-ACH-03
+    name: Queues Dashboard
+    page: 58
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Work with Queues' is excluded per instructions; only the overview and reference tables on pages 58–61 are modeled."
+    steps:
+      - {id: S00, name: "Start: Queues Dashboard", type: startEvent, lane: HR_SPEC, page: 58, next: [S01]}
+      - {id: S01, name: View queue statistics, type: userTask, lane: HR_SPEC, page: 58, next: [S02]}
+      - {id: S02, name: Select time interval for assigned/received/abandoned metrics, type: userTask, lane: HR_SPEC, page: 59, notes: "The guide specifies different intervals (e.g., 4 hours for Assigned, 8 hours for Received, 2 hours for Abandoned) depending on the desired view.", next: [S03]}
+      - {id: S03, name: View real-time channel metrics, type: userTask, lane: HR_SPEC, page: 60, next: [S04]}
+      - {id: S04, name: Toggle Show Nonreal-Time to view all interactions, type: userTask, lane: HR_SPEC, page: 60, next: [E01]}
+      - {id: E01, name: Queue information reviewed, type: endEvent, lane: HR_SPEC, page: 61}
+  - id: HDK-ACH-04
+    name: Work with Queues
+    page: 61
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains several independent tasks (Create a Queue, Edit a Queue, Delete a Queue, Search for a Queue) with no stated order; each is modeled as an alternative branch from the start. The 'What happens when you change queue properties?' table and the field definitions are reference material and not part of the process flow."
+    steps:
+      - {id: S01, name: Select a task to perform on queues, type: startEvent, lane: HR_APP_ADMIN, page: 61, next: [{to: S02, label: Create a Queue}, {to: S03, label: Edit an existing Queue}, {to: S04, label: Delete a Queue}, {to: S05, label: Search for a Queue}]}
+      - {id: S02, name: "Create the new queue with name, description, and distribution type", type: userTask, lane: HR_APP_ADMIN, page: 61, next: [S03]}
+      - {id: S03, name: Configure optional routing and overflow settings, type: userTask, lane: HR_APP_ADMIN, page: 62, notes: "Routing is only applicable for Automatic distribution; Overflow Criteria is only visible when using Omnichannel Routing.", next: [E01]}
+      - {id: S04, name: Remove the queue from the system, type: userTask, lane: HR_APP_ADMIN, page: 63, next: [E02]}
+      - {id: S05, name: "Query the queue list by name, description, status, or distribution type", type: userTask, lane: HR_APP_ADMIN, page: 64, next: [E03]}
+      - {id: E01, name: Queue created and saved, type: endEvent, lane: HR_APP_ADMIN, page: 62}
+      - {id: E02, name: Queue deleted, type: endEvent, lane: HR_APP_ADMIN, page: 63}
+      - {id: E03, name: Search results displayed, type: endEvent, lane: HR_APP_ADMIN, page: 64}
+  - id: HDK-ACH-05
+    name: Assign Agents
+    page: 64
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process branches at step S03 based on whether a manual or automatic distribution is selected; each branch reflects the different assignment model described in the guide."
+    steps:
+      - {id: S01, name: Start agent assignment setup, type: startEvent, lane: HR_SPEC, page: 64, next: [S02]}
+      - {id: S02, name: Specify queue search criteria, type: userTask, lane: HR_SPEC, page: 64, notes: "Select one or more of: Name, Description, Enabled/Disabled/All (for enabled queues), and Distribution type.", next: [S03]}
+      - {id: S03, name: "Which distribution option?", type: exclusiveGateway, lane: HR_SPEC, page: 64, next: [{to: S04, label: Manual}, {to: S05, label: Automatic}]}
+      - {id: S04, name: Assign agents to manual queue, type: userTask, lane: HR_SPEC, page: 65, notes: "The service manager or an agent with permissions assigns/reassigns each work item; agents can also assign to themselves.", next: [E01]}
+      - {id: S05, name: Configure automatic assignment rules, type: userTask, lane: HR_SPEC, page: 65, notes: "Assignment is based on rules; agents must be signed in, available, and have capacity. Requires Omnichannel enabled by administrator.", next: [E01]}
+      - {id: E01, name: Agent assignment configured, type: endEvent, lane: HR_SPEC, page: 65}
+  - id: HDK-ACH-06
+    name: Agent Availability and Presence
+    page: 65
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide defines two distinct concepts: agent status (presence/availability) and queue ownership. The process is modeled as a choice between configuring the agent's presence or setting up a queue owner."
+    steps:
+      - {id: S01, name: Agent signs in to the application, type: startEvent, lane: EMPLOYEE, page: 65, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: EMPLOYEE, page: 65, next: [{to: S03, label: Set Presence and Availability}, {to: S04, label: Add Queue Owner field to page layouts}]}
+      - {id: S03, name: Set presence and availability in the user menu, type: userTask, lane: EMPLOYEE, page: 65, notes: "Availability determines work assignment (real-time vs non-real-time). Presence is set via Settings and Action menu to Available or Busy. Default on login is available for non-real-time.", next: [E01]}
+      - {id: S04, name: Add Owner field to queue page layouts in Application Composer, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: "One-time setup: sign in as admin/setup user, select CRM Cloud, search Queue under Standard Objects > Queue, and add Owner field to Landing Page, Creation Page, or Details layouts.", next: [S05]}
+      - {id: S05, name: Assign an owner to a queue on the Queues page, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: Select the queue name in the Name column and choose the owner from the Owner drop-down list on the Summary page., next: [E02]}
+      - {id: E01, name: Agent status configured, type: endEvent, lane: EMPLOYEE, page: 65}
+      - {id: E02, name: Queue owner assigned, type: endEvent, lane: HR_APP_ADMIN, page: 66}
+  - id: HDK-ACH-07
+    name: Queue Owners
+    page: 66
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two independent setup tasks: adding the Queue Owner field to page layouts and assigning an owner to a queue; therefore they are modeled as parallel branches from a 'Which task?' gateway. The first branch includes the one-time configuration steps in Application Composer (p.66). The second branch models the assignment process on the Queues page (p.67), including the search/select and save actions."
+    steps:
+      - {id: S01, name: Need to configure queue owners, type: startEvent, lane: HR_APP_ADMIN, page: 66, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 66, next: [{to: S03, label: Add Queue Owner field to layouts}, {to: S04, label: Assign an owner to a queue}]}
+      - {id: S03, name: Configure the Queue Owner field in Application Composer, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: "One-time setup: log in as admin/setup user; navigate to Application Composer with CRM Cloud selected; search for Queue under Standard Objects > Queue; add the Owner field to Landing Page Layouts, Creation Page Layouts, and Details Page Layouts.", next: [E01]}
+      - {id: S04, name: Select the queue for assignment, type: userTask, lane: HR_APP_ADMIN, page: 67, next: [S05]}
+      - {id: S05, name: Search and select the owner from the list, type: userTask, lane: HR_APP_ADMIN, page: 67, notes: "On the Summary page click Owner drop-down; search by name or partial string.", next: [S06]}
+      - {id: S06, name: Save the owner assignment, type: userTask, lane: HR_APP_ADMIN, page: 67, next: [E02]}
+      - {id: E01, name: Queue Owner field added to layouts, type: endEvent, lane: HR_APP_ADMIN, page: 67}
+      - {id: E02, name: Queue owner assigned successfully, type: endEvent, lane: HR_APP_ADMIN, page: 67}
+  - id: HDK-ACH-08
+    name: Queue Resources and Resource Teams
+    page: 67
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two independent tasks (Add Resources to a Queue and Add Resource Teams to a Queue) with no stated order, so they are modeled as parallel branches from the start."
+    steps:
+      - {id: S01, name: Start adding resources or teams to a queue, type: startEvent, lane: HR_APP_ADMIN, page: 67, next: [{to: S02, label: Add Resources}, {to: S03, label: Add Resource Teams}]}
+      - {id: S02, name: "Navigate to the queue's resources page", type: userTask, lane: HR_APP_ADMIN, page: 67, notes: "Home > Service group icon > Queues icon; select the queue on the Queues page; click Resources on the Summary page.", next: [S04]}
+      - {id: S03, name: "Navigate to the queue's resource teams page", type: userTask, lane: HR_APP_ADMIN, page: 67, notes: "Home > Service group icon > Queues icon; select the queue on the Queues page; click Resource Teams on the Summary page.", next: [S05]}
+      - {id: S04, name: Search and select resources, type: userTask, lane: HR_APP_ADMIN, page: 67, notes: "Enter criteria (e.g. name), click Search, then select from results.", next: [S06]}
+      - {id: S05, name: Search and select resource teams, type: userTask, lane: HR_APP_ADMIN, page: 67, notes: "Enter criteria (e.g. team name), click Search, then select from results.", next: [S07]}
+      - {id: S06, name: Choose how to add resources, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 67, next: [{to: E01, label: "Apply (stay on page)"}, {to: E02, label: "OK (leave page)"}]}
+      - {id: S07, name: Choose how to add resource teams, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 68, next: [{to: E03, label: "Apply (stay on page)"}, {to: E04, label: "OK (leave page)"}]}
+      - {id: E01, name: "Resources added to queue (Apply)", type: endEvent, lane: HR_APP_ADMIN, page: 67}
+      - {id: E02, name: "Resources added to queue (OK)", type: endEvent, lane: HR_APP_ADMIN, page: 67}
+      - {id: E03, name: "Resource teams added to queue (Apply)", type: endEvent, lane: HR_APP_ADMIN, page: 68}
+      - {id: E04, name: "Resource teams added to queue (OK)", type: endEvent, lane: HR_APP_ADMIN, page: 68}
+  - id: HDK-ACH-09
+    name: Overflow Resources
+    page: 68
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two required steps: 'Add Overflow Queues to a Queue' and 'Enable Overflow Resources for a Queue'. The final step reflects the three overflow criteria options described on page 68."
+    steps:
+      - {id: S00, name: "Start: Overflow Resources", type: startEvent, lane: HR_APP_ADMIN, page: 69, next: [S01]}
+      - {id: S01, name: "Navigate to the selected queue's Overview", type: userTask, lane: HR_APP_ADMIN, page: 69, next: [S02]}
+      - {id: S02, name: Add overflow queues to the queue, type: userTask, lane: HR_APP_ADMIN, page: 69, notes: "Select from the 'Select:Queue Name' list; each added queue gets a priority one greater than the last. Default is not added by default.", next: [S03]}
+      - {id: S03, name: Enable overflow resources for the queue, type: userTask, lane: HR_APP_ADMIN, page: 70, next: [S04]}
+      - {id: S04, name: Select the overflow condition, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 70, next: [{to: S05, label: No human agent immediately available}, {to: S06, label: Actual wait time exceeds threshold}, {to: S07, label: Number of pending interactions exceeds threshold}]}
+      - {id: S05, name: Set no agent available condition, type: userTask, lane: HR_APP_ADMIN, page: 70, next: [E01]}
+      - {id: S06, name: Set wait time threshold, type: userTask, lane: HR_APP_ADMIN, page: 70, notes: "Enter seconds for real-time (chat/video) or hours for non-real-time (service requests).", next: [E01]}
+      - {id: S07, name: Set pending interaction threshold, type: userTask, lane: HR_APP_ADMIN, page: 70, notes: Specify the limit for real-time or non-real-time interactions., next: [E01]}
+      - {id: E01, name: Overflow resources enabled, type: endEvent, lane: HR_APP_ADMIN, page: 70}
+  - id: HDK-ACH-10
+    name: Individual Capacity Settings
+    page: 71
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that a customer service manager must have the override capability enabled by an administrator to modify these settings; otherwise overridden values revert to global defaults when disabled but are retained in a database table. The 'Remove' action only removes agents from the current list, not from the queue or the database."
+    steps:
+      - {id: S00, name: "Start: Individual Capacity Settings", type: startEvent, lane: HR_MGR, page: 72, next: [S01]}
+      - {id: S01, name: Sign in as customer service manager and navigate to Queues, type: userTask, lane: HR_MGR, page: 72, next: [S02]}
+      - {id: S02, name: Click Capacities button from the Queues dashboard, type: userTask, lane: HR_MGR, page: 72, next: [S03]}
+      - {id: S03, name: Select agents or teams to add for capacity override, type: userTask, lane: HR_MGR, page: 73, notes: "Choose 'Select Individuals' and search by name/criteria, or 'Select Teams' and search by team name; select the matching entities and click OK.", next: [S04]}
+      - {id: S04, name: Review agent capacities in the list, type: userTask, lane: HR_MGR, page: 73, next: [S05]}
+      - {id: S05, name: Choose how to update agent capacities, type: exclusiveGateway, lane: HR_MGR, page: 73, next: [{to: S06, label: In-line updates}, {to: S07, label: Bulk updates}]}
+      - {id: S06, name: Use Up/Down arrows for in-line capacity changes, type: userTask, lane: HR_MGR, page: 73, next: [S08]}
+      - {id: S07, name: Use Edit dialog for bulk capacity updates, type: userTask, lane: HR_MGR, page: 73, notes: "Select agents and click Edit; modify values in the dialog box.", next: [S08]}
+      - {id: S08, name: "Optional: remove agents or revert to default", type: userTask, lane: HR_MGR, page: 73, notes: "Remove unneeded agents from the list; select agent(s) and click Set to Default to restore global values.", next: [S09]}
+      - {id: S09, name: Save or discard changes, type: userTask, lane: HR_MGR, page: 74, notes: "Options: Save (stay on page), Save and Close (exit after saving), or Cancel (discard all changes).", next: [E01]}
+      - {id: E01, name: Capacity settings updated and saved, type: endEvent, lane: HR_MGR, page: 74}
+  - id: HDK-ACH-11
+    name: FAQs for HR Service Requests
+    page: 74
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

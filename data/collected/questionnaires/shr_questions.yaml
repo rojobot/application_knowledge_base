@@ -1,0 +1,269 @@
+# catalog links: to be added when this module is scoped against its Oracle guide(s).
+# Reorganized by business process on 2026-10-04. Sections are processes (`process:` holds the code) and every
+# question ID is <process code>-Q<n>, for example C2C-PAY-Q4. `was:` holds the pre-reorganization ID;
+# questionnaires/id_map.yaml lists every old -> new pair.
+# IDs are FROZEN once a questionnaire has gone out: never renumber or reuse one. A new question needs no id;
+# the renderer gives it the next free number in its section. Retired questions: delete them; their answers
+# move to the Archive sheet and the number is not reused.
+
+prefix: SHARED
+title: Shared / Cross-Module Questions
+version: v2
+business_intro: This questionnaire helps us understand how your area works today, so we can compare it with how the new Oracle system works. Please
+  answer in your own words; approximate numbers are fine. If a question doesn't apply to your area, say so.
+sections:
+- name: Enterprise and Legal Structure
+  process: SHARED-ORG
+  questions:
+  - id: SHARED-ORG-Q1
+    text: Describe your enterprise structure (Legal Entities, Business Units, Ledgers, Ledger Sets).
+    catalog: [CFG-ENT-01, CFG-ENT-07, CFG-ENT-09, GLG-ENT-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Enterprise structure: legal entities, ledgers and business units.'
+    feeds: [Finance, Project, Receivables, Procurement, Payables]
+    confirms_facts: [legal_entities, business_units]
+    was: SHARED-01
+  - id: SHARED-ORG-Q2
+    text: List all Legal Entities and their reporting/regulatory requirements, including any boards, commissions, utilities, libraries, conservation
+      authorities, or affiliated organizations in scope.
+    catalog: [CFG-ENT-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Legal entities and their registrations; related entities outside the ERP are a shared fact.'
+    feeds: [Finance, Payables]
+    confirms_facts: [legal_entities, entities_outside_erp]
+    was: SHARED-02
+  - id: SHARED-ORG-Q3
+    text: Do you operate shared services (AP, AR, Procurement, Projects, Payroll)? Which departments/agencies are in scope?
+    catalog: [CFG-ENT-09, PRO-INT-01, PRO-INT-02]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Business units and the business functions they serve; Procurement''s business process models cover shared procurement.'
+    feeds: [Finance, Project, Receivables, Procurement, Payables]
+    confirms_facts: [business_units]
+    was: SHARED-03
+  - id: SHARED-ORG-Q4
+    text: Do you need a second ledger or reporting view (for example PSAS full-accrual statements alongside budget-basis or Financial Information Return (FIR) reporting)?
+    catalog: [CFG-ENT-07, GLG-ENT-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Ledger configuration, including any second ledger or reporting view.'
+    feeds: [Finance, Project, Receivables]
+    was: SHARED-04
+  - id: SHARED-ORG-Q5
+    text: Describe intercompany transaction patterns, cross-charges, and current pain points.
+    catalog: [CFG-ENT-08, I2P-INV-12, FAR-INR-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Intercompany setup, cross-charge invoices and intercompany reports; the first two rows await the scope workshop.'
+    feeds: [Finance, Project, Procurement]
+    was: SHARED-05
+  - id: SHARED-ORG-Q6
+    text: List countries/regions of operation and applicable regulatory considerations (import/export controls, local tax rules, capitalization
+      rules, public sector/grant rules).
+    catalog: [CFG-ENT-01, CFG-TAX-02]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Legal entity jurisdictions and tax regimes; non-Canadian localization modules are decided at the scope workshop.'
+    feeds: [Project, Procurement, Receivables]
+    was: SHARED-06
+- name: Multi-Currency and Exchange Rates
+  process: SHARED-FX
+  questions:
+  - id: SHARED-FX-Q1
+    text: List all currencies used for transactions and reporting (purchasing, payments, invoicing).
+    catalog: [CFG-ENT-06, GLG-ENT-02, PJC-FX-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Currencies, calendars and rates.'
+    feeds: [Finance, Project, Receivables, Procurement, Payables]
+    confirms_facts: [currencies]
+    was: SHARED-07
+  - id: SHARED-FX-Q2
+    text: Do different business units or suppliers transact in different functional currencies? Any reporting-currency needs?
+    catalog: [CFG-ENT-06, CFG-ENT-07, PJC-FX-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Ledger currency and reporting currencies.'
+    feeds: [Finance, Project, Procurement]
+    confirms_facts: [currencies]
+    was: SHARED-08
+  - id: SHARED-FX-Q3
+    text: Describe your policies for exchange rates (spot, corporate, average) and rate sources.
+    catalog: [CFG-ENT-06, GLG-ENT-02, PJC-FX-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Conversion rate types and daily rates.'
+    feeds: [Finance, Project, Receivables, Procurement]
+    was: SHARED-09
+  - id: SHARED-FX-Q4
+    text: Do you perform revaluation/translation? At what frequency, and what's the impact on reporting/margin analysis (realized/unrealized gains
+      and losses)?
+    catalog_note: 'No catalog row yet: revaluation and translation are outside the 11-row General Ledger catalog, as allocations are. Implementing Accounting Hub documents revaluation in its period close chapter, a possible source. Gap recorded 6 October 2026.'
+    feeds: [Finance, Project, Receivables]
+    was: SHARED-10
+- name: Budgetary Control and Encumbrances
+  process: SHARED-BUD
+  questions:
+  - id: SHARED-BUD-Q1
+    text: Do you require budgetary control, and at which level (absolute, advisory or track)?
+    catalog: [FPS-IBC-01, FPS-IBC-02, FPS-IBC-04, FPS-BUC-05]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Oracle''s control levels are absolute, advisory and track (Using Financials for the Public Sector, budgetary control validation options).'
+    feeds: [Finance, Project, Procurement, Payables]
+    was: SHARED-11
+  - id: SHARED-BUD-Q2
+    text: At what level/point does budget checking currently occur (account, cost centre, project, program, fund; requisition, PO, invoice, or
+      payment)?
+    catalog: [FPS-IBC-06, FPS-BUC-02, FPS-BUC-03, FPS-BUC-08, PJC-PCT-10]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Control budget structure and which transactions are checked.'
+    feeds: [Finance, Procurement, Payables]
+    was: SHARED-12
+  - id: SHARED-BUD-Q3
+    text: Do you use encumbrance accounting for commitments/obligations? Describe how.
+    catalog: [FPS-IBC-02, FPS-ENA-01, FPS-ENA-02, FPS-ENA-03, FPS-BEP-07]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Encumbrance accounting, including at year end.'
+    feeds: [Finance, Procurement, Payables]
+    was: SHARED-13
+  - id: SHARED-BUD-Q4
+    text: Is budget override permitted? Must all budget-related approvals maintain a complete audit trail?
+    catalog: [FPS-BUC-05, FPS-BUC-08, FPS-BUC-10]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. A control budget can allow overrides of insufficient-funds and closed-period failures.'
+    feeds:
+    - Payables (public sector); confirm relevance for Finance/Procurement
+    was: SHARED-14
+  - id: SHARED-BUD-Q5
+    text: Do you require integration with EPM Planning for budgets/forecasts?
+    catalog: [FPS-SBI-02, PJC-PRI-02]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Budget integration from Oracle EPM into budgetary control and projects.'
+    feeds: [Finance, Project, Procurement]
+    was: SHARED-15
+- name: Matching, Payments and Supplier Portal
+  process: SHARED-P2P
+  questions:
+  - id: SHARED-P2P-Q1
+    text: What matching rules are required between invoices and purchase orders (2-way, 3-way, 4-way)?
+    catalog: [I2P-INV-01, I2P-INV-08]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Matching invoices to purchase orders, receipts or consumption advice, and the matching holds.'
+    feeds: [Finance, Procurement, Payables]
+    was: SHARED-31
+  - id: SHARED-P2P-Q2
+    text: What AP payment methods are used, and in what proportion (EFT/ACH, wire, cheque, virtual card, other)?
+    catalog: [I2P-PAY-01, I2P-PAY-02, I2P-PAY-05]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Payment process requests, manual and single payments, and payment files.'
+    feeds:
+    - Finance
+    - Payables (Payables captures the detailed breakdown)
+    was: SHARED-32
+  - id: SHARED-P2P-Q3
+    text: Do you require supplier portal usage — for registration, PO acknowledgement, invoice submission, or banking updates?
+    catalog: [CFG-SUP-02, CFG-SUP-03, CFG-SUP-05, PRO-REG-01, PRO-COL-01, I2P-INV-10]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Supplier registration, portal access, supplier bank accounts and portal invoices.'
+    feeds: [Finance, Procurement, Payables]
+    was: SHARED-33
+- name: Fixed Assets and Capital Projects
+  process: SHARED-FAP
+  questions:
+  - id: SHARED-FAP-Q1
+    text: Do you require capitalization of costs (CIP) and transfers to Fixed Assets? What are the rules, thresholds, and depreciation book requirements?
+    catalog: [AST-TRX-06, AST-BOK-02, AST-BOK-13, AST-BOK-15, PJC-CAC-01, PJC-CAC-11, PJC-CAP-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Capitalizing construction in progress, capitalization thresholds, asset books and project capitalization.'
+    feeds: [Finance, Project, Payables]
+    was: SHARED-34
+  - id: SHARED-FAP-Q2
+    text: Are progress payments/draws processed against capital projects, and how are construction holdbacks managed (incl. under provincial legislation)?
+    catalog: [PRO-PO-02, I2P-INV-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Oracle supports holdbacks as retainage in Complex Work Procurement (Using Procurement 26D, Create Purchase Order chapter): retainage rates and caps on purchase order lines, progress payment schedules and work confirmations; matched invoices withhold retainage automatically and it is released later. Whether this meets the Construction Act''s holdback and prompt payment rules needs a BA review.'
+    feeds: [Project, Payables]
+    was: SHARED-35
+  - id: SHARED-FAP-Q3
+    text: Do grant-funded expenditures require separate tracking, approval workflows, and support for provincial/federal funding audits?
+    catalog: [GRM-AWD-01, GRM-DET-01, GRM-PER-01, PJC-GMC-01, PJC-PRC-04, FPS-SBI-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Awards, sponsored project costs and grant budgets.'
+    feeds: [Project, Payables]
+    was: SHARED-36
+- name: Close Process and Orchestration
+  process: SHARED-CLS
+  questions:
+  - id: SHARED-CLS-Q1
+    text: Describe the period-end close schedule and dependent processes across subledgers (AP, AR, Assets, Projects, Inventory).
+    catalog: [GLG-CLS-01, I2P-BAL-06, C2C-ARB-04, PJC-CLS-01, SLA-ACC-03, FAR-SAR-07, AST-TRX-08]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Close steps in each subledger and the general ledger.'
+    feeds: [Finance, Project, Receivables, Procurement, Payables]
+    was: SHARED-19
+  - id: SHARED-CLS-Q2
+    text: Is your close process documented, and are close tasks scheduled or coordinated across teams? What calendars or deadlines apply?
+    catalog: [GLG-CLS-01, CFG-ENT-06]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Close cycle and accounting calendars.'
+    feeds: [Finance, Project, Receivables, Procurement, Payables]
+    was: SHARED-20
+  - id: SHARED-CLS-Q3
+    text: Do you perform a "soft" or "hard" close? Does each business unit/entity close at the same time?
+    catalog: [GLG-CLS-01, CFG-ENT-06]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Period statuses and calendars.'
+    feeds: [Finance, Payables]
+    confirms_facts: [accounting_calendar]
+    was: SHARED-21
+  - id: SHARED-CLS-Q4
+    text: How long does the close typically take, and how many days after month-end must it be closed?
+    catalog: [GLG-CLS-01, GLG-CLS-02]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Close cycle and reconciliation.'
+    feeds: [Finance, Payables]
+    was: SHARED-22
+- name: Reporting Tools and Analytics
+  process: SHARED-RPT
+  questions:
+  - id: SHARED-RPT-Q1
+    text: Which reporting tools do you use?
+    catalog: [FAR-IFR-02, FAR-IFR-03, FAR-GEL-08, FAR-SEM-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Oracle''s financial reporting tools, including Smart View.'
+    feeds: [Finance, Inventory, Project, Receivables, Procurement]
+    was: SHARED-16
+  - id: SHARED-RPT-Q2
+    text: Do you require drill-down to transaction/subledger detail, and what audit-trail requirements apply?
+    catalog: [GLG-INT-02, SLA-JRN-01, SLA-RPT-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Drill-down from the ledger to subledger journals and transactions.'
+    feeds: [Finance, Inventory, Project, Receivables, Procurement]
+    was: SHARED-17
+  - id: SHARED-RPT-Q3
+    text: How are reports currently delivered?
+    catalog: [FAR-IFR-03, FAR-IFR-04, FAR-ANR-02]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Financial Reporting Center, dashboards and work areas.'
+    feeds: [Inventory, Payables]
+    was: SHARED-18
+- name: Security, Roles and Segregation of Duties
+  process: SHARED-SEC
+  analyst_note: Module-specific role names — e.g., "project accountant," "buyer," "AR specialist" — stay in each module file since the roles themselves
+    differ.
+  questions:
+  - id: SHARED-SEC-Q1
+    text: Is data security required by Business Unit, Legal Entity, department, division, category, or organization?
+    catalog: [CFG-ENT-03, ISC-DAA-01, ISC-DAA-04, ISC-DSP-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Ledger security and data access assignments.'
+    feeds: [Inventory, Project, Receivables, Procurement, Payables]
+    was: SHARED-23
+  - id: SHARED-SEC-Q2
+    text: What segregation-of-duties concerns exist (create vs. approve vs. post/receive)? Are privileged-access reviews performed periodically?
+    catalog: [AST-OPT-06, ISC-INT-04, ISC-RPR-05, RMC-X02-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Duty roles, access audit reports and access certification; Risk Management and Compliance awaits a scope decision.'
+    feeds: [Inventory, Project, Receivables, Procurement, Payables]
+    was: SHARED-24
+- name: Integrations
+  process: SHARED-INT
+  questions:
+  - id: SHARED-INT-Q1
+    text: List systems requiring integration (now/future) and the data objects involved.
+    catalog_note: 'No catalog covers the ERP and SCM integration tools (REST APIs, file-based data import, business events, Oracle Integration Cloud); HCM loaders are in the HDL catalog. Gap recorded 6 October 2026.'
+    feeds: [Inventory, Project, Receivables, Procurement]
+    was: SHARED-25
+  - id: SHARED-INT-Q2
+    text: What integration patterns are required (real-time REST/SOAP, scheduled batch via FBDI, business events)?
+    catalog_note: 'No catalog covers the ERP and SCM integration tools (REST APIs, file-based data import, business events, Oracle Integration Cloud); HCM loaders are in the HDL catalog. Gap recorded 6 October 2026.'
+    feeds: [Inventory, Project, Receivables, Procurement]
+    was: SHARED-26
+  - id: SHARED-INT-Q3
+    text: What transport mechanisms and security are required (SFTP, OAuth, message size/throughput)?
+    catalog: [ISC-APA-01, ISC-APA-03, ISC-SCE-01, ISC-SCE-05]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. API authentication and certificates, including PGP for file encryption.'
+    feeds: [Inventory, Procurement]
+    was: SHARED-27
+- name: Data Migration and Quality
+  process: SHARED-MIG
+  questions:
+  - id: SHARED-MIG-Q1
+    text: What legacy data must be converted, and what historical depth is required?
+    catalog_note: 'No catalog covers ERP and SCM data conversion (file-based data import); HCM conversion is in the HDL catalog. Gap recorded 6 October 2026.'
+    feeds: [Inventory, Project, Receivables, Procurement, Payables]
+    was: SHARED-28
+  - id: SHARED-MIG-Q2
+    text: What data cleansing/deduplication is needed, and who owns it?
+    catalog_note: 'No catalog covers ERP and SCM data conversion (file-based data import); HCM conversion is in the HDL catalog. Gap recorded 6 October 2026.'
+    feeds: [Inventory, Project, Receivables, Procurement, Payables]
+    was: SHARED-29
+  - id: SHARED-MIG-Q3
+    text: Describe the cutover plan and reconciliation approach (trial loads, mock cutovers).
+    catalog_note: 'No catalog covers ERP and SCM data conversion (file-based data import); HCM conversion is in the HDL catalog. Gap recorded 6 October 2026.'
+    feeds: [Inventory, Procurement]
+    was: SHARED-30

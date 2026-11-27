@@ -1,0 +1,72 @@
+# Process catalog -- Oracle Fusion Cloud Product Master Data Management (PMD).
+# This reduced-scope catalog covers the business’s product-master governance and item-model requirements for
+# inventory, maintenance stores and supplier-facing item data.
+
+guide:
+  id: PMD
+  name: Product Master Data Management
+  product: Oracle Fusion Cloud Product Master Data Management
+  title: Using Product Master Data Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fapim/using-product-master-data-management.pdf
+  source_part_no: not-recorded
+  source_file: fapim_26d_using-product-master-data-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fapim/index.html
+  version_note: >-
+    This process catalog is scoped to the business’s item-definition and item-governance backlog item. It captures
+    how Oracle models item setup, item attribute controls, and data-governance processes for inventory and maintenance stores.
+
+areas:
+  - id: PMD-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: PMD-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: PMD-ITM
+    name: Item Model and Product Definitions
+    chapter: 1
+    page: 1
+    processes:
+      - id: PMD-ITM-01
+        name: Create and govern the item model, item attributes and item templates
+        page: 1
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers item creation, attribute sets, UOMs, substitutions, compliance, and the template/defaulting logic used in inventory and maintenance stores."
+        steps:
+          - {id: S01, name: "Item definition request received", type: startEvent, lane: PROC_APP_ADMIN, page: 1, next: [S02]}
+          - {id: S02, name: "Define item class, attributes and controlled fields", type: userTask, lane: PROC_APP_ADMIN, page: 1, next: [S03]}
+          - {id: S03, name: "Set item numbering, templates and defaulting rules", type: userTask, lane: PROC_APP_ADMIN, page: 2, next: [S04]}
+          - {id: S04, name: "Review UOM, lot/serial, substitution, and compliance rules", type: userTask, lane: PROC_APP_ADMIN, page: 2, next: [S05]}
+          - {id: S05, name: "Approve item release or reject for change", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 3, next: [{to: E01, label: "Approved"}, {to: S06, label: "Rejected"}]}
+          - {id: S06, name: "Return the item for correction and governance review", type: userTask, lane: PROC_APP_ADMIN, page: 3, next: [E01]}
+          - {id: E01, name: "Item model approved and ready for use", type: endEvent, lane: SYS_PO, page: 3}
+
+  - id: PMD-GOV
+    name: Data Governance
+    chapter: 2
+    page: 40
+    processes:
+      - id: PMD-GOV-01
+        name: Govern item master maintenance, validations and end-dating rules
+        page: 40
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers item-governance controls, stewardship, data quality checks, and the lifecycle rules that keep the item master current and auditable."
+        steps:
+          - {id: S01, name: "Item or attribute change request starts", type: startEvent, lane: PROC_APP_ADMIN, page: 40, next: [S02]}
+          - {id: S02, name: "Review stewardship ownership and validation requirements", type: userTask, lane: PROC_APP_ADMIN, page: 40, next: [S03]}
+          - {id: S03, name: "Determine whether the change is an approval, deactivation, or end-date action", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 41, next: [{to: S04, label: "Approve"}, {to: S05, label: "Deactivate/end-date"}, {to: E01, label: "Reject"}]}
+          - {id: S04, name: "Apply approved change and record effective date", type: serviceTask, lane: SYS_PO, page: 41, app_service: Item Master Maintenance, next: [E01]}
+          - {id: S05, name: "Apply deactivation or end-dating controls and notify owners", type: userTask, lane: PROC_APP_ADMIN, page: 41, next: [E01]}
+          - {id: E01, name: "Governance action complete", type: endEvent, lane: SYS_PO, page: 42}

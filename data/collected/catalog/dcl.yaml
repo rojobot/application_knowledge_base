@@ -1,0 +1,585 @@
+# Process catalog -- Demand Collaboration (DCL). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: DCL
+  name: Demand Collaboration
+  product: Oracle Fusion Cloud SCM
+  title: Using Demand Collaboration
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faudc/using-demand-collaboration.pdf
+  source_part_no: G59753-01
+  source_file: faudc_26d_using-demand-collaboration.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faudc/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/dcl_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: DCL-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: DCL-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: DCL-DCO
+  name: Demand Collaboration Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: DCL-DCO-01
+    name: Why You Use Demand Collaboration
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+  - id: DCL-DCO-02
+    name: Find the Demand Collaboration Work Area
+    page: 1
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 1. An enterprise administrator must already have enabled the work area and assigned a job role that can manage its data."
+    steps:
+      - {id: S01, name: The Demand Collaboration work area is needed, type: startEvent, lane: CUST_DEMAND_PLANNER, page: 1, next: [S02]}
+      - {id: S02, name: "How do you open it?", type: exclusiveGateway, lane: CUST_DEMAND_PLANNER, page: 1, next: [{to: S03, label: Using the navigator}, {to: S04, label: Using the springboard carousel}]}
+      - {id: S03, name: Expand Supply Chain Planning and click Demand Collaboration, type: userTask, lane: CUST_DEMAND_PLANNER, page: 1, next: [E01]}
+      - {id: S04, name: "On the Supply Chain Planning tab, click the Demand Collaboration tile", type: userTask, lane: CUST_DEMAND_PLANNER, page: 1, next: [E01]}
+      - {id: E01, name: The Demand Collaboration work area is open, type: endEvent, lane: CUST_DEMAND_PLANNER, page: 1}
+  - id: DCL-DCO-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: DCL-CCD
+  name: Collaboration Cycles and Data Flows
+  chapter: 2
+  page: 3
+  processes:
+  - id: DCL-CCD-01
+    name: Cycles and Data Flows Overview
+    page: 3
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: Overview of forecast and consumption cycles. The sequences are DCL-CCD-02 and DCL-CCD-03. Confirm at review."
+    steps:
+      - {id: S01, name: Start collaboration cycle process, type: startEvent, lane: DEMAND_PLANNER, page: 3, next: [{to: S02, label: Forecast Cycle}, {to: S11, label: Consumption Cycle}]}
+      - {id: S02, name: Upload order forecast demand, type: userTask, lane: CUSTOMER, page: 3, next: [S03]}
+      - {id: S03, name: Review uploaded order forecast demand, type: userTask, lane: DEMAND_PLANNER, page: 3, next: [S04]}
+      - {id: S04, name: Send customer demand to management app, type: serviceTask, lane: SYS_FIN, page: 3, app_service: Demand Management Sync, next: [S05]}
+      - {id: S05, name: Factor customer demand into planning decision, type: userTask, lane: DEMAND_PLANNER, page: 3, next: [S06]}
+      - {id: S06, name: Send demand plan response to customer, type: serviceTask, lane: SYS_FIN, page: 3, app_service: Demand Plan Response, next: [S07]}
+      - {id: S07, name: Review demand plan response, type: userTask, lane: CUSTOMER, page: 3, next: [S08]}
+      - {id: S08, name: Expire cycle data, type: serviceTask, lane: SYS_FIN, page: 3, app_service: Cycle Expiration, next: [E01]}
+      - {id: S11, name: Upload consumption history, type: userTask, lane: CUSTOMER, page: 3, next: [S12]}
+      - {id: S12, name: Review uploaded consumption history, type: userTask, lane: DEMAND_PLANNER, page: 3, next: [S13]}
+      - {id: S13, name: Sync customer demand with management app, type: serviceTask, lane: SYS_FIN, page: 3, app_service: Demand Management Sync, next: [S14]}
+      - {id: S14, name: Factor consumption history into planning decision, type: userTask, lane: DEMAND_PLANNER, page: 3, next: [S15]}
+      - {id: S15, name: Start new cycle, type: serviceTask, lane: SYS_FIN, page: 3, app_service: New Cycle Start, next: [E02]}
+      - {id: E01, name: Forecast cycle complete, type: endEvent, lane: SYS_FIN, page: 3}
+      - {id: E02, name: Consumption cycle complete, type: endEvent, lane: SYS_FIN, page: 3}
+  - id: DCL-CCD-02
+    name: Forecast Cycle Processes
+    page: 3
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Forecast cycle on printed page 3. Step 7 is the Expire Current Collaboration Cycle process, which moves current cycle data into the previous cycle and resets the analytics."
+    steps:
+      - {id: S01, name: A forecast cycle is ready, type: startEvent, lane: CUST_DEMAND_PLANNER, page: 3, next: [S02]}
+      - {id: S02, name: Upload new or updated order forecast demand, type: userTask, lane: CUST_DEMAND_PLANNER, page: 3, next: [S03]}
+      - {id: S03, name: Review the uploaded order forecast demand, type: userTask, lane: SCC_PLANNER, page: 3, next: [S04]}
+      - {id: S04, name: Send customer demand to demand management, type: serviceTask, lane: DEMAND_PLANNER, page: 3, app_service: Enterprise-scheduled process, next: [S05]}
+      - {id: S05, name: Factor the customer demand into the demand planning decision, type: userTask, lane: DEMAND_PLANNER, page: 3, next: [S06]}
+      - {id: S06, name: Send the demand plan response to the customer participant, type: serviceTask, lane: DEMAND_PLANNER, page: 3, app_service: Enterprise-scheduled process, next: [S07]}
+      - {id: S07, name: Review the demand plan response, type: userTask, lane: CUST_DEMAND_PLANNER, page: 3, next: [S08]}
+      - {id: S08, name: Run Expire Current Collaboration Cycle, type: serviceTask, lane: DEMAND_PLANNER, page: 3, app_service: Expire Current Collaboration Cycle, next: [E01]}
+      - {id: E01, name: The forecast cycle data has expired and a new cycle is indicated, type: endEvent, lane: DEMAND_PLANNER, page: 3}
+  - id: DCL-CCD-03
+    name: Consumption Cycle Processes
+    page: 3
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Consumption cycle on printed page 3. Step 5 is the Start New Collaboration Cycle process, which resets collaboration analytics for history data."
+    steps:
+      - {id: S01, name: A consumption cycle is ready, type: startEvent, lane: CUST_DEMAND_PLANNER, page: 3, next: [S02]}
+      - {id: S02, name: Upload new or updated consumption history, type: userTask, lane: CUST_DEMAND_PLANNER, page: 3, next: [S03]}
+      - {id: S03, name: Review the uploaded consumption history, type: userTask, lane: SCC_PLANNER, page: 3, next: [S04]}
+      - {id: S04, name: Synchronize customer demand with demand management, type: serviceTask, lane: DEMAND_PLANNER, page: 3, app_service: Enterprise-scheduled process, next: [S05]}
+      - {id: S05, name: Factor the consumption history into the demand planning decision, type: userTask, lane: DEMAND_PLANNER, page: 3, next: [S06]}
+      - {id: S06, name: Run Start New Collaboration Cycle, type: serviceTask, lane: DEMAND_PLANNER, page: 3, app_service: Start New Collaboration Cycle, next: [E01]}
+      - {id: E01, name: A new consumption cycle is indicated, type: endEvent, lane: DEMAND_PLANNER, page: 3}
+  - id: DCL-CCD-04
+    name: How a Demand Planner Receives and Publishes Demand Collaboration Data
+    page: 4
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 4. Receive Collaboration Customer Demand brings data into demand management. Publish Planning Data for Collaboration, or Publish for Demand Collaboration in the Demand Management work area, sends the updated forecast back."
+    steps:
+      - {id: S01, name: Collaboration measure data needs to move, type: startEvent, lane: DEMAND_PLANNER, page: 4, next: [S02]}
+      - {id: S02, name: "Which direction?", type: exclusiveGateway, lane: DEMAND_PLANNER, page: 4, next: [{to: S03, label: Receive Collaboration Customer Demand}, {to: S04, label: Publish Planning Data for Collaboration}, {to: S05, label: Publish for Demand Collaboration}]}
+      - {id: S03, name: Run Receive Collaboration Customer Demand, type: serviceTask, lane: DEMAND_PLANNER, page: 4, app_service: Receive Collaboration Customer Demand, next: [E01]}
+      - {id: S04, name: Run Publish Planning Data for Collaboration, type: serviceTask, lane: DEMAND_PLANNER, page: 4, app_service: Publish Planning Data for Collaboration, next: [E02]}
+      - {id: S05, name: "In Demand Management, use Publish for Demand Collaboration", type: userTask, lane: DEMAND_PLANNER, page: 4, next: [E02]}
+      - {id: E01, name: Customer demand is available for demand management, type: endEvent, lane: DEMAND_PLANNER, page: 4}
+      - {id: E02, name: Updated forecast data is sent to Demand Collaboration, type: endEvent, lane: DEMAND_PLANNER, page: 4}
+- id: DCL-CDU
+  name: Customer Demand Uploads
+  chapter: 3
+  page: 5
+  processes:
+  - id: DCL-CDU-01
+    name: Upload and Review Demand
+    page: 5
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 5. Delete removes only unprocessed demand and its upload errors. Analytics are calculated from the uploaded demand."
+    steps:
+      - {id: S01, name: An uploaded demand file needs review, type: startEvent, lane: CUST_DEMAND_PLANNER, page: 5, next: [S02]}
+      - {id: S02, name: Open Customer Demand Uploads and the line-level actions menu, type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: CUST_DEMAND_PLANNER, page: 5, next: [{to: S04, label: About this Record}, {to: S05, label: View Errors}, {to: S06, label: Delete}]}
+      - {id: S04, name: Review the identification and processing details, type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [E01]}
+      - {id: S05, name: Find the rows with incorrect data and how to resolve them, type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [E02]}
+      - {id: S06, name: Permanently erase the unprocessed demand and its upload errors, type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [E03]}
+      - {id: E01, name: The upload record is displayed, type: endEvent, lane: CUST_DEMAND_PLANNER, page: 5}
+      - {id: E02, name: The upload errors are displayed, type: endEvent, lane: CUST_DEMAND_PLANNER, page: 5}
+      - {id: E03, name: The unprocessed demand is deleted, type: endEvent, lane: CUST_DEMAND_PLANNER, page: 5}
+  - id: DCL-CDU-02
+    name: Use the Customer Demand Data Template
+    page: 5
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 5. The upload file must be a ZIP file. Notes are optional. The user selects the data type and whether the new data is an incremental change."
+    steps:
+      - {id: S01, name: Customer demand needs to be uploaded, type: startEvent, lane: CUST_DEMAND_PLANNER, page: 5, next: [S02]}
+      - {id: S02, name: "In Customer Demand Uploads, click Download Template", type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [S03]}
+      - {id: S03, name: Select a predefined template type and click Download, type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [S04]}
+      - {id: S04, name: Enter the measure data and save the file, type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [S05]}
+      - {id: S05, name: "Click Upload, select the data type and whether the new data causes an incremental change, and optionally add notes", type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [S06]}
+      - {id: S06, name: Add the ZIP file and click Upload, type: userTask, lane: CUST_DEMAND_PLANNER, page: 5, next: [E01]}
+      - {id: E01, name: The demand file is uploaded, type: endEvent, lane: CUST_DEMAND_PLANNER, page: 5}
+  - id: DCL-CDU-03
+    name: Customer Demand Attributes
+    page: 6
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: Field list of customer demand upload attributes on printed page 6. The upload steps are DCL-CDU-02. Confirm at review."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: CUSTOMER, page: 6, next: [S02]}
+      - {id: S02, name: "Which attribute to configure?", type: exclusiveGateway, lane: CUSTOMER, page: 6, next: [{to: S03, label: Customer number}, {to: S04, label: Customer site}, {to: S05, label: Item}, {to: S06, label: Organization}, {to: S07, label: Measure code}, {to: S08, label: Quantity}, {to: S09, label: "Date (DD/MM/YYYY)"}, {to: S10, label: "UOM(Unit of Measure)"}]}
+      - {id: S03, name: Set Customer number, type: userTask, lane: CUSTOMER, page: 6, notes: Must match the customer number in the Oracle Fusion Cloud Supply Chain Planning supply network model., next: [E01]}
+      - {id: S04, name: Set Customer site, type: userTask, lane: CUSTOMER, page: 6, notes: Must match the customer site in the Oracle Fusion Cloud Supply Chain Planning supply network model. Only valid if the document type is defined at the customer site level., next: [E01]}
+      - {id: S05, name: Set Item, type: userTask, lane: CUSTOMER, page: 6, notes: Must match the item number in the Oracle Fusion Cloud Supply Chain Planning plan inputs., next: [E01]}
+      - {id: S06, name: Set Organization, type: userTask, lane: CUSTOMER, page: 6, notes: Must match the organization code in the Oracle Fusion Cloud Supply Chain Planning supply network model., next: [E01]}
+      - {id: S07, name: Set Measure code, type: userTask, lane: CUSTOMER, page: 6, notes: "Must be ORDER_FORECAST, SUPPLY_FORECAST, or HISTORY based on the document type selected.", next: [E01]}
+      - {id: S08, name: Set Quantity, type: userTask, lane: CUSTOMER, page: 6, notes: "Enter a quantity in the item’s primary unit of measure.", next: [E01]}
+      - {id: S09, name: "Set Date (DD/MM/YYYY)", type: userTask, lane: CUSTOMER, page: 6, notes: "Enter a date in the user’s date format preference.", next: [E01]}
+      - {id: S10, name: "Set UOM(Unit of Measure)", type: userTask, lane: CUSTOMER, page: 6, notes: Enter the preferred collaboration unit of measure., next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: CUSTOMER, page: 6}
+- id: DCL-COA
+  name: Collaboration Analytics
+  chapter: 4
+  page: 7
+  processes:
+  - id: DCL-COA-01
+    name: Monitor Collaboration Processes Using Analytics
+    page: 7
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 7. Customer and enterprise participants review forecast received, consumption history received, and successful uploads. An enterprise participant also reviews order forecasts and history synchronized for demand management."
+    steps:
+      - {id: S01, name: Collaboration progress needs to be checked, type: startEvent, lane: CUST_DEMAND_PLANNER, page: 7, next: [S02]}
+      - {id: S02, name: Open analytics in the Demand Collaboration Overview, type: userTask, lane: CUST_DEMAND_PLANNER, page: 7, next: [S03]}
+      - {id: S03, name: Participant type, type: exclusiveGateway, lane: CUST_DEMAND_PLANNER, page: 7, next: [{to: S04, label: customer or enterprise participant}, {to: S05, label: enterprise participant}]}
+      - {id: S04, name: "Review forecast received, consumption history received, and successful demand uploads", type: userTask, lane: CUST_DEMAND_PLANNER, page: 7, next: [E01]}
+      - {id: S05, name: Also review order forecasts and history synchronized for demand management, type: userTask, lane: SCC_PLANNER, page: 7, next: [E01]}
+      - {id: E01, name: The collaboration percentages are displayed, type: endEvent, lane: CUST_DEMAND_PLANNER, page: 7}
+  - id: DCL-COA-02
+    name: Forecast Receipt Status
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 7. Complete means all forecast header data has been received. On track means at least one document has not been received."
+    steps:
+      - {id: S01, name: Forecast receipt needs to be checked, type: startEvent, lane: SCC_PLANNER, page: 7, next: [S02]}
+      - {id: S02, name: Click the Forecast received card, type: userTask, lane: SCC_PLANNER, page: 7, next: [S03]}
+      - {id: S03, name: Receipt status, type: exclusiveGateway, lane: SCC_PLANNER, page: 7, next: [{to: S04, label: Complete}, {to: S04, label: On track}]}
+      - {id: S04, name: "Click a Received or Expected bar to view that customer's order forecast", type: userTask, lane: SCC_PLANNER, page: 7, next: [E01]}
+      - {id: E01, name: The order forecast details are displayed, type: endEvent, lane: SCC_PLANNER, page: 7}
+  - id: DCL-COA-03
+    name: Consumption History Receipt Status
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 7. Complete means all consumption header data has been received. On track means at least one document has not been received."
+    steps:
+      - {id: S01, name: Consumption receipt needs to be checked, type: startEvent, lane: SCC_PLANNER, page: 7, next: [S02]}
+      - {id: S02, name: Click the Consumption received card, type: userTask, lane: SCC_PLANNER, page: 7, next: [S03]}
+      - {id: S03, name: Receipt status, type: exclusiveGateway, lane: SCC_PLANNER, page: 7, next: [{to: S04, label: Complete}, {to: S04, label: On track}]}
+      - {id: S04, name: "Click a Received or Expected bar to view that customer's consumption", type: userTask, lane: SCC_PLANNER, page: 7, next: [E01]}
+      - {id: E01, name: The consumption details are displayed, type: endEvent, lane: SCC_PLANNER, page: 7}
+  - id: DCL-COA-04
+    name: File Upload Status
+    page: 8
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 8. The card covers the last 30 days. Complete means every upload succeeded or is in process without issues. Action required means at least one upload is not in process or has errored."
+    steps:
+      - {id: S01, name: Upload progress needs to be checked, type: startEvent, lane: SCC_PLANNER, page: 8, next: [S02]}
+      - {id: S02, name: Click the Uploads successful card, type: userTask, lane: SCC_PLANNER, page: 8, next: [S03]}
+      - {id: S03, name: Upload status, type: exclusiveGateway, lane: SCC_PLANNER, page: 8, next: [{to: S04, label: Complete}, {to: S04, label: Action required}]}
+      - {id: S04, name: "Click a Success, Partial success, or Error bar", type: userTask, lane: SCC_PLANNER, page: 8, next: [E01]}
+      - {id: E01, name: The demand uploads for that status and measure type are displayed, type: endEvent, lane: SCC_PLANNER, page: 8}
+  - id: DCL-COA-05
+    name: Order Forecast Synchronization Status
+    page: 8
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 8. Complete means all forecast data has been synced. Action required means the sync process failed."
+    steps:
+      - {id: S01, name: Order forecast synchronization needs to be checked, type: startEvent, lane: SCC_PLANNER, page: 8, next: [S02]}
+      - {id: S02, name: Click the Order forecasts synced card, type: userTask, lane: SCC_PLANNER, page: 8, next: [S03]}
+      - {id: S03, name: Sync status, type: exclusiveGateway, lane: SCC_PLANNER, page: 8, next: [{to: S04, label: Complete}, {to: S04, label: Action required}]}
+      - {id: S04, name: "Click a Synced, Ready (to Sync), or Error bar to view that customer's forecast", type: userTask, lane: SCC_PLANNER, page: 8, next: [E01]}
+      - {id: E01, name: The forecast details are displayed, type: endEvent, lane: SCC_PLANNER, page: 8}
+  - id: DCL-COA-06
+    name: Consumption History Synchronization Status
+    page: 8
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 8. Complete means all consumption data has been synced. Action required means the sync process failed."
+    steps:
+      - {id: S01, name: Consumption history synchronization needs to be checked, type: startEvent, lane: SCC_PLANNER, page: 8, next: [S02]}
+      - {id: S02, name: Click the History synced card, type: userTask, lane: SCC_PLANNER, page: 8, next: [S03]}
+      - {id: S03, name: Sync status, type: exclusiveGateway, lane: SCC_PLANNER, page: 8, next: [{to: S04, label: Complete}, {to: S04, label: Action required}]}
+      - {id: S04, name: "Click a Synced, Ready (to Sync), or Error bar to view that customer's consumption", type: userTask, lane: SCC_PLANNER, page: 8, next: [E01]}
+      - {id: E01, name: The consumption details are displayed, type: endEvent, lane: SCC_PLANNER, page: 8}
+- id: DCL-CDM
+  name: Collaboration Data Management
+  chapter: 5
+  page: 9
+  processes:
+  - id: DCL-CDM-01
+    name: Manage Collaboration Data for Customer Demand
+    page: 9
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 9. The numbered items are the review and update tasks in the Demand Collaboration Details UI. Editing, downloading, deleting, and synchronizing are separate actions."
+    steps:
+      - {id: S01, name: A collaboration document needs review, type: startEvent, lane: SCC_PLANNER, page: 9, next: [S02]}
+      - {id: S02, name: Open the Demand Collaboration Details UI, type: userTask, lane: SCC_PLANNER, page: 9, next: [S03]}
+      - {id: S03, name: "Which task?", type: exclusiveGateway, lane: SCC_PLANNER, page: 9, next: [{to: S04, label: Switch between demand forecast and demand consumption data}, {to: S05, label: Find a record}, {to: S06, label: Review attribute data}, {to: S07, label: About this document}, {to: S08, label: Edit a selection of collaboration documents}, {to: S09, label: Download a selection of collaboration documents}, {to: S10, label: Delete a selection of collaboration documents}, {to: S11, label: Synchronize collaboration data for demand management}]}
+      - {id: S04, name: Switch between demand forecast and demand consumption data, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: S05, name: Find a record using keywords or search filter chips, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: S06, name: Review attribute data and use the column selector, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: S07, name: Click About this document to view header and measure data, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: S08, name: Edit a selection of collaboration documents, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: S09, name: Download a selection of collaboration documents, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: S10, name: Delete a selection of collaboration documents, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: S11, name: Synchronize collaboration data for demand management, type: userTask, lane: SCC_PLANNER, page: 9, next: [E01]}
+      - {id: E01, name: The selected collaboration data task is done, type: endEvent, lane: SCC_PLANNER, page: 9}
+  - id: DCL-CDM-02
+    name: Collaboration Attributes
+    page: 9
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: Attribute list for forecast and consumption documents on printed pages 9-10. The review and update steps are DCL-CDM-03 and DCL-CDM-04. Confirm at review."
+    steps:
+      - {id: S01, name: Need to manage collaboration data for demand documents, type: startEvent, lane: SCM_OPS, page: 9, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SCM_OPS, page: 9, next: [{to: S03, label: Switch between forecast and consumption}, {to: S04, label: Find records using keywords or filters}, {to: S05, label: Review attribute data}, {to: S06, label: View header and measure data}, {to: S07, label: Edit a selection of documents}, {to: S08, label: Download a selection of documents}, {to: S09, label: Delete a selection of documents}, {to: S10, label: Synchronize collaboration data}]}
+      - {id: S03, name: Switch between demand forecast and demand consumption data, type: userTask, lane: SCM_OPS, page: 9, next: [E01]}
+      - {id: S04, name: Find a record or set of records using keywords or search filter chips, type: userTask, lane: SCM_OPS, page: 9, notes: "Filter by organization, customer, customer site, and synchronization status", next: [E02]}
+      - {id: S05, name: Review attribute data for each record, type: userTask, lane: SCM_OPS, page: 9, notes: "Use the column selector to select attributes to display. Common attributes include Customer, Item, Organization; forecast-specific are Supply/Order Forecast; consumption-specific is History.", next: [E03]}
+      - {id: S06, name: View header and measure data for a record, type: userTask, lane: SCM_OPS, page: 9, notes: Click the About this document option for a record, next: [E04]}
+      - {id: S07, name: Edit a selection of collaboration documents, type: userTask, lane: SCM_OPS, page: 9, next: [E05]}
+      - {id: S08, name: Download a selection of collaboration documents, type: userTask, lane: SCM_OPS, page: 9, next: [E06]}
+      - {id: S09, name: Delete a selection of collaboration documents, type: userTask, lane: SCM_OPS, page: 9, next: [E07]}
+      - {id: S10, name: Synchronize collaboration data for demand management, type: userTask, lane: SCM_OPS, page: 9, notes: "In the Collaboration Details UI click Sync for Demand Management; select a profile and review source system, plan, measure, document name/measure before clicking Sync", next: [E08]}
+      - {id: E01, name: Switch view complete, type: endEvent, lane: SCM_OPS, page: 9}
+      - {id: E02, name: Records found, type: endEvent, lane: SCM_OPS, page: 9}
+      - {id: E03, name: Attributes reviewed, type: endEvent, lane: SCM_OPS, page: 9}
+      - {id: E04, name: Header/measure viewed, type: endEvent, lane: SCM_OPS, page: 9}
+      - {id: E05, name: Selection edited, type: endEvent, lane: SCM_OPS, page: 9}
+      - {id: E06, name: Selection downloaded, type: endEvent, lane: SCM_OPS, page: 9}
+      - {id: E07, name: Selection deleted, type: endEvent, lane: SCM_OPS, page: 9}
+      - {id: E08, name: Sync complete, type: endEvent, lane: SCM_OPS, page: 9}
+  - id: DCL-CDM-03
+    name: Review and Update Forecast Data
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 10. Forecast numbers can be updated for each time bucket of the current cycle within the time fence."
+    steps:
+      - {id: S01, name: Forecast measure data needs review, type: startEvent, lane: SCC_PLANNER, page: 10, next: [S02]}
+      - {id: S02, name: Click Edit on the document record, type: userTask, lane: SCC_PLANNER, page: 10, next: [S03]}
+      - {id: S03, name: Compare the current and previous cycle forecast measure data, type: userTask, lane: SCC_PLANNER, page: 10, next: [S04]}
+      - {id: S04, name: Update forecast numbers for each time bucket within the time fence, type: userTask, lane: SCC_PLANNER, page: 10, next: [E01]}
+      - {id: E01, name: The current cycle forecast is updated, type: endEvent, lane: SCC_PLANNER, page: 10}
+  - id: DCL-CDM-04
+    name: Review and Update Consumption Data
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 10. The heading text says forecast measure data. The following sentence is the consumption update: consumption numbers for each time bucket within the time fence."
+    steps:
+      - {id: S01, name: Consumption data needs review, type: startEvent, lane: SCC_PLANNER, page: 10, next: [S02]}
+      - {id: S02, name: Click Edit on the document record, type: userTask, lane: SCC_PLANNER, page: 10, next: [S03]}
+      - {id: S03, name: Update consumption numbers for each time bucket within the time fence, type: userTask, lane: SCC_PLANNER, page: 10, next: [E01]}
+      - {id: E01, name: The current cycle consumption is updated, type: endEvent, lane: SCC_PLANNER, page: 10}
+  - id: DCL-CDM-05
+    name: Synchronize Forecast Data for Demand Management
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 10. Sync for Demand Management uses a selected profile. The review covers source system, demand plan, demand measure, collaboration document name, and document measure."
+    steps:
+      - {id: S01, name: Forecast data is ready to synchronize, type: startEvent, lane: SCC_PLANNER, page: 10, next: [S02]}
+      - {id: S02, name: "In Collaboration Details, click Sync for Demand Management", type: userTask, lane: SCC_PLANNER, page: 10, next: [S03]}
+      - {id: S03, name: Select a profile, type: userTask, lane: SCC_PLANNER, page: 10, next: [S04]}
+      - {id: S04, name: "Review the source system, demand plan, demand measure, collaboration document name, and document measure", type: userTask, lane: SCC_PLANNER, page: 10, next: [S05]}
+      - {id: S05, name: Click Sync, type: userTask, lane: SCC_PLANNER, page: 10, next: [E01]}
+      - {id: E01, name: The forecast data is synchronized for demand management, type: endEvent, lane: SCC_PLANNER, page: 10}
+- id: DCL-DCA
+  name: Demand Collaboration Administration
+  chapter: 6
+  page: 11
+  processes:
+  - id: DCL-DCA-01
+    name: Administration Tasks for Demand Collaboration
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: One-sentence overview of administration tasks on printed page 11. The procedures are DCL-DCA-02 through DCL-DCA-08. Confirm at review."
+    steps:
+      - {id: S01, name: Administration Tasks for Demand Collaboration, type: startEvent, lane: IT_APP_ADMIN, page: 11, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: IT_APP_ADMIN, page: 11, next: [{to: S03, label: Assign Roles and Privileges}, {to: S04, label: Add a Customer Collaborator}]}
+      - {id: S03, name: Grant roles for collaborators, type: userTask, lane: IT_APP_ADMIN, page: 11, notes: Refer to the Securing SCM guide and Security Reference for Manufacturing and Supply Chain Materials Management for security procedures and role listings., next: [E02]}
+      - {id: S04, name: Add a Customer Collaborator, type: userTask, lane: IT_APP_ADMIN, page: 11, notes: Users must be granted the predefined job role Customer Demand Planner from the Security Console work area before being added as customer collaborators., next: [S05]}
+      - {id: S05, name: Configure collaborator details, type: userTask, lane: IT_APP_ADMIN, page: 11, notes: "Steps: click Add; select Customer participant type; select the party name for your customer participant.", next: [E03]}
+      - {id: E02, name: Roles assigned, type: endEvent, lane: IT_APP_ADMIN, page: 11}
+      - {id: E03, name: Customer collaborator added, type: endEvent, lane: IT_APP_ADMIN, page: 11}
+  - id: DCL-DCA-02
+    name: Enable the Demand Collaboration Work Area
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 11. An application administrator enables Customer Demand Collaboration from the Supply Chain Collaboration feature opt-in."
+    steps:
+      - {id: S01, name: The Demand Collaboration work area needs to be enabled, type: startEvent, lane: SCM_APP_ADMIN, page: 11, next: [S02]}
+      - {id: S02, name: Open Setup and Maintenance and select Manufacturing and Supply Chain Materials Management, type: userTask, lane: SCM_APP_ADMIN, page: 11, next: [S03]}
+      - {id: S03, name: Click Change Feature Opt-In, type: userTask, lane: SCM_APP_ADMIN, page: 11, next: [S04]}
+      - {id: S04, name: "In the Supply Chain Collaboration row, click Edit Feature", type: userTask, lane: SCM_APP_ADMIN, page: 11, next: [S05]}
+      - {id: S05, name: Enable Customer Demand Collaboration and click Done, type: userTask, lane: SCM_APP_ADMIN, page: 11, next: [E01]}
+      - {id: E01, name: The Demand Collaboration work area is enabled, type: endEvent, lane: SCM_APP_ADMIN, page: 11}
+  - id: DCL-DCA-03
+    name: Assign Roles and Privileges to Users
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: Printed page 11 points to the Securing SCM guide and the Security Reference for Manufacturing and Supply Chain Materials Management. This guide has no click path. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Assign Roles and Privileges to Users", type: startEvent, lane: IT_APP_ADMIN, page: 11, next: [S01]}
+      - {id: S01, name: Enable Demand Collaboration Work Area, type: userTask, lane: IT_APP_ADMIN, page: 11, notes: "Navigate to Setup and Maintenance > Manufacturing and Supply Chain Materials Management > Change Feature Opt-In; edit the Supply Chain Collaboration row and enable Customer Demand Collaboration.", next: [S02]}
+      - {id: S02, name: Grant roles for collaborator listing, type: userTask, lane: IT_APP_ADMIN, page: 11, notes: Grant users roles that allow them to be listed as potential customer or enterprise collaborators in the Demand Collaboration work area., next: [E01]}
+      - {id: E01, name: Roles and privileges assigned, type: endEvent, lane: IT_APP_ADMIN, page: 11}
+  - id: DCL-DCA-04
+    name: Add a Customer Collaborator
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed pages 11-12. The customer collaborator must have the Customer Demand Planner job role from Security Console. Username and email are entered only when prompted. The profile stays Pending Activation until the back-end process finishes, and that process creates the account and assigns the role when the collaborator had none."
+    steps:
+      - {id: S01, name: A customer collaborator needs to be added, type: startEvent, lane: SCM_APP_ADMIN, page: 11, next: [S02]}
+      - {id: S02, name: "In Demand Collaborators, click Add, select Customer, select the party name, and click Continue", type: userTask, lane: SCM_APP_ADMIN, page: 11, next: [S03]}
+      - {id: S03, name: "Review the first name, last name, and email address", type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [S04]}
+      - {id: S04, name: "Are username and email prompted?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 12, next: [{to: S05, label: prompted}, {to: S06, label: not prompted}]}
+      - {id: S05, name: Enter a username and an email address, type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [S06]}
+      - {id: S06, name: "Select the profile use status, add document view privileges, and add customer or customer and site access", type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [S07]}
+      - {id: S07, name: Click Add, type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [E01]}
+      - {id: E01, name: The collaborator is Pending Activation, type: endEvent, lane: SCM_APP_ADMIN, page: 12}
+  - id: DCL-DCA-05
+    name: Add an Enterprise Collaborator
+    page: 12
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 12. The enterprise collaborator must have the Supply Chain Collaboration Planner job role from Security Console. The profile stays Pending Activation until the back-end process finishes."
+    steps:
+      - {id: S01, name: An enterprise collaborator needs to be added, type: startEvent, lane: SCM_APP_ADMIN, page: 12, next: [S02]}
+      - {id: S02, name: "In Demand Collaborators, click Add, select Enterprise, select the username, and click Continue", type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [S03]}
+      - {id: S03, name: "Review the username, select the profile use status, add document view privileges, and add customer or customer and site access", type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [S04]}
+      - {id: S04, name: Click Add, type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [E01]}
+      - {id: E01, name: The collaborator is Pending Activation, type: endEvent, lane: SCM_APP_ADMIN, page: 12}
+  - id: DCL-DCA-06
+    name: Remove a Demand Collaborator
+    page: 12
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed page 12. The only instruction is to open the demand collaborator profile and click Remove."
+    steps:
+      - {id: S01, name: A demand collaborator needs to be removed, type: startEvent, lane: SCM_APP_ADMIN, page: 12, next: [S02]}
+      - {id: S02, name: Open the demand collaborator profile and click Remove, type: userTask, lane: SCM_APP_ADMIN, page: 12, next: [E01]}
+      - {id: E01, name: The demand collaborator is removed, type: endEvent, lane: SCM_APP_ADMIN, page: 12}
+  - id: DCL-DCA-07
+    name: Update Collaboration Document Definitions
+    page: 12
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: Printed page 13 lists document-definition controls set through the Collaboration Document Definitions REST service. It is not a click procedure. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Update Collaboration Document Definitions", type: startEvent, lane: SCM_OPS, page: 12, next: [S01]}
+      - {id: S01, name: Click Continue, type: userTask, lane: SCM_OPS, page: 12, next: [S02]}
+      - {id: S02, name: Review user profile details, type: userTask, lane: SCM_OPS, page: 12, notes: "Review first name, last name, and email address in the User Profile section.", next: [S03]}
+      - {id: S03, name: Enter username if prompted, type: userTask, lane: SCM_OPS, page: 12, next: [S04]}
+      - {id: S04, name: Enter email if prompted, type: userTask, lane: SCM_OPS, page: 12, next: [S05]}
+      - {id: S05, name: Select profile use status, type: userTask, lane: SCM_OPS, page: 12, next: [S06]}
+      - {id: S06, name: Add document visibility privileges, type: userTask, lane: SCM_OPS, page: 12, notes: "In the Document Visibility section, add view privileges for one or both document measure types.", next: [S07]}
+      - {id: S07, name: Add access privileges, type: userTask, lane: SCM_OPS, page: 12, notes: "In the Access section, add access privileges to customer data or to customer and customer site data.", next: [S08]}
+      - {id: S08, name: Click Add to finish, type: userTask, lane: SCM_OPS, page: 12, next: [S09]}
+      - {id: S09, name: System processes profile and creates account if needed, type: serviceTask, lane: SYS_FIN, page: 12, app_service: Demand Collaborator Onboarding, notes: "The user is added as a demand collaborator with status Pending Activation; the system may create an account and assign the Customer Demand Planner role if none exists.", next: [E01]}
+      - {id: E01, name: Profile saved successfully, type: endEvent, lane: SYS_FIN, page: 12}
+  - id: DCL-DCA-08
+    name: Define a Synchronization Profile
+    page: 13
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Printed pages 13-14. Create collects name, activation status, source system, demand plan, collaboration document, document measure, and demand measure. Edit opens the profile name and uses Update."
+    steps:
+      - {id: S01, name: A synchronization profile needs to be managed, type: startEvent, lane: SCM_APP_ADMIN, page: 13, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 13, next: [{to: S03, label: Create}, {to: S06, label: edit an existing profile}]}
+      - {id: S03, name: "In Synchronization Profiles, click Create and enter a name", type: userTask, lane: SCM_APP_ADMIN, page: 13, next: [S04]}
+      - {id: S04, name: "Select the activation status, source system, demand plan, collaboration document, document measure, and demand measure", type: userTask, lane: SCM_APP_ADMIN, page: 14, next: [S05]}
+      - {id: S05, name: Click Create, type: userTask, lane: SCM_APP_ADMIN, page: 14, next: [E01]}
+      - {id: S06, name: "Click the profile name, make the changes, and click Update", type: userTask, lane: SCM_APP_ADMIN, page: 14, next: [E02]}
+      - {id: E01, name: The synchronization profile is created, type: endEvent, lane: SCM_APP_ADMIN, page: 14}
+      - {id: E02, name: The synchronization profile is updated, type: endEvent, lane: SCM_APP_ADMIN, page: 14}

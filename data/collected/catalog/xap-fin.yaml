@@ -1,0 +1,265 @@
+# Process catalog -- cross-application flows, subledger feeds and month-end close for Dynamics 365 Commerce, Octave EAM and POSSE (XAP-FIN).
+# Proposed 2026-10-19 from docs/D365_EAM_Subledger_Close.md after decision A7 (Dynamics 365, Octave EAM and POSSE operate as
+# subledgers of the Oracle General Ledger). Not a vendor guide: steps are design proposals unless a step note cites a
+# Microsoft Learn article, an Octave book or an Oracle catalog row. Nothing is decided about the feed mechanism.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-FIN
+  name: Subledger feeds and month-end close for Dynamics 365 Commerce, Octave EAM and POSSE
+  product: Cross-application (Dynamics 365 Commerce, Octave Attune EAM, POSSE and Oracle Fusion Cloud)
+  title: Dynamics 365 Commerce, Octave EAM and POSSE as subledgers of the Oracle General Ledger
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/D365_EAM_Subledger_Close.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/D365_EAM_Subledger_Close.md
+  version_note: >-
+    Proposal, 2026-10-19. Flows cite the Commerce, Octave and Oracle catalog ids they use. How a period is closed in
+    Commerce, Octave and POSSE, the journal feed into Oracle Fusion Cloud, and the Accounting Hub licence are unconfirmed.
+    Unreviewed.
+
+refs:
+  proposal:
+    title: "Dynamics 365 Commerce, Octave EAM and POSSE as subledgers of the Oracle General Ledger (proposal)"
+    release: not-applicable
+    url: docs/D365_EAM_Subledger_Close.md
+  posse_scope:
+    title: "POSSE PLS scope proposal"
+    release: not-applicable
+    url: docs/POSSE_Scope_Proposal.md
+  learn_stmts:
+    title: "Dynamics 365 Commerce: Retail statements"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/retail-statements
+  learn_post:
+    title: "Dynamics 365 Commerce: Create, calculate, and post statements for a retail store"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/tasks/create-calculate-post-statement-retail-store
+  learn_recon:
+    title: "Dynamics 365 Commerce: Financial reconciliation in retail stores"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/fin-recon
+  learn_online:
+    title: "Dynamics 365 Commerce: Post online sales and payments"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/tasks/posting-online-sales-payments
+  learn_trickle:
+    title: "Dynamics 365 Commerce: Trickle feed-based order creation for retail store transactions"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/trickle-feed
+  eam_gl:
+    title: "Octave Attune EAM Databridge System Administrator, General ledger process administration"
+    release: 12.3.1
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Databridge-System-Administrator/12.3.1/1265821
+  eam_sched:
+    title: "Octave Attune EAM Databridge System Administrator, Administering general ledger processes"
+    release: 12.3.1
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Databridge-System-Administrator/12.3.1/1265857
+  eam_acct:
+    title: "Octave Attune EAM Databridge System Administrator, Managing account detail information"
+    release: 12.3.1
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Databridge-System-Administrator/12.3.1/1265868
+  eam_setup:
+    title: "Octave Attune EAM Help, Setting up general ledger accounting codes"
+    release: 12.4
+    url: https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1258486
+  oracle_ahb:
+    title: "Implementing Accounting Hub, Oracle Fusion Cloud Financials"
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/financials/26d/faiac/implementing-accounting-hub.pdf
+  oracle_glg:
+    title: "Oracle Fusion Cloud General Ledger (catalog GLG)"
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/financials/26d/faugl/using-general-ledger.pdf
+  oracle_c2c:
+    title: "Using Receivables Credit to Cash, Oracle Fusion Cloud Financials"
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/financials/26d/faofc/using-receivables-credit-to-cash.pdf?download=1
+  oracle_i2p:
+    title: "Using Payables Invoice to Pay, Oracle Fusion Cloud Financials"
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/using-payables-invoice-to-pay.pdf?download=1
+  oracle_far:
+    title: "Oracle Fusion Cloud Financials reports (catalog FAR)"
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/financials/26d/ocuar/using-analytics-and-reports-for-financials.pdf
+
+areas:
+- id: XAP-FIN-COM
+  name: Dynamics 365 Commerce as a subledger
+  chapter: 1
+  processes:
+  - id: XAP-FIN-COM-01
+    name: "Post store and online sales to the Commerce subledger"
+    node_type: process
+    primary_role: D365_USER
+    relevance: review
+    relevance_note: "Documented Commerce procedure (Microsoft Learn, 2026-10-17 articles). It is cataloged as D365-COM-MFD-01 to -16, which stay relevance: review. Its use as a subledger feed is A7."
+    status: l4-draft
+    notes: >-
+      The documented Commerce daily and online posting, in the order a store runs it. This is the source of the Commerce subledger
+      that XAP-FIN-COM-02 reconciles and XAP-FIN-INT-01 sends to Oracle. Unreviewed.
+    steps:
+      - {id: S01, name: "A store trading day ends", type: startEvent, lane: D365_USER, ref: learn_stmts, next: [S02]}
+      - {id: S02, name: "Close the shifts in the statement period; the cashier declares the tenders and, with financial reconciliation on, the store manager reviews and adjusts the shift totals in POS", type: userTask, lane: D365_USER, ref: learn_recon, notes: "Documented: shifts must be closed before statements are created. Financial reconciliation in POS needs version 10.0.11 or later and trickle-feed order creation (D365-COM-MFD-09, -07).", next: [S03]}
+      - {id: S03, name: "The distribution schedule pulls the POS transactions into Commerce headquarters", type: serviceTask, lane: SYS_D365, ref: learn_stmts, notes: "Documented (D365-COM-MFD-01). Online store data is pulled by the P-job (D365-COM-MFD-16).", next: [S04]}
+      - {id: S04, name: "Online store transactions in the period?", type: exclusiveGateway, lane: SYS_D365, ref: learn_online, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Synchronize orders to create the sales orders and payments for the online transactions", type: serviceTask, lane: SYS_D365, ref: learn_online, notes: "Documented, run manually or as a recurring batch job (D365-COM-MFD-16).", next: [S06]}
+      - {id: S06, name: "Create the statement for each store, manually or with a recurring batch job", type: userTask, lane: D365_USER, ref: learn_post, notes: "Documented (D365-COM-MFD-08, -13). The statement method groups the lines by total, staff, register or shift.", next: [S07]}
+      - {id: S07, name: "Calculate the statement: the counted amounts come from the tender declarations, or are entered by hand", type: userTask, lane: D365_USER, ref: learn_post, notes: "Documented (D365-COM-MFD-01, -08).", next: [S08]}
+      - {id: S08, name: "Is the difference between the sales amount and the counted amount within the store's maximum posting difference?", type: exclusiveGateway, lane: D365_USER, ref: learn_stmts, notes: "Documented: the statement is posted only if the difference is less than the maximum posting difference defined for the store.", next: [{to: S10, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S09, name: "Review and correct the store transactions or the counted amounts, then recalculate", type: userTask, lane: D365_USER, ref: learn_stmts, notes: "The correction tools are in D365-COM-MFD-04 to -06 (validate, edit and audit store transactions). Which one applies depends on the cause.", next: [S07]}
+      - {id: S10, name: "Post the statement, manually or with a recurring batch job", type: userTask, lane: D365_USER, ref: learn_post, notes: "Documented (D365-COM-MFD-08, -14).", next: [S11]}
+      - {id: S11, name: "Commerce creates the sales orders and invoices (cash-and-carry sales on one order for the store's default customer, one order and invoice per named customer), creates the payment journals and updates store inventory", type: serviceTask, lane: SYS_D365, ref: learn_stmts, notes: "Documented (D365-COM-MFD-01). Which ledger and company these post to is open (docs/D365_EAM_Subledger_Close.md, question 1).", next: [E01]}
+      - {id: E01, name: "Store and online sales are posted in the Commerce subledger", type: endEvent, lane: SYS_D365, ref: learn_stmts}
+  - id: XAP-FIN-COM-02
+    name: "Reconcile and close the Commerce subledger for the period"
+    node_type: process
+    primary_role: D365_USER
+    relevance: review
+    relevance_note: "Proposal (A7, 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article or book."
+    status: l4-draft
+    notes: >-
+      How Commerce would reconcile and close like the other subledgers. Every step is a proposal. The articles read describe statement
+      posting, not a period close, so the close mechanism is an open question. Unreviewed.
+    steps:
+      - {id: S01, name: "Month end approaches for the Commerce subledger", type: startEvent, lane: D365_USER, ref: proposal, next: [S02]}
+      - {id: S02, name: "List the posted statements for the period and check that every store has a statement posted through the last business day", type: userTask, lane: D365_USER, ref: learn_post, notes: "Proposal. Posted statements are listed under Store financials, Posted statements (D365-COM-MFD-08). The business-day cut-off option is in D365-COM-MFD-01.", next: [S03]}
+      - {id: S03, name: "Are statements missing, unposted or out of balance?", type: exclusiveGateway, lane: D365_USER, ref: proposal, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Create, calculate and post the missing statements, or resolve the differences", type: userTask, lane: D365_USER, ref: learn_post, notes: "Uses XAP-FIN-COM-01. Statements that post after the Oracle period is closed need a cut-off rule (docs/D365_EAM_Subledger_Close.md, question 6).", next: [S03]}
+      - {id: S05, name: "Reconcile the Commerce subledger: statement totals by payment method, sales and tax against the accounts they posted to", type: userTask, lane: D365_USER, ref: proposal, notes: "Proposal. The reports or queries that give these totals are not named in the articles read (question 2). Bank deposits and card settlements are reconciled on the Oracle side with cash management.", next: [S06]}
+      - {id: S06, name: "Close the period for Commerce so that no statement is posted into it", type: userTask, lane: D365_USER, ref: proposal, notes: "Proposal. How a period is closed for Commerce postings is not described in the articles read (question 2).", next: [S07]}
+      - {id: S07, name: "Produce the period summary of Commerce accounting entries by account, store and day for transfer to the General Ledger", type: serviceTask, lane: SYS_D365, ref: proposal, notes: "Proposal. The account mapping to the Oracle chart of accounts is open (question 3).", next: [E01]}
+      - {id: E01, name: "Commerce subledger reconciled and closed for the period", type: endEvent, lane: D365_USER, ref: proposal}
+
+- id: XAP-FIN-EAM
+  name: Octave EAM as a subledger
+  chapter: 2
+  processes:
+  - id: XAP-FIN-EAM-01
+    name: "Export Octave EAM transactions as journal entries"
+    node_type: process
+    primary_role: EAM_INTEGRATOR
+    relevance: review
+    relevance_note: "Documented Octave feature (Databridge System Administrator 12.3.1), used as the EAM subledger feed under A7. Fit with Oracle Fusion Cloud General Ledger is unconfirmed (A1)."
+    status: l4-draft
+    notes: >-
+      The Databridge general ledger feed: set up once, then run on a schedule. It produces the journals that XAP-FIN-INT-01 brings into
+      Oracle. Supplier invoices are excluded by design, since Oracle Payables already posts them (A6, question 5). Unreviewed.
+    steps:
+      - {id: S01, name: "Octave transactions with a financial effect need to reach the ledger for the period", type: startEvent, lane: EAM_INTEGRATOR, ref: eam_gl, next: [S02]}
+      - {id: S02, name: "One time: define the account detail codes, so each transaction type has its expense account segments (Databridge, Account Detail Setup; GL Accounting Setup)", type: userTask, lane: EAM_INTEGRATOR, ref: eam_acct, notes: "Documented (ATN-EAM-DBA-17, ATN-EAM-SYC-20, ATN-EAM-SYC-33). Each segment of the ledger needs a value defined in Octave; the book advises a qualified technical consultant.", next: [S03]}
+      - {id: S03, name: "One time: define a GL process definition for each set of transactions (Databridge, GL Process Definitions): the selection, scheduling group, journal entry category and journal entry source", type: userTask, lane: EAM_INTEGRATOR, ref: eam_gl, notes: "Documented (ATN-EAM-DBA-15). The processes are built per customer, for example one per storeroom where each storeroom has its own holding account.", next: [S04]}
+      - {id: S04, name: "One time: define the GL references, starting at status New, and their details, which give the offset account segments and the ledger for each group", type: userTask, lane: EAM_INTEGRATOR, ref: eam_gl, notes: "Documented (ATN-EAM-DBA-15). The ledger code, journal source and category come from the finance manager.", next: [S05]}
+      - {id: S05, name: "Schedule the GL processes on the Integration Server", type: userTask, lane: EAM_INTEGRATOR, ref: eam_sched, notes: "Documented (ATN-EAM-DBA-16).", next: [S06]}
+      - {id: S06, name: "The scheduled GL process selects the unprocessed transactions, builds the journal entries with the expense and offset accounts, and passes them with the Journal Entry Post batch transaction", type: serviceTask, lane: SYS_EAM, ref: eam_gl, notes: "Documented. The book names the Oracle General Ledger interface table; whether it works against Oracle Fusion Cloud General Ledger is not stated (A1, question 4).", next: [S07]}
+      - {id: S07, name: "Did any entry fail?", type: exclusiveGateway, lane: SYS_EAM, ref: eam_gl, notes: "Documented: the journal import processes the records at status New and updates the status if an error occurs.", next: [{to: S08, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S08, name: "Correct the GL references or account details for the failed entries and run the process again", type: userTask, lane: EAM_INTEGRATOR, ref: eam_gl, notes: "The book does not give a correction procedure; this step is the analyst's reading of the status behaviour.", next: [S06]}
+      - {id: E01, name: "EAM journal entries are ready for the Oracle General Ledger", type: endEvent, lane: SYS_EAM, ref: eam_gl}
+  - id: XAP-FIN-EAM-02
+    name: "Reconcile and close the Octave EAM subledger for the period"
+    node_type: process
+    primary_role: EAM_USER
+    relevance: review
+    relevance_note: "Proposal (A7, 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article or book."
+    status: l4-draft
+    notes: >-
+      How Octave EAM would reconcile and close like the other subledgers. Every step is a proposal. Unreviewed.
+    steps:
+      - {id: S01, name: "Month end approaches for the EAM subledger", type: startEvent, lane: EAM_USER, ref: proposal, next: [S02]}
+      - {id: S02, name: "Confirm that the period's financial transactions are all entered: booked labor, parts issued and returned, and the invoice allocations received from Oracle", type: userTask, lane: EAM_USER, ref: proposal, notes: "Proposal. Invoice allocations come from Oracle through XAP-EAM-OPA-01 and are not exported again (question 5).", next: [S03]}
+      - {id: S03, name: "Run the GL processes for the period so that every transaction has a journal entry", type: serviceTask, lane: SYS_EAM, ref: eam_sched, notes: "Proposal on the documented schedule (ATN-EAM-DBA-16).", next: [S04]}
+      - {id: S04, name: "Reconcile the exported journal totals by GL process to the EAM transaction totals, using the GL values for each entity", type: userTask, lane: EAM_USER, ref: eam_gl, notes: "Proposal. Viewing and modifying GL values is documented (ATN-EAM-DBA-15); the totals report to reconcile with is not identified (question 2).", next: [S05]}
+      - {id: S05, name: "Do the totals differ?", type: exclusiveGateway, lane: EAM_USER, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Correct the transactions or the GL values and run the GL process again", type: userTask, lane: EAM_USER, ref: eam_gl, next: [S03]}
+      - {id: S07, name: "Close the period for EAM so that no transaction is dated into it", type: userTask, lane: EAM_SYS_ADMIN, ref: proposal, notes: "Proposal. A period close in Octave was not found in the books read (question 2); the journal dates are chosen in the GL process (transaction date or transfer date).", next: [E01]}
+      - {id: E01, name: "EAM subledger reconciled and closed for the period", type: endEvent, lane: EAM_USER, ref: proposal}
+
+- id: XAP-FIN-POS
+  name: POSSE as a subledger
+  chapter: 3
+  processes:
+  - id: XAP-FIN-POS-01
+    name: "Reconcile and close the POSSE subledger for the period"
+    node_type: process
+    primary_role: POSSE_USER
+    relevance: review
+    relevance_note: "Proposal (A7, 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article or book."
+    status: l4-draft
+    notes: >-
+      How POSSE would reconcile and close like the other subledgers. Every step is a proposal: no POSSE process guide is published.
+      Whether receivables are also held in Oracle Receivables (the working rule in the POSSE scope proposal) is open. Unreviewed.
+    steps:
+      - {id: S01, name: "Month end approaches for the POSSE subledger", type: startEvent, lane: POSSE_USER, ref: posse_scope, next: [S02]}
+      - {id: S02, name: "Confirm that the period's fee payments, refunds and deposits are all recorded, whether paid in the public portal or taken by staff", type: userTask, lane: POSSE_USER, ref: posse_scope, notes: "Proposal. Paying fees in the portal is named as a capability (POS-PLS-PRT-01); no POSSE guide describes counter payments, refunds or deposits (POS-PLS-FIN-01).", next: [S03]}
+      - {id: S03, name: "Are payments pending, unapplied or in error?", type: exclusiveGateway, lane: POSSE_USER, ref: posse_scope, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Apply or correct them", type: userTask, lane: POSSE_USER, ref: posse_scope, next: [S03]}
+      - {id: S05, name: "Reconcile the fees assessed, collected, refunded and held on deposit to the payments received through the payment processor and the bank", type: userTask, lane: POSSE_USER, ref: posse_scope, notes: "Proposal. The POSSE reports that give these totals are not published (question 2). The bank and processor settlement is reconciled on the Oracle side with cash management (C2C-CSH).", next: [S06]}
+      - {id: S06, name: "Close the period for POSSE so that no payment or refund is dated into it", type: userTask, lane: POSSE_USER, ref: posse_scope, notes: "Proposal. How a period is closed in POSSE is not published (question 2).", next: [S07]}
+      - {id: S07, name: "Produce the period summary of POSSE accounting entries by fee type, ledger account and day for transfer to the General Ledger", type: serviceTask, lane: SYS_POSSE, ref: posse_scope, notes: "Proposal. The fee-to-account mapping is open (question 3). The Computronix announcement names a financial-system integration but no interface procedure is published (POS-PLS-FIN-01).", next: [E01]}
+      - {id: E01, name: "POSSE subledger reconciled and closed for the period", type: endEvent, lane: POSSE_USER, ref: posse_scope}
+
+- id: XAP-FIN-INT
+  name: Bringing an external subledger into the Oracle General Ledger
+  chapter: 4
+  processes:
+  - id: XAP-FIN-INT-01
+    name: "Transfer Commerce, EAM or POSSE subledger entries to the Oracle General Ledger"
+    node_type: process
+    primary_role: FIN_INTEG
+    relevance: review
+    relevance_note: "Proposal (A7, 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article or book."
+    status: l4-draft
+    notes: >-
+      Shared by Commerce, EAM and POSSE. Drawn on Oracle Accounting Hub, the documented route for a non-Oracle subledger (option 1 in the proposal).
+      The General Ledger journal import (option 2) is not cataloged. Whether the company licenses Accounting Hub is unconfirmed. Unreviewed.
+    steps:
+      - {id: S01, name: "A closed Commerce, EAM or POSSE subledger period has entries to transfer", type: startEvent, lane: FIN_INTEG, ref: proposal, next: [S02]}
+      - {id: S02, name: "Load the subledger entries into the Accounting Hub transaction template (header and line files) for the source", type: serviceTask, lane: SYS_IT, ref: oracle_ahb, notes: "Proposal on AHB-SUA-02 (Upload Transaction Data). Who builds the file, and from which Commerce, EAM or POSSE output, is open (questions 3 and 4).", next: [S03]}
+      - {id: S03, name: "Upload the file and submit the Import Accounting Transactions process", type: userTask, lane: FIN_INTEG, ref: oracle_ahb, notes: "AHB-SUA-02 steps 6 and 7.", next: [S04]}
+      - {id: S04, name: "Did the import report errors?", type: exclusiveGateway, lane: SYS_FIN, ref: oracle_ahb, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Correct the transaction attributes in the source file or the setup and resubmit", type: userTask, lane: FIN_INTEG, ref: oracle_ahb, notes: "AHB-SUA-07 covers correcting attributes and resubmitting Create Accounting.", next: [S03]}
+      - {id: S06, name: "Create accounting for the imported transactions", type: serviceTask, lane: SYS_FIN, ref: oracle_ahb, notes: "AHB-SUA-04, SLA-ACC-01, AHB-IAH-04.", next: [S07]}
+      - {id: S07, name: "Transfer the subledger journals to the General Ledger and post them", type: serviceTask, lane: SYS_GL, ref: oracle_glg, notes: "SLA-ACC-03, GLG-INT-04, AHB-IAH-04. The Accounting Hub direct-transfer option is AHB-SUA-04.", next: [S08]}
+      - {id: S08, name: "Review the journals from the Commerce, EAM or POSSE source and reconcile the subledger total to the General Ledger", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "GLG-INT-06 (review journals from the subledgers), GLG-CLS-02.", next: [S09]}
+      - {id: S09, name: "Do the totals agree?", type: exclusiveGateway, lane: GL_MGR, ref: oracle_glg, next: [{to: E01, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S10, name: "Investigate and clear the variance in the subledger or in the feed, then transfer the difference", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "Corrections after transfer: reversal or next-period adjustment is open (question 7).", next: [S02]}
+      - {id: E01, name: "The subledger entries are posted to the General Ledger and reconciled", type: endEvent, lane: GL_MGR, ref: oracle_glg}
+
+- id: XAP-FIN-MEC
+  name: Month End Close across all subledgers
+  chapter: 5
+  processes:
+  - id: XAP-FIN-MEC-01
+    name: "Month End Close including Dynamics 365 Commerce, Octave EAM and POSSE"
+    node_type: process
+    primary_role: GL_MGR
+    relevance: review
+    relevance_note: "Proposal (A7, 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article or book."
+    status: l4-draft
+    notes: >-
+      The amended Month End Close (A7). It keeps the Oracle subledger closes and the ledger close as they are (GLG-CLS-02, -04, -08,
+      which are Navigator click-path rows and are not edited) and adds the Commerce, EAM and POSSE subledgers and their transfer. Unreviewed.
+    steps:
+      - {id: S01, name: "The accounting period ends", type: startEvent, lane: GL_MGR, ref: oracle_glg, next: [S02]}
+      - {id: S02, name: "Close each subledger", type: parallelGateway, lane: GL_MGR, ref: proposal, notes: "The subledgers close independently and all must be closed before the General Ledger period (GLG-CLS-04).", next: [S03, S04, S05, S06, S07, S08, S09]}
+      - {id: S03, name: "Payables: close the period and review the period-close reports and the Payables to General Ledger reconciliation", type: userTask, lane: AP_SPEC, ref: oracle_i2p, notes: "I2P-BAL-07, I2P-BAL-11, I2P-BAL-12.", next: [S10]}
+      - {id: S04, name: "Receivables: close the period and reconcile Receivables to the General Ledger", type: userTask, lane: AR_SPEC, ref: oracle_c2c, notes: "C2C-ARB-08 (or C2C-ARB-04), C2C-ARB-06.", next: [S10]}
+      - {id: S05, name: "Cash management: transfer the cash transactions to the General Ledger", type: userTask, lane: CASH_MGR, ref: oracle_c2c, notes: "C2C-CSH-31, C2C-CSH-32, FAR-CMR-04.", next: [S10]}
+      - {id: S06, name: "Other Oracle subledgers (projects, revenue, assets, inventory and cost): close the period", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "PJC-CLS-01 and RVM-RMA-29 are cataloged. Fixed assets and inventory accounting period closes are not in the catalog.", next: [S10]}
+      - {id: S07, name: "Dynamics 365 Commerce: reconcile and close the subledger", type: userTask, lane: D365_USER, ref: proposal, notes: "Proposal: XAP-FIN-COM-02.", next: [S10]}
+      - {id: S08, name: "Octave EAM: reconcile and close the subledger", type: userTask, lane: EAM_USER, ref: proposal, notes: "Proposal: XAP-FIN-EAM-02.", next: [S10]}
+      - {id: S09, name: "POSSE: reconcile and close the subledger", type: userTask, lane: POSSE_USER, ref: proposal, notes: "Proposal: XAP-FIN-POS-01.", next: [S10]}
+      - {id: S10, name: "All subledgers closed", type: parallelGateway, lane: GL_MGR, ref: proposal, next: [S11]}
+      - {id: S11, name: "Bring the Commerce, EAM and POSSE subledger entries into the General Ledger", type: userTask, lane: FIN_INTEG, ref: proposal, notes: "Proposal: XAP-FIN-INT-01 for each source.", next: [S12]}
+      - {id: S12, name: "Post any unposted journals in Manage Journals", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "GLG-CLS-08 steps 2 to 5; GLG-INT-04.", next: [S13]}
+      - {id: S13, name: "Run the Subledger Period Close Exceptions Report for the period, with the Commerce, EAM and POSSE sources included, and open the output", type: userTask, lane: GL_MGR, ref: oracle_far, notes: "GLG-CLS-08 steps 6 to 16; FAR-SAR-07.", next: [S14]}
+      - {id: S14, name: "Are there unprocessed or invalid journals?", type: exclusiveGateway, lane: GL_MGR, ref: oracle_glg, next: [{to: S15, label: "Yes"}, {to: S16, label: "No"}]}
+      - {id: S15, name: "Process or correct them in the owning subledger, then run the report again", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "GLG-CLS-08 step 17.", next: [S13]}
+      - {id: S16, name: "Reconcile the General Ledger balances to every subledger, including Commerce, EAM and POSSE", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "GLG-CLS-02.", next: [S17]}
+      - {id: S17, name: "Are there variances?", type: exclusiveGateway, lane: GL_MGR, ref: oracle_glg, next: [{to: S18, label: "Yes"}, {to: S19, label: "No"}]}
+      - {id: S18, name: "Investigate and clear the variances", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "GLG-CLS-02.", next: [S16]}
+      - {id: S19, name: "Close the General Ledger period", type: userTask, lane: GL_MGR, ref: oracle_glg, notes: "GLG-CLS-04: all subledgers must be closed first.", next: [E01]}
+      - {id: E01, name: "The period is closed in every subledger and in the General Ledger", type: endEvent, lane: GL_MGR, ref: oracle_glg}

@@ -1,0 +1,211 @@
+# Process catalog -- Oracle PeopleSoft HCM 9.2 employee and manager self-service (PS-ESS). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM is being replaced by Oracle Fusion Cloud HCM (time by UKG). Its self-service
+# processes map to the replacement processes in Oracle Global Human Resources (GHR, data/collected/catalog/ghr.yaml)
+# and, for paycheques and direct deposit, Oracle Payroll for Canada (PYC, data/collected/catalog/pyc.yaml).
+# Drafted from Oracle's public PeopleSoft HCM 9.2 PeopleBooks (eProfile, eProfile Manager Desktop, ePay), not from the
+# business's configuration: no current-state document has been supplied. Every process is l4-draft with relevance
+# review until the business confirms it.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-ESS
+  name: PeopleSoft employee and manager self-service (legacy)
+  product: Oracle PeopleSoft HCM 9.2 eProfile, eProfile Manager Desktop and ePay (legacy)
+  title: Employee and manager self-service in PeopleSoft HCM 9.2
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: PeopleSoft HCM 9.2 PeopleBooks (eProfile, eProfile Manager Desktop, ePay)
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks. The PeopleSoft image in use, whether classic or
+    Fluid self-service pages are used, which self-service transactions are switched on, which need approval, and
+    whether approved manager requests update Job Data directly are not confirmed for this business. Unreviewed.
+
+refs:
+  ps_hcm_pb:
+    title: "PeopleSoft HCM 9.2 PeopleBooks (eProfile, eProfile Manager Desktop, ePay), Update Image 55 library"
+    release: "HCM 9.2 Update Image 55 (library landing page; the image in use is unrecorded)"
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/index.html
+  ps_hcm_home:
+    title: PeopleSoft Human Capital Management 9.2, Get Started (Oracle Help Center)
+    release: unrecorded
+    url: https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/index.html
+  replacement:
+    title: GHR, Oracle Global Human Resources, and PYC, Oracle Payroll for Canada (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/ghr.yaml
+
+areas:
+- id: PS-ESS-EMP
+  name: Employee self-service personal information
+  chapter: 1
+  processes:
+  - id: PS-ESS-EMP-01
+    name: "Update my personal information in PeopleSoft self-service"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Which changes employees may make and which need HR approval are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GHR-PER-06]
+    notes: >-
+      In eProfile the employee updates their own address, phone numbers and email directly. Changes such as a name or
+      marital status change can be set up to route for approval before they reach the database. In the replacement
+      the employee uses Me, Personal Information; the photo and the view of pay and benefits (GHR-PER-06 S06, S07)
+      have no step here. Unreviewed.
+    steps:
+      - {id: S01, name: "The employee needs to update their own details", type: startEvent, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S01], next: [S02]}
+      - {id: S02, name: "Open Personal Details in self-service", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S02], next: [S03]}
+      - {id: S03, name: "What is being updated?", type: exclusiveGateway, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S03], next: [{to: S04, label: "Address, phone or email"}, {to: S05, label: "Name or marital status"}]}
+      - {id: S04, name: "Update the home or mailing address, phone numbers or email and save", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S04], next: [S08]}
+      - {id: S05, name: "Request the name or marital status change with its effective date", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S08], next: [S06]}
+      - {id: S06, name: "PeopleSoft routes the request for approval where configured", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S08], next: [S07]}
+      - {id: S07, name: "Review and approve the change", type: userTask, lane: HR_SPEC, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S08],
+         notes: "Who approves, and what happens to a denied request, is not recorded for this business.", next: [S08]}
+      - {id: S08, name: "PeopleSoft updates the personal data from the effective date", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/S08], next: [E01]}
+      - {id: E01, name: "Personal information current", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-06/E01]}
+
+  - id: PS-ESS-EMP-02
+    name: "Maintain my emergency contacts in PeopleSoft self-service"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Unreviewed."
+    status: l4-draft
+    replaced_by: [GHR-PER-07]
+    notes: >-
+      The employee adds or edits emergency contacts, with relationship, address and phone, and marks one as primary.
+      In the replacement contacts are person records of their own, can carry a national identifier and can be
+      dependants or beneficiaries (GHR-PER-07 S04, S06, S07, S09, S10); those steps are new. Unreviewed.
+    steps:
+      - {id: S01, name: "An emergency contact is to be added or changed", type: startEvent, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-07/S01], next: [S02]}
+      - {id: S02, name: "Open Emergency Contacts in self-service", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-07/S03], next: [S03]}
+      - {id: S03, name: "Add or edit the contact: name, relationship, address and phone numbers", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-07/S02, GHR-PER-07/S03], next: [S04]}
+      - {id: S04, name: "Mark the primary emergency contact", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-07/S08], next: [S05]}
+      - {id: S05, name: "PeopleSoft saves the emergency contacts on the employee's record", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-07/S05],
+         notes: "In PeopleSoft the contact is stored with the employee; Oracle creates a person record for the contact.", next: [E01]}
+      - {id: E01, name: "Emergency contacts recorded", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-PER-07/E01]}
+
+- id: PS-ESS-PAY
+  name: Employee self-service pay
+  chapter: 2
+  processes:
+  - id: PS-ESS-PAY-01
+    name: "View my paycheque in PeopleSoft self-service"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. How paycheques are made available to self-service after each pay run is not recorded. Unreviewed."
+    status: l4-draft
+    replaced_by: [PYC-RPT-09]
+    notes: >-
+      After payroll is confirmed the employee views paycheques in ePay: earnings, taxes, deductions and net pay for a
+      pay date, and a printable copy. In the replacement payroll generates payslips and the employee views them under
+      Me, Pay, My Payslips; the payroll steps that generate payslips and cheque advices (PYC-RPT-09 S02-S06, S09) are
+      the payroll side and have no self-service step here. Unreviewed.
+    steps:
+      - {id: S01, name: "Payroll is confirmed and paycheque data is available", type: startEvent, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [PYC-RPT-09/S01], next: [S02]}
+      - {id: S02, name: "Open View Paycheck in self-service", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-RPT-09/S07], next: [S03]}
+      - {id: S03, name: "Select a pay date and review earnings, taxes, deductions and net pay", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-RPT-09/S07], next: [S04]}
+      - {id: S04, name: "A printable copy needed?", type: exclusiveGateway, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [], notes: "No equivalent decision: Oracle payslips are PDF documents the employee opens or downloads; reprints (PYC-RPT-09 S08) are a payroll task.",
+         next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: "Open the printable paycheque and print or save it", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-RPT-09/S07], next: [E01]}
+      - {id: E01, name: "Paycheque viewed", type: endEvent, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-RPT-09/E01]}
+
+  - id: PS-ESS-PAY-02
+    name: "Change my direct deposit in PeopleSoft self-service"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Whether employees may change direct deposit themselves, and any notification or payroll review of the change, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PYC-PPE-02]
+    notes: >-
+      In ePay the employee adds, edits or removes the bank accounts their net pay is deposited to, as an amount, a
+      percentage or the balance of net pay. One account takes the balance. In the replacement employees manage their
+      personal payment methods and bank accounts, and Oracle checks that one default method is in effect. Unreviewed.
+    steps:
+      - {id: S01, name: "The employee wants to add or change where their pay is deposited", type: startEvent, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-PPE-02/S01], next: [S02]}
+      - {id: S02, name: "Open Direct Deposit in self-service", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-PPE-02/S06], next: [S03]}
+      - {id: S03, name: "Add or edit the account: bank and transit number, account number and account type", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-PPE-02/S06], next: [S04]}
+      - {id: S04, name: "Set the deposit type (amount, percent or balance of net pay) and the order the accounts are paid in", type: userTask, lane: EMPLOYEE, ref: ps_hcm_pb,
+         maps_to: [PYC-PPE-02/S06], next: [S05]}
+      - {id: S05, name: "PeopleSoft checks that one account takes the balance of net pay and saves the direct deposit", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [PYC-PPE-02/S08], next: [E01]}
+      - {id: E01, name: "Direct deposit updated for the next pay run", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [PYC-PPE-02/E01]}
+
+- id: PS-ESS-MGR
+  name: Manager self-service
+  chapter: 3
+  processes:
+  - id: PS-ESS-MGR-01
+    name: "Request a promotion, transfer or job change for a direct report in PeopleSoft"
+    node_type: process
+    primary_role: LINE_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration. Which manager transactions are used, the approval chain, and whether approved requests update Job Data directly or go to HR for entry are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [GHR-LCY-08, GHR-LCY-09, GHR-EMP-06]
+    notes: >-
+      In eProfile Manager Desktop the manager selects a direct report and requests a promotion, transfer or other job
+      change. The request routes through the Approval Framework; once approved it updates Job Data, or an HR
+      administrator enters it, depending on setup. In the replacement the manager uses the Promote, Transfer or Change
+      Assignment quick action under My Team, with Oracle approvals. Unreviewed.
+    steps:
+      - {id: S01, name: "The manager wants to promote, transfer or change the job of a direct report", type: startEvent, lane: LINE_MGR, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/S01, GHR-LCY-09/S01, GHR-EMP-06/S01], next: [S02]}
+      - {id: S02, name: "Select the direct report and the transaction: request promotion, request transfer or another job change", type: userTask, lane: LINE_MGR, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/S03, GHR-LCY-08/S04, GHR-LCY-09/S02, GHR-EMP-06/S04], next: [S03]}
+      - {id: S03, name: "Enter the effective date, reason and new values: job, position, department, location, supervisor or pay", type: userTask, lane: LINE_MGR, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/S06, GHR-LCY-08/S08, GHR-LCY-08/S12, GHR-LCY-09/S05, GHR-LCY-09/S06], next: [S04]}
+      - {id: S04, name: "Submit the request", type: userTask, lane: LINE_MGR, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/S14, GHR-LCY-09/S10], next: [S05]}
+      - {id: S05, name: "PeopleSoft routes the request through the Approval Framework", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/S15, GHR-EMP-06/S06], next: [S06]}
+      - {id: S06, name: "Approved?", type: exclusiveGateway, lane: HR_SPEC, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/S16, GHR-EMP-06/S07],
+         notes: "The approvers (next manager, HR) are set in the Approval Framework; this business's chain is not recorded.",
+         next: [{to: S07, label: "Approved"}, {to: E02, label: "Denied"}]}
+      - {id: S07, name: "Does the approved request update Job Data directly?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [], notes: "A PeopleSoft setup choice with no equivalent: Oracle applies an approved transaction itself.",
+         next: [{to: S09, label: "Yes"}, {to: S08, label: "No, HR enters it"}]}
+      - {id: S08, name: "Enter the approved change in Job Data", type: userTask, lane: HR_SPEC, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-09/S11, GHR-EMP-06/S08], next: [E01]}
+      - {id: S09, name: "PeopleSoft inserts the Job Data row from the effective date", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-09/S11, GHR-EMP-06/S08], next: [E01]}
+      - {id: E01, name: "Job change effective", type: endEvent, lane: SYS_PEOPLESOFT, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/E01, GHR-LCY-09/E01, GHR-EMP-06/E01]}
+      - {id: E02, name: "Request denied", type: endEvent, lane: LINE_MGR, ref: ps_hcm_pb,
+         maps_to: [GHR-LCY-08/E02, GHR-EMP-06/E03]}

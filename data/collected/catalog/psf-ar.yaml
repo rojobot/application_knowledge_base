@@ -1,0 +1,489 @@
+# Process catalog -- Oracle PeopleSoft Receivables (PSF-AR). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its receivables processes map to the
+# replacement processes in Oracle Fusion Cloud Receivables, Collections and Billing (C2C).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 56, PeopleSoft Receivables),
+# not from the business's configuration: no current-state document has been supplied. Every process is l4-draft with
+# relevance review until the business confirms it.
+# Not modelled: drafts, direct debits, credit card payments, overdue charges, bilateral netting, transfer worksheets,
+# unposting, revenue estimates and commitment control, VAT and India tax detail, and the Receivables period close
+# (PeopleBooks pages fetched for this draft do not describe a period-close flow).
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-AR
+  name: PeopleSoft Receivables (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Receivables (legacy)
+  title: Pending item to posted receivable, cash application, account maintenance, collections and journals in PeopleSoft Receivables
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 56"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, PeopleSoft Receivables
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (PeopleSoft Receivables, Update Image
+    56). The business's PeopleSoft image, business units, billing source (PeopleSoft Billing or another system),
+    payment entry methods, Payment Predictor methods, write-off tolerances and approval workflow, collection and
+    assessment rules, correspondence and cash control set-up are not confirmed. Drafts, direct debits, credit cards,
+    overdue charges, transfer worksheets, unposting, commitment control and the Receivables period close are not
+    modelled. Unreviewed.
+
+refs:
+  ar_pending_entry:
+    title: "PeopleSoft Receivables: Understanding Pending Item Entry"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-pending-item-entry.html
+  ar_billing_interfaces:
+    title: "PeopleSoft Receivables: Billing Interfaces"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/billing-interfaces.html
+  ar_entering_pending:
+    title: "PeopleSoft Receivables: Entering or Updating Pending Items"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/entering-or-updating-pending-items.html
+  ar_review_groups:
+    title: "PeopleSoft Receivables: Reviewing Pending Item Groups"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/reviewing-pending-item-groups.html
+  ar_groups_post:
+    title: "PeopleSoft Receivables: Setting Groups to Post"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/setting-groups-post.html
+  ar_receivables_update:
+    title: "PeopleSoft Receivables: Receivables Update Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/receivables-update-process.html
+  ar_posting:
+    title: "PeopleSoft Receivables: Understanding Posting and Unposting"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-posting-unposting.html
+  ar_posting_flow:
+    title: "PeopleSoft Receivables: Posting Process Flow"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/posting-process-flow.html
+  ar_posting_errors:
+    title: "PeopleSoft Receivables: Correcting Posting Errors"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/correcting-posting-errors.html
+  ar_payments_deposits:
+    title: "PeopleSoft Receivables: Understanding Payments and Deposits"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-payments-deposits.html
+  ar_regular_deposit:
+    title: "PeopleSoft Receivables: Entering Regular Deposits"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/entering-regular-deposits.html
+  ar_express_deposit:
+    title: "PeopleSoft Receivables: Entering Express Deposits"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/entering-express-deposits.html
+  ar_electronic:
+    title: "PeopleSoft Receivables: Understanding Electronic Payment Processing (Payment Loader)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-electronic-payment-processing-1.html
+  ar_lockbox:
+    title: "PeopleSoft Receivables: Receiving Information from a Lockbox"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/receiving-information-from-lockbox.html
+  ar_direct_journal:
+    title: "PeopleSoft Receivables: Journaling Payments Directly to the General Ledger"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/journaling-payments-directly-general-ledger.html
+  ar_payment_options:
+    title: "PeopleSoft Receivables: Understanding Payment Application Options"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-payment-application-options.html
+  ar_predictor:
+    title: "PeopleSoft Receivables: Payment Predictor Process Flow"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/payment-predictor-process-flow.html
+  ar_payment_worksheet:
+    title: "PeopleSoft Receivables: Applying Payments Using Payment Worksheets"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/applying-payments-using-payment-worksheets.html
+  ar_deductions:
+    title: "PeopleSoft Receivables: Deduction Processing, Process Flow"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/process-flow.html
+  ar_account_maintenance:
+    title: "PeopleSoft Receivables: Understanding Customer Account Maintenance"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-customer-account-maintenance.html
+  ar_maint_prereq:
+    title: "PeopleSoft Receivables: Prerequisites for Maintaining Customer Account Balances"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/prerequisites-maintaining-customer-account-balances.html
+  ar_maint_worksheet:
+    title: "PeopleSoft Receivables: Maintaining Customer Accounts Using Worksheets"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/maintaining-customer-accounts-using-worksheets.html
+  ar_writeoff_approvals:
+    title: "PeopleSoft Receivables: Write-Off Approvals"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/write-off-approvals.html
+  ar_refunds:
+    title: "PeopleSoft Receivables: Processing Refunds"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/processing-refunds.html
+  ar_refunds_wc:
+    title: "PeopleSoft Receivables: Refunds Page (Receivables WorkCenter)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/refunds-page.html
+  ar_collection_processing:
+    title: "PeopleSoft Receivables: Collection Processing"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/collection-processing.html
+  ar_condition_monitor:
+    title: "PeopleSoft Receivables: Understanding the Condition Monitor Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-condition-monitor-process.html
+  ar_correspondence_cm:
+    title: "PeopleSoft Receivables: Generating Correspondence Using Condition Monitor"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/generating-correspondence-using-condition-monitor.html
+  ar_action_list:
+    title: "PeopleSoft Receivables: Action List (Collections Workbench)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/action-list.html
+  ar_dunning:
+    title: "PeopleSoft Receivables: Generating Dunning Letters"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/generating-dunning-letters.html
+  ar_statements:
+    title: "PeopleSoft Receivables: Generating Customer Statements"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/generating-customer-statements.html
+  ar_accounting_entries:
+    title: "PeopleSoft Receivables: Understanding Accounting Entry Creation"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/understanding-accounting-entry-creation.html
+  ar_entries_to_gl:
+    title: "PeopleSoft Receivables: Accounting Entries to GL Page (Receivables WorkCenter)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/accounting-entries-gl-page.html
+  ar_cash_control:
+    title: "PeopleSoft Receivables: Creating Cash Control Accounting Entries"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-receivables/creating-cash-control-accounting-entries.html
+  replacement:
+    title: C2C, Oracle Fusion Cloud Receivables, Collections and Billing (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/c2c.yaml
+
+areas:
+- id: PSF-AR-PND
+  name: Pending items
+  chapter: 1
+  processes:
+  - id: PSF-AR-PND-01
+    name: "Enter or interface pending items and post them with Receivables Update"
+    node_type: process
+    primary_role: AR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether items come from PeopleSoft Billing, another billing system or online entry, and how often Receivables Update runs, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-01, C2C-BIL-03]
+    notes: >-
+      Receivables records receivables as pending items in groups. Most groups come from a billing interface (from
+      PeopleSoft Billing through Load AR Pending Items, BILDAR01, or a custom interface from another billing system);
+      others are entered online. The Receivables Update multiprocess job (ARUPDATE) posts the groups: it creates the
+      items, balanced accounting entries, item activity and customer balances, and errors are corrected on the
+      pending item error correction pages. In the replacement, invoices are created as transactions directly (manual
+      entry or AutoInvoice import) and are open receivables once complete; there are no pending item groups or
+      separate posting job. Unreviewed.
+    steps:
+      - {id: S01, name: "Receivable items to record: from a billing interface or entered online", type: startEvent, lane: AR_SPEC, ref: ar_pending_entry,
+         maps_to: [C2C-BIL-01/S01, C2C-BIL-03/S01], next: [S02]}
+      - {id: S02, name: "Source of the pending items?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_pending_entry,
+         maps_to: [C2C-BIL-03/S02], next: [{to: S03, label: "Billing interface"}, {to: S05, label: "Online entry"}]}
+      - {id: S03, name: "The billing system loads external pending item groups into the pending item tables (PeopleSoft Billing: Load AR Pending Items, BILDAR01; another system: a custom interface)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_billing_interfaces,
+         maps_to: [C2C-BIL-03/S05, C2C-BIL-03/S06], next: [S04]}
+      - {id: S04, name: "Reconcile the groups received with the billing system on Billings by Origin (GROUP_ACT_ORIGIN) and Billings By Unit (GROUP_ACT_BU)", type: userTask, lane: AR_SPEC, ref: ar_review_groups,
+         maps_to: [C2C-BIL-03/S12], next: [S08]}
+      - {id: S05, name: "Enter the group control information and control totals on Online Pending - Group Control (GROUP_ENTRY1)", type: userTask, lane: AR_SPEC, ref: ar_entering_pending,
+         maps_to: [C2C-BIL-01/S02], notes: "Oracle has no group control totals; each transaction is entered on its own.", next: [S06]}
+      - {id: S06, name: "Enter each pending item on Pending Item 1, 2 and 3 (GROUP_ENTRY2): entry type and reason, payment terms, discount, VAT, personnel and correspondence data", type: userTask, lane: AR_SPEC, ref: ar_entering_pending,
+         maps_to: [C2C-BIL-01/S02, C2C-BIL-01/S05], next: [S07]}
+      - {id: S07, name: "Optionally create the accounting entries online (Accounting Entries page, GROUP_ENTRY3); otherwise Receivables Update creates them from the entry type accounting templates", type: userTask, lane: AR_SPEC, ref: ar_pending_entry,
+         maps_to: [C2C-BIL-01/S08, C2C-BIL-01/S15], next: [S08]}
+      - {id: S08, name: "Set the group's posting action to Batch Standard or Batch Priority on the Group Action page (GROUP_ENTRY4 or GROUP_ENTRY4_RTM)", type: userTask, lane: AR_SPEC, ref: ar_groups_post,
+         maps_to: [C2C-BIL-01/S11], notes: "Groups posted On Demand post immediately. Groups left at Do Not Post are listed on Groups Not Set to Post.", next: [S09]}
+      - {id: S09, name: "Receivables Update (ARUPDATE) posts the group: creates items and item activity, balanced accounting entries, and updates item and customer balances and history", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_receivables_update,
+         maps_to: [C2C-BIL-01/S14, C2C-BIL-03/S09], notes: "Receivables Update also issues a posting error when the accounting date is not in an open Receivables period.", next: [S10]}
+      - {id: S10, name: "Check the message log and review the posting results", type: userTask, lane: AR_SPEC, ref: ar_posting_flow,
+         maps_to: [C2C-BIL-03/S12], next: [S11]}
+      - {id: S11, name: "Posting errors?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_posting_errors,
+         maps_to: [C2C-BIL-01/S12, C2C-BIL-03/S10], next: [{to: S12, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S12, name: "Correct the errors on the error correction pages (Error Info, Explain), or correct the set-up or interface tables, and set the group to post again", type: userTask, lane: AR_SPEC, ref: ar_posting_errors,
+         maps_to: [C2C-BIL-01/S13, C2C-BIL-03/S13], next: [S09]}
+      - {id: E01, name: "Items posted: open for payment application and maintenance; to PSF-AR-GLI-01 journals", type: endEvent, lane: AR_SPEC, ref: ar_posting_flow,
+         maps_to: [C2C-BIL-01/E01, C2C-BIL-03/E01]}
+
+- id: PSF-AR-PAY
+  name: Payments
+  chapter: 2
+  processes:
+  - id: PSF-AR-PAY-01
+    name: "Enter deposits and payments: regular, express or electronic (lockbox, bank statement, EDI, spreadsheet)"
+    node_type: process
+    primary_role: AR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which entry methods are used (regular, express, lockbox, bank statement, EDI, Excel, cash drawer) and whether cash control is on are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-PAY-01, C2C-PAY-04]
+    notes: >-
+      A deposit holds the payments received by the business or the bank. Payments are entered online as a regular
+      deposit (customer known, items not), as an express deposit (item IDs known, applied as entered), or arrive
+      electronically: the Lockbox (AR25001), Bank Statement Processing (AR_BNKSTMT), EDI and Excel loads put them in
+      staging tables and the Payment Loader (AR_PAYLOAD) moves them to the payment tables. Payments that do not pay
+      items can be journaled directly to the general ledger. Credit cards, cash drawer receipts, bilateral netting
+      and bank reconciliation of deposits are not modelled. In the replacement each payment is a receipt (manual,
+      lockbox or spreadsheet) and there are no deposit control totals. Unreviewed.
+    steps:
+      - {id: S01, name: "Customer payments are received by the business or at the bank", type: startEvent, lane: CUSTOMER, ref: ar_payments_deposits,
+         maps_to: [C2C-PAY-01/S01, C2C-PAY-04/S01], next: [S02]}
+      - {id: S02, name: "How do the payments arrive?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_payments_deposits,
+         maps_to: [], notes: "No equivalent gateway in the mapped replacement steps; the receipt route (manual receipt or lockbox) is chosen by the process used.",
+         next: [{to: S03, label: "Electronic file"}, {to: S06, label: "Online, item IDs known"}, {to: S08, label: "Online, customer known"}]}
+      - {id: S03, name: "Lockbox (AR25001), Bank Statement Processing (AR_BNKSTMT), EDI or the Excel upload loads the payments into the staging tables", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_electronic,
+         maps_to: [C2C-PAY-04/S02, C2C-PAY-04/S03], next: [S04]}
+      - {id: S04, name: "Payment Loader (AR_PAYLOAD) edits the data, checks for duplicate deposits and payments, assigns deposit IDs and defaults, and creates cash control entries", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_electronic,
+         maps_to: [C2C-PAY-04/S04], next: [S05]}
+      - {id: S05, name: "Review the remittances and payments left unmatched in the staging tables", type: userTask, lane: AR_SPEC, ref: ar_electronic,
+         maps_to: [C2C-PAY-04/S05, C2C-PAY-04/S06], notes: "PeopleBooks says unmatched data stays in the staging tables; how it is worked is not described on the pages used.", next: [E01]}
+      - {id: S06, name: "Enter the express deposit totals and each payment with its item IDs, applying it as it is entered (PAYMENT_EXPRESS1, PAYMENT_EXPRESS2)", type: userTask, lane: AR_SPEC, ref: ar_express_deposit,
+         maps_to: [C2C-PAY-01/S02], next: [S07]}
+      - {id: S07, name: "Select the express deposit action (PAYMENT_EXPRESS3): set the deposit to post, or create worksheets for payments not fully applied", type: userTask, lane: AR_SPEC, ref: ar_express_deposit,
+         maps_to: [C2C-PAY-01/S09], next: [E03]}
+      - {id: S08, name: "Enter the regular deposit control totals (Regular Deposit - Totals, PAYMENT_DATA1) and each payment with customer and reference details (PAYMENT_DATA2)", type: userTask, lane: AR_SPEC, ref: ar_regular_deposit,
+         maps_to: [C2C-PAY-01/S02], next: [S09]}
+      - {id: S09, name: "Does the payment pay receivable items?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_direct_journal,
+         maps_to: [], notes: "No equivalent in the mapped steps; in the replacement non-receivable cash is a miscellaneous receipt (C2C-PAY-12), not mapped in this draft.",
+         next: [{to: S10, label: "Yes"}, {to: S11, label: "No, miscellaneous cash"}]}
+      - {id: S10, name: "Balance the deposit: the entered amount and count must equal the control totals before any payment can be applied", type: userTask, lane: AR_SPEC, ref: ar_regular_deposit,
+         maps_to: [], notes: "Retired: Oracle receipts have no deposit control totals in the mapped steps.", next: [E01]}
+      - {id: S11, name: "Journal the payment directly: create its accounting entries on Direct Journal Payments - Accounting Entries (PAYMENT_MISC_DST)", type: userTask, lane: AR_SPEC, ref: ar_direct_journal,
+         maps_to: [], notes: "Replaced by a miscellaneous receipt (C2C-PAY-12), which is not mapped step by step in this draft.", next: [E02]}
+      - {id: E01, name: "Deposit balanced: payments ready for application in PSF-AR-PAY-02", type: endEvent, lane: AR_SPEC, ref: ar_payments_deposits,
+         maps_to: [C2C-PAY-04/E02]}
+      - {id: E02, name: "Payment journaled directly to the general ledger", type: endEvent, lane: AR_SPEC, ref: ar_direct_journal,
+         maps_to: [], notes: "No equivalent end in the mapped steps; see C2C-PAY-12 miscellaneous receipts."}
+      - {id: E03, name: "Express deposit applied and set to post by Receivables Update", type: endEvent, lane: AR_SPEC, ref: ar_express_deposit,
+         maps_to: [C2C-PAY-01/E01]}
+
+  - id: PSF-AR-PAY-02
+    name: "Apply payments with Payment Predictor or the payment worksheet and post them"
+    node_type: process
+    primary_role: AR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Payment Predictor methods, write-off tolerances and whether write-off approval workflow is on are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-PAY-01, C2C-PAY-16]
+    notes: >-
+      Payments are applied automatically by Payment Predictor (ARPREDCT), which identifies the customer from the MICR
+      ID, customer ID or other reference and follows the steps of its method (apply, place on account, generate a
+      worksheet or release), or manually on the payment worksheet, where underpayments can become deductions,
+      prepayments, on-account payments or write-offs. Write-offs between the approval-needed limit and the write-off
+      tolerance go through approval workflow. Receivables Update then posts the payment. In the replacement AutoApply
+      and AutoMatch apply receipts and the receipt is applied manually from Manage Receipts; there are no deduction
+      items. Unreviewed.
+    steps:
+      - {id: S01, name: "Balanced deposit with payments to apply", type: startEvent, lane: AR_SPEC, ref: ar_payment_options,
+         maps_to: [C2C-PAY-01/S12], next: [S02]}
+      - {id: S02, name: "Payment flagged for Payment Predictor?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_payment_worksheet,
+         maps_to: [], notes: "No equivalent choice in the replacement; every receipt goes through AutoApply when submitted (C2C-PAY-01 S06).",
+         next: [{to: S03, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S03, name: "Payment Predictor (ARPREDCT) identifies the customer from the MICR ID, customer ID or other reference and runs the steps of the payment predictor method", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_predictor,
+         maps_to: [C2C-PAY-01/S06, C2C-PAY-01/S13], next: [S04]}
+      - {id: S04, name: "Outcome of the method?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ar_predictor,
+         maps_to: [C2C-PAY-01/S07], next: [{to: S09, label: "Applied, or placed on account"}, {to: S05, label: "Worksheet generated"}]}
+      - {id: S05, name: "Build the payment worksheet: select the customer and item references (Payment Worksheet Selection, PAYMENT_IDENT_IC)", type: userTask, lane: AR_SPEC, ref: ar_payment_worksheet,
+         maps_to: [C2C-PAY-16/S06, C2C-PAY-16/S07, C2C-PAY-16/S08], next: [S06]}
+      - {id: S06, name: "Apply the payment on Worksheet Application (PAYMENT_WS_IC): pay items in full or in part, or create deductions, prepayments, on-account payments or write-offs", type: userTask, lane: AR_SPEC, ref: ar_payment_worksheet,
+         maps_to: [C2C-PAY-16/S09, C2C-PAY-16/S11, C2C-PAY-01/S09], next: [S07]}
+      - {id: S07, name: "Write-off needs approval (above the approval-needed limit, within the write-off tolerance)?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_writeoff_approvals,
+         maps_to: [], notes: "No write-off approval in the mapped receipt steps; Oracle uses adjustment approval limits (C2C-BIL-05).",
+         next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Submit the write-off for approval from the worksheet; the approver acts through the Approval Framework workflow", type: userTask, lane: AR_MGR, ref: ar_writeoff_approvals,
+         maps_to: [], notes: "No equivalent in the mapped steps. The pages used do not describe what happens when a write-off is denied.", next: [S09]}
+      - {id: S09, name: "Select the posting action on Payment Worksheet Action (PAYMENT_ACTION_IC), also for worksheets that Payment Predictor generated", type: userTask, lane: AR_SPEC, ref: ar_payment_worksheet,
+         maps_to: [C2C-PAY-16/S12], next: [S10]}
+      - {id: S10, name: "Receivables Update (ARUPDATE) posts the payment, creates the accounting entries and updates item and customer balances", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_payments_deposits,
+         maps_to: [C2C-PAY-16/S13], notes: "In the replacement balances update when the application is saved; receipt accounting is created separately (C2C-PAY-08).", next: [S11]}
+      - {id: S11, name: "Deduction created for an underpayment?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_deductions,
+         maps_to: [], notes: "Retired: Oracle has no deduction items; short payments are left open or handled as disputes (C2C-COL-03).",
+         next: [{to: E02, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: E01, name: "Payment applied and posted", type: endEvent, lane: AR_SPEC, ref: ar_payment_worksheet,
+         maps_to: [C2C-PAY-01/E01]}
+      - {id: E02, name: "Deduction assigned to an AR specialist: to PSF-AR-COL-01 and PSF-AR-MNT-01", type: endEvent, lane: AR_SPEC, ref: ar_deductions,
+         maps_to: [C2C-PAY-01/E02], notes: "Nearest replacement end: the open balance is held for later work."}
+
+- id: PSF-AR-MNT
+  name: Account maintenance and refunds
+  chapter: 3
+  processes:
+  - id: PSF-AR-MNT-01
+    name: "Maintain customer accounts: offset, write off and adjust items with the maintenance worksheet or Automatic Maintenance"
+    node_type: process
+    primary_role: AR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Automatic maintenance methods, write-off tolerances by unit, customer and user, and write-off approval are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-05]
+    notes: >-
+      Posted items are offset and written off either by the Automatic Maintenance process (AR_AUTOMNT), which places
+      debits and credits in match groups by method and writes off balances within tolerance, or on the maintenance
+      worksheet, where items are matched one by one or in match groups, written off, or turned into new items. The
+      worksheet must net to zero, is set to post and is posted by Receivables Update. Write-off tolerances default to
+      zero, so nothing can be written off until tolerances are set. In the replacement each transaction is adjusted
+      or credited on its own (Process Billing Adjustments) and automatic adjustments clean up small balances; there
+      is no worksheet or match group. Unreviewed.
+    steps:
+      - {id: S01, name: "Posted items need offsetting, writing off or adjusting (for example deductions, credits or small balances)", type: startEvent, lane: AR_SPEC, ref: ar_account_maintenance,
+         maps_to: [C2C-BIL-05/S01, C2C-BIL-05/S20], next: [S02]}
+      - {id: S02, name: "Automatic or manual maintenance?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_account_maintenance,
+         maps_to: [C2C-BIL-05/S02], next: [{to: S03, label: "Automatic"}, {to: S04, label: "Manual worksheet"}]}
+      - {id: S03, name: "Automatic Maintenance (AR_AUTOMNT) matches debits and credits into match groups by its method and writes off remaining balances within the write-off tolerances", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_account_maintenance,
+         maps_to: [C2C-BIL-05/S21], next: [S10]}
+      - {id: S04, name: "Build the maintenance worksheet: select the customers and items (Worksheet Selection, WS_IDENTIFY_IC)", type: userTask, lane: AR_SPEC, ref: ar_maint_worksheet,
+         maps_to: [], notes: "Retired: the replacement adjusts or credits each transaction directly; there is no worksheet to build.", next: [S05]}
+      - {id: S05, name: "Work in match groups?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_maint_worksheet,
+         maps_to: [], notes: "No match groups in the replacement.", next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Enter the matching criteria (Worksheet Matches, WS_WORKSHEET_MTCHS) and balance each match group to zero on Worksheet Group View (WS_WORKSHEET_IC2)", type: userTask, lane: AR_SPEC, ref: ar_maint_worksheet,
+         maps_to: [C2C-BIL-05/S12], notes: "Nearest replacement: credit the transaction or apply the credit memo to it.", next: [S08]}
+      - {id: S07, name: "Offset debits and credits, write off items or create new items on Worksheet Application (WS_WORKSHEET_IC); the worksheet must net to zero", type: userTask, lane: AR_SPEC, ref: ar_maint_worksheet,
+         maps_to: [C2C-BIL-05/S03, C2C-BIL-05/S12], next: [S08]}
+      - {id: S08, name: "Write-off needs approval (above the approval-needed limit, within the write-off tolerance)?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_writeoff_approvals,
+         maps_to: [C2C-BIL-05/S05], next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S09, name: "Approver approves the write-off through the Approval Framework workflow", type: userTask, lane: AR_MGR, ref: ar_writeoff_approvals,
+         maps_to: [C2C-BIL-05/S07, C2C-BIL-05/S08], notes: "The pages used do not describe the denial path.", next: [S10]}
+      - {id: S10, name: "Select the posting action on Worksheet Action (WS_ACTION_IC), or create and review the accounting entries online", type: userTask, lane: AR_SPEC, ref: ar_maint_worksheet,
+         maps_to: [C2C-BIL-05/S23], next: [S11]}
+      - {id: S11, name: "Receivables Update posts the maintenance group: item activity, item and customer balances, and accounts receivable and write-off entries", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_accounting_entries,
+         maps_to: [C2C-BIL-05/S06, C2C-BIL-05/S17], next: [E01]}
+      - {id: E01, name: "Items matched, written off or adjusted", type: endEvent, lane: AR_SPEC, ref: ar_account_maintenance,
+         maps_to: [C2C-BIL-05/E01]}
+
+  - id: PSF-AR-MNT-02
+    name: "Refund credit balances to customers through PeopleSoft Payables"
+    node_type: process
+    primary_role: AR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether refunds go to PeopleSoft Payables, and the customer-to-supplier links, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-PAY-05]
+    notes: >-
+      Refunds are created on the maintenance worksheet, posted by Receivables Update (debit receivables, credit the
+      refund control account), and sent to PeopleSoft Payables by the Receivables Refund process (AR_REFUND), which
+      writes the voucher staging tables; Voucher Build then creates the vouchers. Each customer must be linked to a
+      supplier. In the replacement the refund amount is unapplied from the receipt or credit memo and the refund
+      request goes to Payables and Payments directly. Unreviewed.
+    steps:
+      - {id: S01, name: "A customer has a credit item or credit balance to refund", type: startEvent, lane: AR_SPEC, ref: ar_refunds,
+         maps_to: [C2C-PAY-05/S01], next: [S02]}
+      - {id: S02, name: "Build a maintenance worksheet for the customer (Worksheet Selection, WS_IDENTIFY_IC)", type: userTask, lane: AR_SPEC, ref: ar_refunds,
+         maps_to: [C2C-PAY-05/S02], next: [S03]}
+      - {id: S03, name: "Select the credit items to refund, or create a refund item for a remaining credit, on Worksheet Application or Worksheet Group View", type: userTask, lane: AR_SPEC, ref: ar_refunds,
+         maps_to: [C2C-PAY-05/S02, C2C-PAY-05/S08], next: [S04]}
+      - {id: S04, name: "Set the worksheet to post on Worksheet Action (WS_ACTION_IC)", type: userTask, lane: AR_SPEC, ref: ar_refunds,
+         maps_to: [], notes: "No separate posting action in the replacement; the refund request is created when the refund is saved.", next: [S05]}
+      - {id: S05, name: "Receivables Update posts the refund: debits accounts receivable and credits the Refund Control account", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_refunds,
+         maps_to: [], notes: "No equivalent in the mapped steps; the replacement accounts the refund activity through Create Accounting (C2C-PAY-08).", next: [S06]}
+      - {id: S06, name: "Run the Receivables Refund process (AR_REFUND) from the Refunds page (RUN_AR36001) or the Receivables WorkCenter action Load Refunds to AP", type: userTask, lane: AR_SPEC, ref: ar_refunds_wc,
+         maps_to: [C2C-PAY-05/S09], next: [S07]}
+      - {id: S07, name: "AR_REFUND writes the voucher staging tables (VCHR_HDR_STG, VCHR_LINE_STG, VCHR_DIST_STG) and an offsetting debit to the refund control account", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_refunds,
+         maps_to: [C2C-PAY-05/S09], next: [S08]}
+      - {id: S08, name: "Payables Voucher Build (AP_VCHRBLD) creates the vouchers, and normal voucher processing pays the customer", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_refunds,
+         maps_to: [C2C-PAY-05/S10], next: [S09]}
+      - {id: S09, name: "Check the refund voucher on Refund Status (REFUND_INQUIRY)", type: userTask, lane: AR_SPEC, ref: ar_refunds,
+         maps_to: [], notes: "No refund status inquiry in the mapped replacement steps.", next: [E01]}
+      - {id: E01, name: "Refund paid through Payables", type: endEvent, lane: AR_SPEC, ref: ar_refunds,
+         maps_to: [C2C-PAY-05/E01]}
+
+- id: PSF-AR-COL
+  name: Collections and correspondence
+  chapter: 4
+  processes:
+  - id: PSF-AR-COL-01
+    name: "Monitor conditions and work collection actions: Condition Monitor, action lists, dunning letters and statements"
+    node_type: process
+    primary_role: COLL_AGENT
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Collection and assessment rules, action templates, dunning methods and statement types are not confirmed; correspondence may instead be run from its own run control pages. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-COL-05, C2C-COL-08, C2C-COL-04, C2C-ARB-03]
+    notes: >-
+      The Condition Monitor (AR_CNDMON) checks customers and items against collection and assessment rules, creates
+      or escalates action plans, evaluates promise dates, moves due actions to the action list and notifies action
+      owners. Automatic correspondence actions (dunning letter DLTR, follow-up letter OLTR, statement STMT) are
+      generated by AR_DUNNING, AR_FOLLOWUP and AR_STMTS. Action owners work actions from the Collections Workbench.
+      Dunning letters and statements can also be run from their own run control pages (RUN_AR33000, RUN_AR32001),
+      not modelled as a separate flow. In the replacement Collections scores customers, assigns strategies and runs
+      strategy tasks, and dunning and statements are scheduled processes. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled collection run is due for the customers to monitor (SetID, customer group or customer)", type: startEvent, lane: COLL_AGENT, ref: ar_condition_monitor,
+         maps_to: [C2C-COL-05/S01], next: [S02]}
+      - {id: S02, name: "Condition Monitor (AR_CNDMON) loads customers, items, balances and the rules due, and checks the collection and assessment rules for violations", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_condition_monitor,
+         maps_to: [C2C-COL-05/S02], next: [S03]}
+      - {id: S03, name: "Creates or escalates action plans, cancels actions whose condition no longer exists, marks promises kept or broken and assigns action owners", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_collection_processing,
+         maps_to: [C2C-COL-05/S02, C2C-COL-05/S07, C2C-COL-05/S08], next: [S04]}
+      - {id: S04, name: "Moves due actions to the action list and notifies action owners by workflow e-mail", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_condition_monitor,
+         maps_to: [C2C-COL-08/S06], next: [S05]}
+      - {id: S05, name: "Automatic correspondence action due?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ar_correspondence_cm,
+         maps_to: [C2C-COL-05/S03], next: [{to: S06, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S06, name: "Generate the correspondence: AR Dunning (AR_DUNNING) for DLTR, Follow Up Letter Extract (AR_FOLLOWUP) for OLTR, Statements (AR_STMTS) for STMT", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_correspondence_cm,
+         maps_to: [C2C-COL-04/S03, C2C-ARB-03/S04, C2C-ARB-03/S05], next: [S07]}
+      - {id: S07, name: "Deliver the correspondence by the contact's delivery method: e-mail, fax, or print where none is set", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_correspondence_cm,
+         maps_to: [C2C-COL-04/S03, C2C-ARB-03/S06, C2C-ARB-03/S07, C2C-ARB-03/S08], next: [S08]}
+      - {id: S08, name: "Work the actions from the Collections Workbench action list, worklist or e-mail: call the customer, place a credit hold, write off, or send correspondence", type: userTask, lane: COLL_AGENT, ref: ar_action_list,
+         maps_to: [C2C-COL-05/S04, C2C-COL-08/S07], next: [S09]}
+      - {id: S09, name: "Customer response?", type: exclusiveGateway, lane: COLL_AGENT, ref: ar_collection_processing,
+         maps_to: [C2C-COL-05/S05], next: [{to: S10, label: "Promise to pay"}, {to: E02, label: "Dispute or deduction"}, {to: E01, label: "Payment or no further action"}]}
+      - {id: S10, name: "Record a promise date conversation; the next Condition Monitor run marks the promise kept or broken", type: userTask, lane: COLL_AGENT, ref: ar_collection_processing,
+         maps_to: [C2C-COL-05/S06], next: [E01]}
+      - {id: E01, name: "Actions worked; the next Condition Monitor run updates the action plans", type: endEvent, lane: COLL_AGENT, ref: ar_collection_processing,
+         maps_to: [C2C-COL-05/E02]}
+      - {id: E02, name: "Dispute or deduction: resolve it with PSF-AR-MNT-01", type: endEvent, lane: COLL_AGENT, ref: ar_deductions,
+         maps_to: [C2C-COL-05/E03]}
+
+- id: PSF-AR-GLI
+  name: General ledger interface
+  chapter: 5
+  processes:
+  - id: PSF-AR-GLI-01
+    name: "Create Receivables journals for the general ledger with Journal Generator"
+    node_type: process
+    primary_role: AR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether cash control accounting is used, the Journal Generator schedule and the general ledger target are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-08, C2C-PAY-08]
+    notes: >-
+      Receivables Update creates balanced accounting entries for every posted group. Journal Generator (FS_JGEN),
+      run on its own, from the Receivables WorkCenter or automatically after Receivables Update, summarizes them into
+      general ledger journals using the accounting entry definitions ARDEFN, ARDIRJRNL or ARREVALUE, and General
+      Ledger Posting (GL_JP) updates the ledger balances. With cash control, Cash Control (AR_CSH_CNTL) journals
+      cash on receipt or on bank reconciliation. In the replacement Create Accounting creates, transfers and posts
+      subledger journals for transactions and receipts. The Receivables period close is not modelled. Unreviewed.
+    steps:
+      - {id: S01, name: "Posted Receivables activity is waiting to be sent to the general ledger", type: startEvent, lane: AR_SPEC, ref: ar_receivables_update,
+         maps_to: [C2C-BIL-08/S01, C2C-PAY-08/S01], next: [S02]}
+      - {id: S02, name: "Review the item activity ready for Journal Generator on Accounting Entries to GL (Receivables WorkCenter)", type: userTask, lane: AR_SPEC, ref: ar_entries_to_gl,
+         maps_to: [], notes: "No list of pending entries in the mapped replacement steps; Create Accounting picks up all unaccounted transactions.", next: [S03]}
+      - {id: S03, name: "Cash control accounting used for the bank account?", type: exclusiveGateway, lane: AR_SPEC, ref: ar_cash_control,
+         maps_to: [], notes: "No cash control process in the replacement; receipt accounting follows the receipt status.", next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Run Cash Control (AR_CSH_CNTL) to create cash control entries and review them on Cash Control Payments (CASH_CNTRL_DST)", type: userTask, lane: AR_SPEC, ref: ar_cash_control,
+         maps_to: [], notes: "Retired: no cash control accounting in the replacement steps.", next: [S05]}
+      - {id: S05, name: "Run Journal Generator (FS_JGEN) with the accounting entry definition ARDEFN, ARDIRJRNL or ARREVALUE, or the WorkCenter action Generate Journals", type: userTask, lane: AR_SPEC, ref: ar_posting_flow,
+         maps_to: [C2C-BIL-08/S02, C2C-BIL-08/S03, C2C-BIL-08/S04, C2C-PAY-08/S02, C2C-PAY-08/S03, C2C-PAY-08/S04], notes: "Journal Generator can also run automatically after Receivables Update.", next: [S06]}
+      - {id: S06, name: "Journal Generator summarizes the Receivables accounting entries into general ledger journals", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_receivables_update,
+         maps_to: [C2C-BIL-08/S05], next: [S07]}
+      - {id: S07, name: "General Ledger Posting (GL_JP) posts the journals and updates the ledger balances", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ar_receivables_update,
+         maps_to: [C2C-BIL-08/S05], notes: "In the replacement Create Accounting transfers and posts in the same run.", next: [E01]}
+      - {id: E01, name: "Receivables activity journaled and posted to the general ledger", type: endEvent, lane: AR_SPEC, ref: ar_receivables_update,
+         maps_to: [C2C-BIL-08/E01, C2C-PAY-08/E01]}

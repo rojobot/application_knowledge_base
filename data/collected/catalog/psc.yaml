@@ -1,0 +1,487 @@
+# Process catalog -- Production Scheduling (PSC). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: PSC
+  name: Production Scheduling
+  product: Oracle Fusion Cloud SCM
+  title: Using Production Scheduling
+  target_release: 26C
+  source_release: 26C
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/fapsu/using-production-scheduling.pdf
+  source_part_no: G56328-02
+  source_file: fapsu_26c_using-production-scheduling.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/fapsu/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/psc_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26C). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: PSC-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: PSC-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: PSC-INT
+  name: Intoduction
+  chapter: 1
+  page: 1
+  processes:
+  - id: PSC-INT-01
+    name: Why You Use Production Scheduling
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+  - id: PSC-INT-02
+    name: How the Production Scheduling Work Area Is Enabled
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+  - id: PSC-INT-03
+    name: Production Scheduling Tasks and Business Flows
+    page: 2
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Overview only. Pages 4-5 describe adding and deleting scheduling organizations and refreshing organization data; those clicks are owned by the organization setup processes. This flow stops at the four-step sequence on page 2."
+    steps:
+      - {id: S01, name: Production scheduling is being set up, type: startEvent, lane: PROD_SCHEDULER, page: 2, next: [S02]}
+      - {id: S02, name: Assign a job role with View Production Schedule, type: userTask, lane: PROC_APP_ADMIN, page: 2, notes: The privilege is MSC_VIEW_PRODUCTION_SCHEDULE_PRIV. The guide names this person a Production Scheduler., next: [S03]}
+      - {id: S03, name: Configure data access in Manage Data Access, type: userTask, lane: PROC_APP_ADMIN, page: 3, notes: "Any role can be granted access, not only Production Scheduler. A manufacturing organization needs an inventory organization and a manufacturing plant security context. A maintenance organization needs only the inventory organization.", next: [S04]}
+      - {id: S04, name: Open Production Scheduling, type: userTask, lane: PROD_SCHEDULER, page: 2, notes: "Supply Chain Planning cluster, Production Scheduling.", next: [S05]}
+      - {id: S05, name: Add and set up scheduling organizations, type: userTask, lane: PROD_SCHEDULER, page: 2, notes: Use Manage Scheduling Organizations before a schedule exists. Organization attributes are set in the organization setup processes., next: [S06]}
+      - {id: S06, name: Create a schedule, type: userTask, lane: PROD_SCHEDULER, page: 2, notes: Create on the Production Schedules page., next: [S07]}
+      - {id: S07, name: "Refresh, solve, review, and adjust the schedule", type: userTask, lane: PROD_SCHEDULER, page: 2, next: [S08]}
+      - {id: S08, name: Release the schedule, type: userTask, lane: PROD_SCHEDULER, page: 2, next: [E01]}
+      - {id: E01, name: The production schedule has been released, type: endEvent, lane: PROD_SCHEDULER, page: 2}
+  - id: PSC-INT-04
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: PSC-ORS
+  name: Organization Setup
+  chapter: 2
+  page: 5
+  processes:
+  - id: PSC-ORS-01
+    name: Overview
+    page: 5
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+  - id: PSC-ORS-02
+    name: Attributes
+    page: 5
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Attribute groups come from Manufacturing descriptive flexfields and Product Information Management extensible flexfields. Value sets must use Validation Type Independent. Deleting an assignment does not delete changeover rules, attribute sequences, or flow sequencing rules."
+    steps:
+      - {id: S01, name: A scheduling organization is open, type: startEvent, lane: PROD_SCHEDULER, page: 5, next: [S02]}
+      - {id: S02, name: Open Attributes for the organization, type: userTask, lane: PROD_SCHEDULER, page: 5, next: [S03]}
+      - {id: S03, name: "Which attributes are you adding?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 6, next: [{to: S04, label: Manufacturing attribute groups}, {to: S05, label: Item attribute groups}]}
+      - {id: S04, name: Add a manufacturing attribute group, type: userTask, lane: PROD_SCHEDULER, page: 6, notes: "On the Manufacturing Attribute Groups tab, click Add and select an attribute group.", next: [S06]}
+      - {id: S05, name: Add an item attribute group, type: userTask, lane: PROD_SCHEDULER, page: 6, notes: "On the Item Attribute Groups tab, click Add and select an item class and attribute group.", next: [S06]}
+      - {id: S06, name: Set Gantt availability and the value-set sort order, type: userTask, lane: PROD_SCHEDULER, page: 6, notes: "On the Attributes tab, say whether the attribute is available for Gantt highlighting and whether the sort order from its value set is used. Highlight a value with the Attribute Values color picker.", next: [S07]}
+      - {id: S07, name: "What do you do with the attribute?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 6, next: [{to: S08, label: Assign to a resource}, {to: S09, label: Assign to a production line}, {to: S10, label: Delete the assignment}]}
+      - {id: S08, name: Assign the attribute to a resource, type: userTask, lane: PROD_SCHEDULER, page: 6, notes: "Resource Attributes tab. Select a work center, then the resource, then the attribute. Required before changeover rules.", next: [E01]}
+      - {id: S09, name: Assign the attribute to a production line, type: userTask, lane: PROD_SCHEDULER, page: 6, notes: Production Line Attributes tab. Select the production line and the attribute. Only item attributes can be assigned to a production line., next: [E01]}
+      - {id: S10, name: Delete the attribute assignment, type: userTask, lane: PROD_SCHEDULER, page: 6, notes: "Delete removes the assignment from the resource or production line. It does not delete changeover rules, attribute sequences, or flow sequencing rules.", next: [E02]}
+      - {id: E01, name: The attribute is assigned, type: endEvent, lane: PROD_SCHEDULER, page: 6}
+      - {id: E02, name: The attribute assignment is removed, type: endEvent, lane: PROD_SCHEDULER, page: 6}
+  - id: PSC-ORS-03
+    name: Resource Parameters
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "If a resource is left unconfigured, changeover calculation is Concurrent, changeover position is Setup, constraint mode is Relaxed, the horizon start is enforced, and a user-defined attribute sequence is not considered. Enforce horizon start is overridden when the solver respects firm work orders. Apply user-defined attribute sequence needs scheduling buckets. Grouping Attribute for Changeover Reduction applies only when a user-defined sequence is not used."
+    steps:
+      - {id: S01, name: A scheduling organization is open, type: startEvent, lane: PROD_SCHEDULER, page: 7, next: [S02]}
+      - {id: S02, name: Add resource parameters, type: userTask, lane: PROD_SCHEDULER, page: 7, notes: "Actions menu, Resource Parameters, Add. Set the work center, resource, constraint mode (Constrained, Relaxed, or Relaxed for capacity only), changeover calculation (Concurrent or Sequential), changeover position (Cleanup at end or Setup before start), enforce horizon start, apply user-defined attribute sequence, Display Resource Units in Gantt Chart, and Grouping Attribute for Changeover Reduction.", next: [E01]}
+      - {id: E01, name: Resource parameters are saved, type: endEvent, lane: PROD_SCHEDULER, page: 8}
+  - id: PSC-ORS-04
+    name: Resource Groups
+    page: 8
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Production lines cannot be added to a resource group. The same data can be loaded with the resource groups REST service."
+    steps:
+      - {id: S01, name: A scheduling organization is open, type: startEvent, lane: PROD_SCHEDULER, page: 8, next: [S02]}
+      - {id: S02, name: Add a resource group, type: userTask, lane: PROD_SCHEDULER, page: 8, notes: "Actions, Resource Groups, Add. Enter the name and description. Include an outside processing supplier if needed. Save.", next: [S03]}
+      - {id: S03, name: Add members to the resource group, type: userTask, lane: PROD_SCHEDULER, page: 9, notes: "For each member set the sequence, work center, and resource.", next: [E01]}
+      - {id: E01, name: The resource group has members, type: endEvent, lane: PROD_SCHEDULER, page: 9}
+  - id: PSC-ORS-05
+    name: Changeover Rules
+    page: 9
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Changeover rules apply only to equipment resources whose default units are 1. A lower sequence is more specific and is applied first. A blank attribute, From, or To means all values. Cost is used when the user-defined attribute sequence cycle rule is Reverse."
+    steps:
+      - {id: S01, name: An equipment resource is available for changeover rules, type: startEvent, lane: PROD_SCHEDULER, page: 9, next: [S02]}
+      - {id: S02, name: Add a changeover rule, type: userTask, lane: PROD_SCHEDULER, page: 9, notes: "Enter the sequence. Identify the resource by resource group, or by work center and resource. Set the attribute, From, and To. Enter the duration, unit of measure, and cost.", next: [E01]}
+      - {id: E01, name: The changeover rule is saved, type: endEvent, lane: PROD_SCHEDULER, page: 10}
+  - id: PSC-ORS-06
+    name: Flow Sequencing Rules
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Rule types are Minimum Run, Maximum Run, Must Follow, Must not Follow, At Least K of N, At Most K of N, and Must be First. The solver tries to respect every rule. Conflicts can make that impossible, and violations are logged by Run Scheduling Solve. Copy Flow Sequencing Rules replaces rules on the target only when the attributes are also assigned there."
+    steps:
+      - {id: S01, name: A production line is being sequenced, type: startEvent, lane: PROD_SCHEDULER, page: 10, next: [S02]}
+      - {id: S02, name: Set Scheduling Strategy to Rule-based sequence, type: userTask, lane: PROD_SCHEDULER, page: 10, next: [S03]}
+      - {id: S03, name: "How are the flow sequencing rules entered?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 10, next: [{to: S04, label: Add}, {to: S05, label: Copy Flow Sequencing Rules}]}
+      - {id: S04, name: Add a flow sequencing rule, type: userTask, lane: PROD_SCHEDULER, page: 10, notes: "Flow Sequencing Rules, Add. Enter the priority, rule type, details, and an optional name. Select OK.", next: [E01]}
+      - {id: S05, name: Copy flow sequencing rules to the production line, type: userTask, lane: PROD_SCHEDULER, page: 10, notes: Copy replaces the existing rules on the target only if the attributes are also assigned., next: [E01]}
+      - {id: E01, name: Flow sequencing rules are on the production line, type: endEvent, lane: PROD_SCHEDULER, page: 10}
+  - id: PSC-ORS-07
+    name: User-Defined Attribute Sequences
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Attribute sequences apply only to equipment resources with default units 1, and only on a single production stage. Alternate resources must use the same cycle rule and sequences. Cycle rules are Restart, Continue, and Reverse. Use scheduling buckets on Schedule Options or the solver devises its own sequence."
+    steps:
+      - {id: S01, name: An attribute sequence is being defined, type: startEvent, lane: PROD_SCHEDULER, page: 11, next: [S02]}
+      - {id: S02, name: "Where is the attribute sequence defined?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 11, next: [{to: S03, label: Work center resources}, {to: S06, label: Production lines}]}
+      - {id: S03, name: Set Apply User-Defined Attribute Sequence to Yes, type: userTask, lane: PROD_SCHEDULER, page: 11, notes: Resource Parameters. Also turn on Use scheduling buckets on Schedule Options., next: [S04]}
+      - {id: S04, name: Add the attribute sequence on the resource, type: userTask, lane: PROD_SCHEDULER, page: 11, notes: "Resource action menu, Attribute Sequence, Add. Select the attribute, sequence number, and cycle rule. Select OK.", next: [S05]}
+      - {id: S05, name: Set the attribute value sequence, type: userTask, lane: PROD_SCHEDULER, page: 12, notes: "Attribute Sequence, action menu for the attribute, Attribute Value Sequence. Set the sequence number and click OK.", next: [E01]}
+      - {id: S06, name: Set Scheduling Strategy to Attribute Sequence, type: userTask, lane: PROD_SCHEDULER, page: 11, notes: Production Lines page. Also turn on Use scheduling buckets on Schedule Options. Flow sequencing rules are not used., next: [S07]}
+      - {id: S07, name: Add the attribute sequence on the production line, type: userTask, lane: PROD_SCHEDULER, page: 11, notes: "Production line action menu, Attribute Sequence, Add. Select the attribute, sequence number, and cycle rule. Select OK.", next: [S05]}
+      - {id: E01, name: The user-defined attribute sequence is saved, type: endEvent, lane: PROD_SCHEDULER, page: 12}
+  - id: PSC-ORS-08
+    name: Data Setup Reference for Scheduling Organizations
+    page: 12
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "No L4 flow built: reference table of work areas of origin, no process steps. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Data Setup Reference for Scheduling Organizations", type: startEvent, lane: SCM_OPS, page: 12, next: [S01]}
+      - {id: S01, name: Configure attribute sequence and cycle rule, type: userTask, lane: SCM_OPS, page: 12, notes: "Select the attribute, its sequence number, and a cycle rule (Restart, Continue, or Reverse). Restart restarts for new buckets; Continue continues through the next bucket; Reverse can reverse direction. Alternate resources must share the same cycle rule, sequence, and value sequence.", next: [S02]}
+      - {id: S02, name: "Which data object to verify?", type: exclusiveGateway, lane: SCM_OPS, page: 13, next: [{to: S03, label: Manufacturing attributes}, {to: S04, label: Item attributes}, {to: S05, label: Work definitions}, {to: S06, label: "Resources, capacity and availability"}]}
+      - {id: S03, name: "Verify in Setup and Maintenance (descriptive flexfields)", type: userTask, lane: SCM_OPS, page: 13, next: [E01]}
+      - {id: S04, name: "Verify in Setup and Maintenance (extensible flexfields)", type: userTask, lane: SCM_OPS, page: 13, next: [E02]}
+      - {id: S05, name: Verify in Supply Chain Execution, type: userTask, lane: SCM_OPS, page: 13, next: [E03]}
+      - {id: S06, name: Verify in Supply Chain Execution, type: userTask, lane: SCM_OPS, page: 13, next: [E04]}
+      - {id: E01, name: "End: Manufacturing attributes verified", type: endEvent, lane: SCM_OPS, page: 13}
+      - {id: E02, name: "End: Item attributes verified", type: endEvent, lane: SCM_OPS, page: 13}
+      - {id: E03, name: "End: Work definitions verified", type: endEvent, lane: SCM_OPS, page: 13}
+      - {id: E04, name: "End: Resources/capacity/availability verified", type: endEvent, lane: SCM_OPS, page: 13}
+  - id: PSC-ORS-09
+    name: Production Lines
+    page: 13
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Rule-based sequence spreads flow schedules in a scheduling bucket by item attributes and considers attribute-specific sequencing rules. Attribute sequence uses the attribute and attribute value sequences and does not use flow sequencing rules. Completed flow schedules in the horizon count toward capacity but are not shown on the Gantt chart."
+    steps:
+      - {id: S01, name: A scheduling organization is selected, type: startEvent, lane: PROD_SCHEDULER, page: 14, next: [S02]}
+      - {id: S02, name: Add a production line, type: userTask, lane: PROD_SCHEDULER, page: 14, notes: "Production Schedules, Manage Scheduling Organizations, select the organization, Actions, Production Lines, Add, and select the production line.", next: [S03]}
+      - {id: S03, name: "Which scheduling strategy applies?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 14, next: [{to: S04, label: Rule-based sequence}, {to: S05, label: Attribute sequence}]}
+      - {id: S04, name: Use rule-based sequence, type: userTask, lane: PROD_SCHEDULER, page: 14, notes: Solve spreads flow schedules in the bucket from item attributes and applies defined sequencing rules., next: [E01]}
+      - {id: S05, name: Use attribute sequence, type: userTask, lane: PROD_SCHEDULER, page: 14, notes: Solve uses the attribute and attribute value sequences. Flow sequencing rules are not considered., next: [E01]}
+      - {id: E01, name: The production line is defined, type: endEvent, lane: PROD_SCHEDULER, page: 14}
+- id: PSC-SCS
+  name: Schedule Setup
+  chapter: 3
+  page: 15
+  processes:
+  - id: PSC-SCS-01
+    name: Overview of Schedule Options
+    page: 15
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+  - id: PSC-SCS-02
+    name: Schedule Scope
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Open schedule options from Manage Schedule Options for a new schedule, or from the schedule action menu, Schedule Options, for an existing schedule. Selecting Schedule a single flow production line disables Item Catalog, Item Categories, and Include flow schedules. Refresh then sequences that line without upstream or downstream manufacturing. Item category assignment is read at master organization level only."
+    steps:
+      - {id: S01, name: Schedule options are open, type: startEvent, lane: PROD_SCHEDULER, page: 15, next: [S02]}
+      - {id: S02, name: Select the scheduling organization, type: userTask, lane: PROD_SCHEDULER, page: 16, next: [S03]}
+      - {id: S03, name: "Do you schedule a single flow production line?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 16, next: [{to: S04, label: Schedule a single flow production line}, {to: S05, label: Leave Schedule a single flow production line unselected}]}
+      - {id: S04, name: Select the production line, type: userTask, lane: PROD_SCHEDULER, page: 16, notes: "Item Catalog, Item Categories, and Include flow schedules are disabled.", next: [S12]}
+      - {id: S05, name: Select the item catalog and item categories, type: userTask, lane: PROD_SCHEDULER, page: 16, next: [S06]}
+      - {id: S06, name: Set the schedule horizon and the past-due horizons, type: userTask, lane: PROD_SCHEDULER, page: 16, notes: "Set the schedule horizon, the past-due demand horizon, and the past-due supply horizon.", next: [S07]}
+      - {id: S07, name: "How are maintenance work orders considered?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 16, next: [{to: S08, label: Schedule only manufacturing work orders}, {to: S08, label: Consider maintenance downtime in manufacturing schedule}, {to: S08, label: Schedule only maintenance work orders}]}
+      - {id: S08, name: "Include unreleased planned make orders from Oracle Supply Planning?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 16, next: [{to: S09, label: Include unreleased planned make orders}, {to: S11, label: Leave unreleased planned make orders excluded}]}
+      - {id: S09, name: Select the plan, type: userTask, lane: PROD_SCHEDULER, page: 16, notes: Plan Name. The last run date is filled in. Use targeted collections when alternate work definitions are in use., next: [S11]}
+      - {id: S11, name: "Include flow schedules from Oracle SCM Work Execution?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 16, next: [{to: E02, label: Include flow schedules}, {to: E01, label: Leave Include flow schedules unselected}]}
+      - {id: S12, name: Set the schedule horizon and the past-due horizons, type: userTask, lane: PROD_SCHEDULER, page: 16, notes: "Set the schedule horizon, the past-due demand horizon, and the past-due supply horizon.", next: [S13]}
+      - {id: S13, name: "How are maintenance work orders considered?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 16, next: [{to: S14, label: Schedule only manufacturing work orders}, {to: S14, label: Consider maintenance downtime in manufacturing schedule}, {to: S14, label: Schedule only maintenance work orders}]}
+      - {id: S14, name: "Include unreleased planned make orders from Oracle Supply Planning?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 16, next: [{to: S15, label: Include unreleased planned make orders}, {to: E01, label: Leave unreleased planned make orders excluded}]}
+      - {id: S15, name: Select the plan, type: userTask, lane: PROD_SCHEDULER, page: 16, notes: Plan Name. The last run date is filled in. Use targeted collections when alternate work definitions are in use., next: [E01]}
+      - {id: E01, name: Schedule scope is saved, type: endEvent, lane: PROD_SCHEDULER, page: 17}
+      - {id: E02, name: Schedule scope includes flow schedules, type: endEvent, lane: PROD_SCHEDULER, page: 17}
+  - id: PSC-SCS-03
+    name: Schedule Parameters
+    page: 17
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Dynamic horizon extension also needs the time fence minimum duration and the time fence extension duration. If Include flow schedules is selected, the anchor time must be midnight. Firm released work orders that begin during the fixed time fence are firmed on refresh when that option is selected."
+    steps:
+      - {id: S01, name: Schedule parameters are open, type: startEvent, lane: PROD_SCHEDULER, page: 17, next: [S02]}
+      - {id: S02, name: Specify the fixed time fence duration, type: userTask, lane: PROD_SCHEDULER, page: 17, next: [S03]}
+      - {id: S03, name: "Which horizon extension type applies?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 18, next: [{to: S04, label: Rolling}, {to: S05, label: Dynamic}]}
+      - {id: S04, name: Keep a constant fixed time fence, type: userTask, lane: PROD_SCHEDULER, page: 18, notes: The duration stays constant and the start date shifts by a day., next: [S06]}
+      - {id: S05, name: Set the time fence minimum and extension, type: userTask, lane: PROD_SCHEDULER, page: 19, notes: "The horizon starts on the current day and the fence shrinks until the minimum, then extends by the extension duration.", next: [S06]}
+      - {id: S06, name: Set the remaining schedule parameters, type: userTask, lane: PROD_SCHEDULER, page: 20, notes: "Resource constraint horizon, anchor date and time, release horizon, lateness tolerance in hours, and whether to firm released work orders that begin during the fixed time fence.", next: [S07]}
+      - {id: S07, name: "What is the work order release status when the schedule is published?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 20, next: [{to: E01, label: Mark work orders as released}, {to: E02, label: Retain current work order status}]}
+      - {id: E01, name: Published work orders are marked released, type: endEvent, lane: PROD_SCHEDULER, page: 20}
+      - {id: E02, name: Published work orders keep their current status, type: endEvent, lane: PROD_SCHEDULER, page: 20}
+  - id: PSC-SCS-04
+    name: Advanced Schedule Options
+    page: 21
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "The other advanced settings are resource allocation priority, scheduling buckets, accelerated dispatching, respect firm work orders in the fence, bucket duration, prebuild relaxed upstream resources, prebuild maximum duration, use the anchor date as the horizon start, prioritize the work order need-by date over the demand requested date, consider minimum transfer quantity, and ignore item lead times. Changeover settings are insert changeovers between work orders with the same attribute values, respect the resource calendar during changeovers, and Look Ahead Window in Days. Prebuild maximum duration applies only when scheduling buckets are used. The Consider minimum transfer quantity checkbox can be edited only after the Plan and Schedule Supplies Respecting Minimum Transfer Quantity between Operations opt-in."
+    steps:
+      - {id: S01, name: Advanced schedule options are open, type: startEvent, lane: PROD_SCHEDULER, page: 21, next: [S02]}
+      - {id: S02, name: Set the advanced schedule options and changeover settings, type: userTask, lane: PROD_SCHEDULER, page: 21, next: [S03]}
+      - {id: S03, name: "Which repair behavior applies during manual scheduling?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 22, next: [{to: S04, label: Multistage}, {to: S05, label: Single-stage}]}
+      - {id: S04, name: Repair reschedules every operation in the work definition, type: userTask, lane: PROD_SCHEDULER, page: 22, notes: This shortens the make span and can overlap upstream and downstream operations with other work orders., next: [E01]}
+      - {id: S05, name: Repair reschedules only the operations that were changed, type: userTask, lane: PROD_SCHEDULER, page: 22, notes: Upstream or downstream operations move only to keep start-after-end precedence., next: [E01]}
+      - {id: E01, name: Advanced schedule options are saved, type: endEvent, lane: PROD_SCHEDULER, page: 23}
+  - id: PSC-SCS-05
+    name: Schedule View Settings
+    page: 23
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    steps:
+      - {id: S01, name: Schedule view settings are open, type: startEvent, lane: PROD_SCHEDULER, page: 23, next: [S02]}
+      - {id: S02, name: Configure the schedule view, type: userTask, lane: PROD_SCHEDULER, page: 23, notes: "Default resource group, default display horizon in days, work order operation labels, resource labels, and Flow Schedule Aggregation in Hours.", next: [E01]}
+      - {id: E01, name: Schedule view settings are saved, type: endEvent, lane: PROD_SCHEDULER, page: 23}
+  - id: PSC-SCS-06
+    name: Minimum Transfer Quantity
+    page: 24
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Minimum transfer quantity is defined on the work definition, not on this page. Overlap is allowed only when the operation-resource basis is variable. A fixed basis stays sequential. In a process work definition the batch quantity scales each slice. During repair, a shorter operation may be compressed: always for a single-operation work order, for single-stage repair of a multi-operation work order, and only sometimes for multi-stage repair."
+    steps:
+      - {id: S01, name: Schedule calculation can use minimum transfer quantity, type: startEvent, lane: PROD_SCHEDULER, page: 24, next: [S02]}
+      - {id: S02, name: "Is Consider minimum transfer quantity for schedule calculation selected?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 24, next: [{to: S03, label: Consider minimum transfer quantity for schedule calculation}, {to: S04, label: Do not consider minimum transfer quantity}]}
+      - {id: S03, name: Schedule overlapping operations from the minimum transfer quantity, type: userTask, lane: PROD_SCHEDULER, page: 24, notes: The next operation can start when the minimum transfer quantity of the prior operation is complete., next: [E01]}
+      - {id: S04, name: Schedule every operation sequentially, type: userTask, lane: PROD_SCHEDULER, page: 24, next: [E02]}
+      - {id: E01, name: The schedule considers minimum transfer quantity, type: endEvent, lane: PROD_SCHEDULER, page: 24}
+      - {id: E02, name: The schedule ignores minimum transfer quantity, type: endEvent, lane: PROD_SCHEDULER, page: 24}
+  - id: PSC-SCS-07
+    name: Reservations
+    page: 25
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Reservations are created in Oracle Supply Chain Planning. Production Scheduling cannot modify or remove them. Supported supply-to-demand pairs are work order, on-hand, purchase order, and transfer order, each to a sales order, work order, or transfer order. Non-work-order reservations are netted. Reservations for work orders outside the schedule scope are ignored."
+    steps:
+      - {id: S01, name: Reservations already exist in Supply Chain Planning, type: startEvent, lane: PROD_SCHEDULER, page: 25, next: [S02]}
+      - {id: S02, name: View supply reservations on the Dispatch List, type: userTask, lane: PROD_SCHEDULER, page: 25, notes: Reserved Quantity is the sum of demand reservation quantity on the work order. Component reservation details open from the Work Order details link in Manufacturing., next: [E01]}
+      - {id: E01, name: Reservations were viewed and are left unchanged, type: endEvent, lane: PROD_SCHEDULER, page: 25}
+  - id: PSC-SCS-08
+    name: Data Setup Reference for Schedule Options
+    page: 26
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Retyped from process to reference 2026-10-15: the topic is a lookup table of the work area where each scheduling data object is set up (page 26), with no steps. Left without an L4 flow."
+- id: PSC-SCP
+  name: Schedule Processes
+  chapter: 4
+  page: 27
+  processes:
+  - id: PSC-SCP-01
+    name: Overview of Schedule Actions
+    page: 27
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+  - id: PSC-SCP-02
+    name: Refresh and Solve Actions
+    page: 28
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Refresh replaces work order, attribute, and resource capacity data from Oracle Manufacturing and discards the current solution. Constrained and relaxed-for-capacity-only modes consider calendar events and may move operations. Relaxed mode ignores calendar events. Pegging is accurate only after solve."
+    steps:
+      - {id: S01, name: A schedule is ready to refresh, type: startEvent, lane: PROD_SCHEDULER, page: 28, next: [S02]}
+      - {id: S02, name: "Do you need to retain the existing solution?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 28, next: [{to: S03, label: Retain the existing solution}, {to: S04, label: Discard the existing solution}]}
+      - {id: S03, name: Release the schedule before refreshing it, type: userTask, lane: PROD_SCHEDULER, page: 28, next: [S04]}
+      - {id: S04, name: "How do you refresh?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 28, next: [{to: S05, label: Refresh}, {to: S07, label: Refresh and Solve}]}
+      - {id: S05, name: Refresh the schedule and review it, type: userTask, lane: PROD_SCHEDULER, page: 28, next: [S06]}
+      - {id: S06, name: "Do you solve the reviewed schedule now?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 28, next: [{to: S08, label: Solve}, {to: E01, label: Leave the schedule unsolved}]}
+      - {id: S07, name: Refresh and solve the schedule, type: userTask, lane: PROD_SCHEDULER, page: 28, next: [E02]}
+      - {id: S08, name: Solve the schedule, type: userTask, lane: PROD_SCHEDULER, page: 28, next: [E02]}
+      - {id: E01, name: The schedule is refreshed and not solved, type: endEvent, lane: PROD_SCHEDULER, page: 28}
+      - {id: E02, name: The schedule has a new solution, type: endEvent, lane: PROD_SCHEDULER, page: 28}
+  - id: PSC-SCP-03
+    name: Solve and Repair Behavior
+    page: 28
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "A manual scheduling change is complete only after Repair. Property changes affect Solve and not Repair. Pegging is recalculated after Solve and Repair. Reservations are respected. Firm and offloading combinations on pages 29-31 are property rules, not separate steps. Solve discards manual adjustments, including ones saved by Repair."
+    steps:
+      - {id: S01, name: The schedule has been changed by hand, type: startEvent, lane: PROD_SCHEDULER, page: 28, next: [S02]}
+      - {id: S02, name: "Which data changed?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 28, next: [{to: S03, label: Drag and drop in the Gantt chart}, {to: S03, label: "Resequence, change start time, or select an alternate resource in the Dispatch List"}, {to: S04, label: Fixed Start Time or Offloading Allowed}, {to: S06, label: "Need-by Override, Earliest Start Date, or Firm Status"}, {to: S06, label: "Override for Lead Time, Override for Requested Date, or a new inbound supply"}]}
+      - {id: S03, name: Repair the schedule, type: userTask, lane: PROD_SCHEDULER, page: 28, next: [E01]}
+      - {id: S04, name: Edit Fixed Start Time and Offloading Allowed, type: userTask, lane: PROD_SCHEDULER, page: 29, notes: "Select the operations, open Edit, set Fixed Start Time and Offloading Allowed, and select Update.", next: [S05]}
+      - {id: S05, name: Solve the schedule, type: userTask, lane: PROD_SCHEDULER, page: 29, notes: Later repair actions consider these attributes only after this solve., next: [E02]}
+      - {id: S06, name: Solve the schedule, type: userTask, lane: PROD_SCHEDULER, page: 29, next: [E02]}
+      - {id: E01, name: The manual change is repaired, type: endEvent, lane: PROD_SCHEDULER, page: 29}
+      - {id: E02, name: The schedule is solved, type: endEvent, lane: PROD_SCHEDULER, page: 29}
+  - id: PSC-SCP-04
+    name: Schedule Analysis and Adjustment
+    page: 31
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Gantt measures include late work orders, late demands, changeover time, and labor and equipment utilization. Dropped operations are scheduled one after another. Constrained resources with one default unit have overlaps resolved and changeovers inserted. Offloading reschedules the target resource. Solve discards manual adjustments. Fixed Start Time and Offloading Allowed are not released to Manufacturing and are not kept across scheduling cycles. A need-by override and a completion date override are not released. Manually added inbound supplies exist only in Production Scheduling. Flow schedule groups on the Gantt chart cannot be moved. Production lines are not included in equipment utilization."
+    steps:
+      - {id: S01, name: A solved schedule is open for review, type: startEvent, lane: PROD_SCHEDULER, page: 31, next: [S02]}
+      - {id: S02, name: "Which schedule view are you using?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 34, next: [{to: S03, label: Gantt chart}, {to: S13, label: Dispatch List}, {to: S18, label: Flow Schedules}, {to: S21, label: Resource utilization}, {to: S22, label: On-hand inventory or inbound supplies}]}
+      - {id: S03, name: "What are you changing on the Gantt chart?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 34, next: [{to: S04, label: Resource or start time}, {to: S06, label: Downtime or availability}, {to: S12, label: Fixed Start Time or Offloading Allowed}]}
+      - {id: S04, name: Move the operation or set its start time, type: userTask, lane: PROD_SCHEDULER, page: 34, notes: "Drag to an alternate resource or along the same resource, or enter the start time and Save. For several operations, the time is the start of the first one.", next: [S05]}
+      - {id: S05, name: Repair the schedule, type: userTask, lane: PROD_SCHEDULER, page: 34, next: [E01]}
+      - {id: S06, name: "Which availability change is this?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 34, next: [{to: S07, label: Add Downtime}, {to: S08, label: Remove Downtime}, {to: S09, label: Add Availability}, {to: S11, label: Edit Resource Units}]}
+      - {id: S07, name: Add downtime, type: userTask, lane: PROD_SCHEDULER, page: 34, notes: "Right-click, Add Downtime. Enter the resource or resource group and the start and end. Recurrence is only for events up to 24 hours, inside the horizon. Select OK. The source does not say to solve after adding downtime.", next: [E02]}
+      - {id: S08, name: Remove downtime, type: userTask, lane: PROD_SCHEDULER, page: 35, notes: "Right-click, Remove Downtime.", next: [E02]}
+      - {id: S09, name: Add availability, type: userTask, lane: PROD_SCHEDULER, page: 35, notes: "Right-click, Add Availability. Enter the resource or resource group and the start and end. Recurrence is only for events up to 24 hours. Select OK.", next: [S10]}
+      - {id: S10, name: Solve the schedule, type: userTask, lane: PROD_SCHEDULER, page: 35, next: [E03]}
+      - {id: S11, name: Edit resource units, type: userTask, lane: PROD_SCHEDULER, page: 35, notes: "Right-click, Edit Resource Units. Enter the resource, the start and end, and the units. Select OK.", next: [S10]}
+      - {id: S12, name: "Edit Fixed Start Time and Offloading Allowed, then solve", type: userTask, lane: PROD_SCHEDULER, page: 35, notes: "Select the operations, Edit, set the two attributes, Update, then Solve.", next: [E03]}
+      - {id: S13, name: "What are you changing on the Dispatch List?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 36, next: [{to: S14, label: Change the sequence}, {to: S15, label: Change the start time}, {to: S16, label: Override the need-by date}, {to: S17, label: Change the alternate resource}]}
+      - {id: S14, name: Resequence the operations and repair, type: userTask, lane: PROD_SCHEDULER, page: 36, notes: "Use the sequence arrows, then Repair.", next: [E01]}
+      - {id: S15, name: Change the start time and repair, type: userTask, lane: PROD_SCHEDULER, page: 36, notes: "Double-click Start Time, enter the date and time, then Repair.", next: [E01]}
+      - {id: S16, name: Override the need-by date and solve, type: userTask, lane: PROD_SCHEDULER, page: 36, notes: "Double-click Need-by Override, enter the date and time, then Solve. The override is not released to Manufacturing.", next: [E03]}
+      - {id: S17, name: Select an alternate resource and repair, type: userTask, lane: PROD_SCHEDULER, page: 36, notes: Double-click Alternate Resource and select the resource. Selecting an alternate resource qualifies for Repair., next: [E01]}
+      - {id: S18, name: "What are you changing on Flow Schedules?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 43, next: [{to: S19, label: Change the sequence}, {to: S20, label: Edit the Completion Date Override}]}
+      - {id: S19, name: Resequence the flow schedules and repair, type: userTask, lane: PROD_SCHEDULER, page: 43, notes: "Use the sequence arrows, then Repair. The scheduled build sequence is recalculated.", next: [E01]}
+      - {id: S20, name: Edit the completion date override, type: userTask, lane: PROD_SCHEDULER, page: 44, notes: Edit Completion Date Override for one flow schedule or by mass edit. The override is not released to Manufacturing. The source does not say whether Repair or Solve saves it., next: [E04]}
+      - {id: S21, name: Review resource utilization, type: userTask, lane: PROD_SCHEDULER, page: 43, notes: "Open the schedule, View, Resource utilization. Select the resource or resource group and Day or Week.", next: [E05]}
+      - {id: S22, name: "What are you evaluating?", type: exclusiveGateway, lane: PROD_SCHEDULER, page: 44, next: [{to: S23, label: Override the lead time}, {to: S24, label: Override the requested date or add a supply}]}
+      - {id: S23, name: Override the lead time and solve, type: userTask, lane: PROD_SCHEDULER, page: 45, notes: "Compare Shortage Resolution On with Earliest Shortage Usage, then override the lead time and solve.", next: [E03]}
+      - {id: S24, name: Override the requested date or add a supply, type: userTask, lane: PROD_SCHEDULER, page: 45, notes: Filter inbound supplies by the Gantt selection. The override and any supply you add are not released to Supply Chain Execution., next: [E04]}
+      - {id: E01, name: The adjustment is repaired, type: endEvent, lane: PROD_SCHEDULER, page: 36}
+      - {id: E02, name: Downtime was changed, type: endEvent, lane: PROD_SCHEDULER, page: 35}
+      - {id: E03, name: The schedule is solved, type: endEvent, lane: PROD_SCHEDULER, page: 35}
+      - {id: E04, name: The override stays in Production Scheduling, type: endEvent, lane: PROD_SCHEDULER, page: 45}
+      - {id: E05, name: Resource utilization was reviewed, type: endEvent, lane: PROD_SCHEDULER, page: 43}
+  - id: PSC-SCP-05
+    name: Release Analysis and Actions
+    page: 45
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+    notes: "Release updates work order header and operation times, resource assignments, flow schedule completion date, and build sequence. Status becomes Released only when the schedule option is Mark work orders as released. Non-firm work orders inside the fixed time fence are firmed only when that option was enabled. Refresh after the previous release or some changes will not release. Pending Approval work orders are not updated in execution. Planned orders from Supply Planning are not released. Only open flow schedules are updated. Page 47 is troubleshooting and is not part of this process."
+    steps:
+      - {id: S01, name: A schedule is ready to release, type: startEvent, lane: PROD_SCHEDULER, page: 45, next: [S02]}
+      - {id: S02, name: Review the release metrics, type: userTask, lane: PROD_SCHEDULER, page: 45, notes: "Work Orders, Selected for Release, and Flow Schedules.", next: [S03]}
+      - {id: S03, name: Select or clear work orders for release, type: userTask, lane: PROD_SCHEDULER, page: 46, notes: "After Solve and Repair, work orders whose start is inside the release horizon are selected. Use Selected for Release to change that.", next: [S04]}
+      - {id: S04, name: Release the schedule, type: userTask, lane: PROD_SCHEDULER, page: 45, next: [E01]}
+      - {id: E01, name: The schedule is released to manufacturing or maintenance, type: endEvent, lane: PROD_SCHEDULER, page: 45}
+- id: PSC-TBP
+  name: Troubleshooting and Best Practices
+  chapter: 5
+  page: 47
+  processes:
+  - id: PSC-TBP-01
+    name: Troubleshoot Production Scheduling Setup Issues
+    page: 47
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.
+  - id: PSC-TBP-02
+    name: Troubleshoot Production Scheduling Performance Issues
+    page: 48
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Production scheduling depends on manufacturing. The first question in this module decides scope.

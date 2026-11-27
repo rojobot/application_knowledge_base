@@ -1,0 +1,991 @@
+# Process catalog -- Strategic Workforce Planning (SWP). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: SWP
+  name: Strategic Workforce Planning
+  product: Oracle Fusion Cloud EPM
+  title: Administering and Working with Strategic Workforce Planning
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/
+  source_part_no: not-recorded
+  source_file: swpad_administering-and-working-with-strategic-workforce-planning.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas//index.html
+  version_note: 'Skeleton built 2026-10-29 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Pages are PDF page numbers (the guide numbers pages within each chapter, so there is no single printed number). Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: SWP-ASW
+  name: About Strategic Workforce Planning
+  chapter: 1
+  page: null
+  processes:
+  - id: SWP-ASW-01
+    name: About Strategic Workforce Planning
+    page: 12
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SWP-ASW-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields,
+      page layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: SWP-LMA
+  name: Learning More About Strategic Workforce Planning
+  chapter: 2
+  page: null
+  processes:
+  - id: SWP-LMA-01
+    name: Learning More About Strategic Workforce Planning
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: Lists learning resources; no procedure. Confirm at review."
+- id: SWP-REG
+  name: Related Guides
+  chapter: 3
+  page: null
+  processes:
+  - id: SWP-REG-01
+    name: Related Guides
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: Lists related guides; no procedure. Confirm at review."
+- id: SWP-SEA
+  name: Setting Up Your Application
+  chapter: 4
+  page: null
+  processes:
+  - id: SWP-SEA-01
+    name: Implementation Checklist
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Create Strategic Workforce Planning application, type: startEvent, lane: HR_APP_ADMIN, page: 16, next: [S02]}
+      - {id: S02, name: "Multicurrency application?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 16, notes: "Branches: Yes -> S03; No -> S04", next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: Add currency members in Dimension Editor, type: userTask, lane: HR_APP_ADMIN, page: 16, notes: "Branch label: Yes (multicurrency). Use the Dimension Editor to add dimension members for each currency.", next: [S04]}
+      - {id: S04, name: Enable Strategic Workforce Planning features, type: userTask, lane: HR_APP_ADMIN, page: 16, notes: "Granularity and Employee Demographics are set here and reused for Workforce. Add required custom dimensions or rename dimensions now. Application is in maintenance mode while enabling; validation errors must be resolved.", next: [S05]}
+      - {id: S05, name: Configure Strategic Workforce Planning, type: userTask, lane: HR_APP_ADMIN, page: 16, notes: Must configure Demand Drivers and Valid Intersections for Jobs., next: [S06]}
+      - {id: S06, name: Refresh the database, type: userTask, lane: HR_APP_ADMIN, page: 16, notes: "Application, Configure, then Actions menu: Refresh Database, Create, Refresh Database.", next: [S07]}
+      - {id: S07, name: Enable and configure Workforce features, type: userTask, lane: HR_APP_ADMIN, page: 16, notes: "Enable any additional Workforce features, configure Workforce, then refresh the database. Already configured tasks need not be repeated.", next: [S08]}
+      - {id: S08, name: Set required user variables, type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S09]}
+      - {id: S09, name: Import data and run process loaded data rules, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: Run Process Loaded Strategic Workforce Data for Strategic Workforce Planning and Process Loaded Data for Workforce., next: [S10]}
+      - {id: S10, name: "Create users and groups, grant permissions, open application to planners", type: userTask, lane: HR_APP_ADMIN, page: 17, notes: "Home, Application, Settings; in System Settings set Enable Use of the Application for to All Users.", next: [S11]}
+      - {id: S11, name: Define approval units and promotional paths, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: See Managing Approvals. Framework can also be extended with Financial Reporting Web Studio or Reports., next: [E01]}
+      - {id: E01, name: Application set up, type: endEvent, lane: HR_APP_ADMIN, page: 17}
+  - id: SWP-SEA-02
+    name: Creating an Application
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start new Planning application, type: startEvent, lane: HR_APP_ADMIN, page: 17, notes: "Landing page: SELECT under Planning, then START under Create a new application.", next: [S02]}
+      - {id: S02, name: "Enter name, description and application type", type: userTask, lane: HR_APP_ADMIN, page: 17, notes: "Application Type: Strategic Workforce Planning, then Next. Legacy SKU: Start under Human Capital.", next: [S03]}
+      - {id: S03, name: Specify calendar settings, type: userTask, lane: HR_APP_ADMIN, page: 18, notes: "Start and End year, First Month of Fiscal Year, Weekly Distribution. Only monthly planning is supported.", next: [S04]}
+      - {id: S04, name: Choose task flow type, type: userTask, lane: HR_APP_ADMIN, page: 18, notes: "Task List or EPM Task Manager (default for new applications). No migration from Task Lists to EPM Task Manager.", next: [S05]}
+      - {id: S05, name: Set currency options, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: "Main Currency and Multicurrency. Multicurrency adds a No <Member> member to all dimensions.", next: [S06]}
+      - {id: S06, name: Name the reporting cube, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: Delivered ASO reporting cube is HCMREP., next: [S07]}
+      - {id: S07, name: Review selections and create application, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: "Click Next, review, then Create.", next: [E01]}
+      - {id: E01, name: Application created, type: endEvent, lane: HR_APP_ADMIN, page: 19}
+- id: SWP-FYS
+  name: Familiarizing Yourself with Strategic Workforce Planning
+  chapter: 5
+  page: null
+  processes:
+  - id: SWP-FYS-01
+    name: Navigating in Strategic Workforce Planning
+    page: 21
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: Navigation tips only; no procedure. Confirm at review."
+- id: SWP-CSW
+  name: Configuring Strategic Workforce Planning
+  chapter: 6
+  page: null
+  processes:
+  - id: SWP-CSW-01
+    name: Enabling Strategic Workforce Planning
+    page: 22
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Configure from Application, type: startEvent, lane: HR_APP_ADMIN, page: 22, notes: "Home page, Application, Configure.", next: [S02]}
+      - {id: S02, name: Select Strategic Workforce and Enable Features, type: userTask, lane: HR_APP_ADMIN, page: 22, notes: "Configure list: Strategic Workforce, then Enable Features. Enable only the features needed now; a feature cannot be disabled later.", next: [S03]}
+      - {id: S03, name: Select level of granularity, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Job, or Employee and Job. Mandatory. Job requires defaults for Pay Type and Skill Set; Employee and Job requires defaults for Job and Union Code.", next: [S04]}
+      - {id: S04, name: Select headcount planning options, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Employee Demographics (must be selected first time; Employee and Job only) and Strategic Workforce Planning (auto-enables Demand Planning and Supply Planning). Optional: Demand Driver Scaling Factor, Expected Productivity Gains Factor, Age Based Retirement, Skills Assessment, Average Compensation.", next: [S05]}
+      - {id: S05, name: Map and rename dimensions, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Up to three additional custom dimensions; map custom dimensions; rename base dimensions. Must be done the first time features are enabled.", next: [E01]}
+      - {id: E01, name: Features enabled, type: endEvent, lane: HR_APP_ADMIN, page: 23}
+  - id: SWP-CSW-02
+    name: Configuring Strategic Workforce Planning
+    page: 25
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Configure from Application, type: startEvent, lane: HR_APP_ADMIN, page: 25, notes: "Home page, Application, Configure.", next: [S02]}
+      - {id: S02, name: Select Strategic Workforce in Configure list, type: userTask, lane: HR_APP_ADMIN, page: 25, next: [S03]}
+      - {id: S03, name: Perform mandatory configuration tasks, type: userTask, lane: HR_APP_ADMIN, page: 26, notes: "Mandatory: Entities, Planning and Forecast Preparation, Job Type, Demand Drivers, Global Assumptions (foreign exchange rates in a multicurrency application).", next: [S04]}
+      - {id: S04, name: Set planning and forecast timeframe, type: userTask, lane: HR_APP_ADMIN, page: 29, notes: "Current Fiscal Year, Period (update monthly), Plan Start Year, Years for Plan and Forecast. Lock Current Period For Forecast applies only to Quarterly forecast.", next: [S05]}
+      - {id: S05, name: Perform optional configuration tasks, type: userTask, lane: HR_APP_ADMIN, page: 26, notes: "Optional: Employee, Job, Employee Demographics, Employee Properties, Gender, Highest Education Degree, Age Band, Manage Strategic Skills and Categories, Valid Intersections for Jobs, custom dimensions.", next: [S06]}
+      - {id: S06, name: Refresh the database, type: serviceTask, lane: HR_APP_ADMIN, page: 25, notes: "After a configuration task, click Actions, then Refresh Database.", next: [E01]}
+      - {id: E01, name: Configuration complete, type: endEvent, lane: HR_APP_ADMIN, page: 25}
+  - id: SWP-CSW-03
+    name: Strategic Workforce Planning Post Configuration Tasks
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open User Preferences, type: startEvent, lane: HR_APP_ADMIN, page: 31, notes: "Home page, Tools, User Preferences. Each user, including administrators, must set the variables.", next: [S02]}
+      - {id: S02, name: Open User Variables tab, type: userTask, lane: HR_APP_ADMIN, page: 31, next: [S03]}
+      - {id: S03, name: Select members for user variables, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Currency, Entity, Job Type, Reporting Currency, Scenario, Scenario View, Strategic Start Year and Strategic End Year, Version, Years. Members set the initial POV.", next: [S04]}
+      - {id: S04, name: Set additional Workforce user variables, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Workforce only: Employee Parent and Period.", next: [S05]}
+      - {id: S05, name: Limit user variables as needed, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Tools, Variables, User Variables, then select members in User Variable Definition.", next: [E01]}
+      - {id: E01, name: User variables set, type: endEvent, lane: HR_APP_ADMIN, page: 32}
+  - id: SWP-CSW-04
+    name: Strategic Workforce Planning Rules
+    page: 32
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Describes when to run each business rule; situational reference with no sequential procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Enter demand driver information, type: startEvent, lane: HR_ANALYST, page: 32, next: [S02]}
+      - {id: S02, name: Run Calculate Demand rule, type: userTask, lane: HR_ANALYST, page: 32, notes: "From the Home page click Rules, or within a form click Actions then the rule or right-click in a data cell. Available rules depend on context.", next: [S03]}
+      - {id: S03, name: Calculate impact on demand FTE, type: serviceTask, lane: SYS_HR, page: 32, next: [S04]}
+      - {id: S04, name: Enter supply driver information, type: userTask, lane: HR_ANALYST, page: 32, next: [S05]}
+      - {id: S05, name: Run Calculate Supply rule, type: userTask, lane: HR_ANALYST, page: 32, next: [S06]}
+      - {id: S06, name: Calculate impact on supply FTE, type: serviceTask, lane: SYS_HR, page: 32, next: [S07]}
+      - {id: S07, name: Run Rollup WFP Cube rule to see aggregated data, type: userTask, lane: HR_ANALYST, page: 33, next: [E01]}
+      - {id: E01, name: Demand and supply calculated and rolled up, type: endEvent, lane: HR_ANALYST, page: 33}
+- id: SWP-COW
+  name: Configuring Workforce
+  chapter: 7
+  page: null
+  processes:
+  - id: SWP-COW-01
+    name: Enabling Workforce Features
+    page: 34
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Configure from Application, type: startEvent, lane: HR_APP_ADMIN, page: 34, notes: Enable and configure Strategic Workforce Planning first., next: [S02]}
+      - {id: S02, name: Select Workforce and Enable Features, type: userTask, lane: HR_APP_ADMIN, page: 34, notes: "Configure list: Workforce, then Enable Features. A feature cannot be disabled later.", next: [S03]}
+      - {id: S03, name: Select level of granularity, type: userTask, lane: HR_APP_ADMIN, page: 35, notes: "Job, or Employee and Job. Already set if Strategic Workforce Planning was enabled.", next: [S04]}
+      - {id: S04, name: Select expense planning options, type: userTask, lane: HR_APP_ADMIN, page: 35, next: [S05]}
+      - {id: S05, name: Select headcount planning options, type: userTask, lane: HR_APP_ADMIN, page: 35, notes: "Headcount Planning and Employee Demographics; Employee and Job granularity only.", next: [S06]}
+      - {id: S06, name: Select Workforce Management, type: userTask, lane: HR_APP_ADMIN, page: 35, notes: "Plan expenses based on hiring, terminating, transferring, or splitting an FTE across dimensions.", next: [S07]}
+      - {id: S07, name: Map and rename dimensions, type: userTask, lane: HR_APP_ADMIN, page: 36, notes: Not available if Strategic Workforce Planning was already enabled., next: [E01]}
+      - {id: E01, name: Workforce features enabled, type: endEvent, lane: HR_APP_ADMIN, page: 36}
+  - id: SWP-COW-02
+    name: About Configuring Workforce
+    page: 40
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SWP-COW-03
+    name: Configuring Workforce
+    page: 40
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Configure from Application, type: startEvent, lane: HR_APP_ADMIN, page: 40, notes: "Home page, Application, Configure.", next: [S02]}
+      - {id: S02, name: Select Workforce in Configure list, type: userTask, lane: HR_APP_ADMIN, page: 40, next: [S03]}
+      - {id: S03, name: Perform mandatory configuration tasks, type: userTask, lane: HR_APP_ADMIN, page: 41, notes: "Mandatory: Entities, Salary Grades, Planning and Forecast Preparation, Benefits and Taxes, Workforce Assumptions, Merit Rates, Global Assumptions; Skill Sets (Job granularity); Union Codes (Employee and Job granularity). Use Filter to check status and Actions to update task status.", next: [S04]}
+      - {id: S04, name: Set planning and forecast timeframe and granularity, type: userTask, lane: HR_APP_ADMIN, page: 44, notes: "Current Fiscal Year (affects all modules), Period (update monthly), Plan Start Year, Years, planning basis per year.", next: [S05]}
+      - {id: S05, name: Perform optional configuration tasks, type: userTask, lane: HR_APP_ADMIN, page: 41, notes: "Optional: Component, Options and Tiers, Employee Type, Pay Type, Employee Demographics, Employee Properties, Non Compensation Expenses, Performance Metrics, Employees, Jobs, Gender, Highest Education Degree, Age Band, custom dimensions.", next: [S06]}
+      - {id: S06, name: Refresh the database, type: serviceTask, lane: HR_APP_ADMIN, page: 41, notes: "Configure page, Actions menu: Refresh Database, then Create, then Refresh Database.", next: [E01]}
+      - {id: E01, name: Workforce configured, type: endEvent, lane: HR_APP_ADMIN, page: 41}
+  - id: SWP-COW-04
+    name: Post Configuration Tasks
+    page: 61
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Assumptions tab, type: startEvent, lane: HR_APP_ADMIN, page: 61, notes: "Compensation Planning, then Assumptions tab; tabs General, Salary Grades, Merit Rates.", next: [S02]}
+      - {id: S02, name: Set general assumptions, type: userTask, lane: HR_APP_ADMIN, page: 61, notes: "Hours worked per day and week, working days per month, partial payment factor. Set by entity or at No Entity level (default).", next: [S03]}
+      - {id: S03, name: Set salary grade assumptions and merit assumptions, type: userTask, lane: HR_APP_ADMIN, page: 62, notes: "Salary basis and rate for Salary Grades; Merit Month and Cut-off Date if Merit Assumptions enabled; Merit Rates.", next: [S04]}
+      - {id: S04, name: Run Synchronize Defaults rule, type: serviceTask, lane: SYS_HR, page: 62, notes: "Run after setting assumptions. If Merit Month or Cut-off Date changed, run Process Loaded Data to synchronize at the employee level.", next: [S05]}
+      - {id: S05, name: "Set defaults for salary, additional earnings, benefits and taxes", type: userTask, lane: HR_APP_ADMIN, page: 62, notes: "Select a Job to apply the default to its employees; with Employee and Job granularity set defaults by Job and Union Code; use OWP_All <member> for all.", next: [E01]}
+      - {id: E01, name: Assumptions and defaults set, type: endEvent, lane: HR_APP_ADMIN, page: 62}
+  - id: SWP-COW-05
+    name: Mapping Data for Reporting in Workforce
+    page: 70
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Describes provided data maps and Groovy rules for reporting; no step procedure in source. Confirm at review."
+    steps:
+      - {id: S01, name: Need to push consolidated Workforce data to the reporting cube, type: startEvent, lane: HR_APP_ADMIN, page: 70, next: [S02]}
+      - {id: S02, name: "Which data to push?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 70, next: [{to: S03, label: Compensation}, {to: S04, label: Non compensation}, {to: S05, label: Headcount and FTE}]}
+      - {id: S03, name: Run Compensation Data for Reporting rule, type: userTask, lane: HR_APP_ADMIN, page: 70, next: [S06]}
+      - {id: S04, name: Run Non Compensation Data for Reporting rule, type: userTask, lane: HR_APP_ADMIN, page: 70, next: [S06]}
+      - {id: S05, name: Run Headcount Data for Reporting rule, type: userTask, lane: HR_APP_ADMIN, page: 70, next: [S06]}
+      - {id: S06, name: "Enter runtime prompts for Entity, Scenario and Version", type: userTask, lane: HR_APP_ADMIN, page: 70, next: [S07]}
+      - {id: S07, name: Execute data map to push data to the reporting cube, type: serviceTask, lane: SYS_HR, page: 70, notes: "Predefined data maps can be modified or new ones created for customizations; synchronize or push data as needed.", next: [E01]}
+      - {id: E01, name: Workforce data available in reporting cube, type: endEvent, lane: HR_APP_ADMIN, page: 70}
+  - id: SWP-COW-06
+    name: Workforce Rules
+    page: 70
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Describes when to run each Workforce rule and security for Groovy templates; situational reference, no sequential flow. Confirm at review."
+    steps:
+      - {id: S01, name: Workforce data or definitions changed, type: startEvent, lane: HR_APP_ADMIN, page: 70, next: [S02]}
+      - {id: S02, name: "What changed?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 70, next: [{to: S03, label: Entity defaults for a benefit tax or additional earning updated}, {to: S04, label: Existing benefit tax or additional earning definition updated}, {to: S05, label: New compensation data imported}, {to: S06, label: Recalculate across all entities or employees}]}
+      - {id: S03, name: Run Synchronize Defaults 2.0, type: userTask, lane: HR_APP_ADMIN, page: 70, notes: "Run from the New Hires or Manage Existing Employees form. For one person highlight the row and run the rule; for several people or a runtime prompt right-click in the white space.", next: [E01]}
+      - {id: S04, name: Run Synchronize Definition 2.0, type: userTask, lane: HR_APP_ADMIN, page: 71, notes: "Pushes the updated component definition (for example rate table, payment frequency, salary grade or maximum value) to employees and jobs. Does not update entity defaults.", next: [E01]}
+      - {id: S05, name: Run Process Loaded Data with Synchronize Defaults or Synchronize Definition, type: userTask, lane: HR_APP_ADMIN, page: 71, notes: "Copies data from the current period to future periods in the planning year range and sets Headcount to 1 and Partial Payment Factor to 100% unless other values were loaded. No further rule is needed to compute compensation.", next: [E01]}
+      - {id: S06, name: Run Calculate Compensation for all 2.0, type: userTask, lane: HR_APP_ADMIN, page: 71, next: [E01]}
+      - {id: E01, name: Workforce business rule run, type: endEvent, lane: HR_APP_ADMIN, page: 71, notes: To launch a business rule click Actions then Business Rules then the rule.}
+- id: SWP-MAA
+  name: Maintaining Your Application
+  chapter: 8
+  page: null
+  processes:
+  - id: SWP-MAA-01
+    name: Managing Alias Tables
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Alias Tables from Navigator, type: startEvent, lane: HR_APP_ADMIN, page: 15, notes: "Navigator, under Create and Manage, click Alias Tables.", next: [S02]}
+      - {id: S02, name: Choose Manage Seeded Alias Tables, type: userTask, lane: HR_APP_ADMIN, page: 15, notes: "Actions menu; available after a module is enabled.", next: [S03]}
+      - {id: S03, name: Select languages to load or delete, type: userTask, lane: HR_APP_ADMIN, page: 15, notes: "Select languages to load, clear languages to delete, then OK. Up to 30 alias tables.", next: [S04]}
+      - {id: S04, name: Refresh the cube, type: serviceTask, lane: HR_APP_ADMIN, page: 15, next: [E01]}
+      - {id: E01, name: Alias tables updated, type: endEvent, lane: HR_APP_ADMIN, page: 15}
+- id: SWP-USW
+  name: Updating Strategic Workforce Planning and Workforce
+  chapter: 9
+  page: null
+  processes:
+  - id: SWP-USW-01
+    name: 7 Updating Strategic Workforce Planning and Workforce
+    page: 80
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Introductory description of update behavior; no procedure steps in source. Confirm at review."
+    steps:
+      - {id: S01, name: Start monthly content update, type: startEvent, lane: HR_APP_ADMIN, page: 80, notes: "Custom modifications to unlocked predefined artifacts are tracked and maintained. To change the navigation flow edit a copy of the Default flow, which must be inactive.", next: [S02]}
+      - {id: S02, name: Put application in maintenance mode, type: serviceTask, lane: SYS_HR, page: 80, notes: Only administrators can use the application., next: [S03]}
+      - {id: S03, name: "Metadata changes detected?", type: exclusiveGateway, lane: SYS_HR, page: 80, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: Refresh database, type: serviceTask, lane: SYS_HR, page: 80, next: [S05]}
+      - {id: S05, name: "Validation errors detected?", type: exclusiveGateway, lane: SYS_HR, page: 80, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: Review errors in the Job Console and resolve them, type: userTask, lane: HR_APP_ADMIN, page: 80, next: [S07]}
+      - {id: S07, name: Apply content update, type: serviceTask, lane: SYS_HR, page: 80, notes: Oracle updates the original navigation flow and leaves modified navigation flows unchanged., next: [E01]}
+      - {id: E01, name: Application updated with customizations kept, type: endEvent, lane: HR_APP_ADMIN, page: 80}
+- id: SWP-TAO
+  name: Task Overview
+  chapter: 10
+  page: null
+  processes:
+  - id: SWP-TAO-01
+    name: The Workflow for Strategic Workforce Planning
+    page: 82
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Strategic Workforce, type: startEvent, lane: HR_ANALYST, page: 82, next: [S02]}
+      - {id: S02, name: Set up user variables, type: userTask, lane: HR_ANALYST, page: 82, next: [S03]}
+      - {id: S03, name: "Assess current FTE, employee, job and compensation information", type: userTask, lane: HR_ANALYST, page: 82, notes: Click Overview., next: [S04]}
+      - {id: S04, name: Review and update skills assessment, type: userTask, lane: HR_ANALYST, page: 82, notes: Click Skills Assessment., next: [S05]}
+      - {id: S05, name: Plan workforce demand, type: userTask, lane: HR_ANALYST, page: 82, notes: Click Demand., next: [S06]}
+      - {id: S06, name: Analyze workforce supply, type: userTask, lane: HR_ANALYST, page: 82, notes: "Click Supply; factor in attrition.", next: [S07]}
+      - {id: S07, name: Analyze and address gaps between demand and supply, type: userTask, lane: HR_ANALYST, page: 83, notes: Click Gap Analysis., next: [E01]}
+      - {id: E01, name: Gaps analyzed, type: endEvent, lane: HR_ANALYST, page: 83}
+  - id: SWP-TAO-02
+    name: Setting User Variables
+    page: 83
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open User Preferences, type: startEvent, lane: HR_ANALYST, page: 83, notes: "From the Home page, click Tools, then User Preferences.", next: [S02]}
+      - {id: S02, name: Select members for user variables, type: userTask, lane: HR_ANALYST, page: 83, notes: "On the User Variables tab: Currency, Entity, Job Type, Reporting Currency, Scenario, Scenario View, Strategic Start Year and Strategic End Year, Version, Years.", next: [S03]}
+      - {id: S03, name: Set initial POV for dashboards and forms, type: serviceTask, lane: SYS_HR, page: 83, notes: "Selected members set the initial POV; POV changes in forms are reflected back in User Variables preferences.", next: [E01]}
+      - {id: E01, name: User variables set, type: endEvent, lane: HR_ANALYST, page: 83}
+- id: SWP-ACR
+  name: Using Average Compensation Rates
+  chapter: 11
+  page: null
+  processes:
+  - id: SWP-ACR-01
+    name: 9 Using Average Compensation Rates
+    page: 85
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Average Compensation Rates, type: startEvent, lane: HR_ANALYST, page: 85, notes: "Click Overview, then Average Compensation Rates.", next: [S02]}
+      - {id: S02, name: Enter average compensation rates for jobs, type: userTask, lane: HR_ANALYST, page: 85, notes: Administrator may already have enabled and seeded rates for strategic jobs., next: [S03]}
+      - {id: S03, name: Calculate supply and demand compensation, type: serviceTask, lane: SYS_HR, page: 85, notes: Rates are multiplied by Total Demand FTE and Total Supply FTE., next: [E01]}
+      - {id: E01, name: Financial impact of jobs visible, type: endEvent, lane: HR_ANALYST, page: 85}
+- id: SWP-SAP
+  name: Skills Assessment Planning
+  chapter: 12
+  page: null
+  processes:
+  - id: SWP-SAP-01
+    name: Assessing and Updating Skills
+    page: 86
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Skills Assessment, type: startEvent, lane: HR_ANALYST, page: 86, notes: "Click Strategic Workforce, then Skills Assessment (requires Skills Assessment enabled).", next: [S02]}
+      - {id: S02, name: Assess skills distribution and correlation across years, type: userTask, lane: HR_ANALYST, page: 86, notes: Skills Summary tab., next: [S03]}
+      - {id: S03, name: Assess skills trend by category, type: userTask, lane: HR_ANALYST, page: 86, notes: Skills by Category tab., next: [S04]}
+      - {id: S04, name: Assess and update skill proficiencies by employee, type: userTask, lane: HR_ANALYST, page: 86, notes: "Skills by Employee tab; includes Skills Gap between Strategic Start Year and Strategic End Year.", next: [S05]}
+      - {id: S05, name: Assess and update skill data for an individual, type: userTask, lane: HR_ANALYST, page: 87, notes: Employee Skill Details tab., next: [E01]}
+      - {id: E01, name: Skills assessed, type: endEvent, lane: HR_ANALYST, page: 87}
+  - id: SWP-SAP-02
+    name: Adding Skills and Ratings for an Employee
+    page: 87
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Skills by Employee form, type: startEvent, lane: HR_ANALYST, page: 87, next: [S02]}
+      - {id: S02, name: Select employee and open Skill Assessment, type: userTask, lane: HR_ANALYST, page: 87, notes: "Click the employee name, right-click, select Skill Assessment.", next: [S03]}
+      - {id: S03, name: Populate skill and rating, type: userTask, lane: HR_ANALYST, page: 87, notes: Skill Assessment by Employee form shows the non-rated skills., next: [S04]}
+      - {id: S04, name: Save the form, type: userTask, lane: HR_ANALYST, page: 87, next: [E01]}
+      - {id: E01, name: Skill shown on Skills by Employee form, type: endEvent, lane: HR_ANALYST, page: 87}
+- id: SWP-DEP
+  name: Demand Planning
+  chapter: 13
+  page: null
+  processes:
+  - id: SWP-DEP-01
+    name: About Demand Drivers
+    page: 89
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: SWP-DEP-02
+    name: Setting Demand Data by Entity or Job
+    page: 89
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Demand Data by Entity or Job, type: startEvent, lane: HR_ANALYST, page: 90, notes: "Click Demand, then Demand Data by Entity or Demand Data by Job.", next: [S02]}
+      - {id: S02, name: Select entity and job, type: userTask, lane: HR_ANALYST, page: 90, next: [S03]}
+      - {id: S03, name: Select demand driver under Assumptions, type: userTask, lane: HR_ANALYST, page: 90, next: [S04]}
+      - {id: S04, name: Override calculation logic if needed, type: userTask, lane: HR_ANALYST, page: 90, notes: "Previous Year's Ratio, Demand = Driver / Rate, Demand = Driver * Rate, Custom.", next: [S05]}
+      - {id: S05, name: Enter demand rate, type: userTask, lane: HR_ANALYST, page: 90, notes: "For Driver / Rate, Driver * Rate or Custom logic. Example: $5M rate for Partner means 1 FTE per $5M revenue.", next: [S06]}
+      - {id: S06, name: Enter demand scale, type: userTask, lane: HR_ANALYST, page: 90, notes: "Only if Demand Driver Scaling Factor is enabled and logic is Previous Year's Ratio.", next: [S07]}
+      - {id: S07, name: Enter expected productivity, type: userTask, lane: HR_ANALYST, page: 90, notes: "Only if Expected Productivity Gains Factor is enabled; enter .25 for 25%.", next: [E01]}
+      - {id: E01, name: Demand drivers assigned to jobs, type: endEvent, lane: HR_ANALYST, page: 90}
+  - id: SWP-DEP-03
+    name: Setting the Calculation Logic of Demand Drivers
+    page: 90
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Demand Driver Data, type: startEvent, lane: HR_ANALYST, page: 90, notes: "Click Demand, then Demand Driver Data.", next: [S02]}
+      - {id: S02, name: Select calculation logic, type: userTask, lane: HR_ANALYST, page: 90, notes: "Previous Year's Ratio (default if none specified), Demand = Driver / Rate, Demand = Driver * Rate, Custom (member formula on Demand FTE Custom, created by administrator in Dimension Editor).", next: [S03]}
+      - {id: S03, name: Enter demand units, type: userTask, lane: HR_ANALYST, page: 91, notes: For example number of insurance policies or revenue units., next: [S04]}
+      - {id: S04, name: Enter demand scale, type: userTask, lane: HR_ANALYST, page: 91, notes: "Applies to Previous Year's Ratio logic when Demand Driver Scaling Factor is enabled; blank means 100%.", next: [S05]}
+      - {id: S05, name: Enter expected productivity, type: userTask, lane: HR_ANALYST, page: 91, notes: Factored in regardless of logic when Expected Productivity Gains Factor is enabled., next: [E01]}
+      - {id: E01, name: Calculation logic and driver values set, type: endEvent, lane: HR_ANALYST, page: 91}
+  - id: SWP-DEP-04
+    name: Scaling Demand FTE
+    page: 91
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Conceptual explanation of Demand Scale and the Demand FTE formula; the data entry step is already covered in SWP-DEP-03. Confirm at review."
+    steps:
+      - {id: S01, name: "Plan demand with Previous Year's Ratio calculation logic", type: startEvent, lane: HR_ANALYST, page: 91, next: [S02]}
+      - {id: S02, name: "Is Demand Driver Scaling Factor enabled?", type: exclusiveGateway, lane: HR_ANALYST, page: 91, next: [{to: S03, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S03, name: Enter Demand Scale, type: userTask, lane: HR_ANALYST, page: 92, notes: "A scale of n% means each time the demand driver doubles, FTE need becomes n% of the previous year's ratio. For example 80% reduces Demand FTE by 20% when the driver doubles. Blank means 100%.", next: [S04]}
+      - {id: S04, name: Calculate Demand FTE with scale and expected productivity, type: serviceTask, lane: SYS_HR, page: 92, notes: "Uses previous year ratio, demand units ratio raised to LN(Demand Scale)/LN(2), and 1 minus Expected Productivity.", next: [E02]}
+      - {id: E01, name: No scaling applied, type: endEvent, lane: HR_ANALYST, page: 91}
+      - {id: E02, name: Demand FTE scaled, type: endEvent, lane: SYS_HR, page: 92}
+  - id: SWP-DEP-05
+    name: Factoring Productivity Changes into Demand FTE
+    page: 93
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: Conceptual explanation with a worked example; the Expected Productivity entry step is already covered in SWP-DEP-02/03. Confirm at review."
+    steps:
+      - {id: S01, name: Plan demand allowing for productivity change, type: startEvent, lane: HR_ANALYST, page: 93, next: [S02]}
+      - {id: S02, name: "Is Expected Productivity Gains Factor enabled?", type: exclusiveGateway, lane: HR_ANALYST, page: 93, next: [{to: S03, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S03, name: Enter Expected Productivity, type: userTask, lane: HR_ANALYST, page: 93, notes: "For example 5% of the Previous Year's Ratio for a planned new system.", next: [S04]}
+      - {id: S04, name: Factor productivity into Demand FTE, type: serviceTask, lane: SYS_HR, page: 93, notes: "Applied whichever calculation logic is selected; combined with any Demand Scale.", next: [E02]}
+      - {id: E01, name: No productivity adjustment, type: endEvent, lane: HR_ANALYST, page: 93}
+      - {id: E02, name: Demand FTE adjusted for productivity, type: endEvent, lane: SYS_HR, page: 93}
+  - id: SWP-DEP-06
+    name: Viewing and Adjusting the Demand FTE
+    page: 93
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Demand FTE form, type: startEvent, lane: HR_ANALYST, page: 93, notes: "Click Demand, then Demand FTE by Entity or Demand FTE by Job.", next: [S02]}
+      - {id: S02, name: View calculated demand FTE, type: userTask, lane: HR_ANALYST, page: 94, next: [S03]}
+      - {id: S03, name: Enter Demand FTE Adjustment, type: userTask, lane: HR_ANALYST, page: 94, notes: "For example enter 3 for Engineer to plan 3 hires; adjustments show on both tabs.", next: [S04]}
+      - {id: S04, name: Factor adjustment into Total Demand FTE, type: serviceTask, lane: SYS_HR, page: 93, notes: "Adjustment FTE values are factored into Previous Year's Ratio logic.", next: [E01]}
+      - {id: E01, name: Demand FTE adjusted, type: endEvent, lane: HR_ANALYST, page: 94}
+- id: SWP-SUP
+  name: Supply Planning
+  chapter: 14
+  page: null
+  processes:
+  - id: SWP-SUP-01
+    name: Setting Attrition Drivers
+    page: 95
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Supply, type: startEvent, lane: HR_ANALYST, page: 95, notes: Click Supply., next: [S02]}
+      - {id: S02, name: Open Attrition Driver tab, type: userTask, lane: HR_ANALYST, page: 96, next: [S03]}
+      - {id: S03, name: Select Attrition by Job or Attrition by Age, type: userTask, lane: HR_ANALYST, page: 96, notes: Attrition by Age only if Age-Based Retirement is enabled., next: [E01]}
+      - {id: E01, name: Attrition drivers set, type: endEvent, lane: HR_ANALYST, page: 96}
+  - id: SWP-SUP-02
+    name: Setting Retirement Ages for Attrition Calculations
+    page: 96
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Supply, type: startEvent, lane: HR_ANALYST, page: 95, notes: Click Supply., next: [S02]}
+      - {id: S02, name: Open Retirement Age tab, type: userTask, lane: HR_ANALYST, page: 95, next: [S03]}
+      - {id: S03, name: Set retirement age by entity and year, type: userTask, lane: HR_ANALYST, page: 95, notes: Applies to all jobs and employees in an entity., next: [S04]}
+      - {id: S04, name: Derive supply and attrition FTE from retirement age, type: serviceTask, lane: SYS_HR, page: 96, notes: "If calculated age exceeds retirement age, retirement attrition is affected by minus one.", next: [E01]}
+      - {id: E01, name: Retirement ages applied, type: endEvent, lane: HR_ANALYST, page: 96}
+  - id: SWP-SUP-03
+    name: Setting Attrition by Age Band
+    page: 96
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Supply, type: startEvent, lane: HR_ANALYST, page: 95, notes: Click Supply., next: [S02]}
+      - {id: S02, name: Open Attrition Data by Age Band, type: userTask, lane: HR_ANALYST, page: 96, notes: Requires Age-Based Retirement enabled and employee ages imported., next: [S03]}
+      - {id: S03, name: Enter expected attrition per year, type: userTask, lane: HR_ANALYST, page: 96, notes: "Enter as negative percentages, for example -.05.", next: [S04]}
+      - {id: S04, name: Reduce summary FTE by attrition, type: serviceTask, lane: SYS_HR, page: 96, next: [E01]}
+      - {id: E01, name: Age band attrition set, type: endEvent, lane: HR_ANALYST, page: 96}
+  - id: SWP-SUP-04
+    name: Setting Attrition by Job
+    page: 96
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Supply, type: startEvent, lane: HR_ANALYST, page: 95, notes: Click Supply., next: [S02]}
+      - {id: S02, name: Open Attrition Data by Job, type: userTask, lane: HR_ANALYST, page: 96, next: [S03]}
+      - {id: S03, name: Enter attrition values for jobs, type: userTask, lane: HR_ANALYST, page: 96, notes: "Enter as negative percentages, for example -.05.", next: [S04]}
+      - {id: S04, name: Reduce supply resources by attrition, type: serviceTask, lane: SYS_HR, page: 96, next: [E01]}
+      - {id: E01, name: Job attrition set, type: endEvent, lane: HR_ANALYST, page: 96}
+- id: SWP-AGB
+  name: Analyzing the Gap Between Demand and Supply
+  chapter: 15
+  page: null
+  processes:
+  - id: SWP-AGB-01
+    name: 13 Analyzing the Gap Between Demand and Supply
+    page: 97
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open Gap Analysis, type: startEvent, lane: HR_ANALYST, page: 97, notes: Click Gap Analysis., next: [S02]}
+      - {id: S02, name: Review supply and demand summary and variance, type: userTask, lane: HR_ANALYST, page: 97, notes: "Supply vs Demand tab; review trends in charts.", next: [S03]}
+      - {id: S03, name: Review headcount difference between supply and demand, type: userTask, lane: HR_ANALYST, page: 97, notes: Supply vs Demand Headcount tab., next: [S04]}
+      - {id: S04, name: Address gaps in hiring or training plans, type: userTask, lane: HR_MGR, page: 97, notes: "Transfer people to strategic jobs, add training courses, hire needed skills, create retention incentives.", next: [E01]}
+      - {id: E01, name: Gaps addressed, type: endEvent, lane: HR_MGR, page: 97}
+- id: SWP-RSW
+  name: Reporting in Strategic Workforce Planning
+  chapter: 16
+  page: null
+  processes:
+  - id: SWP-RSW-01
+    name: Working with the Reports Reporting Solution
+    page: 98
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: node_type is report in the catalog. Confirm at review."
+    steps:
+      - {id: S01, name: Click Reports on the Home page, type: startEvent, lane: HR_ANALYST, page: 98, next: [S02]}
+      - {id: S02, name: Click the Reports tab on the left side of the page, type: userTask, lane: HR_ANALYST, page: 98, notes: "Reports, books and bursting definitions are stored in the repository.", next: [E01]}
+      - {id: E01, name: Reports available, type: endEvent, lane: HR_ANALYST, page: 98}
+  - id: SWP-RSW-02
+    name: Working with Legacy Financial Reports
+    page: 99
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: node_type is report in the catalog. Confirm at review."
+    steps:
+      - {id: S01, name: Financial report needed, type: startEvent, lane: HR_ANALYST, page: 99, next: [S02]}
+      - {id: S02, name: "Design a report or view a report?", type: exclusiveGateway, lane: HR_ANALYST, page: 99, next: [{to: S03, label: Design a report}, {to: S06, label: View a report}]}
+      - {id: S03, name: Open Reporting Web Studio from the Navigator, type: userTask, lane: HR_ANALYST, page: 99, next: [S04]}
+      - {id: S04, name: "Design report with grids, charts, text boxes and images", type: userTask, lane: HR_ANALYST, page: 99, notes: Preview any time and save as time-specific snapshots., next: [S05]}
+      - {id: S05, name: Assign access to viewers, type: userTask, lane: HR_ANALYST, page: 99, next: [E01]}
+      - {id: S06, name: Click Reports then the Financial Reports tab, type: userTask, lane: HR_MGR, page: 99, next: [S07]}
+      - {id: S07, name: Select dimension members as report criteria, type: userTask, lane: HR_MGR, page: 99, next: [S08]}
+      - {id: S08, name: "View the report in HTML, PDF or Excel", type: userTask, lane: HR_MGR, page: 99, notes: "Zoom and drill for more information; download reports.", next: [E02]}
+      - {id: E01, name: Report designed and shared, type: endEvent, lane: HR_ANALYST, page: 99}
+      - {id: E02, name: Report viewed, type: endEvent, lane: HR_MGR, page: 99}
+- id: SWP-TOV
+  name: Task Overview
+  chapter: 17
+  page: null
+  processes:
+  - id: SWP-TOV-01
+    name: The Workflow for Workforce
+    page: 101
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Run Synchronize Defaults and Calculate Compensation, type: startEvent, lane: HR_ANALYST, page: 101, notes: "Business rules from Compensation Planning, Manage Employees, Existing Employees.", next: [S02]}
+      - {id: S02, name: Set up user variables, type: userTask, lane: HR_ANALYST, page: 101, next: [S03]}
+      - {id: S03, name: Review or enter workforce assumptions and defaults, type: userTask, lane: HR_ANALYST, page: 101, notes: "Compensation Planning, then Assumptions and Defaults.", next: [S04]}
+      - {id: S04, name: Update workforce details, type: userTask, lane: HR_ANALYST, page: 101, notes: "Click Workforce and select a component; see Table 15-1.", next: [S05]}
+      - {id: S05, name: Run Calculate Compensation again, type: userTask, lane: HR_ANALYST, page: 101, next: [S06]}
+      - {id: S06, name: Review dashboards and analytics, type: userTask, lane: HR_ANALYST, page: 101, next: [S07]}
+      - {id: S07, name: Report on data using data maps, type: userTask, lane: HR_ANALYST, page: 101, next: [E01]}
+      - {id: E01, name: Workforce plan reported, type: endEvent, lane: HR_ANALYST, page: 101}
+  - id: SWP-TOV-02
+    name: Setting User Variables
+    page: 102
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Open User Preferences, type: startEvent, lane: HR_ANALYST, page: 102, notes: "From the Home page, click Tools, then User Preferences.", next: [S02]}
+      - {id: S02, name: Select members for user variables, type: userTask, lane: HR_ANALYST, page: 103, notes: "Currency, Entity, Job Type, Reporting Currency, Scenario, Scenario View, Strategic Start/End Year, Version, Years. For Workforce also Employee Parent and Period.", next: [S03]}
+      - {id: S03, name: Set initial POV for dashboards and forms, type: serviceTask, lane: SYS_HR, page: 102, next: [E01]}
+      - {id: E01, name: User variables set, type: endEvent, lane: HR_ANALYST, page: 103}
+- id: SWP-MCE
+  name: Managing Compensation Expenses
+  chapter: 18
+  page: null
+  processes:
+  - id: SWP-MCE-01
+    name: Managing Hiring Requisitions
+    page: 104
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Identify unmet workforce demand, type: startEvent, lane: HR_ANALYST, page: 104, notes: Workforce demands exceed the number of available employees, next: [S02]}
+      - {id: S02, name: Open New Hires, type: userTask, lane: HR_ANALYST, page: 105, notes: "Compensation Planning > Manage Employees > New Hires", next: [S03]}
+      - {id: S03, name: Select Add Hiring Requisition, type: userTask, lane: HR_ANALYST, page: 105, notes: "Right-click, Add Hiring Requisition", next: [S04]}
+      - {id: S04, name: Set requisition details, type: userTask, lane: HR_ANALYST, page: 105, notes: "Number of requisitions, FTE value for each, Employee Type (Regular, Contractor, Temporary)", next: [S05]}
+      - {id: S05, name: Set calendar information, type: userTask, lane: HR_ANALYST, page: 105, notes: "Start Date, optional End Date; if the ending period is used both end year and month must be selected", next: [S06]}
+      - {id: S06, name: Set merit month if prompted, type: userTask, lane: HR_ANALYST, page: 105, notes: Only if the administrator enabled merit-based planning for new hires, next: [S07]}
+      - {id: S07, name: Select job and salary options, type: userTask, lane: HR_ANALYST, page: 105, notes: "Job, Union Code, and Salary Defaults, Salary Basis and Rate, or Salary Grade; no selection uses salary defaults", next: [S08]}
+      - {id: S08, name: Associate employee with requisition, type: userTask, lane: HR_ANALYST, page: 104, notes: "Transfers FTE and headcount to the employee; Reconciled FTE and Reconciled Headcount are populated", next: [S09]}
+      - {id: S09, name: Remove filled requisition, type: userTask, lane: HR_ANALYST, page: 104, notes: "Optional, once available FTE is assigned to the associated employee", next: [E01]}
+      - {id: E01, name: Requisition filled, type: endEvent, lane: HR_ANALYST, page: 104}
+  - id: SWP-MCE-02
+    name: Updating Employee Compensation
+    page: 108
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start employee compensation update, type: startEvent, lane: HR_ANALYST, page: 108, next: [S02]}
+      - {id: S02, name: Open Employee Details, type: userTask, lane: HR_ANALYST, page: 108, notes: "Compensation Planning > Employee Details", next: [S03]}
+      - {id: S03, name: Select employee and Change Existing Details, type: userTask, lane: HR_ANALYST, page: 108, notes: "Select the employee from the POV, right-click in the grid", next: [S04]}
+      - {id: S04, name: Choose Salary to change, type: userTask, lane: HR_ANALYST, page: 108, notes: "From Change Employee select Salary, then Next", next: [S05]}
+      - {id: S05, name: Set effective Year and From Period, type: userTask, lane: HR_ANALYST, page: 108, next: [S06]}
+      - {id: S06, name: Select salary option, type: userTask, lane: HR_ANALYST, page: 108, notes: "Salary Defaults, Salary Basis and Rate, or Salary Grade; Basis and Rate or Grade override defaults", next: [S07]}
+      - {id: S07, name: Launch salary change, type: userTask, lane: HR_ANALYST, page: 108, next: [S08]}
+      - {id: S08, name: Calculate salary for time range, type: serviceTask, lane: SYS_HR, page: 108, notes: "The employee's salary is calculated during the time range specified", next: [E01]}
+      - {id: E01, name: Salary updated, type: endEvent, lane: HR_ANALYST, page: 108}
+  - id: SWP-MCE-03
+    name: Changing an Employee's Status
+    page: 109
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start status change, type: startEvent, lane: HR_ANALYST, page: 109, next: [S02]}
+      - {id: S02, name: Open Existing Employees, type: userTask, lane: HR_ANALYST, page: 109, notes: "Compensation Planning > Manage Employees > Existing Employees", next: [S03]}
+      - {id: S03, name: Select Change Existing Details, type: userTask, lane: HR_ANALYST, page: 109, notes: Right-click the employee row, next: [S04]}
+      - {id: S04, name: Select Status in Change Employee, type: userTask, lane: HR_ANALYST, page: 109, next: [S05]}
+      - {id: S05, name: Choose new status, type: userTask, lane: HR_ANALYST, page: 109, notes: "Active, Disability, Leave of Absence, Maternity (Partial Payment Factor set in Compensation Planning > Assumptions), On Sabbatical", next: [S06]}
+      - {id: S06, name: "Set year, month, duration and comment", type: userTask, lane: HR_ANALYST, page: 109, notes: "Duration in months; comment optional", next: [E01]}
+      - {id: E01, name: Status changed, type: endEvent, lane: HR_ANALYST, page: 109}
+  - id: SWP-MCE-04
+    name: Changing an Employee's Job
+    page: 109
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start job change, type: startEvent, lane: HR_ANALYST, page: 109, notes: Available in an Employee and Job model, next: [S02]}
+      - {id: S02, name: Open Existing Employees, type: userTask, lane: HR_ANALYST, page: 109, notes: "Compensation Planning > Manage Employees > Existing Employees", next: [S03]}
+      - {id: S03, name: Select Change Job, type: userTask, lane: HR_ANALYST, page: 109, notes: Right-click the employee, next: [S04]}
+      - {id: S04, name: Enter job change details, type: userTask, lane: HR_ANALYST, page: 109, notes: "Start Month, Source Job, Target Job (must differ or the rule fails), optional Hours per week, FTE for Target Job, Year, optional Comments", next: [S05]}
+      - {id: S05, name: Launch Change Job rule, type: userTask, lane: HR_ANALYST, page: 110, next: [S06]}
+      - {id: S06, name: Move properties and recalculate compensation, type: serviceTask, lane: SYS_HR, page: 110, notes: "Compensation calculated for Target Job from the changed month and year; Source Job properties and compensation cleared from that month and moved to Target Job", next: [E01]}
+      - {id: E01, name: Job changed, type: endEvent, lane: HR_ANALYST, page: 110}
+  - id: SWP-MCE-05
+    name: Updating Multiple Employees and Jobs Details
+    page: 110
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start mass update, type: startEvent, lane: HR_ANALYST, page: 110, next: [S02]}
+      - {id: S02, name: Open Mass Update, type: userTask, lane: HR_ANALYST, page: 110, notes: "Compensation Planning > Mass Update", next: [S03]}
+      - {id: S03, name: Select the suitable form, type: userTask, lane: HR_ANALYST, page: 111, notes: "Process Data and Synchronize Defaults, Process Updated Data, Synchronize Defaults, Synchronize Definitions, or Process New Hires (Granularity Employee or Employee and Job)", next: [S04]}
+      - {id: S04, name: Edit employee or job data, type: userTask, lane: HR_ANALYST, page: 112, notes: "Monthly, quarterly or annual level per periodicity; Start Date and End Date can be changed; Employee Parent user variable shows hiring requisitions, existing employees, or both", next: [S05]}
+      - {id: S05, name: Save the form, type: userTask, lane: HR_ANALYST, page: 112, next: [S06]}
+      - {id: S06, name: Run associated Groovy rule on changed data, type: serviceTask, lane: SYS_HR, page: 112, notes: "Incremental Process Data with Synchronize Defaults, Incremental Process Data with Synchronize Definition, Incremental Synchronize Defaults, or Incremental Synchronize Definition depending on form; updates copied to all future periods in the Year Range", next: [E01]}
+      - {id: E01, name: Updated data processed, type: endEvent, lane: SYS_HR, page: 112}
+  - id: SWP-MCE-06
+    name: Hiring Employees
+    page: 113
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start hiring an employee, type: startEvent, lane: HR_ANALYST, page: 113, notes: "Employee is added as a member of the Employee dimension; a hiring requisition (TBH) must exist", next: [S02]}
+      - {id: S02, name: Open New Hires, type: userTask, lane: HR_ANALYST, page: 113, notes: "Compensation > Manage Employees > New Hires", next: [S03]}
+      - {id: S03, name: Select Associate Employee on the requisition, type: userTask, lane: HR_ANALYST, page: 113, notes: Right-click the hiring requisition to associate with the new hire, next: [S04]}
+      - {id: S04, name: Move expenses from requisition to employee, type: serviceTask, lane: SYS_HR, page: 113, notes: "Employee compensation expenses added to totals; headcount and compensation of the requisition cleared", next: [E01]}
+      - {id: E01, name: Employee managed on Existing Employees, type: endEvent, lane: HR_ANALYST, page: 113}
+  - id: SWP-MCE-07
+    name: Planning an Employee's Departure
+    page: 113
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Employee resigns or is terminated, type: startEvent, lane: HR_MGR, page: 113, next: [S02]}
+      - {id: S02, name: Open Existing Employees, type: userTask, lane: HR_MGR, page: 113, notes: "Compensation Planning > Manage Employees > Existing Employees", next: [S03]}
+      - {id: S03, name: Select employee and Plan Departure, type: userTask, lane: HR_MGR, page: 113, notes: "Select the employee, Actions, Plan Departure", next: [S04]}
+      - {id: S04, name: "Set departure month, year and reason", type: userTask, lane: HR_MGR, page: 114, notes: Optional comments, next: [S05]}
+      - {id: S05, name: Launch Plan Departure, type: userTask, lane: HR_MGR, page: 114, next: [S06]}
+      - {id: S06, name: Exclude expenses from departure month, type: serviceTask, lane: SYS_HR, page: 114, notes: "Status changed to Departed or Resigned; FTE, Headcount and Compensation cleared for future periods", next: [E01]}
+      - {id: E01, name: Departure planned, type: endEvent, lane: HR_MGR, page: 114}
+  - id: SWP-MCE-08
+    name: Transferring Employees
+    page: 114
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start employee transfer, type: startEvent, lane: HR_MGR, page: 114, next: [S02]}
+      - {id: S02, name: Choose one-step or two-step transfer, type: exclusiveGateway, lane: HR_MGR, page: 114, notes: "One-step if you have access to both source and target entities; two-step otherwise", next: [{to: S03, label: One-step transfer}, {to: S04, label: Two-step transfer}]}
+      - {id: S03, name: Run Transfer rule, type: userTask, lane: HR_MGR, page: 114, notes: In a Job only application use the Transfer Headcount rule, next: [S07]}
+      - {id: S04, name: Run Transfer Out, type: userTask, lane: HR_MGR, page: 115, notes: "Compensation Planning > Manage Employees > Existing Employees; Actions gear, Transfer Out; employee appears on Review Pending Transfers", next: [S05]}
+      - {id: S05, name: Run Transfer In from Review Pending Transfers, type: userTask, lane: HR_MGR, page: 115, notes: "Select the employee, Actions, Transfer In; transfer out and in in the same month", next: [S07]}
+      - {id: S07, name: Clear source data and calculate target salary, type: serviceTask, lane: SYS_HR, page: 114, notes: "Source status shows Transfer Out; target status set to Active and salary calculated; at least one target dimension must vary from the source", next: [E01]}
+      - {id: E01, name: Employee transferred, type: endEvent, lane: HR_MGR, page: 115}
+  - id: SWP-MCE-09
+    name: Managing Jobs
+    page: 115
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start adding a job, type: startEvent, lane: HR_ANALYST, page: 116, notes: Applies to Job granularity applications, next: [S02]}
+      - {id: S02, name: Open Manage Jobs and specify POV, type: userTask, lane: HR_ANALYST, page: 116, notes: "Compensation Planning > Manage Jobs", next: [S03]}
+      - {id: S03, name: Select Add Job, type: userTask, lane: HR_ANALYST, page: 116, notes: "Actions gear, Add Job", next: [S04]}
+      - {id: S04, name: Enter job details, type: userTask, lane: HR_ANALYST, page: 116, notes: "Job, FTE, Regular, Contractor and Temporary headcount", next: [S05]}
+      - {id: S05, name: Enter calendar information, type: userTask, lane: HR_ANALYST, page: 116, notes: Start Year and Start Month, next: [S06]}
+      - {id: S06, name: "Set pay type, skill set and salary options", type: userTask, lane: HR_ANALYST, page: 116, notes: "Pay Type (Exempt, Non-exempt), Skill Set, and Salary Defaults, Salary Basis and Rate, or Salary Grade; then Launch", next: [S07]}
+      - {id: S07, name: Calculate job expenses, type: serviceTask, lane: SYS_HR, page: 116, notes: "Expenses calculated from the start month and year; job removal is by administrator via Dimension Editor", next: [E01]}
+      - {id: E01, name: Job added, type: endEvent, lane: HR_ANALYST, page: 116}
+  - id: SWP-MCE-10
+    name: Planning Merit Rates
+    page: 117
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start merit rate planning, type: startEvent, lane: HR_ANALYST, page: 118, next: [S02]}
+      - {id: S02, name: "Open Assumptions, Merit Rates", type: userTask, lane: HR_ANALYST, page: 118, next: [S03]}
+      - {id: S03, name: "Select Scenario, Version and Entity", type: userTask, lane: HR_ANALYST, page: 118, notes: "Point of View links; merit rates must be set at level 0 entity", next: [S04]}
+      - {id: S04, name: Enter merit rates, type: userTask, lane: HR_ANALYST, page: 118, notes: "Merit percentage in performance rating row; Default Merit row used only if rating is blank", next: [S05]}
+      - {id: S05, name: Copy merit rates to other entities, type: userTask, lane: HR_ANALYST, page: 118, notes: "Optional; run Copy Merit Rates from Actions, select source and target level 0 member", next: [S06]}
+      - {id: S06, name: Run Synchronize Component Definition, type: serviceTask, lane: SYS_HR, page: 118, notes: "Actions, Synchronize Component Definition; recalculates tax thresholds affected by merit increases", next: [E01]}
+      - {id: E01, name: Merit rates set, type: endEvent, lane: HR_ANALYST, page: 118}
+  - id: SWP-MCE-11
+    name: Calculating Compensation Expenses
+    page: 118
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Workforce data updated, type: startEvent, lane: HR_ANALYST, page: 118, next: [S02]}
+      - {id: S02, name: Run Calculate Compensation rule, type: userTask, lane: HR_ANALYST, page: 118, notes: "Click Actions, then Calculate Compensation", next: [S03]}
+      - {id: S03, name: Recalculate expenses, type: serviceTask, lane: SYS_HR, page: 118, notes: "If an invalid-data error appears, see Troubleshooting a Rule's Error Message", next: [E01]}
+      - {id: E01, name: Expenses recalculated, type: endEvent, lane: HR_ANALYST, page: 118}
+  - id: SWP-MCE-12
+    name: Synchronizing Defaults
+    page: 119
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Entity defaults added or changed, type: startEvent, lane: HR_APP_ADMIN, page: 119, next: [S02]}
+      - {id: S02, name: Select person or blank row, type: userTask, lane: HR_APP_ADMIN, page: 119, notes: "Highlight one person's row for one person; highlight a blank row for multiple people or a runtime prompt", next: [S03]}
+      - {id: S03, name: Run Synchronize Defaults, type: userTask, lane: HR_APP_ADMIN, page: 119, notes: "Actions, Business Rules, Synchronize Defaults", next: [S04]}
+      - {id: S04, name: Push updated configuration to form calculations, type: serviceTask, lane: SYS_HR, page: 119, notes: "Salary grade, benefit, tax or additional earning updates need Synchronize Component Definition instead", next: [E01]}
+      - {id: E01, name: Defaults synchronized, type: endEvent, lane: HR_APP_ADMIN, page: 119}
+  - id: SWP-MCE-13
+    name: Troubleshooting a Rule's Error Message
+    page: 119
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: SWP-MNE
+  name: Managing Noncompensation Expenses
+  chapter: 19
+  page: null
+  processes:
+  - id: SWP-MNE-01
+    name: 17 Managing Noncompensation Expenses
+    page: 121
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start noncompensation expense planning, type: startEvent, lane: HR_ANALYST, page: 121, next: [S02]}
+      - {id: S02, name: Open Other Expenses, type: userTask, lane: HR_ANALYST, page: 121, notes: Expenses such as training or travel, next: [S03]}
+      - {id: S03, name: View expense summary, type: userTask, lane: HR_ANALYST, page: 121, notes: Click Summary, next: [S04]}
+      - {id: S04, name: Add or update noncompensation expenses, type: userTask, lane: HR_ANALYST, page: 121, notes: Click Non Compensation Expenses, next: [E01]}
+      - {id: E01, name: Expenses managed, type: endEvent, lane: HR_ANALYST, page: 121}
+- id: SWP-MAD
+  name: Managing Demographics
+  chapter: 20
+  page: null
+  processes:
+  - id: SWP-MAD-01
+    name: 18 Managing Demographics
+    page: 122
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start demographics review, type: startEvent, lane: HR_ANALYST, page: 122, next: [S02]}
+      - {id: S02, name: Open Demographics, type: userTask, lane: HR_ANALYST, page: 122, next: [S03]}
+      - {id: S03, name: Review headcount by demographic, type: userTask, lane: HR_ANALYST, page: 122, notes: Headcount Overview, next: [S04]}
+      - {id: S04, name: Review workforce expenses by demographic, type: userTask, lane: HR_ANALYST, page: 122, notes: Workforce Expenses Overview, next: [S05]}
+      - {id: S05, name: Set demographics by employee and job, type: userTask, lane: HR_ANALYST, page: 122, notes: "Employee Demographics; any member incl. Unspecified Demographic, avoid No_<demographic_member_name>; administrator sets which demographics are tracked", next: [E01]}
+      - {id: E01, name: Demographics maintained, type: endEvent, lane: HR_ANALYST, page: 122}
+- id: SWP-AWE
+  name: Analyzing Workforce Expenses
+  chapter: 21
+  page: null
+  processes:
+  - id: SWP-AWE-01
+    name: 19 Analyzing Workforce Expenses
+    page: 123
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start workforce analysis, type: startEvent, lane: HR_ANALYST, page: 123, next: [S02]}
+      - {id: S02, name: Open Analysis dashboards, type: userTask, lane: HR_ANALYST, page: 123, notes: Click Analysis, next: [S03]}
+      - {id: S03, name: Explore vertical tabs, type: userTask, lane: HR_ANALYST, page: 123, next: [S04]}
+      - {id: S04, name: Drill to detail or run what-if, type: userTask, lane: HR_ANALYST, page: 123, notes: "Drill via links; change a grid value to see the effect in the chart", next: [E01]}
+      - {id: E01, name: Analysis complete, type: endEvent, lane: HR_ANALYST, page: 123}
+- id: SWP-ISW
+  name: Importing Strategic Workforce Planning Data
+  chapter: 22
+  page: null
+  processes:
+  - id: SWP-ISW-01
+    name: Importing Strategic Workforce Planning Data
+    page: 125
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start SWP data import, type: startEvent, lane: HR_APP_ADMIN, page: 124, next: [S02]}
+      - {id: S02, name: Download data load templates, type: userTask, lane: HR_APP_ADMIN, page: 124, notes: "Home, Application, Configure, select module, Actions, Download Data Load Templates; save ZIP and extract CSV files", next: [S03]}
+      - {id: S03, name: Customize templates with business data, type: userTask, lane: HR_APP_ADMIN, page: 125, notes: "EJ_ prefix for Employee and Job, JO_ for Job-only, e.g. EJ_SWPDemandDataLoad_Plan.csv, JO_JobPropertiesDataLoad_Plan.csv; multicurrency imports to No Currency member", next: [S04]}
+      - {id: S04, name: Import data and refresh cube, type: userTask, lane: HR_APP_ADMIN, page: 125, notes: "Skills assessment, demand and supply data load to BegBalance; properties and OWP_FTE can load to any month and year", next: [S05]}
+      - {id: S05, name: Run Process Loaded Strategic Workforce Data, type: serviceTask, lane: SYS_HR, page: 125, notes: "Prompts for starting point; copies data to the planning year range (OWP_SWPYearRange)", next: [S06]}
+      - {id: S06, name: Review imported employee or job information, type: userTask, lane: HR_APP_ADMIN, page: 127, notes: "Overview, then Review Employee Information or Review Job Information", next: [E01]}
+      - {id: E01, name: SWP data imported, type: endEvent, lane: HR_APP_ADMIN, page: 127}
+- id: SWP-IWD
+  name: Importing Workforce Data
+  chapter: 23
+  page: null
+  processes:
+  - id: SWP-IWD-01
+    name: Importing Workforce Data
+    page: 127
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start Workforce data import, type: startEvent, lane: HR_APP_ADMIN, page: 124, next: [S02]}
+      - {id: S02, name: Download data load templates, type: userTask, lane: HR_APP_ADMIN, page: 124, notes: "Home, Application, Configure, select module, Actions, Download Data Load Templates", next: [S03]}
+      - {id: S03, name: Customize templates with business data, type: userTask, lane: HR_APP_ADMIN, page: 128, notes: "Prefix EJ_, EO_ or JO_ by granularity; load only to accounts in the templates; hire date to OWP_Start Date preferred", next: [S04]}
+      - {id: S04, name: Set Data Load Settings for actual compensation, type: userTask, lane: HR_APP_ADMIN, page: 129, notes: "Needed only for EmployeeCompensationDataLoad_Actuals.csv: Data Load Dimension Account, Driver Dimension Period, parents OWP_Total Earnings, OWP_Total Benefits, OWP_Total Taxes with identifier BegBalance", next: [S05]}
+      - {id: S05, name: "Import employee, compensation and job data", type: userTask, lane: HR_APP_ADMIN, page: 129, notes: "Employee properties, salary, other compensation, salary grades, benefit/tax/earning properties and rates, job properties, job salaries, job other compensation", next: [S06]}
+      - {id: S06, name: Refresh cube and run Process Loaded Data, type: serviceTask, lane: SYS_HR, page: 128, notes: Copies data to the necessary periods in the planning year range, next: [E01]}
+      - {id: E01, name: Workforce data imported, type: endEvent, lane: HR_APP_ADMIN, page: 128}
+- id: SWP-LCI
+  name: Loading and Calculating Incremental Workforce and Strategic Workforce Planning Data
+  chapter: 24
+  page: null
+  processes:
+  - id: SWP-LCI-01
+    name: Loading and Calculating Incremental Workforce and Strategic Workforce Planning Data
+    page: 130
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start incremental load, type: startEvent, lane: HR_APP_ADMIN, page: 130, notes: Used to stay current with HR changes after the full load at the start of the planning cycle, next: [S02]}
+      - {id: S02, name: Compare source file with previous version, type: serviceTask, lane: SYS_HR, page: 130, notes: Incremental File Adapter in Data Integration identifies new or changed records, next: [S03]}
+      - {id: S03, name: Set Enable Data Security for Admin Users to No, type: userTask, lane: HR_APP_ADMIN, page: 131, notes: "Data Integration Target option; administrator only", next: [S04]}
+      - {id: S04, name: Load changed data and run an incremental rule, type: userTask, lane: HR_APP_ADMIN, page: 131, notes: "OWP_Incremental Process Data and Synchronize Defaults, OWP_Incremental Process Data and Synchronize Definition, or OWP_Incremental Process Data With Strategic Workforce", next: [S05]}
+      - {id: S05, name: Calculate modified intersections only, type: serviceTask, lane: SYS_HR, page: 130, notes: Rules generate the calculation script dynamically from changed and new data, next: [E01]}
+      - {id: E01, name: Changed data shown in forms, type: endEvent, lane: HR_APP_ADMIN, page: 130}
+- id: SWP-UAP
+  name: Updating All Planning Modules
+  chapter: 25
+  page: null
+  processes:
+  - id: SWP-UAP-01
+    name: Updating All Planning Modules
+    page: 171
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: Source text is release-note tables of modified, new and obsolete artifacts and new aliases; no procedure. Confirm at review."
+- id: SWP-RMA
+  name: Reviewing Modified Artifacts
+  chapter: 26
+  page: null
+  processes:
+  - id: SWP-RMA-01
+    name: Reviewing Modified Artifacts
+    page: 176
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start artifact review, type: startEvent, lane: HR_APP_ADMIN, page: 176, next: [S02]}
+      - {id: S02, name: Open module configuration, type: userTask, lane: HR_APP_ADMIN, page: 176, notes: "Application, Configure, then Financials, Workforce, Projects, or Capital", next: [S03]}
+      - {id: S03, name: Select Review Modified Artifacts, type: userTask, lane: HR_APP_ADMIN, page: 176, notes: From the Actions menu, next: [S04]}
+      - {id: S04, name: Filter by artifact type, type: userTask, lane: HR_APP_ADMIN, page: 176, notes: "Click Filter, select type, Apply; modified artifacts are listed", next: [E01]}
+      - {id: E01, name: Modified artifacts listed, type: endEvent, lane: HR_APP_ADMIN, page: 176}
+- id: SWP-REC
+  name: Reversing Customizations
+  chapter: 27
+  page: null
+  processes:
+  - id: SWP-REC-01
+    name: Reversing Customizations
+    page: 176
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Start reversing customizations, type: startEvent, lane: HR_APP_ADMIN, page: 176, next: [S02]}
+      - {id: S02, name: Open module configuration, type: userTask, lane: HR_APP_ADMIN, page: 176, notes: "Home, Application, Configure, select a module", next: [S03]}
+      - {id: S03, name: Select Review Modified Artifacts, type: userTask, lane: HR_APP_ADMIN, page: 177, notes: "Actions menu; Filter to select different artifact types", next: [S04]}
+      - {id: S04, name: Select artifacts and Restore, type: userTask, lane: HR_APP_ADMIN, page: 177, next: [E01]}
+      - {id: E01, name: Artifacts restored to predefined state, type: endEvent, lane: HR_APP_ADMIN, page: 177}

@@ -1,0 +1,554 @@
+# Single source for the Accounts Receivable assessment questionnaire.
+# render_questionnaire.py produces:
+#   *_business.md  -- questions only, for the business
+#   *_analyst.md   -- questions + catalog links + analyst notes (read by rexflow --questionnaire)
+# catalog: list of catalog IDs, or catalog_note: text when nothing maps.
+# note: analyst-only. v2: the v2 question(s) this replaces (for the ID map).
+# Reorganized by business process on 2026-10-04. Sections are processes (`process:` holds the code) and every
+# question ID is <process code>-Q<n>, for example C2C-PAY-Q4. `was:` holds the pre-reorganization ID;
+# questionnaires/id_map.yaml lists every old -> new pair.
+# IDs are FROZEN once a questionnaire has gone out: never renumber or reuse one. A new question needs no id;
+# the renderer gives it the next free number in its section. Retired questions: delete them; their answers
+# move to the Archive sheet and the number is not reused.
+
+prefix: RCV
+title: Accounts Receivable Assessment
+version: v4
+business_intro: This questionnaire helps us understand how Accounts Receivable works today, so we can compare it with how the new Oracle system
+  works. Please answer in your own words; approximate numbers are fine. If a question doesn't apply to your area, say so; that answer is just
+  as useful. Questions marked SHARED-... are in the shared questionnaire.
+sections:
+- name: Organization and Operating Model
+  process: C2C-ORG
+  shared: [SHARED-ORG-Q1, SHARED-ORG-Q3, SHARED-ORG-Q4, SHARED-ORG-Q6]
+  questions:
+  - id: C2C-ORG-Q1
+    text: 'Is Accounts Receivable (AR) run centrally as a shared service, or within individual departments? Current business units (BUs): {{fact:business_units}}.
+      Which of them issue customer invoices or receive customer payments?'
+    catalog: [CFG-ENT-01]
+    catalog_note: C2C (all areas); linked to the enterprise-structure row. Link checked against the guide 2026-10-06.
+    v2: [RCV-01]
+    was: RCV-01
+- name: Receivables Configuration and Policies
+  process: C2C-CFG
+  questions:
+  - id: C2C-CFG-Q1
+    text: 'Which transaction types do you issue today: invoices, credit memos, debit memos, chargebacks, on-account credits?'
+    catalog: [C2C-BIL-01, C2C-BIL-05]
+    v2: [RCV-03]
+    was: RCV-03
+  - id: C2C-CFG-Q2
+    text: What numbering rules apply to invoices, receipts, and adjustments (for example, sequential or gap-free numbering required for audit)?
+    catalog: [C2C-BIL-01, C2C-BIL-05, C2C-PAY-01]
+    v2: [RCV-04]
+    was: RCV-04
+  - id: C2C-CFG-Q3
+    text: 'AR transactions are currently coded as: {{fact:coa_structure}}. Do any AR transactions need accounting beyond that standard coding
+      (for example, custom Subledger Accounting (SLA) rules or account mappings)? Should different kinds of receivables (for example taxes, loans,
+      interest) post to separate receivable accounts?'
+    catalog: [C2C-BIL-01, C2C-ARB-04, CFG-ENT-02, CFG-ENT-05]
+    v2: [RCV-05]
+    was: RCV-05
+  - id: C2C-CFG-Q4
+    text: What payment terms and early-payment discounts do you offer, and do they vary by customer, site, or business unit?
+    catalog: [C2C-BIL-01, C2C-PAY-01, CFG-SUP-06]
+    v2: [RCV-06]
+    was: RCV-06
+- name: Customer Master and Account Model
+  process: C2C-CUS
+  questions:
+  - id: C2C-CUS-Q1
+    text: Which system is the source of truth for customer records? How are customers created, updated, and kept in sync with other systems, such
+      as Customer Relationship Management (CRM)?
+    catalog: [CFG-CUS-01]
+    catalog_note: none; customer setup is covered by Oracle's implementation guides, not this user guide. Candidate for its own catalog area.
+    v2: [RCV-07]
+    was: RCV-07
+  - id: C2C-CUS-Q2
+    text: Do customers have parent–child relationships (for example, head office and branches), or separate bill-to, ship-to, pay-to, and statement
+      addresses?
+    catalog: [C2C-BIL-01, C2C-ARB-03, C2C-CRD-01, CFG-CUS-01]
+    v2: [RCV-08]
+    was: RCV-08
+  - id: C2C-CUS-Q3
+    text: Do different groups of customers need different treatment (for example, credit limits, statement cycles, late-charge rules, or collection
+      approach)? Describe the groups.
+    catalog: [C2C-CRD-01, C2C-ARB-02, C2C-COL-08, CFG-CUS-01]
+    note: Drives Oracle profile classes and customer credit profiles.
+    v2: [RCV-09]
+    was: RCV-09
+  - id: C2C-CUS-Q4
+    text: Which customer contacts do you keep (billing, statements, collections)? How complete and current are their email addresses?
+    catalog: [C2C-BIL-04, C2C-ARB-03, C2C-COL-04, CFG-CUS-01]
+    note: Email invoicing needs an active contact with an email and the Bill-to responsibility; statements need the Statement responsibility.
+    v2: [RCV-10]
+    was: RCV-10
+- name: Credit Management
+  process: C2C-CRD
+  questions:
+  - id: C2C-CRD-Q1
+    text: Do you assess customer creditworthiness or set credit limits? If so, how often are they reviewed, and who approves changes?
+    catalog: [C2C-CRD-01, C2C-CRD-02, C2C-CRD-03]
+    v2: [RCV-11]
+    was: RCV-11
+  - id: C2C-CRD-Q2
+    text: What outside information is used in credit decisions (credit bureau ratings, financial statements, references)?
+    catalog: [C2C-CRD-01]
+    v2: [RCV-12]
+    was: RCV-12
+  - id: C2C-CRD-Q3
+    text: Should a customer's credit standing be checked before new invoices or services are issued, or is credit checking not needed?
+    catalog: [C2C-CRD-01]
+    note: Reworded from "order capture", which assumes a sales-order process.
+    v2: [RCV-13]
+    was: RCV-13
+- name: Billing Source Systems and AutoInvoice
+  process: C2C-BIL-03
+  questions:
+  - id: C2C-BIL-03-Q1
+    text: Which systems produce bills today (departmental billing systems, project billing, other)? List each one.
+    catalog: [C2C-BIL-03, C2C-BIL-06]
+    v2: [RCV-14]
+    was: RCV-14
+  - id: C2C-BIL-03-Q2
+    text: For each billing system that sends charges to AR, what is sent (file format, frequency, volume), and what checks happen before it's
+      sent?
+    catalog: [C2C-BIL-03]
+    v2: [RCV-15]
+    was: RCV-15
+  - id: C2C-BIL-03-Q3
+    text: When billing lines from another system are rejected, who fixes them, where (in the source system or in AR), and how quickly? Who follows
+      up when an imported line amount doesn't equal quantity times price?
+    catalog: [C2C-BIL-03]
+    note: Rejected lines wait in the AutoInvoice interface until corrected; amount mismatches post revenue to a suspense account.
+    v2: [RCV-60]
+    was: RCV-16
+- name: Tax Determination
+  process: C2C-TAX
+  questions:
+  - id: C2C-TAX-Q1
+    text: Do you use a tax calculation engine (for example, Vertex or Avalara), or are tax rates maintained manually?
+    catalog: [C2C-BIL-01, CFG-TAX-10, CFG-TAX-02]
+    v2: [RCV-18]
+    was: RCV-18
+  - id: C2C-TAX-Q2
+    text: 'Which sales taxes apply to your invoices (for example GST/HST), and are there exemptions, zero-rated items, or customers outside the
+      province or country? Current set-up: {{fact:hst_registrations}}. Is that still correct?'
+    catalog: [C2C-BIL-01, CFG-TAX-02, CFG-TAX-06]
+    v2: [RCV-19]
+    was: RCV-19
+  - id: C2C-TAX-Q3
+    text: How are customer tax registration numbers and exemption certificates recorded and kept current?
+    catalog: [C2C-BIL-01, CFG-TAX-03, CFG-TAX-04]
+    v2: [RCV-20]
+    was: RCV-20
+- name: Invoicing and Document Delivery
+  process: C2C-BIL
+  questions:
+  - id: C2C-BIL-Q1
+    text: Do any regulatory or customer requirements apply to how invoices are issued electronically (for example, a customer requiring e-invoices
+      through a network such as PEPPOL)?
+    catalog: [C2C-BIL-04]
+    v2: [RCV-02]
+    was: RCV-02
+  - id: C2C-BIL-Q2
+    text: 'How are invoices created today: entered manually, imported from a file, or generated by other systems? Roughly what share each?'
+    catalog: [C2C-BIL-01, C2C-BIL-03, C2C-BIL-06]
+    v2: [RCV-21]
+    was: RCV-21
+  - id: C2C-BIL-Q3
+    text: Do any invoices or credit memos need someone else's review before they're issued (for example, work by new staff, certain customers,
+      imported batches, or negative amounts)? If yes, can any authorized reviewer approve, or must specific people approve specific amounts?
+    catalog: [C2C-BIL-02]
+    note: Role-Based and User-Based control work in standard pages; External control needs a REST integration or custom UI.
+    v2: [RCV-58]
+    was: RCV-22
+  - id: C2C-BIL-Q4
+    text: Can a reviewer approve transactions they created themselves? At month-end, must everything awaiting approval be cleared, or may it move
+      to the next period?
+    catalog: [C2C-BIL-02, C2C-ARB-04]
+    note: Pending Approval transactions block period close unless swept.
+    v2: [RCV-59]
+    was: RCV-23
+  - id: C2C-BIL-Q5
+    text: When an issued invoice is wrong, when do you cancel it with a credit memo and reissue it, and when do you adjust the balance instead?
+      Are reason codes required?
+    catalog: [C2C-BIL-05]
+    v2: [RCV-63]
+    was: RCV-24
+  - id: C2C-BIL-Q6
+    text: Do you bill any charges on a fixed recurring schedule, or let customers pay an invoice in instalments? For recurring charges, what kinds,
+      how many, how often, and who maintains them?
+    catalog: [C2C-BIL-06, C2C-BIL-01]
+    note: Workbook fixes to a failed recurring invoice don't update the bill plan; ask who fixes the plan so errors don't repeat.
+    v2: [RCV-24, RCV-61]
+    was: RCV-26
+  - id: C2C-BIL-Q7
+    text: How do customers receive invoices today (paper, email, electronic invoice, a portal), and roughly what share each? In which languages?
+    catalog: [C2C-BIL-04, C2C-BMG-02]
+    v2: [RCV-22, RCV-62]
+    was: RCV-27
+  - id: C2C-BIL-Q8
+    text: Apart from invoices, are there language requirements for statements, reminders, or collection letters?
+    catalog: [C2C-BIL-04, C2C-ARB-03, C2C-COL-04]
+    v2: [RCV-45]
+    was: RCV-28
+  - id: C2C-BIL-Q9
+    text: What invoice and statement layouts and branding are needed, and do they differ by department or legal entity? Should supporting documents
+      be attached to invoices?
+    catalog: [C2C-BIL-04, C2C-ARB-03, C2C-COL-04]
+    v2: [RCV-23]
+    was: RCV-29
+  - id: C2C-BIL-Q10
+    text: "Besides invoices keyed in Receivables, which billing sources feed customer invoices today (projects, subscriptions, prepayment or progress billing)? For each, give volumes, who reviews and releases the billing lines, and how rejected or corrected lines are handled."
+    catalog: [C2C-BIL-11, C2C-BIL-12, C2C-BIL-13]
+- name: Receipts and Cash Application
+  process: C2C-PAY
+  questions:
+  - id: C2C-PAY-Q1
+    text: 'How do customers pay: cheque, EFT/direct deposit, wire, credit or debit card, pre-authorized debit (PAD), cash at a counter, other?
+      Roughly what share each?'
+    catalog: [C2C-PAY-01, C2C-PAY-02, C2C-FCP-01, C2C-FCP-03]
+    v2: [RCV-25]
+    was: RCV-30
+  - id: C2C-PAY-Q2
+    text: Do banks send you payment or remittance files (for example, lockbox)? Which banks, which file formats, and how often?
+    catalog: [C2C-PAY-04]
+    v2: [RCV-26]
+    was: RCV-31
+  - id: C2C-PAY-Q3
+    text: How are payments matched to invoices? What tolerances apply to over-payments, under-payments, short-pays, and bank charges?
+    catalog: [C2C-PAY-01, C2C-PAY-04, C2C-BIL-05]
+    note: Drives AutoCash rules and write-off tolerances.
+    v2: [RCV-27]
+    was: RCV-32
+  - id: C2C-PAY-Q4
+    text: How are payments that can't be matched or identified handled? Who clears them, and how quickly?
+    catalog: [C2C-PAY-01]
+    v2: [RCV-29]
+    was: RCV-33
+  - id: C2C-PAY-Q5
+    text: How are returned payments handled (NSF cheques, reversed or disputed card or debit payments)? Are fees charged, and is collections notified?
+    catalog: [C2C-PAY-03]
+    v2: [RCV-65]
+    was: RCV-34
+  - id: C2C-PAY-Q6
+    text: How are counter or cashier payments deposited and matched to bank deposits? How often, and by whom?
+    catalog: [C2C-PAY-06, C2C-CSH-04]
+    v2: [RCV-66]
+    was: RCV-35
+  - id: C2C-PAY-Q7
+    text: Which card processor or payment gateway do you use, and who reconciles card settlements to the bank?
+    catalog: [C2C-FCP-01, C2C-FCP-02]
+    v2: [RCV-67]
+    was: RCV-36
+  - id: C2C-PAY-Q8
+    text: Which customers pay by pre-authorized debit? How are their authorizations collected and stored, and what file format does your bank
+      require?
+    catalog: [C2C-FCP-03, C2C-FCP-04, C2C-PAY-02]
+    note: Oracle's direct-debit content is SEPA/CGI oriented; confirm Canadian bank formats with Treasury.
+    v2: [RCV-28, RCV-68]
+    was: RCV-37
+  - id: C2C-PAY-Q9
+    text: How are customer refunds issued (for example, through Accounts Payable by cheque or EFT)?
+    catalog: [C2C-PAY-05]
+    v2: [RCV-30]
+    was: RCV-38
+  - id: C2C-PAY-Q10
+    text: 'Do any of these apply: selling receivables to a third party (factoring); accepting promissory notes or bills of exchange; customers
+      deducting promotions or rebates from their payments? If none apply, please say so.'
+    catalog: [C2C-BRC-01, C2C-BRC-02, C2C-BRC-03, C2C-BRC-04, C2C-PAY-07]
+    note: Scope confirmation. "None" drops catalog chapter 6 (Bills Receivable) and Channel Revenue Management.
+    v2: [RCV-28, RCV-69]
+    was: RCV-39
+  - id: C2C-PAY-Q11
+    text: "Which receipt situations occur regularly: miscellaneous receipts, on-account receipts, foreign-currency receipts, receipts against prepayment invoices, and manual application to open invoices? Give rough volumes, who enters and applies them, and how long unapplied cash normally stays open."
+    catalog: [C2C-PAY-11, C2C-PAY-12, C2C-PAY-13, C2C-PAY-14, C2C-PAY-16, C2C-PAY-17, C2C-PAY-18]
+  - id: C2C-PAY-Q12
+    text: "How are receipt write-offs, receipt reversals (for example bounced or misapplied payments) and customer refunds paid from receipts handled today? Include approval limits, reason codes, who may reverse a receipt, and how the customer and the bank are told."
+    catalog: [C2C-PAY-15, C2C-PAY-19, C2C-PAY-20]
+- name: Cash Management and Reconciliation
+  process: C2C-CSH
+  questions:
+  - id: C2C-CSH-Q1
+    text: 'Current banking: {{fact:banks}}. Which bank accounts receive AR payments, and who maintains them?'
+    catalog: [C2C-CSH-01]
+    v2: [RCV-31]
+    was: RCV-40
+  - id: C2C-CSH-Q2
+    text: How are bank statements received today (format, frequency)?
+    catalog: [C2C-CSH-02]
+    v2: [RCV-32]
+    was: RCV-41
+  - id: C2C-CSH-Q3
+    text: How are AR payments reconciled to bank statements?
+    catalog: [C2C-CSH-04, C2C-CSH-03, C2C-PAY-06]
+    v2: [RCV-33]
+    was: RCV-42
+  - id: C2C-CSH-Q4
+    text: Does AR or Treasury move money between bank accounts or make one-off payments from them? Is cash positioning or forecasting done today?
+      Do any customers pay in currencies other than {{fact:currencies}}?
+    catalog: [C2C-CSH-07, C2C-CSH-05, C2C-CSH-06]
+    note: May belong in a Treasury questionnaire; ask once.
+    v2: [RCV-72]
+    was: RCV-43
+  - id: C2C-CSH-Q5
+    text: "How do bank statements reach the business (electronic file, portal, manual entry, creation of statement lines by hand), in which formats, and who reviews them? Say which accounts are statement-driven and which are not."
+    catalog: [C2C-CSH-13, C2C-CSH-19, C2C-CSH-22, C2C-CSH-23]
+  - id: C2C-CSH-Q6
+    text: "How is bank reconciliation done today: automatic matching of customer and supplier payments, manual matching, and unreconciling a line? Describe match rules and tolerances, daily volumes of exceptions, and who resolves them."
+    catalog: [C2C-CSH-18, C2C-CSH-20, C2C-CSH-21]
+  - id: C2C-CSH-Q7
+    text: "Which bank account transfers and ad hoc payments does the business make, who initiates and who approves them, and what limits or dual-control rules apply? Describe how they are reviewed afterwards."
+    catalog: [C2C-CSH-11, C2C-CSH-12, C2C-CSH-16, C2C-CSH-17, C2C-CSH-28]
+  - id: C2C-CSH-Q8
+    text: "Does the business use netting of payables and receivables with the same party? If so describe the agreements, how often settlements are made, who reviews the netted invoices and who approves the settlement."
+    catalog: [C2C-CSH-14, C2C-CSH-15, C2C-CSH-26, C2C-CSH-27, C2C-CSH-29]
+  - id: C2C-CSH-Q9
+    text: "Which cash position and forecast reports and dashboards does treasury use today, how often are they produced, and which other cash reports (Submit Report) must be available?"
+    catalog: [C2C-CSH-24, C2C-CSH-25, C2C-CSH-30]
+  - id: C2C-CSH-Q10
+    text: "How do cash transactions, including external ones such as bank fees and interest, reach the general ledger today, and how often?"
+    catalog: [C2C-CSH-31, C2C-CSH-32]
+- name: Adjustments, Write-offs and Disputes
+  process: C2C-BIL-05
+  questions:
+  - id: C2C-BIL-05-Q1
+    text: What kinds of adjustments do you make (write-offs, small-balance write-offs, courtesy credits, chargebacks)?
+    catalog: [C2C-BIL-05]
+    v2: [RCV-34]
+    was: RCV-44
+  - id: C2C-BIL-05-Q2
+    text: What approval limits apply to adjustments and write-offs, and who holds each limit?
+    catalog: [C2C-BIL-05, C2C-BIL-02]
+    note: Adjustments above the creator's limit go to Pending Approval.
+    v2: [RCV-35]
+    was: RCV-45
+  - id: C2C-BIL-05-Q3
+    text: How are customer disputes recorded, routed, and resolved? Do you track root causes?
+    catalog: [C2C-COL-03, C2C-BMG-03, C2C-BIL-05]
+    v2: [RCV-36]
+    was: RCV-46
+- name: Late Charges
+  process: C2C-ARB-02
+  questions:
+  - id: C2C-ARB-02-Q1
+    text: 'Current late-charge policy: {{fact:late_charge_policy}}. Is this correct, and what is its basis (policy or bylaw)? Are any customer
+      types exempt or treated differently?'
+    catalog: [C2C-ARB-02]
+    v2: [RCV-70]
+    was: RCV-47
+- name: Statements
+  process: C2C-ARB-03
+  questions:
+  - id: C2C-ARB-03-Q1
+    text: Do customers need periodic account statements or consolidated bills in addition to individual invoices?
+    catalog: [C2C-ARB-03, C2C-BIL-04]
+    v2: [RCV-16]
+    was: RCV-17
+  - id: C2C-ARB-03-Q2
+    text: Do you send consolidated statements to parent organizations, or vary reminders by language or legal entity?
+    catalog: [C2C-ARB-03, C2C-COL-04]
+    v2: [RCV-39]
+    was: RCV-50
+- name: Collections and Dunning
+  process: C2C-COL
+  questions:
+  - id: C2C-COL-Q1
+    text: Do collectors work from prioritized lists, record promises to pay, or follow call scripts? Do they take payments during calls?
+    catalog: [C2C-COL-01, C2C-COL-02, C2C-COL-05, C2C-COL-07, C2C-COL-08, C2C-COL-10]
+    v2: [RCV-37]
+    was: RCV-48
+  - id: C2C-COL-Q2
+    text: How many reminder (dunning) stages do you use, and through which channels (email, mail, portal, phone)?
+    catalog: [C2C-COL-04, C2C-COL-08]
+    v2: [RCV-38]
+    was: RCV-49
+  - id: C2C-COL-Q3
+    text: "How are collectors, collection strategies and scoring formulas set up and changed today, who owns them, and how are collector assignments and the collections policy reviewed?"
+    catalog: [C2C-COL-12, C2C-COL-15, C2C-COL-16, C2C-COL-23, C2C-COL-24, C2C-COL-27, C2C-COL-28, C2C-COL-30]
+  - id: C2C-COL-Q4
+    text: "How are customer disputes, adjustments or write-offs, payments and promises to pay recorded by collectors, and which approvals apply?"
+    catalog: [C2C-COL-13, C2C-COL-19, C2C-COL-20, C2C-COL-21]
+  - id: C2C-COL-Q5
+    text: "How are customers contacted and dunned (letters, e-mail, calls)? Describe the dunning cycle, who sends or resends letters, and how contacts are logged."
+    catalog: [C2C-COL-17, C2C-COL-26, C2C-COL-29]
+  - id: C2C-COL-Q6
+    text: "How are delinquencies, escalations, case folders and collection metrics reviewed and acted on today? Which metrics matter and who reviews them?"
+    catalog: [C2C-COL-14, C2C-COL-18, C2C-COL-22, C2C-COL-25]
+- name: Customer Self-Service
+  process: C2C-BMG
+  questions:
+  - id: C2C-BMG-Q1
+    text: Should customers be able to view their accounts, print invoices, dispute charges, or pay online? Is there an existing portal or payment
+      site this would replace or link to?
+    catalog: [C2C-BMG-01, C2C-BMG-02, C2C-BMG-03, C2C-BMG-04]
+    v2: [RCV-71]
+    was: RCV-51
+- name: Revenue recognition (PS 3400 Revenue)
+  process: C2C-REV
+  gate: Questions 2 and 3 apply only if Oracle Revenue Management (RMCS) is licensed or being considered. The business reports under Canadian public sector accounting standards (PS 3400 Revenue); Oracle Revenue Management is built around IFRS 15 and ASC 606, so confirm with Finance whether it is needed at all.
+  questions:
+  - id: C2C-REV-Q1
+    text: Do any invoices cover services spanning several months (for example, annual or prepaid fees) where revenue must be spread over time?
+    catalog: [C2C-REV-01, C2C-REV-02, C2C-BIL-01]
+    note: Receivables revenue scheduling rules; separate from RMCS.
+    v2: [RCV-64]
+    was: RCV-25
+  - id: C2C-REV-Q2
+    text: Which revenue sources would feed RMCS, and should billing events create revenue contracts?
+    catalog: [RVM-DRM-01, RVM-DRM-03, RVM-IRM-01, RVM-IRM-02]
+    catalog_note: Linked to the Revenue Management catalog (RVM), built 2026-10-06; licensing open. Link checked against the guide 2026-10-06.
+    v2: [RCV-17, RCV-40]
+    was: RCV-52
+  - id: C2C-REV-Q3
+    text: What are your performance obligations, standalone selling price (SSP) policies, and allocation rules?
+    catalog: [RVM-MRM-02, RVM-DRM-02, RVM-DRM-04, RVM-DRM-05]
+    catalog_note: Linked to the Revenue Management catalog (RVM); licensing open. Link checked against the guide 2026-10-06.
+    v2: [RCV-41]
+    was: RCV-53
+  - id: C2C-REV-Q4
+    text: What revenue recognition reporting and disclosures are required under PS 3400 Revenue (for example deferred revenue, revenue by source)?
+    catalog: [C2C-REV-01]
+    note: Partly applies without RMCS (Receivables revenue schedules).
+    v2: [RCV-42]
+    was: RCV-54
+- name: Intercompany and Netting
+  process: C2C-ICO
+  questions:
+  - id: C2C-ICO-Q1
+    text: Do you issue invoices to other City entities or agencies, including related entities outside the ERP ({{fact:entities_outside_erp}})?
+      Describe the flows and how each counterparty is set up.
+    catalog: [CFG-ENT-08]
+    catalog_note: Linked to the intercompany configuration row in CFG. Link checked against the guide 2026-10-06.
+    v2: [RCV-43]
+    was: RCV-55
+  - id: C2C-ICO-Q2
+    text: Are amounts owed to and from the same party (or related entities) netted against each other? What controls are needed?
+    catalog_note: none; AR/AP netting is not cataloged (only netting reports exist, in the FAR catalog). Checked 6 October 2026.
+    v2: [RCV-44]
+    was: RCV-56
+- name: Period Close and Accounting
+  process: C2C-ARB-04
+  shared: [SHARED-CLS-Q1, SHARED-CLS-Q2]
+  questions:
+  - id: C2C-ARB-04-Q1
+    text: What AR month-end tasks do you perform today (creating accounting, transferring and posting to the general ledger, reconciling AR to
+      the general ledger)?
+    catalog: [C2C-ARB-04]
+    v2: [RCV-47]
+    was: RCV-58
+  - id: C2C-ARB-04-Q2
+    text: What must be finished in other areas before AR can close, and what does AR hand off to others?
+    catalog: [C2C-ARB-04]
+    v2: [RCV-48]
+    was: RCV-59
+- name: Multi-Currency and Exchange Rates
+  process: C2C-FX
+  shared: [SHARED-FX-Q1, SHARED-FX-Q3, SHARED-FX-Q4]
+  questions: []
+- name: Reporting and Analytics
+  process: C2C-RPT
+  shared: [SHARED-RPT-Q1, SHARED-RPT-Q2]
+  questions:
+  - id: C2C-RPT-Q1
+    text: Which AR reports and measures do you rely on (aging, days sales outstanding (DSO), delinquency, cash forecast, write-off trends)? Who
+      uses them and how often?
+    catalog: [C2C-ARB-01, C2C-ARB-05, C2C-BIL-07, C2C-COL-06, C2C-COL-09, C2C-COL-11, C2C-CSH-05, C2C-CSH-06, C2C-CSH-08, C2C-FCP-05]
+    v2: [RCV-46]
+    was: RCV-57
+- name: Integrations
+  process: C2C-INT
+  shared: [SHARED-INT-Q1, SHARED-INT-Q2]
+  questions:
+  - id: C2C-INT-Q1
+    text: What information comes into AR from other systems (customers, billing charges, bank payment files, card payments, tax, e-invoices)?
+    catalog: [C2C-BIL-03, C2C-BIL-04, C2C-PAY-04, C2C-FCP-01, C2C-CSH-02]
+    v2: [RCV-49]
+    was: RCV-60
+  - id: C2C-INT-Q2
+    text: Are approvals on mobile devices needed? Does AR connect to any customer portal today?
+    catalog: [C2C-BMG-01, C2C-BIL-02, C2C-BIL-05, CFG-APR-07]
+    v2: [RCV-50]
+    was: RCV-61
+- name: Data Migration and Quality
+  process: C2C-MIG
+  shared: [SHARED-MIG-Q1, SHARED-MIG-Q2]
+  questions:
+  - id: C2C-MIG-Q1
+    text: 'Which of these would need to move to the new system, and how reliable is the data today: customers and addresses (including contacts,
+      emails, and who receives bills and statements); customer groups and credit limits; open invoices and credit memos; unapplied or on-account
+      payments; open disputes; active recurring charges; customer bank accounts and pre-authorized debit authorizations?'
+    catalog_note: cross-cutting (conversion)
+    v2: [RCV-51]
+    was: RCV-62
+- name: Security, Roles and Segregation of Duties
+  process: C2C-SEC
+  shared: [SHARED-SEC-Q1, SHARED-SEC-Q2]
+  questions:
+  - id: C2C-SEC-Q1
+    text: Which AR roles exist today (for example, AR clerk, AR manager, credit analyst, cash applications, collections, transaction reviewer),
+      and which duties must be kept separate?
+    catalog_note: cross-cutting; see Roles sheet in fit-gap workbook. Finance segregation of duties is also asked in the ISC questionnaire. Checked 6 October 2026.
+    v2: [RCV-52]
+    was: RCV-63
+- name: Technology and Extensibility
+  process: C2C-TEC
+  questions:
+  - id: C2C-TEC-Q1
+    text: Are there environment, deployment, or blackout-period constraints (for example, tax season or year-end freezes)?
+    catalog_note: not applicable (technical)
+    v2: [RCV-53]
+    was: RCV-64
+  - id: C2C-TEC-Q2
+    text: Are custom extensions, integrations, workflows, or screen changes expected (for example, Visual Builder (VB) Studio personalization)?
+    catalog: [C2C-BIL-02, C2C-BIL-04]
+    v2: [RCV-54]
+    was: RCV-65
+  - id: C2C-TEC-Q3
+    text: What documents are attached to AR records, and how long must they be kept?
+    catalog: [C2C-BIL-04]
+    v2: [RCV-55]
+    was: RCV-66
+- name: Other Requirements
+  process: C2C-OTH
+  questions:
+  - id: C2C-OTH-Q1
+    text: Anything else we should know — needs, dependencies, or constraints not covered above?
+    catalog_note: not applicable
+    v2: [RCV-56]
+    was: RCV-67
+- name: "Manage Accounts Receivable Balances"
+  process: C2C-ARB
+  questions:
+  - id: C2C-ARB-Q1
+    text: "Who opens and closes the Receivables accounting period, and what must be true before close (unaccounted transactions, unapplied receipts, reconciliation to the ledger)? Describe the calendar, any soft-close or re-open practice, and the usual problems at month end."
+    catalog: [C2C-ARB-08, C2C-ARB-09]
+worksheet:
+  id: C2C-VOL-Q1
+  text: Please complete the Transaction Volume Worksheet below (approximate figures are fine).
+  catalog_note: cross-cutting (sizing)
+  v2: [RCV-57]
+  rows:
+  - Customers – Total / Active
+  - Customer Sites – Bill-to / Ship-to / Pay-to
+  - Invoices – per Day / per Year
+  - Invoice – Avg. Lines per Invoice
+  - Imported billing lines – per Month / % rejected
+  - Recurring charge schedules – active count
+  - Transactions needing review before issue – per Month
+  - Credit Memos – per Year
+  - Debit Memos / Chargebacks – per Year
+  - Receipts – per Day / per Year
+  - Receipts – Avg. Lines per Receipt
+  - Bank payment files – per Day
+  - Card payments – per Month
+  - Pre-authorized debit customers / debits per Month
+  - Returned / reversed payments – per Month
+  - Unapplied / Unidentified Receipts – % of total
+  - Adjustments / Write-offs – per Month
+  - Late-charge assessments – per Month
+  - Disputes – per Month
+  - Reminder notices / Statements – per Month
+  - Customers by delivery method – Paper / Email / E-invoice / Portal
+  was: RCV-68

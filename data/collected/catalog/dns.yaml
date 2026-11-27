@@ -1,0 +1,494 @@
+# Process catalog -- Deductions and Settlement (DNS). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: DNS
+  name: Deductions and Settlement
+  product: Oracle Fusion Cloud SCM
+  title: Using Deductions and Settlement
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauds/using-deductions-and-settlement.pdf
+  source_part_no: G59731-01
+  source_file: fauds_26d_using-deductions-and-settlement.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauds/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: DNS-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: DNS-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: DNS-ODS
+  name: Overview of Deductions and Settlement
+  chapter: 1
+  page: 1
+  processes:
+  - id: DNS-ODS-01
+    name: 'Channel Flows: Buy Side vs Sell Side'
+    page: 1
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "No L4 flow built: Buy-side and sell-side capability list. The procedures are in later sections and in the Customer Channel Management and Supplier Channel Management guides. Confirm at review."
+    steps:
+      - {id: S01, name: Identify the channel flow type, type: startEvent, lane: SYS_CRM, page: 1, next: [S02]}
+      - {id: S02, name: "Which flow to configure?", type: exclusiveGateway, lane: SYS_CRM, page: 1, next: [{to: S03, label: Sell Side}, {to: S04, label: Buy Side}]}
+      - {id: S03, name: Configure Sell Side features, type: userTask, lane: SYS_CRM, page: 1, notes: "Includes Deductions and Settlement (also via Order Management), Rebates to channel customers, Royalty payments, annual co-op/volume rebates, promotion rebates, tiered volume programs, and lump sum payments.", next: [E01]}
+      - {id: S04, name: Configure Buy Side features, type: userTask, lane: SYS_CRM, page: 1, notes: "Includes Rebates from suppliers, Annual rebates, Ship and debit rebates, and direct collaboration with suppliers via Supplier Channel Management (accessible from Procurement or Order Management).", next: [E02]}
+      - {id: E01, name: Sell side flow ready, type: endEvent, lane: SYS_CRM, page: 1}
+      - {id: E02, name: Buy side flow ready, type: endEvent, lane: SYS_CRM, page: 1}
+  - id: DNS-ODS-02
+    name: Deductions and Settlement
+    page: 2
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Short-pay flow from How Deductions and Settlement Works. Settlement methods and the Receivables and Payables matrix are reference tables in the same section, modeled on the claim processes that follow."
+    steps:
+      - {id: S01, name: Customer short pays, type: startEvent, lane: CUSTOMER, page: 3, next: [S02]}
+      - {id: S02, name: "Receive the short pay, including from the Receivables lockbox", type: userTask, lane: AR_SPEC, page: 3, next: [S03]}
+      - {id: S03, name: Create a claim from Receivables for the short-pay difference on the receipt, type: userTask, lane: AR_SPEC, page: 3, next: [S04]}
+      - {id: S04, name: Assign ownership of the claim, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 3, next: [S05]}
+      - {id: S05, name: Research and resolve the deduction, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 3, next: [S06]}
+      - {id: S06, name: Settle the claim, type: serviceTask, lane: SYS_CRM, page: 3, app_service: Settle Customer Claims, next: [E01]}
+      - {id: E01, name: Claim settled, type: endEvent, lane: SYS_CRM, page: 4}
+  - id: DNS-ODS-03
+    name: Customer Programs
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "How Customer Programs Work, pages 16-17. Program-feature comparison tables earlier in the section are not steps. Accrual creation is Create Accruals for Channel Batch, Create Accruals for Annual Volume Programs, or Create Accruals for Co-op Programs."
+    steps:
+      - {id: S01, name: Customer program required, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 16, next: [S02]}
+      - {id: S02, name: Create program types for the channel business processes, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 16, next: [S03]}
+      - {id: S03, name: Negotiate and activate the program, type: userTask, lane: CHANNEL_SALES_MGR, page: 16, next: [S04]}
+      - {id: S04, name: "Customer purchases, and the order is fulfilled and invoiced", type: userTask, lane: CUSTOMER, page: 17, next: [S05]}
+      - {id: S05, name: Import sales by CSV or run Load Transactions for invoiced sales orders, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 17, next: [S06]}
+      - {id: S06, name: Create accruals for the eligible program, type: serviceTask, lane: SYS_CRM, page: 17, app_service: Create Accruals for Channel Batch, next: [S07]}
+      - {id: S07, name: "Manual accrual adjustment needed?", type: exclusiveGateway, lane: CHANNEL_OPS_ADMIN, page: 17, next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Create, update, or delete a manual accrual adjustment", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 17, next: [S09]}
+      - {id: S09, name: Track earned accruals in the customer and program checkbooks, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 17, next: [S10]}
+      - {id: S10, name: Post earned accruals to the general ledger, type: userTask, lane: GL_MGR, page: 18, next: [S11]}
+      - {id: S11, name: Investigate the claim and settle it as promotional against available accruals, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 17, next: [S12]}
+      - {id: S12, name: Relieve the associated accruals in the general ledger, type: serviceTask, lane: SYS_GL, page: 17, app_service: Channel accrual relief, next: [E01]}
+      - {id: E01, name: Program claim settled and accruals relieved, type: endEvent, lane: SYS_GL, page: 17}
+  - id: DNS-ODS-04
+    name: Indirect Sales
+    page: 25
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "How Special Price Agreement Works, pages 26-27. Request types Bid Request, Blanket Request, and Meet Competitor Price are setup choices named earlier in the section, not a separate click path."
+    steps:
+      - {id: S01, name: Special price agreement required, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 26, next: [S02]}
+      - {id: S02, name: Create program types for the channel business processes, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 26, next: [S03]}
+      - {id: S03, name: Define the special price agreement program, type: userTask, lane: CHANNEL_MGR, page: 26, next: [S04]}
+      - {id: S04, name: Request a special price, type: userTask, lane: DISTRIBUTOR, page: 27, next: [S05]}
+      - {id: S05, name: Activate the special price agreement program, type: userTask, lane: CHANNEL_APPROVER, page: 27, next: [S06]}
+      - {id: S06, name: Share sales data with the manufacturer, type: userTask, lane: DISTRIBUTOR, page: 27, next: [S07]}
+      - {id: S07, name: Import the sales CSV, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 27, notes: "Load Indirect Sales Data Via CSV triggers Process Indirect Sales Data, which creates the channel batch and accruals.", next: [S08]}
+      - {id: S08, name: Post earned accruals to the general ledger, type: userTask, lane: GL_MGR, page: 27, next: [S09]}
+      - {id: S09, name: Review the special price claim and settle it against accruals, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 27, next: [S10]}
+      - {id: S10, name: Relieve the associated accruals in the general ledger, type: serviceTask, lane: SYS_GL, page: 27, app_service: Channel accrual relief, next: [E01]}
+      - {id: E01, name: Special price claim settled, type: endEvent, lane: SYS_GL, page: 27}
+  - id: DNS-ODS-05
+    name: Sign in to Channel Revenue Management
+    page: 27
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Sign-in details come from the administrator. Redwood supplier-channel navigation applies only when ORA_CJM_SUPPLIER_CHANNEL_REDWOOD_ENABLED is set."
+    steps:
+      - {id: S01, name: Channel Revenue Management access required, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 27, next: [S02]}
+      - {id: S02, name: Get the URL and a user account from the administrator, type: manualTask, lane: CHANNEL_OPS_ADMIN, page: 27, next: [S03]}
+      - {id: S03, name: Sign in and open the navigator, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 28, next: [S04]}
+      - {id: S04, name: "Which work area?", type: exclusiveGateway, lane: CHANNEL_OPS_ADMIN, page: 28, next: [{to: E01, label: Deductions and Settlement}, {to: E02, label: Customer Channel Management}, {to: E03, label: Supplier Channel Management}, {to: S05, label: Supplier Portal}]}
+      - {id: S05, name: Supplier contact gets the Supplier Portal URL and account, type: manualTask, lane: SUPPLIER, page: 28, next: [S06]}
+      - {id: S06, name: "Open Supplier Portal, Tasks, Channel Programs, Manage Supplier Programs", type: userTask, lane: SUPPLIER, page: 28, next: [E04]}
+      - {id: E01, name: Deductions and Settlement open, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 28}
+      - {id: E02, name: Customer Channel Management open, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 28}
+      - {id: E03, name: Supplier Channel Management open, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 28}
+      - {id: E04, name: Supplier programs open, type: endEvent, lane: SUPPLIER, page: 28}
+  - id: DNS-ODS-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: DNS-CCR
+  name: Create Claims in Receivables
+  chapter: 2
+  page: 29
+  processes:
+  - id: DNS-CCR-01
+    name: Create Claim Investigations
+    page: 29
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Non-invoice deductions and overpayments. A negative claim amount is a deduction and a positive amount is an overpayment. Cancel only from Receivables by unapplying the claim investigation or reversing the receipt, and not after approval pending, settlement pending, netting in progress, or settled."
+    steps:
+      - {id: S01, name: Short pay or overpay is not tied to one invoice, type: startEvent, lane: AR_SPEC, page: 29, next: [S02]}
+      - {id: S02, name: "On Edit Receipt, Receipt Details, click Actions, More, Create Claim Investigation", type: userTask, lane: AR_SPEC, page: 29, next: [S03]}
+      - {id: S03, name: "Enter receivables activity, claim amount, application reference reason, customer reason, and customer reference", type: userTask, lane: AR_SPEC, page: 29, next: [S04]}
+      - {id: S04, name: Save the receipt, type: userTask, lane: AR_SPEC, page: 29, next: [S05]}
+      - {id: S05, name: Channel Revenue Management creates the claim and stores the claim number on the receipt, type: serviceTask, lane: SYS_CRM, page: 29, app_service: Create Claim Investigation, next: [E01]}
+      - {id: E01, name: Claim investigation created, type: endEvent, lane: SYS_CRM, page: 29}
+  - id: DNS-CCR-02
+    name: Create Channel Revenue Claims
+    page: 30
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Invoice-related claims. Claim amount defaults to the invoice outstanding amount and cannot be edited. Currency and business unit come from the invoice."
+    steps:
+      - {id: S01, name: Short pay or overpay is specific to an invoice, type: startEvent, lane: AR_SPEC, page: 30, next: [S02]}
+      - {id: S02, name: "On the Applications tab, select Create Channel Revenue Claim", type: userTask, lane: AR_SPEC, page: 30, next: [S03]}
+      - {id: S03, name: "Enter application reference reason, customer reason, and customer reference", type: userTask, lane: AR_SPEC, page: 30, next: [S04]}
+      - {id: S04, name: Save the receipt, type: userTask, lane: AR_SPEC, page: 30, next: [S05]}
+      - {id: S05, name: Application Reference Number is populated with the claim number, type: serviceTask, lane: SYS_CRM, page: 30, app_service: Create Channel Revenue Claim, next: [E01]}
+      - {id: E01, name: Invoice-related claim shown on the receipt application line, type: endEvent, lane: AR_SPEC, page: 30}
+  - id: DNS-CCR-03
+    name: Create Claims from Lockbox
+    page: 30
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Requires the Create claims checkbox on the lockbox. Pages 32-33 of this slice have no further procedure."
+    steps:
+      - {id: S01, name: Lockbox receipt includes a deduction or overpayment, type: startEvent, lane: SYS_AR, page: 30, next: [S02]}
+      - {id: S02, name: Process Receipts Through Lockbox, type: serviceTask, lane: SYS_AR, page: 30, app_service: Process Receipts Through Lockbox, next: [S03]}
+      - {id: S03, name: "What remains unmatched?", type: exclusiveGateway, lane: SYS_AR, page: 31, next: [{to: S04, label: Invoice short pay or overpay}, {to: S05, label: Unapplied receipt amount}]}
+      - {id: S04, name: Create an invoice-related claim for the invoice outstanding balance, type: serviceTask, lane: SYS_CRM, page: 31, app_service: Lockbox invoice claim, next: [E01]}
+      - {id: S05, name: Create a non-invoice claim for the remaining unapplied amount, type: serviceTask, lane: SYS_CRM, page: 31, app_service: Lockbox non-invoice claim, next: [E01]}
+      - {id: E01, name: Lockbox claim created, type: endEvent, lane: SYS_CRM, page: 31}
+- id: DNS-MCC
+  name: Manage Customer Claims
+  chapter: 3
+  page: 33
+  processes:
+  - id: DNS-MCC-01
+    name: Search Customer Claims
+    page: 33
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Keyword search covers claim number, currency, owner, account, bill-to customer, customer reference, invoice, and receipt. Smart filters are listed on pages 33-34 and are not separate steps."
+    steps:
+      - {id: S01, name: Claim search required, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 33, next: [S02]}
+      - {id: S02, name: Open the Claims page, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 33, next: [S03]}
+      - {id: S03, name: Search by keyword or smart filter, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 33, next: [S04]}
+      - {id: S04, name: Drill into a claim or resolve several claims, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 33, next: [E01]}
+      - {id: E01, name: Claims located, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 33}
+  - id: DNS-MCC-02
+    name: Create Manual Claims
+    page: 34
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Manual claims are not based on a Receivables short pay. A claim number is generated on save if Source Claim Number is left blank. Manual claims can be canceled."
+    steps:
+      - {id: S01, name: Manual claim required, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 34, next: [S02]}
+      - {id: S02, name: "From the navigator, open Deductions and Settlement or Customer Channel Management", type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 34, next: [S03]}
+      - {id: S03, name: "On the Claims page, click Create", type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 34, next: [S04]}
+      - {id: S04, name: "Enter business unit, amount, customer reason, claim type, claim reason, and bill-to and ship-to", type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 34, next: [S05]}
+      - {id: S05, name: Click Create, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 34, next: [E01]}
+      - {id: E01, name: Manual claim created, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 34}
+  - id: DNS-MCC-03
+    name: Manage Special Pricing Claims
+    page: 35
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Field dictionaries on the General, Settlement, Notes and Attachments, and Confirmation tabs are not steps."
+    steps:
+      - {id: S01, name: Special pricing claim to review, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 35, next: [S02]}
+      - {id: S02, name: Search special pricing claims by keyword or smart filter, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 35, next: [S03]}
+      - {id: S03, name: Review the General tab, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 35, next: [S04]}
+      - {id: S04, name: Review the Settlement tab, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 35, next: [S05]}
+      - {id: S05, name: Add notes or attachments if more information is needed, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 35, next: [S06]}
+      - {id: S06, name: Review the Confirmation tab, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 35, next: [E01]}
+      - {id: E01, name: Special pricing claim reviewed, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 35}
+  - id: DNS-MCC-04
+    name: Key Features
+    page: 36
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "No L4 flow built: Claim status descriptions and field lists for pages 36-43. No procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 36, next: [S02]}
+      - {id: S02, name: "Which tab to configure?", type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 36, next: [{to: S03, label: General}, {to: S04, label: Settlement}, {to: S05, label: Splits}, {to: S06, label: Confirmation}]}
+      - {id: S03, name: Configure General fields, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 36, notes: "Includes Status, Business Unit, Claim Source, Owner, Claim Number (auto-generated if blank), Date, Age in Days, Claim Amount, Parent Claim, Contact, Salesperson, Broker, Source Claim System/Number, Bill to, Ship to, Reference, and Additional Information.", next: [E01]}
+      - {id: S04, name: Configure Settlement fields, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 36, notes: "Includes Select a type (Promotional/Nonpromotional), Claim Type, Claim Reason, Comments for Approvers, and Settlement Method options: Credit Memo - On Account (with sub-fields like Bill To, Account, Site, etc.), Check (Payables only), and Payables Default Payment (Payables only).", next: [E01]}
+      - {id: S05, name: Configure Splits fields, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 41, notes: "Includes Remaining Amount, Split Total (must be <= parent amount), Copy attachment from source claim, Split Claim button, Delete split action, and fields for the new split: Claim Number (auto-generated), Claim Type, Claim Reason, Amount, Reference, and Automatic split indicator.", next: [E01]}
+      - {id: S06, name: Configure Confirmation fields, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 42, notes: "Includes Settlement Method name, Open Transaction Number (netting only), Original Amount, Type of instrument created in Receivables, and the Payables-specific fields: Settlement Method, Type, Number, Date, Instrument Amount, Instrument Payee, Instrument Status, Payment Type, Payment Number, Payment Date, and Payment Amount.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 42}
+  - id: DNS-MCC-05
+    name: Split Claims
+    page: 43
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "The guide describes the split rules and a worked example. It does not name a Split button. Splits are allowed only in Open status, for manual claims, deductions, and overpayments, up to 100 children. Unassigned balance stays on the parent. Child fund balances cannot be changed after the split."
+    steps:
+      - {id: S01, name: Open claim needs to be split, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 43, next: [S02]}
+      - {id: S02, name: "Claim status is Open?", type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 43, next: [{to: S03, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S03, name: Split the claim into child claims and assign amounts and reasons, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 43, next: [S04]}
+      - {id: S04, name: "Entire amount assigned to the children?", type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 43, next: [{to: E01, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S05, name: Leave the unassigned balance on the parent claim, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 43, next: [E01]}
+      - {id: E01, name: Parent and child claims are separate for research, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 44}
+      - {id: E02, name: Split not allowed, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 43}
+  - id: DNS-MCC-06
+    name: Resolve Nonpromotional Claims
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Each settlement method has its own field list on pages 46-52. This flow records the choice and the save. Open transactions must be the same business unit and currency as the claim. A remainder below the write-off threshold can be written off. A remainder above it is split to a child claim."
+    steps:
+      - {id: S01, name: Open nonpromotional claim to resolve, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 46, next: [S02]}
+      - {id: S02, name: Open Deductions and Settlement or Customer Channel Management and select the claim, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 46, next: [S03]}
+      - {id: S03, name: Settlement method, type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 46, next: [{to: S04, label: Credit Memo - On Account}, {to: S05, label: Open Credit Memo}, {to: S06, label: Open Overpayment}, {to: S07, label: Credit Memo - On Invoice}, {to: S08, label: Invoice}, {to: S09, label: Open Deduction}, {to: S10, label: Check}, {to: S11, label: Payables Default Payment}, {to: S12, label: Custom Settlement Method}]}
+      - {id: S04, name: "Enter the credit memo details and amount, then click Save", type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 46, next: [E01]}
+      - {id: S05, name: Apply an open credit memo and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 47, next: [E01]}
+      - {id: S06, name: Apply an open overpayment and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 47, next: [E01]}
+      - {id: S07, name: Enter the on-invoice credit memo and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 48, next: [E01]}
+      - {id: S08, name: Enter the invoice raised against the overpayment and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 49, next: [E01]}
+      - {id: S09, name: Apply an open deduction and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 50, next: [E01]}
+      - {id: S10, name: Enter the check supplier and site and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 51, next: [E01]}
+      - {id: S11, name: Enter the Payables default payment supplier and site and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 52, next: [E01]}
+      - {id: S12, name: Enter the custom settlement details and click Save, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 51, next: [E01]}
+      - {id: E01, name: Nonpromotional resolution saved, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 52}
+  - id: DNS-MCC-07
+    name: Resolve Promotional Claims
+    page: 52
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Promotional settlement associates program accruals. Pay over earnings is promotional only and is limited to Credit Memo on Account, Check, and Payables Default Payment. Threshold types are Amount, Percentage, and Unconditional."
+    steps:
+      - {id: S01, name: Claim identified as promotional, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 52, next: [S02]}
+      - {id: S02, name: "On the Settlement tab, select Promotional", type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 52, next: [S03]}
+      - {id: S03, name: "Which accrual view?", type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 52, next: [{to: S04, label: Program}, {to: S05, label: Invoice and Item}]}
+      - {id: S04, name: Enter Amount to Associate on the program, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 53, next: [S06]}
+      - {id: S05, name: "Filter by program, invoice, or item, then enter Amount to Associate", type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 52, next: [S06]}
+      - {id: S06, name: Promotional settlement method, type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 53, next: [{to: S07, label: Credit Memo - On Account}, {to: S08, label: Check}, {to: S09, label: Payables Default Payment}]}
+      - {id: S07, name: Save the credit memo on account settlement, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 53, next: [E01]}
+      - {id: S08, name: Save the check settlement, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 54, next: [E01]}
+      - {id: S09, name: Save the Payables default payment settlement, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 54, next: [E01]}
+      - {id: E01, name: Promotional resolution saved, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 54}
+  - id: DNS-MCC-08
+    name: Pay Related and Unrelated Customers
+    page: 55
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Related customers come from bill-to relationships in Receivables. Pay Unrelated Customer is available on manual claims only, not on deduction claims."
+    steps:
+      - {id: S01, name: Credit memo on account payee is not the claim customer, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 55, next: [S02]}
+      - {id: S02, name: "Which payee?", type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 55, next: [{to: S03, label: Related customer}, {to: S04, label: Unrelated customer}]}
+      - {id: S03, name: Select a related bill-to account, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 55, next: [S05]}
+      - {id: S04, name: "On a manual claim, turn on Pay Unrelated Customer and select a bill-to", type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 55, next: [S05]}
+      - {id: S05, name: Save the credit memo bill-to, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 55, next: [E01]}
+      - {id: E01, name: Payee saved on the credit memo, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 55}
+  - id: DNS-MCC-09
+    name: Approve Claims
+    page: 55
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Privilege-based approval applies only when Approve Customer Claims with BPM Workflow is not opted in. Claims cannot be deleted. A manual claim can be canceled from the Claim page."
+    steps:
+      - {id: S01, name: Claim analyzed and ready for a decision, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 56, next: [S02]}
+      - {id: S02, name: "Analyst can approve?", type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 56, next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: Analyst action, type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 56, next: [{to: E01, label: Submit}, {to: E02, label: Return to Open}]}
+      - {id: S04, name: Submit the claim, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 56, next: [S05]}
+      - {id: S05, name: Claim is Approval Pending, type: userTask, lane: CLAIM_APPROVER, page: 56, next: [S06]}
+      - {id: S06, name: Approver action, type: exclusiveGateway, lane: CLAIM_APPROVER, page: 56, next: [{to: E01, label: Approve}, {to: E03, label: Reject}]}
+      - {id: E01, name: Claim is Settlement Pending, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 56}
+      - {id: E02, name: Rejected claim returned to Open, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 56}
+      - {id: E03, name: Claim is Approval Rejected, type: endEvent, lane: CLAIM_APPROVER, page: 56}
+  - id: DNS-MCC-10
+    name: Approve Customer Claims Using BPM Workflow
+    page: 56
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Used when Approve Customer Claims with BPM Workflow is opted in. The action list on page 57 also includes Create Subtask, Escalate, Skip Current Assignment, Suspend, Resume, Withdraw, and Save. Those are optional notification actions, not required to finish the approval."
+    steps:
+      - {id: S01, name: Claim submitted for BPM approval, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 56, next: [S02]}
+      - {id: S02, name: Route the claim with BPM approval rules, type: serviceTask, lane: SYS_BPM, page: 56, app_service: Approve Customer Claims with BPM Workflow, next: [S03]}
+      - {id: S03, name: Claim is Approval Pending and the approver is notified, type: userTask, lane: CLAIM_APPROVER, page: 57, next: [S04]}
+      - {id: S04, name: Approver action, type: exclusiveGateway, lane: CLAIM_APPROVER, page: 57, next: [{to: E01, label: Approve}, {to: E02, label: Reject}, {to: E03, label: Request Information}, {to: S05, label: Reassign}]}
+      - {id: S05, name: Reassign the task, type: userTask, lane: CLAIM_APPROVER, page: 57, next: [S03]}
+      - {id: E01, name: Claim approved, type: endEvent, lane: CLAIM_APPROVER, page: 57}
+      - {id: E02, name: Claim rejected, type: endEvent, lane: CLAIM_APPROVER, page: 57}
+      - {id: E03, name: More information requested, type: endEvent, lane: CLAIM_APPROVER, page: 57}
+  - id: DNS-MCC-11
+    name: Settle Customer Claims
+    page: 58
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Settlement pending claims are settled by the Settle Customer Claims process. A failed Receivables or Payables settlement reopens the claim. Diagnose failures from that process log. The same page also describes netting, which is DNS-MCC-12."
+    steps:
+      - {id: S01, name: Claim is Settlement Pending, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 58, next: [S02]}
+      - {id: S02, name: Run Settle Customer Claims, type: serviceTask, lane: SYS_CRM, page: 58, app_service: Settle Customer Claims, next: [S03]}
+      - {id: S03, name: Settlement result, type: exclusiveGateway, lane: SYS_CRM, page: 58, next: [{to: E01, label: Credit memo or payment issued}, {to: E02, label: Receivables or Payables failed}]}
+      - {id: E01, name: Claim is Settled, type: endEvent, lane: SYS_CRM, page: 58}
+      - {id: E02, name: Claim reopened, type: endEvent, lane: SYS_CRM, page: 58}
+  - id: DNS-MCC-12
+    name: How Netting Works
+    page: 58
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Netting applies only to nonpromotional claims. A netting-in-progress claim is read-only except user status and claim owner."
+    steps:
+      - {id: S01, name: Nonpromotional claim selected for netting, type: startEvent, lane: CHANNEL_CLAIM_ANALYST, page: 58, next: [S02]}
+      - {id: S02, name: "Which document is being settled?", type: exclusiveGateway, lane: CHANNEL_CLAIM_ANALYST, page: 58, next: [{to: S03, label: Deduction with an overpayment}, {to: S04, label: Overpayment with deductions}]}
+      - {id: S03, name: Move the overpayment to Netting In Progress and default its method to Open Deduction, type: serviceTask, lane: SYS_CRM, page: 58, app_service: Claim netting, next: [E01]}
+      - {id: S04, name: Move the deductions to Netting In Progress and default their method to Open Overpayment, type: serviceTask, lane: SYS_CRM, page: 58, app_service: Claim netting, next: [E01]}
+      - {id: E01, name: Selected documents held for netting, type: endEvent, lane: SYS_CRM, page: 58}
+- id: DNS-MCT
+  name: Manage Customer Trade Profiles
+  chapter: 4
+  page: 59
+  processes:
+  - id: DNS-MCT-01
+    name: Profile Levels
+    page: 59
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "No L4 flow built: Precedence list for trade-profile levels (bill-to site, account, customer, business unit). The create procedure is DNS-MCT-02. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Profile Levels", type: startEvent, lane: SYS_CRM, page: 59, next: [S01]}
+      - {id: S01, name: "Which level to configure?", type: exclusiveGateway, lane: SYS_CRM, page: 59, next: [{to: S02, label: Bill-to site}, {to: S03, label: Account}, {to: S04, label: Customer}, {to: S05, label: Business unit}]}
+      - {id: S02, name: Set profile at Bill-to site level, type: userTask, lane: SYS_CRM, page: 59, notes: "Highest precedence; overrides all lower levels.", next: [E01]}
+      - {id: S03, name: Set profile at Account level, type: userTask, lane: SYS_CRM, page: 59, notes: "Overrides Customer and Business unit; also used for pay over earnings.", next: [E01]}
+      - {id: S04, name: Set profile at Customer level, type: userTask, lane: SYS_CRM, page: 59, notes: "Overrides Business unit; pay over earnings can also be set here.", next: [E01]}
+      - {id: S05, name: Set profile at Business unit level, type: userTask, lane: SYS_CRM, page: 59, notes: "Lowest precedence; configured via Functional Setup Manager in Manage Channel Settings.", next: [E01]}
+      - {id: E01, name: Profile level set, type: endEvent, lane: SYS_CRM, page: 59}
+  - id: DNS-MCT-02
+    name: Create Customer Trade Profiles
+    page: 59
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "Optional setup. Pay over earnings values are Null, Allow, and Disallow. Threshold types are Amount, Percentage, and Unconditional. Special price batch processing is Immediate Claim or Review and Claim. Profiles can be disabled after save and cannot be deleted. Mapping is available only for customer and account level profiles."
+    steps:
+      - {id: S01, name: Customer trade profile required, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 59, next: [S02]}
+      - {id: S02, name: "Open Deductions and Settlement or Customer Channel Management, then Administration, Manage Customer Trade Profiles", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 59, next: [S03]}
+      - {id: S03, name: Select the business unit and click Add, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 59, next: [S04]}
+      - {id: S04, name: "Select the customer and the account, site, and address if required", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 59, next: [S05]}
+      - {id: S05, name: Select the default supplier and site for Check or Payables for Payment Default, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 59, next: [S06]}
+      - {id: S06, name: "Enable the profile and set the claim owner, write-off threshold, and pay-over values", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 60, next: [S07]}
+      - {id: S07, name: Automatic payment settlement method, type: exclusiveGateway, lane: CHANNEL_OPS_ADMIN, page: 61, next: [{to: S08, label: Check}, {to: S08, label: Credit Memo - On Account}, {to: S08, label: Payables Default Payment}]}
+      - {id: S08, name: Click Save, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 61, next: [S09]}
+      - {id: S09, name: "Profile is at customer or account level?", type: exclusiveGateway, lane: CHANNEL_OPS_ADMIN, page: 61, next: [{to: S10, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S10, name: "Open Mapping, add the customer reason, and select the claim reason", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 61, next: [S11]}
+      - {id: S11, name: Save the mapping, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 61, next: [E01]}
+      - {id: E01, name: Trade profile saved, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 61}
+  - id: DNS-MCT-03
+    name: Standardize Customer Claim Reasons
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.
+    notes: "No L4 flow built: Explains how customer-reason mapping is applied for the Receipt UI, Lockbox, and manual claims. The mapping entry steps are in DNS-MCT-02. Confirm at review."
+    steps:
+      - {id: S01, name: Start standardizing customer claim reasons, type: startEvent, lane: CHANNEL_MGR, page: 61, next: [S02]}
+      - {id: S02, name: Configure Special Price Batch Processing Mode, type: exclusiveGateway, lane: CHANNEL_MGR, page: 61, next: [{to: S03, label: Immediate Claim}, {to: S04, label: Review and Claim}]}
+      - {id: S03, name: Set mode to Immediate Claim, type: userTask, lane: CHANNEL_MGR, page: 61, notes: Claims are created automatically for valid lines., next: [S05]}
+      - {id: S04, name: Set mode to Review and Claim, type: userTask, lane: CHANNEL_MGR, page: 61, notes: Claims are created manually after reviewing the batch., next: [S05]}
+      - {id: S05, name: Configure Distributor Contact for Batch field, type: userTask, lane: CHANNEL_MGR, page: 61, next: [S06]}
+      - {id: S06, name: Configure Special Price Agreement Batch Export Report field, type: userTask, lane: CHANNEL_MGR, page: 61, next: [S07]}
+      - {id: S07, name: Select a Settlement Method in the Automatic Payment section, type: userTask, lane: CHANNEL_MGR, page: 61, notes: "Options: Check, Credit Memo - On Account, or Payables Default Payment.", next: [S08]}
+      - {id: S08, name: Save the profile, type: userTask, lane: CHANNEL_MGR, page: 61, next: [S09]}
+      - {id: S09, name: Create a mapping between claim reasons and customer reason codes, type: userTask, lane: CHANNEL_MGR, page: 61, notes: "The Mapping icon becomes active after saving. On the Mapping page: enter the customer's reason name or code in Customer Reason; add a description if required; select the internal claim reason from the Claim Reason list.", next: [E01]}
+      - {id: E01, name: Customer claim reasons standardized, type: endEvent, lane: CHANNEL_MGR, page: 63}
+- id: DNS-MDS
+  name: Manage Deductions and Settlement Operations
+  chapter: 5
+  page: 63
+  processes:
+  - id: DNS-MDS-01
+    name: Overview of Deductions and Settlement Scheduled Processes
+    page: 63
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Customer deductions and settlement against trade promotions are commercial channel features. Client use is unconfirmed.

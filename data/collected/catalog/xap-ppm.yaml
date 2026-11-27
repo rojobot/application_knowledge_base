@@ -1,0 +1,227 @@
+# Process catalog -- cross-application flows, projects from Oracle to the portfolio tool (PPM) and Azure DevOps (XAP-PPM).
+# Sample use from the owner, 2026-11-08 (docs/superpowers/specs/2026-11-08-projects-ppm-design.md): a project is created in
+# Oracle Project Management and published to PPM, where its business process scope is kept as the Hub's frozen catalog IDs;
+# the scope is published to Azure DevOps as work items. "PPM" stands in for the portfolio tool until one is chosen.
+# Integration rule (app_connections.yaml): a connection with Oracle at one end uses Oracle Integration Cloud (OIC); a
+# connection between PPM and Azure DevOps uses Azure Integration Services (AIS). Integration steps use the SYS_IT lane, as in
+# XAP-SVC, and their ref (oic or ais) names the transport. Not a vendor guide: every step is a design proposal.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-PPM
+  name: Projects, portfolio scope and delivery
+  product: Cross-application (Oracle Fusion Cloud Project Management, PPM (portfolio tool, not chosen) and Azure DevOps)
+  title: Projects from Oracle to the portfolio tool, with their business process scope delivered in Azure DevOps
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/superpowers/specs/2026-11-08-projects-ppm-design.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/superpowers/specs/2026-11-08-projects-ppm-design.md
+  version_note: >-
+    Sample use, 2026-11-08. The portfolio tool is not chosen, so it is called PPM. The Oracle to PPM field mapping is a
+    sample, to confirm with Oracle Project Management fields once a product is chosen. Sample projects are fictional and
+    never change in_scope. Unreviewed.
+
+refs:
+  spec:
+    title: "Projects: PPM scope as a viewer filter, with sample Oracle, PPM and Azure DevOps flows (design spec)"
+    release: not-applicable
+    url: docs/superpowers/specs/2026-11-08-projects-ppm-design.md
+  oracle_ppm:
+    title: "Oracle Fusion Cloud Project Management: projects, tasks, progress and closing (documented capability)"
+    release: unrecorded
+    url: https://docs.oracle.com/en/cloud/saas/project-management/index.html
+  ppm:
+    title: "PPM (portfolio tool, not chosen): portfolio entries, scope baselines, status roll-up (generic capability)"
+    release: not-applicable
+    url: docs/superpowers/specs/2026-11-08-projects-ppm-design.md
+  hub_cmdb:
+    title: "Hub catalog as CMDB content: frozen CI IDs MOD:, PRC: and STP: (ITIL-18)"
+    release: not-applicable
+    url: docs/ITIL_Decisions.md
+  itsm_chg:
+    title: "ITSM-SVM-CHG-01 Record and assess a change (catalog ITSM-SVM)"
+    release: not-applicable
+    url: data/collected/catalog/itsm-svm.yaml
+  oic:
+    title: "Oracle Integration Cloud: integrations and adapters (documented capability)"
+    release: unrecorded
+    url: https://docs.oracle.com/en/cloud/paas/application-integration/index.html
+  ais:
+    title: "Azure Integration Services: Logic Apps and API Management (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
+  ado_boards:
+    title: "Azure Boards: work items, Epics and User stories (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/devops/boards/
+  ado_areas:
+    title: "Azure DevOps: define area paths for a project (documented capability)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/devops/organizations/settings/set-area-paths
+
+areas:
+- id: XAP-PPM-PRJ
+  name: Project set-up
+  chapter: 1
+  processes:
+  - id: XAP-PPM-PRJ-01
+    name: "Create the project in Oracle and publish it to PPM"
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: review
+    relevance_note: "Sample use (owner, 2026-11-08). Design only; the portfolio tool is not chosen."
+    status: l4-draft
+    notes: >-
+      The project manager creates the project in Oracle Project Management. OIC publishes the project ID, name, type,
+      dates and organization to PPM, which creates the portfolio entry; the PPM ID is written back to the Oracle project.
+      The field mapping is a sample. Unreviewed.
+    steps:
+      - {id: S01, name: "A project is approved for set-up", type: startEvent, lane: PROJ_MANAGER, ref: spec, next: [S02]}
+      - {id: S02, name: "Create the project in Oracle Project Management", type: userTask, lane: PROJ_MANAGER, ref: oracle_ppm, next: [S03]}
+      - {id: S03, name: "Save the project with its number, name, type, dates and organization", type: serviceTask, lane: SYS_PROJ, ref: oracle_ppm, next: [S04]}
+      - {id: S04, name: "Publish the project ID, name, type, dates and organization to PPM", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end). The field mapping is a sample.", next: [S05]}
+      - {id: S05, name: "Create the portfolio entry for the project", type: serviceTask, lane: SYS_PPM, ref: ppm, next: [S06]}
+      - {id: S06, name: "Was the portfolio entry created?", type: exclusiveGateway, lane: SYS_PPM, ref: ppm, next: [{to: S08, label: "Yes"}, {to: S07, label: "No, rejected"}]}
+      - {id: S07, name: "Correct the rejected fields and publish again", type: userTask, lane: PMO_ANALYST, ref: ppm, next: [S04]}
+      - {id: S08, name: "Write the PPM ID back to the Oracle project", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end).", next: [E01]}
+      - {id: E01, name: "The Oracle project carries its PPM ID; scope can be set (XAP-PPM-SCP-01)", type: endEvent, lane: SYS_PROJ, ref: oracle_ppm}
+- id: XAP-PPM-SCP
+  name: Scope
+  chapter: 2
+  processes:
+  - id: XAP-PPM-SCP-01
+    name: "Maintain business process scope in PPM"
+    node_type: process
+    primary_role: PMO_ANALYST
+    relevance: review
+    relevance_note: "Sample use (owner, 2026-11-08). Design only; the portfolio tool is not chosen."
+    status: l4-draft
+    notes: >-
+      The PMO analyst picks modules, processes and steps from the Hub catalog by their frozen IDs (the CMDB export) and
+      marks exclusions; the process owner approves the scope baseline. A step exclusion leaves out that step only.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The project needs its business process scope", type: startEvent, lane: PMO_ANALYST, ref: spec, next: [S02]}
+      - {id: S02, name: "Pick the modules, processes and steps from the Hub catalog", type: userTask, lane: PMO_ANALYST, ref: hub_cmdb, notes: "Frozen IDs from the CMDB export: MOD:, PRC: and STP:.", next: [S03]}
+      - {id: S03, name: "Mark the exclusions: processes or single steps left out", type: userTask, lane: PMO_ANALYST, ref: hub_cmdb, next: [S04]}
+      - {id: S04, name: "Save the scope as a draft baseline", type: serviceTask, lane: SYS_PPM, ref: ppm, next: [S05]}
+      - {id: S05, name: "Review the draft scope", type: userTask, lane: PROCESS_OWNER, ref: ppm, next: [S06]}
+      - {id: S06, name: "Does the process owner approve the scope?", type: exclusiveGateway, lane: PROCESS_OWNER, ref: ppm, next: [{to: S07, label: "Yes"}, {to: S03, label: "No, with changes"}]}
+      - {id: S07, name: "Lock the approved scope baseline", type: serviceTask, lane: SYS_PPM, ref: ppm, next: [E01]}
+      - {id: E01, name: "The scope baseline is approved and ready to publish (XAP-PPM-ADO-01)", type: endEvent, lane: SYS_PPM, ref: ppm}
+  - id: XAP-PPM-SCP-02
+    name: "Control a scope change"
+    node_type: process
+    primary_role: PMO_ANALYST
+    relevance: review
+    relevance_note: "Sample use (owner, 2026-11-08). Design only; the portfolio tool is not chosen."
+    status: l4-draft
+    notes: >-
+      A change to an approved scope baseline is raised as an ITSM Change (ITSM-SVM-CHG-01). Before the CAB, the change is
+      checked against open DevOps projects (XAP-PPM-ADO-03, step S08 added 2026-11-11). The CAB decision updates the
+      PPM baseline; a rejection leaves it unchanged. Unreviewed.
+    steps:
+      - {id: S01, name: "A change to the approved scope baseline is requested", type: startEvent, lane: PMO_ANALYST, ref: spec, next: [S02]}
+      - {id: S02, name: "Raise an ITSM Change for the scope change (ITSM-SVM-CHG-01)", type: userTask, lane: PMO_ANALYST, ref: itsm_chg, next: [S03]}
+      - {id: S03, name: "Record the change against the project and the affected CIs", type: serviceTask, lane: SYS_ITSM, ref: itsm_chg, next: [S08]}
+      - {id: S08, name: "Check the change against open DevOps projects (XAP-PPM-ADO-03)", type: serviceTask, lane: SYS_ADO, ref: ado_boards, notes: "Added 2026-11-11: the CAB sees any other open project working on the same business process.", next: [S04]}
+      - {id: S04, name: "Assess the change at the CAB", type: userTask, lane: CHANGE_MGR, ref: itsm_chg, next: [S05]}
+      - {id: S05, name: "Does the CAB approve the change?", type: exclusiveGateway, lane: CHANGE_MGR, ref: itsm_chg, next: [{to: S06, label: "Approved"}, {to: E02, label: "Rejected"}]}
+      - {id: S06, name: "Update the scope baseline in PPM from the approved change", type: serviceTask, lane: SYS_PPM, ref: ppm, next: [S07]}
+      - {id: S07, name: "Publish the changed scope to Azure DevOps (XAP-PPM-ADO-01)", type: serviceTask, lane: SYS_IT, ref: ais, notes: "Transport: AIS (PPM and Azure DevOps).", next: [E01]}
+      - {id: E01, name: "The baseline carries the approved change", type: endEvent, lane: SYS_PPM, ref: ppm}
+      - {id: E02, name: "The baseline is unchanged and the requester is told why", type: endEvent, lane: CHANGE_MGR, ref: itsm_chg}
+- id: XAP-PPM-ADO
+  name: Delivery in Azure DevOps
+  chapter: 3
+  processes:
+  - id: XAP-PPM-ADO-01
+    name: "Publish scope to Azure DevOps"
+    node_type: process
+    primary_role: DEVOPS_ENG
+    relevance: review
+    relevance_note: "Sample use (owner, 2026-11-08). Design only; the portfolio tool is not chosen."
+    status: l4-draft
+    notes: >-
+      AIS maps the scope to Azure DevOps: project to ADO project, module to area path, process to Epic, step to User
+      story. Each work item carries its CI ID (PRC: for an Epic, STP: for a User story). Excluded processes and steps get
+      no open work item. Unreviewed.
+    steps:
+      - {id: S01, name: "A scope baseline is approved or changed", type: startEvent, lane: SYS_PPM, ref: ppm, next: [S02]}
+      - {id: S02, name: "Read the scope baseline from PPM", type: serviceTask, lane: SYS_IT, ref: ais, notes: "Transport: AIS (PPM and Azure DevOps).", next: [S03]}
+      - {id: S03, name: "Map the scope: project to ADO project, module to area path, process to Epic, step to User story", type: serviceTask, lane: SYS_IT, ref: ais, notes: "Transport: AIS (PPM and Azure DevOps). Each work item carries its CI ID: PRC: on an Epic, STP: on a User story.", next: [S04]}
+      - {id: S04, name: "Does the ADO project exist?", type: exclusiveGateway, lane: SYS_ADO, ref: ado_boards, next: [{to: S06, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S05, name: "Create the ADO project and one area path per module", type: serviceTask, lane: SYS_ADO, ref: ado_areas, next: [S06]}
+      - {id: S06, name: "Create or update the Epics and User stories with their CI IDs", type: serviceTask, lane: SYS_ADO, ref: ado_boards, next: [S07]}
+      - {id: S07, name: "Close the work items of excluded processes and steps", type: serviceTask, lane: SYS_ADO, ref: ado_boards, next: [S08]}
+      - {id: S08, name: "Check the backlog against the scope baseline", type: userTask, lane: DEVOPS_ENG, ref: ado_boards, next: [E01]}
+      - {id: E01, name: "The Azure Boards backlog matches the PPM scope", type: endEvent, lane: SYS_ADO, ref: ado_boards}
+  - id: XAP-PPM-ADO-02
+    name: "Roll up delivery status"
+    node_type: process
+    primary_role: PMO_ANALYST
+    relevance: review
+    relevance_note: "Sample use (owner, 2026-11-08). Design only; the portfolio tool is not chosen."
+    status: l4-draft
+    notes: >-
+      Azure DevOps work item states roll up to PPM per process. PPM sends percent complete and milestone status to the
+      Oracle project through OIC. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled status run starts", type: startEvent, lane: SYS_PPM, ref: ppm, next: [S02]}
+      - {id: S02, name: "Read the work item states per Epic from Azure DevOps", type: serviceTask, lane: SYS_IT, ref: ais, notes: "Transport: AIS (PPM and Azure DevOps).", next: [S03]}
+      - {id: S03, name: "Roll the states up to percent complete per process and milestone", type: serviceTask, lane: SYS_PPM, ref: ppm, next: [S04]}
+      - {id: S04, name: "Is a milestone late?", type: exclusiveGateway, lane: SYS_PPM, ref: ppm, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Flag the late milestone to the project manager", type: userTask, lane: PMO_ANALYST, ref: ppm, next: [S06]}
+      - {id: S06, name: "Send percent complete and milestone status to the Oracle project", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end).", next: [S07]}
+      - {id: S07, name: "Record the progress on the Oracle project", type: serviceTask, lane: SYS_PROJ, ref: oracle_ppm, next: [E01]}
+      - {id: E01, name: "Oracle, PPM and Azure DevOps show the same progress", type: endEvent, lane: SYS_PROJ, ref: oracle_ppm}
+  - id: XAP-PPM-ADO-03
+    name: "Check a requested process change against open DevOps projects"
+    node_type: process
+    primary_role: DEVOPS_ENG
+    relevance: review
+    relevance_note: "Sample use (owner, 2026-11-11). Design only; the ticketing system and the portfolio tool are not chosen."
+    status: l4-draft
+    notes: >-
+      Before a requested business process change is assessed, Azure DevOps is searched for open work items that carry
+      the same process or step CI IDs (PRC:, STP:) in any other open ADO project, so two projects do not change the same
+      business process unknowingly. An open project is one not yet set read-only (XAP-PPM-CLS-01). Called from
+      XAP-PPM-SCP-02 S08. How the overlap is settled (merge, sequence or keep apart) is a sample. Unreviewed.
+    steps:
+      - {id: S01, name: "A business process change is requested", type: startEvent, lane: PMO_ANALYST, ref: itsm_chg, next: [S02]}
+      - {id: S02, name: "Read the process and step CI IDs the change affects", type: serviceTask, lane: SYS_ITSM, ref: itsm_chg, notes: "Frozen IDs from the Hub catalog: PRC: and STP:.", next: [S03]}
+      - {id: S03, name: "Find open Epics and User stories with those CI IDs in every open ADO project", type: serviceTask, lane: SYS_ADO, ref: ado_boards, notes: "Work items carry their CI ID (XAP-PPM-ADO-01). The requesting project is left out.", next: [S04]}
+      - {id: S04, name: "Is another open project working on the same business process?", type: exclusiveGateway, lane: SYS_ADO, ref: ado_boards, next: [{to: S05, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S05, name: "Review the overlapping work items against the requested change", type: userTask, lane: DEVOPS_ENG, ref: ado_boards, next: [S06]}
+      - {id: S06, name: "Agree with the project managers to merge, sequence or keep the changes apart", type: userTask, lane: PMO_ANALYST, ref: spec, notes: "The three outcomes are a sample.", next: [S07]}
+      - {id: S07, name: "Record the overlapping projects and the decision on the change", type: serviceTask, lane: SYS_ITSM, ref: itsm_chg, next: [E01]}
+      - {id: S08, name: "Record that no open project works on the same business process", type: serviceTask, lane: SYS_ITSM, ref: itsm_chg, next: [E01]}
+      - {id: E01, name: "The change goes to assessment with its overlap check recorded", type: endEvent, lane: SYS_ITSM, ref: itsm_chg}
+- id: XAP-PPM-CLS
+  name: Close
+  chapter: 4
+  processes:
+  - id: XAP-PPM-CLS-01
+    name: "Accept scope and close the project"
+    node_type: process
+    primary_role: PROCESS_OWNER
+    relevance: review
+    relevance_note: "Sample use (owner, 2026-11-08). Design only; the portfolio tool is not chosen."
+    status: l4-draft
+    notes: >-
+      The process owner accepts each in-scope process. While open work items remain the project stays open; when none
+      remain, PPM closes the project, Oracle closes it, and the ADO project is set read-only. Unreviewed.
+    steps:
+      - {id: S01, name: "The project's delivery is complete", type: startEvent, lane: PROJ_MANAGER, ref: spec, next: [S02]}
+      - {id: S02, name: "Accept each in-scope process", type: userTask, lane: PROCESS_OWNER, ref: ppm, next: [S03]}
+      - {id: S03, name: "Count the open work items in the ADO project", type: serviceTask, lane: SYS_IT, ref: ais, notes: "Transport: AIS (PPM and Azure DevOps).", next: [S04]}
+      - {id: S04, name: "Do open work items remain?", type: exclusiveGateway, lane: SYS_PPM, ref: ppm, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Resolve or move the open work items", type: userTask, lane: PROJ_MANAGER, ref: ado_boards, next: [S03]}
+      - {id: S06, name: "Close the project in PPM", type: serviceTask, lane: SYS_PPM, ref: ppm, next: [S07]}
+      - {id: S07, name: "Send the close to the Oracle project", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end).", next: [S08]}
+      - {id: S08, name: "Close the Oracle project", type: serviceTask, lane: SYS_PROJ, ref: oracle_ppm, next: [S09]}
+      - {id: S09, name: "Ask Azure DevOps to set the project read-only", type: serviceTask, lane: SYS_IT, ref: ais, notes: "Transport: AIS (PPM and Azure DevOps).", next: [S10]}
+      - {id: S10, name: "Set the ADO project read-only", type: serviceTask, lane: SYS_ADO, ref: ado_boards, next: [E01]}
+      - {id: E01, name: "The project is closed in PPM, Oracle and Azure DevOps", type: endEvent, lane: SYS_PPM, ref: ppm}

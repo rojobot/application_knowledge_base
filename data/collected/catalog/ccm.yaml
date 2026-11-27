@@ -1,0 +1,768 @@
+# Process catalog -- Customer Channel Management (CCM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: CCM
+  name: Customer Channel Management
+  product: Oracle Fusion Cloud SCM
+  title: Using Customer Channel Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faccm/using-customer-channel-management.pdf
+  source_part_no: G59745-01
+  source_file: faccm_26d_using-customer-channel-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faccm/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/ccm_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: CCM-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: CCM-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: CCM-OCC
+  name: Overview of Customer Channel Management
+  chapter: 1
+  page: 1
+  processes:
+  - id: CCM-OCC-01
+    name: 'Channel Flows: Buy Side vs Sell Side'
+    page: 1
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The section is a high-level overview of supported features rather than a procedural guide; therefore, it is modeled as a configuration flow where the administrator selects which channel type to configure."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SYS_CRM, page: 1, next: [S02]}
+      - {id: S02, name: "Which flow to configure?", type: exclusiveGateway, lane: SYS_CRM, page: 1, next: [{to: S03, label: Sell Side}, {to: S04, label: Buy Side}]}
+      - {id: S03, name: Configure Sell Side features, type: userTask, lane: SYS_CRM, page: 1, notes: "Includes Deductions and Settlement (also accessible via Order Management), Rebates to channel customers, Royalty payments, rebates for customer annual co-op programs, rebates for customer promotion programs, tiered rebates for annual volume/customer volume programs, and lump sum payments.", next: [E01]}
+      - {id: S04, name: Configure Buy Side features, type: userTask, lane: SYS_CRM, page: 1, notes: "Includes Rebates from suppliers, Annual rebates from suppliers, Ship and debit rebates from suppliers, and direct collaboration with suppliers to administer programs.", next: [E02]}
+      - {id: E01, name: Sell Side configured, type: endEvent, lane: SYS_CRM, page: 1}
+      - {id: E02, name: Buy Side configured, type: endEvent, lane: SYS_CRM, page: 1}
+  - id: CCM-OCC-02
+    name: Deductions and Settlement
+    page: 2
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process is modeled as a lifecycle: Creation, Resolution (with multiple paths), Submission (approval flow), and Settlement (automated batch). The 'Settle Customer Claims' scheduled process handles the final system-driven settlement steps."
+    steps:
+      - {id: S01, name: Identify claim source, type: startEvent, lane: AR_SPEC, page: 2, next: [S02]}
+      - {id: S02, name: Create claim based on source, type: exclusiveGateway, lane: AR_SPEC, page: 6, next: [{to: S03, label: "Investigation (Deduction/Overpayment)"}, {to: S04, label: Channel Revenue Claim}, {to: S05, label: Manual}]}
+      - {id: S03, name: Resolve via credit memo or open balance, type: userTask, lane: AR_SPEC, page: 9, notes: "For deductions: Credit Memo - On Account/Invoice, Open Credit Memos, or Overpayments. For overpayments: Create invoice or apply existing deductions.", next: [S06]}
+      - {id: S04, name: Resolve via credit memo on invoice, type: userTask, lane: AR_SPEC, page: 9, notes: Invoice Deduction or Invoice Overpayment claims are resolved with Credit Memo on Account or Credit Memo on Invoice., next: [S06]}
+      - {id: S05, name: Resolve manual claim, type: userTask, lane: AR_SPEC, page: 9, notes: "Methods: Credit Memo - On Account, Check, or Payables Default Payment.", next: [S06]}
+      - {id: S06, name: Submit for approval, type: userTask, lane: AR_SPEC, page: 9, next: [S07]}
+      - {id: S07, name: Review and approve claim, type: exclusiveGateway, lane: CHANNEL_APPROVER, page: 9, next: [{to: S12, label: Approved}, {to: S08, label: Rejected}]}
+      - {id: S08, name: Correct rejected claim, type: userTask, lane: AR_SPEC, page: 9, next: [S06]}
+      - {id: S12, name: Run Settle Customer Claims batch, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 9, notes: Scheduled by Channel Operations user to create settlement artifacts in Receivables., next: [S13]}
+      - {id: S13, name: Generate credit memos and invoices, type: serviceTask, lane: SYS_AR, page: 7, app_service: Settlement Artifact Creation, notes: "Creates credit memos (on account/invoice) or payables invoices; applies tax via Fusion Tax.", next: [S14]}
+      - {id: S14, name: Apply settlement to receipt, type: serviceTask, lane: SYS_AR, page: 7, app_service: Settlement Application, notes: "Reverses original investigation; applies open transactions or write-offs if below threshold.", next: [E01]}
+      - {id: E01, name: Claim settled in Receivables, type: endEvent, lane: SYS_AR, page: 7}
+  - id: CCM-OCC-03
+    name: Customer Programs
+    page: 10
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process is modeled as a single flow starting with program configuration (eligibility, batch selection) followed by manual adjustments where needed, then transitioning to the four-stage claim lifecycle (creation, resolution, submission, settlement). The system automatically settles approved claims via Settle Customer Claims."
+    steps:
+      - {id: S01, name: Start Customer Programs management, type: startEvent, lane: B2B_ADMIN, page: 10, next: [S02]}
+      - {id: S02, name: Choose a program type to configure, type: exclusiveGateway, lane: B2B_ADMIN, page: 11, next: [{to: S03, label: Annual Co-op}, {to: S04, label: Annual Volume}, {to: S05, label: Promotion}, {to: S06, label: Volume}, {to: S07, label: Lump Sum}]}
+      - {id: S03, name: Configure Annual Co-op Program, type: userTask, lane: B2B_ADMIN, page: 12, notes: "Eligibility for all customers; rebate per product rule; eligible sales from CSV or Load Transactions.", next: [S08]}
+      - {id: S04, name: Configure Annual Volume Program, type: userTask, lane: B2B_ADMIN, page: 13, notes: "Eligibility via dates; tiered rebate amounts per product rule; eligible sales from CSV or Load Transactions.", next: [S08]}
+      - {id: S05, name: Configure Promotion Program, type: userTask, lane: B2B_ADMIN, page: 14, notes: "Eligibility by customer/bill-to/ship-to; rebate as percentage or amount per unit.", next: [S08]}
+      - {id: S06, name: Configure Volume Program, type: userTask, lane: B2B_ADMIN, page: 15, notes: "Eligibility by item/category; rebate on each eligible sales transaction.", next: [S08]}
+      - {id: S07, name: Configure Lump Sum Program, type: userTask, lane: B2B_ADMIN, page: 16, notes: "No eligibility check; one-time accrual for a fixed amount.", next: [S08]}
+      - {id: S08, name: Create or adjust accruals, type: userTask, lane: B2B_ADMIN, page: 17, notes: "Use appropriate batch process (Channel Batch, Annual Volume, Co-op) or create manual adjustments for missed/invalid entries.", next: [S09]}
+      - {id: S09, name: Create the claim, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 21, notes: "Created via investigation (deduction/overpayment), revenue claim against invoice line, lockbox, or manual entry.", next: [S10]}
+      - {id: S10, name: Resolve the claim, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 22, notes: "Apply credit memo (on account/invoice), existing deduction/overpayment, or use custom settlement method.", next: [S11]}
+      - {id: S11, name: Submit for approval, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 23, notes: "If analyst has approval role: straight to Settlement Pending. Otherwise: Approval Pending.", next: [S12]}
+      - {id: S12, name: Approve or reject claim, type: exclusiveGateway, lane: CHANNEL_APPROVER, page: 23, next: [{to: S13, label: Approved}, {to: S14, label: Rejected}]}
+      - {id: S13, name: System settles claim, type: serviceTask, lane: SYS_AR, page: 23, app_service: Settle Customer Claims, notes: "Runs Settle Customer Claims; applies credit memo/invoice to receipt; removes dispute from invoice.", next: [E01]}
+      - {id: S14, name: Reopen for correction, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 23, notes: "Rejected claims move to Approval Rejected; analyst can move back to Open status.", next: [S09]}
+      - {id: E01, name: Claim settled, type: endEvent, lane: CHANNEL_CLAIM_ANALYST, page: 23}
+  - id: CCM-OCC-04
+    name: Indirect Sales
+    page: 25
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "This multi-actor process involves several roles (Operational Administrator, Customer Channel Manager, Distributor, and Channel Claim Analyst). The guide outlines a flow from program setup through distributor request, approval, data import, and claim settlement. Configuration choices regarding claim generation (single vs. per agreement), dispute handling (analyst review for disputes or immediate submission of undisputed rebates), and disputed batch treatment are noted in S06."
+    steps:
+      - {id: S00, name: "Start: Indirect Sales", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 26, next: [S01]}
+      - {id: S01, name: Create program types for channel business processes, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 26, next: [S02]}
+      - {id: S02, name: Define the special price agreement program based on configured types, type: userTask, lane: CHANNEL_MGR, page: 26, next: [S03]}
+      - {id: S03, name: Distributor requests a special price, type: userTask, lane: DISTRIBUTOR, page: 27, notes: "The distributor may choose one of three request types: Bid Request (specific customer), Blanket Request (unsold inventory), or Meet Competitor Price (match competitor price).", next: [S04]}
+      - {id: S04, name: Activate the special price agreement program, type: userTask, lane: CHANNEL_APPROVER, page: 27, next: [S05]}
+      - {id: S05, name: Distributor shares sales data with the manufacturer, type: userTask, lane: DISTRIBUTOR, page: 27, next: [S06]}
+      - {id: S06, name: Import sales data via CSV and process batch, type: serviceTask, lane: CHANNEL_OPS_ADMIN, page: 27, app_service: Load Indirect Sales Data Via CSV, notes: "The system automatically triggers the Process Indirect Sales Data process which creates the Channel Batch and updates accruals. Configuration options include: separate vs single claim generation; dispute handling (analyst review for disputes or immediate submission of undisputed rebates); general/distributor-level disputed batch treatment.", next: [S07]}
+      - {id: S07, name: Track earned accruals in checkbooks and post to GL, type: serviceTask, lane: SYS_GL, page: 27, app_service: Accrual Posting, next: [S08]}
+      - {id: S08, name: Review and settle claims against accruals, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 27, notes: Claims are settled as promotional against the accrued amounts., next: [S09]}
+      - {id: S09, name: Relieve associated accruals in GL, type: serviceTask, lane: SYS_GL, page: 27, app_service: Accrual Relief, next: [E01]}
+      - {id: E01, name: Claims settled and accruals relieved in GL, type: endEvent, lane: SYS_GL, page: 27}
+  - id: CCM-OCC-05
+    name: Sign in to Channel Revenue Management
+    page: 27
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The extract for this topic shows the special price agreement process from the distributor request on; the sign-in steps themselves are not in the extract, so the flow starts at the request."
+    steps:
+      - {id: S01, name: A distributor requests a special price, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 27, next: [S02]}
+      - {id: S02, name: Customer Channel Approvers activate the special price agreement program, type: userTask, lane: CHANNEL_APPROVER, page: 27, next: [S03]}
+      - {id: S03, name: Distributors share their sales data for goods and services with the manufacturer, type: userTask, lane: DISTRIBUTOR, page: 27, next: [S04]}
+      - {id: S04, name: Operational administrators import the sales data by CSV through the Import Management framework, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 27, next: [S05]}
+      - {id: S05, name: "Load Indirect Sales Data Via CSV triggers Process Indirect Sales Data, which creates the channel batch and accruals for eligible records", type: serviceTask, lane: SYS_CRM, page: 27, next: [S06]}
+      - {id: S06, name: "Disputed batch?", type: exclusiveGateway, lane: SYS_CRM, page: 28, next: [{to: S07, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S07, name: "Export the dispute and send it back to the distributor; the corrected CSV file is imported and processed as a new batch", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 28, next: [S05]}
+      - {id: S08, name: Track the earned accruals in the customer checkbook and program checkbook and post them to the general ledger, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 28, next: [S09]}
+      - {id: S09, name: Channel claim analysts review the special price agreement claims and settle them as promotional, type: userTask, lane: CHANNEL_CLAIM_ANALYST, page: 28, next: [S10]}
+      - {id: S10, name: Relieve the associated accruals in the general ledger, type: serviceTask, lane: SYS_GL, page: 28, next: [E01]}
+      - {id: E01, name: Special price agreement settled, type: endEvent, lane: SYS_GL, page: 29}
+  - id: CCM-OCC-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: CCM-MCP
+  name: Manage Customer Programs
+  chapter: 2
+  page: 29
+  processes:
+  - id: CCM-MCP-01
+    name: Search Customer Programs
+    page: 29
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process is modeled as a configuration flow because it describes setting up a new program using multiple configurable fields (Owner, Program Code, Business Unit, etc.) rather than just a search procedure. The 'Create' button at the end triggers the system to persist the record."
+    steps:
+      - {id: S00, name: "Start: Search Customer Programs", type: startEvent, lane: SYS_CRM, page: 29, next: [S01]}
+      - {id: S01, name: Navigate to Programs page, type: userTask, lane: SYS_CRM, page: 29, next: [S02]}
+      - {id: S02, name: Click Create to open New Program page, type: userTask, lane: SYS_CRM, page: 31, next: [S03]}
+      - {id: S03, name: Set program identity fields, type: userTask, lane: SYS_CRM, page: 31, notes: Includes Program Name and optional Program Code., next: [S04]}
+      - {id: S04, name: Select Business Unit and Program Type, type: userTask, lane: SYS_CRM, page: 31, notes: "Default business unit is shown if a profile option exists; other accessible units may be selected.", next: [S05]}
+      - {id: S05, name: Set date context and range, type: userTask, lane: SYS_CRM, page: 31, notes: "Includes Date Context, Start Date, and End Date.", next: [S06]}
+      - {id: S06, name: Click Create to save program, type: userTask, lane: SYS_CRM, page: 31, next: [S07]}
+      - {id: S07, name: System creates new program record, type: serviceTask, lane: SYS_CRM, page: 31, app_service: Program Creation Service, next: [E01]}
+      - {id: E01, name: New program created successfully, type: endEvent, lane: SYS_CRM, page: 31}
+- id: CCM-CAC
+  name: Customer Annual Co-op Programs
+  chapter: 3
+  page: 31
+  processes:
+  - id: CCM-CAC-01
+    name: Elements of a Customer Annual Co-op Program
+    page: 31
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S00, name: "Start: Elements of a Customer Annual Co-op Program", type: startEvent, lane: SYS_CRM, page: 31, next: [S01]}
+      - {id: S01, name: Navigate to the Programs page, type: userTask, lane: SYS_CRM, page: 31, next: [S02]}
+      - {id: S02, name: Click Create to open the New Program page, type: userTask, lane: SYS_CRM, page: 31, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: SYS_CRM, page: 31, notes: "If the Default Business Unit profile option is set and your role has access to multiple business units, the default business unit is displayed; you may select another accessible business unit.", next: [S04]}
+      - {id: S04, name: Enter a name for the program, type: userTask, lane: SYS_CRM, page: 31, next: [S05]}
+      - {id: S05, name: Optionally add the Program Code, type: userTask, lane: SYS_CRM, page: 31, next: [S06]}
+      - {id: S06, name: Select the Date Context, type: userTask, lane: SYS_CRM, page: 31, next: [S07]}
+      - {id: S07, name: Select the Start Date and End Date, type: userTask, lane: SYS_CRM, page: 31, next: [S08]}
+      - {id: S08, name: Click Create, type: userTask, lane: SYS_CRM, page: 31, next: [E01]}
+      - {id: E01, name: Program created successfully, type: endEvent, lane: SYS_CRM, page: 31}
+  - id: CCM-CAC-02
+    name: Create a Customer Annual Co-op Program
+    page: 31
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide does not state what happens after clicking Submit on the General tab; the process ends at that step."
+    steps:
+      - {id: S00, name: "Start: Create a Customer Annual Co-op Program", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 31, next: [S01]}
+      - {id: S01, name: Navigate to Programs page, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 31, next: [S02]}
+      - {id: S02, name: Click Create to open New Program page, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 31, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 31, notes: "Default business unit is displayed if a profile option exists; other accessible units may be selected.", next: [S04]}
+      - {id: S04, name: Enter program name and optional Program Code, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 31, notes: "If no code is entered, the application automatically generates one.", next: [S05]}
+      - {id: S05, name: Select Date Context and date range, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 31, next: [S06]}
+      - {id: S06, name: Click Create to proceed to General tab, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 31, next: [S07]}
+      - {id: S07, name: Configure General tab fields, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 32, notes: "Includes optional Status/Owner changes; default currency from program type; Beneficiaries section (Same as customer checkbox or alternate beneficiary); Products section with eligible item/category and exclusions.", next: [S08]}
+      - {id: S08, name: Add Notes and Attachments, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 32, notes: "Create/edit rich text notes; drag-and-drop attachments or URLs.", next: [S09]}
+      - {id: S09, name: Click Submit to save and submit program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 32, next: [E01]}
+      - {id: E01, name: Program submitted, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 32}
+- id: CCM-CAV
+  name: Customer Annual Volume Programs
+  chapter: 4
+  page: 33
+  processes:
+  - id: CCM-CAV-01
+    name: Elements of a Customer Annual Volume Program
+    page: 33
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S00, name: "Start: Elements of a Customer Annual Volume Program", type: startEvent, lane: CHANNEL_SALES_MGR, page: 33, next: [S01]}
+      - {id: S01, name: Navigate to the Programs page, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, next: [S02]}
+      - {id: S02, name: Click Create to open the New Program page, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, notes: "The default business unit is displayed if the Default Business Unit profile option is defined; a different accessible business unit may be selected.", next: [S04]}
+      - {id: S04, name: Enter program name and optional Promotion Code, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, next: [S05]}
+      - {id: S05, name: Select Date Context and Start/End Dates, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, notes: Date context is defined in the program type., next: [S06]}
+      - {id: S06, name: Click Create to save the new program, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, next: [S07]}
+      - {id: S07, name: Configure General tab fields, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, notes: "Optional changes to Status and Owner; Business Unit and Program Type are displayed from previous selections.", next: [E01]}
+      - {id: E01, name: Program created successfully, type: endEvent, lane: CHANNEL_SALES_MGR, page: 33}
+  - id: CCM-CAV-02
+    name: Create a Customer Annual Volume Program
+    page: 33
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S00, name: "Start: Create a Customer Annual Volume Program", type: startEvent, lane: CHANNEL_SALES_MGR, page: 33, next: [S01]}
+      - {id: S01, name: Navigate to the Programs page, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, next: [S02]}
+      - {id: S02, name: Create a new program, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, next: [S03]}
+      - {id: S03, name: Enter program details, type: userTask, lane: CHANNEL_SALES_MGR, page: 33, notes: "Includes Business Unit, Program Type (defaults from type), Name, optional Promotion Code, Date Context, Start/End Dates, and General tab fields (Status, Owner, Description, Currency). If no promotion code is entered, the system generates one.", next: [S04]}
+      - {id: S04, name: Add tier rebates in Volumes rules section, type: userTask, lane: CHANNEL_SALES_MGR, page: 34, notes: "For each tier: enter Name; select Tiers By (Sales or Quantity); define the rule with From/To and Rebate amount. First tier must start at zero; tiers use continuous breaks.", next: [S05]}
+      - {id: S05, name: Select eligible products for each tier, type: userTask, lane: CHANNEL_SALES_MGR, page: 34, notes: "Choose item or category; optionally use Add icon for exclusion details and Include Volume Exclude Rebate checkbox.", next: [S06]}
+      - {id: S06, name: Enter dates and additional information, type: userTask, lane: CHANNEL_SALES_MGR, page: 34, notes: "Re-enter Date Context and start/end dates in the Dates section; enter descriptive flexfields in Additional Information.", next: [S07]}
+      - {id: S07, name: Add a qualifier rule for a customer, type: userTask, lane: CHANNEL_SALES_MGR, page: 34, notes: "Required on the Customers tab; only allowed when program is in draft status.", next: [S08]}
+      - {id: S08, name: Submit the program, type: userTask, lane: CHANNEL_SALES_MGR, page: 35, next: [E01]}
+      - {id: E01, name: Program submitted and saved, type: endEvent, lane: CHANNEL_SALES_MGR, page: 35}
+  - id: CCM-CAV-03
+    name: Import Product Rules Using Oracle Visual Builder Excel Add-in
+    page: 35
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide recommends using a new spreadsheet each time to keep REST services in sync; otherwise, the volume rule must be saved before creating product rules via Excel."
+    steps:
+      - {id: S01, name: Start import process, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 35, next: [S02]}
+      - {id: S02, name: Save program and download spreadsheet, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 35, next: [S03]}
+      - {id: S03, name: Install add-in and use spreadsheet per instructions, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 35, next: [S04]}
+      - {id: S04, name: Identify and copy volume rule name from read-only tab, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 35, next: [S05]}
+      - {id: S05, name: Enter product rules and upload via Oracle Visual Builder, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 35, notes: Validation errors are displayed in Excel after the upload attempt., next: [S06]}
+      - {id: S06, name: Refresh Program After Excel to view uploaded products, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 35, next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 35}
+- id: CCM-CPP
+  name: Customer Promotion Programs
+  chapter: 5
+  page: 37
+  processes:
+  - id: CCM-CPP-01
+    name: Elements of a Customer Promotion Program
+    page: 37
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The section describes a configuration flow where each branch of the 'Which rule to configure?' gateway corresponds to one item in the respective table (Customer, Dates, Additional Conditions, Products). The eligible sales import methods are not modeled as steps because they are described as alternative data sources rather than configuration choices. The later procedure for creating a program is excluded per instructions."
+    steps:
+      - {id: S01, name: startEvent, type: startEvent, lane: SYS_CRM, page: 37, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: SYS_CRM, page: 37, next: [{to: S03, label: Customer}, {to: S04, label: Dates}, {to: S05, label: Additional Conditions}, {to: S06, label: Products}]}
+      - {id: S03, name: Set Customer eligibility, type: userTask, lane: SYS_CRM, page: 37, notes: "Supported types: Customer Group, Customer, Ship To, Bill To, Beneficiary", next: [E01]}
+      - {id: S04, name: Set Date criteria, type: userTask, lane: SYS_CRM, page: 37, notes: "Supported contexts: Requested Ship Date, Actual Ship Date, Invoice Date, Order Date, Requested Arrival Date", next: [E01]}
+      - {id: S05, name: Set Additional Conditions, type: userTask, lane: SYS_CRM, page: 37, notes: "Supported qualifiers: Customer Group, Customer, Order Line Type, Order Type, Salesperson, Ship To, Warehouse, Bill To", next: [E01]}
+      - {id: S06, name: Set Product eligibility, type: userTask, lane: SYS_CRM, page: 38, notes: "Supported types: Item, All Items (all items on sales order defined in item master)", next: [E01]}
+      - {id: E01, name: endEvent, type: endEvent, lane: SYS_CRM, page: 38}
+  - id: CCM-CPP-02
+    name: Create a Customer Promotion Program
+    page: 38
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide describes a multi-step setup process on pages 38–41; steps beyond page 43 belong to a different procedure and are excluded."
+    steps:
+      - {id: S00, name: "Start: Create a Customer Promotion Program", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 38, next: [S01]}
+      - {id: S01, name: Navigate to the Programs page, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 38, next: [S02]}
+      - {id: S02, name: Create a new program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 38, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 38, notes: "Default business unit is displayed if the profile option is set; other accessible units may be selected.", next: [S04]}
+      - {id: S04, name: Continue to General tab, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 38, next: [S05]}
+      - {id: S05, name: Enter program details on General tab, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 38, notes: "Includes Status (optional), Owner (defaults to logged-in user), Name, Promotion Code (auto-generated if omitted), Description, Currency, and Group Accruals checkbox.", next: [S06]}
+      - {id: S06, name: Select Customer Type and details, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 38, notes: "Options: Customer, Ship To, or Bill To; search for specific account/ship-to/bill-to details based on selection.", next: [S07]}
+      - {id: S07, name: Configure Beneficiaries section, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 39, notes: "Set Same as customer checkbox or enter separate Beneficiary Type and details; specify dates.", next: [S08]}
+      - {id: S08, name: Enter Dates section, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 39, notes: Enter Date Context and start/end dates., next: [S09]}
+      - {id: S09, name: Save program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 39, next: [S10]}
+      - {id: S10, name: Enter Additional Information, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 39, notes: "Enter additional conditions (Qualifier, Operator, Value) and click Submit.", next: [S11]}
+      - {id: S11, name: Define product eligibility rules, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 39, notes: "Set Qualifier (All Items, Category, Item, or UDA), Value, UOM, Rebate Type, Rebate Amount; add exclusion details via Add icon.", next: [S12]}
+      - {id: S12, name: Submit program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 39, next: [E01]}
+      - {id: E01, name: Program submitted, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 39}
+- id: CCM-CVP
+  name: Customer Volume Programs
+  chapter: 6
+  page: 43
+  processes:
+  - id: CCM-CVP-01
+    name: Elements of a Customer Volume Program
+    page: 43
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The section 'Elements of a Customer Volume Program' is primarily an overview and feature list rather than a procedure; therefore, the flow represents the configuration paths for defining program elements as described in that subsection."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SYS_CRM, page: 43, next: [S02]}
+      - {id: S02, name: "Which element to configure?", type: exclusiveGateway, lane: SYS_CRM, page: 43, next: [{to: S03, label: Volume rules}, {to: S04, label: Customers}, {to: S05, label: Beneficiary}, {to: S06, label: Dates}, {to: S07, label: Additional information}]}
+      - {id: S03, name: Define rebate rules for the program, type: userTask, lane: SYS_CRM, page: 43, notes: "Defines rebate rules; supports percentage rebates based on sales value attainment tiers and amount per unit rebates based on sold quantity attainment tiers.", next: [E01]}
+      - {id: S04, name: Add customer qualifiers and eligibility conditions, type: userTask, lane: SYS_CRM, page: 43, notes: Adds qualifier/eligibility for multiple customers and groups., next: [E01]}
+      - {id: S05, name: Add a beneficiary to receive accruals, type: userTask, lane: SYS_CRM, page: 43, next: [E01]}
+      - {id: S06, name: Specify the date range and context, type: userTask, lane: SYS_CRM, page: 43, notes: Date context is defined in the program type., next: [E01]}
+      - {id: S07, name: Enter additional details for descriptive flexfields, type: userTask, lane: SYS_CRM, page: 43, notes: Only required if the user enabled descriptive flexfields., next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: SYS_CRM, page: 43}
+  - id: CCM-CVP-02
+    name: Create a Customer Volume Program
+    page: 43
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process ends at step 9 on page 45; everything from 'Handling Multiple Product Rules' and the following Excel import section is a different procedure."
+    steps:
+      - {id: S00, name: "Start: Create a Customer Volume Program", type: startEvent, lane: CHANNEL_MGR, page: 43, next: [S01]}
+      - {id: S01, name: Navigate to Programs, type: userTask, lane: CHANNEL_MGR, page: 43, next: [S02]}
+      - {id: S02, name: Create new program, type: userTask, lane: CHANNEL_MGR, page: 43, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: CHANNEL_MGR, page: 43, next: [S04]}
+      - {id: S04, name: Enter program name and optional Promotion Code, type: userTask, lane: CHANNEL_MGR, page: 43, next: [S05]}
+      - {id: S05, name: Set Date Context and date range, type: userTask, lane: CHANNEL_MGR, page: 43, next: [S06]}
+      - {id: S06, name: Configure General tab details, type: userTask, lane: CHANNEL_MGR, page: 44, notes: "Includes Status, Owner, Description, Currency, Estimated Amount, and Group Accruals for Claim Accounting checkbox.", next: [S07]}
+      - {id: S07, name: "Add volume rules (tiers)", type: userTask, lane: CHANNEL_MGR, page: 44, notes: "Tiers can be Sales (percentage) or Quantity (amount per UOM). First tier must start at zero.", next: [S08]}
+      - {id: S08, name: Configure product eligibility and exclusions, type: userTask, lane: CHANNEL_MGR, page: 44, next: [S09]}
+      - {id: S09, name: Add customer qualifiers and eligibility conditions, type: userTask, lane: CHANNEL_MGR, page: 45, next: [S10]}
+      - {id: S10, name: Add beneficiary and confirm dates, type: userTask, lane: CHANNEL_MGR, page: 45, next: [S11]}
+      - {id: S11, name: Enter additional information and save, type: userTask, lane: CHANNEL_MGR, page: 45, next: [S12]}
+      - {id: S12, name: "Add accrual adjustments (optional)", type: userTask, lane: CHANNEL_MGR, page: 45, next: [S13]}
+      - {id: S13, name: Add notes and attachments, type: userTask, lane: CHANNEL_MGR, page: 45, next: [E01]}
+      - {id: E01, name: Program created and saved, type: endEvent, lane: CHANNEL_MGR, page: 45}
+  - id: CCM-CVP-03
+    name: Import Product Rules Using Oracle Visual Builder Excel Add-in
+    page: 47
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide specifies that date effectivity in the product catalog and category/category-item associations are ignored; only the product rule dates (defaulting to program start/end if blank) determine eligibility. The Volume Rule tab is read-only and used for copying the volume rule name."
+    steps:
+      - {id: S00, name: "Start: Import Product Rules Using Oracle Visual Builder Excel Add-in", type: startEvent, lane: B2B_ADMIN, page: 47, next: [S01]}
+      - {id: S01, name: Download the spreadsheet, type: userTask, lane: B2B_ADMIN, page: 47, next: [S02]}
+      - {id: S02, name: Install the add-in and use the spreadsheet, type: userTask, lane: B2B_ADMIN, page: 47, next: [S03]}
+      - {id: S03, name: Identify and copy the volume rule name, type: userTask, lane: B2B_ADMIN, page: 47, next: [S04]}
+      - {id: S04, name: Enter product rules in the Product Rules tab, type: userTask, lane: B2B_ADMIN, page: 47, notes: "Required fields vary by rule level (All Items, Category, or Item). Key and Status columns are not editable.", next: [S05]}
+      - {id: S05, name: Upload changes via Oracle Visual Builder, type: userTask, lane: B2B_ADMIN, page: 47, next: [S06]}
+      - {id: S06, name: Validate the upload in Excel, type: serviceTask, lane: SYS_CRM, page: 47, app_service: Oracle Visual Builder Upload Validation, next: [S07]}
+      - {id: S07, name: Refresh Program After Excel, type: userTask, lane: B2B_ADMIN, page: 47, next: [E01]}
+      - {id: E01, name: Uploaded products visible in program UI, type: endEvent, lane: B2B_ADMIN, page: 47}
+- id: CCM-CLS
+  name: Customer Lump Sum Programs
+  chapter: 7
+  page: 51
+  processes:
+  - id: CCM-CLS-01
+    name: Elements of a Customer Lump Sum Program
+    page: 51
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process ends at step 5 because the next section is a different procedure; the guide does not state what happens after entering program details."
+    steps:
+      - {id: S00, name: "Start: Elements of a Customer Lump Sum Program", type: startEvent, lane: SYS_CRM, page: 51, next: [S01]}
+      - {id: S01, name: Navigate to Programs page, type: userTask, lane: SYS_CRM, page: 51, next: [S02]}
+      - {id: S02, name: Create new program, type: userTask, lane: SYS_CRM, page: 51, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: SYS_CRM, page: 51, notes: "The default business unit is displayed if the Default Business Unit profile option is set; a different accessible business unit may be selected.", next: [S04]}
+      - {id: S04, name: Continue, type: userTask, lane: SYS_CRM, page: 51, next: [S05]}
+      - {id: S05, name: Enter program details on General tab, type: userTask, lane: SYS_CRM, page: 51, notes: "View default Status; Business Unit and Program Type are displayed from previous selection. Optionally change Owner (defaults to logged-in user), add a Promotion Code (auto-generated if omitted), or add a description.", next: [E01]}
+      - {id: E01, name: Program details entered, type: endEvent, lane: SYS_CRM, page: 51}
+  - id: CCM-CLS-02
+    name: Create a Lump Sum Program
+    page: 51
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide does not state what happens after clicking Submit; the process ends at that step."
+    steps:
+      - {id: S00, name: "Start: Create a Lump Sum Program", type: startEvent, lane: CHANNEL_SALES_MGR, page: 51, next: [S01]}
+      - {id: S01, name: Navigate to Programs page, type: userTask, lane: CHANNEL_SALES_MGR, page: 51, next: [S02]}
+      - {id: S02, name: Create new program, type: userTask, lane: CHANNEL_SALES_MGR, page: 51, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: CHANNEL_SALES_MGR, page: 51, notes: "The default business unit is displayed if the Default Business Unit profile option is defined; a different accessible business unit may be selected.", next: [S04]}
+      - {id: S04, name: Click Continue, type: userTask, lane: CHANNEL_SALES_MGR, page: 51, next: [S05]}
+      - {id: S05, name: Enter General tab details, type: userTask, lane: CHANNEL_SALES_MGR, page: 51, notes: "Fields: Status (view), Owner (optional change from logged-in user), Name (required), Promotion Code (optional; auto-generated if omitted), Description (optional).", next: [S06]}
+      - {id: S06, name: "Enter Customer, Dates, and Additional Information", type: userTask, lane: CHANNEL_SALES_MGR, page: 52, notes: "Customer (select value), Dates (view default creation date), Additional Information (enter descriptive flexfield details).", next: [S07]}
+      - {id: S07, name: Configure Product distributions, type: userTask, lane: CHANNEL_SALES_MGR, page: 52, notes: "Fields: Currency (optional), Lump Sum Amount (required), Distribution Type (optionally change default).", next: [S08]}
+      - {id: S08, name: Select distribution method, type: exclusiveGateway, lane: CHANNEL_SALES_MGR, page: 52, next: [{to: S09, label: Even}, {to: S10, label: Percent}, {to: S11, label: Amount}]}
+      - {id: S09, name: Set even distribution, type: userTask, lane: CHANNEL_SALES_MGR, page: 52, notes: Evenly distribute the lump sum amount among the products., next: [S12]}
+      - {id: S10, name: Set percentage distribution, type: userTask, lane: CHANNEL_SALES_MGR, page: 52, notes: "Specify the percentage of the lump sum amount for the product; total must equal 100%.", next: [S12]}
+      - {id: S11, name: Set amount distribution, type: userTask, lane: CHANNEL_SALES_MGR, page: 52, notes: "Specify the amount for the product; total must equal the lump sum amount.", next: [S12]}
+      - {id: S12, name: Submit program, type: userTask, lane: CHANNEL_SALES_MGR, page: 52, next: [E01]}
+      - {id: E01, name: Program submitted, type: endEvent, lane: CHANNEL_SALES_MGR, page: 52}
+- id: CCM-MPA
+  name: Manage Program Adjustments
+  chapter: 8
+  page: 53
+  processes:
+  - id: CCM-MPA-01
+    name: Manage Rate Adjustments for Customer Rebate Programs
+    page: 53
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process ends at step 5 (Create) as the following section is a different procedure; only steps under 'When you create a rate adjustment' and numbered steps 1-5 are modeled."
+    steps:
+      - {id: S00, name: "Start: Manage Rate Adjustments for Customer Rebate Programs", type: startEvent, lane: SYS_CRM, page: 53, next: [S01]}
+      - {id: S01, name: Open Programs page, type: userTask, lane: SYS_CRM, page: 53, next: [S02]}
+      - {id: S02, name: Select active customer rebate program, type: userTask, lane: SYS_CRM, page: 53, next: [S03]}
+      - {id: S03, name: Select Create Program Adjustment from More Actions, type: userTask, lane: SYS_CRM, page: 53, next: [S04]}
+      - {id: S04, name: Enter adjustment details in New Program Adjustment dialog, type: userTask, lane: SYS_CRM, page: 53, notes: "Fields: Adjustment Type (Rate Adjustment), Name (unique within program), Adjustment Effective Date (must be within program start/end dates), Comments (optional).", next: [S05]}
+      - {id: S05, name: Click Create, type: userTask, lane: SYS_CRM, page: 53, next: [E01]}
+      - {id: E01, name: Rate adjustment created, type: endEvent, lane: SYS_CRM, page: 53}
+  - id: CCM-MPA-02
+    name: Create a Rate Adjustment
+    page: 53
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide does not state what happens if a non-unique name is entered; it only requires the name to be unique within the program. The system automatically validates that the effective date falls within the program's start and end dates, that the new rebate amount differs from the current one and is greater than zero, and that no other adjustment in Draft, Approval Pending, or Active status exists before creation."
+    steps:
+      - {id: S00, name: "Start: Create a Rate Adjustment", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 53, next: [S01]}
+      - {id: S01, name: Open Programs page, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 53, next: [S02]}
+      - {id: S02, name: Select the active customer rebate program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 53, next: [S03]}
+      - {id: S03, name: Create Program Adjustment, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 53, next: [S04]}
+      - {id: S04, name: Enter adjustment details, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 53, notes: "Set Adjustment Type to Rate Adjustment (default), enter a unique Name, the effective date, and optional Comments.", next: [S05]}
+      - {id: S05, name: Create adjustment, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 53, next: [S06]}
+      - {id: S06, name: Review eligible product rules, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 53, next: [S07]}
+      - {id: S07, name: Edit product rule rebate amount, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 54, notes: "Enter the revised rebate amount for each rule to change; leave blank if no change is needed.", next: [S08]}
+      - {id: S08, name: Save and submit adjustment, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 54, next: [S09]}
+      - {id: S09, name: Run Create Accruals for Program Adjustment, type: serviceTask, lane: SYS_FIN, page: 54, app_service: Create Accruals for Program Adjustment, next: [E01]}
+      - {id: E01, name: Adjustment status set to Closed, type: endEvent, lane: SYS_FIN, page: 54}
+  - id: CCM-MPA-03
+    name: Program Adjustment Statuses
+    page: 54
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process ends at step 12 because the next section (page 57) is a different business process. The system automatically creates a new revision and end-dates the existing rule upon submission; manual adjustments are excluded from this flow."
+    steps:
+      - {id: S00, name: "Start: Program Adjustment Statuses", type: startEvent, lane: CHANNEL_SALES_MGR, page: 54, next: [S01]}
+      - {id: S01, name: Enter revised rebate amount, type: userTask, lane: CHANNEL_SALES_MGR, page: 54, notes: "Must be different from current and greater than zero; blank leaves the rule unchanged.", next: [S02]}
+      - {id: S02, name: Save row and click Submit, type: userTask, lane: CHANNEL_SALES_MGR, page: 54, next: [S03]}
+      - {id: S03, name: Create revision and end-date old rule, type: serviceTask, lane: SYS_CRM, page: 54, app_service: Program Adjustment Revision Management, next: [S04]}
+      - {id: S04, name: Run Create Accruals for Program Adjustment scheduled process, type: serviceTask, lane: SYS_CRM, page: 54, app_service: Create Accruals for Program Adjustment, next: [S05]}
+      - {id: S05, name: Move adjustment to Closed status, type: serviceTask, lane: SYS_CRM, page: 54, app_service: Adjustment Status Update, next: [S06]}
+      - {id: S06, name: View changed accruals in Checkbook tab, type: userTask, lane: CHANNEL_SALES_MGR, page: 54, notes: Drill-down to Earned to download transaction details., next: [S07]}
+      - {id: S07, name: Review revision column on General tab, type: userTask, lane: CHANNEL_SALES_MGR, page: 54, notes: Use Show Active or Show All as needed to identify changes., next: [E01]}
+      - {id: E01, name: Adjustment processed and reviewed, type: endEvent, lane: SYS_CRM, page: 54}
+- id: CCM-MAA
+  name: Manage Accrual Adjustments for a Program
+  chapter: 9
+  page: 57
+  processes:
+  - id: CCM-MAA-01
+    name: Adjustment Statuses
+    page: 57
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The section describes two statuses (Draft and Complete) with different update restrictions, but no procedure to configure them; therefore they are modeled as a configuration flow for the administrator."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SYS_CRM, page: 57, next: [S02]}
+      - {id: S02, name: "Which status to configure?", type: exclusiveGateway, lane: SYS_CRM, page: 57, next: [{to: S03, label: Draft}, {to: S04, label: Complete}]}
+      - {id: S03, name: Configure Draft status, type: userTask, lane: SYS_CRM, page: 57, notes: "Draft: Saved adjustment. You can update other attributes except the Business Unit, Program, Promotion Code, Program Type, and Invoice Date.", next: [E01]}
+      - {id: S04, name: Configure Complete status, type: userTask, lane: SYS_CRM, page: 57, notes: "Complete: Adjustment is complete. You can only update Notes and Attachments.", next: [E02]}
+      - {id: E01, name: Draft configured, type: endEvent, lane: SYS_CRM, page: 57}
+      - {id: E02, name: Complete configured, type: endEvent, lane: SYS_CRM, page: 57}
+  - id: CCM-MAA-02
+    name: Create a Manual Adjustment
+    page: 57
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process ends at step 18 (Submit) on page 59; everything after that belongs to a different procedure and is excluded."
+    steps:
+      - {id: S00, name: "Start: Create a Manual Adjustment", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 57, next: [S01]}
+      - {id: S01, name: Navigate to the Programs page, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 57, next: [S02]}
+      - {id: S02, name: Search for and select the program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 57, next: [S03]}
+      - {id: S03, name: Select the Adjustment Type and Reason, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 57, notes: "Reason may be defaulted from type; Invoice Date is read-only.", next: [S04]}
+      - {id: S04, name: Enter Bill To details and optional Invoice number, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 57, next: [S05]}
+      - {id: S05, name: Set the Adjust by product switch and enter amount, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 58, notes: "If off, a single amount is required; if on, amounts are entered per line.", next: [S06]}
+      - {id: S06, name: Enter Beneficiary and comments for approvers, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 58, next: [S07]}
+      - {id: S07, name: "Enter More details (Adjustment Number, Owner, Dates)", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 58, notes: "Includes Adjustment Number, Owner, Adjustment Date, and Requested Accounting Date.", next: [S08]}
+      - {id: S08, name: "Manage Products region (if Adjust by product is on)", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 58, notes: Search/add items and enter adjustment amounts in program currency., next: [S09]}
+      - {id: S09, name: Add Notes and Attachments, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 58, next: [S10]}
+      - {id: S10, name: Save the program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 58, next: [S11]}
+      - {id: S11, name: Submit the program, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 59, next: [E01]}
+      - {id: E01, name: Program submitted, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 59}
+- id: CCM-ISM
+  name: Indirect Sales Management
+  chapter: 10
+  page: 59
+  processes:
+  - id: CCM-ISM-01
+    name: Elements of a Special Price Agreement
+    page: 59
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The section describes what each component of a special price agreement represents rather than a procedure to configure them; therefore, those definitions are included in the notes for the configuration step."
+    steps:
+      - {id: S01, name: "Start: Elements of a Special Price Agreement", type: startEvent, lane: SYS_CRM, page: 59, next: [S02]}
+      - {id: S02, name: Configure special price agreement elements, type: userTask, lane: SYS_CRM, page: 59, notes: "The following sections define the components of a special price agreement: Distributor (distributor details); End Customer (available only when Request Type is Bid Request or Meet Competitor Price); Competitor (available only when Request Type is Meet Competitor Price); Dates (effective dates for the agreement); Additional Information (descriptive flexfields if enabled); Products (eligible products and their rebate).", next: [E01]}
+      - {id: E01, name: "End: Elements of a Special Price Agreement", type: endEvent, lane: SYS_CRM, page: 59}
+  - id: CCM-ISM-02
+    name: Create a Special Price Agreement
+    page: 59
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process ends at step 14 (Notes and Attachments tab) as the following section 'Batches' is a different business process."
+    steps:
+      - {id: S00, name: "Start: Create a Special Price Agreement", type: startEvent, lane: CHANNEL_SALES_MGR, page: 59, next: [S01]}
+      - {id: S01, name: Navigate to Special Price Agreements, type: userTask, lane: CHANNEL_SALES_MGR, page: 59, next: [S02]}
+      - {id: S02, name: Create new program, type: userTask, lane: CHANNEL_SALES_MGR, page: 59, next: [S03]}
+      - {id: S03, name: Select Business Unit and Program Type, type: userTask, lane: CHANNEL_SALES_MGR, page: 59, notes: "Program Type sets defaults for accrual, qualifiers, request type, currency, and discount rule.", next: [S04]}
+      - {id: S04, name: Select Request Type, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, notes: "If configured in Program Type, it is displayed by default. Selection determines which regions are rendered.", next: [S05]}
+      - {id: S05, name: Enter program Name and Agreement Number, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, notes: "Agreement Number is optional; otherwise the application automatically generates one.", next: [S06]}
+      - {id: S06, name: Enter Distributor details, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, next: [S07]}
+      - {id: S07, name: Enter End Customer details, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, next: [S08]}
+      - {id: S08, name: Enter Competitor details, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, next: [S09]}
+      - {id: S09, name: Enter Dates, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, next: [S10]}
+      - {id: S10, name: Click Create, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, next: [S11]}
+      - {id: S11, name: Complete General tab details, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, notes: "Includes Status, Owner, Description, Currency, and a Justification for approvers.", next: [S12]}
+      - {id: S12, name: Define product eligibility rules, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, notes: "Enter Item, UOM, Original Unit Selling Price, Competitor Item/Price (if applicable), Rebate Type, Rebate Amount, and Quantity.", next: [S13]}
+      - {id: S13, name: Save program, type: userTask, lane: CHANNEL_SALES_MGR, page: 60, next: [S14]}
+      - {id: S14, name: Add Notes and Attachments, type: userTask, lane: CHANNEL_SALES_MGR, page: 61, next: [E01]}
+      - {id: E01, name: Program created, type: endEvent, lane: CHANNEL_SALES_MGR, page: 61}
+  - id: CCM-ISM-03
+    name: Batches
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The process ends at the 'Pay and Close Batch' action on page 70; everything from 'Customer Checkbook' (page 71) is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Batches", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 69, next: [S01]}
+      - {id: S01, name: Search for a batch, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 69, next: [S02]}
+      - {id: S02, name: View batch details, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 70, next: [S03]}
+      - {id: S03, name: Navigate to Lines tab and review lines, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 70, next: [S04]}
+      - {id: S04, name: "Resolve disputed lines (Accept or Reject)", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 70, notes: "For Amount Disputed lines: Accept Calculated Amount or select a Reject Reason from the list. Multiple lines can be selected.", next: [S05]}
+      - {id: S05, name: View payments in Payments tab, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 70, next: [S06]}
+      - {id: S06, name: Click Pay and Close Batch, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 70, next: [E01]}
+      - {id: E01, name: Payment initiated for the claim, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 70}
+- id: CCM-CHE
+  name: Checkbook
+  chapter: 11
+  page: 71
+  processes:
+  - id: CCM-CHE-01
+    name: Customer Checkbook
+    page: 71
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide does not state which business unit should be selected; it only notes that a default is used if configured in the Default Business Unit profile option."
+    steps:
+      - {id: S00, name: "Start: Customer Checkbook", type: startEvent, lane: SYS_CRM, page: 71, next: [S01]}
+      - {id: S01, name: Select the business unit, type: userTask, lane: SYS_CRM, page: 71, next: [S02]}
+      - {id: S02, name: Select the year, type: userTask, lane: SYS_CRM, page: 71, next: [S03]}
+      - {id: S03, name: Set My programs checkbox, type: userTask, lane: SYS_CRM, page: 71, notes: "By default this is selected; use it to view checkbooks for all programs.", next: [S04]}
+      - {id: S04, name: "Filter by customer (optional)", type: userTask, lane: SYS_CRM, page: 71, notes: Use this field to search and view the checkbook for a specific customer., next: [S05]}
+      - {id: S05, name: Drill into linked customer, type: userTask, lane: SYS_CRM, page: 71, notes: Click the Accrue-to Customer link to see active programs for that customer., next: [S06]}
+      - {id: S06, name: Drill into linked program, type: userTask, lane: SYS_CRM, page: 71, notes: Click the Program link to view the checkbook tab of the program or agreement in the context of that specific customer., next: [E01]}
+      - {id: E01, name: Customer Checkbook complete, type: endEvent, lane: SYS_CRM, page: 71}
+  - id: CCM-CHE-02
+    name: Program Checkbook
+    page: 71
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide describes two distinct views: Customer Checkbook and Program Checkbook, each with its own set of actions. The process branches at the start so both paths are represented."
+    steps:
+      - {id: S01, name: Choose which checkbook to use, type: startEvent, lane: SYS_CRM, page: 71, next: [{to: S02, label: Customer Checkbook}, {to: S08, label: Program Checkbook}]}
+      - {id: S02, name: Select business unit and year, type: userTask, lane: SYS_CRM, page: 71, notes: "Steps 1-2 of 'How to use customer checkbook'. If only one BU is accessible it shows by default.", next: [S03]}
+      - {id: S03, name: Set filters and search, type: userTask, lane: SYS_CRM, page: 71, notes: "Steps 3-4 of 'How to use customer checkbook'. My programs is on by default.", next: [S04]}
+      - {id: S04, name: Drill into linked entities, type: userTask, lane: SYS_CRM, page: 71, notes: "Steps 5-6 of 'How to use customer checkbook'. Links lead to active programs or the program's checkbook tab.", next: [E02]}
+      - {id: S08, name: Select customer and bill-to values, type: userTask, lane: SYS_CRM, page: 72, notes: "Steps 1-2 of 'How to use program checkbook'.", next: [S09]}
+      - {id: S09, name: Run search and export earned accruals, type: userTask, lane: SYS_CRM, page: 72, notes: "Step 3 of 'How to use program checkbook'. Export includes transactional and adjustment details. Bell notification on home/AFD page for download (not Redwood).", next: [S10]}
+      - {id: S10, name: Navigate to Customer Payments via status links, type: userTask, lane: SYS_CRM, page: 72, notes: "Step 4 of 'How to use program checkbook'. Clicking In Progress or Paid fields takes user to the payments page.", next: [E03]}
+      - {id: E02, name: Customer Checkbook view complete, type: endEvent, lane: SYS_CRM, page: 71}
+      - {id: E03, name: Program Checkbook view complete, type: endEvent, lane: SYS_CRM, page: 72}
+- id: CCM-MCT
+  name: Manage Customer Trade Profiles
+  chapter: 12
+  page: 73
+  processes:
+  - id: CCM-MCT-01
+    name: Profile Levels
+    page: 73
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide describes two distinct configuration models: a four-level override hierarchy (Bill-to site, Account, Customer, Business unit) and a two-level pay over earnings setting (Account, Customer). The procedure for creating profiles is excluded as it belongs to the next section."
+    steps:
+      - {id: S00, name: "Start: Profile Levels", type: startEvent, lane: SYS_CRM, page: 73, next: [S01]}
+      - {id: S01, name: Determine which rule to configure, type: exclusiveGateway, lane: SYS_CRM, page: 73, next: [{to: S02, label: Override hierarchy}, {to: S04, label: Pay over earnings}]}
+      - {id: S02, name: Configure override hierarchy, type: userTask, lane: SYS_CRM, page: 73, notes: "Order of precedence (highest to lowest): Bill-to site, Account, Customer, Business unit. Business unit is set via Functional Setup Manager.", next: [E01]}
+      - {id: S04, name: Configure pay over earnings, type: userTask, lane: SYS_CRM, page: 73, notes: "Order of precedence (highest to lowest): Account, Customer.", next: [E02]}
+      - {id: E01, name: Override hierarchy configured, type: endEvent, lane: SYS_CRM, page: 73}
+      - {id: E02, name: Pay over earnings configured, type: endEvent, lane: SYS_CRM, page: 73}
+  - id: CCM-MCT-02
+    name: Create Customer Trade Profiles
+    page: 73
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide lists several configuration options (Pay over Earnings, Threshold Type, Special Price Batch Processing Mode) that are modeled as a single setup step with details in the notes rather than separate branches. The mapping section is included as a final optional task after saving."
+    steps:
+      - {id: S00, name: "Start: Create Customer Trade Profiles", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 73, next: [S01]}
+      - {id: S01, name: Navigate to Manage Customer Trade Profiles, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 73, next: [S02]}
+      - {id: S02, name: Select Business Unit and add profile, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 73, next: [S03]}
+      - {id: S03, name: "Enter profile details (Customer, Account, Site, Supplier)", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 74, next: [S04]}
+      - {id: S04, name: Configure settlement and pay over settings, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 74, notes: "Includes Deduction Threshold; Pay over Earnings (Null/Allow/Disallow); Threshold Type (Amount/Percentage/Unconditional); and Override Threshold.", next: [S05]}
+      - {id: S05, name: Configure indirect sales and automatic payment, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 75, next: [S06]}
+      - {id: S06, name: Save the profile, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 75, next: [S07]}
+      - {id: S07, name: "Create claim reason mapping (optional)", type: userTask, lane: CHANNEL_OPS_ADMIN, page: 75, notes: Only available for profiles defined at the customer and account levels., next: [E01]}
+      - {id: E01, name: Profile saved and mapped, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 75}
+  - id: CCM-MCT-03
+    name: Standardize Customer Claim Reasons
+    page: 75
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The guide describes two distinct configuration activities: setting batch processing options and creating a mapping between customer reason codes and internal claim reasons. Mappings can be defined at the Account (higher precedence) or Customer level."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 75, next: [S02]}
+      - {id: S02, name: "Which configuration task?", type: exclusiveGateway, lane: CHANNEL_OPS_ADMIN, page: 75, next: [{to: S03, label: Batch Processing Options}, {to: S04, label: Reason Mapping}]}
+      - {id: S03, name: Configure batch processing fields, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 75, notes: "Set Special Price Batch Processing Mode (Immediate Claim or Review and Claim), Distributor Contact for Batch, Special Price Agreement Batch Export Report, and Settlement Method in the Automatic Payment section.", next: [E01]}
+      - {id: S04, name: Add a new reason mapping, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 75, notes: "After saving the profile, click the Mapping icon. On the Mapping page, click Add and enter the Customer Reason (name or code), an optional Reason Description, and select the internal Claim Reason from the list.", next: [E02]}
+      - {id: E01, name: Batch options saved, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 75}
+      - {id: E02, name: Mapping added and saved, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 75}
+- id: CCM-MCC
+  name: Manage Customer Channel Operations
+  chapter: 13
+  page: 77
+  processes:
+  - id: CCM-MCC-01
+    name: Overview of Sell Side Scheduled Processes
+    page: 77
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+  - id: CCM-MCC-02
+    name: Schedule the Loading of CSV Sales Orders and Invoices
+    page: 79
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    steps:
+      - {id: S00, name: "Start: Schedule the Loading of CSV Sales Orders and Invoices", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 79, next: [S01]}
+      - {id: S01, name: Navigate to Create Import Activity, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, next: [S02]}
+      - {id: S02, name: Add Summary details, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, notes: "Set Name, Description, Object (Channel Batch Transaction), and File Name.", next: [S03]}
+      - {id: S03, name: Specify Advanced Options, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, notes: "Set Source File, Import Options, and Create Schedule as required.", next: [S04]}
+      - {id: S04, name: Click Next, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, next: [S05]}
+      - {id: S05, name: Select Import Mapping type, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, notes: "Default is Automatic Mapping; the page shows mapping based on the predefined template.", next: [S06]}
+      - {id: S06, name: Click Next, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, next: [S07]}
+      - {id: S07, name: Verify mapping and submit, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, next: [E01]}
+      - {id: E01, name: Import activity submitted, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 79}
+  - id: CCM-MCC-03
+    name: Schedule the Accounting of Channel Accruals and Relief of Accruals to General Ledger
+    page: 79
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Customer rebate, co-op and promotion programs are commercial channel features. Business use is unconfirmed.
+    notes: "The section includes two distinct procedures: 'Schedule the Loading of CSV Sales Orders and Invoices' (steps 1–6) and 'Schedule the Accounting of Channel Accruals and Relief of Accruals to General Ledger' (steps 1–11). The guide combines these into a single flow as both fall under the process title. Step S04 consolidates several configuration fields from the Create Import Activity section; step S07 groups the multiple parameter selections for the Schedule New Process dialog."
+    steps:
+      - {id: S00, name: "Start: Schedule the Accounting of Channel Accruals and Relief of Accruals to General Ledger", type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 79, next: [S01]}
+      - {id: S01, name: Navigate to Create Import Activity, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, next: [S02]}
+      - {id: S02, name: Enter Import Activity details, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, notes: "Set Name, Description, Object (Channel Batch Transaction), and File Name in the Summary section.", next: [S03]}
+      - {id: S03, name: Specify advanced options, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, notes: "Configure Source File, Import Options, and Create Schedule in the Advance Options section.", next: [S04]}
+      - {id: S04, name: Select mapping type, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, notes: "Choose the Import Mapping type (defaults to Automatic Mapping).", next: [S05]}
+      - {id: S05, name: Verify and submit import activity, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 79, next: [S06]}
+      - {id: S06, name: Navigate to Scheduled Processes, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 80, next: [S07]}
+      - {id: S07, name: Configure Schedule New Process, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 80, notes: "Enter Name (Create Accounting), select Subledger Application (Channel Revenue Management), select the business unit ledger, and choose Channel Revenue Management from Process Category.", next: [S08]}
+      - {id: S08, name: Submit new process, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 80, next: [S09]}
+      - {id: S09, name: Record process ID and confirm, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 80, next: [S10]}
+      - {id: S10, name: Monitor process status, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 80, next: [S11]}
+      - {id: S11, name: Review execution report, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 80, notes: Select the Create Accounting Execution Report to see details of accounting events., next: [E01]}
+      - {id: E01, name: Accounting scheduled, type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 80}

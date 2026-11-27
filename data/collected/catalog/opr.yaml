@@ -1,0 +1,467 @@
+# Process catalog -- Order Promising (OPR). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: OPR
+  name: Order Promising
+  product: Oracle Fusion Cloud SCM
+  title: Using Order Promising
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fascp/using-order-promising.pdf
+  source_part_no: G59755-01
+  source_file: fascp_26d_using-order-promising.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fascp/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/opr_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: OPR-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: OPR-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: OPR-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: OPR-OVE-01
+    name: What's New in Using Order Promising
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+  - id: OPR-OVE-02
+    name: Overview of Global Order Promising
+    page: 5
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+  - id: OPR-OVE-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: OPR-ADP
+  name: Administer Promising
+  chapter: 2
+  page: 13
+  processes:
+  - id: OPR-ADP-01
+    name: Do Various Tasks
+    page: 13
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    notes: "The source is a collection of setup and administration topics rather than a single procedure; the flow follows the order of the topics (collection, item setup, geography, real-time dates, source promising, profiles). Role names are not given, so the supply chain planning administrator is shown with PROC_APP_ADMIN."
+    steps:
+      - {id: S01, name: Global Order Promising must be set up and kept current, type: startEvent, lane: PROC_APP_ADMIN, page: 13, next: [S02]}
+      - {id: S02, name: "Collect setup, supply and demand data into the planning repository from Plan Inputs > Tasks > Collect Planning Data, after changes to assignment sets, sourcing rules, ATP rules, profile options, organizations, items, work definitions, structures, resources, transit times or after a sales order ships or is canceled", type: userTask, lane: PROC_APP_ADMIN, page: 13, notes: "Draft sales orders can keep their supply by consuming it when data is collected, until the order is submitted, canceled or past due (Past-Due Demand Considered in Days on the ATP rule).", next: [S03]}
+      - {id: S03, name: "Set up items in Product Management: lead times and lead time mode, postprocessing lead times, split or substitute fulfillment lines, ATP promising mode and time fence, bills of resources, configure-to-order and back-to-back attributes", type: userTask, lane: PROC_APP_ADMIN, page: 14, next: [S04]}
+      - {id: S04, name: "Set up geography in Setup and Maintenance: define and validate zones, manage the geography and set up transit times between zones and regions, so sourcing rules, assignment levels and cutoff times can use them", type: userTask, lane: PROC_APP_ADMIN, page: 17, notes: Sourcing rules pick the most specific region or zone assignment first., next: [S05]}
+      - {id: S05, name: Import planned orders where used, type: userTask, lane: PROC_APP_ADMIN, page: 22, next: [S06]}
+      - {id: S06, name: "Set assignment levels and use database promising to get promising dates in real time, and set up source promising with categories to simplify setup", type: userTask, lane: PROC_APP_ADMIN, page: 22, next: [S07]}
+      - {id: S07, name: Set up calendars for carriers so ship and arrive requests are promised on the requested ship or arrival date, type: userTask, lane: PROC_APP_ADMIN, page: 27, next: [S08]}
+      - {id: S08, name: "Manage the promising profiles, planning profile options and administrator profile values", type: userTask, lane: PROC_APP_ADMIN, page: 29, next: [E01]}
+      - {id: E01, name: Global Order Promising ready to promise orders, type: endEvent, lane: PROC_APP_ADMIN, page: 29}
+  - id: OPR-ADP-02
+    name: Manage Supply
+    page: 30
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    notes: "The source is a collection of supply management topics; the flow follows their order."
+    steps:
+      - {id: S01, name: "Supply must be protected, changed and released as orders are quoted, scheduled and shipped", type: startEvent, lane: PROC_APP_ADMIN, page: 30, next: [S02]}
+      - {id: S02, name: Temporarily reserve supply while shopping or quoting using shopping carts that carry demand with an expiration, type: userTask, lane: PROC_APP_ADMIN, page: 30, next: [S03]}
+      - {id: S03, name: "Manage change to demand and supply, and run Delete Expired Demand on a schedule (for example monthly with a past-due cart expiration in days)", type: userTask, lane: PROC_APP_ADMIN, page: 33, next: [S04]}
+      - {id: S04, name: "Enable splitting order lines when supply meets a threshold, with an ATP rule using Supply Chain Availability Search mode, partial shipments allowed and a minimum split quantity, and optionally substitute items", type: userTask, lane: PROC_APP_ADMIN, page: 37, notes: Behavior depends on whether the requested date falls before or after the ATP time fence., next: [S05]}
+      - {id: S05, name: "Set cutoff times for shipments by organization, carrier, shipping method and destination so promising shifts the ship date when an order arrives after the cutoff", type: userTask, lane: PROC_APP_ADMIN, page: 44, next: [S06]}
+      - {id: S06, name: Add pick and pack lead time so the supply pick date is the scheduled ship date minus the lead time, type: userTask, lane: PROC_APP_ADMIN, page: 48, next: [S07]}
+      - {id: S07, name: "In source promising choose how to treat supply: assume supply is infinitely available, or assume no supply is available, and check the resulting schedule", type: userTask, lane: PROC_APP_ADMIN, page: 54, next: [S08]}
+      - {id: S08, name: Promise lot-controlled supply only after holds on lots are released, type: userTask, lane: PROC_APP_ADMIN, page: 56, next: [E01]}
+      - {id: E01, name: Supply managed for promising, type: endEvent, lane: PROC_APP_ADMIN, page: 60}
+  - id: OPR-ADP-03
+    name: Allocate Supply in a Hierarchy
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Supply must be shared among nodes of a hierarchy such as customer groups or regions, type: startEvent, lane: PROC_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: "Enable the features and specify the hierarchy and allocation tiers, creating the planning attributes and an extensible flexfield for the node attributes", type: userTask, lane: PROC_APP_ADMIN, page: 64, next: [S03]}
+      - {id: S03, name: Create value sets for the hierarchy nodes and import the hierarchy data, type: userTask, lane: PROC_APP_ADMIN, page: 65, next: [S04]}
+      - {id: S04, name: "Create an allocation rule by percentage for the nodes, then assign the rule through the assignment set for the organization, item or customer", type: userTask, lane: PROC_APP_ADMIN, page: 73, next: [S05]}
+      - {id: S05, name: "Choose how a node gets supply: from its parent, from its parent and then siblings by rank, from lower priority supply for higher priority demand, or not from low demand nodes", type: userTask, lane: PROC_APP_ADMIN, page: 62, notes: "Set the rank, reserve supply on a node and specify the shipment history as needed.", next: [S06]}
+      - {id: S06, name: Adjust allocation quantities or percentages through the REST API when demand changes, type: userTask, lane: PROC_APP_ADMIN, page: 90, next: [S07]}
+      - {id: S07, name: "Promise orders, consuming allocated supply by node and falling back to your ATP and sourcing rules to buy, make or transfer when allocation is used up", type: serviceTask, lane: SYS_PO, page: 63, next: [E01]}
+      - {id: E01, name: Supply allocated and consumed by hierarchy node, type: endEvent, lane: SYS_PO, page: 102}
+  - id: OPR-ADP-04
+    name: Use the Order Promising Work Area
+    page: 104
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Order promising performance and results need to be monitored, type: startEvent, lane: PROC_APP_ADMIN, page: 104, next: [S02]}
+      - {id: S02, name: Open the Order Promising work area and use the Summary page tiles, type: userTask, lane: PROC_APP_ADMIN, page: 104, next: [S03]}
+      - {id: S03, name: "Define goals for measures, with low and high ranges that set the indicator colors, for example for gross margin", type: userTask, lane: PROC_APP_ADMIN, page: 105, next: [S04]}
+      - {id: S04, name: Edit page layouts by creating a copy and managing page layouts, type: userTask, lane: PROC_APP_ADMIN, page: 106, next: [S05]}
+      - {id: S05, name: "Create tables, graphs and tiles; filter members, use an analysis set, link tables and set axis scales", type: userTask, lane: PROC_APP_ADMIN, page: 107, next: [E01]}
+      - {id: E01, name: Promising results monitored in the work area, type: endEvent, lane: PROC_APP_ADMIN, page: 112}
+- id: OPR-PRR
+  name: Set Up Your Promising Rules
+  chapter: 3
+  page: 113
+  processes:
+  - id: OPR-PRR-01
+    name: Overview
+    page: 113
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+  - id: OPR-PRR-02
+    name: Lead Time Mode
+    page: 123
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Orders should be promised from lead times without checking availability, type: startEvent, lane: PROC_APP_ADMIN, page: 123, next: [S02]}
+      - {id: S02, name: "Create an ATP rule using lead time mode and set Lead Time Considered: Total, Cumulative Manufacturing, Cumulative Total or User Defined (entering your own lead time)", type: userTask, lane: PROC_APP_ADMIN, page: 123, next: [S03]}
+      - {id: S03, name: "Set postprocessing lead times for the item (for example by what is assembled or promised)", type: userTask, lane: PROC_APP_ADMIN, page: 124, next: [S04]}
+      - {id: S04, name: "Is the requested date a ship date or an arrival date?", type: exclusiveGateway, lane: SYS_PO, page: 123, next: [{to: S05, label: Ship date}, {to: S06, label: Arrival date}]}
+      - {id: S05, name: "Add the ATP rule lead time to the requested date, then add the holidays from the calendar to give the promise date; availability is not checked", type: serviceTask, lane: SYS_PO, page: 123, next: [E01]}
+      - {id: S06, name: "Calculate the requested ship date from the default carrier, shipping mode and service level transit time, add the lead time, then add the calendar holidays to give the promise date", type: serviceTask, lane: SYS_PO, page: 123, next: [E01]}
+      - {id: E01, name: Order promised using lead time, type: endEvent, lane: SYS_PO, page: 125}
+  - id: OPR-PRR-03
+    name: Supply Chain Search Mode
+    page: 126
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Orders should be promised by searching the supply chain for the best way to fulfill them, type: startEvent, lane: PROC_APP_ADMIN, page: 126, next: [S02]}
+      - {id: S02, name: Create an ATP rule using supply chain search mode and follow the guidelines for using it, type: userTask, lane: PROC_APP_ADMIN, page: 126, next: [S03]}
+      - {id: S03, name: "Consider how values on the fulfillment line affect the results, and set attributes on the search such as components and resources and profitable to promise", type: userTask, lane: PROC_APP_ADMIN, page: 127, next: [S04]}
+      - {id: S04, name: Choose whether to respect allocation constraints and whether to truncate order fulfillment quantity to the nearest integer, type: userTask, lane: PROC_APP_ADMIN, page: 128, next: [S05]}
+      - {id: S05, name: "Set the time fences (cumulative manufacturing lead time, infinite fence, ATP fence) and how past due demand and supply are treated", type: userTask, lane: PROC_APP_ADMIN, page: 129, next: [S06]}
+      - {id: S06, name: Search the supply chain and promise the order line, type: serviceTask, lane: SYS_PO, page: 126, next: [E01]}
+      - {id: E01, name: Order promised with supply chain search, type: endEvent, lane: SYS_PO, page: 130}
+  - id: OPR-PRR-04
+    name: Allocate and Assign
+    page: 131
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Supply must be reserved for priority demand and rules assigned to items, type: startEvent, lane: PROC_APP_ADMIN, page: 131, next: [S02]}
+      - {id: S02, name: "Allocate demand classes (for example high priority) and set the specification type of the allocation rule: percentage or quantity", type: userTask, lane: PROC_APP_ADMIN, page: 131, next: [S03]}
+      - {id: S03, name: "Create the allocation rule, for example My Allocation Rule with specification type Percentage", type: userTask, lane: PROC_APP_ADMIN, page: 135, next: [S04]}
+      - {id: S04, name: "Assign the rule to items, categories or organizations; the most specific assignment wins (item and organization first, then category and organization, category, organization)", type: userTask, lane: PROC_APP_ADMIN, page: 133, next: [S05]}
+      - {id: S05, name: "Promise orders, calculating remaining allocation for each demand class from shipped sales orders and available supply", type: serviceTask, lane: SYS_PO, page: 136, next: [E01]}
+      - {id: E01, name: Allocation and assignment rules in effect, type: endEvent, lane: SYS_PO, page: 137}
+- id: OPR-SSC
+  name: Source Your Supply Chain
+  chapter: 4
+  page: 139
+  processes:
+  - id: OPR-SSC-01
+    name: Source Your Supply Chain
+    page: 139
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Promising must know where each item can be sourced from, type: startEvent, lane: PROC_APP_ADMIN, page: 139, next: [S02]}
+      - {id: S02, name: "Decide the source types (make, transfer, buy) and their ranks and allocation percentages, for example make at a factory rank 1, transfer from another organization rank 2, buy from a supplier rank 3", type: userTask, lane: PROC_APP_ADMIN, page: 140, next: [S03]}
+      - {id: S03, name: "Choose a global rule (applies across organizations) or a local rule (one organization)", type: userTask, lane: PROC_APP_ADMIN, page: 142, next: [S04]}
+      - {id: S04, name: "Create the sourcing rule with name, organization assignment type and sources with allocation percent and rank; optionally source according to order quantity ranges", type: userTask, lane: PROC_APP_ADMIN, page: 143, next: [S05]}
+      - {id: S05, name: Create bills of distribution where sources are chained across several organizations, type: userTask, lane: PROC_APP_ADMIN, page: 145, next: [E01]}
+      - {id: E01, name: Sourcing rules available for assignment, type: endEvent, lane: PROC_APP_ADMIN, page: 145}
+  - id: OPR-SSC-02
+    name: Assign Your Sourcing Rules
+    page: 145
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Sourcing rules must be assigned to items so promising uses them, type: startEvent, lane: PROC_APP_ADMIN, page: 145, next: [S02]}
+      - {id: S02, name: "Specify the catalogs used for assignment sets and set the assignment levels (for example item and customer, or item, customer and customer site)", type: userTask, lane: PROC_APP_ADMIN, page: 147, notes: "Global and local rules each have their own ordered assignment levels; the most specific level that matches the order line applies.", next: [S03]}
+      - {id: S03, name: "Create an assignment set with a name and, for each level, the item, customer or category and the sourcing rule or bill of distribution", type: userTask, lane: PROC_APP_ADMIN, page: 154, next: [S04]}
+      - {id: S04, name: "Collect planning data so promising sees the new assignments, then promise an order to confirm the source chosen", type: userTask, lane: PROC_APP_ADMIN, page: 158, next: [E01]}
+      - {id: E01, name: "Sourcing rules assigned to items, customers and organizations", type: endEvent, lane: PROC_APP_ADMIN, page: 163}
+  - id: OPR-SSC-03
+    name: Update Your Data
+    page: 164
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Promising data must be kept current so availability results are right, type: startEvent, lane: PROC_APP_ADMIN, page: 164, next: [S02]}
+      - {id: S02, name: "Create or update the ATP rule for the item category (for example lead-time based with a user-defined lead time) and assign it by category", type: userTask, lane: PROC_APP_ADMIN, page: 164, next: [S03]}
+      - {id: S03, name: "Collect the updated setup, supply and demand data", type: userTask, lane: PROC_APP_ADMIN, page: 164, next: [S04]}
+      - {id: S04, name: "Check estimate order and catalog availability results against the expected scenarios, noting when no data was found for the item or organization", type: userTask, lane: PROC_APP_ADMIN, page: 165, next: [E01]}
+      - {id: E01, name: Promising data verified, type: endEvent, lane: PROC_APP_ADMIN, page: 170}
+  - id: OPR-SSC-04
+    name: Bills of Resources
+    page: 171
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    notes: "The source runs to 55 pages of concepts, worked examples and REST import detail; the flow models creating a bill of resources and the main choices."
+    steps:
+      - {id: S01, name: "Make items must be promised using resources, components and lead times from a bill of resources", type: startEvent, lane: PROC_APP_ADMIN, page: 171, next: [S02]}
+      - {id: S02, name: "Set up the item and its work definition: make or buy, processing lead time and postprocessing lead time, and specify which items and resources are critical", type: userTask, lane: PROC_APP_ADMIN, page: 174, next: [S03]}
+      - {id: S03, name: "Set effectivity dates for components and resources, and add alternate resources and substitute components where needed", type: userTask, lane: PROC_APP_ADMIN, page: 175, next: [S04]}
+      - {id: S04, name: "Create the simulation sets for items and resources, an ATP rule and a sourcing rule, then set up promising and planning", type: userTask, lane: PROC_APP_ADMIN, page: 181, next: [S05]}
+      - {id: S05, name: "Generate the bill of resources with the Capable to Promise template for the organizations (level category or item), using the item simulation set as input", type: userTask, lane: PROC_APP_ADMIN, page: 183, next: [S06]}
+      - {id: S06, name: Alternatively import bills of resources through the REST API or file-based data import, type: userTask, lane: PROC_APP_ADMIN, page: 194, next: [S07]}
+      - {id: S07, name: "Use the bill of resources when promising: calculate lead times for assemble, transfer and multi-organization builds, and consume resources only after components are available", type: serviceTask, lane: SYS_PO, page: 185, next: [E01]}
+      - {id: E01, name: Bill of resources in use for promising, type: endEvent, lane: SYS_PO, page: 225}
+  - id: OPR-SSC-05
+    name: Configured Items
+    page: 226
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Configure-to-order items with options must be promised, type: startEvent, lane: PROC_APP_ADMIN, page: 226, next: [S02]}
+      - {id: S02, name: "Choose the type of configured item and the structures that can be used (some structures cannot be used)", type: userTask, lane: PROC_APP_ADMIN, page: 226, next: [S03]}
+      - {id: S03, name: "Create work definitions for configured items that include resources for configurable options, marking operations as option dependent", type: userTask, lane: PROC_APP_ADMIN, page: 227, next: [S04]}
+      - {id: S04, name: Enable the Search Components and Resources attribute and set the ATP promising mode for configured items, type: userTask, lane: PROC_APP_ADMIN, page: 229, next: [S05]}
+      - {id: S05, name: "Schedule options on more than one level of an assemble-to-order item, and promise the configured item", type: serviceTask, lane: SYS_PO, page: 230, next: [E01]}
+      - {id: E01, name: Configured item promised, type: endEvent, lane: SYS_PO, page: 230}
+- id: OPR-MAD
+  name: Manage Demand
+  chapter: 5
+  page: 247
+  processes:
+  - id: OPR-MAD-01
+    name: Overview
+    page: 247
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+  - id: OPR-MAD-02
+    name: Check Availability
+    page: 253
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: A user wants to know when an order line can be fulfilled, type: startEvent, lane: PROC_APP_ADMIN, page: 253, next: [S02]}
+      - {id: S02, name: "Examine the order line attributes that affect the result (item, quantity, requested date, ship-to, shipping options)", type: userTask, lane: PROC_APP_ADMIN, page: 253, next: [S03]}
+      - {id: S03, name: "Check availability in Order Management; promising schedules the line, sets the scheduled ship and arrival dates, and returns an availability status", type: userTask, lane: PROC_APP_ADMIN, page: 254, next: [S04]}
+      - {id: S04, name: "View availability details, check availability and reschedule order lines, or modify lines without consuming supply", type: userTask, lane: PROC_APP_ADMIN, page: 255, next: [S05]}
+      - {id: S05, name: "Refresh the results before time expires, expecting results to differ as supply and demand change", type: userTask, lane: PROC_APP_ADMIN, page: 257, next: [S06]}
+      - {id: S06, name: "Understand how promising estimated availability for each ATP mode (supply chain search, database, lead time), and that collected planning data must be current", type: userTask, lane: PROC_APP_ADMIN, page: 258, notes: "If the ATP rule cannot be determined, no data was retrieved.", next: [E01]}
+      - {id: E01, name: Availability checked for the order line, type: endEvent, lane: PROC_APP_ADMIN, page: 259}
+  - id: OPR-MAD-03
+    name: Use the Availability Results
+    page: 260
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Availability results need to be turned into the right fulfillment decision, type: startEvent, lane: PROC_APP_ADMIN, page: 260, next: [S02]}
+      - {id: S02, name: Consider priority and change the order line priority if a higher priority order should get the supply, type: userTask, lane: PROC_APP_ADMIN, page: 261, next: [S03]}
+      - {id: S03, name: "Modify the rules or examine the data in the supply chain, and change values on fulfillment lines", type: userTask, lane: PROC_APP_ADMIN, page: 261, next: [S04]}
+      - {id: S04, name: Remove lines from shipment sets if they hold up the rest, type: userTask, lane: PROC_APP_ADMIN, page: 262, next: [S05]}
+      - {id: S05, name: "Create alternative fulfillment scenarios to reduce cost, sorted by priority (earliest date, lowest cost and so on), comparing build, raw material, transport and ship costs per unit", type: userTask, lane: PROC_APP_ADMIN, page: 262, next: [S06]}
+      - {id: S06, name: "Split a warehouse or substitute the item on a fulfillment line, considering dates and lead times", type: userTask, lane: PROC_APP_ADMIN, page: 272, next: [S07]}
+      - {id: S07, name: "Examine availability dates, including the earliest acceptable date in local time and the ship-to region or zone", type: userTask, lane: PROC_APP_ADMIN, page: 274, next: [S08]}
+      - {id: S08, name: "Use fulfillment analytics, aggregate batch scheduling metrics, and note why Quick Availability and Check Availability can return different results", type: userTask, lane: PROC_APP_ADMIN, page: 276, next: [E01]}
+      - {id: E01, name: Fulfillment decision made from availability results, type: endEvent, lane: PROC_APP_ADMIN, page: 278}
+  - id: OPR-MAD-04
+    name: Try Different Options
+    page: 279
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: The first availability result is not acceptable, type: startEvent, lane: PROC_APP_ADMIN, page: 279, next: [S02]}
+      - {id: S02, name: Examine the ATP rule that produced the result, type: userTask, lane: PROC_APP_ADMIN, page: 279, next: [S03]}
+      - {id: S03, name: Try different availability options and use Select and Schedule to pick the option to fulfill, type: userTask, lane: PROC_APP_ADMIN, page: 279, next: [S04]}
+      - {id: S04, name: "View availability details, including pegging properties of the supply", type: userTask, lane: PROC_APP_ADMIN, page: 281, next: [S05]}
+      - {id: S05, name: "See what supply is available and allocated: review supply availability by measure, supply allocation by cumulative available quantity, and across organizations (keeping the report data current)", type: userTask, lane: PROC_APP_ADMIN, page: 282, next: [E01]}
+      - {id: E01, name: Alternative fulfillment option selected, type: endEvent, lane: PROC_APP_ADMIN, page: 284}
+- id: OPR-FUF
+  name: Set Up Fulfillment Flows
+  chapter: 6
+  page: 285
+  processes:
+  - id: OPR-FUF-01
+    name: Drop Ship
+    page: 285
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: A sales order is fulfilled by drop ship from a supplier, type: startEvent, lane: PROC_APP_ADMIN, page: 285, next: [S02]}
+      - {id: S02, name: "Set up the global sourcing rule, assignment and drop ship validation organization so promising can identify suppliers and their capacity", type: userTask, lane: PROC_APP_ADMIN, page: 285, next: [S03]}
+      - {id: S03, name: "Use Check Availability to simulate fulfilling the order line, examining the attributes with drop ship fulfillment details and the supplier's current capacity", type: userTask, lane: PROC_APP_ADMIN, page: 285, next: [S04]}
+      - {id: S04, name: Respect any reservation that Order Management already made for the purchase order so no other sales order can use the reserved supply, type: serviceTask, lane: SYS_PO, page: 285, next: [S05]}
+      - {id: S05, name: "Open Actions > View Availability Details to see how supply is pegged; if pegged to a transfer, send a transfer order recommendation to Supply Chain Orchestration when scheduling", type: userTask, lane: PROC_APP_ADMIN, page: 285, notes: "If the quantity or requested date changes after reservation, the reserved supply is reused and only the extra quantity is recommended.", next: [E01]}
+      - {id: E01, name: Drop ship order promised, type: endEvent, lane: SYS_PO, page: 285}
+  - id: OPR-FUF-02
+    name: Back-to-Back
+    page: 286
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: A sales order for a back-to-back item is entered, type: startEvent, lane: PROC_APP_ADMIN, page: 286, next: [S02]}
+      - {id: S02, name: "Mark the item Back-to-Back Enabled in Product Management and set up promising for the flow (sourcing rules, ATP rules, material status, subinventory and collected entities)", type: userTask, lane: PROC_APP_ADMIN, page: 288, next: [S03]}
+      - {id: S03, name: "Create the sales order in Order Management, which sends the demand details to promising", type: userTask, lane: PROC_APP_ADMIN, page: 287, next: [S04]}
+      - {id: S04, name: "Promising analyses sources with sourcing rules and ATP rules, considers supply recommendations from Supply Chain Orchestration and selects the source that most closely meets demand, pegging supply to the order", type: serviceTask, lane: SYS_PO, page: 287, next: [S05]}
+      - {id: S05, name: "Send a supply recommendation to buy, make, transfer or use on-hand inventory to Supply Chain Orchestration", type: serviceTask, lane: SYS_PO, page: 287, next: [S06]}
+      - {id: S06, name: "Create the supply document: purchase order in Procurement, work order in Manufacturing, transfer order in Inventory Management, or a reservation request for on-hand inventory", type: serviceTask, lane: SYS_PO, page: 287, next: [S07]}
+      - {id: S07, name: "Send scheduling details to Order Management and Supply Chain Orchestration, and keep Global Order Promising and Inventory Management data aligned, using the correct web service and collection", type: serviceTask, lane: SYS_PO, page: 288, notes: Cancel a sales order before it ships so reservations and pegging are released., next: [S08]}
+      - {id: S08, name: Inventory Management reserves the received supply and ships the order to the customer, type: serviceTask, lane: SYS_PO, page: 287, next: [E01]}
+      - {id: E01, name: Back-to-back order fulfilled, type: endEvent, lane: SYS_PO, page: 292}
+  - id: OPR-FUF-03
+    name: Transfer
+    page: 293
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: A sales order is fulfilled by transferring supply from another organization, type: startEvent, lane: PROC_APP_ADMIN, page: 293, next: [S02]}
+      - {id: S02, name: "Set up promising to support the transfer flow with sourcing rules, ATP rules and collected data, including transfer orders for expense destinations", type: userTask, lane: PROC_APP_ADMIN, page: 294, next: [S03]}
+      - {id: S03, name: Promising selects the transfer source and sends a transfer order recommendation to Supply Chain Orchestration when it schedules the order, type: serviceTask, lane: SYS_PO, page: 293, next: [S04]}
+      - {id: S04, name: "Supply Chain Orchestration creates the transfer order in Inventory Management, which promising pegs to the sales order", type: serviceTask, lane: SYS_PO, page: 293, next: [E01]}
+      - {id: E01, name: Transfer flow order promised, type: endEvent, lane: SYS_PO, page: 293}
+- id: OPR-DPS
+  name: Use Database Promising or Source Promising
+  chapter: 7
+  page: 295
+  processes:
+  - id: OPR-DPS-01
+    name: Database Promising
+    page: 295
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Orders must be promised more quickly and accurately for standard flows, type: startEvent, lane: PROC_APP_ADMIN, page: 295, next: [S02]}
+      - {id: S02, name: "Choose database promising for the standard flow when the sourcing rule source type is Buy From or Transfer From, for a manufactured item with a bill of resources, and for drop shipments and configured items", type: userTask, lane: PROC_APP_ADMIN, page: 295, next: [S03]}
+      - {id: S03, name: "Do you use profitable-to-promise on a drop ship order?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 295, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: Create an ATP rule with Profitable to Promise enabled and assign the item to the Drop Ship Validation Organization, type: userTask, lane: PROC_APP_ADMIN, page: 295, next: [S05]}
+      - {id: S05, name: "Calculate configured item lead time as the root parent lead time plus the longest option lead time at each hierarchy level, and consume the supplier capacity set in the approved supplier list according to the supplier's calendar", type: serviceTask, lane: SYS_PO, page: 296, next: [S06]}
+      - {id: S06, name: "Set the work definition and product management attributes that affect promising (create supply, consume transfers at the same time), and check the flows and features database promising cannot support", type: userTask, lane: PROC_APP_ADMIN, page: 298, next: [S07]}
+      - {id: S07, name: "Set the promising horizon and other order promising options: locking, time zone, model analysis and general options, plus REST API and SOAP, suppliers and supplier capacity", type: userTask, lane: PROC_APP_ADMIN, page: 300, next: [E01]}
+      - {id: E01, name: Database promising configured, type: endEvent, lane: PROC_APP_ADMIN, page: 304}
+  - id: OPR-DPS-02
+    name: Source Promising
+    page: 303
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Orders must be promised with a search of the supply chain, type: startEvent, lane: PROC_APP_ADMIN, page: 305, next: [S02]}
+      - {id: S02, name: "Choose source promising and set the assignment levels (ATP rule and sourcing rule assignments) it uses", type: userTask, lane: PROC_APP_ADMIN, page: 305, next: [S03]}
+      - {id: S03, name: "Promise the order line: search the supply chain for sources according to the rules and consume supply along the chosen path", type: serviceTask, lane: SYS_PO, page: 306, next: [S04]}
+      - {id: S04, name: "Troubleshoot setup problems, for example No Data was Retrieved, which can mean the ATP rule or collected data is missing", type: userTask, lane: PROC_APP_ADMIN, page: 309, next: [E01]}
+      - {id: E01, name: Source promising in use, type: endEvent, lane: PROC_APP_ADMIN, page: 309}
+- id: OPR-TRO
+  name: Troubleshoot
+  chapter: 8
+  page: 309
+  processes:
+  - id: OPR-TRO-01
+    name: Overview
+    page: 309
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+  - id: OPR-TRO-02
+    name: Troubleshoot Setup Problems in Order Promising
+    page: 309
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.
+  - id: OPR-TRO-03
+    name: Troubleshoot Performance Problems in Order Promising
+    page: 312
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Order promising supports sales-order fulfillment. Confirm with the first question.

@@ -1,0 +1,711 @@
+# Process catalog -- Financials for the Americas (FAM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FAM
+  name: Financials for the Americas
+  product: Oracle Fusion Cloud Financials
+  title: Using Financials for the Americas
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/faufa/using-financials-for-the-americas.pdf
+  source_part_no: G59664-01
+  source_file: faufa_26d_using-financials-for-the-americas.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/faufa/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/fam_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FAM-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: FAM-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: FAM-FIM
+  name: Financials for Mexico
+  chapter: 1
+  page: 1
+  processes:
+  - id: FAM-FIM-01
+    name: General Ledger Reporting
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Mexico. Enable Journals for Mexico and Chart of Accounts for Mexico so they can be run from Scheduled Processes. The Tax Administration Services (SAT) is the fiscal authority named for later uploads; it is not a lane. Chart of accounts mapping, the trial balance, and the auxiliary report on printed pages 3-35 are not in this flow."
+    steps:
+      - {id: S01, name: Mexican general ledger reports need to be enabled, type: startEvent, lane: IT_SEC_MGR, page: 1, next: [S02]}
+      - {id: S02, name: Sign in as IT Security Manager and open the Security Console, type: userTask, lane: IT_SEC_MGR, page: 1, next: [S03]}
+      - {id: S03, name: Create a role with Role Code Mexico_Reports_Custom, type: userTask, lane: IT_SEC_MGR, page: 1, next: [S04]}
+      - {id: S04, name: Add the chart of accounts and journal entry privileges for Mexico, type: userTask, lane: IT_SEC_MGR, page: 1, next: [S05]}
+      - {id: S05, name: Assign the job role to users such as the Mexican Manager and save, type: userTask, lane: IT_SEC_MGR, page: 1, next: [S06]}
+      - {id: S06, name: Sign in as Application Implementation Consultant and add data access for the job role, type: userTask, lane: APP_IMPL, page: 1, next: [S07]}
+      - {id: S07, name: Add the security contexts and submit the final process, type: userTask, lane: APP_IMPL, page: 2, next: [E01]}
+      - {id: E01, name: The Mexican reporting processes can be run from Scheduled Processes, type: endEvent, lane: GL_MGR, page: 2}
+  - id: FAM-FIM-02
+    name: FAQs for General Ledger Reporting
+    page: 35
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+  - id: FAM-FIM-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FAM-FIB
+  name: Financials for Brazil
+  chapter: 2
+  page: 37
+  processes:
+  - id: FAM-FIB-01
+    name: Fiscal Document Generation
+    page: 37
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. A fiscal document is XML, or paper DANFE with the goods. Service documents are approved by a city tax authority. A mixed invoice produces one document for the state or federal tax authority and one service document per service line. Void, cancel, and contingency are named but not in this flow. Corporate card collection documents, export attributes, and VAT reform setup on printed pages 38-60 are not in this flow. Third-party software is not a system lane."
+    steps:
+      - {id: S01, name: A Brazil business unit transaction needs a fiscal document, type: startEvent, lane: FIN_APP_ADMIN, page: 37, next: [S02]}
+      - {id: S02, name: Confirm Enable Fiscal Document Processing is selected, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [S03]}
+      - {id: S03, name: "Which workflow generates the fiscal document?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 37, next: [{to: S04, label: Receivables workflow}, {to: S05, label: Shipment workflow}]}
+      - {id: S04, name: Generate the fiscal document from the receivables invoice, type: userTask, lane: BILL_SPEC, page: 37, next: [S06]}
+      - {id: S05, name: Generate the fiscal document for an internal material transfer or return to supplier, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [S06]}
+      - {id: S06, name: "How is the fiscal document sent to the tax authority?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 37, next: [{to: S07, label: Third party software}, {to: S08, label: Manually upload}]}
+      - {id: S07, name: Extract the fiscal document for third party software, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [S09]}
+      - {id: S08, name: Manually upload the fiscal document to the tax authority portal, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [S09]}
+      - {id: S09, name: Capture the approval or rejection status, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [E01]}
+      - {id: E01, name: The fiscal document validation status is recorded, type: endEvent, lane: FIN_APP_ADMIN, page: 37}
+  - id: FAM-FIB-02
+    name: Fiscal Document Capture
+    page: 60
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. Documents arrive manually or by import. If notified tax and calculated tax differ beyond tolerance, the document is held so tax setup can be rectified or the supplier can issue a complementary fiscal document. That hold choice is not a separate branch here. Spreadsheet column lists and complementary and freight tax tables on printed pages 60-66 are not steps."
+    steps:
+      - {id: S01, name: A supplier fiscal document is received, type: startEvent, lane: AP_SPEC, page: 60, next: [S02]}
+      - {id: S02, name: "How is the fiscal document received?", type: exclusiveGateway, lane: AP_SPEC, page: 60, next: [{to: S03, label: manually}, {to: S04, label: import}]}
+      - {id: S03, name: Enter the physical document and calculate or validate tax, type: userTask, lane: AP_SPEC, page: 61, next: [S06]}
+      - {id: S04, name: Open the Inbound Fiscal Document Import template, type: userTask, lane: AP_SPEC, page: 62, next: [S05]}
+      - {id: S05, name: Load the file and submit Import Inbound Fiscal Document Attributes, type: userTask, lane: AP_SPEC, page: 63, next: [S06]}
+      - {id: S06, name: Validate the document and create the receipt and Payables invoice, type: serviceTask, lane: SYS_AP, page: 60, next: [E01]}
+      - {id: E01, name: The supplier fiscal document is captured, type: endEvent, lane: AP_SPEC, page: 60}
+  - id: FAM-FIB-03
+    name: Transaction Taxes
+    page: 68
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "No L4 flow built: Brazil transaction tax overview, worked examples, and amount tables on printed pages 68-75, no procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Start tax setup for Brazil, type: startEvent, lane: FIN_APP_ADMIN, page: 68, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 68, next: [{to: S03, label: Tax Regime}, {to: S04, label: Taxes}, {to: S05, label: Tax Rates}, {to: S06, label: Taxable Basis Formula}, {to: S07, label: Tax Calculation Formula}, {to: S08, label: Tax Registrations}, {to: S09, label: Tax Rules}]}
+      - {id: S03, name: Create compounding precedence, type: userTask, lane: FIN_APP_ADMIN, page: 74, notes: "Set for IPI on ICMS; also for ICMS on ICMS-ST or ICMS (Differential).", next: [E01]}
+      - {id: S04, name: "Set default applicability, taxable basis formula and tax calculation formula", type: userTask, lane: FIN_APP_ADMIN, page: 74, notes: Override defaults for taxes like IPI and ICMS-ST when rules are configured., next: [E01]}
+      - {id: S05, name: Revise the rate type, type: userTask, lane: FIN_APP_ADMIN, page: 74, notes: Manually correct if IPI is based on quantity instead of percentage., next: [E01]}
+      - {id: S06, name: Create compounding and additional data setup, type: userTask, lane: FIN_APP_ADMIN, page: 74, notes: "Includes IPI on ICMS; price thresholds or value additions for ICMS-ST.", next: [E01]}
+      - {id: S07, name: Create compounding, type: userTask, lane: FIN_APP_ADMIN, page: 74, notes: "For taxes like ICMS (differential) and ICMS-ST to compound on ICMS.", next: [E01]}
+      - {id: S08, name: Mark self-assessment, type: userTask, lane: FIN_APP_ADMIN, page: 74, notes: "Correct tax registration records for ICMS (Differential) and ICMS-ST.", next: [E01]}
+      - {id: S09, name: Update list of values, type: userTask, lane: FIN_APP_ADMIN, page: 74, notes: Manually configure all values for rules based on a list of values., next: [E01]}
+      - {id: E01, name: End tax setup, type: endEvent, lane: FIN_APP_ADMIN, page: 74}
+  - id: FAM-FIB-04
+    name: Receivables
+    page: 75
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. Collection documents are sent to the customer bank and the bank return creates receipts. PIX key setup and the document numbering checklist on printed pages 76-82 are not in this flow. A remittance batch can be canceled before the bank return."
+    steps:
+      - {id: S01, name: An approved fiscal document makes a receivable available for collection, type: startEvent, lane: AR_SPEC, page: 75, next: [S02]}
+      - {id: S02, name: Complete the Receivables transaction after fiscal document approval, type: userTask, lane: AR_SPEC, page: 75, next: [S03]}
+      - {id: S03, name: "How are installments selected for the remittance batch?", type: exclusiveGateway, lane: AR_SPEC, page: 76, next: [{to: S04, label: automatically}, {to: S05, label: manually}]}
+      - {id: S04, name: Select installments automatically from the selection criteria, type: serviceTask, lane: SYS_AR, page: 76, next: [S06]}
+      - {id: S05, name: Select installments manually for the remittance batch, type: userTask, lane: AR_SPEC, page: 76, next: [S06]}
+      - {id: S06, name: Create collection documents and review the batch, type: userTask, lane: AR_SPEC, page: 76, next: [S07]}
+      - {id: S07, name: Generate the remittance file in the assigned bank format, type: serviceTask, lane: SYS_AR, page: 76, next: [S08]}
+      - {id: S08, name: Import the bank return and create receipts, type: serviceTask, lane: SYS_AR, page: 76, next: [E01]}
+      - {id: E01, name: Receipts are created from the bank return, type: endEvent, lane: AR_SPEC, page: 76}
+  - id: FAM-FIB-05
+    name: Payables
+    page: 83
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. The installment stays on hold until a collection document is associated. Late-payment interest and the bank-return file layout on printed pages 84-91 are not in this flow."
+    steps:
+      - {id: S01, name: A supplier collection document is ready to associate to an invoice, type: startEvent, lane: AP_SPEC, page: 83, next: [S02]}
+      - {id: S02, name: Create the invoice with Invoices for Brazil and collection document processing enabled, type: userTask, lane: AP_SPEC, page: 83, next: [S03]}
+      - {id: S03, name: Place the installment on hold until a collection document is associated, type: serviceTask, lane: SYS_AP, page: 83, next: [S04]}
+      - {id: S04, name: Enter or import the collection document, type: userTask, lane: AP_SPEC, page: 84, next: [S05]}
+      - {id: S05, name: Try to associate the collection document automatically, type: serviceTask, lane: SYS_AP, page: 84, next: [S06]}
+      - {id: S06, name: "Was the collection document associated?", type: exclusiveGateway, lane: SYS_AP, page: 84, next: [{to: S07, label: automatic}, {to: S08, label: manual}]}
+      - {id: S07, name: Remove the invoice hold, type: serviceTask, lane: SYS_AP, page: 84, next: [E01]}
+      - {id: S08, name: Associate the installment to the collection document manually, type: userTask, lane: AP_SPEC, page: 84, next: [S07]}
+      - {id: E01, name: The installment is associated and the hold is removed, type: endEvent, lane: AP_SPEC, page: 84}
+- id: FAM-TOP
+  name: How To Topics
+  chapter: 3
+  page: 91
+  processes:
+  - id: FAM-TOP-01
+    name: Capture Fiscal Documents of Purchase Orders
+    page: 91
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. The import account is scm/BrazilSEFAZSupplierMessages/import. SEFAZ is named only in that account path and is not a lane. Receipt tax option setup and tax scenario tables on printed pages 91-94, and manual fiscal document entry, are not in this flow."
+    steps:
+      - {id: S01, name: A purchase order fiscal document XML is ready to import, type: startEvent, lane: AP_SPEC, page: 94, next: [S02]}
+      - {id: S02, name: Upload the zip file to scm/BrazilSEFAZSupplierMessages/import, type: userTask, lane: AP_SPEC, page: 94, next: [S03]}
+      - {id: S03, name: Submit Import Brazil Electronic Documents, type: serviceTask, lane: SYS_FIN, page: 94, next: [S04]}
+      - {id: S04, name: Submit Import Electronic Fiscal Documents, type: serviceTask, lane: SYS_FIN, page: 94, next: [S05]}
+      - {id: S05, name: Review the imported fiscal document, type: userTask, lane: AP_SPEC, page: 95, next: [S06]}
+      - {id: S06, name: Capture fiscal attributes and validate the fiscal document, type: userTask, lane: AP_SPEC, page: 95, next: [S07]}
+      - {id: S07, name: "Did validation find a hold or validation error?", type: exclusiveGateway, lane: AP_SPEC, page: 95, next: [{to: S08, label: hold or validation error}, {to: S09, label: no hold or validation error}]}
+      - {id: S08, name: Correct the information and release the hold, type: userTask, lane: AP_SPEC, page: 95, next: [S06]}
+      - {id: S09, name: Confirm item deliveries, type: userTask, lane: AP_SPEC, page: 95, next: [S10]}
+      - {id: S10, name: Validate until the status is Captured, type: userTask, lane: AP_SPEC, page: 95, next: [S11]}
+      - {id: S11, name: Create the receipt and Payables invoice, type: serviceTask, lane: SYS_AP, page: 95, next: [S12]}
+      - {id: S12, name: Transfer receiving to costing and create receipt accounting distributions, type: userTask, lane: AP_SPEC, page: 95, next: [S13]}
+      - {id: S13, name: Review the generated Payables invoice, type: userTask, lane: AP_SPEC, page: 95, next: [E01]}
+      - {id: E01, name: The purchase order fiscal document is captured, type: endEvent, lane: AP_SPEC, page: 95}
+  - id: FAM-TOP-02
+    name: Configure and Use Localization Document Numbering for Receivables Transactions
+    page: 98
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Localization document numbering for Receivables. The country is selected in Manage Localization Document Numbering. Sequence End Value is available only for Colombia. Prefix, suffix, minimum digits, and separator are format attributes, not steps. The transition from standard document sequencing on printed page 102 is not in this flow."
+    steps:
+      - {id: S01, name: A Receivables transaction number format is needed, type: startEvent, lane: FIN_APP_ADMIN, page: 98, next: [S02]}
+      - {id: S02, name: Create the document sequence category, type: userTask, lane: FIN_APP_ADMIN, page: 100, next: [S03]}
+      - {id: S03, name: Create the Receivables document sequence and assign the category, type: userTask, lane: FIN_APP_ADMIN, page: 100, next: [S04]}
+      - {id: S04, name: Download the Create Document Numbering spreadsheet for the country and business unit, type: userTask, lane: FIN_APP_ADMIN, page: 100, next: [S05]}
+      - {id: S05, name: Define the Receivables transaction number format in the spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 100, next: [S06]}
+      - {id: S06, name: Stamp the formatted number when the transaction is completed, type: serviceTask, lane: SYS_AR, page: 98, next: [E01]}
+      - {id: E01, name: The Receivables transaction number is formatted, type: endEvent, lane: AR_SPEC, page: 98}
+  - id: FAM-TOP-03
+    name: Configure Fiscal Documents for Brazil
+    page: 107
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Brazil. This flow is only the opening enablement. Geography, fiscal attribute templates, generation controls, IBGE codes, fuel codes, the service fiscal document flow, NCM catalogs, CFOP, and intended use on printed pages 108-123 are not in this flow and the section must be split for those setups."
+    steps:
+      - {id: S01, name: Brazil fiscal document processing needs to be enabled, type: startEvent, lane: FIN_APP_ADMIN, page: 107, next: [S02]}
+      - {id: S02, name: Opt in to Regional Localization and select Brazil, type: userTask, lane: FIN_APP_ADMIN, page: 107, next: [S03]}
+      - {id: S03, name: Create localization system options and select Enable Fiscal Document Processing, type: userTask, lane: FIN_APP_ADMIN, page: 108, next: [E01]}
+      - {id: E01, name: Fiscal document processing is enabled for the business unit, type: endEvent, lane: FIN_APP_ADMIN, page: 108}
+  - id: FAM-TOP-04
+    name: Configure Tax Registrations for Brazil
+    page: 123
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Brazil. Registration numbers named here are CNPJ, CPF, IE, IM, and SUFRAMA. Duplicate validation levels are All party types, Customers, No validation, Same party type, Suppliers, and Third parties. First-party CNPJ and the other registration procedures on printed pages 124-132 are not in this flow."
+    steps:
+      - {id: S01, name: Brazil tax registration validation needs to be set, type: startEvent, lane: TAX_ADMIN, page: 123, next: [S02]}
+      - {id: S02, name: Edit the Brazil tax reporting type, type: userTask, lane: TAX_ADMIN, page: 123, next: [S03]}
+      - {id: S03, name: Set the validation level to Warning or Error, type: userTask, lane: TAX_ADMIN, page: 124, next: [S04]}
+      - {id: S04, name: Set the duplicate validation level and save, type: userTask, lane: TAX_ADMIN, page: 124, next: [E01]}
+      - {id: E01, name: Tax registration validation controls are saved, type: endEvent, lane: TAX_ADMIN, page: 124}
+  - id: FAM-TOP-05
+    name: Enter Fiscal Documents in Payables
+    page: 132
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "The section overview says to configure a fiscal document, then create it, then import it. Configure is not given as steps in this section. The worked create path is a service invoice."
+    steps:
+      - {id: S01, name: A fiscal document is ready to enter in Payables, type: startEvent, lane: AP_SPEC, page: 132, next: [S02]}
+      - {id: S02, name: Create the invoice and set each line product type to Service, type: userTask, lane: AP_SPEC, page: 132, next: [S03]}
+      - {id: S03, name: Associate fiscal attributes and select the legal reporting unit and payment option, type: userTask, lane: AP_SPEC, page: 132, next: [S04]}
+      - {id: S04, name: Submit Import Inbound Fiscal Document Attributes, type: userTask, lane: AP_SPEC, page: 134, next: [E01]}
+      - {id: E01, name: The Payables fiscal document import is submitted, type: endEvent, lane: AP_SPEC, page: 134}
+  - id: FAM-TOP-06
+    name: Manage General Fiscal Documents
+    page: 136
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Fiscal attributes on printed pages 140-142 are a field list, including determinant types Goods shipment, Internal material transfers, Return to supplier, Service invoice, Mixed invoice, Return material authorization, and Exportation Invoice. They are not separate steps. Fiscal document return processing on printed pages 147-157 is the third-party return and is not in this flow. The fiscal partner is not a lane."
+    steps:
+      - {id: S01, name: A transaction is ready for a fiscal document, type: startEvent, lane: BILL_SPEC, page: 139, next: [S02]}
+      - {id: S02, name: Request a fiscal document from the transaction, type: userTask, lane: BILL_SPEC, page: 139, next: [S03]}
+      - {id: S03, name: Update fiscal attributes and submit, type: userTask, lane: BILL_SPEC, page: 139, next: [S04]}
+      - {id: S04, name: Generate the fiscal document, type: userTask, lane: BILL_SPEC, page: 144, next: [S05]}
+      - {id: S05, name: Submit Send Fiscal Documents to Tax Authority, type: serviceTask, lane: SYS_FIN, page: 146, next: [E01]}
+      - {id: E01, name: The extract file is available for the fiscal partner, type: endEvent, lane: BILL_SPEC, page: 146}
+  - id: FAM-TOP-07
+    name: Manage Complementary Fiscal Documents for Brazil
+    page: 158
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Brazil complementary fiscal documents use fiscal flow STANDARD COMPL. The quantity-correction type is printed as Quantify. A price or quantity correction can create a receipt and a Payables invoice. A tax correction creates a Payables invoice and does not create a receipt. Debit memo setup on printed page 160 is not in this flow."
+    steps:
+      - {id: S01, name: A complementary fiscal document is needed for a correction, type: startEvent, lane: FIN_APP_ADMIN, page: 161, next: [S02]}
+      - {id: S02, name: Add a fiscal document with fiscal flow STANDARD COMPL and the parent document, type: userTask, lane: FIN_APP_ADMIN, page: 161, next: [S03]}
+      - {id: S03, name: "Which correction type is entered?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 161, next: [{to: S04, label: Price}, {to: S07, label: Quantify}, {to: S10, label: Tax}]}
+      - {id: S04, name: Select type Price and enter the Fiscal Document Tax Amount, type: userTask, lane: FIN_APP_ADMIN, page: 161, next: [S05]}
+      - {id: S05, name: "Did price-correction validation find a hold?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 161, next: [{to: S06, label: hold or validation error}, {to: S13, label: no hold or validation error}]}
+      - {id: S06, name: Release the price-correction hold and validate again, type: userTask, lane: FIN_APP_ADMIN, page: 161, next: [S05]}
+      - {id: S07, name: Select type Quantify and confirm item deliveries, type: userTask, lane: FIN_APP_ADMIN, page: 162, next: [S08]}
+      - {id: S08, name: "Did quantity-correction validation find a hold?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 162, next: [{to: S09, label: hold or validation error}, {to: S14, label: no hold or validation error}]}
+      - {id: S09, name: Release the quantity-correction hold and validate again, type: userTask, lane: FIN_APP_ADMIN, page: 162, next: [S08]}
+      - {id: S10, name: Select type Tax and enter the tax lines manually, type: userTask, lane: FIN_APP_ADMIN, page: 163, next: [S11]}
+      - {id: S11, name: "Did tax-correction validation find a hold?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 163, next: [{to: S12, label: hold or validation error}, {to: S16, label: no hold or validation error}]}
+      - {id: S12, name: Release the tax-correction hold and validate again, type: userTask, lane: FIN_APP_ADMIN, page: 163, next: [S11]}
+      - {id: S13, name: Review the Payables invoice that includes the price correction, type: userTask, lane: AP_SPEC, page: 162, next: [E01]}
+      - {id: S14, name: Create the receipt and Payables invoice for the quantity correction, type: serviceTask, lane: SYS_AP, page: 162, next: [S15]}
+      - {id: S15, name: Transfer the quantity correction to costing and review the invoice, type: userTask, lane: AP_SPEC, page: 162, next: [E02]}
+      - {id: S16, name: Create the Payables invoice for the tax correction without a receipt, type: serviceTask, lane: SYS_AP, page: 163, next: [E03]}
+      - {id: E01, name: The price-correction invoice is reviewed, type: endEvent, lane: AP_SPEC, page: 162}
+      - {id: E02, name: The quantity-correction receipt and invoice are created, type: endEvent, lane: AP_SPEC, page: 162}
+      - {id: E03, name: The tax-correction invoice is created without a receipt, type: endEvent, lane: AP_SPEC, page: 163}
+  - id: FAM-TOP-08
+    name: Generate a Fiscal Documents for Sales Order Shipments
+    page: 164
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil sales order shipments. The sales order must be in Brazilian Reais. Taxes are calculated from shipment tax determinants. The fiscal partner and the tax authority are not lanes. Charge-item catalogs on printed pages 167-169 are not in this flow. Automatic ship confirm is an optional shipping parameter and is not in this flow."
+    steps:
+      - {id: S01, name: A sales order shipment needs a fiscal document, type: startEvent, lane: FIN_APP_ADMIN, page: 166, next: [S02]}
+      - {id: S02, name: "Enter the shipping method, CFOP, and product type Goods, then save", type: userTask, lane: FIN_APP_ADMIN, page: 166, next: [S03]}
+      - {id: S03, name: Request the fiscal document, type: userTask, lane: FIN_APP_ADMIN, page: 166, next: [S04]}
+      - {id: S04, name: "Did the shipment pass both validations?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 166, next: [{to: S05, label: passes both validations}, {to: E02, label: validation error}]}
+      - {id: S05, name: Update fiscal attributes and submit, type: userTask, lane: FIN_APP_ADMIN, page: 166, next: [S06]}
+      - {id: S06, name: Generate the fiscal document number and fiscal document key, type: serviceTask, lane: SYS_FIN, page: 167, next: [S07]}
+      - {id: S07, name: Extract and send the shipment fiscal document to the partner, type: userTask, lane: FIN_APP_ADMIN, page: 167, next: [S08]}
+      - {id: S08, name: "If the fiscal document status is Approved, click Ship Confirm", type: userTask, lane: FIN_APP_ADMIN, page: 167, next: [E01]}
+      - {id: E01, name: The sales order shipment is confirmed, type: endEvent, lane: FIN_APP_ADMIN, page: 167}
+      - {id: E02, name: The fiscal document status is Validation Error or Errors, type: endEvent, lane: FIN_APP_ADMIN, page: 166}
+  - id: FAM-TOP-09
+    name: Generate Fiscal Documents in Foreign Currency to Local Currency
+    page: 170
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. Currency exchange is always from the sales order currency to Brazilian Real. The feature is restricted to sales order shipments. Missing conversion rate or conversion date raises a validation error. Lookup code JG_35500622 on ORA_ERP_CONTROLLED_CONFIG enables the feature."
+    steps:
+      - {id: S01, name: A foreign-currency sales order shipment needs a fiscal document in Brazilian Real, type: startEvent, lane: FIN_APP_ADMIN, page: 172, next: [S02]}
+      - {id: S02, name: Enable lookup code JG_35500622, type: userTask, lane: FIN_APP_ADMIN, page: 172, next: [S03]}
+      - {id: S03, name: Enter the currency conversion rate and conversion date on the fiscal attributes, type: userTask, lane: FIN_APP_ADMIN, page: 172, next: [S04]}
+      - {id: S04, name: Convert the foreign-currency amounts to Brazilian Real, type: serviceTask, lane: SYS_FIN, page: 170, next: [E01]}
+      - {id: E01, name: The fiscal document shows amounts in Brazilian Real, type: endEvent, lane: FIN_APP_ADMIN, page: 170}
+  - id: FAM-TOP-10
+    name: Manage Document Numbering for Receivables Transactions for Argentina
+    page: 173
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Argentina. The document number is the document letter, branch number, and document sequence, stamped on Complete. It applies only to business units with Argentina document numbering. Electronic credit invoice numbering on printed pages 177-180 is not in this flow."
+    steps:
+      - {id: S01, name: Argentina Receivables transactions need document numbers, type: startEvent, lane: FIN_APP_ADMIN, page: 173, next: [S02]}
+      - {id: S02, name: Set Enable Argentina Document Numbering to Yes for the business unit, type: userTask, lane: FIN_APP_ADMIN, page: 173, next: [S03]}
+      - {id: S03, name: Create and assign party fiscal classification codes to customers, type: userTask, lane: FIN_APP_ADMIN, page: 174, next: [S04]}
+      - {id: S04, name: Create Receivables transaction types for sales transactions, type: userTask, lane: FIN_APP_ADMIN, page: 174, next: [S05]}
+      - {id: S05, name: Create document sequence categories and document sequences, type: userTask, lane: FIN_APP_ADMIN, page: 174, next: [S06]}
+      - {id: S06, name: Stamp the document number when the transaction is completed, type: serviceTask, lane: SYS_AR, page: 173, next: [E01]}
+      - {id: E01, name: The Argentina document number is stamped on the transaction, type: endEvent, lane: AR_SPEC, page: 173}
+  - id: FAM-TOP-11
+    name: Manage Fiscal Documents Approvals Through a Third Party
+    page: 180
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "A fiscal partner formats the XML, communicates with the tax authority, and is not a lane. The parameter table on printed pages 182-183 is not steps. Between the extract and the return import, the partner sends the document and receives the tax authority response. BI Publisher layout steps on printed pages 197-198 are not in this flow."
+    steps:
+      - {id: S01, name: A generated fiscal document needs approval through a third party, type: startEvent, lane: FIN_APP_ADMIN, page: 181, next: [S02]}
+      - {id: S02, name: "Where is Send Fiscal Documents to Tax Authority submitted?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 182, next: [{to: S03, label: Manage Fiscal Document Generation}, {to: S04, label: Scheduled Processes}]}
+      - {id: S03, name: Submit Send Fiscal Documents to Tax Authority from the Actions menu, type: userTask, lane: BILL_SPEC, page: 182, next: [S05]}
+      - {id: S04, name: Schedule Send Fiscal Documents to Tax Authority, type: userTask, lane: FIN_APP_ADMIN, page: 182, next: [S05]}
+      - {id: S05, name: Run Send Fiscal Documents to Tax Authority and Fiscal Documents Report, type: serviceTask, lane: SYS_FIN, page: 182, next: [S06]}
+      - {id: S06, name: Change the status from Generated to Sent, type: serviceTask, lane: SYS_FIN, page: 182, next: [S07]}
+      - {id: S07, name: Create the return file with TaxAuthorityReturnImportTemplate, type: userTask, lane: FIN_APP_ADMIN, page: 198, next: [S08]}
+      - {id: S08, name: Import the tax authority return, type: serviceTask, lane: SYS_FIN, page: 198, next: [E01]}
+      - {id: E01, name: The tax authority return is imported, type: endEvent, lane: FIN_APP_ADMIN, page: 198}
+  - id: FAM-TOP-12
+    name: Manage Fiscal Documents for Manual Receivables Invoices
+    page: 199
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. Goods invoices are approved by SEFAZ. Service invoices are approved by the business Tax Authority. Mixed invoices are approved by both. SEFAZ and the business Tax Authority are not lanes. Currency is BRL - Brazilian Real."
+    steps:
+      - {id: S01, name: A manual Receivables invoice needs a fiscal document, type: startEvent, lane: BILL_SPEC, page: 199, next: [S02]}
+      - {id: S02, name: "Which invoice is created?", type: exclusiveGateway, lane: BILL_SPEC, page: 199, next: [{to: S03, label: goods invoices}, {to: S04, label: service invoices}, {to: S05, label: mixed invoices}]}
+      - {id: S03, name: Create a goods invoice in Brazilian Real, type: userTask, lane: BILL_SPEC, page: 199, next: [S06]}
+      - {id: S04, name: Create a service invoice in Brazilian Real, type: userTask, lane: BILL_SPEC, page: 199, next: [S06]}
+      - {id: S05, name: Create a mixed invoice in Brazilian Real, type: userTask, lane: BILL_SPEC, page: 199, next: [S06]}
+      - {id: S06, name: "Enter the bill-to, ship-to, legal entity, and invoice lines", type: userTask, lane: BILL_SPEC, page: 199, next: [E01]}
+      - {id: E01, name: The manual Receivables invoice is entered for fiscal document generation, type: endEvent, lane: BILL_SPEC, page: 199}
+  - id: FAM-TOP-13
+    name: Manage Fiscal Documents for Imported Receivables Invoices
+    page: 201
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Imported Receivables invoices use AutoInvoice with fiscal attributes. The spreadsheet is for rows that failed validation. Interface column lists are not steps. Oracle ERP Integration import is named as a fourth method and is not given as further steps in this flow."
+    steps:
+      - {id: S01, name: Fiscal attributes are ready to import for Receivables invoices, type: startEvent, lane: BILL_SPEC, page: 201, next: [S02]}
+      - {id: S02, name: Import fiscal attributes to the interface tables, type: userTask, lane: BILL_SPEC, page: 201, next: [S03]}
+      - {id: S03, name: Run Import AutoInvoice with Fiscal Attributes, type: serviceTask, lane: SYS_AR, page: 205, next: [S04]}
+      - {id: S04, name: "Did fiscal attribute validation fail?", type: exclusiveGateway, lane: BILL_SPEC, page: 206, next: [{to: S05, label: failed validation}, {to: E01, label: imported successfully}]}
+      - {id: S05, name: Correct the rows in the Spreadsheet for Fiscal Attribute Corrections, type: userTask, lane: BILL_SPEC, page: 206, next: [S03]}
+      - {id: E01, name: The imported Receivables invoices are created, type: endEvent, lane: BILL_SPEC, page: 201}
+  - id: FAM-TOP-14
+    name: Manage Fiscal Document Variations
+    page: 207
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil cancellation. The fiscal partner generates the cancellation XML and communicates with the tax authority. Neither is a lane. Void, contingency types, and regularization on printed pages 213-226 are not in this flow and the section must be split for those variations."
+    steps:
+      - {id: S01, name: A fiscal document needs to be canceled, type: startEvent, lane: FIN_APP_ADMIN, page: 209, next: [S02]}
+      - {id: S02, name: Select Cancel Fiscal Document, type: userTask, lane: FIN_APP_ADMIN, page: 209, next: [S03]}
+      - {id: S03, name: Generate the fiscal document to verify the cancellation information, type: serviceTask, lane: SYS_FIN, page: 209, next: [S04]}
+      - {id: S04, name: Send the cancellation request and set the status to Sent, type: serviceTask, lane: SYS_FIN, page: 209, next: [S05]}
+      - {id: S05, name: Import the tax authority response, type: serviceTask, lane: SYS_FIN, page: 209, next: [S06]}
+      - {id: S06, name: "Was the cancellation request approved?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 209, next: [{to: E01, label: approved}, {to: S07, label: validation errors}]}
+      - {id: S07, name: "Where was the fiscal document generated?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 210, next: [{to: S08, label: generated in Receivables}, {to: S09, label: generated based on the shipment}]}
+      - {id: S08, name: Manually void the Receivables transaction, type: userTask, lane: BILL_SPEC, page: 210, next: [E02]}
+      - {id: S09, name: Unassign the shipment lines, type: userTask, lane: FIN_APP_ADMIN, page: 210, next: [E03]}
+      - {id: E01, name: The fiscal document status is Canceled, type: endEvent, lane: FIN_APP_ADMIN, page: 209}
+      - {id: E02, name: The Receivables transaction is voided after the status returns to Approved, type: endEvent, lane: BILL_SPEC, page: 210}
+      - {id: E03, name: The shipment lines are unassigned after the status returns to Approved, type: endEvent, lane: FIN_APP_ADMIN, page: 210}
+  - id: FAM-TOP-15
+    name: Manage Transaction Taxes for Brazil
+    page: 226
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "No L4 flow built: Brazil tax formula and rate configuration catalog on printed pages 226-255, section must be split. Confirm at review."
+    steps:
+      - {id: S01, name: Start managing transaction taxes, type: startEvent, lane: FIN_APP_ADMIN, page: 226, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 231, next: [{to: S03, label: Manage Tax Formulas}, {to: S04, label: Manage Tax Regimes}, {to: S05, label: Create Taxable Basis Rule}, {to: S06, label: Create Tax Rate}, {to: S07, label: Create tax rate rule for IPI at specific rates}, {to: S08, label: Setup ICMS-ST with MVA/adjusted MVA}, {to: S09, label: Operational Flow}]}
+      - {id: S03, name: Configure taxable basis formulas, type: userTask, lane: FIN_APP_ADMIN, page: 231, notes: "Includes Line Amount (standard), IPI with optional freight/discount additions, and MVA-enabled formulas for ICMS-ST.", next: [E01]}
+      - {id: S04, name: Configure tax regimes, type: userTask, lane: FIN_APP_ADMIN, page: 232, notes: Set ICMS and IPI with cross regime compounding precedence., next: [E01]}
+      - {id: S05, name: Define taxable basis rules, type: userTask, lane: FIN_APP_ADMIN, page: 233, notes: Use determining factors to default the correct formula in the tax determination process., next: [E01]}
+      - {id: S06, name: Create tax rates, type: userTask, lane: FIN_APP_ADMIN, page: 234, notes: "Includes the Quantity-based rate for IPI (e.g., 0.764 BRL per unit).", next: [E01]}
+      - {id: S07, name: Create tax rate rules for IPI at specific rates, type: userTask, lane: FIN_APP_ADMIN, page: 234, notes: Uses a product fiscal classification based determining factor to map items to the correct IPI rate., next: [E01]}
+      - {id: S08, name: Setup ICMS-ST with MVA/adjusted MVA, type: userTask, lane: FIN_APP_ADMIN, page: 247, notes: Configures the tax calculation formula with a subtraction compounding rule and sets VAP values., next: [E01]}
+      - {id: S09, name: Request for Fiscal Document, type: userTask, lane: FIN_APP_ADMIN, page: 226, notes: "Transaction becomes read-only; status changes to Transaction Entered.", next: [S10]}
+      - {id: S10, name: Update Fiscal Attributes, type: userTask, lane: FIN_APP_ADMIN, page: 226, next: [S11]}
+      - {id: S11, name: Submit additional information, type: userTask, lane: FIN_APP_ADMIN, page: 226, notes: Status changes to Scheduled., next: [S12]}
+      - {id: S12, name: Generate Fiscal Document, type: serviceTask, lane: SYS_FIN, page: 226, app_service: Fiscal Document Generation, notes: "Validation check; if pass, status changes to Generated.", next: [S13]}
+      - {id: S13, name: Send Fiscal Document to Tax Authority, type: serviceTask, lane: SYS_FIN, page: 226, app_service: Fiscal Document Transmission, notes: "Creates extract file; status changes to Sent.", next: [S14]}
+      - {id: S14, name: Import Fiscal Document Approval Information, type: userTask, lane: FIN_APP_ADMIN, page: 228, notes: Used after partner communicates tax authority response., next: [S15]}
+      - {id: S15, name: Verify and reconcile taxes, type: userTask, lane: FIN_APP_ADMIN, page: 230, notes: "If tax amounts differ from calculated values, create a tax invoice adjustment.", next: [E02]}
+      - {id: E01, name: Configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 254}
+      - {id: E02, name: Invoice completed, type: endEvent, lane: SYS_FIN, page: 231}
+  - id: FAM-TOP-16
+    name: Manage Withholding Taxes for Brazil
+    page: 255
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "No L4 flow built: Brazil withholding tax configuration catalog and field values on printed pages 255-285, section must be split. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Manage Withholding Taxes for Brazil", type: startEvent, lane: FIN_APP_ADMIN, page: 256, next: [S01]}
+      - {id: S01, name: Complete prerequisites, type: userTask, lane: FIN_APP_ADMIN, page: 256, notes: "Assign Tax Manager role; model enterprise structure; complete common setups for Payables, Receivables, Purchasing, and Order Management.", next: [S02]}
+      - {id: S02, name: Configure withholding tax via RI sheets, type: userTask, lane: FIN_APP_ADMIN, page: 256, notes: "Use Tax Configuration Workbook (RI sheets) to upload withholding tax setups; modify before uploading.", next: [S03]}
+      - {id: S03, name: Set calculation points and event controls, type: userTask, lane: FIN_APP_ADMIN, page: 257, notes: "At Configuration Owner Tax Options: set Prepayment/Standard Invoice Calculation Point to Both. At Tax level: set Calculation Point to Invoice or Payment.", next: [S04]}
+      - {id: S04, name: Configure tax deductions and thresholds, type: userTask, lane: FIN_APP_ADMIN, page: 273, notes: "Set fixed deduction per dependent (150.69) at Tax level; set Alimony/Social Security amounts on Party Tax Profile; configure INSS_PF threshold buckets to 'All' with max 406.09.", next: [S05]}
+      - {id: S05, name: "Configure withholding on transaction tax (ISS)", type: userTask, lane: FIN_APP_ADMIN, page: 281, notes: "Enable Process Transaction Taxes for Prepayment/Standard event classes; set ISS Calculation Point to Invoice.", next: [S06]}
+      - {id: S06, name: Create tax determining factor and condition sets, type: userTask, lane: FIN_APP_ADMIN, page: 282, notes: "Create TDF set (ISS_TDF) with class 'Tax derived factor'; create TCS (ISS_TCS) using the new TDF.", next: [S07]}
+      - {id: S07, name: Create tax applicability rule for ISS, type: userTask, lane: FIN_APP_ADMIN, page: 283, notes: "Use Tax Applicability Rules; select rule type 'Tax Applicability Rules'; link to TDF set and TCS.", next: [E01]}
+      - {id: E01, name: Withholding tax configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 284}
+  - id: FAM-TOP-17
+    name: Manage Fiscal Documents for Internal Material Transfers
+    page: 285
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil internal material transfers. Taxation country defaults to Brazil. The fiscal partner and the tax authority are not lanes. Ship confirm is stated only when the status is Approved."
+    steps:
+      - {id: S01, name: An internal material transfer shipment needs a fiscal document, type: startEvent, lane: FIN_APP_ADMIN, page: 286, next: [S02]}
+      - {id: S02, name: "Enter the shipping method, CFOP, and product type Goods, then save", type: userTask, lane: FIN_APP_ADMIN, page: 286, next: [S03]}
+      - {id: S03, name: Request the fiscal document, type: userTask, lane: FIN_APP_ADMIN, page: 287, next: [S04]}
+      - {id: S04, name: "Did the shipment pass both validations?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 287, next: [{to: S05, label: passes both validations}, {to: E02, label: validation error}]}
+      - {id: S05, name: Update fiscal attributes and submit, type: userTask, lane: FIN_APP_ADMIN, page: 287, next: [S06]}
+      - {id: S06, name: Generate the fiscal document number and key and send the extract to the partner, type: userTask, lane: FIN_APP_ADMIN, page: 287, next: [S07]}
+      - {id: S07, name: "If the fiscal document status is Approved, click Ship Confirm", type: userTask, lane: FIN_APP_ADMIN, page: 287, next: [E01]}
+      - {id: E01, name: The internal material transfer shipment is confirmed, type: endEvent, lane: FIN_APP_ADMIN, page: 287}
+      - {id: E02, name: The fiscal document status is Validation Error or Errors, type: endEvent, lane: FIN_APP_ADMIN, page: 287}
+  - id: FAM-TOP-18
+    name: Manage Fiscal Documents for Returns to Supplier
+    page: 288
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil. Reversed taxes are prorated from the purchase fiscal document using the returned quantity. The purchase fiscal document is passed as a reference. The tax authority is not a lane. Ship confirm is stated only when the status is Approved."
+    steps:
+      - {id: S01, name: Items returned to the supplier need a fiscal document, type: startEvent, lane: FIN_APP_ADMIN, page: 288, next: [S02]}
+      - {id: S02, name: Create the return on the Return Receipts page, type: userTask, lane: FIN_APP_ADMIN, page: 290, next: [S03]}
+      - {id: S03, name: Select a shipping method associated with the carrier, type: userTask, lane: FIN_APP_ADMIN, page: 291, next: [S04]}
+      - {id: S04, name: Generate the return fiscal document with a reference to the purchase fiscal document, type: serviceTask, lane: SYS_FIN, page: 289, next: [S05]}
+      - {id: S05, name: "If the fiscal document status is Approved, click Ship Confirm", type: userTask, lane: FIN_APP_ADMIN, page: 292, next: [E01]}
+      - {id: E01, name: The return to supplier shipment is confirmed, type: endEvent, lane: FIN_APP_ADMIN, page: 292}
+  - id: FAM-TOP-19
+    name: Manage Fiscal Documents for Fixed Asset Transfers
+    page: 292
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil fixed asset transfers between reporting units. The numbered configuration on printed page 292 is expanded on printed pages 293-302 and those field lists are not repeated. The tax authority is not a lane. Receivables and accounting entries are not created for these invoices. The invoice is completed when the tax authority approves the fiscal document."
+    steps:
+      - {id: S01, name: An asset moves to a location in a different reporting unit, type: startEvent, lane: FIXED_ASSET_ADMIN, page: 292, next: [S02]}
+      - {id: S02, name: Enable a fiscal document for the asset book, type: userTask, lane: FIXED_ASSET_ADMIN, page: 292, next: [S03]}
+      - {id: S03, name: Assign legal reporting units to the source and destination locations, type: userTask, lane: FIXED_ASSET_ADMIN, page: 292, next: [S04]}
+      - {id: S04, name: Associate the business unit with the source legal reporting unit, type: userTask, lane: FIN_APP_ADMIN, page: 292, next: [S05]}
+      - {id: S05, name: "Create internal customers and the AutoInvoice source, type, and grouping rule", type: userTask, lane: AR_SPEC, page: 292, next: [S06]}
+      - {id: S06, name: Move the asset transfer transaction to Receivables, type: userTask, lane: FIXED_ASSET_ADMIN, page: 300, next: [S07]}
+      - {id: S07, name: Update the Receivables transaction and generate the fiscal document, type: userTask, lane: AR_SPEC, page: 292, next: [S08]}
+      - {id: S08, name: Complete the invoice when the tax authority approves the fiscal document, type: serviceTask, lane: SYS_AR, page: 292, next: [E01]}
+      - {id: E01, name: The asset transfer fiscal document is approved and the invoice is completed, type: endEvent, lane: AR_SPEC, page: 292}
+  - id: FAM-TOP-20
+    name: Manage Fiscal Documents for Miscellaneous Purposes
+    page: 303
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Brazil miscellaneous fiscal documents. Examples with steps are exportation of goods and a return from the customer. Demonstration, repair, and loan are named and have no separate steps. Open Receivables and Post to GL are cleared so the invoice does not update the customer balance or create a journal. Tax journals are entered manually. The fiscal partner and SEFAZ are not lanes. SEFAZ export layout requires city name EXTERIOR and city code 9999999."
+    steps:
+      - {id: S01, name: A miscellaneous fiscal document is needed, type: startEvent, lane: BILL_SPEC, page: 303, next: [S02]}
+      - {id: S02, name: Create an invoice transaction type that does not post to GL, type: userTask, lane: BILL_SPEC, page: 303, next: [S03]}
+      - {id: S03, name: "Which miscellaneous fiscal document is created?", type: exclusiveGateway, lane: BILL_SPEC, page: 303, next: [{to: S04, label: Exportation of goods}, {to: S05, label: Return from the Customer}]}
+      - {id: S04, name: Create the export invoice with a foreign ship-to and determinant type Exportation invoice, type: userTask, lane: BILL_SPEC, page: 304, next: [S06]}
+      - {id: S05, name: Create the return-from-customer invoice, type: userTask, lane: BILL_SPEC, page: 305, next: [S07]}
+      - {id: S06, name: Request the exportation fiscal document, type: userTask, lane: BILL_SPEC, page: 304, next: [E01]}
+      - {id: S07, name: Request the return-from-customer fiscal document, type: userTask, lane: BILL_SPEC, page: 305, next: [E02]}
+      - {id: E01, name: The exportation fiscal document is requested, type: endEvent, lane: BILL_SPEC, page: 304}
+      - {id: E02, name: The return-from-customer fiscal document is requested, type: endEvent, lane: BILL_SPEC, page: 305}
+  - id: FAM-TOP-21
+    name: Manage Payables Collection Documents for Brazil
+    page: 306
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Brazil Payables collection documents. Configuration on printed pages 306-313 and bank-return import on later pages are not in this flow. Payment method Electronic File generates the remittance file. If installments on the collection document are not all selected or paid in full, Create Payment raises that error."
+    steps:
+      - {id: S01, name: Collection documents are ready to pay, type: startEvent, lane: AP_SPEC, page: 314, next: [S02]}
+      - {id: S02, name: "How is the payment created?", type: exclusiveGateway, lane: AP_SPEC, page: 314, next: [{to: S03, label: Create Payments}, {to: S04, label: Create Payment Requests}]}
+      - {id: S03, name: Create a payment with payment method Electronic File, type: userTask, lane: AP_SPEC, page: 314, next: [S05]}
+      - {id: S04, name: Submit the payment process request, type: userTask, lane: AP_SPEC, page: 314, next: [S05]}
+      - {id: S05, name: Check that every installment on the collection document is fully paid, type: serviceTask, lane: SYS_AP, page: 315, next: [S06]}
+      - {id: S06, name: "Are the collection document installments fully paid?", type: exclusiveGateway, lane: SYS_AP, page: 315, next: [{to: E01, label: fully paid}, {to: E02, label: not selected or not paid in full}]}
+      - {id: E01, name: The payment remittance file is generated, type: endEvent, lane: AP_SPEC, page: 314}
+      - {id: E02, name: The installments are not all selected or paid in full, type: endEvent, lane: AP_SPEC, page: 315}
+  - id: FAM-TOP-22
+    name: Manage Bank Collections Remittance for Brazil
+    page: 326
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Brazil Receivables bank collection remittance. Work schedules, holidays, receipt methods, customer profiles, and the other configuration on printed pages 326-338 are not in this flow and the section must be split for that setup. Bank-return correction spreadsheets and BI Publisher layouts on later pages are not in this flow."
+    steps:
+      - {id: S01, name: A collections remittance batch is ready to format, type: startEvent, lane: AR_SPEC, page: 339, next: [S02]}
+      - {id: S02, name: Format the collections remittance batch, type: userTask, lane: AR_SPEC, page: 339, next: [S03]}
+      - {id: S03, name: Import the bank return file for customer payments, type: userTask, lane: AR_SPEC, page: 340, next: [E01]}
+      - {id: E01, name: The bank return file is submitted for import, type: endEvent, lane: AR_SPEC, page: 340}
+  - id: FAM-TOP-23
+    name: Use the Derived Factor Formula for Complex Inclusive Taxes
+    page: 351
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Localization for Latin America (Mexico, Brazil and others); the guide has no Canadian content. Feature-level
+      fit-gap decision for the workshop: record the target jurisdiction and the reason.'
+    notes: "Derived factor formula for complex inclusive taxes, including the Brazil VAT reform taxes that take effect on 1 January 2027. Compounding rules are Add, Subtract, Adjust with negative special rate factor, Adjust with positive special rate factor, and Apply additional rate with special rate factor. They are formula options, not separate steps."
+    steps:
+      - {id: S01, name: A complex inclusive tax needs a derived factor, type: startEvent, lane: TAX_ADMIN, page: 351, next: [S02]}
+      - {id: S02, name: Opt in to the derived factor formula feature, type: userTask, lane: TAX_ADMIN, page: 351, next: [S03]}
+      - {id: S03, name: Create a taxable basis formula with Line amount with special rate factor and base adjustment, type: userTask, lane: TAX_ADMIN, page: 351, next: [S04]}
+      - {id: S04, name: Select the compounding rule on the tax formula, type: userTask, lane: TAX_ADMIN, page: 351, next: [E01]}
+      - {id: E01, name: The derived factor formula is available, type: endEvent, lane: TAX_ADMIN, page: 351}
+  - id: FAM-TOP-24
+    name: Simplify Withholding Tax Calculation Configuration for Argentina
+    page: 352
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Argentina. Lookup type JL_ENABLE_FEATURE, lookup code JLARWHT_22B_OI_TAX_RATE_LEVEL. Certificate level is RATE or TAX. Withholding Tax Rate Code can be populated only when the certificate is generated at tax rate level. A cut-over date at the start of the next fiscal year is recommended before reversing the level."
+    steps:
+      - {id: S01, name: Argentina withholding certificate configuration needs to be simplified, type: startEvent, lane: TAX_ADMIN, page: 352, next: [S02]}
+      - {id: S02, name: Enable lookup code JLARWHT_22B_OI_TAX_RATE_LEVEL, type: userTask, lane: TAX_ADMIN, page: 352, next: [S03]}
+      - {id: S03, name: "At which level is the withholding certificate generated?", type: exclusiveGateway, lane: TAX_ADMIN, page: 352, next: [{to: S04, label: TAX}, {to: S05, label: RATE}]}
+      - {id: S04, name: Set the tax regime code on the tax, type: userTask, lane: TAX_ADMIN, page: 352, next: [S06]}
+      - {id: S05, name: Set the tax regime code and withholding tax rate code on the tax rate, type: userTask, lane: TAX_ADMIN, page: 352, next: [S06]}
+      - {id: S06, name: Associate document sequences for Argentina withholding certificate numbering, type: userTask, lane: TAX_ADMIN, page: 352, next: [E01]}
+      - {id: E01, name: Argentina withholding certificate numbering is configured, type: endEvent, lane: TAX_ADMIN, page: 352}
+- id: FAM-FRA
+  name: Financials Reports for the Americas
+  chapter: 4
+  page: 355
+  processes:
+  - id: FAM-FRA-01
+    name: Purchase Withholding Certificate for Chile
+    page: 355
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Chile purchase withholding certificate: prerequisites (lookup codes, fiscal classification codes, role) and opening the report in OTBI. The guide gives no click path. Drafted by hand; unreviewed."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 355, next: [S02]}
+      - {id: S02, name: Set up the lookup codes under ORA_JLCL_AP_DOCUMENT_TYPE, type: userTask, lane: FIN_APP_ADMIN, page: 355, notes: "Seven codes: ORA_JL_CL_CREDIT_MEMO, DEBIT_MEMO, DOMESTIC_INVOICE, FOREIGN_INVOICE, INTERNAL, SERVICE_FEE and SERVICE_PARTICIPATE_FEE.", next: [S03]}
+      - {id: S03, name: "Set up the fiscal classification codes for country Chile (CL)", type: userTask, lane: FIN_APP_ADMIN, page: 355, notes: The same seven ORA_JL_CL codes as the lookup codes., next: [S04]}
+      - {id: S04, name: Assign the LAD Financial Reporting role, type: userTask, lane: FIN_APP_ADMIN, page: 355, notes: "The role can be assigned to any job role; no job role needs it exclusively.", next: [S05]}
+      - {id: S05, name: Open Analysis from Analysis and Interactive Reporting in Oracle Transactional Business Intelligence, type: userTask, lane: FIN_APP_ADMIN, page: 356, notes: "Used by Financial Accountants and Financial Specialists to give the fiscal authorities detailed records of accounts. The guide does not give the report's parameter steps.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 356}
+  - id: FAM-FRA-02
+    name: Purchase Withholding Certificate for Argentina
+    page: 356
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "No L4 flow built: Argentina purchase withholding certificate overview and FAQs, no procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 356, next: [S02]}
+      - {id: S02, name: "Which role to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 356, next: [{to: S03, label: LAD Financial Reporting}, {to: S04, label: Other}]}
+      - {id: S03, name: Assign LAD Financial Reporting role, type: userTask, lane: FIN_APP_ADMIN, page: 356, notes: "The report requires the LAD Financial Reporting role; it can be assigned to any job role and does not need a specific exclusive job role.", next: [E01]}
+      - {id: S04, name: Assign other role, type: userTask, lane: FIN_APP_ADMIN, page: 356, notes: The guide does not specify alternative roles., next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 356}
+  - id: FAM-FRA-03
+    name: Purchase Withholding Certificate for Colombia
+    page: 357
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "No L4 flow built: Colombia purchase withholding certificate overview and FAQs, no procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Identify report purpose, type: startEvent, lane: FIN_APP_ADMIN, page: 357, next: [S02]}
+      - {id: S02, name: Verify required role, type: userTask, lane: FIN_APP_ADMIN, page: 357, notes: "The report requires the LAD Financial Reporting role; it can be assigned to any job role.", next: [S03]}
+      - {id: S03, name: Navigate to Analysis and Interactive Reporting, type: userTask, lane: FIN_APP_ADMIN, page: 357, notes: "In Oracle Transactional Business Intelligence, select Analysis from the Analysis and Interactive Reporting menu.", next: [S04]}
+      - {id: S04, name: Select Purchase Withholding Certificate for Colombia, type: userTask, lane: FIN_APP_ADMIN, page: 357, next: [E01]}
+      - {id: E01, name: Report selected, type: endEvent, lane: FIN_APP_ADMIN, page: 357}

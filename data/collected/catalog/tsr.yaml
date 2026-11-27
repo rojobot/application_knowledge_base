@@ -1,0 +1,1960 @@
+# Process catalog -- Talent Review and Succession Management (TSR). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: TSR
+  name: Talent Review and Succession Management
+  product: Oracle Fusion Cloud Talent Management
+  title: Implementing Talent Review and Succession Management
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/implementing-talent-review-and-succession-management.pdf
+  source_part_no: G34433-01
+  source_file: fatrs_implementing-talent-review-and-succession-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/tsr_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited
+    as ref cfx.'
+refs:
+  using_talent_review:
+    title: Using Talent Review and Succession Management
+    guide: Using Talent Review and Succession Management
+    release: unversioned
+    part_no: G34441-01
+    file: fautr_using-talent-review-and-succession-management.pdf
+    url: https://docs.oracle.com/en/cloud/saas/talent-management/fautr/using-talent-review-and-succession-management.pdf
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: TSR-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: TSR-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: TSR-INT
+  name: Introduction
+  chapter: 1
+  page: 1
+  processes:
+  - id: TSR-INT-01
+    name: Overview of Implementing Talent Review and Succession Management
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-INT-02
+    name: Setup Tasks for Implementing Talent Review
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several independent setup tasks available in Setup and Maintenance; these are modeled as parallel branches from a single gateway rather than a sequence. The section on Transaction Design Studio is omitted because it refers to an external topic not described here."
+    steps:
+      - {id: S01, name: Start Talent Review setup, type: startEvent, lane: APP_IMPL, page: 2, next: [S02]}
+      - {id: S02, name: Select setup task, type: exclusiveGateway, lane: APP_IMPL, page: 3, next: [{to: S03, label: Administrator Profile Values}, {to: S04, label: Profile Option Values}, {to: S05, label: Descriptive Flexfields}, {to: S06, label: Dashboard Options}, {to: S07, label: Ratings/Matrix/Data Options}, {to: S08, label: Meeting Analytics/Filters/Actions}, {to: S09, label: Display/Potential Assessment}, {to: S10, label: Notification Settings}, {to: S11, label: Feedback Visibility}, {to: S12, label: Checklist Templates}, {to: S13, label: HCM Data Loader}]}
+      - {id: S03, name: Configure Administrator Profile Values, type: userTask, lane: APP_IMPL, page: 2, notes: Set profile options related to Oracle Talent Review., next: [E01]}
+      - {id: S04, name: Configure Profile Option Values, type: userTask, lane: APP_IMPL, page: 2, notes: Set profile options related to Oracle Talent Review., next: [E01]}
+      - {id: S05, name: Configure Descriptive Flexfields, type: userTask, lane: APP_IMPL, page: 2, notes: Define a segment for descriptive flexfields for Oracle Talent Review., next: [E01]}
+      - {id: S06, name: Configure Dashboard Options, type: userTask, lane: APP_IMPL, page: 2, notes: Create and update templates that facilitators can use to configure talent review meetings., next: [E01]}
+      - {id: S07, name: Configure Ratings/Matrix/Data Options, type: userTask, lane: APP_IMPL, page: 2, notes: "Includes Ratings Options, Box Chart Matrix Options, and Talent Review Data Options.", next: [E01]}
+      - {id: S08, name: Configure Meeting Analytics/Filters/Actions, type: userTask, lane: APP_IMPL, page: 3, notes: "Includes Analytic Options in the Talent Review Meeting Template, Population Filters, and Actions Options.", next: [E01]}
+      - {id: S09, name: Configure Display/Potential Assessment, type: userTask, lane: APP_IMPL, page: 3, notes: Includes Talent Review Display Options and Potential Assessment configuration., next: [E01]}
+      - {id: S10, name: Configure Notification Settings, type: userTask, lane: APP_IMPL, page: 3, notes: "Configure notifications for actions done by reviewers, facilitators and reminder notifications.", next: [E01]}
+      - {id: S11, name: Manage Feedback Visibility, type: userTask, lane: APP_IMPL, page: 3, notes: Control the visibility settings for notes associated with talent review meetings., next: [E01]}
+      - {id: S12, name: Configure Checklist Templates, type: userTask, lane: APP_IMPL, page: 3, notes: Create a checklist template with Talent Review Box Assignment event for journeys., next: [E01]}
+      - {id: S13, name: Configure HCM Data Loader, type: userTask, lane: APP_IMPL, page: 3, notes: Control the HCM Data Loader and HCM Spreadsheet Data Loader import and load processes., next: [E01]}
+      - {id: E01, name: Setup task completed, type: endEvent, lane: APP_IMPL, page: 3}
+  - id: TSR-INT-03
+    name: Setup Tasks for Implementing Succession Management
+    page: 4
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several setup tasks in a table; these are modeled as one configuration step with each task and its description included in the notes."
+    steps:
+      - {id: S01, name: New worker has no usable user account, type: startEvent, lane: APP_IMPL, page: 4, next: [S02]}
+      - {id: S02, name: Configure setup tasks for Succession Management, type: userTask, lane: APP_IMPL, page: 4, notes: "Tasks include: Manage succession management lookups; Define a segment for descriptive flexfields for Oracle Succession Management; Configure profile options related to Oracle Succession Management; Create a checklist template with Succession Readiness event for journeys; Configure a Succession Readiness Event for Journeys; Control the HCM Data Loader and HCM Spreadsheet Data Loader import and load processes.", next: [S03]}
+      - {id: S03, name: Use Transaction Design Studio to create rules for pages, type: userTask, lane: APP_IMPL, page: 4, notes: Use the Succession Plans action in Transaction Design Studio to create rules to configure Oracle Succession Management pages., next: [E01]}
+      - {id: E01, name: Setup tasks completed, type: endEvent, lane: APP_IMPL, page: 4}
+  - id: TSR-INT-04
+    name: Setup Tasks for Implementing Talent Pools
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three configuration tasks in a table: Manage Descriptive Flexfields, Configure HCM Data Loader, and use the Talent Pools action in Transaction Design Studio (TDS). Each branch of the gateway corresponds to one item from that list. The Security Reference section is excluded as it refers to external guides rather than setup steps."
+    steps:
+      - {id: S01, name: Review Setup and Maintenance tasks for Talent Pools, type: startEvent, lane: APP_IMPL, page: 5, next: [S02]}
+      - {id: S02, name: "Which task to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 5, next: [{to: S03, label: Manage Descriptive Flexfields}, {to: S04, label: Configure HCM Data Loader}, {to: S05, label: Use Talent Pools in TDS}]}
+      - {id: S03, name: Define a segment for descriptive flexfields, type: userTask, lane: APP_IMPL, page: 5, notes: Defines the segment used by Oracle Talent Pools., next: [E01]}
+      - {id: S04, name: Configure HCM Data Loader and Spreadsheet Data Loader, type: userTask, lane: APP_IMPL, page: 5, notes: Controls the import and load processes., next: [E01]}
+      - {id: S05, name: "Create rules in Transaction Design Studio (TDS)", type: userTask, lane: APP_IMPL, page: 5, notes: Uses the Talent Pools action to create rules that configure Talent Pool pages as needed by the organization., next: [E01]}
+      - {id: E01, name: Setup task completed, type: endEvent, lane: APP_IMPL, page: 5}
+  - id: TSR-INT-05
+    name: Structure of Implementing Talent Review and Succession Management Guide
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section lists three distinct setup tasks (Descriptive Flexfields, HCM Data Loader, and Transaction Design Studio) without a stated order; they are modeled as parallel branches from the start event. The guide also references two external security guides which are not part of this implementation flow."
+    steps:
+      - {id: S01, name: Start setup tasks for Talent Pools, type: startEvent, lane: APP_IMPL, page: 5, next: [{to: S02, label: Manage Descriptive Flexfields}, {to: S03, label: Configure HCM Data Loader}, {to: S04, label: Use Transaction Design Studio}]}
+      - {id: S02, name: Define a segment for descriptive flexfields for Oracle Talent Pools, type: userTask, lane: APP_IMPL, page: 5, notes: "Reference: Descriptive Flexfields for Talent Pools", next: [E01]}
+      - {id: S03, name: Configure HCM Data Loader and HCM Spreadsheet Data Loader import/load processes, type: userTask, lane: APP_IMPL, page: 5, notes: "Reference: HCM Data Loader Configuration Parameters", next: [E02]}
+      - {id: S04, name: Create rules in Transaction Design Studio to configure Talent Pool pages, type: userTask, lane: APP_IMPL, page: 5, notes: "Use the Talent Pools action in TDS; see How You Configure Talent Pool Pages Using Transaction Design Studio for details", next: [E03]}
+      - {id: E01, name: Descriptive Flexfields configured, type: endEvent, lane: APP_IMPL, page: 5}
+      - {id: E02, name: HCM Data Loader configured, type: endEvent, lane: APP_IMPL, page: 5}
+      - {id: E03, name: Transaction Design Studio rules created, type: endEvent, lane: APP_IMPL, page: 5}
+  - id: TSR-INT-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: TSR-AAA
+  name: Activate Oracle AI Apps for Talent Management
+  chapter: 2
+  page: 9
+  processes:
+  - id: TSR-AAA-01
+    name: Welcome to Oracle AI Apps for Talent Management
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The guide lists a table of AI Apps features with their respective activation and ingestion scheduled processes; these are modeled as configuration branches under 'Which feature to configure?'. The note about the operation language being English is included in the general notes."
+    steps:
+      - {id: S01, name: Start AI Apps overview, type: startEvent, lane: HR_SPEC, page: 9, next: [S02]}
+      - {id: S02, name: "Which feature to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 9, next: [{to: S03, label: Time to Hire}, {to: S04, label: Suggested Candidates}, {to: S05, label: Similar Candidates}, {to: S06, label: Similar Jobs}, {to: S07, label: Suggested Jobs}, {to: S08, label: Skills Advisor for Candidates}, {to: S09, label: Skills Advisor for Job Requisitions}, {to: S10, label: Suggested Careers}, {to: S11, label: Suggested Successors}, {to: S12, label: Skills Center}, {to: S13, label: Skills Advisor for Job Profiles}, {to: S14, label: Skills Advisor for Position Profiles}, {to: S15, label: Skills Advisor for Gigs}, {to: S16, label: Skills Advisor for Learning}]}
+      - {id: S03, name: Configure Time to Hire, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: See Set Up Time to Hire; Ingestion: None.", next: [E01]}
+      - {id: S04, name: Configure Suggested Candidates, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: Synchronize Talent Data for AI Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S05, name: Configure Similar Candidates, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: Synchronize Talent Data for AI Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S06, name: Configure Similar Jobs, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: Synchronize Talent Data for AI Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S07, name: Configure Suggested Jobs, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: Synchronize Talent Data for AI Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S08, name: Configure Skills Advisor for Candidates, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: Synchronize Recruiting Data for Candidate Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S09, name: Configure Skills Advisor for Job Requisitions, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: Synchronize Recruiting Data for Candidate Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S10, name: Configure Suggested Careers, type: userTask, lane: HR_SPEC, page: 9, notes: "Activation: Synchronize Talent Data for AI Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S11, name: Configure Suggested Successors, type: userTask, lane: HR_SPEC, page: 10, notes: "Activation: Synchronize Talent Data for AI Recommendations; Ingestion: Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S12, name: Configure Skills Center, type: userTask, lane: HR_SPEC, page: 10, notes: "Activation: Both Dynamic Skills and AI Talent Best Match; Ingestion: Synchronize Recruiting Data for Candidate Recommendations / Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S13, name: Configure Skills Advisor for Job Profiles, type: userTask, lane: HR_SPEC, page: 10, notes: "Activation: Both Dynamic Skills and AI Talent Best Match; Ingestion: Synchronize Recruiting Data for Candidate Recommendations / Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S14, name: Configure Skills Advisor for Position Profiles, type: userTask, lane: HR_SPEC, page: 10, notes: "Activation: Both Dynamic Skills and AI Talent Best Match; Ingestion: Synchronize Recruiting Data for Candidate Recommendations / Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S15, name: Configure Skills Advisor for Gigs, type: userTask, lane: HR_SPEC, page: 10, notes: "Activation: Dynamic Skills; Ingestion: Synchronize Recruiting Data for Candidate Recommendations / Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: S16, name: Configure Skills Advisor for Learning, type: userTask, lane: HR_SPEC, page: 10, notes: "Activation: Dynamic Skills; Ingestion: Synchronize Recruiting Data for Candidate Recommendations / Synchronize Talent Data for AI Recommendations.", next: [E01]}
+      - {id: E01, name: End of feature configuration overview, type: endEvent, lane: HR_SPEC, page: 10}
+  - id: TSR-AAA-02
+    name: Activate Oracle AI Apps for Talent Management
+    page: 10
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The guide specifies that activation steps apply to all features except time to hire; a separate process is referenced for Time to Hire. The system requires the ORA_HRT_AI_SKILLS_ASSISTANT and/or ORA_HRD_AI_BEST_ROLES profile options set to Yes before proceeding."
+    steps:
+      - {id: S00, name: "Start: Activate Oracle AI Apps for Talent Management", type: startEvent, lane: APP_IMPL, page: 19, next: [S01]}
+      - {id: S01, name: Sign into Oracle Fusion Application, type: userTask, lane: APP_IMPL, page: 19, next: [S02]}
+      - {id: S02, name: Navigate to AI Apps Administration via Tools tab, type: userTask, lane: APP_IMPL, page: 19, next: [S03]}
+      - {id: S03, name: "Select the app to activate (e.g., Dynamic Skills)", type: userTask, lane: APP_IMPL, page: 19, next: [S04]}
+      - {id: S04, name: Click Activate App, type: userTask, lane: APP_IMPL, page: 19, next: [S05]}
+      - {id: S05, name: Wait for status to change from Processing to Active, type: serviceTask, lane: SYS_HCM, page: 19, app_service: AI App Activation, notes: Activation can take approximately 5 to 20 minutes., next: [E01]}
+      - {id: E01, name: App activated successfully, type: endEvent, lane: SYS_HCM, page: 19}
+  - id: TSR-AAA-03
+    name: Ingestion Steps for AI Apps Features
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The guide requires either the Application Implementation Consultant role or a custom role inheriting Adaptive Intelligence Applications Administrator before starting. The process excludes time to hire and assumes prior completion of prerequisite sections."
+    steps:
+      - {id: S00, name: "Start: Ingestion Steps for AI Apps Features", type: startEvent, lane: APP_IMPL, page: 11, next: [S01]}
+      - {id: S01, name: Sign into Oracle Fusion Application, type: userTask, lane: APP_IMPL, page: 11, next: [S02]}
+      - {id: S02, name: Navigate to AI Apps Administration via Tools tab, type: userTask, lane: APP_IMPL, page: 11, next: [S03]}
+      - {id: S03, name: "Select the app to activate (e.g., Dynamic Skills)", type: userTask, lane: APP_IMPL, page: 11, next: [S04]}
+      - {id: S04, name: Click Activate App, type: userTask, lane: APP_IMPL, page: 11, next: [S05]}
+      - {id: S05, name: Wait for status to change from Processing to Active, type: serviceTask, lane: SYS_HCM, page: 11, app_service: App Activation Status Update, next: [S06]}
+      - {id: S06, name: Navigate to Setup and Maintenance, type: userTask, lane: APP_IMPL, page: 12, next: [S07]}
+      - {id: S07, name: Open Manage Administrator Profile Values, type: userTask, lane: APP_IMPL, page: 12, next: [S08]}
+      - {id: S08, name: Configure ORA_HRT_AI_SKILLS_ASSISTANT or ORA_HRD_AI_BEST_ROLES, type: userTask, lane: APP_IMPL, page: 12, notes: Set Profile Level to Site and Profile Value to Yes for the selected option., next: [S09]}
+      - {id: S09, name: Save and Close profile changes, type: userTask, lane: APP_IMPL, page: 12, next: [E01]}
+      - {id: E01, name: Ingestion configuration complete, type: endEvent, lane: APP_IMPL, page: 12}
+  - id: TSR-AAA-04
+    name: Synchronize Talent Data for AI Recommendations
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The guide describes two configuration paths: setting profile values and scheduling the synchronization process. The first path includes a choice between Best Profile Matches (for Talent Best Match) and Skills Suggestions (for Dynamic Skills). For both features, the guide recommends weekly runs initially; the first run is slow due to historical data extraction while later runs are incremental. After submission, jobs can be tracked via the refresh icon and logs provide ingestion details."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: HR_SPEC, page: 12, next: [S02]}
+      - {id: S02, name: "Which profile option to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 12, next: [{to: S03, label: ORA_HRT_AI_SKILLS_ASSISTANT}, {to: S04, label: ORA_HRD_AI_BEST_ROLES}]}
+      - {id: S03, name: Set profile to Site and value to Yes for Skills Assistant, type: userTask, lane: HR_SPEC, page: 12, notes: "Profile Level must be set to Site; Profile Value field set to Yes.", next: [S05]}
+      - {id: S04, name: Set profile to Site and value to Yes for Best Roles, type: userTask, lane: HR_SPEC, page: 12, notes: "Profile Level must be set to Site; Profile Value field set to Yes.", next: [S05]}
+      - {id: S05, name: Save and close profile changes, type: userTask, lane: HR_SPEC, page: 12, next: [S06]}
+      - {id: S06, name: Schedule the Synchronize Talent Data for AI Recommendations process, type: userTask, lane: HR_SPEC, page: 12, notes: Navigate to Scheduled Processes and select Schedule New Process., next: [S07]}
+      - {id: S07, name: Set job parameters for the sync process, type: userTask, lane: HR_SPEC, page: 12, notes: "AI Feature: Best Profile Matches or Skills Suggestions (or both as two jobs). Talent Object: Select All. From Date: leave blank for incremental. Threads: default 8.", next: [S08]}
+      - {id: S08, name: Submit the scheduled process, type: userTask, lane: HR_SPEC, page: 13, next: [S09]}
+      - {id: S09, name: Track job progress and review logs, type: userTask, lane: HR_SPEC, page: 13, notes: "Use the refresh icon to track submitted jobs; check logs after success for ingestion details.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: HR_SPEC, page: 14}
+- id: TSR-TRO
+  name: Talent Review Overview
+  chapter: 3
+  page: 15
+  processes:
+  - id: TSR-TRO-01
+    name: Talent Review
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains a table listing what facilitators and participants do during a meeting, which is modeled as a configuration flow of roles rather than a sequential process. The 'Talent Review Life Cycle' heading marks the start of a different process and is excluded."
+    steps:
+      - {id: S01, name: Start talent review overview, type: startEvent, lane: HR_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: "Which stakeholder role to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 15, next: [{to: S03, label: Facilitator}, {to: S04, label: Participant}]}
+      - {id: S03, name: Configure facilitator capabilities, type: userTask, lane: HR_SPEC, page: 15, notes: "Facilitators manage/conduct the meeting; add development and performance goals (automatically assigned to worker as individual goal); create tasks for review population; create notes about the meeting; add workers to talent pools and succession plans; create talent pools and succession plans.", next: [S05]}
+      - {id: S04, name: Configure participant capabilities, type: userTask, lane: HR_SPEC, page: 16, notes: "Participants (line managers) review worker profile/performance/goals/compensation before meeting; calibrate ratings of the review population.", next: [S05]}
+      - {id: S05, name: Configure box chart views and rating criteria, type: userTask, lane: HR_SPEC, page: 16, notes: "Views can be configured to combine ratings for business-critical data; switch between alternate views using different criteria.", next: [S06]}
+      - {id: S06, name: Configure rating source and visibility, type: userTask, lane: HR_SPEC, page: 16, notes: "Rating updates from the meeting appear in worker profile; identify as talent review ratings to distinguish from performance evaluation ratings.", next: [S07]}
+      - {id: S07, name: Configure deep links for navigation, type: userTask, lane: HR_SPEC, page: 17, notes: "Links to Overview (HR_TALENT_REVIEW_OVERVIEW) and Facilitator Talent Review Meetings page.", next: [S08]}
+      - {id: S08, name: Configure manager deep links, type: userTask, lane: HR_SPEC, page: 17, notes: "Link to Overview (MGR_TALENT_REVIEW_OVERVIEW) and Manager Talent Review Meetings page.", next: [E01]}
+      - {id: E01, name: "End: talent review overview configuration complete", type: endEvent, lane: HR_SPEC, page: 17}
+  - id: TSR-TRO-02
+    name: Talent Review Life Cycle
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as a sequential flow from setup through meeting execution and post-meeting management, reflecting the lifecycle described in pages 17–20."
+    steps:
+      - {id: S00, name: "Start: Talent Review Life Cycle", type: startEvent, lane: HR_SPEC, page: 18, next: [S01]}
+      - {id: S01, name: Create Talent Review Template, type: userTask, lane: HR_SPEC, page: 18, notes: "The HR specialist configures the population size, box-chart matrix options, available data for participants, and actions allowed. The template can also include succession plans and talent pools.", next: [S02]}
+      - {id: S02, name: Create a Meeting, type: userTask, lane: HR_SPEC, page: 19, notes: "A facilitator (who has the HR specialist role) selects a template, schedules the meeting, sets content for reviewers, designates participants as reviewers or observers, and identifies the review population.", next: [S03]}
+      - {id: S03, name: Notify participants of meeting content, type: serviceTask, lane: SYS_HCM, page: 19, app_service: Talent Review Notification Service, notes: "If 'New meeting scheduled notification' is enabled, the system sends notifications to participants so they can prepare review content.", next: [S04]}
+      - {id: S04, name: Prepare Review Content, type: userTask, lane: HR_SPEC, page: 19, notes: "Reviewers submit ratings for performance, potential, competencies, goals, impact of loss, risk of loss, and talent score. Facilitators can send reminder notifications.", next: [S05]}
+      - {id: S05, name: Conduct the Talent Review Meeting, type: userTask, lane: HR_SPEC, page: 19, notes: The facilitator starts the meeting in the Talent Review work area and calibrates ratings on the dashboard., next: [S06]}
+      - {id: S06, name: Perform actions during meeting, type: userTask, lane: HR_SPEC, page: 20, notes: "Actions include viewing/updating the box chart, reviewing worker details, comparing data to previous meetings or other workers, adding workers to talent pools/succession plans (if enabled), moving workers in/out of the Holding Area, assigning goals and tasks, creating notes, and saving or submitting.", next: [S07]}
+      - {id: S07, name: Update worker profiles on submission, type: serviceTask, lane: SYS_HCM, page: 20, app_service: Talent Review Submission Sync, notes: "When the facilitator submits meeting data, any profile changes appear in the worker's profile record.", next: [S08]}
+      - {id: S08, name: Manage Notes and Tasks, type: userTask, lane: HR_SPEC, page: 20, notes: Facilitators manage and monitor notes and tasks added in meetings for all workers across all meetings., next: [E01]}
+      - {id: E01, name: Talent Review Life Cycle complete, type: endEvent, lane: SYS_HCM, page: 20}
+  - id: TSR-TRO-03
+    name: Deep Links
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a configuration procedure (how to use deep links) rather than a business workflow; therefore it is modeled as a configuration flow with the three steps listed in the guide."
+    steps:
+      - {id: S00, name: "Start: Deep Links", type: startEvent, lane: HR_SPEC, page: 20, next: [S01]}
+      - {id: S01, name: Open the main menu, type: userTask, lane: HR_SPEC, page: 20, next: [S02]}
+      - {id: S02, name: "Go to Tools > Deep Links", type: userTask, lane: HR_SPEC, page: 20, next: [S03]}
+      - {id: S03, name: Copy the URL for a deep link, type: userTask, lane: HR_SPEC, page: 20, next: [S04]}
+      - {id: S04, name: Paste the URL in the appropriate location, type: userTask, lane: HR_SPEC, page: 21, next: [E01]}
+      - {id: E01, name: Deep link configured, type: endEvent, lane: HR_SPEC, page: 21}
+  - id: TSR-TRO-04
+    name: FAQs
+    page: 21
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-TRP
+  name: Talent Review Profile Options and Descriptive Flexfields
+  chapter: 4
+  page: 23
+  processes:
+  - id: TSR-TRP-01
+    name: Search Logic Profile Options for Client List of Values
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific folder path should be used; it only identifies the task to change the profile value."
+    steps:
+      - {id: S00, name: "Start: Search Logic Profile Options for Client List of Values", type: startEvent, lane: APP_IMPL, page: 23, next: [S01]}
+      - {id: S01, name: Determine search logic for client list of values, type: userTask, lane: APP_IMPL, page: 23, next: [S02]}
+      - {id: S02, name: "Which search logic to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 23, next: [{to: S03, label: CONTAINS}, {to: S04, label: STARTS WITH}]}
+      - {id: S03, name: Configure CONTAINS logic, type: userTask, lane: APP_IMPL, page: 23, notes: "Returns results containing the characters entered. Can be used for searches like 'jo' or 'sm'. Changing this affects all pages using the list of values.", next: [E01]}
+      - {id: S04, name: Configure STARTS WITH logic, type: userTask, lane: APP_IMPL, page: 23, notes: "Use when list has more than 15,000 records or data is not partitioned by set ID. Search must start with the entered characters.", next: [E01]}
+      - {id: E01, name: Search logic configured, type: endEvent, lane: APP_IMPL, page: 23}
+  - id: TSR-TRP-02
+    name: Talent Review Profile Options
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration table of profile options and a list of supported search logics (CONTAINS vs STARTS WITH). The process treats the choice of search logic as an implementation decision for the administrator."
+    steps:
+      - {id: S00, name: "Start: Talent Review Profile Options", type: startEvent, lane: APP_IMPL, page: 23, next: [S01]}
+      - {id: S01, name: Select which search logic to configure, type: exclusiveGateway, lane: APP_IMPL, page: 23, next: [{to: S02, label: CONTAINS}, {to: S03, label: STARTS WITH}]}
+      - {id: S02, name: Set search logic to CONTAINS, type: userTask, lane: APP_IMPL, page: 23, notes: "Returns results containing the characters entered. Use for general searches; not recommended for lists over 15,000 records or when data is not partitioned by set ID.", next: [S04]}
+      - {id: S03, name: Set search logic to STARTS WITH, type: userTask, lane: APP_IMPL, page: 23, notes: "Returns results starting with the entered characters. Recommended for lists over 15,000 records or when data is not partitioned by set ID.", next: [S04]}
+      - {id: S04, name: Configure Talent Review profile options, type: userTask, lane: APP_IMPL, page: 23, notes: "Configuration includes: HRR_DEFAULT_REPORT_FOLDER (set via Manage Administrator Profile Values), ORA_HRR_ALLOW_FACILITATOR_TO_SEARCH_OWN (Y/N), and responsive options ORA_HRR_TALENT_REVIEW_RESPONSIVE_ENABLED and ORA_HRR_LOV_SEARCH_TRMANAGERS_STARTSWITH.", next: [E01]}
+      - {id: E01, name: Profile options configured, type: endEvent, lane: APP_IMPL, page: 25}
+  - id: TSR-TRP-03
+    name: Descriptive Flexfields for Talent Review
+    page: 25
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains two distinct configuration areas: profile options and descriptive flexfields. The ORA_HRR_LOV_SEARCH_TRMANAGERS_STARTSWITH option is modeled as a choice between Enabled (default) or Disabled, with the effect of enabling it described in its branch. The two default descriptive flexfields (Dashboard Template and Dashboard Meetings) are grouped into one configuration step."
+    steps:
+      - {id: S00, name: "Start: Descriptive Flexfields for Talent Review", type: startEvent, lane: APP_IMPL, page: 25, next: [S01]}
+      - {id: S01, name: Configure Talent Review Profile Options, type: userTask, lane: APP_IMPL, page: 25, next: [{to: S02, label: "Enabled (Default)"}, {to: S03, label: Disabled}]}
+      - {id: S02, name: Set manager search to start with specified characters, type: userTask, lane: APP_IMPL, page: 25, notes: "When enabled, the search results include manager names that start with the specified characters.", next: [S04]}
+      - {id: S03, name: Disable manager prefix search, type: userTask, lane: APP_IMPL, page: 25, next: [S04]}
+      - {id: S04, name: Configure Talent Review Descriptive Flexfields, type: userTask, lane: APP_IMPL, page: 25, notes: "Configures the two default flexfields: HRR_DASHBOARD_TMPLS_B (Dashboard Template) for template details and HRR_MEETINGS (Dashboard Meetings) for meeting configuration details.", next: [E01]}
+      - {id: E01, name: Flexfields and Profile Options configured, type: endEvent, lane: APP_IMPL, page: 25}
+- id: TSR-TRT
+  name: Talent Review Templates
+  chapter: 5
+  page: 27
+  processes:
+  - id: TSR-TRT-01
+    name: Talent Review Template
+    page: 27
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration areas (Submission Process Threshold, Ratings Options, Box Chart Matrix Options, Talent Review Data Options, and Talent Review Display Options) but does not provide a procedure for each; these are modeled as one step with the list in notes. The two navigation paths to the creation page are presented as alternatives."
+    steps:
+      - {id: S00, name: "Start: Talent Review Template", type: startEvent, lane: APP_IMPL, page: 27, next: [S01]}
+      - {id: S01, name: Choose how to navigate to Talent Review Templates, type: exclusiveGateway, lane: APP_IMPL, page: 27, next: [{to: S02, label: Configure Talent Review Dashboard Options}, {to: S03, label: Search Talent Review Template quick action}]}
+      - {id: S02, name: Navigate via Setup and Maintenance, type: userTask, lane: APP_IMPL, page: 27, next: [S04]}
+      - {id: S03, name: Navigate via My Client Groups, type: userTask, lane: APP_IMPL, page: 27, next: [S04]}
+      - {id: S04, name: Configure talent review template settings, type: userTask, lane: APP_IMPL, page: 27, notes: "Settings include: Inclusion of succession plans and talent pools; matrix managers as reviewers; maximum records (default 500); box chart layout; filters; actions; Submission Process Threshold; Ratings Options; Box Chart Matrix Options; Talent Review Data Options; Talent Review Display Options", next: [E01]}
+      - {id: E01, name: Template created for facilitator use, type: endEvent, lane: APP_IMPL, page: 28}
+  - id: TSR-TRT-02
+    name: Submission Process Threshold
+    page: 28
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends setting the threshold value to no more than 100 so that ratings are correctly updated in employee profiles when review populations are large."
+    steps:
+      - {id: S00, name: "Start: Submission Process Threshold", type: startEvent, lane: HR_SPEC, page: 28, next: [S01]}
+      - {id: S01, name: Set the submission process threshold, type: userTask, lane: HR_SPEC, page: 28, next: [S02]}
+      - {id: S02, name: System triggers rating update process on submission, type: serviceTask, lane: SYS_HCM, page: 29, app_service: Talent Review Rating Update, notes: Triggered when the review population size equals or exceeds the threshold set in S01. A job number is displayed and can be tracked on the overview page., next: [E01]}
+      - {id: E01, name: Ratings updated in employee profiles, type: endEvent, lane: SYS_HCM, page: 29}
+  - id: TSR-TRT-03
+    name: Ratings Options
+    page: 29
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends setting the submission process threshold to no more than 100 so that ratings are correctly updated in talent profiles when review populations are large; a job number is displayed and can be used to track the automated update process. For custom ratings, it is recommended to use rating models also used in other Talent Management offerings for consistency across systems."
+    steps:
+      - {id: S00, name: "Start: Ratings Options", type: startEvent, lane: HR_SPEC, page: 29, next: [S01]}
+      - {id: S01, name: Set submission process threshold, type: userTask, lane: HR_SPEC, page: 29, notes: "Recommended value: no more than 100. This ensures ratings are correctly updated in the employee's talent profile for large review populations.", next: [S02]}
+      - {id: S02, name: Select rating type to add, type: exclusiveGateway, lane: HR_SPEC, page: 30, next: [{to: S03, label: Delivered Ratings}, {to: S04, label: Custom Ratings}]}
+      - {id: S03, name: Configure delivered rating, type: userTask, lane: HR_SPEC, page: 30, notes: "Options: Impact of loss, Overall Competencies (may require content section selection), Overall Goals, Performance, Potential, Risk of loss, Talent score.", next: [E01]}
+      - {id: S04, name: Configure custom rating, type: userTask, lane: HR_SPEC, page: 30, notes: "Use ratings created in Talent Profiles. For new sections, select Employee View and Manager View for Profile, Talent Review, Talent Review Meeting Preparation, Talent Review Template, and Person Profile.", next: [E02]}
+      - {id: E01, name: Delivered rating added, type: endEvent, lane: HR_SPEC, page: 30}
+      - {id: E02, name: Custom rating added, type: endEvent, lane: HR_SPEC, page: 31}
+  - id: TSR-TRT-04
+    name: Box Chart Matrix Options
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific rating models must be selected before adding a view; it only describes how those selections determine dimensions."
+    steps:
+      - {id: S00, name: "Start: Box Chart Matrix Options", type: startEvent, lane: HR_APP_ADMIN, page: 32, next: [S01]}
+      - {id: S01, name: Add a box chart view, type: userTask, lane: HR_APP_ADMIN, page: 32, next: [S02]}
+      - {id: S02, name: Specify view details, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Set View name (unique), select View Type (XY or Single Rating), and assign X-Axis/Y-Axis ratings.", next: [S03]}
+      - {id: S03, name: Set the default view, type: userTask, lane: HR_APP_ADMIN, page: 32, next: [S04]}
+      - {id: S04, name: Configure box dimensions and labels, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "For XY View: dimensions from rating models. For Single Rating View: select up to 5 rows/columns (max 25). Add labels for each box.", next: [S05]}
+      - {id: S05, name: Submit the box assignment, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Only one XY and one Single Rating view can be submitted; labels then appear in the table view.", next: [S06]}
+      - {id: S06, name: Enable background colors for boxes, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Open Configure Boxes dialog per view and select a color (default is gray). Colors are not shared between views.", next: [E01]}
+      - {id: E01, name: Box chart matrix configured, type: endEvent, lane: HR_APP_ADMIN, page: 32}
+  - id: TSR-TRT-05
+    name: Talent Review Data Options
+    page: 33
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Talent Review Display Options' on page 36 is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Talent Review Data Options", type: startEvent, lane: HR_SPEC, page: 33, next: [S01]}
+      - {id: S01, name: Open Configure Talent Review Dashboard Options task, type: userTask, lane: HR_SPEC, page: 33, next: [S02]}
+      - {id: S02, name: "Which data option to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 33, next: [{to: S03, label: Analytic Options}, {to: S04, label: Population Filters}, {to: S05, label: Actions}, {to: S06, label: Color Code Options}]}
+      - {id: S03, name: Select analytic options for the box chart matrix, type: userTask, lane: HR_SPEC, page: 34, notes: "Options: Risk of loss (requires rating model), Impact of loss (requires rating model), Mobility (requires content type). Selected options appear on the box chart matrix.", next: [E01]}
+      - {id: S04, name: Select population filters for the dashboard, type: userTask, lane: HR_SPEC, page: 34, notes: "Filters: Manager (all managers in hierarchy), Reviewers and Participants (direct/indirect reports of reviewers/participants), Subordinate Level (subordinates of meeting business leader), Management Level (specified management level), Department (members from selected departments).", next: [E01]}
+      - {id: S05, name: Select actions for facilitators during the review, type: userTask, lane: HR_SPEC, page: 34, notes: "Options: Add Notes (manage notes for any person), Add Task (assign tasks to participants), Add Goal (create/assign goals from library - requires goal management and career development processes), Enable Holding Area (show workers without ratings at start), Enable Compare (only if Hide Person Compare Flow is N), Enable Organization Chart.", next: [E01]}
+      - {id: S06, name: Select color code options to highlight population segments, type: userTask, lane: HR_SPEC, page: 35, notes: "Highlight criteria: Gender, Age, Ethnicity, Religion, Job, Location, Manager. Facilitators can view average ratings for all workers within each option.", next: [E01]}
+      - {id: E01, name: Data options configured, type: endEvent, lane: HR_SPEC, page: 35}
+  - id: TSR-TRT-06
+    name: Talent Review Display Options
+    page: 36
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide warns that if a preferred display option is selected but specific colors/shapes are not defined for each value, random shapes or colors may appear on the dashboard."
+    steps:
+      - {id: S00, name: "Start: Talent Review Display Options", type: startEvent, lane: APP_IMPL, page: 36, next: [S01]}
+      - {id: S01, name: Open Configure Talent Review Dashboard Options task, type: userTask, lane: APP_IMPL, page: 36, next: [S02]}
+      - {id: S02, name: "Select preferred display option (colors or shapes)", type: userTask, lane: APP_IMPL, page: 36, next: [S03]}
+      - {id: S03, name: Specify colors or shapes for each analytic value, type: userTask, lane: APP_IMPL, page: 36, notes: "Colors/shapes cannot be selected for 'No' and 'Secured' values; defaults are used instead.", next: [S04]}
+      - {id: S04, name: Save changes, type: userTask, lane: APP_IMPL, page: 36, next: [E01]}
+      - {id: E01, name: "Display options configured for Risk of loss, Impact of loss, and Mobility ratings", type: endEvent, lane: APP_IMPL, page: 36}
+  - id: TSR-TRT-07
+    name: How You Include Matrix Managers as Reviewers
+    page: 36
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two independent paths for enabling matrix manager review: an administrator can enable it at the template level, or a facilitator can override that setting during meeting creation."
+    steps:
+      - {id: S01, name: Choose how to enable matrix managers as reviewers, type: startEvent, lane: HR_SPEC, page: 36, next: [{to: S02, label: "Administrator: Enable in meeting template"}, {to: S04, label: "Facilitator: Enable during meeting creation"}]}
+      - {id: S02, name: Open Configure Talent Review Dashboard Options task, type: userTask, lane: HR_SPEC, page: 37, next: [S03]}
+      - {id: S03, name: Create or edit a template and select Include matrix managers as reviewers checkbox, type: userTask, lane: HR_SPEC, page: 37, next: [E01]}
+      - {id: S04, name: Create a talent review meeting, type: userTask, lane: HR_SPEC, page: 37, next: [S05]}
+      - {id: S05, name: In Review Participants select Include matrix managers as reviewers checkbox and submit configuration, type: userTask, lane: HR_SPEC, page: 37, next: [E02]}
+      - {id: E01, name: Template updated with matrix manager review enabled, type: endEvent, lane: HR_SPEC, page: 37}
+      - {id: E02, name: Meeting configuration set to include matrix managers as reviewers, type: endEvent, lane: HR_SPEC, page: 37}
+  - id: TSR-TRT-08
+    name: FAQs
+    page: 37
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-POA
+  name: Potential Assessment
+  chapter: 6
+  page: 41
+  processes:
+  - id: TSR-POA-01
+    name: How You Set Up Potential Assessment
+    page: 41
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two configuration paths: setting up rating models or creating/editing a questionnaire; both are modeled as branches from 'Which setup task?'. The 'Enable Potential Assessment' section is omitted because it describes template association rather than the core assessment setup."
+    steps:
+      - {id: S01, name: Start potential assessment setup, type: startEvent, lane: HR_APP_ADMIN, page: 41, next: [S02]}
+      - {id: S02, name: "Which setup task?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 41, next: [{to: S03, label: Configure Rating Models}, {to: S05, label: Create Potential Assessment}]}
+      - {id: S03, name: Manage rating models on Profile Rating Models page, type: userTask, lane: HR_APP_ADMIN, page: 41, notes: Use the Profile Rating Models task in the Profiles work area to add or change rating levels or review points., next: [E01]}
+      - {id: S05, name: Create new questionnaire from template, type: userTask, lane: HR_APP_ADMIN, page: 41, notes: "Use the Potential Assessment task; click Create and select 'Potential Rating Questionnaire Template'.", next: [S06]}
+      - {id: S06, name: Set status to Active, type: userTask, lane: HR_APP_ADMIN, page: 42, notes: Only active questionnaires can be associated with Talent Review templates and meetings., next: [S07]}
+      - {id: S07, name: Enter basic information and instructions, type: userTask, lane: HR_APP_ADMIN, page: 42, notes: "Set Name, Status, and any user-facing text in Instructions and Help Materials.", next: [S08]}
+      - {id: S08, name: Add sections with optional settings, type: userTask, lane: HR_APP_ADMIN, page: 42, notes: Each section can be marked Required or New Page. Ensure enough questions are added so review points map to the Potential rating model., next: [S09]}
+      - {id: S09, name: Review and save questionnaire, type: userTask, lane: HR_APP_ADMIN, page: 42, next: [E02]}
+      - {id: E01, name: Rating models configured, type: endEvent, lane: HR_APP_ADMIN, page: 41}
+      - {id: E02, name: Potential assessment questionnaire ready, type: endEvent, lane: HR_APP_ADMIN, page: 42}
+  - id: TSR-POA-02
+    name: Guidelines for Configuring a Potential Assessment
+    page: 42
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-POA-03
+    name: How You Determine the Number of Questions to Add to a Potential Assessment Questionnaire
+    page: 44
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide uses two examples to show how the number of questions must be chosen so that every rating level's total (questions × numeric rating) falls within the review points range in the Potential rating model. The first example shows 7 questions fail for Level 3, while 8 questions succeed; the second example with a narrower range requires 5 questions."
+    steps:
+      - {id: S00, name: "Start: How You Determine the Number of Questions to Add to a Potential Assessment Questionnaire", type: startEvent, lane: HR_SPEC, page: 44, next: [S01]}
+      - {id: S01, name: Review the Potential Assessment rating model configuration, type: userTask, lane: HR_SPEC, page: 44, notes: "The table on page 44 defines three levels with numeric ratings of 1, 2, and 3.", next: [S02]}
+      - {id: S02, name: Review the Potential rating model review points range, type: userTask, lane: HR_SPEC, page: 44, notes: "The ranges are: Level 1 (0-13), Level 2 (14-21), and Level 3 (22-99).", next: [S03]}
+      - {id: S03, name: Calculate total points per level based on number of questions, type: userTask, lane: HR_SPEC, page: 44, notes: "Total = (number of questions) × (numeric rating for that level). For example with 8 questions: Level 1=8, Level 2=16, Level 3=24.", next: [S04]}
+      - {id: S04, name: Select the number of questions so all levels map to review points range, type: userTask, lane: HR_SPEC, page: 45, notes: "The guide concludes that for the standard model (p.44) you need 8 questions; for the modified range on p.45 you need 5 questions.", next: [E01]}
+      - {id: E01, name: Question count determined for potential assessment questionnaire, type: endEvent, lane: HR_SPEC, page: 45}
+  - id: TSR-POA-04
+    name: Example of Rating Potential Using the Potential Assessment
+    page: 45
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-POA-05
+    name: Configure a Potential Assessment
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two prerequisite configuration steps (rating model attributes) that are not modeled as part of this flow; only the questionnaire setup is included."
+    steps:
+      - {id: S00, name: "Start: Configure a Potential Assessment", type: startEvent, lane: HR_SPEC, page: 47, next: [S01]}
+      - {id: S01, name: Open the Questionnaires page via Potential Assessment task, type: userTask, lane: HR_SPEC, page: 47, next: [S02]}
+      - {id: S02, name: Select Potential Rating and open the Edit dialog, type: userTask, lane: HR_SPEC, page: 47, next: [S03]}
+      - {id: S03, name: Enter questionnaire basic information, type: userTask, lane: HR_SPEC, page: 48, notes: "Set Name to Potential Rating; Status to Active; Introduction can be any value.", next: [S04]}
+      - {id: S04, name: Enter questionnaire contents fields, type: userTask, lane: HR_SPEC, page: 48, notes: "Set Section Order to Sequential; Presentation to No Sections; Page Layout to 1 Column; leave Maximum Number of Questions per Page blank.", next: [S05]}
+      - {id: S05, name: Create and configure Section 1, type: userTask, lane: HR_SPEC, page: 49, notes: "Use default values for Name (Section 1) and Description; set Question Order to Vertical. Later in the section row: Question Order = Vertical, Response Order = Vertical.", next: [S06]}
+      - {id: S06, name: Create eight questions with Radio Button List presentation, type: userTask, lane: HR_SPEC, page: 49, notes: "Questions include: long-term thinker; lead others through influence; creative problem solver; thrives on new challenges; good fit within culture; effective network; self-aware; recognizes potential in others. All use Radio Button List.", next: [S07]}
+      - {id: S07, name: Preview and save the questionnaire, type: userTask, lane: HR_SPEC, page: 50, next: [E01]}
+      - {id: E01, name: Questionnaire configured and saved, type: endEvent, lane: HR_SPEC, page: 50}
+  - id: TSR-POA-06
+    name: FAQs for Potential Assessment
+    page: 50
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-TAR
+  name: Talent Review Tasks and Notes
+  chapter: 7
+  page: 53
+  processes:
+  - id: TSR-TAR-01
+    name: Talent Review Tasks
+    page: 53
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which role (facilitator, reviewer, or super user) is performing each task; all are modeled as HR_SPEC per the allowed lanes."
+    steps:
+      - {id: S00, name: "Start: Talent Review Tasks", type: startEvent, lane: HR_SPEC, page: 53, next: [S01]}
+      - {id: S01, name: Navigate to Talent Review area, type: userTask, lane: HR_SPEC, page: 53, next: [S02]}
+      - {id: S02, name: Choose task creation method, type: exclusiveGateway, lane: HR_SPEC, page: 53, next: [{to: S03, label: Add Task action}, {to: S04, label: Table view of meeting dashboard}, {to: S05, label: Tasks page}]}
+      - {id: S03, name: Add task via Add Task action, type: userTask, lane: HR_SPEC, page: 53, notes: "Select a person in the review population; Associated Worker and Assignee are set automatically but can be changed.", next: [S06]}
+      - {id: S04, name: Add task via dashboard table view, type: userTask, lane: HR_SPEC, page: 53, notes: Click the task count to see the list of tasks associated with that worker., next: [S06]}
+      - {id: S05, name: Add task via Tasks page, type: userTask, lane: HR_SPEC, page: 53, notes: "Assign a task to any person with access; not restricted to meeting participants or the review population.", next: [S06]}
+      - {id: S06, name: Define task attributes, type: userTask, lane: HR_SPEC, page: 53, notes: "Set Associated Worker, Assignees (manager is default), Owners, Task Type (from HRT_TASK_TYPE lookup), Due Date (default one year from now), Priority (from HRT_TASK_PRIORITY lookup), Percentage Complete, Status, Start Date, and End Date.", next: [S07]}
+      - {id: S07, name: Edit task on Tasks page, type: userTask, lane: HR_SPEC, page: 54, notes: "Editing is only available on the Tasks page. If a task has multiple owners or assignees, all can view changes made by others.", next: [S08]}
+      - {id: S08, name: View task history for an associated worker, type: userTask, lane: HR_SPEC, page: 54, next: [E01]}
+      - {id: E01, name: "End: Talent Review Tasks managed", type: endEvent, lane: HR_SPEC, page: 54}
+  - id: TSR-TAR-02
+    name: Overview of Alerts for Talent Review Tasks
+    page: 54
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-TAR-03
+    name: Notify Owners and Assignees about Talent Review Meeting Tasks
+    page: 55
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct configuration paths within the Talent Review Tasks Alert template: individual notifications, aggregated notifications (which also requires running a scheduled process), and due date reminders. The flow branches at 'Which notification strategy?' to represent these mutually exclusive setup flows."
+    steps:
+      - {id: S00, name: "Start: Notify Owners and Assignees about Talent Review Meeting Tasks", type: startEvent, lane: HR_APP_ADMIN, page: 55, next: [S01]}
+      - {id: S01, name: Open Talent Review Tasks Alert template in Alerts Composer, type: userTask, lane: HR_APP_ADMIN, page: 55, next: [S02]}
+      - {id: S02, name: Ensure the template is enabled, type: userTask, lane: HR_APP_ADMIN, page: 55, next: [S03]}
+      - {id: S03, name: "Which notification strategy?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 56, next: [{to: S04, label: Individual notifications}, {to: S05, label: Aggregated notifications}, {to: S06, label: Due date reminders}]}
+      - {id: S04, name: Enable individual owner and assignee alerts, type: userTask, lane: HR_APP_ADMIN, page: 55, notes: "Enable 'Notification for New Task Owner' and 'Notification for New Task Assignee'.", next: [E01]}
+      - {id: S05, name: "Disable individual alerts; enable aggregated owner/assignee alerts", type: userTask, lane: HR_APP_ADMIN, page: 56, notes: "Disable 'Notification for New Task Owner' and 'Notification for New Task Assignee'; enable 'Notification of Aggregated Tasks for Owner' and 'Notification of Aggregated Tasks for Assignee'.", next: [S07]}
+      - {id: S06, name: Enable Reminder Notification for Task Due, type: userTask, lane: HR_APP_ADMIN, page: 57, next: [E02]}
+      - {id: S07, name: Run Send Notification for Talent Review Tasks process, type: userTask, lane: HR_APP_ADMIN, page: 56, notes: "Navigate to Tools > Scheduled Processes; run the process with required privilege; specify lookback days and schedule.", next: [E03]}
+      - {id: E01, name: Individual alerts configured, type: endEvent, lane: HR_APP_ADMIN, page: 56}
+      - {id: E02, name: Due date reminders enabled, type: endEvent, lane: HR_APP_ADMIN, page: 57}
+      - {id: E03, name: Aggregated alerts configured and process scheduled, type: endEvent, lane: HR_APP_ADMIN, page: 56}
+  - id: TSR-TAR-04
+    name: Remind Assignees When Talent Review Tasks Are Due
+    page: 57
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide requires PER_RUN_HR_PROCESSES_PRIV privilege to run the scheduled process; task owners are not notified of due tasks."
+    steps:
+      - {id: S00, name: "Start: Remind Assignees When Talent Review Tasks Are Due", type: startEvent, lane: HR_APP_ADMIN, page: 57, next: [S01]}
+      - {id: S01, name: Open Alerts Composer and select Talent Review Tasks Alert template, type: userTask, lane: HR_APP_ADMIN, page: 57, next: [S02]}
+      - {id: S02, name: Enable Talent Review Tasks Alert and Reminder Notification for Task Due templates, type: userTask, lane: HR_APP_ADMIN, page: 57, next: [S03]}
+      - {id: S03, name: Save and close the alert configuration, type: userTask, lane: HR_APP_ADMIN, page: 57, next: [S04]}
+      - {id: S04, name: Open Scheduled Processes and run Send Reminder for Talent Review Tasks That Are Due, type: userTask, lane: HR_APP_ADMIN, page: 57, next: [S05]}
+      - {id: S05, name: Specify the number of days before due date and schedule the process, type: userTask, lane: HR_APP_ADMIN, page: 57, next: [S06]}
+      - {id: S06, name: Submit the process and review log details, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "Log includes person identifier of notified employees, due date, meeting association, task title, number of notifications sent, and overview.", next: [E01]}
+      - {id: E01, name: "Alert configuration complete; process scheduled for regular runs", type: endEvent, lane: HR_APP_ADMIN, page: 57}
+  - id: TSR-TAR-05
+    name: Talent Review Notes
+    page: 58
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct paths for creating notes: from the meeting dashboard (facilitator), via the View Notes menu, or from the Prepare Review Content page. The visibility setting is a configuration choice with six options; each branch includes the specific audience defined in the table on pages 58-59."
+    steps:
+      - {id: S01, name: Choose note creation path, type: startEvent, lane: HR_SPEC, page: 58, next: [{to: S02, label: From meeting dashboard}, {to: S03, label: Via View Notes menu}, {to: S04, label: From Prepare Review Content page}]}
+      - {id: S02, name: Select worker on dashboard and click Add Notes, type: userTask, lane: HR_SPEC, page: 58, next: [S05]}
+      - {id: S03, name: Select View Notes from Actions menu and click worker row link, type: userTask, lane: HR_SPEC, page: 58, next: [S05]}
+      - {id: S04, name: Select worker row and select View Notes from Actions menu, type: userTask, lane: HR_SPEC, page: 58, next: [S05]}
+      - {id: S05, name: Select note visibility setting, type: exclusiveGateway, lane: HR_SPEC, page: 58, next: [{to: E01, label: Everyone}, {to: E02, label: Managers Only}, {to: E03, label: "Managers and <Worker Name>"}, {to: E04, label: "Manager, worker, and peers"}, {to: E05, label: Only Me}, {to: E06, label: Only worker and me}]}
+      - {id: E01, name: Set visibility to Everyone, type: endEvent, lane: HR_SPEC, page: 58}
+      - {id: E02, name: Set visibility to Managers Only, type: endEvent, lane: HR_SPEC, page: 59}
+      - {id: E03, name: "Set visibility to Managers and <Worker Name>", type: endEvent, lane: HR_SPEC, page: 59}
+      - {id: E04, name: "Set visibility to Manager, worker, and peers", type: endEvent, lane: HR_SPEC, page: 59}
+      - {id: E05, name: Set visibility to Only Me, type: endEvent, lane: HR_SPEC, page: 59}
+      - {id: E06, name: Set visibility to Only worker and me, type: endEvent, lane: HR_SPEC, page: 59}
+- id: TSR-TRI
+  name: Talent Review Integrations
+  chapter: 8
+  page: 61
+  processes:
+  - id: TSR-TRI-01
+    name: How Talent Review Works with Profiles, Goals, and Performance Management
+    page: 61
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Talent review needs to use profile, goal and performance data", type: startEvent, lane: HR_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: Create the talent review templates on the Manage Talent Review Templates page to control the integration, type: userTask, lane: HR_APP_ADMIN, page: 61, next: [S03]}
+      - {id: S03, name: In Setup and Maintenance use the Configure Talent Review Dashboard Options task, type: userTask, lane: HR_APP_ADMIN, page: 61, next: [S04]}
+      - {id: S04, name: "Include the delivered ratings and rating models from Profiles, or custom ratings, in the talent review meeting template", type: userTask, lane: HR_APP_ADMIN, page: 62, next: [S05]}
+      - {id: S05, name: Reviewers rate the review population using the ratings in the template, type: userTask, lane: LINE_MGR, page: 62, next: [S06]}
+      - {id: S06, name: "At the meeting the facilitator shows each worker's rating on the dashboard against their prior ratings from profiles; the latest overall performance rating comes from the performance document or from a participant's rating during preparation", type: userTask, lane: HR_SPEC, page: 62, next: [E01]}
+      - {id: E01, name: "Talent review integrated with profiles, goals and performance", type: endEvent, lane: HR_SPEC, page: 62}
+  - id: TSR-TRI-02
+    name: Configure a Talent Review Box Assignment Event for Journeys
+    page: 63
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Configure a Talent Review Box Assignment Event for Journeys", type: startEvent, lane: HR_SPEC, page: 63, next: [S01]}
+      - {id: S01, name: Create a Talent Review Box Assignment checklist template, type: userTask, lane: HR_SPEC, page: 63, next: [S02]}
+      - {id: S02, name: Set checklist template fields, type: userTask, lane: HR_SPEC, page: 63, notes: "Name: Talent Review Box Assignment; Status: Active; Category: a suitable category (e.g., Talent Management)", next: [S03]}
+      - {id: S03, name: Configure the Box Assignment event, type: userTask, lane: HR_SPEC, page: 64, next: [S04]}
+      - {id: S04, name: Add Box Assignment event and set condition, type: userTask, lane: HR_SPEC, page: 64, notes: "Select Box Assignment in the Name list; Condition Builder: Attribute = Box Assignment Name; Operator = Equals; Operand Type = Constant; Operand Value = Top Talent (values depend on the box assignment values configured in the Talent Review meeting template)", next: [S05]}
+      - {id: S05, name: Add manager tasks to the event, type: userTask, lane: HR_SPEC, page: 64, notes: "Two tasks added: 'Add to Pool' (Sequence 1) and 'Add Development Goals' (Sequence 2). Both have Status Active; Performer/Owner = Line Manager; Task Type = Application task for both.", next: [E01]}
+      - {id: E01, name: Box Assignment event configured, type: endEvent, lane: HR_SPEC, page: 65}
+  - id: TSR-TRI-03
+    name: Dispose Talent Review Data
+    page: 65
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The first part of the guide describes a multi-step procedure to create and enable removal policies, which is modeled as a sequential flow ending at enablement. The section 'How You Configure Events in Journeys' lists three mutually exclusive roles for whom information can be removed; this is modeled as an exclusive gateway with branches for Facilitator, Participant, and Member of review population."
+    steps:
+      - {id: S00, name: "Start: Dispose Talent Review Data", type: startEvent, lane: HR_APP_ADMIN, page: 66, next: [S01]}
+      - {id: S01, name: Navigate to Remove Person Information policies, type: userTask, lane: HR_APP_ADMIN, page: 66, next: [S02]}
+      - {id: S02, name: Create a new removal policy template, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: "Set Name, Code (defaults to name), Category (Worker), and Description.", next: [S03]}
+      - {id: S03, name: Select the role for removal, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 66, next: [{to: S04, label: Facilitator}, {to: S05, label: Participant}, {to: S06, label: Member of review population}]}
+      - {id: S04, name: Configure Facilitator removal, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: Select the checkbox for Facilitator of Talent Review meetings., next: [S07]}
+      - {id: S05, name: Configure Participant removal, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: Select the checkbox for Participant who can also be a reviewer of Talent Review meetings., next: [S07]}
+      - {id: S06, name: Configure Member removal, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: Select the checkbox for Member of review population., next: [S07]}
+      - {id: S07, name: Save and enable the template, type: userTask, lane: HR_APP_ADMIN, page: 66, next: [E01]}
+      - {id: E01, name: Removal policy enabled, type: endEvent, lane: HR_APP_ADMIN, page: 67}
+- id: TSR-SUM
+  name: Succession Management
+  chapter: 9
+  page: 69
+  processes:
+  - id: TSR-SUM-01
+    name: Succession Planning
+    page: 69
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes multiple independent actions (viewing incumbents, adding candidates via four different methods, and creating/editing external candidates) with no stated order; these are modeled as branches from a 'Which task?' gateway. The Best-Fit candidate addition note about mobile and AI settings is included in that branch."
+    steps:
+      - {id: S01, name: Identify succession goals, type: startEvent, lane: HR_MGR, page: 69, next: [S02]}
+      - {id: S02, name: Navigate to Succession Plans, type: userTask, lane: HR_MGR, page: 69, next: [S03]}
+      - {id: S03, name: View active or inactive plans, type: userTask, lane: HR_MGR, page: 69, notes: Clear the filter to see both active and inactive succession plans., next: [S04]}
+      - {id: S04, name: "Which task?", type: exclusiveGateway, lane: HR_MGR, page: 69, next: [{to: S05, label: View incumbents}, {to: S06, label: Add candidates via search}, {to: S07, label: Add external candidate}, {to: S08, label: Use Best-Fit}, {to: S09, label: Add AI suggested}, {to: S10, label: Add talent pool member}]}
+      - {id: S05, name: View incumbent information, type: userTask, lane: HR_MGR, page: 69, next: [E01]}
+      - {id: S06, name: Add candidates via search, type: userTask, lane: HR_MGR, page: 70, next: [E01]}
+      - {id: S07, name: Create or edit external candidate, type: userTask, lane: HR_MGR, page: 70, notes: "Required: last name. Optional: first name, job title, email, phone.", next: [E01]}
+      - {id: S08, name: Use Best-Fit to find candidates, type: userTask, lane: HR_MGR, page: 70, notes: "Not available on mobile; option hidden if admin enables AI suggested candidates.", next: [E01]}
+      - {id: S09, name: Add AI suggested candidates, type: userTask, lane: HR_MGR, page: 70, next: [E01]}
+      - {id: S10, name: Add talent pool members, type: userTask, lane: HR_MGR, page: 70, next: [E01]}
+      - {id: E01, name: Succession planning task complete, type: endEvent, lane: HR_MGR, page: 71}
+  - id: TSR-SUM-02
+    name: How Inferred Incumbents of Succession Plans Decide Plan Access
+    page: 71
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Inferred incumbents are identified via a system table (automatically updated on plan creation/change) and access is maintained through a scheduled process that revokes old manager access and grants current manager access. The configuration section lists the attributes used for Job vs Position types."
+    steps:
+      - {id: S00, name: "Start: How Inferred Incumbents of Succession Plans Decide Plan Access", type: startEvent, lane: HR_SPEC, page: 71, next: [S01]}
+      - {id: S01, name: Identify plan incumbents by type, type: userTask, lane: HR_SPEC, page: 71, notes: "For Job plans: Business Unit, Job Department, and Job Grade. For Position plans: Business Unit and Department.", next: [S02]}
+      - {id: S02, name: System populates incumbent table, type: serviceTask, lane: SYS_HCM, page: 71, app_service: Succession Plan Incumbents Update, notes: "Automatically updated when a plan is created or changed; also updated by the scheduled process.", next: [S03]}
+      - {id: S03, name: Schedule the Succession Plan Incumbents process, type: userTask, lane: HR_SPEC, page: 72, notes: "Steps from guide: Go to Scheduled Processes Overview → Schedule New Process → Select 'Succession Plan Incumbents' → Set frequency (daily/weekly/monthly) and notifications → Submit.", next: [S04]}
+      - {id: S04, name: Run the scheduled process, type: serviceTask, lane: SYS_HCM, page: 72, app_service: Succession Plan Incumbents Run, notes: "Executes on schedule; revokes old manager access and grants current manager access based on the incumbent table.", next: [E01]}
+      - {id: E01, name: Plan access determined by inferred incumbents, type: endEvent, lane: SYS_HCM, page: 72}
+  - id: TSR-SUM-03
+    name: Succession Management Lookups
+    page: 72
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two independent activities with no stated order: scheduling the Succession Plan Incumbents process and managing lookups via Setup and Maintenance. The latter is modeled as a configuration flow for each of the four lookup types listed in the table."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: HR_SPEC, page: 72, next: [S02, S03]}
+      - {id: S02, name: Schedule the Succession Plan Incumbents process, type: userTask, lane: HR_SPEC, page: 72, next: [E01]}
+      - {id: S03, name: "Which lookup to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 73, next: [{to: S04, label: HRM_READINESS_CATEGORY}, {to: S05, label: HRM_SUCC_CAND_STATUS}, {to: S06, label: HRM_SUCC_PLAN_STATUS}, {to: S07, label: HRM_SUCC_PLAN_TYPE}]}
+      - {id: S04, name: Configure HRM_READINESS_CATEGORY, type: userTask, lane: HR_SPEC, page: 72, notes: "Estimated time before a candidate is ready. Extensible level; can add lookups or use delivered values (Ready now, Ready in 1-2 years, Ready in 3-4 years, No readiness available).", next: [E02]}
+      - {id: S05, name: Configure HRM_SUCC_CAND_STATUS, type: userTask, lane: HR_SPEC, page: 73, notes: "Status of the succession plan candidate (Active/Inactive). System level.", next: [E02]}
+      - {id: S06, name: Configure HRM_SUCC_PLAN_STATUS, type: userTask, lane: HR_SPEC, page: 73, notes: "Status of the succession plan (Active/Inactive). System level.", next: [E02]}
+      - {id: S07, name: Configure HRM_SUCC_PLAN_TYPE, type: userTask, lane: HR_SPEC, page: 73, notes: "Type of the succession plan (Incumbent/Job/Position). System level.", next: [E02]}
+      - {id: E01, name: "End: Succession Plan Incumbents process scheduled", type: endEvent, lane: HR_SPEC, page: 72}
+      - {id: E02, name: "End: Succession Management lookups configured", type: endEvent, lane: HR_SPEC, page: 73}
+  - id: TSR-SUM-04
+    name: Descriptive Flexfields for Succession Management
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains two distinct configuration tasks: defining descriptive flexfield segments and configuring profile options. The first is modeled as a choice between HRM_PLANS (plan details) and HRM_PLAN_CANDIDATES (candidate details). The second is modeled as the setup of two specific profile options for AI-based candidate suggestions."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: HR_SPEC, page: 73, next: [S02]}
+      - {id: S02, name: "Which descriptive flexfield to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 73, next: [{to: S03, label: HRM_PLANS}, {to: S04, label: HRM_PLAN_CANDIDATES}]}
+      - {id: S03, name: Define HRM_PLANS segment, type: userTask, lane: HR_SPEC, page: 73, notes: Fields for succession plan details that appear in the Plan Info section of a succession plan., next: [S05]}
+      - {id: S04, name: Define HRM_PLAN_CANDIDATES segment, type: userTask, lane: HR_SPEC, page: 73, notes: Fields for candidate details that appear in the Candidates section of a succession plan., next: [S05]}
+      - {id: S05, name: Configure profile options, type: userTask, lane: HR_SPEC, page: 74, notes: "Set ORA_HRM_ENABLE_AI_CANDIDATE_RECOMMENDATIONS to Y and set ORA_HRM_AI_CANDIDATE_RECOMMENDATIONS_LIMIT (default is 5).", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: HR_SPEC, page: 74}
+  - id: TSR-SUM-05
+    name: Set Up Suggested Successor
+    page: 74
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several prerequisites (Enhanced Talent Profiles, profile associations, AI app activation) that must be completed before configuration; these are not modeled as steps in the setup flow."
+    steps:
+      - {id: S00, name: "Start: Set Up Suggested Successor", type: startEvent, lane: HR_SPEC, page: 74, next: [S01]}
+      - {id: S01, name: Open Manage Administrator Profile Values, type: userTask, lane: HR_SPEC, page: 74, next: [S02]}
+      - {id: S02, name: "Which profile option to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 74, next: [{to: S03, label: ORA_HRM_ENABLE_AI_CANDIDATE_RECOMMENDATIONS}, {to: S04, label: ORA_HRM_AI_CANDIDATE_RECOMMENDATIONS_LIMIT}]}
+      - {id: S03, name: Set ORA_HRM_ENABLE_AI_CANDIDATE_RECOMMENDATIONS to Y, type: userTask, lane: HR_SPEC, page: 74, notes: Enabling this allows users to add AI suggested candidates to succession plans., next: [E01]}
+      - {id: S04, name: Set ORA_HRM_AI_CANDIDATE_RECOMMENDATIONS_LIMIT, type: userTask, lane: HR_SPEC, page: 74, notes: "The number of candidate suggestions shown to users corresponds to the value specified (default is 5). The value must be less than 50.", next: [E01]}
+      - {id: E01, name: Profile options configured for Suggested Successor, type: endEvent, lane: HR_SPEC, page: 74}
+  - id: TSR-SUM-06
+    name: Data Used for AI-Based Candidate Suggestions
+    page: 74
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The guide lists two profile options to configure in Manage Administrator Profile Values: ORA_HRM_ENABLE_AI_CANDIDATE_RECOMMENDATIONS (set to Y) and ORA_HRM_AI_CANDIDATE_RECOMMENDATIONS_LIMIT (a number less than 50, default is 5)."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: HR_SPEC, page: 74, next: [S02]}
+      - {id: S02, name: "Which profile option to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 74, next: [{to: S03, label: Enable AI Candidate Recommendations}, {to: S04, label: Set AI Candidate Recommendation Limit}]}
+      - {id: S03, name: Set ORA_HRM_ENABLE_AI_CANDIDATE_RECOMMENDATIONS to Y, type: userTask, lane: HR_SPEC, page: 74, notes: Enables users to add AI suggested candidates to succession plans., next: [E01]}
+      - {id: S04, name: Set ORA_HRM_AI_CANDIDATE_RECOMMENDATIONS_LIMIT, type: userTask, lane: HR_SPEC, page: 74, notes: "Sets the number of candidate suggestions shown to users (must be less than 50; default is 5).", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: HR_SPEC, page: 74}
+  - id: TSR-SUM-07
+    name: How You Enable Succession Organization Charts
+    page: 76
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide requires migration to Enhanced Talent Profiles as a prerequisite; the 'Regenerate Data Security Grants' step is added after privilege assignment per the guide."
+    steps:
+      - {id: S00, name: "Start: How You Enable Succession Organization Charts", type: startEvent, lane: HR_APP_ADMIN, page: 76, next: [S01]}
+      - {id: S01, name: Enable profile options at Site level, type: userTask, lane: HR_APP_ADMIN, page: 76, notes: "Use Manage Administrator Profile Values to set HCM_RESPONSIVE_PAGES_ENABLED, HRM_SUCCESSION_RESPONSIVE_ENABLED, and ORA_HRM_ENABLE_SUCCESSION_ORG_CHART all to 'Y'.", next: [S02]}
+      - {id: S02, name: Grant privilege and regenerate security grants, type: userTask, lane: HR_APP_ADMIN, page: 76, notes: "Add Use REST Service – Succession Org Charts REST aggregate privilege to the required role; then run Regenerate Data Security Grants.", next: [S03]}
+      - {id: S03, name: Schedule Succession Plan Incumbents process, type: userTask, lane: HR_APP_ADMIN, page: 76, notes: Run this regularly so the chart displays accurate plan counts for direct reports and selected persons., next: [E01]}
+      - {id: E01, name: Succession organization charts enabled, type: endEvent, lane: HR_APP_ADMIN, page: 76}
+  - id: TSR-SUM-08
+    name: FAQs
+    page: 77
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-SUM-09
+    name: Succession Management Alerts
+    page: 79
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration table for automatic removal of terminated candidates and several lists of supported alert types and actions; these are modeled as a single configuration step with details in the notes."
+    steps:
+      - {id: S00, name: "Start: Succession Management Alerts", type: startEvent, lane: HR_APP_ADMIN, page: 79, next: [S01]}
+      - {id: S01, name: Configure Succession Management Alerts, type: userTask, lane: HR_APP_ADMIN, page: 79, notes: "Includes setting ORA_HRM_AUTO_REMOVE_TERMINATED_CANDIDATES to 'Y' (p.79); configuring the six assignment change alert types; and using Alerts Composer to customize subject/message text while expressions cannot be changed.", next: [S02]}
+      - {id: S02, name: Schedule Notify After Processing Effective Assignment Changes and Terminations, type: userTask, lane: HR_APP_ADMIN, page: 80, notes: "Required for future-dated changes; requires the Run Global HR Processes function security privilege.", next: [S03]}
+      - {id: S03, name: System processes effective assignment and termination alerts, type: serviceTask, lane: SYS_HCM, page: 81, app_service: Succession Management Alerts, notes: "Sends notifications for incumbent/candidate role changes; shows banners on succession plan view; deletes records older than 90 days.", next: [E01]}
+      - {id: E01, name: Alerts processed and notifications sent, type: endEvent, lane: SYS_HCM, page: 81}
+  - id: TSR-SUM-10
+    name: Succession Management Alerts FAQ
+    page: 81
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-SUM-11
+    name: Succession Plan Deep Links
+    page: 82
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration flow for which deep link type to use (navigation vs. edit) and a procedure for embedding the edit link in an OTBI analysis."
+    steps:
+      - {id: S01, name: Determine which deep link to use, type: startEvent, lane: HR_SPEC, page: 82, next: [S02]}
+      - {id: S02, name: "Which deep link to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 82, next: [{to: S03, label: Navigation}, {to: S04, label: Editing}]}
+      - {id: S03, name: Use navigation deep links, type: userTask, lane: HR_SPEC, page: 82, notes: "Options: Responsive Succession Overview (Navigate to Overview), Responsive Create Succession Plan (Navigate to Create page).", next: [S05]}
+      - {id: S04, name: Use edit deep link with plan ID parameter, type: userTask, lane: HR_SPEC, page: 82, notes: "Uses the standard URL with objKey=pPlanId=@{PLAN_ID}. Requires valid security access; Administrator owners have full edit rights while Candidate Manager owners cannot add plan owners.", next: [S05]}
+      - {id: S05, name: Embed edit link in OTBI analysis, type: userTask, lane: HR_SPEC, page: 83, notes: This step combines the decision to use a Standard Deep Link URL and the subsequent configuration steps for embedding that link into an OTBI analysis., next: [S06]}
+      - {id: S06, name: Configure Plan ID column interaction, type: userTask, lane: HR_SPEC, page: 84, notes: "Set Primary Interaction to Default (Drill). Set Link Text to 'Edit Plan'. Select Navigate to a Web Page and use the standard edit deep link URL.", next: [S07]}
+      - {id: S07, name: "Define hidden, non-optional parameters", type: userTask, lane: HR_SPEC, page: 84, notes: Add parameter PLAN_ID with a placeholder prompt. Mark all rows as Hidden and clear Optional., next: [S08]}
+      - {id: S08, name: Set open in new window option, type: userTask, lane: HR_SPEC, page: 84, notes: "In Action Options dialog, select Open In New Window.", next: [S09]}
+      - {id: S09, name: Override Plan ID data format to Number, type: userTask, lane: HR_SPEC, page: 85, notes: "On the Data Format tab for the Plan ID column, select Override Default Data Format and set Treat Number As to Number.", next: [E01]}
+      - {id: E01, name: End of deep link configuration, type: endEvent, lane: HR_SPEC, page: 85}
+  - id: TSR-SUM-12
+    name: Succession Plan Notes
+    page: 85
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two independent tasks (Add Notes Component and Create a Note) with no stated order; they are modeled as parallel branches from a single start event. The Plan ID column override is omitted as it belongs to the preceding section."
+    steps:
+      - {id: S01, name: Start adding or creating notes, type: startEvent, lane: APP_IMPL, page: 86, next: [S02, S10]}
+      - {id: S02, name: Open a responsive succession plan page, type: userTask, lane: APP_IMPL, page: 86, next: [S03]}
+      - {id: S03, name: Edit the page in Site layer, type: userTask, lane: APP_IMPL, page: 86, notes: "Navigate to Settings and Actions > Edit Pages; ensure Edit Layer is Site.", next: [S04]}
+      - {id: S04, name: Select the region for the note, type: userTask, lane: APP_IMPL, page: 86, next: [S05]}
+      - {id: S05, name: Add the Notes component, type: userTask, lane: APP_IMPL, page: 86, next: [S06]}
+      - {id: S06, name: Configure contextual parameters, type: userTask, lane: APP_IMPL, page: 86, notes: "Set Parameter Expression to #{bindings.PlanId.inputValue} for Object Type SUCCESSION_PLAN_NOTE.", next: [S07]}
+      - {id: S07, name: Configure display options and apply, type: userTask, lane: APP_IMPL, page: 86, next: [S08]}
+      - {id: S08, name: Publish the sandbox, type: userTask, lane: APP_IMPL, page: 86, next: [E01]}
+      - {id: S10, name: Navigate to Succession Plans overview and edit the plan, type: userTask, lane: HR_SPEC, page: 87, next: [S11]}
+      - {id: S11, name: Add a new note with restricted visibility, type: userTask, lane: HR_SPEC, page: 87, notes: Select Only Me from the Who can see my note list before saving., next: [E02]}
+      - {id: E01, name: Notes component added to succession plan, type: endEvent, lane: APP_IMPL, page: 86}
+      - {id: E02, name: Note created for the succession plan, type: endEvent, lane: HR_SPEC, page: 87}
+  - id: TSR-SUM-13
+    name: Succession Management Integrations
+    page: 87
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains four independent configuration tasks with no stated order: Create a Note, Configure a Succession Readiness Event (including template creation and task addition), Dispose Succession Management Data (policy setup), and the overview of how Talent Pools are structured. Each is modeled as an independent branch from a 'Which task?' gateway."
+    steps:
+      - {id: S00, name: "Start: Succession Management Integrations", type: startEvent, lane: SYS_HCM, page: 87, next: [S01]}
+      - {id: S01, name: "Which task?", type: exclusiveGateway, lane: SYS_HCM, page: 87, next: [{to: S02, label: Create a note}, {to: S05, label: Configure Succession Readiness event}, {to: S13, label: Dispose succession management data}]}
+      - {id: S02, name: Create a note on a succession plan, type: userTask, lane: HR_SPEC, page: 87, next: [E01]}
+      - {id: E01, name: Note saved, type: endEvent, lane: HR_SPEC, page: 87}
+      - {id: S05, name: Create a succession readiness checklist template, type: userTask, lane: APP_IMPL, page: 89, notes: "Set Name to Succession Readiness, Status to Active, and Category to Talent Management.", next: [S06]}
+      - {id: S06, name: Configure the Succession Readiness event, type: userTask, lane: APP_IMPL, page: 89, notes: "Use Condition Builder: Attribute Candidate Readiness, Operator Equals, Operand Type Constant, Operand Value Ready Now.", next: [S07]}
+      - {id: S07, name: Add tasks for the manager, type: userTask, lane: APP_IMPL, page: 90, notes: "Two tasks: Create Training Plan (Manual) and Add Development Goals (Application). Both set to Active; Performer/Owner as Line Manager.", next: [E02]}
+      - {id: E02, name: Event configured, type: endEvent, lane: APP_IMPL, page: 91}
+      - {id: S13, name: Configure person information removal policies, type: userTask, lane: APP_IMPL, page: 92, notes: "Create template with Category Worker; select Succession Plan Candidate and/or Owner in the Components tab.", next: [S14]}
+      - {id: S14, name: Enable removal policy, type: userTask, lane: APP_IMPL, page: 92, next: [E03]}
+      - {id: E03, name: Removal policy enabled, type: endEvent, lane: APP_IMPL, page: 92}
+- id: TSR-TAP
+  name: Talent Pools
+  chapter: 10
+  page: 93
+  processes:
+  - id: TSR-TAP-01
+    name: Talent Pools
+    page: 93
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The Best-Fit feature is not available on mobile devices. The 'Add members from an analysis' option only appears if the administrator has configured the Default Reports Folder for Selecting Talent Pool Members profile option."
+    steps:
+      - {id: S00, name: "Start: Talent Pools", type: startEvent, lane: HR_SPEC, page: 93, next: [S01]}
+      - {id: S01, name: Define talent pool details, type: userTask, lane: HR_SPEC, page: 93, notes: "Set Name (unique identifier), Status (active/inactive), and Owner(s). If not marked as a private pool, access is determined by security profiles.", next: [S02]}
+      - {id: S02, name: Configure talent pool scope attributes, type: userTask, lane: HR_SPEC, page: 93, notes: "Set Job, Grade, Job profile, Job family, Department, Business unit, or Position. These require administrator setup in Transaction Design Studio.", next: [S03]}
+      - {id: S03, name: Add talent pool members, type: userTask, lane: HR_SPEC, page: 94, notes: "Choose one of three methods: search and select employees; use Best-Fit (select model profile and set match percentage); or add from an analysis.", next: [S04]}
+      - {id: S04, name: Add development goals to the talent pool, type: userTask, lane: HR_SPEC, page: 94, notes: "Only available when using Career Development; goals appear in each member's development plan.", next: [E01]}
+      - {id: E01, name: Talent pool created and maintained, type: endEvent, lane: HR_SPEC, page: 94}
+  - id: TSR-TAP-02
+    name: Descriptive Flexfields for Talent Pools
+    page: 94
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct configuration paths: defining new segments via Manage Descriptive Flexfields and configuring existing segments (HRT_POOLS_B or HRT_POOL_MEMBERS). The latter is modeled as a choice between the two available flexfields."
+    steps:
+      - {id: S01, name: Start talent pool DFF configuration, type: startEvent, lane: APP_IMPL, page: 94, next: [S02]}
+      - {id: S02, name: "Which flexfield to configure?", type: exclusiveGateway, lane: SYS_HCM, page: 95, next: [{to: S03, label: New segment}, {to: S04, label: HRT_POOLS_B}, {to: S05, label: HRT_POOL_MEMBERS}]}
+      - {id: S03, name: Define a new DFF segment, type: userTask, lane: APP_IMPL, page: 94, notes: Use the Manage Descriptive Flexfields task to define a segment for talent pool details., next: [E01]}
+      - {id: S04, name: Configure HRT_POOLS_B fields, type: userTask, lane: APP_IMPL, page: 95, notes: Fields for talent pool details that appear in the Pool Info section., next: [E01]}
+      - {id: S05, name: Configure HRT_POOL_MEMBERS fields, type: userTask, lane: APP_IMPL, page: 95, notes: Fields for member details that appear in the Members section., next: [E01]}
+      - {id: E01, name: DFF configuration complete, type: endEvent, lane: SYS_HCM, page: 95}
+  - id: TSR-TAP-03
+    name: Overview of Talent Pool Deep Links
+    page: 95
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-TAP-04
+    name: Embed the Edit Talent Pool Deep Link in an Analysis
+    page: 96
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that a talent pool ID must be passed as a parameter and only the Pool ID column should have its default data format overridden to 'Number'. The expected behavior table on page 96 is not modeled as it describes system responses rather than configuration steps."
+    steps:
+      - {id: S00, name: "Start: Embed the Edit Talent Pool Deep Link in an Analysis", type: startEvent, lane: HR_SPEC, page: 97, next: [S01]}
+      - {id: S01, name: Create an analysis with Pool ID column, type: userTask, lane: HR_SPEC, page: 97, next: [S02]}
+      - {id: S02, name: Open Column Properties for Pool ID, type: userTask, lane: HR_SPEC, page: 97, next: [S03]}
+      - {id: S03, name: Configure Interaction tab, type: userTask, lane: HR_SPEC, page: 97, notes: "Set Primary Interaction to Default (Drill) and Value to Action Links", next: [S04]}
+      - {id: S04, name: Add New Action Link, type: userTask, lane: HR_SPEC, page: 97, next: [S05]}
+      - {id: S05, name: Set Link Text to Edit Pool, type: userTask, lane: HR_SPEC, page: 97, next: [S06]}
+      - {id: S06, name: Select Navigate to a Web Page, type: userTask, lane: HR_SPEC, page: 97, next: [S07]}
+      - {id: S07, name: Enter deep link URL, type: userTask, lane: HR_SPEC, page: 97, notes: "Use format: https://<hostname>/fscmUI/faces/deeplink?objType=SUCCESSION_PLAN&action=EDIT&objKey=pPoolId=@{POOL_ID}", next: [S08]}
+      - {id: S08, name: Define Parameters, type: userTask, lane: HR_SPEC, page: 97, next: [S09]}
+      - {id: S09, name: Add POOL_ID parameter, type: userTask, lane: HR_SPEC, page: 97, notes: "Name: POOL_ID; Prompt: Pool ID; Value: Column Value; Hide all rows; Clear Optional for all rows", next: [S10]}
+      - {id: S10, name: Set Action Options to Open In New Window, type: userTask, lane: HR_SPEC, page: 98, next: [S11]}
+      - {id: S11, name: Override Data Format to Number, type: userTask, lane: HR_SPEC, page: 98, notes: "Only for the Pool ID column; set Treat Number As to Number", next: [E01]}
+      - {id: E01, name: Analysis saved with deep link, type: endEvent, lane: HR_SPEC, page: 98}
+  - id: TSR-TAP-05
+    name: Dispose Talent Pools Data
+    page: 98
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The first section of text (steps 15–23) describes a configuration procedure that is not part of the Dispose Talent Pools Data process; it belongs to the next chapter and is excluded. The main process consists of creating, enabling, and running removal policies."
+    steps:
+      - {id: S00, name: "Start: Dispose Talent Pools Data", type: startEvent, lane: HR_APP_ADMIN, page: 98, next: [S01]}
+      - {id: S01, name: Navigate to Remove Person Information Policies, type: userTask, lane: HR_APP_ADMIN, page: 98, next: [S02]}
+      - {id: S02, name: Create a new removal policy template, type: userTask, lane: HR_APP_ADMIN, page: 98, notes: "Set Name, Code (defaults to name), Category (Worker), and Description.", next: [S03]}
+      - {id: S03, name: Select which roles to remove, type: userTask, lane: HR_APP_ADMIN, page: 99, notes: Choose Talent Pool Member and/or Talent Pool Owner., next: [S04]}
+      - {id: S04, name: ": Save and close the template", type: userTask, lane: HR_APP_ADMIN, page: 99, next: [S05]}
+      - {id: S05, name: Enable the removal policy template, type: userTask, lane: HR_APP_ADMIN, page: 99, next: [S06]}
+      - {id: S06, name: Run the Remove Person Information task, type: userTask, lane: HR_APP_ADMIN, page: 99, next: [E01]}
+      - {id: E01, name: Remove person information successfully, type: endEvent, lane: SYS_HCM, page: 99, notes: "Workers are removed from all talent pools where they were members or owners. If a pool becomes ownerless, a new owner must be added via super user or HCM Data Loader."}
+- id: TSR-PTD
+  name: Personalization Using Transaction Design Studio
+  chapter: 11
+  page: 101
+  processes:
+  - id: TSR-PTD-01
+    name: Use Transaction Design Studio to Configure Field Displays
+    page: 101
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two actions under 'Actions' both named 'Prepare Review Content', which are modeled as a single configuration step with the table detail in notes."
+    steps:
+      - {id: S00, name: "Start: Use Transaction Design Studio to Configure Field Displays", type: startEvent, lane: HR_APP_ADMIN, page: 101, next: [S01]}
+      - {id: S01, name: Sign in to HCM Experience Design Studio, type: userTask, lane: HR_APP_ADMIN, page: 101, notes: Requires HRC_ACCESS_HCM_TRANSACTION_CONFIGURATOR_PRIV privilege., next: [S02]}
+      - {id: S02, name: Enable a sandbox for configuration, type: userTask, lane: HR_APP_ADMIN, page: 101, notes: Use the HCM Experience Design Studio quick action under My Client Groups., next: [S03]}
+      - {id: S03, name: Open Edit Pages in Settings and Actions, type: userTask, lane: HR_APP_ADMIN, page: 101, next: [S04]}
+      - {id: S04, name: Select the site layer and confirm, type: userTask, lane: HR_APP_ADMIN, page: 101, next: [S05]}
+      - {id: S05, name: Configure field display rules, type: userTask, lane: HR_APP_ADMIN, page: 101, notes: "Actions from the table: Prepare Review Content (Prepare Review Content).", next: [E01]}
+      - {id: E01, name: Field displays configured in TDS, type: endEvent, lane: HR_APP_ADMIN, page: 101}
+  - id: TSR-PTD-02
+    name: How You Configure Talent Review Pages Using Transaction Design Studio
+    page: 101
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific role criteria should be applied to each rule; only that a role can be specified as part of the configuration."
+    steps:
+      - {id: S00, name: "Start: How You Configure Talent Review Pages Using Transaction Design Studio", type: startEvent, lane: HR_APP_ADMIN, page: 101, next: [S01]}
+      - {id: S01, name: Sign in with HRC_ACCESS_HCM_TRANSACTION_CONFIGURATOR_PRIV privilege, type: userTask, lane: HR_APP_ADMIN, page: 101, next: [S02]}
+      - {id: S02, name: Enable a sandbox and open HCM Experience Design Studio, type: userTask, lane: HR_APP_ADMIN, page: 101, next: [S03]}
+      - {id: S03, name: Navigate to Edit Pages and select the site layer, type: userTask, lane: HR_APP_ADMIN, page: 101, next: [S04]}
+      - {id: S04, name: Choose which Talent Review action to configure, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 102, next: [{to: S05, label: Prepare Review Content}, {to: S06, label: Talent Review Meetings}, {to: S07, label: Talent Review Notes}]}
+      - {id: S05, name: Configure Prepare Review Content rule, type: userTask, lane: HR_APP_ADMIN, page: 102, notes: "Set role criteria; configure Show/Hide Regions for guided journey tasks and the Meeting Info/Ratings sections; set visibility for employee photo, deadline, validity guideline, LOU list, meeting date, instructions, View Notes action, and View Tasks action in Ratings; hide or show manager name in Available Attributes", next: [E01]}
+      - {id: S06, name: Configure Talent Review Meetings rule, type: userTask, lane: HR_APP_ADMIN, page: 102, notes: "Set role criteria; mark required/not required and visible/hidden for: Data Submission Deadline (Meeting Info), Data Validity Guideline (Review Content), Find Workers by Analysis option, Find Workers by Criteria option, Find Workers in Talent Pool option, Meeting Instructions (Review Participants), and Meeting Purpose (Meeting Info). Hide unused options in Employees to Include list.", next: [E01]}
+      - {id: S07, name: Configure Talent Review Notes rule, type: userTask, lane: HR_APP_ADMIN, page: 102, notes: "Set role criteria; specify visibility for Meeting Notes and Review Population Notes sections on the Notes page", next: [E01]}
+      - {id: E01, name: Talent Review pages configured via TDS, type: endEvent, lane: HR_APP_ADMIN, page: 102}
+  - id: TSR-PTD-03
+    name: How You Configure Succession Plan Pages Using Transaction Design Studio
+    page: 103
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct configuration paths: one using the Succession Plans action (for Plan Info and Candidates data sources) and another using the Talent Review Notes action for hiding/showing Meeting Notes vs. Review Population Notes."
+    steps:
+      - {id: S01, name: Select which action to configure, type: startEvent, lane: APP_IMPL, page: 103, next: [{to: S02, label: Succession Plans}, {to: S04, label: Talent Review Notes}]}
+      - {id: S02, name: Select the data source for Succession Plan attributes, type: userTask, lane: APP_IMPL, page: 103, next: [S03]}
+      - {id: S03, name: Configure Plan Info or Candidates attributes, type: userTask, lane: APP_IMPL, page: 104, notes: "Attributes include AI Suggested Candidates, Talent Pool Members, Alerts, Banner for Incumbent Changing Role (Incumbent only), Best-Fit Candidates, Business Unit, Created By, Creation Date, Department, Description, Estimated Remaining Months, External Candidate, Impact of Loss, Incumbent Department/Job, Incumbents, Job Grade, Plan Info Descriptive Flexfields, Privacy, Reason for Departure, Risk of Loss, Send alerts when candidates move to roles that are different from the plan role, Send alerts when candidates move to the plan role, Send alerts when the incumbent changes roles. Candidates data source includes All Other Plans/Links, Banner for Candidate Changing Role, Banner for Candidate Moving to Incumbent Role, Candidate Since, Impact of Loss (candidate), Interim Successor, Job, Other Accessible Plans/Link, Plan Candidates Descriptive Flexfields, Ranking, Readiness, Status, Willing to Relocate.", next: [E01]}
+      - {id: S04, name: Create a rule for Talent Review Notes action, type: userTask, lane: APP_IMPL, page: 103, notes: "Use this action to hide or display Meeting Notes and Review Population Notes; role criteria may be specified.", next: [E02]}
+      - {id: E01, name: Succession Plan pages configured, type: endEvent, lane: APP_IMPL, page: 107}
+      - {id: E02, name: Talent Review Notes page configured, type: endEvent, lane: APP_IMPL, page: 103}
+  - id: TSR-PTD-04
+    name: How You Configure Talent Pool Pages Using Transaction Design Studio
+    page: 108
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several tables of attributes (Succession Plan Page, Pool Info, Members, and Pool Member List) that can be configured via the Talent Pools action in Transaction Design Studio; these are modeled as a single configuration step with all attribute details in the notes."
+    steps:
+      - {id: S01, name: Start talent pool page configuration, type: startEvent, lane: APP_IMPL, page: 108, next: [S02]}
+      - {id: S02, name: Select the Talent Pools action in Transaction Design Studio, type: userTask, lane: APP_IMPL, page: 108, next: [S03]}
+      - {id: S03, name: Configure Talent Pool attributes in the Available Attributes section, type: userTask, lane: APP_IMPL, page: 108, notes: "Configuration options include: Succession Plan Page (Ranking/Readiness required; Risk of Loss hidden by default); Pool Info (Add Development Goal, Best-Fit Members, Business Unit, Department, Description, Development Goal Assignment, Development Goals Section, Job, Job Family); Members Data Source (Impact of Loss, Member Since, Pool Members Descriptive Flexfields, Status, Willing to Relocate); and Pool Member List (Business Unit, Grade, Manager, Member Since).", next: [E01]}
+      - {id: E01, name: Talent pool pages configured via TDS rules, type: endEvent, lane: APP_IMPL, page: 112}
+  - id: TSR-PTD-05
+    name: Configure Guided Journeys for Talent Review Meeting Configuration Pages
+    page: 112
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide requires guided journey tasks to be set up in Checklist Templates under the Guided Journey category before configuration begins; this prerequisite is not modeled as a step."
+    steps:
+      - {id: S00, name: "Start: Configure Guided Journeys for Talent Review Meeting Configuration Pages", type: startEvent, lane: HR_APP_ADMIN, page: 112, next: [S01]}
+      - {id: S01, name: Select which action to configure, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 112, next: [{to: S02, label: Talent Review Meetings}, {to: S04, label: Prepare Review Content}]}
+      - {id: S02, name: Select Talent Review Meetings action and add rule, type: userTask, lane: HR_APP_ADMIN, page: 112, next: [S03]}
+      - {id: S03, name: Configure guided journeys for page and section level, type: userTask, lane: HR_APP_ADMIN, page: 112, notes: "Edit the region in Show or Hide Regions; search and select the associated guided journey and tasks to show.", next: [S06]}
+      - {id: S04, name: Select Prepare Review Content action and add rule, type: userTask, lane: HR_APP_ADMIN, page: 113, next: [S05]}
+      - {id: S05, name: Configure guided journeys for page and section level, type: userTask, lane: HR_APP_ADMIN, page: 113, notes: "Edit the region in Show or Hide Regions; search and select the associated guided journey and tasks to show.", next: [S06]}
+      - {id: S06, name: Save changes, type: userTask, lane: HR_APP_ADMIN, page: 112, next: [E01]}
+      - {id: E01, name: Guided journeys enabled for Talent Review Meeting Configuration Pages, type: endEvent, lane: HR_APP_ADMIN, page: 112}
+  - id: TSR-PTD-06
+    name: Configure Guided Journeys for the Prepare Review Content Page
+    page: 113
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide requires guided journey tasks to be set up in Checklist Templates before this configuration process can begin."
+    steps:
+      - {id: S00, name: "Start: Configure Guided Journeys for the Prepare Review Content Page", type: startEvent, lane: HR_APP_ADMIN, page: 113, next: [S01]}
+      - {id: S01, name: Select the Prepare Review Content action and add a rule, type: userTask, lane: HR_APP_ADMIN, page: 113, next: [S02]}
+      - {id: S02, name: Configure guided journeys at page and page section level, type: userTask, lane: HR_APP_ADMIN, page: 113, notes: "Edit the region in Show or Hide Regions; search and select the associated guided journey and the tasks to show for that region", next: [S03]}
+      - {id: S03, name: Save changes, type: userTask, lane: HR_APP_ADMIN, page: 113, next: [E01]}
+      - {id: E01, name: Guided journeys enabled on Prepare Review Content page, type: endEvent, lane: SYS_HCM, page: 113}
+- id: TSR-TRE
+  name: Talent Review Overview
+  chapter: 12
+  page: 1
+  doc: using_talent_review
+  processes:
+  - id: TSR-TRE-01
+    name: Talent Review
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two distinct roles (Facilitator and Participant) with different capabilities rather than a single linear procedure; therefore, this is modeled as parallel task branches from the start event."
+    steps:
+      - {id: S01, name: Start talent review overview, type: startEvent, lane: HR_SPEC, page: 1, next: [{to: S02, label: Facilitator tasks}, {to: S03, label: Participant tasks}]}
+      - {id: S02, name: Perform facilitator actions, type: userTask, lane: HR_SPEC, page: 1, notes: "Includes: manage and conduct the meeting; add development and performance goals (automatically assigned to worker as an individual goal); create tasks for review population; create notes about the meeting; add workers to talent pools and succession plans; create talent pools and succession plans", next: [E01]}
+      - {id: S03, name: Perform participant actions, type: userTask, lane: LINE_MGR, page: 2, notes: "Includes: review worker profile, performance, goals, and compensation before meeting; calibrate ratings of the review population; view worker data (competencies/degrees) in person spotlight; review box chart matrix views (Performance, Potential, Overall competencies, Overall goals, Impact of loss, Risk of loss, Talent score); update ratings to appear in worker profile as talent review ratings", next: [E02]}
+      - {id: E01, name: Facilitator tasks complete, type: endEvent, lane: HR_SPEC, page: 3}
+      - {id: E02, name: Participant tasks complete, type: endEvent, lane: LINE_MGR, page: 3}
+  - id: TSR-TRE-02
+    name: Talent Review Life Cycle
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at 'Manage Notes and Tasks' as the following section is a different procedure. Some actions during the meeting depend on the template configuration."
+    steps:
+      - {id: S00, name: "Start: Talent Review Life Cycle", type: startEvent, lane: HR_SPEC, page: 4, next: [S01]}
+      - {id: S01, name: Create talent review template, type: userTask, lane: HR_SPEC, page: 4, next: [S02]}
+      - {id: S02, name: Create a meeting, type: userTask, lane: HR_SPEC, page: 5, notes: "Facilitators with the HR specialist role perform these tasks: select template, schedule, set content for reviewers, designate participants as reviewers or observers, and identify review population.", next: [S03]}
+      - {id: S03, name: Notify participants of meeting, type: serviceTask, lane: SYS_HCM, page: 5, app_service: Talent Review Notification, notes: If New meeting scheduled notification is enabled., next: [S04]}
+      - {id: S04, name: Prepare review content, type: userTask, lane: HR_SPEC, page: 5, notes: "Reviewers submit ratings for performance, potential, competencies, goals, impact of loss, risk of loss, and talent score.", next: [S05]}
+      - {id: S05, name: Start the meeting, type: userTask, lane: HR_SPEC, page: 6, next: [S06]}
+      - {id: S06, name: Calibrate ratings on the dashboard, type: userTask, lane: HR_SPEC, page: 6, next: [S07]}
+      - {id: S07, name: Perform meeting actions, type: userTask, lane: HR_SPEC, page: 6, notes: "Actions include: view/update box chart; review profile and compensation on person spotlight; compare current to previous data; compare worker to another or job profile; open org chart; add workers to talent pools or succession plans (if in template); move workers between box chart and holding area; assign performance and development goals; assign tasks; create notes.", next: [S08]}
+      - {id: S08, name: Save or submit the meeting, type: userTask, lane: HR_SPEC, page: 6, notes: "Saving saves goals, notes, and tasks immediately. Submitting makes profile changes appear in worker records.", next: [S09]}
+      - {id: S09, name: Manage notes and tasks, type: userTask, lane: HR_SPEC, page: 6, next: [E01]}
+      - {id: E01, name: End of Talent Review Life Cycle, type: endEvent, lane: HR_SPEC, page: 6}
+  - id: TSR-TRE-03
+    name: Sort Options for Talent Review Meetings
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The default sort order is ascending by meeting name; meetings without a submission deadline appear after those with a deadline in alphabetical order."
+    steps:
+      - {id: S00, name: "Start: Sort Options for Talent Review Meetings", type: startEvent, lane: HR_SPEC, page: 6, next: [S01]}
+      - {id: S01, name: Navigate to the Talent Review Meetings overview page, type: userTask, lane: HR_SPEC, page: 6, next: [S02]}
+      - {id: S02, name: Select the sort option for the overview page, type: exclusiveGateway, lane: HR_SPEC, page: 6, next: [{to: S03, label: Facilitator Overview Page}, {to: S04, label: Manager Overview Page}]}
+      - {id: S03, name: Configure facilitator sort attributes, type: userTask, lane: HR_SPEC, page: 6, notes: "Options: Meeting Name (ascending/descending), Meeting Date (latest to oldest / oldest to latest), Meeting Status, Data Submission Deadline (latest to oldest / oldest to latest), Business Leader (ascending/descending)", next: [E01]}
+      - {id: S04, name: Configure manager sort attributes, type: userTask, lane: HR_SPEC, page: 7, notes: "Options: Meeting Name (ascending/descending), Meeting Date (latest to oldest / oldest to latest), Meeting Status, Data Submission Deadline (latest to oldest / oldest to latest), Business Leader (ascending/descending), Data Submission Status", next: [E02]}
+      - {id: E01, name: Facilitator sort options configured, type: endEvent, lane: HR_SPEC, page: 6}
+      - {id: E02, name: Manager sort options configured, type: endEvent, lane: HR_SPEC, page: 7}
+  - id: TSR-TRE-04
+    name: How Talent Review Works with Profiles, Goals, and Performance Management
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes how Talent Review integrates with Profiles, Goals Management, and Performance Management via templates; it also lists delivered ratings that can be included in a meeting template."
+    steps:
+      - {id: S00, name: "Start: How Talent Review Works with Profiles, Goals, and Performance Management", type: startEvent, lane: HR_SPEC, page: 7, next: [S01]}
+      - {id: S01, name: Create talent review templates, type: userTask, lane: HR_SPEC, page: 7, next: [S02]}
+      - {id: S02, name: Configure Talent Review Dashboard Options, type: userTask, lane: HR_SPEC, page: 7, notes: "Setup and Maintenance > Workforce Development / Talent Review / Configure Talent Review Dashboard Options", next: [S03]}
+      - {id: S03, name: Select ratings to include in the meeting template, type: userTask, lane: HR_SPEC, page: 8, notes: "Options: Performance, Potential, Overall Competencies Rating, Overall Goals Rating, Impact of Loss, Risk of Loss, Talent Score; custom ratings from Profiles may also be used", next: [S04]}
+      - {id: S04, name: "Enable performance document ratings (optional)", type: userTask, lane: HR_SPEC, page: 9, notes: "If enabled and the performance document is configured to do so, completion updates Overall ratings, Competencies and proficiency rating levels, and Competencies and goals section ratings in the worker's profile", next: [S05]}
+      - {id: S05, name: Assign performance or development goals during meeting, type: userTask, lane: HR_SPEC, page: 9, notes: A facilitator can assign a new goal or an existing goal from the goal library while conducting the Talent Review meeting, next: [E01]}
+      - {id: E01, name: Talent review integration configured and ready for use, type: endEvent, lane: HR_SPEC, page: 9}
+- id: TSR-TPR
+  name: Talent Profiles
+  chapter: 13
+  page: 11
+  doc: using_talent_review
+  processes:
+  - id: TSR-TPR-01
+    name: Overview of Talent Profiles
+    page: 11
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-TPR-02
+    name: Enhanced Talent Profiles
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is a feature overview rather than a procedure; the flow represents the configuration of content templates as described in the guide."
+    steps:
+      - {id: S00, name: "Start: Enhanced Talent Profiles", type: startEvent, lane: HR_SPEC, page: 12, next: [S01]}
+      - {id: S01, name: Define talent content types, type: userTask, lane: HR_SPEC, page: 12, notes: "Each template has unique attributes. Supported templates: Competencies, Certificates, Skills, and Awards.", next: [S02]}
+      - {id: S02, name: Create content sections from templates, type: userTask, lane: HR_SPEC, page: 12, notes: Templates can be reused to create the content sections needed to capture talent data., next: [S03]}
+      - {id: S03, name: Design person and model profiles, type: userTask, lane: HR_SPEC, page: 12, notes: The templates can be used to design both person and model talent profiles., next: [E01]}
+      - {id: E01, name: Enhanced Talent Profiles configured, type: endEvent, lane: HR_SPEC, page: 12}
+  - id: TSR-TPR-03
+    name: Talent Profile Summary Report
+    page: 12
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Choose how to print the Talent Profile report, type: startEvent, lane: HR_SPEC, page: 12, next: [S02, S03]}
+      - {id: S02, name: Navigate to the Talent Profile task in Person Management, type: userTask, lane: HR_SPEC, page: 12, next: [S04]}
+      - {id: S03, name: Print from the Talent Review dashboard for one or more employees, type: userTask, lane: HR_SPEC, page: 12, notes: Alternative method for talent review meeting participants, next: [E02]}
+      - {id: S04, name: Select Actions - Print Profile on the Skills and Qualifications page, type: userTask, lane: HR_SPEC, page: 12, next: [E01]}
+      - {id: E01, name: Report printed via Person Management, type: endEvent, lane: HR_SPEC, page: 12}
+      - {id: E02, name: Report printed from Talent Review dashboard, type: endEvent, lane: HR_SPEC, page: 12}
+  - id: TSR-TPR-04
+    name: Compare Profiles and Find the Best Fit
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three distinct ways to use Best-Fit: HR Specialist finding a job/person from a person profile, HR Specialist finding a best-fit job from a model profile (including via succession plans or talent pools), and Manager/Worker using the feature for their own profiles. These are modeled as parallel branches under 'Select Best-Fit Path'. The system automatically calculates individual scores based on content type priority and rating models; these are represented by serviceTask steps."
+    steps:
+      - {id: S01, name: Start best-fit analysis, type: startEvent, lane: HR_SPEC, page: 12, next: [S02]}
+      - {id: S02, name: Select Best-Fit Path, type: exclusiveGateway, lane: HR_SPEC, page: 14, next: [{to: S03, label: From Person Profile}, {to: S04, label: "From Model Profile (Job)"}, {to: S05, label: Manager/Worker Path}]}
+      - {id: S03, name: Navigate to Person Profiles and select profile, type: userTask, lane: HR_SPEC, page: 14, next: [S06]}
+      - {id: S04, name: Navigate to Model Profiles and select job profile, type: userTask, lane: HR_SPEC, page: 15, next: [S07]}
+      - {id: S05, name: Access via Team Talent or My Team, type: userTask, lane: HR_MGR, page: 16, next: [E02]}
+      - {id: S06, name: System calculates best-fit for person profile, type: serviceTask, lane: SYS_HCM, page: 18, app_service: Best Fit Calculation Engine, next: [E01]}
+      - {id: S07, name: System calculates best-fit for job profile, type: serviceTask, lane: SYS_HCM, page: 32, app_service: Best Fit Calculation Engine, next: [E03]}
+      - {id: E01, name: "End: Best-fit person found", type: endEvent, lane: HR_SPEC, page: 27}
+      - {id: E02, name: "End: Manager/Worker best-fit", type: endEvent, lane: HR_MGR, page: 16}
+      - {id: E03, name: "End: Best-fit job found", type: endEvent, lane: HR_SPEC, page: 33}
+  - id: TSR-TPR-05
+    name: FAQs for Compare Profiles and Find the Best Fit
+    page: 33
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-TRM
+  name: Talent Review Meeting Configuration
+  chapter: 14
+  page: 35
+  doc: using_talent_review
+  processes:
+  - id: TSR-TRM-01
+    name: How You Configure Talent Review Meeting Details
+    page: 35
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at the end of the 'Meeting Date' section on page 37; everything from 'Data Submission Deadline' through the next chapter is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: How You Configure Talent Review Meeting Details", type: startEvent, lane: HR_SPEC, page: 35, next: [S01]}
+      - {id: S01, name: Navigate to Talent Review, type: userTask, lane: HR_SPEC, page: 35, next: [S02]}
+      - {id: S02, name: Add a new meeting, type: userTask, lane: HR_SPEC, page: 35, next: [S03]}
+      - {id: S03, name: Configure Meeting Info details, type: userTask, lane: HR_SPEC, page: 35, notes: "Includes setting the Meeting Name (p.36), selecting a Template Name which determines box charts, rating models, actions, filters, potential assessment, and succession/talent pool usage (p.36)", next: [S04]}
+      - {id: S04, name: Set the Business Leader, type: userTask, lane: HR_SPEC, page: 37, notes: "Selecting the business leader automatically sets the organization and adds them as a participant; other managers may also be added manually", next: [S05]}
+      - {id: S05, name: Add Facilitators, type: userTask, lane: HR_SPEC, page: 37, notes: "The creator is added by default; additional HR specialists can be added. Only facilitators and Talent Review super users can conduct the meeting", next: [S06]}
+      - {id: S06, name: Set Meeting Date, type: userTask, lane: HR_SPEC, page: 37, notes: "Determines when the meeting can be opened and edited; status changes to In progress on or after this date", next: [E01]}
+      - {id: E01, name: Meeting details configured, type: endEvent, lane: HR_SPEC, page: 37}
+  - id: TSR-TRM-02
+    name: Guidelines for Selecting Review Content for a Talent Review Meeting
+    page: 38
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-TRM-03
+    name: Talent Review Prior Ratings
+    page: 39
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific rating models must be configured, only that they must match between current and prior meetings."
+    steps:
+      - {id: S00, name: "Start: Talent Review Prior Ratings", type: startEvent, lane: HR_APP_ADMIN, page: 39, next: [S01]}
+      - {id: S01, name: Set up ratings and rating models, type: userTask, lane: HR_APP_ADMIN, page: 39, notes: Use the Configure Talent Review Dashboard Options task in Setup and Maintenance. This sets the baseline for what appears on the dashboard., next: [S02]}
+      - {id: S02, name: Specify prior rating date range, type: userTask, lane: HR_APP_ADMIN, page: 40, notes: Only meetings completed within this range are considered for prior ratings., next: [S03]}
+      - {id: S03, name: Configure Data Validity Guideline, type: userTask, lane: HR_APP_ADMIN, page: 39, notes: "Select the period for profile data updates. This alerts reviewers to stale ratings (those updated before the selected period).", next: [S04]}
+      - {id: S04, name: Select succession plans and talent pools, type: userTask, lane: HR_APP_ADMIN, page: 39, notes: Selected items appear on the meeting dashboard and Prepare Review Content page., next: [E01]}
+      - {id: E01, name: Prior ratings feature enabled, type: endEvent, lane: HR_APP_ADMIN, page: 40}
+  - id: TSR-TRM-04
+    name: Guidelines for Selecting Participants for Talent Reviews
+    page: 40
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-TRM-05
+    name: How You Select the Review Population for a Talent Review Meeting
+    page: 42
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three methods (Find by criteria, Find in talent pool, Find by analysis) and a post-selection review process including search and removal; the flow combines these into one selection path with an exclusive gateway for method choice."
+    steps:
+      - {id: S01, name: Start population selection, type: startEvent, lane: HR_SPEC, page: 42, next: [S02]}
+      - {id: S02, name: Select population selection method, type: exclusiveGateway, lane: HR_SPEC, page: 43, next: [{to: S03, label: Find by criteria}, {to: S04, label: Find in talent pool}, {to: S05, label: Find by analysis}]}
+      - {id: S03, name: Configure criteria filters and add employees, type: userTask, lane: HR_SPEC, page: 43, notes: "Includes manager/report relationship, location (must be marked as employee location), assignment status (needs other filter), worker type, and management level (MANAGER_LEVEL lookup).", next: [S06]}
+      - {id: S04, name: Select talent pool members, type: userTask, lane: HR_SPEC, page: 44, notes: Requires access to the selected talent pool., next: [S06]}
+      - {id: S05, name: Select employees from analysis, type: userTask, lane: HR_SPEC, page: 44, notes: Analysis must be in HRR_DEFAULT_REPORT_FOLDER and have the PERSON_ID column., next: [S06]}
+      - {id: S06, name: Add selected employees to review population, type: userTask, lane: HR_SPEC, page: 43, next: [S07]}
+      - {id: S07, name: Review and manage selected employees, type: userTask, lane: HR_SPEC, page: 42, notes: "Includes searching by first/last name (up to 25 results) and removing unwanted employees.", next: [E01]}
+      - {id: E01, name: Population selection complete, type: endEvent, lane: HR_SPEC, page: 42}
+  - id: TSR-TRM-06
+    name: FAQs for Talent Review Meeting Configuration
+    page: 44
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-TAL
+  name: Talent Review Meeting Content Preparation
+  chapter: 15
+  page: 47
+  doc: using_talent_review
+  processes:
+  - id: TSR-TAL-01
+    name: How You Prepare Content for a Talent Review Meeting
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at 'Submit' because the following section is a different procedure; the 'View Dashboard' actions are excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: How You Prepare Content for a Talent Review Meeting", type: startEvent, lane: HR_MGR, page: 47, next: [S01]}
+      - {id: S01, name: Open Meetings overview page, type: userTask, lane: HR_MGR, page: 47, next: [S02]}
+      - {id: S02, name: Select the meeting to rate, type: userTask, lane: HR_MGR, page: 47, notes: "Default filters show meetings from the last 3 months that haven't started or are in progress; filters can be cleared.", next: [S03]}
+      - {id: S03, name: Select Prepare Review Content, type: userTask, lane: HR_MGR, page: 47, next: [S04]}
+      - {id: S04, name: "Complete potential assessment (optional)", type: userTask, lane: HR_MGR, page: 47, notes: "Select person row → Actions → Potential Assessment; answer all questions and add comments where enabled.", next: [S05]}
+      - {id: S05, name: Choose how to save or submit, type: exclusiveGateway, lane: HR_MGR, page: 48, next: [{to: S06, label: Save}, {to: S07, label: Submit}]}
+      - {id: S06, name: Save ratings locally, type: userTask, lane: HR_MGR, page: 48, notes: "Edits are saved but the employee profile is not updated; facilitator/super user cannot see updates on dashboard.", next: [E01]}
+      - {id: S07, name: Submit ratings to system, type: userTask, lane: HR_MGR, page: 48, next: [S08]}
+      - {id: S08, name: System updates profile and dashboard, type: serviceTask, lane: SYS_HCM, page: 48, app_service: Talent Review Submission, notes: "Updates employee profile rating source to 'Talent Review Meeting Preparation'; if threshold is met, a scheduled process runs; facilitator/super user can see updates on dashboard.", next: [E01]}
+      - {id: E01, name: Ratings submitted or saved, type: endEvent, lane: HR_MGR, page: 48}
+  - id: TSR-TAL-02
+    name: Preview Meeting Dashboard When Preparing Review Content
+    page: 48
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific user role performs these actions; they are modeled as HR_SPEC (Human Resource Specialist). The 'View Dashboard' action is a prerequisite for the dashboard-specific steps. System automation for profile updates and threshold checks is modeled under SYS_HCM."
+    steps:
+      - {id: S00, name: "Start: Preview Meeting Dashboard When Preparing Review Content", type: startEvent, lane: HR_SPEC, page: 48, next: [S01]}
+      - {id: S01, name: Open Prepare Review Content page, type: userTask, lane: HR_SPEC, page: 48, next: [S02]}
+      - {id: S02, name: Choose rating action, type: exclusiveGateway, lane: HR_SPEC, page: 48, next: [{to: S03, label: Use existing score}, {to: S04, label: Provide different responses}]}
+      - {id: S03, name: Accept current rating, type: userTask, lane: HR_SPEC, page: 48, next: [S05]}
+      - {id: S04, name: Enter new rating responses, type: userTask, lane: HR_SPEC, page: 48, next: [S05]}
+      - {id: S05, name: Choose save or submit, type: exclusiveGateway, lane: HR_SPEC, page: 48, next: [{to: S06, label: Save}, {to: S07, label: Submit}]}
+      - {id: S06, name: Save ratings locally, type: userTask, lane: HR_SPEC, page: 48, notes: "Ratings are saved but the employee profile is not updated; supervisor/super-users cannot see updates on dashboard yet.", next: [S08]}
+      - {id: S07, name: Submit ratings to system, type: userTask, lane: HR_SPEC, page: 48, next: [S09]}
+      - {id: S08, name: Preview Talent Review dashboard, type: userTask, lane: HR_SPEC, page: 48, next: [S10]}
+      - {id: S09, name: System updates profile and runs threshold check, type: serviceTask, lane: SYS_HCM, page: 48, app_service: Profile Rating Update, notes: "Updates rating source to Talent Review Meeting Preparation; if submission process threshold is configured and exceeded, a scheduled process runs automatically.", next: [S10]}
+      - {id: S10, name: Perform dashboard actions, type: userTask, lane: HR_SPEC, page: 48, notes: "Move reports on box chart; view succession plans/talent pools (if owner); create additional succession plans or talent pools (requires security permission).", next: [E01]}
+      - {id: E01, name: Preview complete, type: endEvent, lane: HR_SPEC, page: 48}
+  - id: TSR-TAL-03
+    name: How You Manage Tasks When Preparing Review Content
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is only available if 'Add Task' is enabled in the meeting template."
+    steps:
+      - {id: S00, name: "Start: How You Manage Tasks When Preparing Review Content", type: startEvent, lane: HR_SPEC, page: 49, next: [S01]}
+      - {id: S01, name: Choose where to manage tasks, type: exclusiveGateway, lane: HR_SPEC, page: 49, next: [{to: S02, label: Overview page}, {to: S03, label: Prepare Review Content page}, {to: S04, label: Dashboard view}]}
+      - {id: S02, name: View tasks from Overview page, type: userTask, lane: HR_SPEC, page: 49, notes: Locate the meeting row and select View Tasks, next: [E01]}
+      - {id: S03, name: View tasks from Prepare Review Content page, type: userTask, lane: HR_SPEC, page: 49, notes: Locate the person whose tasks you want to manage and select View Tasks, next: [E01]}
+      - {id: S04, name: View tasks from Dashboard view, type: userTask, lane: HR_SPEC, page: 49, notes: Select the table view of the meeting dashboard. Click the task count in the Tasks column to see the list of tasks associated with that worker., next: [E01]}
+      - {id: E01, name: Tasks viewed or added, type: endEvent, lane: SYS_HCM, page: 49}
+  - id: TSR-TAL-04
+    name: Manage Notes When Preparing Review Content
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which administrator role is required; it only mentions that an administrator must enable 'Add Task' or 'Add Notes' in the meeting template for these actions to be available. The section on managing tasks via Dashboard view is omitted as a separate path from the two primary note management flows."
+    steps:
+      - {id: S00, name: "Start: Manage Notes When Preparing Review Content", type: startEvent, lane: HR_SPEC, page: 49, next: [S01]}
+      - {id: S01, name: Choose where to manage notes, type: exclusiveGateway, lane: HR_SPEC, page: 49, next: [{to: S02, label: Overview page}, {to: S03, label: Prepare Review Content page}]}
+      - {id: S02, name: Manage notes from Overview page, type: userTask, lane: HR_SPEC, page: 49, notes: "Locate the meeting row and select View Notes from Actions. Use Add to create a note (set visibility and content), Edit to modify, or Delete while editing.", next: [E01]}
+      - {id: S03, name: Manage notes on Prepare Review Content page, type: userTask, lane: HR_SPEC, page: 49, notes: "Navigate from Overview via the Prepare Review Content action. Select a person's row and View Notes from Actions. Choose visibility (All Authors or Me) and period before adding.", next: [E02]}
+      - {id: E01, name: Notes managed via Overview page, type: endEvent, lane: HR_SPEC, page: 49}
+      - {id: E02, name: Notes managed on Prepare Review Content page, type: endEvent, lane: HR_SPEC, page: 50}
+  - id: TSR-TAL-05
+    name: Grant Review Access to Other Managers
+    page: 50
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes two distinct procedures: 'Manage Notes on the Prepare Review Content page' and 'Grant Review Access to Other Managers'. Since they are independent tasks with no stated order, they are modeled as parallel branches from a single start event."
+    steps:
+      - {id: S01, name: Start grant review access or manage notes, type: startEvent, lane: HR_SPEC, page: 50, next: [{to: S02, label: Manage Notes on the Prepare Review Content page}, {to: S04, label: Grant Review Access to Other Managers}]}
+      - {id: S02, name: Navigate to the meeting row and select Prepare Review Content, type: userTask, lane: HR_SPEC, page: 50, next: [S03]}
+      - {id: S03, name: View notes and add a new note, type: userTask, lane: HR_SPEC, page: 50, notes: "Includes selecting the person's row from Actions > View Notes; choosing All Authors or Me; selecting the period; and adding a new note with visibility set.", next: [E01]}
+      - {id: S04, name: "Navigate to My Team > Talent Review and select the meeting row", type: userTask, lane: HR_SPEC, page: 50, next: [S05]}
+      - {id: S05, name: Grant access to managers and save, type: userTask, lane: HR_SPEC, page: 50, notes: "From Actions select Grant Access; search and select the target managers; then save and close.", next: [S06]}
+      - {id: S06, name: Notify granted managers, type: serviceTask, lane: SYS_HCM, page: 51, app_service: Grant Access Notification, notes: Managers receive a notification to update content with a link to the Prepare Review Content page., next: [E02]}
+      - {id: E01, name: Notes managed, type: endEvent, lane: HR_SPEC, page: 50}
+      - {id: E02, name: Access granted and notification sent, type: endEvent, lane: SYS_HCM, page: 51}
+  - id: TSR-TAL-06
+    name: FAQs for Talent Review Meeting Content Preparation
+    page: 51
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-X01
+  name: 'Talent Review Meetings: Conducting'
+  chapter: 16
+  page: 53
+  doc: using_talent_review
+  processes:
+  - id: TSR-X01-01
+    name: How You Conduct a Talent Review Meeting
+    page: 53
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several actions available during a meeting (change ratings, view prior ratings, add to talent pool, etc.) and multiple dashboard views that can be selected; these are grouped into the 'Perform actions while conducting the meeting' step. The section on graph vs table views is omitted as it describes display differences rather than procedural steps."
+    steps:
+      - {id: S00, name: "Start: How You Conduct a Talent Review Meeting", type: startEvent, lane: HR_SPEC, page: 53, next: [S01]}
+      - {id: S01, name: Open Talent Review dashboard, type: userTask, lane: HR_SPEC, page: 53, next: [S02]}
+      - {id: S02, name: Select the meeting row in Meetings section, type: userTask, lane: HR_SPEC, page: 53, notes: "Default filters show meetings from last 3 months that haven't started or are in progress; clear filters to see more.", next: [S03]}
+      - {id: S03, name: Select Conduct Meeting from Actions menu, type: userTask, lane: HR_SPEC, page: 53, next: [S04]}
+      - {id: S04, name: Perform actions while conducting the meeting, type: userTask, lane: HR_SPEC, page: 53, notes: "Actions include: change review ratings; view prior ratings (if enabled); view recent potential assessment ratings; add member to talent pool; add notes or tasks; add development/performance goal (if enabled); print dashboard.", next: [S05]}
+      - {id: S05, name: Select a dashboard view, type: userTask, lane: HR_SPEC, page: 53, notes: "Views are configured in the meeting template (e.g., performance/potential on x/y axes; risk of loss and impact of loss; or a single talent score).", next: [S06]}
+      - {id: S06, name: Manage workers in the Holding Area, type: userTask, lane: HR_SPEC, page: 54, notes: "Workers here are unrated by managers, use nonstandard models, or were removed from box chart; drag and drop to/from dashboard.", next: [S07]}
+      - {id: S07, name: View Succession Plans and Talent Pools, type: userTask, lane: HR_SPEC, page: 54, notes: "Default view shows plans/pools from meeting creation; can add owned plans/pools or create new ones during the meeting.", next: [S08]}
+      - {id: S08, name: Select workers and perform actions in graph view, type: userTask, lane: HR_SPEC, page: 54, notes: "Use Control key for multiple selection; Select Visible Workers checkbox behavior depends on whether Holding Area is visible or zoomed.", next: [S09]}
+      - {id: S09, name: Apply display options in graph view, type: userTask, lane: HR_SPEC, page: 55, notes: "Options are grouped in the Display menu; can highlight by color code or compare impact/risk of loss and mobility ratings.", next: [S10]}
+      - {id: S10, name: Submit meeting to update worker profiles, type: userTask, lane: HR_SPEC, page: 53, next: [E01]}
+      - {id: E01, name: Meeting submitted and ratings saved, type: endEvent, lane: SYS_HCM, page: 53}
+  - id: TSR-X01-02
+    name: Graph and Table Views of the Talent Review Meeting Dashboard
+    page: 55
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct activities: switching between graph/table views and using display options (only in graph view). The process is modeled as independent tasks from a single start point."
+    steps:
+      - {id: S01, name: Choose dashboard view type, type: startEvent, lane: HR_MGR, page: 55, next: [S02, S03]}
+      - {id: S02, name: Select graph or table view, type: userTask, lane: HR_MGR, page: 55, notes: "Graph view shows members graphically with a holding area; table view lists workers in alphabetical order of the entire population. Sorting by job, location, manager, etc. is available.", next: [E01]}
+      - {id: S03, name: Use display options in graph view, type: userTask, lane: HR_MGR, page: 55, notes: "Only available in graph view. Options depend on template configuration and can highlight by color code, show/compare impact of loss/risk/mobility ratings, or display worker names.", next: [E02]}
+      - {id: E01, name: View selected, type: endEvent, lane: HR_MGR, page: 55}
+      - {id: E02, name: ":", type: endEvent, lane: HR_MGR, page: 55}
+  - id: TSR-X01-03
+    name: Display Options of the Talent Review Dashboard
+    page: 55
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide states that display options are only available in graph view and depend on the template configuration. For most options, only one category can be selected at a time; for impact of loss, risk of loss, and mobility ratings, up to two categories may be selected."
+    steps:
+      - {id: S00, name: "Start: Display Options of the Talent Review Dashboard", type: startEvent, lane: HR_SPEC, page: 55, next: [S01]}
+      - {id: S01, name: Open the Talent Review dashboard in graph view, type: userTask, lane: HR_SPEC, page: 55, next: [S02]}
+      - {id: S02, name: Select a display option from the Display menu, type: userTask, lane: HR_SPEC, page: 55, notes: "Options include: Highlight workers by color code (Job, Location, etc.), View and compare impact of loss/risk of loss/mobility ratings, or View worker names.", next: [S03]}
+      - {id: S03, name: Use the legend to highlight categories, type: userTask, lane: HR_SPEC, page: 56, notes: "For options other than photos and names, a legend opens with color codes for each category. Clicking a category in the legend highlights those workers on the box chart matrix.", next: [E01]}
+      - {id: E01, name: Display options applied, type: endEvent, lane: HR_SPEC, page: 56}
+  - id: TSR-X01-04
+    name: Actions for Talent Review Meetings
+    page: 56
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Actions are only available if enabled on the talent review template. The 'Compare' action is only visible when Hide Person Compare Flow = N and Enable Compare is checked in the Talent Review Template page."
+    steps:
+      - {id: S00, name: "Start: Actions for Talent Review Meetings", type: startEvent, lane: HR_SPEC, page: 56, next: [S01]}
+      - {id: S01, name: "Select worker(s) for actions", type: userTask, lane: HR_SPEC, page: 56, next: [S02]}
+      - {id: S02, name: "Which action to perform?", type: exclusiveGateway, lane: HR_SPEC, page: 56, next: [{to: S03, label: Show Details}, {to: S04, label: View Analytics}, {to: S05, label: View Potential Assessment}, {to: S06, label: Print Profile}, {to: S07, label: Move}, {to: S08, label: Add Task}, {to: S09, label: Add Note}, {to: S10, label: Add to Succession Plan}, {to: S11, label: Add to Talent Pool}, {to: S12, label: Add Development Goal}, {to: S13, label: Add Performance Goal}, {to: S14, label: Compare}]}
+      - {id: S03, name: Show worker details, type: userTask, lane: HR_SPEC, page: 56, notes: Only for a single worker. Click Done to return to the dashboard., next: [E01]}
+      - {id: S04, name: View OTBI analytics, type: userTask, lane: HR_SPEC, page: 56, notes: Available for single or multiple workers. Only view analyses the user has access to., next: [E01]}
+      - {id: S05, name: View potential assessment, type: userTask, lane: HR_SPEC, page: 56, notes: Only for a single worker. Facilitators see the most recent saved or submitted assessment regardless of who submitted it., next: [E01]}
+      - {id: S06, name: "Print profile(s)", type: userTask, lane: HR_SPEC, page: 57, notes: "Select Print Profile > Print. For multiple workers use All Profiles; output includes only sections the user has access to.", next: [E01]}
+      - {id: S07, name: "Move worker(s)", type: userTask, lane: HR_SPEC, page: 57, notes: "Single or multiple. To move to another box, specify new ratings.", next: [E01]}
+      - {id: S08, name: Add task for worker, type: userTask, lane: HR_SPEC, page: 57, notes: "Only single worker. Worker becomes associated; manager is default assignee; user added as default owner.", next: [E01]}
+      - {id: S09, name: Add note for worker, type: userTask, lane: HR_SPEC, page: 57, notes: Only single worker. Specify who can see the note., next: [E01]}
+      - {id: S10, name: Add to succession plan, type: userTask, lane: HR_SPEC, page: 57, notes: Single or multiple. Reviewers can only add to plans they have access to., next: [E01]}
+      - {id: S11, name: Add to talent pool, type: userTask, lane: HR_SPEC, page: 58, notes: Single or multiple. Reviewers can only add to pools they have access to., next: [E01]}
+      - {id: S12, name: Add development goal, type: userTask, lane: HR_SPEC, page: 58, notes: Only single worker., next: [E01]}
+      - {id: S13, name: Add performance goal, type: userTask, lane: HR_SPEC, page: 58, notes: "Only single worker. When a primary goal plan is active, the added goal is automatically added to that plan.", next: [E01]}
+      - {id: S14, name: Compare workers, type: userTask, lane: HR_SPEC, page: 58, notes: "Only for multiple selected workers. Requires Hide Person Compare Flow = N and Enable Compare checked in the Talent Review Template.", next: [E01]}
+      - {id: E01, name: Action completed, type: endEvent, lane: HR_SPEC, page: 58}
+  - id: TSR-X01-05
+    name: How You Filter and Find Workers on the Talent Review Meeting Dashboard
+    page: 58
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two independent ways to locate workers on the dashboard: applying population filters or entering a name directly; both are modeled as branches from a 'Which method?' gateway."
+    steps:
+      - {id: S00, name: "Start: How You Filter and Find Workers on the Talent Review Meeting Dashboard", type: startEvent, lane: HR_SPEC, page: 58, next: [S01]}
+      - {id: S01, name: Decide how to locate the worker, type: exclusiveGateway, lane: HR_SPEC, page: 58, next: [{to: S02, label: Use population filters}, {to: S03, label: Enter worker name}]}
+      - {id: S02, name: Select a population filter, type: userTask, lane: HR_SPEC, page: 59, notes: "Filters available depend on the meeting template. Options include Subordinate Level (Level 1: direct reports; Level 2: indirect reports; Level 3: managers in level 2), Competency (requires Enhanced Talent Profile and HRMS subscribed sections), Management Level, or Reporting Relationship (only if matrix/dotted line manager conditions are met).", next: [E01]}
+      - {id: S03, name: Enter worker name in the field above the box chart, type: userTask, lane: HR_SPEC, page: 59, next: [E01]}
+      - {id: E01, name: Worker located on dashboard, type: endEvent, lane: SYS_HCM, page: 58}
+  - id: TSR-X01-06
+    name: Talent Review Tasks
+    page: 59
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a table of task attributes (Associated Worker, Assignees, Owners, Task Type, Due Date, Priority, Percentage Complete, Status, Start Date, End Date) which are modeled as the configuration for creating and assigning tasks. The 'Create Notes' subsection is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Talent Review Tasks", type: startEvent, lane: HR_SPEC, page: 59, next: [S01]}
+      - {id: S01, name: Navigate to Talent Review, type: userTask, lane: HR_SPEC, page: 59, next: [S02]}
+      - {id: S02, name: Choose task management location, type: exclusiveGateway, lane: HR_SPEC, page: 59, next: [{to: S03, label: Dashboard}, {to: S04, label: Table view of dashboard}, {to: S05, label: Tasks page}]}
+      - {id: S03, name: Add task via Dashboard, type: userTask, lane: HR_SPEC, page: 59, notes: "Select a worker; Associated Worker and Assignee are set automatically but can be changed.", next: [S06]}
+      - {id: S04, name: Add task via Dashboard Table view, type: userTask, lane: HR_SPEC, page: 59, notes: Click the task count in the Tasks column to see and add/delete tasks., next: [S06]}
+      - {id: S05, name: Assign task on Tasks page, type: userTask, lane: HR_SPEC, page: 59, notes: "Can assign to any worker with access; not restricted to meeting participants.", next: [S06]}
+      - {id: S06, name: Configure task attributes, type: userTask, lane: HR_SPEC, page: 59, notes: "Set Associated Worker, Assignees (manager is default), Owners, Task Type (lookup HRT_TASK_TYPE), Due Date (default one year), Priority (lookup HRT_TASK_PRIORITY), Percentage Complete, Status, Start Date, and End Date.", next: [S07]}
+      - {id: S07, name: Edit tasks on Tasks page, type: userTask, lane: HR_SPEC, page: 60, notes: "Only available on the Tasks page; cannot change associated worker name when coming from dashboard table view.", next: [S08]}
+      - {id: S08, name: View task history for a worker, type: userTask, lane: HR_SPEC, page: 61, next: [E01]}
+      - {id: E01, name: Task lifecycle complete, type: endEvent, lane: HR_SPEC, page: 61}
+  - id: TSR-X01-07
+    name: Talent Review Notes
+    page: 61
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Notes need to be recorded about workers or a talent review meeting, type: startEvent, lane: HR_SPEC, page: 61, next: [S02]}
+      - {id: S02, name: "Facilitators open My Client Groups > Talent Review; reviewers open My Team > Talent Review", type: userTask, lane: HR_SPEC, page: 61, next: [S03]}
+      - {id: S03, name: "Where to add the note?", type: exclusiveGateway, lane: HR_SPEC, page: 61, next: [{to: S04, label: Meeting dashboard}, {to: S05, label: Notes page}, {to: S06, label: Prepare Review Content page}]}
+      - {id: S04, name: On the meeting dashboard select a worker in the review population and click Add Notes, type: userTask, lane: HR_SPEC, page: 61, next: [S07]}
+      - {id: S05, name: "Select View Notes from the meeting's Actions menu and click Add in the Meeting Notes section, or add a note for a worker", type: userTask, lane: HR_SPEC, page: 62, next: [S07]}
+      - {id: S06, name: "Click the Notes link in the worker's row to add a note while preparing the review content", type: userTask, lane: HR_SPEC, page: 62, next: [S07]}
+      - {id: S07, name: "The notes use the Feedback feature, so they show in the person spotlight and smart navigation named for the meeting", type: serviceTask, lane: SYS_HCM, page: 62, next: [S08]}
+      - {id: S08, name: "To review the history, select the worker in the Tasks section and choose Actions > View History", type: userTask, lane: HR_SPEC, page: 61, next: [E01]}
+      - {id: E01, name: Talent review notes recorded, type: endEvent, lane: HR_SPEC, page: 62}
+  - id: TSR-X01-08
+    name: Overview of Adding Analyses to the Talent Review Dashboard
+    page: 62
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-X01-09
+    name: Add Analyses to the Talent Review Dashboard
+    page: 63
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct paths: creating a placeholder analysis, adding non-placeholder analyses directly (with specific column requirements), and the multi-step configuration of a Talent Review Meeting Analysis in Reports and Analytics. The 'Open' and 'Edit' sections are omitted as they describe usage/maintenance rather than setup."
+    steps:
+      - {id: S01, name: Choose how to add analyses to the dashboard, type: startEvent, lane: HR_SPEC, page: 63, next: [{to: S02, label: Create placeholder analysis}, {to: S04, label: Add non-placeholder analyses directly}, {to: S06, label: Create a Talent Review Meeting analysis}]}
+      - {id: S02, name: Set up placeholder analysis in Reports and Analytics, type: userTask, lane: HR_SPEC, page: 63, notes: "Create a placeholder and associate it with company-defined analyses; the dashboard will then open all associated analyses when the placeholder is opened.", next: [E01]}
+      - {id: S04, name: Add non-placeholder analyses directly to dashboard, type: userTask, lane: HR_SPEC, page: 63, notes: "Only one analysis can be opened at a time. Ensure PersonID and AssignmentID (or MeetingId) columns are added so the correct worker/meeting data is displayed.", next: [E02]}
+      - {id: S06, name: Create Talent Review Meeting analysis in Reports and Analytics, type: userTask, lane: HR_SPEC, page: 64, notes: "Follow the 10-step procedure on page 64: select Workforce Talent Review - Talent Review Meeting Real Time subject area; add/order columns; set title and views; add a filter of type is prompted for Meeting ID, Person ID, or Assignment ID.", next: [E03]}
+      - {id: E01, name: Placeholder analysis ready, type: endEvent, lane: HR_SPEC, page: 63}
+      - {id: E02, name: Non-placeholder analyses added, type: endEvent, lane: HR_SPEC, page: 63}
+      - {id: E03, name: Talent Review Meeting analysis created, type: endEvent, lane: HR_SPEC, page: 64}
+  - id: TSR-X01-10
+    name: Overview of Reopening a Talent Review Meeting
+    page: 65
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-X01-11
+    name: 'FAQs for Talent Review Meetings: Conducting'
+    page: 66
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-SUP
+  name: Succession Planning
+  chapter: 17
+  page: 71
+  doc: using_talent_review
+  processes:
+  - id: TSR-SUP-01
+    name: Succession Planning
+    page: 71
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific candidate is being added; therefore, the 'Add Candidate' step covers all five methods listed (search, external, Best-Fit, AI suggested, and talent pool). The section on Talent Pools is excluded as it describes a separate management entity rather than a direct action within the succession plan creation flow."
+    steps:
+      - {id: S00, name: "Start: Succession Planning", type: startEvent, lane: HR_SPEC, page: 71, next: [S01]}
+      - {id: S01, name: Navigate to Succession Plans, type: userTask, lane: HR_SPEC, page: 71, next: [S02]}
+      - {id: S02, name: Select succession plan type, type: userTask, lane: HR_SPEC, page: 71, notes: "Options: Incumbent (replace a specific person), Job (identify candidates for a job like Business Analyst), Position (identify candidates for a position like Senior Vice President)", next: [S03]}
+      - {id: S03, name: Add candidate to succession plan, type: userTask, lane: HR_SPEC, page: 72, notes: "Methods: search for accessible employees; add external candidates (last name required); use Best-Fit (not on mobile/hidden if AI enabled); add AI suggested candidates; or add talent pool members.", next: [E01]}
+      - {id: E01, name: Candidate added to succession plan, type: endEvent, lane: HR_SPEC, page: 72}
+  - id: TSR-SUP-02
+    name: How You Access Succession Plans
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three ways managers can create succession plans and defines who may manage nonprivate plans (owner, inferred incumbent, or super user). The section on attributes is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: How You Access Succession Plans", type: startEvent, lane: HR_SPEC, page: 73, next: [S01]}
+      - {id: S01, name: Verify required privileges, type: userTask, lane: HR_SPEC, page: 73, notes: "View Succession Plan (HRM_VIEW_SUCCESSION_PLAN_PRIV) for access; Create Succession Plan for Worker (HRM_CREATE_SUCCESSION_PLAN_FOR_WORKER_PRIV) to create.", next: [S02]}
+      - {id: S02, name: Choose a creation method, type: exclusiveGateway, lane: HR_MGR, page: 73, next: [{to: S03, label: "My Team > Career Overview"}, {to: S04, label: Person Spotlight}, {to: S05, label: Quick Action}]}
+      - {id: S03, name: Create via Career Overview, type: userTask, lane: HR_MGR, page: 73, notes: Use the Create Succession Plan action for a direct or indirect report., next: [E01]}
+      - {id: S04, name: Create via Spotlight, type: userTask, lane: HR_MGR, page: 73, notes: Use the Add button in the Succession Plans section of the Succession Planning tab., next: [E01]}
+      - {id: S05, name: Create via Quick Action, type: userTask, lane: HR_MGR, page: 73, notes: Use the Create Succession Plan Quick Action available in My Team., next: [E01]}
+      - {id: E01, name: Succession plan created, type: endEvent, lane: HR_MGR, page: 73}
+  - id: TSR-SUP-03
+    name: Attributes for Succession Plan Candidates
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific readiness level (e.g., 1 year, 2 years) to select; it only lists the factors for selection."
+    steps:
+      - {id: S00, name: "Start: Attributes for Succession Plan Candidates", type: startEvent, lane: HR_SPEC, page: 73, next: [S01]}
+      - {id: S01, name: Determine candidate readiness, type: userTask, lane: HR_SPEC, page: 73, notes: Select a readiness level based on knowledge of the candidate and how well their current competencies match the skills of the job or position., next: [S02]}
+      - {id: S02, name: Set candidate ranking, type: userTask, lane: HR_SPEC, page: 74, notes: "Rank candidates across the entire plan or within a readiness category; multiple candidates can share the same rank.", next: [S03]}
+      - {id: S03, name: Mark interim successors as needed, type: userTask, lane: HR_SPEC, page: 74, notes: Use Interim Successor for candidates who can perform incumbent duties until an actual successor is identified., next: [E01]}
+      - {id: E01, name: Candidate attributes set, type: endEvent, lane: HR_SPEC, page: 74}
+  - id: TSR-SUP-04
+    name: How You Add Internal Candidates to a Succession Plan from Other Work Areas
+    page: 74
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Identify candidate addition need, type: startEvent, lane: HR_MGR, page: 74, next: [S02]}
+      - {id: S02, name: Choose method to add candidate from other work area, type: exclusiveGateway, lane: HR_MGR, page: 74, next: [{to: S03, label: My Team or My Client Groups}, {to: S04, label: "My Team > Career Overview"}, {to: S05, label: Talent Review meeting}]}
+      - {id: S03, name: Use Add to Succession Plan Quick Action from My Team or Client Groups, type: userTask, lane: HR_MGR, page: 74, notes: Select a person and add them to the selected succession plan., next: [E01]}
+      - {id: S04, name: Use Add to Succession Plan action from Career Overview, type: userTask, lane: HR_MGR, page: 74, notes: "Navigate My Team > Career Overview and use the action for the desired person.", next: [E01]}
+      - {id: S05, name: Add candidate from Talent Review meeting review population, type: userTask, lane: HR_MGR, page: 74, notes: Select a person from the review population of a Talent Review meeting and add them to any associated succession plan., next: [E01]}
+      - {id: E01, name: Candidate added successfully, type: endEvent, lane: HR_MGR, page: 74}
+  - id: TSR-SUP-05
+    name: Create a Succession Plan
+    page: 74
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three methods to add internal candidates from other work areas (My Team Quick Action, Career Overview action, or Talent Review meeting population); these are not part of the main 'Create a Succession Plan' procedure and are omitted. The examples on pages 76-77 describe alternative scenarios ('Channel Sales VP', 'Multiple Positions') that differ from the primary flow in the 'Decisions to Consider' table; only the core three-step process (Enter details, Select candidates, Add owners) is modeled."
+    steps:
+      - {id: S00, name: "Start: Create a Succession Plan", type: startEvent, lane: HR_SPEC, page: 75, next: [S01]}
+      - {id: S01, name: Navigate to Succession Plans, type: userTask, lane: HR_SPEC, page: 75, next: [S02]}
+      - {id: S02, name: Enter succession plan details, type: userTask, lane: HR_SPEC, page: 75, notes: "Set Plan Name to 'Director of Talent Management', Plan Type to 'Job', Status to 'Active', Description as shown in the table, check Private, and select the Director job from the list.", next: [S03]}
+      - {id: S03, name: Select candidates, type: userTask, lane: HR_SPEC, page: 75, notes: "For each candidate: Add > Internal Candidate, search/select the name, select a readiness level, and complete Ranking, Interim Successor, and other ratings.", next: [S04]}
+      - {id: S04, name: Add owners, type: userTask, lane: HR_SPEC, page: 76, notes: "The creator is added as Administrator by default. Add additional owners with their respective Owner Type (Administrator, Candidate manager, or viewer).", next: [S05]}
+      - {id: S05, name: Save and close the plan, type: userTask, lane: HR_SPEC, page: 76, next: [E01]}
+      - {id: E01, name: Succession plan created, type: endEvent, lane: HR_SPEC, page: 76}
+  - id: TSR-SUP-06
+    name: External Candidates
+    page: 77
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'How You Add Talent Pool Members as Succession Plan Candidates' is excluded per instructions; only the 'External Candidates' process on pages 77-78 is modeled."
+    steps:
+      - {id: S00, name: "Start: External Candidates", type: startEvent, lane: HR_SPEC, page: 77, next: [S01]}
+      - {id: S01, name: Navigate to External Candidates section, type: userTask, lane: HR_SPEC, page: 77, next: [S02]}
+      - {id: S02, name: Create an external candidate, type: userTask, lane: HR_SPEC, page: 78, notes: "Last name is required; first name, job title, email, and phone are optional.", next: [S03]}
+      - {id: S03, name: Search for an existing external candidate, type: userTask, lane: HR_SPEC, page: 78, notes: Can search by last name or first name., next: [S04]}
+      - {id: S04, name: Edit external candidate details, type: userTask, lane: HR_SPEC, page: 78, notes: Any detail can be edited including the last name., next: [S05]}
+      - {id: S05, name: Delete an external candidate, type: userTask, lane: HR_SPEC, page: 78, notes: "Only allowed if the candidate is not included in any succession plan; remove from all plans first.", next: [S06]}
+      - {id: S06, name: Add an external candidate to a succession plan, type: userTask, lane: HR_SPEC, page: 78, notes: "Use Add > External Candidate in the Candidates section; search by display name, current company/employer, business title, or city.", next: [S07]}
+      - {id: S07, name: Specify plan-specific details for external candidate, type: userTask, lane: HR_SPEC, page: 78, notes: "Set status, readiness, ranking, and interim successor; descriptive flexfields may be used.", next: [E01]}
+      - {id: E01, name: External candidate managed in Succession Overview, type: endEvent, lane: SYS_HCM, page: 78}
+  - id: TSR-SUP-07
+    name: How You Add Talent Pool Members as Succession Plan Candidates
+    page: 79
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that only talent pools owned by the administrator or candidate manager are shown; members with no succession data security access are hidden; inactive pool members can be added; duplicates are not re-added; and a maximum of 500 candidates is enforced. For new plans, additions occur at save; for existing plans, they are added immediately upon clicking Add."
+    steps:
+      - {id: S00, name: "Start: How You Add Talent Pool Members as Succession Plan Candidates", type: startEvent, lane: HR_SPEC, page: 79, next: [S01]}
+      - {id: S01, name: Open the succession plan and expand the Candidates section, type: userTask, lane: HR_SPEC, page: 79, next: [S02]}
+      - {id: S02, name: Select the Talent Pool Members option in the Add menu, type: userTask, lane: HR_SPEC, page: 79, next: [S03]}
+      - {id: S03, name: Select the talent pool from which to add candidates, type: userTask, lane: HR_SPEC, page: 79, next: [S04]}
+      - {id: S04, name: Select the members to add, type: userTask, lane: HR_SPEC, page: 79, notes: "Tip: Click Select All to select all members.", next: [S05]}
+      - {id: S05, name: Click Add, type: userTask, lane: HR_SPEC, page: 79, next: [E01]}
+      - {id: E01, name: Members added to succession plan, type: endEvent, lane: SYS_HCM, page: 79}
+  - id: TSR-SUP-08
+    name: How You Add Artificial Intelligence Suggested Candidates to Succession Plans
+    page: 80
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: AI feature. Whether the business enables it depends on the AI and assistant scope decision (HCM-15) and organization policy.
+    notes: "The guide assumes an administrator has already activated AI apps and performed required setup tasks (job model profiles, person profiles, job assignments). Once the AI suggested candidates feature is enabled, the best-fit candidate search can no longer be used."
+    steps:
+      - {id: S00, name: "Start: How You Add Artificial Intelligence Suggested Candidates to Succession Plans", type: startEvent, lane: HR_SPEC, page: 80, next: [S01]}
+      - {id: S01, name: Open the succession plan and expand Candidates, type: userTask, lane: HR_SPEC, page: 80, next: [S02]}
+      - {id: S02, name: Select Suggested Candidates from the Add menu, type: userTask, lane: HR_SPEC, page: 80, next: [S03]}
+      - {id: S03, name: Refine and sort the candidate list, type: userTask, lane: HR_SPEC, page: 80, notes: "Filters can be applied for business unit (multiple), grade, and location. Sorting options include Name, Job, Location, or default by suggestion strength.", next: [S04]}
+      - {id: S04, name: Select candidates to add, type: userTask, lane: HR_SPEC, page: 80, notes: Use Select All to select all suggested candidates., next: [S05]}
+      - {id: S05, name: Add selected candidates to the plan, type: userTask, lane: HR_SPEC, page: 81, next: [E01]}
+      - {id: E01, name: Candidates added to succession plan, type: endEvent, lane: HR_SPEC, page: 81}
+  - id: TSR-SUP-09
+    name: Select Succession Candidates from a Talent Pool Using the Talent Review Dashboard
+    page: 81
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct paths for adding candidates: one during meeting setup via Population Selection, and another while conducting the meeting using dashboard actions; both are modeled as a choice at S03. The section on 'Owners and Administrative Types' is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Select Succession Candidates from a Talent Pool Using the Talent Review Dashboard", type: startEvent, lane: HR_SPEC, page: 81, next: [S01]}
+      - {id: S01, name: Create Talent Review meeting, type: userTask, lane: HR_SPEC, page: 81, next: [S02]}
+      - {id: S02, name: Add succession plan and talent pools to review content, type: userTask, lane: HR_SPEC, page: 81, next: [S03]}
+      - {id: S03, name: Add managers as reviewers, type: userTask, lane: HR_SPEC, page: 81, next: [S04]}
+      - {id: S04, name: Choose how to add talent pool members, type: exclusiveGateway, lane: HR_SPEC, page: 81, next: [{to: S05, label: Via Population Selection}, {to: S08, label: During the meeting}]}
+      - {id: S05, name: Navigate to Population Selection and select talent pool members, type: userTask, lane: HR_SPEC, page: 81, notes: "Use 'Find in talent pool' from the Employees to Include list.", next: [S06]}
+      - {id: S06, name: Add members and save meeting, type: userTask, lane: HR_SPEC, page: 81, next: [S07]}
+      - {id: S07, name: Prepare review content, type: userTask, lane: HR_SPEC, page: 81, next: [E02]}
+      - {id: S08, name: Conduct the Talent Review meeting, type: userTask, lane: HR_SPEC, page: 81, next: [S09]}
+      - {id: S09, name: Review available ratings on the dashboard, type: userTask, lane: HR_SPEC, page: 82, next: [S10]}
+      - {id: S10, name: Add workers to the succession plan, type: userTask, lane: HR_SPEC, page: 82, notes: "Drag and drop or use Actions > Add to Succession Plan.", next: [S11]}
+      - {id: S11, name: Save or submit the meeting, type: userTask, lane: HR_SPEC, page: 82, next: [E03]}
+      - {id: E02, name: "End: Meeting prepared", type: endEvent, lane: HR_SPEC, page: 81}
+      - {id: E03, name: "End: Added via dashboard flow", type: endEvent, lane: HR_SPEC, page: 82}
+  - id: TSR-SUP-10
+    name: Considerations for Selecting Owners and Privacy Levels for Succession Plans
+    page: 82
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TSR-SUP-11
+    name: How Plan Privacy and Ownership Determines Access in the Succession Plans Overview Work Area
+    page: 84
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state a specific procedure for setting privacy; it only defines what access is granted based on that setting."
+    steps:
+      - {id: S00, name: "Start: How Plan Privacy and Ownership Determines Access in the Succession Plans Overview Work Area", type: startEvent, lane: HR_SPEC, page: 84, next: [S01]}
+      - {id: S01, name: Determine plan ownership and administrator type, type: userTask, lane: HR_SPEC, page: 84, notes: "Owners perform actions based on their administrator type settings; a super user can view/update all plans regardless of privacy.", next: [S02]}
+      - {id: S02, name: Set plan as private or non-private, type: userTask, lane: HR_SPEC, page: 84, notes: "If not marked private, access is granted to owners and employees with access to the named/inferred incumbent.", next: [S03]}
+      - {id: S03, name: System applies privacy setting across locations, type: serviceTask, lane: SYS_HCM, page: 84, app_service: Succession Plan Access Control, notes: "The setting determines access in the Succession Plans Overview work area, the person spotlight Succession Planning page, and talent review meetings.", next: [E01]}
+      - {id: E01, name: Access determined by privacy setting, type: endEvent, lane: SYS_HCM, page: 84}
+  - id: TSR-SUP-12
+    name: How Managers Can Work With Succession Plans
+    page: 84
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three independent ways a manager can work with succession plans when they lack full access to the Succession Plans work area: My Team/Career Overview pages, the person spotlight page, and My Team Quick Actions. Each branch is modeled as an independent path from the start event."
+    steps:
+      - {id: S01, name: Manager needs to work with succession plans without full access, type: startEvent, lane: HR_MGR, page: 84, next: [{to: S02, label: My Team and Career Overview pages}, {to: S03, label: Succession Planning page in person spotlight}, {to: S04, label: My Team Quick Actions}]}
+      - {id: S02, name: Use actions on My Team or Career Overview pages, type: userTask, lane: HR_MGR, page: 85, notes: "Select the person row and choose Add to Succession Plan (add a team member) or Create Succession Plan.", next: [E01]}
+      - {id: S03, name: Use actions on the person spotlight page, type: userTask, lane: HR_MGR, page: 85, notes: "In Succession Plans: view plans where the person is an incumbent or for their job; create a plan. In Candidate in Plans: view plans where they are a candidate; add them as a candidate.", next: [E02]}
+      - {id: S04, name: Use My Team Quick Actions, type: userTask, lane: HR_MGR, page: 85, notes: Add to Succession Plan or Create Succession Plan via the Career and Performance group., next: [E03]}
+      - {id: E01, name: "End: My Team/Career Overview path", type: endEvent, lane: HR_MGR, page: 85}
+      - {id: E02, name: "End: Person spotlight path", type: endEvent, lane: HR_MGR, page: 85}
+      - {id: E03, name: "End: My Team Quick Actions path", type: endEvent, lane: HR_MGR, page: 85}
+  - id: TSR-SUP-13
+    name: How Plan Privacy and Ownership Determine Plan Access for Talent Review Meetings
+    page: 86
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three distinct access paths (ownership, administration/candidate management, or incumbent access) rather than a single sequential procedure; these are modeled as parallel branches from the start event."
+    steps:
+      - {id: S01, name: Determine plan access for talent review meetings, type: startEvent, lane: HR_SPEC, page: 86, next: [{to: S02, label: Owner}, {to: S03, label: Admin or Candidate Manager}, {to: S04, label: "Incumbent access (nonprivate)"}]}
+      - {id: S02, name: Allow owner to view and act on plan, type: userTask, lane: HR_SPEC, page: 86, notes: "Facilitators can associate plans they own with a meeting; reviewers can see plans added by facilitators of which they are owners.", next: [E01]}
+      - {id: S03, name: Allow admin or candidate manager to act on plan, type: userTask, lane: HR_SPEC, page: 86, notes: "Facilitators can associate private plans for which they are administrators or candidate managers; reviewers may perform actions if they hold either role.", next: [E02]}
+      - {id: S04, name: Allow incumbent access to nonprivate plan, type: userTask, lane: HR_SPEC, page: 86, notes: "Facilitators can associate nonprivate plans in which they have access to the named or inferred incumbent; reviewers see nonprivate plans where managers have access to the incumbent.", next: [E03]}
+      - {id: E01, name: Owner path complete, type: endEvent, lane: HR_SPEC, page: 86}
+      - {id: E02, name: Admin/Candidate Manager path complete, type: endEvent, lane: HR_SPEC, page: 86}
+      - {id: E03, name: Incumbent access path complete, type: endEvent, lane: HR_SPEC, page: 86}
+  - id: TSR-SUP-14
+    name: Examples of Access to Nonprivate Succession Plans
+    page: 86
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes how system security and reporting hierarchies determine who can view or manage succession plans (named owners, candidate managers, inferred incumbents via manager/security access). It also details the impact of employee transfers on those permissions. The 'Succession Plan History of Changes' section is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Examples of Access to Nonprivate Succession Plans", type: startEvent, lane: HR_SPEC, page: 86, next: [S01]}
+      - {id: S01, name: Identify plan type and ownership, type: userTask, lane: HR_SPEC, page: 86, notes: "Determine if the plan is an Incumbent or Job type; identify named owners and candidate managers.", next: [S02]}
+      - {id: S02, name: Evaluate access via plan owner status, type: userTask, lane: HR_SPEC, page: 87, notes: "Only named owners (e.g., Tate Scott) have full view/modify rights by default.", next: [S03]}
+      - {id: S03, name: Evaluate access via candidate manager role, type: userTask, lane: HR_SPEC, page: 88, notes: "Candidate managers (e.g., Carlos Diaz) can view and add candidates but cannot change plan names or delete plans.", next: [S04]}
+      - {id: S04, name: Evaluate access via manager/security profile, type: userTask, lane: HR_SPEC, page: 88, notes: "Managers can manage plans for direct reports; security profiles grant access to specific employee data.", next: [S05]}
+      - {id: S05, name: "Evaluate inferred incumbent access (Job plans)", type: userTask, lane: HR_SPEC, page: 89, notes: "For Job-type plans, anyone with security access to any employee listed as an inferred incumbent can view and manage the plan.", next: [S06]}
+      - {id: S06, name: Run Succession Plan Incumbents process after transfers, type: serviceTask, lane: SYS_HCM, page: 90, app_service: Succession Plan Incumbents, notes: System updates the incumbent table when employees are transferred to new managers., next: [S07]}
+      - {id: S07, name: Verify updated access after transfers, type: userTask, lane: HR_SPEC, page: 91, notes: "Confirm that new reporting lines grant/revoke access as intended (e.g., Alex loses access to Devon; Lucy gains it).", next: [E01]}
+      - {id: E01, name: Access verified for nonprivate plans, type: endEvent, lane: SYS_HCM, page: 92}
+  - id: TSR-SUP-15
+    name: Succession Plan History of Changes
+    page: 92
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three ways to view changes: via 'View Plan History' from Succession Overview, via the button on plan details, or by selecting a date range (All, last 6 months, or specific range). The Plan Info section excludes four incumbent-related fields. Candidate and Owner sections only show changes for accessible entities; candidate attributes like Risk of Loss/Impact of Loss are not shown in history as they reside in Talent Profiles."
+    steps:
+      - {id: S01, name: Choose how to open the Plan History page, type: startEvent, lane: EMPLOYEE, page: 92, next: [S02]}
+      - {id: S02, name: Select the entry point for Plan History, type: exclusiveGateway, lane: EMPLOYEE, page: 92, next: [{to: S03, label: From Succession Overview}, {to: S04, label: From plan details page}]}
+      - {id: S03, name: Select the View Plan History action on Succession Overview, type: userTask, lane: EMPLOYEE, page: 92, next: [S05]}
+      - {id: S04, name: Click the View Plan History button on plan details page, type: userTask, lane: EMPLOYEE, page: 92, next: [S05]}
+      - {id: S05, name: Choose the change period to view, type: exclusiveGateway, lane: EMPLOYEE, page: 93, next: [{to: E01, label: All changes}, {to: E02, label: Changes in the last 6 months}, {to: E03, label: Specific date range}]}
+      - {id: E01, name: View all plan changes, type: endEvent, lane: EMPLOYEE, page: 93}
+      - {id: E02, name: View changes from the last 6 months, type: endEvent, lane: EMPLOYEE, page: 93}
+      - {id: E03, name: Specify From or To date for a custom range, type: endEvent, lane: EMPLOYEE, page: 93}
+  - id: TSR-SUP-16
+    name: Succession Organization Chart
+    page: 94
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several tabs (Directs with Plans, Directs Without Plans, All Reports with Plans, Succession Plans, Candidate in Plans) and various security considerations regarding talent ratings and manager privileges; these are not modeled as steps but inform the user's view."
+    steps:
+      - {id: S00, name: "Start: Succession Organization Chart", type: startEvent, lane: HR_SPEC, page: 95, next: [S01]}
+      - {id: S01, name: "Navigate to My Client Groups > Succession Plans", type: userTask, lane: HR_SPEC, page: 95, next: [S02]}
+      - {id: S02, name: Click View Succession Organization Chart on the Succession Overview page, type: userTask, lane: HR_SPEC, page: 95, next: [S03]}
+      - {id: S03, name: Search for the person whose chart you want to see, type: userTask, lane: HR_SPEC, page: 95, next: [S04]}
+      - {id: S04, name: "Select the person's card from search results", type: userTask, lane: HR_SPEC, page: 95, next: [S05]}
+      - {id: S05, name: Perform optional actions based on privilege, type: exclusiveGateway, lane: HR_SPEC, page: 95, next: [{to: S06, label: Create a succession plan for the selected person}, {to: S07, label: Add the selected person as a candidate to a plan they own}]}
+      - {id: S06, name: Create a succession plan, type: userTask, lane: HR_SPEC, page: 95, next: [E01]}
+      - {id: S07, name: Add the selected person as a candidate to a plan they own, type: userTask, lane: HR_SPEC, page: 95, next: [E01]}
+      - {id: E01, name: Succession organization chart viewed and actions performed, type: endEvent, lane: HR_SPEC, page: 95}
+  - id: TSR-SUP-17
+    name: How Succession Plans, Talent Pools, and Talent Reviews Work Together
+    page: 97
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct ways to integrate talent pools and reviews into succession planning: via candidate selection from a pool, by associating plans/pools with a review meeting during setup, or by adding members directly during the meeting. The process branches on which integration method is used."
+    steps:
+      - {id: S01, name: Select how to integrate talent pools and reviews, type: startEvent, lane: HR_SPEC, page: 97, next: [S02]}
+      - {id: S02, name: "Which integration method?", type: exclusiveGateway, lane: HR_SPEC, page: 97, next: [{to: S03, label: Add candidates from talent pool}, {to: S04, label: Associate with review meeting at setup}, {to: S05, label: Add during the talent review meeting}]}
+      - {id: S03, name: Add candidates from talent pool, type: userTask, lane: HR_SPEC, page: 97, notes: "Includes the four-step example: create succession plan for job; create talent pool of managers; assign development goals to that pool; edit the succession plan and add selected managers as candidates.", next: [E01]}
+      - {id: S04, name: Associate with review meeting at setup, type: userTask, lane: HR_SPEC, page: 97, notes: "When setting up a talent review meeting, associate accessible succession plans and talent pools with the meeting.", next: [E02]}
+      - {id: S05, name: Add during the talent review meeting, type: userTask, lane: HR_SPEC, page: 97, notes: "During the meeting add members of the review population to associated succession plans and talent pools; or create new plans/pools from the meeting dashboard.", next: [E03]}
+      - {id: E01, name: Candidates added from pool, type: endEvent, lane: HR_SPEC, page: 97}
+      - {id: E02, name: Plans/pools associated at setup, type: endEvent, lane: HR_SPEC, page: 97}
+      - {id: E03, name: Members added during meeting, type: endEvent, lane: HR_SPEC, page: 97}
+  - id: TSR-SUP-18
+    name: FAQs for Succession Planning
+    page: 98
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TSR-TPO
+  name: Talent Pools
+  chapter: 18
+  page: 103
+  doc: using_talent_review
+  processes:
+  - id: TSR-TPO-01
+    name: Talent Pools
+    page: 103
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The Best-Fit feature is not available on mobile devices; a file path must be configured in Default Reports Folder to use 'Add members from an analysis'. Risk and impact assessments are hidden by default unless enabled via Transaction Design Studio."
+    steps:
+      - {id: S00, name: "Start: Talent Pools", type: startEvent, lane: HR_SPEC, page: 103, next: [S01]}
+      - {id: S01, name: Define talent pool details, type: userTask, lane: HR_SPEC, page: 103, notes: "Set Name (unique identifier), Status (active/inactive), and Owner(s). If not marked as a private pool, access is governed by security profiles.", next: [S02]}
+      - {id: S02, name: Configure talent pool scope attributes, type: userTask, lane: HR_SPEC, page: 103, notes: "Optional attributes: Job, Grade, Job profile, Job family, Department, Business unit, Position. Administrator must enable these via Transaction Design Studio.", next: [S03]}
+      - {id: S03, name: Add talent pool members, type: userTask, lane: HR_SPEC, page: 103, notes: "Choose one of three methods: Search and select employees; use Best-Fit (select model profile and set match percentage); or add from an analysis.", next: [S04]}
+      - {id: S04, name: Add development goals to the talent pool, type: userTask, lane: HR_SPEC, page: 104, notes: "Only available when using Career Development; goals appear in each member's development plan.", next: [E01]}
+      - {id: E01, name: Talent pool created and maintained, type: endEvent, lane: SYS_HCM, page: 104}
+  - id: TSR-TPO-02
+    name: How You Access Talent Pools
+    page: 104
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists five distinct navigation paths to reach Talent Pools; each is modeled as an exclusive branch from a single gateway. The 'Add members from an analysis' feature requires the Default Reports Folder option, and risk/impact attributes require Transaction Design Studio configuration—these are noted in S04."
+    steps:
+      - {id: S01, name: Start talent pool access, type: startEvent, lane: HR_SPEC, page: 104, next: [S02]}
+      - {id: S02, name: Choose navigation path, type: exclusiveGateway, lane: HR_SPEC, page: 105, next: [{to: S03, label: "My Client Groups > Talent Pools"}, {to: S04, label: "Quick Actions (Create/Add)"}, {to: S05, label: Deep Links}, {to: S06, label: Career Overview action}, {to: S07, label: Talent Review work area}]}
+      - {id: S03, name: Navigate via My Client Groups, type: userTask, lane: HR_SPEC, page: 105, next: [E01]}
+      - {id: S04, name: Use Quick Actions, type: userTask, lane: HR_SPEC, page: 105, notes: "'Add members from an analysis' requires the Default Reports Folder option; risk/impact attributes require Transaction Design Studio setup.", next: [E02]}
+      - {id: S05, name: Use Deep Links, type: userTask, lane: HR_SPEC, page: 105, next: [E03]}
+      - {id: S06, name: Add from Career Overview, type: userTask, lane: HR_SPEC, page: 105, next: [E04]}
+      - {id: S07, name: Create via Talent Review, type: userTask, lane: HR_SPEC, page: 105, next: [E05]}
+      - {id: E01, name: "End: My Client Groups path", type: endEvent, lane: HR_SPEC, page: 105}
+      - {id: E02, name: "End: Quick Actions path", type: endEvent, lane: HR_SPEC, page: 105}
+      - {id: E03, name: "End: Deep Links path", type: endEvent, lane: HR_SPEC, page: 105}
+      - {id: E04, name: "End: Career Overview path", type: endEvent, lane: HR_SPEC, page: 105}
+      - {id: E05, name: "End: Talent Review path", type: endEvent, lane: HR_SPEC, page: 105}
+  - id: TSR-TPO-03
+    name: Uses of Talent Pools
+    page: 105
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section lists several independent ways to use Talent Pools (Quick Actions, Deep Links, Career Overview action, and Talent Review work area) without a stated order; these are modeled as parallel branches from the start. The 'Create Talent Pool' and 'Add to Talent Pool' quick actions are combined into one step with details in notes."
+    steps:
+      - {id: S01, name: Select a talent pool usage method, type: startEvent, lane: HR_SPEC, page: 105, next: [{to: S02, label: Quick Actions}, {to: S03, label: Deep Links}, {to: S04, label: Career Overview action}, {to: S05, label: Talent Review work area}]}
+      - {id: S02, name: Use Quick Actions, type: userTask, lane: HR_SPEC, page: 105, notes: "Navigate to My Client Groups > Show More. Includes 'Create Talent Pool' and 'Add to Talent Pool' (for direct reports).", next: [E02]}
+      - {id: S03, name: Use Deep Links, type: userTask, lane: HR_SPEC, page: 105, notes: "Go to Tools > Deep Links and search for 'Responsive Talent Pools Overview' or 'Responsive Create Talent Pool'.", next: [E03]}
+      - {id: S04, name: Add via Career Overview, type: userTask, lane: HR_SPEC, page: 105, notes: "Select My Team > Career Overview, locate the person, and select Add to Talent Pool from the Actions menu.", next: [E04]}
+      - {id: S05, name: Use in Talent Review work area, type: userTask, lane: HR_SPEC, page: 105, notes: "Select My Client Groups > Talent Review to create a talent pool during a meeting and associate it with that review.", next: [E05]}
+      - {id: E02, name: End - Quick Actions, type: endEvent, lane: HR_SPEC, page: 105}
+      - {id: E03, name: End - Deep Links, type: endEvent, lane: HR_SPEC, page: 105}
+      - {id: E04, name: End - Career Overview action, type: endEvent, lane: HR_SPEC, page: 105}
+      - {id: E05, name: End - Talent Review work area, type: endEvent, lane: HR_SPEC, page: 105}
+  - id: TSR-TPO-04
+    name: Talent Pools Super User
+    page: 105
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a configuration flow for what a Talent Pools Super User can do, rather than a single procedure to follow."
+    steps:
+      - {id: S01, name: Start talent pools super user capabilities, type: startEvent, lane: HR_SPEC, page: 105, next: [S02]}
+      - {id: S02, name: "Which super user capability to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 106, next: [{to: S03, label: Create talent pool}, {to: S04, label: Delete any talent pool}, {to: S05, label: Set any talent pool as inactive}, {to: S06, label: Manage pool members and owners}, {to: S07, label: Add development goals for pool members}, {to: S08, label: View profile-related data}]}
+      - {id: S03, name: Configure create talent pool capability, type: userTask, lane: HR_SPEC, page: 106, notes: The super user can create a talent pool., next: [E01]}
+      - {id: S04, name: Configure delete any talent pool capability, type: userTask, lane: HR_SPEC, page: 106, notes: The super user can delete any talent pool., next: [E02]}
+      - {id: S05, name: Configure set inactive capability, type: userTask, lane: HR_SPEC, page: 106, notes: The super user can set any talent pool as inactive., next: [E03]}
+      - {id: S06, name: Configure manage members and owners capability, type: userTask, lane: HR_SPEC, page: 106, notes: The super user can manage pool members and owners., next: [E04]}
+      - {id: S07, name: Configure add development goals capability, type: userTask, lane: HR_SPEC, page: 106, notes: The super user can add development goals for pool members., next: [E05]}
+      - {id: S08, name: Configure view profile-related data capability, type: userTask, lane: HR_SPEC, page: 106, notes: "The super user can view profile-related data such as Risk of Loss, Impact of Loss, or mobility of pool members based on their profiles data security. Administrator must make these fields visible.", next: [E06]}
+      - {id: E01, name: "End: create capability", type: endEvent, lane: HR_SPEC, page: 106}
+      - {id: E02, name: "End: delete capability", type: endEvent, lane: HR_SPEC, page: 106}
+      - {id: E03, name: "End: set inactive capability", type: endEvent, lane: HR_SPEC, page: 106}
+      - {id: E04, name: "End: manage members and owners capability", type: endEvent, lane: HR_SPEC, page: 106}
+      - {id: E05, name: "End: add development goals capability", type: endEvent, lane: HR_SPEC, page: 106}
+      - {id: E06, name: "End: view profile-related data capability", type: endEvent, lane: HR_SPEC, page: 106}
+  - id: TSR-TPO-05
+    name: Add Talent Pool Members from an Analysis
+    page: 106
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process requires the 'Default Reports Folder for Selecting Talent Pool Members' profile option to be set by an administrator before the 'Members from Analysis' option is visible."
+    steps:
+      - {id: S00, name: "Start: Add Talent Pool Members from an Analysis", type: startEvent, lane: HR_SPEC, page: 106, next: [S01]}
+      - {id: S01, name: Navigate to the talent pool members section, type: userTask, lane: HR_SPEC, page: 106, next: [S02]}
+      - {id: S02, name: Select Members from Analysis, type: userTask, lane: HR_SPEC, page: 106, next: [S03]}
+      - {id: S03, name: Select the analysis from the list, type: userTask, lane: HR_SPEC, page: 106, notes: The selected analysis must include Person ID as an attribute., next: [S04]}
+      - {id: S04, name: Select workers to add from the list, type: userTask, lane: HR_SPEC, page: 106, notes: "Up to 25 workers are initially visible; a maximum of 10,000 can be fetched.", next: [S05]}
+      - {id: S05, name: Click Add, type: userTask, lane: HR_SPEC, page: 106, next: [S06]}
+      - {id: S06, name: System adds selected workers to the talent pool, type: serviceTask, lane: SYS_HCM, page: 107, app_service: Talent Pool Membership Management, notes: "Terminated workers are not added; existing members are not duplicated. Workers added during new talent pool creation are only committed upon saving the talent pool.", next: [E01]}
+      - {id: E01, name: Workers successfully added to talent pool, type: endEvent, lane: SYS_HCM, page: 107}
+  - id: TSR-TPO-06
+    name: How You Use Development Goals in Talent Pools
+    page: 107
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct activities: adding a goal to the pool (steps 1–8) and assigning goals to members via a button in the Development Goals section; these are modeled as parallel branches from S03. The system-side assignment process is represented by a serviceTask after the user initiates it."
+    steps:
+      - {id: S00, name: "Start: How You Use Development Goals in Talent Pools", type: startEvent, lane: HR_SPEC, page: 107, next: [S01]}
+      - {id: S01, name: Navigate to Talent Pools overview, type: userTask, lane: HR_SPEC, page: 107, next: [S02]}
+      - {id: S02, name: Open the talent pool, type: userTask, lane: HR_SPEC, page: 107, next: [S03]}
+      - {id: S03, name: Expand Development Goals and click Add, type: userTask, lane: HR_SPEC, page: 107, next: [S04, S10]}
+      - {id: S04, name: Choose goal type, type: exclusiveGateway, lane: HR_SPEC, page: 107, next: [{to: S05, label: Library Goal}, {to: S06, label: Free Form}]}
+      - {id: S05, name: Select the library goal from the list, type: userTask, lane: HR_SPEC, page: 107, next: [S08]}
+      - {id: S06, name: Enter free form goal details, type: userTask, lane: HR_SPEC, page: 107, notes: "Set Name; Status to Not Started; optional fields: Description, Start Date, Target Completion Date, Category, Success Criteria", next: [S08]}
+      - {id: S08, name: Add measurements and tasks if applicable, type: userTask, lane: HR_SPEC, page: 107, next: [S09]}
+      - {id: S09, name: Save and close the goal, type: userTask, lane: HR_SPEC, page: 107, next: [E01]}
+      - {id: S10, name: Assign goals to members, type: userTask, lane: HR_SPEC, page: 108, next: [S11]}
+      - {id: S11, name: Run assignment process, type: serviceTask, lane: SYS_HCM, page: 108, app_service: Goal Assignment Engine, notes: "System validates member status; inactive or terminated members are skipped by the automated process", next: [E02]}
+      - {id: E01, name: Development goal added to pool, type: endEvent, lane: HR_SPEC, page: 107}
+      - {id: E02, name: Goals visible in member development plans, type: endEvent, lane: SYS_HCM, page: 108}
+  - id: TSR-TPO-07
+    name: FAQs for Talent Pools
+    page: 109
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

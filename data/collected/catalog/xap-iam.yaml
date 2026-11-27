@@ -1,0 +1,335 @@
+# Process catalog -- cross-application flows, identity, sign-on and access through Microsoft Entra ID (XAP-IAM).
+# Decision ISC-01 (docs/ITIL_Decisions.md; spec docs/superpowers/specs/2026-11-08-entra-identity-design.md): Microsoft Entra
+# ID, formerly Azure Active Directory, is the identity provider for every application. Every application is SaaS and the
+# directory is cloud-only: no on-premises Active Directory, no Entra Connect or Cloud Sync (owner, 2026-11-08). Oracle HCM
+# is the source of truth for the workforce. Oracle HCM is not a built-in HR-driven provisioning source, so workers reach
+# Entra ID by API-driven inbound provisioning; OIC carries that feed because Oracle is at one end (app_connections.yaml
+# rule). Integration steps use the SYS_IT lane, as in XAP-SVC and XAP-PPM, and their notes start "Transport: OIC".
+# Lanes: SYS_ENTRA is Microsoft Entra ID; SYS_IDM stays the Oracle Identity and Security Console (the Oracle side of SCIM
+# provisioning); SYS_APPS stands for whichever application the user signs in to.
+# Not a vendor guide: every step is a design proposal; refs point to the Microsoft Learn page of each Entra capability.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-IAM
+  name: Identity, sign-on and access
+  product: Cross-application (Microsoft Entra ID, Oracle Fusion Cloud HCM and every application that signs in through Entra ID)
+  title: Sign-in, joiner, mover and leaver, access requests and reviews, and external users through Microsoft Entra ID
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/superpowers/specs/2026-11-08-entra-identity-design.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/superpowers/specs/2026-11-08-entra-identity-design.md
+  version_note: >-
+    Design, 2026-11-08 (ISC-01). No Entra tenant is configured. SAML is recorded for every non-Microsoft application;
+    SAML or OIDC is set per product at set-up. Oracle Fusion role assignments stay in the Oracle Security Console and are
+    shared so other applications can link functionality and reporting (owner, 2026-11-10; was spec open question 1). For customers and permit applicants Microsoft Learn
+    describes an external tenant (External ID for customers) as well as B2B guests in the workforce tenant; the flows
+    call these accounts guest accounts and the tenant configuration is not chosen. Unreviewed.
+
+refs:
+  spec:
+    title: "Microsoft Entra ID for sign-in and access, and employee and organization data for Octave EAM (design spec)"
+    release: not-applicable
+    url: docs/superpowers/specs/2026-11-08-entra-identity-design.md
+  isc_01:
+    title: "ISC-01 Microsoft Entra ID is the identity provider for every application"
+    release: not-applicable
+    url: docs/ITIL_Decisions.md
+  isc:
+    title: "Identity and Security Controls (catalog ISC)"
+    release: 26D
+    url: data/collected/catalog/isc.yaml
+  oracle_ghr:
+    title: "Using Global Human Resources, Oracle Fusion Cloud HCM"
+    release: unversioned
+    url: https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/using-global-human-resources.pdf
+  oic:
+    title: "Oracle Integration Cloud: integrations and adapters (documented capability)"
+    release: unrecorded
+    url: https://docs.oracle.com/en/cloud/paas/application-integration/index.html
+  itsm_inc:
+    title: "ITSM-SVM-INC-01 Diagnose and resolve an incident (catalog ITSM-SVM)"
+    release: not-applicable
+    url: data/collected/catalog/itsm-svm.yaml
+  itsm_req:
+    title: "ITSM-SVM-REQ-04 Request access to an application (catalog ITSM-SVM)"
+    release: not-applicable
+    url: data/collected/catalog/itsm-svm.yaml
+  entra_sso:
+    title: "What is single sign-on in Microsoft Entra ID?"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on
+  entra_ca:
+    title: "What is Conditional Access?"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+  entra_mfa:
+    title: "How it works: Microsoft Entra multifactor authentication"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks
+  entra_sspr:
+    title: "How it works: Microsoft Entra self-service password reset"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks
+  entra_hr:
+    title: "What is HR-driven provisioning?"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/app-provisioning/what-is-hr-driven-provisioning
+  entra_inbound:
+    title: "API-driven inbound provisioning concepts"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/app-provisioning/inbound-provisioning-api-concepts
+  entra_lcw:
+    title: "What are lifecycle workflows? (joiner, mover and leaver)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows
+  entra_scim:
+    title: "Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID (SCIM)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/app-provisioning/user-provisioning
+  entra_oracle:
+    title: "Configure Oracle Fusion ERP for automatic user provisioning with Microsoft Entra ID"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/saas-apps/oracle-fusion-erp-provisioning-tutorial
+  entra_revoke:
+    title: "Revoke user access in Microsoft Entra ID"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access
+  entra_em:
+    title: "What is entitlement management? (access packages)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-overview
+  entra_ar:
+    title: "What are access reviews?"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+  entra_extid:
+    title: "Introduction to Microsoft Entra External ID"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview
+  entra_guests:
+    title: "Monitor and clean up stale guest accounts using access reviews"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/entra/identity/users/clean-up-stale-guest-accounts
+
+areas:
+- id: XAP-IAM-SSO
+  name: Sign-in
+  chapter: 1
+  processes:
+  - id: XAP-IAM-SSO-01
+    name: "Sign in to an application through Entra ID"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Design (ISC-01, owner 2026-11-08). No Entra tenant is configured; the policies are samples."
+    status: l4-draft
+    notes: >-
+      The application redirects the user to Entra ID, which checks the password or passkey, applies the Conditional
+      Access policy (allow, require MFA or block) and returns a token. The application maps the user to its own roles.
+      Microsoft products use Entra ID natively; the others are recorded as SAML (app_connections.yaml identity).
+      Unreviewed.
+    steps:
+      - {id: S01, name: "The user opens an application", type: startEvent, lane: EMPLOYEE, ref: entra_sso, next: [S02]}
+      - {id: S02, name: "Redirect the user to Entra ID with a sign-in request (SAML, OIDC or native)", type: serviceTask, lane: SYS_APPS, ref: entra_sso, next: [S03]}
+      - {id: S03, name: "Check the password or passkey", type: serviceTask, lane: SYS_ENTRA, ref: entra_mfa, next: [S04]}
+      - {id: S04, name: "Evaluate the Conditional Access policy for the user, application, device and location", type: serviceTask, lane: SYS_ENTRA, ref: entra_ca, next: [S05]}
+      - {id: S05, name: "What does the Conditional Access policy decide?", type: exclusiveGateway, lane: SYS_ENTRA, ref: entra_ca, next: [{to: S07, label: "Allow"}, {to: S06, label: "Require MFA"}, {to: E02, label: "Block"}]}
+      - {id: S06, name: "Complete multifactor authentication", type: userTask, lane: EMPLOYEE, ref: entra_mfa, next: [S07]}
+      - {id: S07, name: "Issue the token to the application", type: serviceTask, lane: SYS_ENTRA, ref: entra_sso, notes: "A SAML assertion or an OIDC ID token, by the protocol set for the application.", next: [S08]}
+      - {id: S08, name: "Accept the token and map the user to the application's own roles", type: serviceTask, lane: SYS_APPS, ref: entra_sso, next: [E01]}
+      - {id: E01, name: "The user is signed in with the application's roles", type: endEvent, lane: SYS_APPS, ref: entra_sso}
+      - {id: E02, name: "Sign-in is blocked; the user can resolve it (XAP-IAM-SSO-02)", type: endEvent, lane: SYS_ENTRA, ref: entra_ca}
+  - id: XAP-IAM-SSO-02
+    name: "Resolve a blocked or failing sign-in"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Design (ISC-01, owner 2026-11-08). No Entra tenant is configured; the policies are samples."
+    status: l4-draft
+    notes: >-
+      Self-service password reset comes first. If that does not resolve the sign-in, the user raises an ITSM incident
+      (ITSM-SVM-INC-01), which is routed to the Identity and access (Entra ID) support group, IDENTITY. Unreviewed.
+    steps:
+      - {id: S01, name: "The user cannot sign in", type: startEvent, lane: EMPLOYEE, ref: spec, next: [S02]}
+      - {id: S02, name: "Is it a forgotten password or a locked account?", type: exclusiveGateway, lane: EMPLOYEE, ref: entra_sspr, next: [{to: S03, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S03, name: "Reset the password or unlock the account through self-service password reset", type: userTask, lane: EMPLOYEE, ref: entra_sspr, next: [S04]}
+      - {id: S04, name: "Verify the registered methods and apply the reset", type: serviceTask, lane: SYS_ENTRA, ref: entra_sspr, next: [S05]}
+      - {id: S05, name: "Is the sign-in resolved?", type: exclusiveGateway, lane: EMPLOYEE, ref: entra_sspr, next: [{to: E01, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Raise an incident for the sign-in (ITSM-SVM-INC-01)", type: userTask, lane: EMPLOYEE, ref: itsm_inc, next: [S07]}
+      - {id: S07, name: "Log and classify the sign-in incident", type: userTask, lane: SERVICE_DESK, ref: itsm_inc, notes: "ITSM-SVM-INT-02 Classify and prioritise a ticket.", next: [S08]}
+      - {id: S08, name: "Route the incident to the Identity and access (Entra ID) support group", type: serviceTask, lane: SYS_ITSM, ref: itsm_inc, notes: "Support group IDENTITY (itsm_requests.yaml), the default for ENTRA and XAP-IAM.", next: [S09]}
+      - {id: S09, name: "Diagnose the failure from the Entra sign-in log and the Conditional Access result", type: userTask, lane: IT_SEC_MGR, ref: entra_ca, next: [S10]}
+      - {id: S10, name: "Fix the account, the method registration, the policy or the application assignment", type: userTask, lane: IT_SEC_MGR, ref: entra_ca, next: [E02]}
+      - {id: E01, name: "The user signs in after self-service", type: endEvent, lane: EMPLOYEE, ref: entra_sspr}
+      - {id: E02, name: "The incident is resolved and closed (ITSM-SVM-INC-01)", type: endEvent, lane: SYS_ITSM, ref: itsm_inc}
+- id: XAP-IAM-JML
+  name: Joiner, mover, leaver
+  chapter: 2
+  processes:
+  - id: XAP-IAM-JML-01
+    name: "Joiner"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Design (ISC-01, owner 2026-11-08). Oracle HCM is the source of truth for the workforce; no Entra tenant is configured."
+    status: l4-draft
+    notes: >-
+      A hire in Oracle HCM reaches Entra ID through HR-driven provisioning, here API-driven inbound provisioning fed by
+      OIC. Entra ID creates the user, adds it to groups by job and department and provisions the application accounts
+      (SCIM or native). The Octave EAM employee record follows through XAP-EAM-WRK-01. Unreviewed.
+    steps:
+      - {id: S01, name: "A hire is completed in Oracle HCM", type: startEvent, lane: SYS_HCM, ref: oracle_ghr, notes: "Oracle: GHR-LCY-03 Hire an Employee.", next: [S02]}
+      - {id: S02, name: "Send the new worker to the Entra inbound provisioning API", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end). Oracle HCM is not a built-in HR-driven provisioning source, so OIC posts a SCIM bulk request (API-driven inbound provisioning).", next: [S03]}
+      - {id: S03, name: "Is the worker record accepted?", type: exclusiveGateway, lane: SYS_ENTRA, ref: entra_inbound, next: [{to: S05, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S04, name: "Correct the worker record in Oracle HCM", type: userTask, lane: HR_SPEC, ref: oracle_ghr, next: [S02]}
+      - {id: S05, name: "Create the Entra user with its user principal name, employee ID, job, department and manager", type: serviceTask, lane: SYS_ENTRA, ref: entra_hr, next: [S06]}
+      - {id: S06, name: "Add the user to the groups for its job and department", type: serviceTask, lane: SYS_ENTRA, ref: entra_lcw, next: [S07]}
+      - {id: S07, name: "Provision the application accounts the groups grant (SCIM or native)", type: serviceTask, lane: SYS_ENTRA, ref: entra_scim, next: [S08]}
+      - {id: S08, name: "Create the Oracle user account from the SCIM request", type: serviceTask, lane: SYS_IDM, ref: entra_oracle, notes: "Roles are assigned in the Oracle Security Console, not from Entra groups (owner, 2026-11-10).", next: [S09]}
+      - {id: S09, name: "Send the manager a Temporary Access Pass for the first sign-in", type: serviceTask, lane: SYS_ENTRA, ref: entra_lcw, next: [S10]}
+      - {id: S10, name: "Give the new employee the Temporary Access Pass", type: userTask, lane: LINE_MGR, ref: entra_lcw, next: [S11]}
+      - {id: S11, name: "Sign in for the first time and register MFA and a passkey", type: userTask, lane: EMPLOYEE, ref: entra_mfa, next: [E01]}
+      - {id: E01, name: "The new employee can sign in; the Octave EAM employee record follows (XAP-EAM-WRK-01)", type: endEvent, lane: EMPLOYEE, ref: spec}
+  - id: XAP-IAM-JML-02
+    name: "Mover"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Design (ISC-01, owner 2026-11-08). Oracle HCM is the source of truth for the workforce; no Entra tenant is configured."
+    status: l4-draft
+    notes: >-
+      An assignment change in Oracle HCM changes the user's Entra group membership. Application roles follow, and access
+      the new job does not need is removed after the manager has had the chance to keep it. Unreviewed.
+    steps:
+      - {id: S01, name: "An assignment change is completed in Oracle HCM", type: startEvent, lane: SYS_HCM, ref: oracle_ghr, notes: "Oracle: GHR-EMP-04 Manage Assignments, GHR-LCY-09 Transfer a Worker Locally.", next: [S02]}
+      - {id: S02, name: "Send the changed job, department and manager to the Entra inbound provisioning API", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end).", next: [S03]}
+      - {id: S03, name: "Update the user's job, department and manager", type: serviceTask, lane: SYS_ENTRA, ref: entra_inbound, next: [S04]}
+      - {id: S04, name: "Recalculate the group membership from the new job and department", type: serviceTask, lane: SYS_ENTRA, ref: entra_lcw, next: [S05]}
+      - {id: S05, name: "Provision the roles of the new groups in each application", type: serviceTask, lane: SYS_ENTRA, ref: entra_scim, next: [S06]}
+      - {id: S06, name: "Update the Oracle user's roles", type: serviceTask, lane: SYS_IDM, ref: entra_oracle, notes: "Roles are changed in the Oracle Security Console (owner, 2026-11-10).", next: [S07]}
+      - {id: S07, name: "Does the user still hold access the new job does not grant?", type: exclusiveGateway, lane: SYS_ENTRA, ref: entra_ar, next: [{to: S08, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S08, name: "Confirm or remove the access the new job does not grant", type: userTask, lane: LINE_MGR, ref: entra_ar, next: [S09]}
+      - {id: S09, name: "Remove the access the manager did not confirm", type: serviceTask, lane: SYS_ENTRA, ref: entra_scim, next: [E01]}
+      - {id: E01, name: "Access matches the new assignment", type: endEvent, lane: SYS_ENTRA, ref: entra_lcw}
+  - id: XAP-IAM-JML-03
+    name: "Leaver"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Design (ISC-01, owner 2026-11-08). Oracle HCM is the source of truth for the workforce; no Entra tenant is configured."
+    status: l4-draft
+    notes: >-
+      A termination in Oracle HCM disables the Entra account and revokes its sessions. Application accounts are disabled
+      or deprovisioned, and the manager confirms the handover. Unreviewed.
+    steps:
+      - {id: S01, name: "A termination is completed in Oracle HCM", type: startEvent, lane: SYS_HCM, ref: oracle_ghr, notes: "Oracle: GHR-LCY-15 Terminate a Work Relationship.", next: [S02]}
+      - {id: S02, name: "Send the termination and the last day to the Entra inbound provisioning API", type: serviceTask, lane: SYS_IT, ref: oic, notes: "Transport: OIC (Oracle is at one end).", next: [S03]}
+      - {id: S03, name: "Disable the Entra account at the end of the last day", type: serviceTask, lane: SYS_ENTRA, ref: entra_lcw, next: [S04]}
+      - {id: S04, name: "Revoke the user's sessions and refresh tokens", type: serviceTask, lane: SYS_ENTRA, ref: entra_revoke, next: [S05]}
+      - {id: S05, name: "Remove the group memberships and access package assignments", type: serviceTask, lane: SYS_ENTRA, ref: entra_lcw, next: [S06]}
+      - {id: S06, name: "Disable or deprovision the application accounts (SCIM or native)", type: serviceTask, lane: SYS_ENTRA, ref: entra_scim, next: [S07]}
+      - {id: S07, name: "Inactivate the Oracle user account", type: serviceTask, lane: SYS_IDM, ref: entra_oracle, next: [S08]}
+      - {id: S08, name: "Confirm the handover of the leaver's work, files and open items", type: userTask, lane: LINE_MGR, ref: spec, next: [S09]}
+      - {id: S09, name: "Is the handover complete?", type: exclusiveGateway, lane: LINE_MGR, ref: spec, next: [{to: E01, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S10, name: "Reassign the remaining items", type: userTask, lane: LINE_MGR, ref: spec, next: [S08]}
+      - {id: E01, name: "The leaver has no access and the work is handed over", type: endEvent, lane: SYS_ENTRA, ref: entra_revoke}
+- id: XAP-IAM-ACC
+  name: Access
+  chapter: 3
+  processes:
+  - id: XAP-IAM-ACC-01
+    name: "Request access to an application role"
+    node_type: process
+    primary_role: EMPLOYEE
+    relevance: review
+    relevance_note: "Design (ISC-01, owner 2026-11-08). No access packages are configured; the approvers are samples."
+    status: l4-draft
+    notes: >-
+      The request comes through an Entra access package in My Access or through an ITSM service request
+      (ITSM-SVM-REQ-04, with the licence check before the approval), routed to the Identity and access (Entra ID) support group, IDENTITY. The manager and then the
+      role owner approve. Entra ID assigns the role, and the access expires on its end date. Unreviewed.
+    steps:
+      - {id: S01, name: "A user needs a role in an application", type: startEvent, lane: EMPLOYEE, ref: entra_em, next: [S02]}
+      - {id: S02, name: "How is the access requested?", type: exclusiveGateway, lane: EMPLOYEE, ref: entra_em, next: [{to: S03, label: "Access package"}, {to: S04, label: "ITSM service request"}]}
+      - {id: S03, name: "Request the access package for the role in My Access", type: userTask, lane: EMPLOYEE, ref: entra_em, next: [S06]}
+      - {id: S04, name: "Raise a service request for access to the application (ITSM-SVM-REQ-04)", type: userTask, lane: EMPLOYEE, ref: itsm_req, next: [S05]}
+      - {id: S05, name: "Route the request to the Identity and access (Entra ID) support group, which requests the access package", type: serviceTask, lane: SYS_ITSM, ref: itsm_req, notes: "Support group IDENTITY (itsm_requests.yaml).", next: [S06]}
+      - {id: S06, name: "Review the request as the user's manager", type: userTask, lane: LINE_MGR, ref: entra_em, next: [S07]}
+      - {id: S07, name: "Does the manager approve?", type: exclusiveGateway, lane: LINE_MGR, ref: entra_em, next: [{to: S08, label: "Approved"}, {to: E02, label: "Rejected"}]}
+      - {id: S08, name: "Review the request as the role owner", type: userTask, lane: SECURITY_ADMIN, ref: entra_em, next: [S09]}
+      - {id: S09, name: "Does the role owner approve?", type: exclusiveGateway, lane: SECURITY_ADMIN, ref: entra_em, next: [{to: S10, label: "Approved"}, {to: E02, label: "Rejected"}]}
+      - {id: S10, name: "Assign the role with its end date", type: serviceTask, lane: SYS_ENTRA, ref: entra_em, next: [S11]}
+      - {id: S11, name: "Provision the role in the application", type: serviceTask, lane: SYS_APPS, ref: entra_scim, next: [S12]}
+      - {id: S12, name: "Remove the role on its end date unless it is extended", type: serviceTask, lane: SYS_ENTRA, ref: entra_em, next: [E01]}
+      - {id: E01, name: "The access ran until its end date", type: endEvent, lane: SYS_ENTRA, ref: entra_em}
+      - {id: E02, name: "The request is rejected and the requester is told why", type: endEvent, lane: EMPLOYEE, ref: entra_em}
+  - id: XAP-IAM-ACC-02
+    name: "Review access periodically"
+    node_type: process
+    primary_role: IT_SEC_MGR
+    relevance: review
+    relevance_note: "Design (ISC-01, owner 2026-11-08). No access reviews are configured; the schedule is not set."
+    status: l4-draft
+    notes: >-
+      An Entra access review is assigned to managers and role owners, and covers guest accounts too. Access that is not
+      confirmed is removed. The results are kept as audit evidence for the ISC controls. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled access review starts", type: startEvent, lane: SYS_ENTRA, ref: entra_ar, next: [S02]}
+      - {id: S02, name: "Assign the review to managers and role owners, guest accounts included", type: serviceTask, lane: SYS_ENTRA, ref: entra_ar, next: [S03]}
+      - {id: S03, name: "Review the access of each direct report", type: userTask, lane: LINE_MGR, ref: entra_ar, next: [S04]}
+      - {id: S04, name: "Review the members of each role, guests included", type: userTask, lane: SECURITY_ADMIN, ref: entra_ar, next: [S05]}
+      - {id: S05, name: "Is every assignment confirmed?", type: exclusiveGateway, lane: SYS_ENTRA, ref: entra_ar, next: [{to: S07, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Remove the access that was denied or not reviewed", type: serviceTask, lane: SYS_ENTRA, ref: entra_ar, next: [S07]}
+      - {id: S07, name: "Keep the review decisions and results", type: serviceTask, lane: SYS_ENTRA, ref: entra_ar, next: [S08]}
+      - {id: S08, name: "File the results as audit evidence for the ISC controls", type: userTask, lane: IT_SEC_MGR, ref: isc, next: [E01]}
+      - {id: E01, name: "Access is confirmed and the evidence is kept", type: endEvent, lane: IT_SEC_MGR, ref: isc}
+- id: XAP-IAM-EXT
+  name: External users
+  chapter: 4
+  processes:
+  - id: XAP-IAM-EXT-01
+    name: "Give a customer or permit applicant a guest account"
+    node_type: process
+    primary_role: CUSTOMER
+    relevance: review
+    relevance_note: "Design (owner 2026-11-08: customers and permit applicants get guest accounts). The External ID tenant configuration is not chosen."
+    status: l4-draft
+    notes: >-
+      The customer or applicant registers through the customer portal (Dynamics 365) or the permitting system. Entra
+      External ID creates a guest account, or links the registration to the guest account that already exists, and the
+      user verifies the email address. An access package limits the guest to the external-facing application. Unreviewed.
+    steps:
+      - {id: S01, name: "A customer or permit applicant wants to use an online service", type: startEvent, lane: CUSTOMER, ref: spec, next: [S02]}
+      - {id: S02, name: "Register through the customer portal (Dynamics 365) or the permitting system", type: userTask, lane: CUSTOMER, ref: entra_extid, next: [S03]}
+      - {id: S03, name: "Does a guest account already exist for this email address?", type: exclusiveGateway, lane: SYS_ENTRA, ref: entra_extid, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Link the registration to the existing guest account", type: serviceTask, lane: SYS_ENTRA, ref: entra_extid, next: [S08]}
+      - {id: S05, name: "Create the guest account in Entra External ID", type: serviceTask, lane: SYS_ENTRA, ref: entra_extid, next: [S06]}
+      - {id: S06, name: "Send the email verification code", type: serviceTask, lane: SYS_ENTRA, ref: entra_extid, next: [S07]}
+      - {id: S07, name: "Verify the email address", type: userTask, lane: CUSTOMER, ref: entra_extid, next: [S08]}
+      - {id: S08, name: "Assign the access package for the external-facing application only", type: serviceTask, lane: SYS_ENTRA, ref: entra_em, next: [S09]}
+      - {id: S09, name: "Sign the guest in to the external-facing application", type: serviceTask, lane: SYS_APPS, ref: entra_sso, next: [E01]}
+      - {id: E01, name: "The guest uses the external-facing application only", type: endEvent, lane: CUSTOMER, ref: entra_em}
+  - id: XAP-IAM-EXT-02
+    name: "Remove inactive or ended guest accounts"
+    node_type: process
+    primary_role: PROCESS_OWNER
+    relevance: review
+    relevance_note: "Design (owner 2026-11-08: customers and permit applicants get guest accounts). The inactivity period is not set."
+    status: l4-draft
+    notes: >-
+      The guest access review flags guests with no sign-in for the inactivity period, and guests whose case or permit
+      has closed. The sponsor, the process owner of the external-facing application, confirms or removes each one.
+      Removed guests are blocked and then deleted from Entra ID. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled guest access review starts", type: startEvent, lane: SYS_ENTRA, ref: entra_guests, next: [S02]}
+      - {id: S02, name: "Flag the guests with no sign-in for the inactivity period", type: serviceTask, lane: SYS_ENTRA, ref: entra_guests, next: [S03]}
+      - {id: S03, name: "Flag the guests whose case or permit has closed", type: serviceTask, lane: SYS_ENTRA, ref: spec, notes: "The closed cases and permits come from the external-facing applications; the mechanism is not designed.", next: [S04]}
+      - {id: S04, name: "Review each flagged guest as its sponsor", type: userTask, lane: PROCESS_OWNER, ref: entra_guests, next: [S05]}
+      - {id: S05, name: "Does the sponsor keep the guest?", type: exclusiveGateway, lane: PROCESS_OWNER, ref: entra_guests, next: [{to: E01, label: "Keep"}, {to: S06, label: "Remove"}]}
+      - {id: S06, name: "Block the guest's sign-in", type: serviceTask, lane: SYS_ENTRA, ref: entra_guests, next: [S07]}
+      - {id: S07, name: "Delete the guest from Entra ID after the grace period", type: serviceTask, lane: SYS_ENTRA, ref: entra_guests, next: [E02]}
+      - {id: E01, name: "The guest keeps access until the next review", type: endEvent, lane: SYS_ENTRA, ref: entra_guests}
+      - {id: E02, name: "The guest account is deleted", type: endEvent, lane: SYS_ENTRA, ref: entra_guests}

@@ -1,0 +1,573 @@
+# Process catalog -- Workforce Health and Safety (WHS). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: WHS
+  name: Workforce Health and Safety
+  product: Oracle Fusion Cloud Human Resources
+  title: Using Workforce Health and Safety
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/fawhs/using-workforce-health-and-safety.pdf
+  source_part_no: G34746-03
+  source_file: fawhs_using-workforce-health-and-safety.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/fawhs/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: WHS-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: WHS-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: WHS-WHS
+  name: Workforce Health and Safety
+  chapter: 1
+  page: 1
+  processes:
+  - id: WHS-WHS-01
+    name: Overview of Workforce Health and Safety
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WHS-WHS-02
+    name: Implement Workforce Health and Safety
+    page: 4
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Implement Workforce Health and Safety, type: startEvent, lane: APP_IMPL, page: 4, next: [S02]}
+      - {id: S02, name: Set up Workforce Health and Safety tasks, type: userTask, lane: APP_IMPL, page: 4, notes: Use Functional Setup Manager. Requires ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB role., next: [E01]}
+      - {id: E01, name: "Workforce Health and Safety implemented: to Create Employee Self-Service Incidents", type: endEvent, lane: SYS_HCM, page: 5}
+  - id: WHS-WHS-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: WHS-CES
+  name: Create Employee Self-Service Incidents
+  chapter: 2
+  page: 5
+  processes:
+  - id: WHS-CES-01
+    name: Create a Safety Incident Report
+    page: 5
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create a Safety Incident Report", type: startEvent, lane: NEW_WORKER, page: 5, next: [S01]}
+      - {id: S01, name: Navigate to Safety Incidents app, type: userTask, lane: NEW_WORKER, page: 5, notes: "Navigate from Home > Me > Safety Incidents. If the app is not found, contact EHS Manager.", next: [S02]}
+      - {id: S02, name: Click Safety Incidents to open Report an Incident page, type: userTask, lane: NEW_WORKER, page: 5, notes: Various event tiles appear on the page., next: [S03]}
+      - {id: S03, name: Select one or more Event Type check boxes, type: userTask, lane: NEW_WORKER, page: 5, notes: "Examples: Ergonomic, Air Quality. Application creates relevant events after submission.", next: [S04]}
+      - {id: S04, name: Click Continue, type: userTask, lane: NEW_WORKER, page: 5, notes: Incident Details region opens next., next: [S05]}
+      - {id: S05, name: Specify details in Incident Details region, type: userTask, lane: NEW_WORKER, page: 5, notes: "Fill out What's the incident? (incident Description) and Actions already taken.", next: [S06]}
+      - {id: S06, name: Select Level of Security, type: userTask, lane: NEW_WORKER, page: 5, notes: Specify where the incident occurred and other details., next: [S07]}
+      - {id: S07, name: "Click Continue to open Who's Reporting This Incident?", type: userTask, lane: NEW_WORKER, page: 5, notes: Your details appear for Incident Reporter type and reporter name. Change if default values are incorrect., next: [S08]}
+      - {id: S08, name: Select incident owner, type: userTask, lane: NEW_WORKER, page: 5, next: [S09]}
+      - {id: S09, name: Select notified person name and notification date/time, type: userTask, lane: NEW_WORKER, page: 5, notes: "Fill out Who was notified? field and Notification Time fields.", next: [S10]}
+      - {id: S10, name: Click Continue to go to Attachments region, type: userTask, lane: NEW_WORKER, page: 5, next: [S11]}
+      - {id: S11, name: Add relevant attachments for the incident, type: userTask, lane: NEW_WORKER, page: 5, next: [S12]}
+      - {id: S12, name: Click Submit, type: userTask, lane: NEW_WORKER, page: 5, notes: "Incident is sent to EHS Manager for resolution. If assignment rules exist, incident may be automatically routed.", next: [E01]}
+      - {id: E01, name: "Incident submitted: to EHS Manager for resolution", type: endEvent, lane: HR_SPEC, page: 5}
+  - id: WHS-CES-02
+    name: Create a Cybersecurity Incident Report
+    page: 6
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create a Cybersecurity Incident Report", type: startEvent, lane: NEW_WORKER, page: 6, next: [S01]}
+      - {id: S01, name: Navigate to Cybersecurity Incidents app, type: userTask, lane: NEW_WORKER, page: 6, notes: "Navigate from Home > Me > Risk and Compliance > My Cybersecurity Incidents. If the app is not found, contact EHS Manager to make it available.", next: [S02]}
+      - {id: S02, name: Open Report an Incident page, type: userTask, lane: NEW_WORKER, page: 6, notes: Click Cybersecurity Incidents to open the Report an Incident page. Event tiles may appear based on profile option HNS_KIOSK_SHOW_EVENTS., next: [S03]}
+      - {id: S03, name: Select event types for the incident, type: userTask, lane: NEW_WORKER, page: 6, notes: "Select one or more Event Type check boxes (e.g., Lost or Stolen Device, Suspicious Email or Call). The application creates relevant events after submission.", next: [S04]}
+      - {id: S04, name: Click Continue to proceed, type: userTask, lane: NEW_WORKER, page: 6, notes: Click Continue to move to the next region., next: [S05]}
+      - {id: S05, name: Specify incident details, type: userTask, lane: NEW_WORKER, page: 6, notes: "In the Incident Details region, specify details in What's the incident? (Description) and Actions already taken.", next: [S06]}
+      - {id: S06, name: Select Level of Severity, type: userTask, lane: NEW_WORKER, page: 6, notes: Specify where the incident occurred and other details., next: [S07]}
+      - {id: S07, name: Click Continue to proceed, type: userTask, lane: NEW_WORKER, page: 6, notes: "Click Continue to move to the next region. Incident Details, Who's reporting this Incident?, and Attachments regions open sequentially.", next: [S08]}
+      - {id: S08, name: Review or update reporter details, type: userTask, lane: NEW_WORKER, page: 6, notes: "In the Who's Reporting This Incident? region, review default values for Incident Reporter type and reporter name. Change if incorrect.", next: [S09]}
+      - {id: S09, name: Select incident owner, type: userTask, lane: NEW_WORKER, page: 6, notes: Select the incident owner., next: [S10]}
+      - {id: S10, name: Select notified person and notification time, type: userTask, lane: NEW_WORKER, page: 6, notes: "In the Who was notified? field, select the name of the person to be notified. Update the Notification Time field with notifications date and time.", next: [S11]}
+      - {id: S11, name: Click Continue to proceed, type: userTask, lane: NEW_WORKER, page: 6, notes: Click Continue to move to the Attachments region., next: [S12]}
+      - {id: S12, name: Add relevant attachments, type: userTask, lane: NEW_WORKER, page: 6, notes: "Add any relevant attachments for the incident. Tip: Click the Edit icon to go back and modify details if required.", next: [S13]}
+      - {id: S13, name: Submit the incident report, type: userTask, lane: NEW_WORKER, page: 6, notes: "Click Submit. The incident is now on its way to the EHS Manager for resolution. If assignment rules are created, the incident may automatically be routed to the assigned incident owner.", next: [E01]}
+      - {id: E01, name: Incident report submitted successfully, type: endEvent, lane: NEW_WORKER, page: 6, notes: Your incident is now on its way to the EHS Manager for resolution.}
+  - id: WHS-CES-03
+    name: Complete a Health Survey
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Complete a Health Survey", type: startEvent, lane: NEW_WORKER, page: 6, next: [S01]}
+      - {id: S01, name: Navigate to Cybersecurity Incidents app, type: userTask, lane: NEW_WORKER, page: 6, notes: "Navigate from Home > Me > Risk and Compliance > My Cybersecurity Incidents. If the app is not found, contact EHS Manager to make it available.", next: [S02]}
+      - {id: S02, name: Open Report an Incident page, type: userTask, lane: NEW_WORKER, page: 6, notes: Click Cybersecurity Incidents to open the Report an Incident page. Event tiles may appear based on profile option HNS_KIOSK_SHOW_EVENTS., next: [S03]}
+      - {id: S03, name: Select event types for incident, type: userTask, lane: NEW_WORKER, page: 6, notes: "Select one or more Event Type check boxes (e.g., Lost or Stolen Device, Suspicious Email or Call). Application creates relevant events after submission.", next: [S04]}
+      - {id: S04, name: Click Continue to report incident, type: userTask, lane: NEW_WORKER, page: 6, notes: Click Continue. Incident Details region opens next., next: [S05]}
+      - {id: S05, name: Enter incident description and actions taken, type: userTask, lane: NEW_WORKER, page: 6, notes: "Specify details in What's the incident? (Description) and Actions already taken fields.", next: [S06]}
+      - {id: S06, name: Select level of severity and location details, type: userTask, lane: NEW_WORKER, page: 6, notes: Select Level of Severity. Specify where the incident occurred and other details., next: [S07]}
+      - {id: S07, name: "Click Continue to Who's Reporting This Incident?", type: userTask, lane: NEW_WORKER, page: 6, notes: "Click Continue. The Who's Reporting This Incident? region opens next.", next: [S08]}
+      - {id: S08, name: Review and update reporter details, type: userTask, lane: NEW_WORKER, page: 6, notes: Your details appear for Incident Reporter type and reporter name. Change if default values are incorrect., next: [S09]}
+      - {id: S09, name: Select incident owner, type: userTask, lane: NEW_WORKER, page: 6, notes: Select the incident owner., next: [S10]}
+      - {id: S10, name: Select notified person and notification time, type: userTask, lane: NEW_WORKER, page: 6, notes: "Select the name of the person in Who was notified? field. Update Notification Time field with notifications date and time.", next: [S11]}
+      - {id: S11, name: Click Continue to Attachments region, type: userTask, lane: NEW_WORKER, page: 6, notes: "Click Continue. Tip: Click Edit icon to go back and modify details if required.", next: [S12]}
+      - {id: S12, name: Add relevant attachments for incident, type: userTask, lane: NEW_WORKER, page: 6, notes: Add any relevant attachments for the incident., next: [S13]}
+      - {id: S13, name: Submit incident report, type: userTask, lane: NEW_WORKER, page: 6, notes: "Click Submit. Incident is sent to EHS Manager for resolution. If assignment rules exist, it may automatically route to assigned owner.", next: [S14]}
+      - {id: S14, name: Navigate to Health Survey for health survey completion, type: userTask, lane: NEW_WORKER, page: 7, notes: Click Safety Incidents to open Report an Incident page. Select Health Survey and click Continue., next: [S15]}
+      - {id: S15, name: Complete health survey fields, type: userTask, lane: NEW_WORKER, page: 7, notes: "Complete fields: What type of survey responder are you? (Employee), Survey Responder Name (e.g., Pat Williams), Survey Date and Time (e.g., 3/1/21 2:30 PM), Survey Location (e.g., California).", next: [S16]}
+      - {id: S16, name: Enter survey responses and submit, type: userTask, lane: NEW_WORKER, page: 7, notes: A questionnaire is shown based on entered details. Enter responses to all required questions and click Submit., next: [E01]}
+      - {id: E01, name: Health survey completed, type: endEvent, lane: NEW_WORKER, page: 7, notes: "The health survey is created and made available by administrator. No predefined surveys exist; administrator must set them up."}
+- id: WHS-MSI
+  name: Manage Safety Incidents
+  chapter: 3
+  page: 9
+  processes:
+  - id: WHS-MSI-01
+    name: Professional User's Incidents Work Area
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Professional User's Incidents Work Area", type: startEvent, lane: HR_SPEC, page: 9, next: [S01]}
+      - {id: S01, name: "Navigate to Professional User's Incidents Work Area", type: userTask, lane: HR_SPEC, page: 9, notes: "Navigate to Home > My Client Groups > Safety Incidents.", next: [S02]}
+      - {id: S02, name: Search for incidents, type: userTask, lane: HR_SPEC, page: 9, notes: "Search by incident name or number. Use filters such as target completion date, level of severity, event type, location, status, when incident was reported. Use saved searches or personalize search by saving it for yourself or others.", next: [S03]}
+      - {id: S03, name: Sort incidents list, type: userTask, lane: HR_SPEC, page: 9, notes: "Default sort: Incidents with no owner (earliest target completion first), earliest target completion date, incident with an owner (earliest completion date first). Use Sort By list to order by Incident Number, Incident Reported Date, Target Completion Date of Incident, Severity Levels of Incident, or Relevance.", next: [S04]}
+      - {id: S04, name: Review incident details, type: userTask, lane: HR_SPEC, page: 9, notes: "View key information such as incident name, number, date and time, level of severity, owner, target completion date, completion status. See number of events, investigations, and actions. Review and update details directly on the page or open incident page for specific details.", next: [S05]}
+      - {id: S05, name: Create incidents, type: userTask, lane: HR_SPEC, page: 9, notes: "Professional users can create incidents. EHS manager can review, modify, and delete any incident.", next: [S06]}
+      - {id: S06, name: Manage incident details, type: userTask, lane: HR_SPEC, page: 10, notes: "Incident owner captures additional details in Incident Details, Events, Investigations, Actions, and Attachments. Use tabs: Details (Location, Risk Assessment, Agencies Notified, Related Incidents, Notes, Stakeholders, Incident Reviewers, Incident Approvers, Safety Coordinator, Incident Owner), Events (add relevant events, one event per type), Investigations (Investigation Questionnaire, Findings, Overall Findings, Notes, Stakeholders, Investigation Preapprovers, Investigation Reviewers, Investigation Approvers, Investigation Owner), Actions (Notes, Stakeholders, Action Preapprovers, Action Reviewers, Action Approvers, Action Owners).", next: [S07]}
+      - {id: S07, name: Access incident records based on security privileges, type: serviceTask, lane: SYS_HCM, page: 10, app_service: Security Framework, notes: Application secures incident records using standard data security framework. Users other than EH Manager job role can access an incident record only when they have requisite environment health and safety privileges and access to the specific incident record., next: [S08]}
+      - {id: S08, name: Assign incident owner, type: userTask, lane: HR_SPEC, page: 10, notes: "EHS manager assigns user as incident owner for incidents created by employees in employee self-service (when assignment rules are not active). Professional user creates incident and can assign users to the incident by virtue of being logged-in user. Users receive emails when assigned to or removed from an assignment on an incident.", next: [S09]}
+      - {id: S09, name: Manage actions for incidents, type: userTask, lane: HR_SPEC, page: 10, notes: "Action owner, preapprover, approver, or reviewer can't access incident details, event, or investigation pages. They can only access the action record they are assigned to if they have requisite privilege.", next: [E01]}
+      - {id: E01, name: "Incident managed: End of Professional User's Incidents Work Area process", type: endEvent, lane: HR_SPEC, page: 10, notes: Access to incidents is based on security privileges and active assignments in the incident.}
+  - id: WHS-MSI-02
+    name: How Incident Records are Secured
+    page: 10
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WHS-MSI-03
+    name: Manage Safety Incidents
+    page: 10
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Manage Safety Incidents", type: startEvent, lane: HR_SPEC, page: 10, next: [S01]}
+      - {id: S01, name: EHS Manager assigns incident owner for employee-reported incidents, type: userTask, lane: HR_SPEC, page: 10, notes: Occurs when assignment rules are not active. Professional users can also assign themselves as the incident owner., next: [S02]}
+      - {id: S02, name: "Incident owner captures additional details in Incident Details, Events, Investigations, Actions, and Attachments", type: userTask, lane: HR_SPEC, page: 10, notes: "Includes using the Details, Events, Investigations, Actions, and Attachments tabs to manage incident aspects.", next: [S03]}
+      - {id: S03, name: Enter Summary and Description of the incident, type: userTask, lane: HR_SPEC, page: 11, notes: Step 1a in the Enter Incident Details section., next: [S04]}
+      - {id: S04, name: Enter Date and Time, type: userTask, lane: HR_SPEC, page: 11, notes: Step 1b in the Enter Incident Details section., next: [S05]}
+      - {id: S05, name: Enter Level of Severity, type: userTask, lane: HR_SPEC, page: 11, notes: Step 1c in the Enter Incident Details section., next: [S06]}
+      - {id: S06, name: Enter Immediate Actions, type: userTask, lane: HR_SPEC, page: 11, notes: Step 1d in the Enter Incident Details section., next: [S07]}
+      - {id: S07, name: Enter Lessons Learned, type: userTask, lane: HR_SPEC, page: 11, notes: Step 1e in the Enter Incident Details section., next: [S08]}
+      - {id: S08, name: Enter Incident Reporter person type and name, type: userTask, lane: HR_SPEC, page: 11, notes: Step 1f in the Enter Incident Details section., next: [S09]}
+      - {id: S09, name: Enter Person who was notified and the notified time, type: userTask, lane: HR_SPEC, page: 11, notes: Step 1g in the Enter Incident Details section., next: [S10]}
+      - {id: S10, name: Click Save and Close, type: userTask, lane: HR_SPEC, page: 11, notes: Step 2 in the Enter Incident Details section., next: [S11]}
+      - {id: S11, name: Update location details if required, type: userTask, lane: HR_SPEC, page: 11, notes: Step 3 in the Enter Incident Details section. Select Conditions check boxes and specify related details., next: [S12]}
+      - {id: S12, name: Click Save, type: userTask, lane: HR_SPEC, page: 11, notes: Step 4 in the Enter Incident Details section., next: [S13]}
+      - {id: S13, name: Add a risk assessment and select consequence and likelihood values, type: userTask, lane: HR_SPEC, page: 11, notes: Step 5 in the Enter Incident Details section. Risk score is automatically calculated and displayed., next: [S14]}
+      - {id: S14, name: Select notified agencies if known, type: userTask, lane: HR_SPEC, page: 11, notes: Step 6 in the Enter Incident Details section., next: [S15]}
+      - {id: S15, name: Add related incidents if applicable, type: userTask, lane: HR_SPEC, page: 11, notes: Step 7 in the Enter Incident Details section. Search for and select related incidents if having a role in them., next: [S16]}
+      - {id: S16, name: Click Save and Close to add selected incidents, type: userTask, lane: HR_SPEC, page: 11, notes: Step 7b in the Enter Incident Details section., next: [S17]}
+      - {id: S17, name: Track notes for the incident, type: userTask, lane: HR_SPEC, page: 11, notes: Step 8 in the Enter Incident Details section. Click Add to enter note text., next: [S18]}
+      - {id: S18, name: Click Save to save and display the note, type: userTask, lane: HR_SPEC, page: 11, notes: Step 8b in the Enter Incident Details section. Note displays with creator name and date., next: [S19]}
+      - {id: S19, name: "Assign safety coordinator, stakeholders, reviewers, approvers, and incident owner", type: userTask, lane: HR_SPEC, page: 11, notes: Step 9 in the Enter Incident Details section. Specify related details., next: [S20]}
+      - {id: S20, name: Update target completion date and mark incident complete when done, type: userTask, lane: HR_SPEC, page: 11, notes: Step 10 in the Enter Incident Details section. Update status when complete., next: [E01]}
+      - {id: E01, name: Incident managed and details recorded, type: endEvent, lane: HR_SPEC, page: 11}
+  - id: WHS-MSI-04
+    name: Enter Incident Details
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enter Incident Details, type: startEvent, lane: HR_SPEC, page: 11, next: [S02]}
+      - {id: S02, name: Specify incident attributes, type: userTask, lane: HR_SPEC, page: 11, notes: "In the Incident Details region, specify Summary and Description of the incident, Date and Time, Level of Severity, Immediate Actions, Lessons Learned, Incident Reporter person type and name, Person who was notified and the notified time.", next: [S03]}
+      - {id: S03, name: Save incident details, type: userTask, lane: HR_SPEC, page: 11, notes: Click Save and Close., next: [S04]}
+      - {id: S04, name: Update location details, type: userTask, lane: HR_SPEC, page: 11, notes: "In the Incident Location region, update the location details if required. Select the Conditions check boxes and specify the related details.", next: [S05]}
+      - {id: S05, name: Save location details, type: userTask, lane: HR_SPEC, page: 11, notes: Click Save., next: [S06]}
+      - {id: S06, name: Add risk assessment, type: userTask, lane: HR_SPEC, page: 11, notes: "In the Risk Assessment region, add a risk assessment and select the consequence and likelihood values. The risk score is automatically calculated and displayed.", next: [S07]}
+      - {id: S07, name: Select notified agencies, type: userTask, lane: HR_SPEC, page: 11, notes: "If you know the agencies that were notified of the incident, select them in the Agencies region.", next: [S08]}
+      - {id: S08, name: Add related incidents, type: userTask, lane: HR_SPEC, page: 11, notes: "In the Related Incidents region, click Add to include the related incidents. After the Incidents work area opens, search for and select the related incidents for reference if you have a role in that related incident.", next: [S09]}
+      - {id: S09, name: Save and close related incidents, type: userTask, lane: HR_SPEC, page: 11, notes: Click Save and Close. The selected incidents appear in the Related Incidents region of this incident., next: [S10]}
+      - {id: S10, name: Track notes for the incident, type: userTask, lane: HR_SPEC, page: 11, notes: "In the Notes region, click Add. Enter note text for the event.", next: [S11]}
+      - {id: S11, name: Save notes, type: userTask, lane: HR_SPEC, page: 11, notes: Click Save. The note is saved and is displayed in the Notes region with name of the person who created the note and the date when it was created., next: [S12]}
+      - {id: S12, name: Assign roles and owner, type: userTask, lane: HR_SPEC, page: 11, notes: "Assign a safety coordinator, incident stakeholders, reviewers, and approvers in the respective region of the incident page and specify related details. Assign an incident owner and update the target completion date.", next: [S13]}
+      - {id: S13, name: Update status when complete, type: userTask, lane: HR_SPEC, page: 11, notes: "When the incident is complete, update the status and mark it complete.", next: [E01]}
+      - {id: E01, name: Incident Details entered, type: endEvent, lane: HR_SPEC, page: 12}
+  - id: WHS-MSI-05
+    name: Event Types for Incidents
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Event Types for Incidents, type: startEvent, lane: HR_SPEC, page: 12, next: [S02]}
+      - {id: S02, name: Select an Event Type, type: exclusiveGateway, lane: HR_SPEC, page: 12, next: [{to: S03, label: Air Quality}, {to: S04, label: Ergonomic}, {to: S05, label: Fire or Explosion}, {to: S06, label: Issue}, {to: S07, label: Investigation}, {to: S08, label: Permit violation}, {to: S09, label: Other}, {to: S10, label: Near Miss}, {to: S11, label: Person}, {to: S12, label: Property}, {to: S13, label: Vehicle}, {to: S14, label: Other}, {to: S15, label: Notice of Violation}, {to: S16, label: Property Damage}, {to: S17, label: Spill or Release}, {to: S18, label: Suggestion for Improvement}, {to: S19, label: Mechanical}, {to: S20, label: Unsafe Act}, {to: S21, label: Unsafe Condition}, {to: S22, label: Biological Hazards}, {to: S23, label: Physical Hazards}, {to: S24, label: Security Hazards}, {to: S25, label: Equipment or Machinery Hazards}, {to: S26, label: Ergonomic Hazards}, {to: S27, label: Chemical or Dust Hazards}, {to: S28, label: Other Unsafe Conditions}, {to: S29, label: Vehicle Incident}, {to: S30, label: "Virus, Illness, or Injury"}]}
+      - {id: S03, name: Configure Air Quality Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Select a value from the Air Quality Type list (Fumes, Mold, Odor, Smoke, Other). Select the employee who was directly impacted by the air quality.", next: [S31]}
+      - {id: S04, name: Configure Ergonomic Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Select a value from the Ergonomic Type list (Ambient Temperature, Contact Stress, Posture, Repetitive Task, Use of Excessive Force, Vibration). Request an ergonomic assessment check box. Select the name of the employee.", next: [S31]}
+      - {id: S05, name: Configure Fire or Explosion Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Select the one or more relevant check box options: Fire, Explosion, Replenish Fire Fighting Equipment. Based on the option you select, specify the relevant details for the attributes in the regions.", next: [S31]}
+      - {id: S06, name: Configure Issue Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Select a value from the Issue Type list (External Non-conformance, Internal Non-conformance, Incident event).", next: [S31]}
+      - {id: S07, name: Configure Investigation Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: Select a value from the Issue Type list., next: [S31]}
+      - {id: S08, name: Configure Permit violation Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S09, name: Configure Other Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S10, name: Configure Near Miss Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: Select a value from the Near Miss list., next: [S31]}
+      - {id: S11, name: Configure Person Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S12, name: Configure Property Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S13, name: Configure Vehicle Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S14, name: Configure Other Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S15, name: Configure Notice of Violation Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Specify the value in the Notice of Violation type for the event. For example, EPA, OSHA, Police, and so on.", next: [S31]}
+      - {id: S16, name: Configure Property Damage Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Specify a value from the Property Damage Type list (Public, Private, Company, Employee, Contractor, Customer, Supplier, Other).", next: [S31]}
+      - {id: S17, name: Configure Spill or Release Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Specify the values for these attributes and other related attributes for the Spill or Release event: Spill or Release Type, Total Mass or Volume Released and Recovered, Possible Cause, What was Spilled or Released, Spill Kit Deployed, Cleanup Team or Contractor Notified, Does Spill Kit Need Replenishing?", next: [S31]}
+      - {id: S18, name: Configure Suggestion for Improvement Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Select a value from the Improvement Type list (Communication, Environmental).", next: [S31]}
+      - {id: S19, name: Configure Mechanical Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S20, name: Configure Unsafe Act Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Select a value from the Unsafe Act Type list. For example Incorrect Use of Personal Protective Equipment, Job Safety Analysis Not Followed.", next: [S31]}
+      - {id: S21, name: Configure Unsafe Condition Event Type, type: userTask, lane: HR_SPEC, page: 12, notes: "Specify a value from the Unsafe Condition Type list (Biological Hazards, Physical Hazards, Security Hazards, Equipment or Machinery Hazards, Ergonomic Hazards, Chemical or Dust Hazards, Other Unsafe Conditions).", next: [S31]}
+      - {id: S22, name: Configure Biological Hazards Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S23, name: Configure Physical Hazards Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S24, name: Configure Security Hazards Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S25, name: Configure Equipment or Machinery Hazards Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S26, name: Configure Ergonomic Hazards Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S27, name: Configure Chemical or Dust Hazards Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S28, name: Configure Other Unsafe Conditions Event Type, type: userTask, lane: HR_SPEC, page: 12, next: [S31]}
+      - {id: S29, name: Configure Vehicle Incident Event Type, type: userTask, lane: HR_SPEC, page: 14, notes: "Specify the values for these attributes and other related attributes for the vehicle incident event: Road Condition, Light Conditions, Weather Condition, Traffic, Traffic Controls, Police Report check box, Police Agency Location, Rental vehicle, Rental vehicle replacement, Insurance information. Specify vehicle insurance details and details of rental vehicles involved in the accident or rental vehicles used as replacement.", next: [S31]}
+      - {id: S30, name: "Configure Virus, Illness, or Injury Event Type", type: userTask, lane: HR_SPEC, page: 14, notes: "Event details include Notified Human Resources check box. When you select the option, specify the date and time of notifying HR. This indicates that the HR department is notified about the incident. Injured or Ill Person Details region attributes: Person Type, Name, Event date and time, Name of the person who was informed including the date and time. Specify the Person Type and Name of the injured or ill person. Describe the activity of the injured or ill person before the incident. If the person has lost time, provide an estimate of lost hours. If the person is absent from work for 1 or more days, mention the details. If the person returns to work, specify the Return to Work attributes such as date, job transfer.", next: [S31]}
+      - {id: S31, name: Create Incident Event, type: userTask, lane: HR_SPEC, page: 15, notes: "From the Events page of the incident, click Add to create an event. Your administrator may want to show or hide or modify the event names by defining them in the Manage Incident Events Lookup page. Based on those settings you can find the event types. Click the event type. The respective event details page for the event type opens. In the Event Details region, enter the Summary, Description, Date and Time of the event, Reported Data and Time, Level of Security, and Lessons Learned. Click Save. The event is created and appears on the Events page of the incident. You can track notes for the event in the Notes region. Click Add. Specify note for the event. Click Save. The note is saved and is displayed in the Notes region with the name of the person who created the note and the date it was created. Identify the event stakeholders in the Stakeholders region. In the Event Owners region assign a person to own the event and set the target completion date. When the event is complete, you can close the event by selecting the Completed check box and specifying the completion date. If any action is required from the event owner, select the Action Required check box.", next: [E01]}
+      - {id: E01, name: Incident Event Created, type: endEvent, lane: HR_SPEC, page: 15}
+  - id: WHS-MSI-06
+    name: Create Incident Events
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Incident page open, ready to create event", type: startEvent, lane: HR_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: Click Add to create an event, type: userTask, lane: HR_SPEC, page: 15, notes: You can create multiple incident events at the time of reporting or managing the incident. Your administrator may want to show or hide or modify the event names by defining them in the Manage Incident Events Lookup page., next: [S03]}
+      - {id: S03, name: Click the event type, type: userTask, lane: HR_SPEC, page: 15, notes: The respective event details page for the event type opens., next: [S04]}
+      - {id: S04, name: "Enter Summary, Description, Date and Time of the event, Reported Data and Time, Level of Security, and Lessons Learned", type: userTask, lane: HR_SPEC, page: 15, notes: "In the Event Details region. You can add information for multiple treatments and multiple returns to work or restrictions, if any.", next: [S05]}
+      - {id: S05, name: Click Save, type: userTask, lane: HR_SPEC, page: 15, notes: The event is created and appears on the Events page of the incident., next: [S06]}
+      - {id: S06, name: Track notes for the event, type: userTask, lane: HR_SPEC, page: 15, notes: Click Add. Specify note for the event. Click Save. The note is saved and is displayed in the Notes region with the name of the person who created the note and the date it was created., next: [S07]}
+      - {id: S07, name: Identify event stakeholders in the Stakeholders region, type: userTask, lane: HR_SPEC, page: 15, next: [S08]}
+      - {id: S08, name: Assign a person to own the event and set the target completion date in the Event Owners region, type: userTask, lane: HR_SPEC, page: 15, next: [S09]}
+      - {id: S09, name: Select Action Required check box if any action is required from the event owner, type: userTask, lane: HR_SPEC, page: 15, next: [S10]}
+      - {id: S10, name: Click Save, type: userTask, lane: HR_SPEC, page: 16, notes: The event is created with a unique event number and displayed in the list of events for the incident. The application generates a unique identifier for the event and is displayed in the list under the Events page., next: [E01]}
+      - {id: E01, name: "Event created: to GHR-MSI-06 Create Incident Events", type: endEvent, lane: HR_SPEC, page: 16}
+  - id: WHS-MSI-07
+    name: Create Investigations
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Create an investigation for the incident, type: startEvent, lane: HR_SPEC, page: 16, next: [S02]}
+      - {id: S02, name: Click Add to create an investigation, type: userTask, lane: HR_SPEC, page: 16, next: [S03]}
+      - {id: S03, name: Specify Investigation Details, type: userTask, lane: HR_SPEC, page: 16, notes: "Enter Date and Time, Summary and Description, Investigation Type and Incident Event, Lessons Learned. Click Save and Close to create the investigation.", next: [S04]}
+      - {id: S04, name: Add Investigation Questionnaire, type: userTask, lane: HR_SPEC, page: 16, notes: Click Edit in the Investigation Questionnaire region. Search for and select Questionnaire Name. Click Save., next: [S05]}
+      - {id: S05, name: Create Findings, type: userTask, lane: HR_SPEC, page: 16, notes: Click Add in the Findings region. Enter Finding Summary details and Notes. Select Level of Severity and specify Finding Response. Optionally create recommendations by clicking Add Recommendation link and specifying recommendation. Click OK to save., next: [S06]}
+      - {id: S06, name: Specify Overall Findings, type: userTask, lane: HR_SPEC, page: 16, notes: "In the Overall Findings region, specify Casual Factors, Immediate Cause, Underlying Factors, Root Cause, Contributing Factors, Comments, and Final Response. Click Save.", next: [S07]}
+      - {id: S07, name: Add Investigation Notes, type: userTask, lane: HR_SPEC, page: 16, notes: Click Add in the Notes region. Specify notes for the investigation. Click Save., next: [S08]}
+      - {id: S08, name: Add Stakeholders, type: userTask, lane: HR_SPEC, page: 16, notes: "Click Add in the Stakeholder region. Specify Name, person Type, and Category of stakeholders. Click OK.", next: [S09]}
+      - {id: S09, name: Assign Investigation Owner and Preapprovers/Approvers/Reviewers, type: userTask, lane: HR_SPEC, page: 17, notes: "In the Investigation Owner region, set a Target Completion Date. Assign incident investigation Preapprovers, Approvers, and Reviewers in their respective regions.", next: [E01]}
+      - {id: E01, name: "Investigation created: to GHR-MSI-07 Create and Maintain Investigations", type: endEvent, lane: HR_SPEC, page: 17}
+  - id: WHS-MSI-08
+    name: Create Incident Actions
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Create one or more actions to find the cause of the incident, discover near misses, or rectify any unsafe conditions", type: startEvent, lane: HR_SPEC, page: 17, next: [S02]}
+      - {id: S02, name: "On the Actions page, click Add", type: userTask, lane: HR_SPEC, page: 17, next: [S03]}
+      - {id: S03, name: "On the Action Details page: Enter Summary and Description; Date and Time defaults to when the action was created, modify it if required; Select Action Type from the list; Select Resources Required; Set the Action Priority from the list; Specify the Estimated Cost and Currency; Click Save", type: userTask, lane: HR_SPEC, page: 17, notes: "Enter Summary and Description. Date and Time defaults to when the action was created; modify it if required. Select Action Type from the list. Select Resources Required. Set the Action Priority from the list. Specify the Estimated Cost and Currency. Click Save.", next: [S04]}
+      - {id: S04, name: Track notes for the Action in the Notes region. Click Add. Specify notes for the event. Click Save., type: userTask, lane: HR_SPEC, page: 17, notes: Specify notes for the event. Click Save. The note is saved and is displayed in the Notes region with name of the person who created the note and the date when it was created., next: [S05]}
+      - {id: S05, name: "Assign incident action stakeholders, reviewers, preapprovers, and approvers in the respective regions of the incident page and specify related details. Assign an incident owner and update the target completion date.", type: userTask, lane: HR_SPEC, page: 17, notes: "Assign incident action stakeholders, reviewers, preapprovers, and approvers in the respective regions of the incident page and specify related details. Assign an incident owner and update the target completion date.", next: [S06]}
+      - {id: S06, name: Specify the incident action Owners and the Target Completion Dates. Select the action priority. Select a safety coordinator for the incident if required., type: userTask, lane: HR_SPEC, page: 17, notes: Specify the incident action Owners and the Target Completion Dates. Select the action priority. Select a safety coordinator for the incident if required., next: [S07]}
+      - {id: S07, name: Click Save, type: userTask, lane: HR_SPEC, page: 17, notes: "When the action is complete, you can update the status and mark it complete. The application generates a unique identifier for the Action and is displayed in the list on the Actions page.", next: [E01]}
+      - {id: E01, name: "Action complete: unique identifier generated for the Action and displayed in the list on the Actions page", type: endEvent, lane: HR_SPEC, page: 17, notes: "When the action is complete, you can update the status and mark it complete. The application generates a unique identifier for the Action and is displayed in the list on the Actions page."}
+  - id: WHS-MSI-09
+    name: Add Attachments to Incident
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Add Attachments to Incident", type: startEvent, lane: HR_SPEC, page: 17, next: [S01]}
+      - {id: S01, name: Open Attachments page for incident, type: userTask, lane: HR_SPEC, page: 17, next: [S02]}
+      - {id: S02, name: Add attachment or link, type: userTask, lane: HR_SPEC, page: 17, notes: Click Add to add attachment or links., next: [S03]}
+      - {id: S03, name: Choose file or link type, type: exclusiveGateway, lane: HR_SPEC, page: 18, next: [{to: S04, label: File}, {to: S05, label: Link}]}
+      - {id: S04, name: Add file attachment, type: userTask, lane: HR_SPEC, page: 18, notes: Drag and drop the files or click Add File to specify the file path., next: [S06]}
+      - {id: S05, name: Add link attachment, type: userTask, lane: HR_SPEC, page: 18, notes: Click Add Link and specify the URL and click Save and Close., next: [S06]}
+      - {id: S06, name: Save attachments, type: userTask, lane: HR_SPEC, page: 18, notes: The file name including the size and the person name who posted the attachment is listed in the Attachments window. You can download the attachments or delete them., next: [S07]}
+      - {id: S07, name: Save incident page, type: userTask, lane: HR_SPEC, page: 18, notes: Click Save. The files and links are listed in the Attachments page., next: [E01]}
+      - {id: E01, name: Attachments added to incident, type: endEvent, lane: HR_SPEC, page: 18}
+  - id: WHS-MSI-10
+    name: How You Close Incidents
+    page: 18
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Close Incidents", type: startEvent, lane: HR_SPEC, page: 18, next: [S01]}
+      - {id: S01, name: Find the incident to close, type: userTask, lane: HR_SPEC, page: 18, next: [S02]}
+      - {id: S02, name: Check the incident status in Safety Incidents dashboard, type: userTask, lane: HR_SPEC, page: 18, notes: You can close an incident even if it has open actions., next: [S03]}
+      - {id: S03, name: Everyone involved selects the completed check box, type: userTask, lane: HR_SPEC, page: 18, notes: "Roles include Incident Events, Incident Event Owners, Investigations (Owners, Reviewers, Approvers, Preapprovers), and Incident Details (Reviewers, Approvers, Owners). Actions need not be closed to close an incident.", next: [S04]}
+      - {id: S04, name: Close the incident, type: userTask, lane: HR_SPEC, page: 18, notes: The process ends when all involved parties have selected the completed check box., next: [E01]}
+      - {id: E01, name: Incident closed, type: endEvent, lane: HR_SPEC, page: 18}
+- id: WHS-MAS
+  name: Manage Safety Inspections
+  chapter: 4
+  page: 19
+  processes:
+  - id: WHS-MAS-01
+    name: Manage Inspection Items
+    page: 19
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Manage Inspection Items, type: startEvent, lane: HR_SPEC, page: 19, next: [S02]}
+      - {id: S02, name: Navigate to Inspection Item Maintenance, type: userTask, lane: HR_SPEC, page: 19, notes: "Navigate through Home > My Client Groups > Health and Safety > Inspection Item Maintenance.", next: [S03]}
+      - {id: S03, name: Add an inspection item, type: userTask, lane: HR_SPEC, page: 19, notes: "Click + on the Inspection Items page. In the Add item pane, enter the item name, description, and other item details.", next: [S04]}
+      - {id: S04, name: Select or create a questionnaire, type: exclusiveGateway, lane: HR_SPEC, page: 19, notes: "In the Questionnaire drop-down field, select the relevant predefined questionnaire. If creating a basic questionnaire is needed, follow the steps to create one.", next: [{to: S05, label: Select existing questionnaire}, {to: S06, label: Create a basic questionnaire}]}
+      - {id: S05, name: Use selected questionnaire, type: userTask, lane: HR_SPEC, page: 19, notes: "The field lists all the predefined questionnaires. Once created, it becomes available for selection when adding or updating an inspection item.", next: [S07]}
+      - {id: S06, name: Create a basic questionnaire, type: userTask, lane: HR_SPEC, page: 19, notes: "Select Create Questionnaire under More Actions. Enter the questionnaire name. In the Questions section, click Add. Enter the question text. Select the question type and enter the responses based on the question type. You can also add a follow-up question when adding the responses. Click Create.", next: [S07]}
+      - {id: S07, name: Import and export inspection items, type: userTask, lane: HR_SPEC, page: 19, notes: "Download the excel template to enter import data by clicking the export button on the Inspection Items page without selecting any items. Enter a value for Name in the excel file (only mandatory). For subsequent imports, use the same downloaded excel template.", next: [S08]}
+      - {id: S08, name: Import inspection items, type: userTask, lane: HR_SPEC, page: 20, notes: Enter all the data in the excel file. Click the Import button. Select the Excel file containing the inspection item data and click Import., next: [S09]}
+      - {id: S09, name: Verify import history, type: userTask, lane: HR_SPEC, page: 20, notes: Click the History tab to see if the file is imported. The History tab displays the list of imported files., next: [S10]}
+      - {id: S10, name: Export inspection items, type: userTask, lane: HR_SPEC, page: 20, notes: Select the items you want to export. Click the Export icon in the top right of the page. The downloaded excel file will contain all the items that you selected for export., next: [E01]}
+      - {id: E01, name: Manage Inspection Items complete, type: endEvent, lane: HR_SPEC, page: 20, notes: "The guide does not state what happens after managing inspection items. It transitions to the next process 'Manage Inspections' on page 20."}
+  - id: WHS-MAS-02
+    name: Manage Inspections
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Manage Inspections", type: startEvent, lane: HR_SPEC, page: 20, next: [S01]}
+      - {id: S01, name: Get questionnaire name and code for import, type: userTask, lane: HR_SPEC, page: 20, notes: "Navigate to Setup and Maintenance > Offering: Workforce Development > Task: Questionnaires. Search for Workforce Health and Safety Inspections subscriber, select the Safety Inspection Questionnaires folder, and get the questionnaire code and name.", next: [S02]}
+      - {id: S02, name: Import inspection item data, type: userTask, lane: HR_SPEC, page: 20, notes: Enter all the data in the Excel file and click the Import button. Select the Excel file containing the inspection item data and click Import., next: [S03]}
+      - {id: S03, name: Verify import history, type: userTask, lane: HR_SPEC, page: 20, notes: Click the History tab to see if the file is imported. The History tab displays the list of imported files., next: [S04]}
+      - {id: S04, name: Export inspection items, type: userTask, lane: HR_SPEC, page: 20, notes: Select the items you want to export. Click the Export icon in the top right of the page. The downloaded Excel file will contain all the selected items., next: [S05]}
+      - {id: S05, name: Navigate to Inspections page, type: userTask, lane: HR_SPEC, page: 20, notes: "Navigate through Home > My Client Groups > Health and safety > Health and Safety page > Inspections.", next: [S06]}
+      - {id: S06, name: Create a safety inspection, type: userTask, lane: HR_SPEC, page: 20, notes: "Click Add. In the Details section, select the inspection type and subtype. Select the date and time of inspection. In the Location section, specify whether the inspection is onsite or offsite and enter location details. In the Items section, search for and add items to inspect (e.g., plant, equipment, vehicle). Click on an item to enter findings and result. If the Finding section includes a questionnaire, answer questions and report findings; otherwise skip it. Select result as pass or fail.", next: [S07]}
+      - {id: S07, name: Configure follow-up actions and attachments, type: userTask, lane: HR_SPEC, page: 20, notes: "Select the Create action checkbox if follow-up action is required. Include any attachments and pictures for the inspection item. In the Overall Findings section, select factors and causes and enter final response. In the Outcome section, select final result, severity level, and task completion date.", next: [S08]}
+      - {id: S08, name: Save inspection and view related sections, type: userTask, lane: HR_SPEC, page: 20, notes: "Save the inspection. It appears on the Inspections page with additional sections: Inspection Owner, Risk Assessment, Related Inspections, Actions, and Attachments.", next: [S09]}
+      - {id: S09, name: Close inspection, type: userTask, lane: HR_SPEC, page: 20, notes: "To close an inspection, reviewers and approvers must have signed-off. Exception: if profile setting ORA_HNS_INSPECTION_AUTO_CLOSE_ENABLED is set to Y, the inspection can be closed by the inspection owner, safety coordinator, or a user with EHS Manager job role without reviewer/approver sign-off. Actions can remain open.", next: [E01]}
+      - {id: E01, name: Inspection managed, type: endEvent, lane: HR_SPEC, page: 20}
+- id: WHS-MUA
+  name: Manage User Assignment Rules
+  chapter: 5
+  page: 21
+  processes:
+  - id: WHS-MUA-01
+    name: Overview of Assignment Rules
+    page: 21
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WHS-MUA-02
+    name: Strategies for Creating Rules
+    page: 21
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Need to create or edit assignment rules for health and safety incidents/inspections, type: startEvent, lane: HR_SPEC, page: 21, next: [S02]}
+      - {id: S02, name: Open Assignment Rules application, type: userTask, lane: HR_SPEC, page: 22, notes: "Navigate to Home > Risk Management > Assignment Rules or Home > My Client Groups > Health and Safety > Assignment Rules. Requires Environment Health and Safety Incident Manager or Environment Health and Safety Manager job role.", next: [S03]}
+      - {id: S03, name: View existing rules on Assignment Rules page, type: userTask, lane: HR_SPEC, page: 22, notes: "Page displays cards for created rules. Can sort by most-recently created rule, rule name, or object name. Click card to display full definition.", next: [S04]}
+      - {id: S04, name: Create or edit an assignment rule, type: userTask, lane: HR_SPEC, page: 22, notes: "Can create, edit, copy, or delete rules. To begin creation, click Create Rule button in Assignment Rules page.", next: [S05]}
+      - {id: S05, name: Enter rule name and select object, type: userTask, lane: HR_SPEC, page: 22, notes: "In Rule Details region, enter a name in the Rule Name field. In Object Name field, select one of: Safety Incident Details, Safety Incident Event, Safety Incident Investigation, Safety Incident Action, Safety Inspection, or Safety Inspection Action.", next: [S06]}
+      - {id: S06, name: Create conditions for the rule, type: userTask, lane: HR_SPEC, page: 22, notes: "In Conditions region, create at least one condition. Can create up to five; each time complete one, click Add Another button to create a new row.", next: [S07]}
+      - {id: S07, name: Assign users based on conditions and order rules, type: userTask, lane: HR_SPEC, page: 21, notes: "Rule assigns professional users to each incident/inspection object its conditions select. For each capacity, can assign individual users or line manager of incident reporter. Set rule processing order: place most narrowly focused rules first, least-restrictive/catchall rules last. Rules stop with first rule returning results.", next: [S08]}
+      - {id: S08, name: Review and finalize assignment rules, type: userTask, lane: HR_SPEC, page: 21, notes: "Consider creating rule sets (up to four rules with same conditions but distinct objects) for coordination. Create catchall rules for broad selections not captured by more precise rules. Remember rules overwrite manual assignments; may use Page Composer to remove Incident Owner field from employee self-service incident-reporting flow. Profile setting ORA_HNS_OVERRIDE_ASSIGNMENT_RULES can force manual assignment.", next: [E01]}
+      - {id: E01, name: Assignment rules created or edited successfully, type: endEvent, lane: HR_SPEC, page: 21}
+  - id: WHS-MUA-03
+    name: To Begin
+    page: 22
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: To Begin", type: startEvent, lane: HR_SPEC, page: 22, next: [S01]}
+      - {id: S01, name: Open the Assignment Rules application, type: userTask, lane: HR_SPEC, page: 22, next: [S02]}
+      - {id: S02, name: Navigate to Assignment Rules page, type: userTask, lane: HR_SPEC, page: 22, notes: "Navigate to Home > Risk Management > Assignment Rules or Home > My Client Groups > Health and Safety > Assignment Rules. The page displays cards of existing rules.", next: [S03]}
+      - {id: S03, name: Click the Create Rule button, type: userTask, lane: HR_SPEC, page: 22, notes: Opens a creation page., next: [S04]}
+      - {id: S04, name: Enter Rule Name and Object Name, type: userTask, lane: HR_SPEC, page: 22, notes: "In the Rule Details region, enter a name in the Rule Name field. In the Object Name field, select one of these values: Safety Incident Details, Safety Incident Event, Safety Incident Investigation, Safety Incident Action, Safety Inspection, or Safety Inspection Action.", next: [S05]}
+      - {id: S05, name: Create Conditions for the Rule, type: userTask, lane: HR_SPEC, page: 22, notes: "In a Conditions region, create at least one condition. Or create up to five; each time you complete one, click the Add Another button to create a new row.", next: [S06]}
+      - {id: S06, name: Order rules by restrictiveness, type: userTask, lane: HR_SPEC, page: 22, notes: "Remember that rule processing stops with the first rule to return results. Place the most narrowly focused rule (or rule set) first. Then order remaining rules so that each is less restrictive than the previous one. Place your least-restrictive, catchall rules last.", next: [S07]}
+      - {id: S07, name: Review rule overwrite behavior and override settings, type: userTask, lane: HR_SPEC, page: 22, notes: Be aware that assignment rules overwrite assignments made manually in the employee self-service incident-reporting flow and the professional-user pages. You may want to use Page Composer to remove the Incident Owner field from the employee self-service incident-reporting flow. A profile setting called ORA_HNS_OVERRIDE_ASSIGNMENT_RULES can be used to force a manual assignment., next: [E01]}
+      - {id: E01, name: Assignment Rule created or edited, type: endEvent, lane: HR_SPEC, page: 22}
+  - id: WHS-MUA-04
+    name: Create or Edit an Assignment Rule
+    page: 22
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create or Edit an Assignment Rule", type: startEvent, lane: HR_SPEC, page: 22, next: [S01]}
+      - {id: S01, name: Open the Assignment Rules application, type: userTask, lane: HR_SPEC, page: 22, next: [S02]}
+      - {id: S02, name: Navigate to Assignment Rules page, type: userTask, lane: HR_SPEC, page: 22, notes: "Navigate via Home > Risk Management > Assignment Rules or Home > My Client Groups > Health and Safety > Assignment Rules. The page displays cards of existing rules.", next: [S03]}
+      - {id: S03, name: Click Create Rule button, type: userTask, lane: HR_SPEC, page: 22, notes: Opens a creation page., next: [S04]}
+      - {id: S04, name: Enter Rule Name and select Object Name, type: userTask, lane: HR_SPEC, page: 23, notes: "In the Rule Details region, enter a name in the Rule Name field. In the Object Name field, select one of: Safety Incident Details, Safety Incident Event, Safety Incident Investigation, Safety Incident Action, Safety Inspection, or Safety Inspection Action.", next: [S05]}
+      - {id: S05, name: Create Conditions, type: userTask, lane: HR_SPEC, page: 23, notes: "In the Conditions region, create at least one condition. You can create up to five by clicking Add Another button for each new row. For each condition: Select one of six attributes (labels reflecting characteristics of users selected as incident reporters). Accept a default Matches any of operator. Enter or select one or more values valid for the attribute and common to the reporters whose incidents you want the rule to select.", next: [S06]}
+      - {id: S06, name: Select Assignments, type: userTask, lane: HR_SPEC, page: 23, notes: "In the Assignments region, select professional users to be assigned to records of the selected object. For each assignment type: In an Authorization Type field, select a value indicating what the professional user is to do (e.g., Safety Incident Owner, Safety Incident Approver). In an Assignment Type field, select User to authorize one or more users for the position, or Line Manager to authorize the incident reporter's line manager. Complete a User field only if you selected User in the Assignment Type field: Search for and select any number of users. You can select a distinct set of users for each authorization type by clicking Add Another button to create a row for another type. Click trash-can icon to remove an assignment row.", next: [S07]}
+      - {id: S07, name: Click Create button, type: userTask, lane: HR_SPEC, page: 23, notes: Creates the assignment rule., next: [S08]}
+      - {id: S08, name: Edit or Copy an Assignment Rule, type: userTask, lane: HR_SPEC, page: 23, notes: "To edit: Click the rule's card on the Assignment Rules page, then click the Edit button. To copy: Click the Copy Rule button in its card. A replica of the create page opens populated with the original rule's values. Use the same procedures as creation. If you select a new object during edit or copy, all conditions and assignments are wiped out; consider creating a new rule instead. When copying, the default name is 'Copy of' followed by the original rule's name. Click Create button to finalize.", next: [S09]}
+      - {id: S09, name: Delete an Assignment Rule, type: userTask, lane: HR_SPEC, page: 23, notes: "Click the rule's card on the Assignment Rules page, then click the Delete button. Click the Delete button in the confirmation message to delete.", next: [E01]}
+      - {id: E01, name: "Assignment Rule created, edited, copied, or deleted", type: endEvent, lane: HR_SPEC, page: 23}
+  - id: WHS-MUA-05
+    name: Select an Object for a Rule
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Select an Object for a Rule, type: startEvent, lane: HR_SPEC, page: 23, next: [S02]}
+      - {id: S02, name: Choose an object value for the rule, type: userTask, lane: HR_SPEC, page: 23, notes: "Select one of six attributes: Safety Incident Details, Safety Incident Event, Safety Incident Investigation, Safety Incident Action, Safety Inspection, or Safety Inspection Action. The Details value represents the record as originally reported; others pertain to items professional users add while resolving incidents or inspections.", next: [S03]}
+      - {id: S03, name: Select a default Matches any of operator, type: userTask, lane: HR_SPEC, page: 23, notes: "Accept the default 'Matches any of operator'. No other operators are available.", next: [S04]}
+      - {id: S04, name: Enter or select valid values for the attribute, type: userTask, lane: HR_SPEC, page: 23, notes: "Enter or select one or more values that are valid for the attribute and common to the reporters whose incidents you want the rule to select. For example, 'Country Matches any of Germany, France' selects incidents reported by users who work in either country.", next: [S05]}
+      - {id: S05, name: Select professional users for the object, type: userTask, lane: HR_SPEC, page: 23, notes: "In an Assignments region, select professional users to be assigned to records of the selected object. In an Authorization Type field, select a value indicating what the user is to do (e.g., Safety Incident Owner, Approver, Reviewer, Stakeholder, Coordinator). In an Assignment Type field, select User to authorize one or more users for the position, or Line Manager to authorize the incident reporter's line manager. Complete a User field only if you selected User in the Assignment Type field: Search for and select any number of users by typing text and selecting from the list. If you selected Line Manager, the User field doesn't accept entries. You can select distinct sets of users for each authorization type. Click Add Another to create a row for another type, or click the trash-can icon to remove an assignment row.", next: [S06]}
+      - {id: S06, name: Click Create button, type: userTask, lane: HR_SPEC, page: 23, notes: Click the Create button to finalize the rule., next: [S07]}
+      - {id: S07, name: "Edit or copy a rule (if needed)", type: userTask, lane: HR_SPEC, page: 23, notes: "To edit, click the card on the Assignment Rules page and then Edit. To copy, click Copy Rule in its card. A replica opens populated with the original rule's values. Note: For an edit or copy, if you select a new object, all conditions and assignments for the original rule are wiped out; creating a new rule may be better. If copying, the default name is 'Copy of' followed by the original rule's name; assign a more meaningful name if desired. The final action for a copy is to click Create (labeled Update when editing).", next: [S08]}
+      - {id: S08, name: "Delete a rule (if needed)", type: userTask, lane: HR_SPEC, page: 23, notes: "To delete, click the card on the Assignment Rules page and then Delete. A confirmation message appears; click its Delete button to confirm.", next: [E01]}
+      - {id: E01, name: Object selected for the rule, type: endEvent, lane: HR_SPEC, page: 23}
+  - id: WHS-MUA-06
+    name: Work with Conditions
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Work with Conditions for a rule, type: startEvent, lane: HR_SPEC, page: 24, next: [S02]}
+      - {id: S02, name: Select a predefined attribute for the condition, type: userTask, lane: HR_SPEC, page: 24, notes: "Attributes include Legal Employer, Reporting Entity, Business Unit, Department, and Country. You can only select each attribute once per rule.", next: [S03]}
+      - {id: S03, name: Select Matches any of operator and values, type: userTask, lane: HR_SPEC, page: 24, notes: "Values are valid for the attribute. For Safety Incident Event object, you can choose event types an employee may select while reporting an incident.", next: [S04]}
+      - {id: S04, name: Add values to the condition, type: userTask, lane: HR_SPEC, page: 25, notes: "Click in the Value field and type text. The application displays a list of matching values. Click each value you want; it places it in a box with a deletion character (×). Repeat for each value.", next: [S05]}
+      - {id: S05, name: Remove or reselect conditions as needed, type: userTask, lane: HR_SPEC, page: 24, notes: Click the trash-can icon to remove a condition row. The attribute becomes available for reselection in a new condition., next: [S06]}
+      - {id: S06, name: Define all conditions for the rule, type: userTask, lane: HR_SPEC, page: 24, notes: Conditions have an AND relationship. The rule assigns professional users only to incidents selected by all defined conditions., next: [S07]}
+      - {id: S07, name: "Review the rule's object and positions", type: userTask, lane: HR_SPEC, page: 24, notes: "The rule assigns users to records of the selected object. For Safety Incident Details, it can authorize safety incident owners, coordinators, approver, reviewer, stakeholder, or preapprover. Access is granted only to the corresponding tab.", next: [S08]}
+      - {id: S08, name: Save and finalize the rule configuration, type: userTask, lane: HR_SPEC, page: 24, notes: The rule assigns professional users to incidents reported by employees matching all conditions. Nonemployee reporters cannot be assigned., next: [E01]}
+      - {id: E01, name: "Rule configured: to WHS-MUA-07 Place Rules in Order", type: endEvent, lane: HR_SPEC, page: 25, notes: "The guide does not state the next steps after this section; it transitions to a different process titled 'Place Rules in Order'."}
+  - id: WHS-MUA-07
+    name: Place Rules in Order
+    page: 25
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Need to reorder assignment rules, type: startEvent, lane: HR_SPEC, page: 25, next: [S02]}
+      - {id: S02, name: Click Reorder Rules button, type: userTask, lane: HR_SPEC, page: 25, notes: A Processing Order page opens., next: [S03]}
+      - {id: S03, name: Select an object to produce a list of rules, type: userTask, lane: HR_SPEC, page: 25, notes: The row for each rule contains the name of a rule and a number indicating its position in the processing order., next: [S04]}
+      - {id: S04, name: "View Rule Details (optional)", type: userTask, lane: HR_SPEC, page: 25, notes: "Click a Rule Details icon to view the rule's name, object, conditions, and assignments. Click the × icon to return to the list of rules.", next: [S05]}
+      - {id: S05, name: Reposition rules using handles, type: userTask, lane: HR_SPEC, page: 25, notes: "Click and hold the handle (icon that looks like three colons) for a rule you want to reposition, and drag it to its new position. The numbering in the list of rules changes to reflect the new order. Repeat this step for any other rules you want to reposition.", next: [S06]}
+      - {id: S06, name: "Select another object and reorder rules (as needed)", type: userTask, lane: HR_SPEC, page: 25, notes: Repeat the process for any other objects you want to reorder., next: [S07]}
+      - {id: S07, name: Click Apply button, type: userTask, lane: HR_SPEC, page: 25, notes: When you finish repositioning all the rules you want to move., next: [E01]}
+      - {id: E01, name: Assignment Rules ordered, type: endEvent, lane: HR_SPEC, page: 25, notes: "Remember that rule processing stops with the first rule to return results, so you should order your rules from the most narrowly focused to the most broadly focused."}
+- id: WHS-ANR
+  name: Analytics and Reports
+  chapter: 6
+  page: 27
+  processes:
+  - id: WHS-ANR-01
+    name: Create Reports and Analytics
+    page: 27
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: EHS Manager has FBI_ENVIRONMENT_HEAL_TH_AND_SAFETY_TRANSACTION_ANALYSIS_DUTY role, type: startEvent, lane: HR_SPEC, page: 27, next: [S02]}
+      - {id: S02, name: Navigate to Reports and Analytics tool, type: userTask, lane: HR_SPEC, page: 27, notes: "Click Navigator > Tools > Reports and Analytics", next: [S03]}
+      - {id: S03, name: Create a new report, type: userTask, lane: HR_SPEC, page: 27, notes: "Click Create > Report on the Reports and Analytics page", next: [S04]}
+      - {id: S04, name: Select Environment Health and Safety - Incidents Real Time subject area, type: userTask, lane: HR_SPEC, page: 27, notes: "In the Create Report dialog box, select Use Subject Area box and choose Environment Health and Safety - Incidents Real Time from the drop down", next: [S05]}
+      - {id: S05, name: Expand Subject Areas on Select Columns page, type: userTask, lane: HR_SPEC, page: 27, notes: "Click Next. On the Select Columns page, click the expand icon in the Subject Areas drop down and click Continue", next: [S06]}
+      - {id: S06, name: Select columns for report, type: userTask, lane: HR_SPEC, page: 27, notes: Select the columns to include in the report and click Add. Click Next., next: [S07]}
+      - {id: S07, name: Enter title and select table/graph layout on Select Views page, type: userTask, lane: HR_SPEC, page: 27, notes: "On the Select Views page, enter a title to display for the analysis. Select the type of table or graph to include. In the Layout option, specify the layout of the views and click Next.", next: [S08]}
+      - {id: S08, name: Specify table options on Edit Table page, type: userTask, lane: HR_SPEC, page: 27, notes: "On the Edit Table page, specify more options for the table and click Next.", next: [S09]}
+      - {id: S09, name: Specify graph options on Edit Graph page, type: userTask, lane: HR_SPEC, page: 27, notes: "On the Edit Graph page, specify more options for the graph and click Next.", next: [S10]}
+      - {id: S10, name: Add sorts or filters on Sort and Filter page, type: userTask, lane: HR_SPEC, page: 27, notes: "On the Sort and Filter page, add sorts or filters based on any of the columns included. Click Next.", next: [S11]}
+      - {id: S11, name: Define conditional formatting on Highlights page, type: userTask, lane: HR_SPEC, page: 27, notes: "On the Highlights page, if you have a table, define conditional formatting for select columns. Click Next.", next: [S12]}
+      - {id: S12, name: Save analysis on Save page, type: userTask, lane: HR_SPEC, page: 27, notes: "On the Save page, enter the name of your analysis and select a folder to save it in. Click Submit.", next: [E01]}
+      - {id: E01, name: Analysis created successfully, type: endEvent, lane: HR_SPEC, page: 27}
+- id: WHS-FAQ
+  name: Frequently Asked Questions (FAQs)
+  chapter: 7
+  page: 29
+  processes:
+  - id: WHS-FAQ-01
+    name: Why can't I link a related incident or inspection?
+    page: 29
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WHS-FAQ-02
+    name: How can I close an incident event, action, investigation, or an inspection?
+    page: 29
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WHS-FAQ-03
+    name: How can I delete an incident or inspection?
+    page: 29
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WHS-FAQ-04
+    name: How can I reopen an incident or inspection?
+    page: 29
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

@@ -1,0 +1,168 @@
+# Process catalog -- cross-application flows, UKG Pro WFM and Oracle HCM and payroll (XAP-UKG).
+# Proposed 2026-10-19 from the owner's statement that UKG will integrate with Oracle HCM, and docs/UKG_Scope_Proposal.md
+# section 5 (the hand-offs). Decision A5: UKG owns time, scheduling and absence; Oracle keeps Core HR, payroll and costing.
+# Added 2026-10-19 (owner): UKG is the source of truth, and Oracle Absence Management may be used as the receiving side.
+# Not a vendor guide: steps are design proposals unless a note cites a catalog row. UKG publishes no administrator guide,
+# so every UKG-side step is a proposal. Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-UKG
+  name: UKG Pro WFM and Oracle HCM and payroll
+  product: Cross-application (UKG Pro Workforce Management and Oracle Fusion Cloud HCM)
+  title: Workers, time and absence between UKG and Oracle HCM and payroll
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/XAP_UKG_and_Service_Requests.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/XAP_UKG_and_Service_Requests.md
+  version_note: >-
+    Proposal, 2026-10-19. The UKG product, edition and release, the import and export methods, and the pay codes are
+    unconfirmed (UKG scope proposal, section 6). Unreviewed.
+
+refs:
+  proposal:
+    title: "UKG and Oracle HCM integration (proposal)"
+    release: not-applicable
+    url: docs/XAP_UKG_and_Service_Requests.md
+  ukg_scope:
+    title: "UKG scope proposal (decision A5)"
+    release: not-applicable
+    url: docs/UKG_Scope_Proposal.md
+  ukg_tk:
+    title: "UKG Pro WFM Help, Timekeeping"
+    release: unrecorded
+    url: https://dcus11-hlp01.gss.mykronos.com/help/HCM/oxy_ex-2/_shared/common_topics/timekeeping_reference.html
+  ukg_att:
+    title: "UKG Pro WFM Help, Attendance"
+    release: unrecorded
+    url: https://hlp02.gss.mykronos.com/help/HCM/time/Attendance/map_attendance_page_10547/attendance_page_10547.html
+  oracle_ghr:
+    title: "Using Global Human Resources, Oracle Fusion Cloud HCM"
+    release: unversioned
+    url: https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/using-global-human-resources.pdf
+  oracle_hdl:
+    title: "HCM Data Loader, Oracle Fusion Cloud HCM"
+    release: unversioned
+    url: https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/hcm-data-loader.pdf
+  oracle_pyc:
+    title: "Administering Payroll for Canada, Oracle Fusion Cloud HCM"
+    release: unversioned
+    url: https://docs.oracle.com/en/cloud/saas/human-resources/faapc/administering-payroll-for-canada.pdf
+  oracle_pcs:
+    title: "Administering Global Payroll Costing, Oracle Fusion Cloud HCM"
+    release: unversioned
+    url: https://docs.oracle.com/en/cloud/saas/human-resources/faipc/administering-global-payroll-costing.pdf
+  oracle_abs:
+    title: "Implementing Absence Management, Oracle Fusion Cloud HCM"
+    release: unversioned
+    url: https://docs.oracle.com/en/cloud/saas/human-resources/faiam/implementing-absence-management.pdf
+
+areas:
+- id: XAP-UKG-WRK
+  name: Workers and organization from Oracle HCM to UKG
+  chapter: 1
+  processes:
+  - id: XAP-UKG-WRK-01
+    name: "Send worker, assignment and organization changes from Oracle HCM to UKG"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Oracle HCM is the system of record for Core HR (A5), so worker data flows from Oracle to UKG. The UKG side is a proposal: UKG publishes no
+      administrator guide. Unreviewed.
+    steps:
+      - {id: S01, name: "A worker is hired, rehired, changed, transferred or terminated in Oracle HCM", type: startEvent, lane: HR_SPEC, ref: oracle_ghr, notes: "Oracle: GHR-LCY-03 Hire an Employee, GHR-LCY-05 Rehire, GHR-EMP-04 Manage Assignments, GHR-EMP-06 Request and Approve an Assignment Change, GHR-LCY-09 Transfer a Worker Locally, GHR-LCY-15 Terminate a Work Relationship.", next: [S02]}
+      - {id: S02, name: "Complete the employment transaction in Oracle HCM", type: userTask, lane: HR_SPEC, ref: oracle_ghr, notes: "Oracle HCM stays the system of record for Core HR (decision A5).", next: [S03]}
+      - {id: S03, name: "Select the worker, assignment, organization and job data that is new or changed since the last run", type: serviceTask, lane: SYS_HDL, ref: oracle_hdl, notes: "Proposal. HDL-RED-02 and HDL-RED-03 describe HCM Data Loader extracts, but the four predefined extracts (data set summary, compensation changes, user key refresh, user key map) do not cover this; a custom extract is likely (question 3).", next: [S04]}
+      - {id: S04, name: "Deliver the extract to UKG and load it through the UKG people import", type: serviceTask, lane: SYS_IT, ref: proposal, notes: "Proposal. UKG publishes no administrator guide (UKG-WFM catalog header), so its import method, file layout and schedule are unknown (question 2).", next: [S05]}
+      - {id: S05, name: "Did UKG reject any record?", type: exclusiveGateway, lane: SYS_UKG, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Correct the rejected records, for example an unmapped location, job or cost center, and reload", type: userTask, lane: UKG_ADMIN, ref: proposal, notes: "Proposal.", next: [S04]}
+      - {id: S07, name: "Place the worker in UKG's business structure, schedule group and pay rule", type: userTask, lane: UKG_ADMIN, ref: ukg_tk, notes: "UKG: UKG-WFM-SCH-05 Assign employees to schedule groups and UKG-WFM-SCH-08 Schedule a transfer (business structure, labor category, work rule, cost center) are cataloged from titles only. Which of these UKG derives from the loaded data is not known.", next: [E01]}
+      - {id: E01, name: "UKG holds the current worker, assignment and organization data", type: endEvent, lane: SYS_UKG, ref: proposal}
+
+- id: XAP-UKG-PAY
+  name: Time and absence from UKG to Oracle payroll
+  chapter: 2
+  processes:
+  - id: XAP-UKG-PAY-01
+    name: "Approve time in UKG and send it to Oracle Payroll"
+    node_type: process
+    primary_role: UKG_USER
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      UKG owns time (A5) and is the source of truth. Approved time reaches Oracle payroll as element entries; the pay is costed to the General Ledger in Oracle.
+      The mechanism is a proposal. Unreviewed.
+    steps:
+      - {id: S01, name: "The pay period ends", type: startEvent, lane: UKG_USER, ref: ukg_scope, next: [S02]}
+      - {id: S02, name: "Review and approve each employee's timecard in UKG, and correct missed punches and unexcused absences", type: userTask, lane: UKG_USER, ref: ukg_tk, notes: "UKG: UKG-WFM-TKP-10 Approve an individual timecard and UKG-WFM-TKP-14 Correct an unexcused absence are cataloged from titles only; the procedures were not read.", next: [S03]}
+      - {id: S03, name: "Are all timecards approved by the payroll cut-off?", type: exclusiveGateway, lane: UKG_USER, ref: proposal, next: [{to: S05, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S04, name: "Chase the remaining approvals, or approve on the manager's behalf where the policy allows", type: userTask, lane: UKG_USER, ref: proposal, notes: "Proposal. The cut-off and the approval-on-behalf policy are the business's to set.", next: [S03]}
+      - {id: S05, name: "Calculate the hours by pay code and cost allocation for the period", type: serviceTask, lane: SYS_UKG, ref: ukg_tk, notes: "UKG: cost center, labor category and work rule transfers are UKG-WFM-TKP-18, -19 and -21. The pay codes in use are not known (question 4).", next: [S06]}
+      - {id: S06, name: "Convert the UKG pay codes to Oracle payroll elements and build the element entry load", type: serviceTask, lane: SYS_IT, ref: oracle_pyc, notes: "Proposal. Oracle element entries are PYC-CAL-01. The pay code to element mapping and who owns it are open (question 4).", next: [S07]}
+      - {id: S07, name: "Load the element entries with HCM Data Loader", type: serviceTask, lane: SYS_HDL, ref: oracle_hdl, notes: "Oracle: loading element entries with HCM Data Loader is a step of PYC-CAL-01. HDL-LSO-18 to -20 load Time and Labor events, but Time and Labor is out of Oracle scope under A5, so element entries are the assumed path (question 5).", next: [S08]}
+      - {id: S08, name: "Did the load report errors?", type: exclusiveGateway, lane: SYS_HDL, ref: oracle_hdl, next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S09, name: "Correct the data in UKG or the mapping, and reload", type: userTask, lane: PAYROLL_MGR, ref: proposal, notes: "Proposal. How a correction after a partial load is handled (reverse or overwrite) is open.", next: [S06]}
+      - {id: S10, name: "Run the payroll and review the results", type: userTask, lane: PAYROLL_MGR, ref: oracle_pyc, notes: "Oracle: PYC-RUN-02 Payroll Run and PYC-RES-01 Payroll Run Results.", next: [S11]}
+      - {id: S11, name: "Cost the payroll to the General Ledger and to projects", type: serviceTask, lane: SYS_PYR, ref: oracle_pcs, notes: "Oracle payroll costing (PCS rows) reaches the General Ledger; UKG is not a subledger for pay. PJC-LAD-06 Import Payroll Costs covers project labor.", next: [E01]}
+      - {id: E01, name: "Pay is calculated in Oracle from the approved UKG time", type: endEvent, lane: SYS_PYR, ref: oracle_pyc}
+  - id: XAP-UKG-PAY-02
+    name: "Send approved absence and balances from UKG to Oracle Absence Management and payroll"
+    node_type: process
+    primary_role: UKG_USER
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      UKG is the source of truth for absence (owner, 2026-10-19). Oracle Absence Management is accepted as the receiving side: approved absence is loaded
+      with HCM Data Loader so that payroll pays it and Oracle can hold the balance. Unreviewed.
+    steps:
+      - {id: S01, name: "A time off request is submitted in UKG", type: startEvent, lane: UKG_USER, ref: ukg_scope, next: [S02]}
+      - {id: S02, name: "Review and approve or decline the request, in the control center or the absence calendar", type: userTask, lane: UKG_USER, ref: ukg_tk, notes: "UKG: UKG-WFM-TOR-02 and UKG-WFM-TOR-03, cataloged from titles only.", next: [S03]}
+      - {id: S03, name: "Apply an approved request to the timecard and to the employee's accruals, and calculate the balance", type: serviceTask, lane: SYS_UKG, ref: ukg_tk, notes: "UKG is the source of truth for absence and balances (owner, 2026-10-19). Accruals are viewed in UKG-WFM-TOR-05. The accrual rules are tenant configuration and are not known.", next: [S04]}
+      - {id: S04, name: "Is the absence paid, or does it change a balance that Oracle holds?", type: exclusiveGateway, lane: SYS_UKG, ref: proposal, next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: "Build the absence record: the person, absence type, dates, duration and approved status, keyed by the UKG request", type: serviceTask, lane: SYS_IT, ref: oracle_hdl, notes: "Proposal on HDL-LAO-04 (loading time-based, elapsed, maternity and advanced absence entries, with user keys or source keys). A source key from UKG lets later changes find the same entry. The absence type mapping is open (question 6).", next: [S06]}
+      - {id: S06, name: "Load the absence into Oracle Absence Management with HCM Data Loader", type: serviceTask, lane: SYS_HDL, ref: oracle_hdl, notes: "Oracle: HDL-LPT-05 documents importing an absence from a third-party application and the PayrollAbsenceRecord file for payroll. ABS-IWL-02 (HCM Spreadsheet Data Loader) is the manual alternative. Oracle Absence Management is accepted as the receiving side (owner, 2026-10-19).", next: [S07]}
+      - {id: S07, name: "Did Oracle reject the entry?", type: exclusiveGateway, lane: SYS_HCM, ref: oracle_abs, next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Find the cause, such as eligibility, an accrual limit or a missing absence element, fix it in UKG or in the mapping, and load again", type: userTask, lane: HR_SPEC, ref: oracle_abs, notes: "Oracle: ABS-ABM-02 troubleshoots absence entry errors (view the error, then reprocess future absences or run the post-approval process). Because UKG is the source of truth, the Oracle record is not edited by hand.", next: [S06]}
+      - {id: S09, name: "Oracle processes the absence: it calculates the absence payment through the payroll elements and updates the Oracle accrual balance", type: serviceTask, lane: SYS_HCM, ref: oracle_abs, notes: "Oracle: payroll elements for absence are ABS-EAM-01 and ABS-EAM-02 (ABS-ABE-01 and ABS-ABA-01 for Canada); the Calculate Accruals and Balances process is ABS-ABP-05. Whether Oracle accrues on its own or only takes UKG's balance is open (question 7).", next: [S10]}
+      - {id: S10, name: "Send the UKG accrual balance so that the Oracle balance equals it", type: serviceTask, lane: SYS_IT, ref: oracle_abs, notes: "Proposal. Oracle accrual balance adjustments are ABS-AAP-12 and ABS-ABM-03 (balance transfer across plans, other adjustments, elective disbursements). Loading balances in bulk is not described in the rows read (question 7).", next: [S11]}
+      - {id: S11, name: "Check the balances before a termination payout and after a UKG accrual reset or historical correction", type: userTask, lane: PAYROLL_MGR, ref: ukg_tk, notes: "UKG: UKG-WFM-TOR-06 Payroll accrual reset and UKG-WFM-TOR-07 Payroll historical corrections. Oracle: PYC-PPE-04 Terminations.", next: [E01]}
+      - {id: E01, name: "The absence is paid and the balances agree", type: endEvent, lane: SYS_PYR, ref: proposal}
+  - id: XAP-UKG-PAY-03
+    name: "Reconcile UKG hours to Oracle payroll before the pay is confirmed"
+    node_type: process
+    primary_role: PAYROLL_MGR
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      A control step between the two systems. Every step is a proposal. Unreviewed.
+    steps:
+      - {id: S01, name: "Payroll results are ready and the pay is not yet confirmed", type: startEvent, lane: PAYROLL_MGR, ref: oracle_pyc, next: [S02]}
+      - {id: S02, name: "Compare the hours and absence by pay code and employee in UKG with the hours paid in Oracle, and run the Oracle absences and payroll reconciliation extract", type: userTask, lane: PAYROLL_MGR, ref: ukg_tk, notes: "Proposal. UKG-WFM-DVW-04 Generate a timekeeping report and PYC-RES-01 Payroll Run Results are the likely sources. Oracle documents the Absences and Payroll Info for Reconciliation extract (ABS-HEA-03), which shows plan unit differences and missing payroll transfers. The UKG report to use is not chosen (question 8).", next: [S03]}
+      - {id: S03, name: "Do the totals differ?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: proposal, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Correct in UKG and reload, or correct in Oracle with a later entry, then compare again", type: userTask, lane: PAYROLL_MGR, ref: proposal, notes: "Proposal. Retroactive corrections are an Oracle payroll topic (PCS-COR-01, PCS-COR-03) and are not drawn here.", next: [S02]}
+      - {id: S05, name: "Confirm the payroll", type: userTask, lane: PAYROLL_MGR, ref: oracle_pyc, next: [E01]}
+      - {id: E01, name: "UKG time and Oracle pay agree for the period", type: endEvent, lane: PAYROLL_MGR, ref: oracle_pyc}
+  - id: XAP-UKG-PAY-04
+    name: "Cancel or change an absence that was already sent to Oracle"
+    node_type: process
+    primary_role: UKG_USER
+    relevance: review
+    relevance_note: "Proposal (stated by the owner 2026-10-19). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      UKG is the source of truth, so a cancellation or change starts in UKG and is carried to Oracle Absence Management and payroll. Unreviewed.
+    steps:
+      - {id: S01, name: "An absence that was sent to Oracle is cancelled or changed in UKG", type: startEvent, lane: UKG_USER, ref: ukg_scope, next: [S02]}
+      - {id: S02, name: "Cancel or change the request in UKG and recalculate the balance", type: userTask, lane: UKG_USER, ref: ukg_tk, notes: "UKG is the source of truth. UKG-WFM-TOR-03 (absence calendar) is cataloged from the title only.", next: [S03]}
+      - {id: S03, name: "Has payroll already processed the absence?", type: exclusiveGateway, lane: PAYROLL_MGR, ref: oracle_pyc, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Roll back the payroll absence record and correct the pay in a later run", type: userTask, lane: PAYROLL_MGR, ref: oracle_hdl, notes: "Oracle: HDL-LPT-06 rolls back payroll absence records, by payroll flow or by Import and Load Data. Retroactive pay corrections are an Oracle payroll topic (PCS-COR-01) and are not drawn.", next: [S05]}
+      - {id: S05, name: "Withdraw or change the absence in Oracle Absence Management and withdraw the accruals and balances it affected", type: serviceTask, lane: SYS_HCM, ref: oracle_abs, notes: "Oracle: ABS-ABR-03 deletes withdrawn absence records; ABS-ABP-06 and ABS-APR-06 cover the Withdraw Accruals and Balances process. Whether the change goes through HCM Data Loader with the same source key is open (question 6).", next: [S06]}
+      - {id: S06, name: "Send the changed balance so that the Oracle balance equals the UKG balance", type: serviceTask, lane: SYS_IT, ref: oracle_abs, notes: "Proposal, as in XAP-UKG-PAY-02 step 10.", next: [E01]}
+      - {id: E01, name: "Oracle agrees with UKG after the change", type: endEvent, lane: PAYROLL_MGR, ref: oracle_abs}

@@ -1,0 +1,368 @@
+# Process catalog -- Volunteering (VOL). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: VOL
+  name: Volunteering
+  product: Oracle Fusion Cloud Human Resources
+  title: Using Volunteering
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/fauuv/using-volunteering.pdf
+  source_part_no: G34744-01
+  source_file: fauuv_using-volunteering.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/fauuv/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: VOL-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: VOL-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: VOL-MYV
+  name: My Volunteering
+  chapter: 1
+  page: 1
+  processes:
+  - id: VOL-MYV-01
+    name: Overview of Volunteering
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: VOL-MYV-02
+    name: Volunteering Projects
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Start volunteering project creation, type: startEvent, lane: HR_SPEC, page: 1, next: [S02]}
+      - {id: S02, name: "Which role is creating the project?", type: exclusiveGateway, lane: SYS_HCM, page: 1, next: [{to: S03, label: Project Lead}, {to: S04, label: Administrator}]}
+      - {id: S03, name: "Create from Projects page (Lead)", type: userTask, lane: EMPLOYEE, page: 1, notes: Project leads create volunteering projects from the Projects page., next: [E01]}
+      - {id: S04, name: "Use Add Project on Projects infotile (Admin)", type: userTask, lane: HR_APP_ADMIN, page: 1, notes: Administrators use the Add Project option on the Projects infotile., next: [E02]}
+      - {id: E01, name: Project created as Lead, type: endEvent, lane: EMPLOYEE, page: 1}
+      - {id: E02, name: Project created by Administrator, type: endEvent, lane: HR_APP_ADMIN, page: 1}
+  - id: VOL-MYV-03
+    name: Create a Volunteering Project
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Employee or administrator wants to create a volunteering project, type: startEvent, lane: HR_SPEC, page: 2, next: [S02]}
+      - {id: S02, name: Navigate to the Projects page and click Add Project, type: userTask, lane: HR_SPEC, page: 3, notes: Employees who register as volunteers and administrators can create new projects from this page., next: [S03]}
+      - {id: S03, name: Select an existing organization or create a new one and enter the project name and description, type: userTask, lane: HR_SPEC, page: 3, notes: "If creating a new organization, it must be submitted for approval before the project is created. If the organization fails EIN validation, the volunteering project will be inactivated.", next: [S04]}
+      - {id: S04, name: "Give the registration deadline, start date, frequency, and project end date", type: userTask, lane: HR_SPEC, page: 3, notes: "The volunteering activity can be a one-time effort or a recurring event. You can specify the date, duration, and recurrence based on the scope of the volunteering project.", next: [S05]}
+      - {id: S05, name: Specify the maximum and minimum capacity for the project and specify the minimum age for participants, type: userTask, lane: HR_SPEC, page: 3, notes: Specifications include keeping the scope of the volunteering project and tasks in mind., next: [S06]}
+      - {id: S06, name: Enter the name and contact details of the person who will coordinate the volunteering activities, type: userTask, lane: HR_SPEC, page: 3, notes: "This person is the project lead who coordinates efforts, adds unregistered volunteers, updates volunteer hours, notifies the team, and distributes giveaways.", next: [S07]}
+      - {id: S07, name: Select one or more causes associated to the volunteering project and click Continue, type: userTask, lane: HR_SPEC, page: 3, notes: "You can associate a volunteering project with one or more causes. You select a predefined cause but if the administrator has configured additional causes, those appear in the Causes list as well.", next: [S08]}
+      - {id: S08, name: Select the location where the volunteering activity will take place and click Continue, type: userTask, lane: HR_SPEC, page: 3, notes: "Indicate a primary location even though a volunteering project can conduct activities in more than one location. Projects in close proximity to a volunteer's location appear in the recommended projects list.", next: [S09]}
+      - {id: S09, name: Browse and select the featured image that you want to add as the cover for the volunteering project and click Continue, type: userTask, lane: HR_SPEC, page: 3, notes: Select an image that you want to use as the cover for your volunteering project., next: [S10]}
+      - {id: S10, name: Specify the benefits provided such as refreshments and project giveaways like T-shirts. Attach any additional information related to the project such as consent form or promotional leaflet., type: userTask, lane: HR_SPEC, page: 3, notes: "Include details of the benefits such as refreshments, meals, T-shirts, or free admission that volunteers can avail if they participate in the volunteering project.", next: [S11]}
+      - {id: S11, name: Click Submit to finalize the volunteering project creation, type: userTask, lane: HR_SPEC, page: 3, notes: The process is complete upon submission., next: [E01]}
+      - {id: E01, name: Volunteering project created successfully, type: endEvent, lane: HR_SPEC, page: 3}
+  - id: VOL-MYV-04
+    name: Add a Volunteering Organization
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Need to create a new volunteering organization, type: startEvent, lane: HR_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: Open Create Organization page, type: userTask, lane: HR_SPEC, page: 3, notes: "As an administrator, use Add Organization from the Organizations page. As an employee, use Create Organization when creating a volunteering project.", next: [S03]}
+      - {id: S03, name: Enter organization name and Employer Identification Number, type: userTask, lane: HR_SPEC, page: 3, notes: "If the organization fails EIN validation, the volunteering project is inactivated.", next: [S04]}
+      - {id: S04, name: Enter mission statement for the organization, type: userTask, lane: HR_SPEC, page: 3, next: [S05]}
+      - {id: S05, name: Enter details describing the organization and its objectives, type: userTask, lane: HR_SPEC, page: 3, next: [S06]}
+      - {id: S06, name: Specify details of where the organization is located, type: userTask, lane: HR_SPEC, page: 3, next: [S07]}
+      - {id: S07, name: Enter contact details of the person who will coordinate the volunteering project, type: userTask, lane: HR_SPEC, page: 3, next: [S08]}
+      - {id: S08, name: Click Submit to create the organization, type: userTask, lane: HR_SPEC, page: 3, next: [E01]}
+      - {id: E01, name: Volunteering organization created successfully, type: endEvent, lane: HR_SPEC, page: 3}
+  - id: VOL-MYV-05
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: VOL-EMV
+  name: Employee Volunteering
+  chapter: 2
+  page: 5
+  processes:
+  - id: VOL-EMV-01
+    name: How You Collaborate on a Volunteering Project
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Employee registered for a volunteering project, type: startEvent, lane: EMPLOYEE, page: 5, next: [S02]}
+      - {id: S02, name: Select volunteering project and click Discuss, type: userTask, lane: EMPLOYEE, page: 5, notes: Starts a conversation. Everyone who has registered can view basic details of the volunteering project and post comments that all members can see., next: [S03]}
+      - {id: S03, name: Collaborate on volunteering project, type: userTask, lane: EMPLOYEE, page: 5, notes: A project lead shares related information on the volunteering project. A volunteer posts research findings or statistics related to a cause., next: [S04]}
+      - {id: S04, name: Discuss option disappears if withdrawn, type: serviceTask, lane: SYS_HCM, page: 5, app_service: Volunteering Project Management, notes: "If you withdraw from the volunteering project, then the Discuss option also disappears from the Action menu.", next: [E01]}
+      - {id: E01, name: Volunteering collaboration complete, type: endEvent, lane: EMPLOYEE, page: 5}
+  - id: VOL-EMV-02
+    name: Register for a Volunteering Project
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Employee identifies a volunteering project, type: startEvent, lane: HR_SPEC, page: 5, next: [S02]}
+      - {id: S02, name: Click the Project Name to go to the Project Details page, type: userTask, lane: HR_SPEC, page: 5, next: [S03]}
+      - {id: S03, name: View the details regarding the start date and description, type: userTask, lane: HR_SPEC, page: 5, next: [S04]}
+      - {id: S04, name: Click Volunteer, type: userTask, lane: HR_SPEC, page: 5, notes: A confirmation message displays. You can register even if the capacity is full by opting to be on the waitlist., next: [S05]}
+      - {id: S05, name: "Register as Project Lead (if available)", type: userTask, lane: HR_SPEC, page: 6, notes: "If the project has a project lead position available, you can opt to be the project lead. This adds tasks like coordinating activities, sending email blasts, and distributing T-shirts and certificates.", next: [S06]}
+      - {id: S06, name: Volunteering registration complete, type: endEvent, lane: HR_SPEC, page: 6}
+  - id: VOL-EMV-03
+    name: How You Share Volunteering Updates in Social Networking Sites
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Share updates from volunteering project on social networking profile, type: startEvent, lane: HR_SPEC, page: 6, next: [S02]}
+      - {id: S02, name: Connect to Social Network, type: userTask, lane: HR_SPEC, page: 6, notes: "Manage social media preferences in the Social Media Preferences info tile in Volunteering. This opens the Preferences page which lists social networking sites such as Facebook, LinkedIn, or Twitter that you can connect to for the updates.", next: [S03]}
+      - {id: S03, name: Select social networking site and allow updates, type: userTask, lane: HR_SPEC, page: 6, notes: If you select Allow updates from volunteering it enables you to post an update with details of your volunteering project on the selected social networking site., next: [S04]}
+      - {id: S04, name: Post updates to social networking sites, type: serviceTask, lane: SYS_HCM, page: 6, app_service: Volunteering, notes: "Oracle expects the division manager to report to a corporate executive; the business equivalent is a commissioner or general manager", next: [E01]}
+      - {id: E01, name: Volunteering updates shared successfully, type: endEvent, lane: SYS_HCM, page: 6}
+  - id: VOL-EMV-04
+    name: FAQs for Employee Volunteering
+    page: 6
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: VOL-TEV
+  name: Team Volunteering
+  chapter: 3
+  page: 9
+  processes:
+  - id: VOL-TEV-01
+    name: Team Volunteering
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Volunteer joins or creates a team, type: startEvent, lane: HR_SPEC, page: 9, next: [S02]}
+      - {id: S02, name: Search and select a team on My Teams page, type: userTask, lane: HR_SPEC, page: 9, notes: "Volunteer can join an existing team or create a new team and invite others. If creating a team, the volunteer automatically becomes the leader.", next: [S03]}
+      - {id: S03, name: Select a volunteering project, type: userTask, lane: HR_SPEC, page: 9, notes: "Volunteer searches for an approved volunteering project and adds the volunteer team to it. If on multiple teams, more than one team can be selected.", next: [S04]}
+      - {id: S04, name: Set team goal and invite members, type: userTask, lane: HR_SPEC, page: 9, notes: Volunteer specifies volunteering goal hours based on project scope. Team members are notified and register for the project if interested., next: [S05]}
+      - {id: S05, name: Track team progress, type: userTask, lane: HR_SPEC, page: 9, notes: "Volunteer logs hours for the project. Progress is reflected in the team's progress summary showing each member's contribution toward the goal.", next: [S06]}
+      - {id: S06, name: "Make team private (optional)", type: userTask, lane: HR_SPEC, page: 9, notes: Volunteer can make the volunteering team private on the My Team page to hide member information from people not part of the team., next: [E01]}
+      - {id: E01, name: Team volunteering complete, type: endEvent, lane: HR_SPEC, page: 9}
+  - id: VOL-TEV-02
+    name: How You Challenge Other Volunteering Teams
+    page: 10
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Team lead wants to challenge another volunteering team, type: startEvent, lane: HR_SPEC, page: 10, next: [S02]}
+      - {id: S02, name: Select Challenge a Team action, type: userTask, lane: HR_SPEC, page: 10, notes: "This action is available only to team leads. If you belong to multiple teams, any of your teams can send volunteering challenges.", next: [S03]}
+      - {id: S03, name: Challenge received by the target team lead, type: userTask, lane: HR_SPEC, page: 10, notes: The project lead of that team can either accept or decline the challenge., next: [S04]}
+      - {id: S04, name: Challenge accepted by the target team, type: userTask, lane: HR_SPEC, page: 10, notes: The team members get to view the challenge information on their project details page. They can then choose to register for the project., next: [S05]}
+      - {id: S05, name: Team lead withdraws from challenge after acceptance, type: userTask, lane: HR_SPEC, page: 10, notes: The project lead can withdraw from a challenge after having accepted it., next: [S06]}
+      - {id: S06, name: Team members log hours for the project, type: userTask, lane: HR_SPEC, page: 10, notes: You log hours for the project based on the goal hours your project lead has specified for the team., next: [S07]}
+      - {id: S07, name: Team leads track progress of their team, type: userTask, lane: HR_SPEC, page: 10, notes: Team leads track the progress of their team in the View Progress page., next: [E01]}
+      - {id: E01, name: Volunteering challenge process complete, type: endEvent, lane: HR_SPEC, page: 10}
+- id: VOL-VOA
+  name: Volunteering Administration
+  chapter: 4
+  page: 11
+  processes:
+  - id: VOL-VOA-01
+    name: Volunteering Administration Components
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Volunteering Administration Components identified, type: startEvent, lane: HR_SPEC, page: 11, next: [S02]}
+      - {id: S02, name: Create a volunteering project, type: userTask, lane: HR_SPEC, page: 11, notes: "Mandatory details: unique project name, description, organization, cause, start date and duration, location, project lead contact details, minimum participants, minimum age requirement for participants. Projects can be one-time efforts or span several hours.", next: [S03]}
+      - {id: S03, name: Create an organization, type: userTask, lane: HR_SPEC, page: 11, notes: "Mandatory details: unique name, nine-digit EIN number (for US based organizations only), description, contact. US-based organizations must have a valid Employer Identification Number (EIN) to validate status as a nonprofit organization with the IRS database.", next: [S04]}
+      - {id: S04, name: Create a campaign, type: userTask, lane: HR_SPEC, page: 12, notes: A campaign is a group of related volunteering projects. Employees can find a campaign and volunteer for a project of their choice., next: [S05]}
+      - {id: S05, name: Configure settings for volunteering features, type: userTask, lane: HR_SPEC, page: 12, notes: "Configure user agreement details, photo approval, causes, EIN validation schedule, and Oracle CrowdTwist integration. Use the Settings task in the volunteering administration work area to add and update features that appear on the employee Volunteering page. Can also schedule the Employer Identification Number (EIN) validation run from this page.", next: [S06]}
+      - {id: S06, name: Assess volunteering projects via feedback, type: userTask, lane: HR_SPEC, page: 12, notes: "Improve the volunteering experience based on ratings that volunteers provide for project leader, project experience, and organization.", next: [S07]}
+      - {id: S07, name: Create newsletters, type: userTask, lane: HR_SPEC, page: 12, notes: "Create and send volunteering project news and announcements, and campaigns with associated projects using newsletters.", next: [E01]}
+      - {id: E01, name: Volunteering Administration Components configured, type: endEvent, lane: HR_SPEC, page: 12}
+  - id: VOL-VOA-02
+    name: Create a Volunteering Campaign
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create a Volunteering Campaign", type: startEvent, lane: HR_SPEC, page: 12, next: [S01]}
+      - {id: S01, name: Navigate to Volunteering section, type: userTask, lane: HR_SPEC, page: 12, next: [S02]}
+      - {id: S02, name: "Click My Client Groups > Volunteering", type: userTask, lane: HR_SPEC, page: 12, next: [S03]}
+      - {id: S03, name: Click Campaigns and then Add to create a new campaign, type: userTask, lane: HR_SPEC, page: 12, next: [S04]}
+      - {id: S04, name: "Give campaign name, description, and start and end details in Campaign Details section", type: userTask, lane: HR_SPEC, page: 12, notes: Campaigns group volunteering projects that share a theme and fall within the campaign dates., next: [S05]}
+      - {id: S05, name: Click Continue, type: userTask, lane: HR_SPEC, page: 12, next: [S06]}
+      - {id: S06, name: Add volunteering projects to group in the campaign, type: userTask, lane: HR_SPEC, page: 12, notes: Projects must share a theme and fall within the campaign dates., next: [S07]}
+      - {id: S07, name: Click Submit when done, type: userTask, lane: HR_SPEC, page: 12, notes: You can go back and edit the details of the campaign if required., next: [E01]}
+      - {id: E01, name: Volunteering Campaign created, type: endEvent, lane: HR_SPEC, page: 12}
+  - id: VOL-VOA-03
+    name: How You Configure Settings for Volunteering Features
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Configure Settings for Volunteering Features", type: startEvent, lane: HR_SPEC, page: 12, next: [S01]}
+      - {id: S01, name: Access volunteering administration settings, type: userTask, lane: HR_SPEC, page: 12, next: [S02]}
+      - {id: S02, name: Navigate to Settings task in volunteering administration work area, type: userTask, lane: HR_SPEC, page: 12, notes: Use this page to add and update volunteering features that appear on the employee Volunteering page. You can also schedule the EIN validation run from here., next: [S03]}
+      - {id: S03, name: Configure User Agreement settings, type: userTask, lane: HR_SPEC, page: 12, notes: Specify the terms and conditions that employees will review and accept as part of the registration process., next: [S04]}
+      - {id: S04, name: Configure Photo Approval settings, type: userTask, lane: HR_SPEC, page: 13, notes: "Administrators need to approve photos submitted for completed projects before they can be displayed on the project details page. Enable or disable the photo release agreement to make changes to terms and conditions. If enabled, volunteers must agree to terms and conditions before uploading photos.", next: [S05]}
+      - {id: S05, name: Configure Causes settings, type: userTask, lane: HR_SPEC, page: 13, notes: "Add a cause other than those already specified to meet organization's requirements. A new cause appears in the Select Causes list for employee preferences.", next: [S06]}
+      - {id: S06, name: Configure EIN Validation settings, type: userTask, lane: HR_SPEC, page: 13, notes: "Schedule the EIN validation run to either On or Off. When enabled, EINs of organizations submitted for approval are validated against IRS website list. If you don't want to use scheduled validation run, use Validate Now to perform immediate validation.", next: [S07]}
+      - {id: S07, name: Configure Rewards settings, type: userTask, lane: HR_SPEC, page: 13, notes: "Enable integration with Oracle CrowdTwist to configure reward programs for volunteering projects. After enabling integration, use Oracle CrowdTwist Control Center to manage the reward program. Volunteers can earn points when completing activities and redeem them for rewards.", next: [S08]}
+      - {id: S08, name: Configure Newsletter settings, type: userTask, lane: HR_SPEC, page: 13, notes: Create and send newsletters to keep volunteers posted on updates related to a volunteering campaign. Select all volunteers or email lists as recipients for the newsletter., next: [S09]}
+      - {id: S09, name: Configure Campaign settings, type: userTask, lane: HR_SPEC, page: 12, notes: "Create a volunteering campaign by grouping volunteering projects that share a theme and fall within the campaign dates. Give the campaign name, description, and start and end details.", next: [S10]}
+      - {id: S10, name: Add volunteering projects to campaign, type: userTask, lane: HR_SPEC, page: 12, notes: Add volunteering projects that you want to group in this campaign. Click Submit when done., next: [S11]}
+      - {id: S11, name: Review and submit campaign, type: userTask, lane: HR_SPEC, page: 12, notes: You can go back and edit the details of the campaign if required. Click Submit when done., next: [E01]}
+      - {id: E01, name: Volunteering settings configured, type: endEvent, lane: HR_SPEC, page: 13}
+  - id: VOL-VOA-04
+    name: How You Assess Volunteering Projects
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Assess Volunteering Projects", type: startEvent, lane: HR_SPEC, page: 13, next: [S01]}
+      - {id: S01, name: Enable or disable photo release agreement, type: userTask, lane: HR_SPEC, page: 13, notes: Administrators need to approve photos for completed projects before they can be displayed on the project details page. This setting controls whether volunteers must agree to terms and conditions before uploading photos., next: [S02]}
+      - {id: S02, name: Add a new cause, type: userTask, lane: HR_SPEC, page: 13, notes: "Add a cause other than those already specified to meet organization's requirements. The new cause appears in the Select Causes list for employee preferences.", next: [S03]}
+      - {id: S03, name: Schedule EIN validation run, type: userTask, lane: HR_SPEC, page: 13, notes: "Schedule the EIN validation run to either On or Off. When enabled, submitted organization EINs are validated against the IRS website list. If not using the scheduled run, Validate Now can be used for immediate validation.", next: [S04]}
+      - {id: S04, name: Enable Oracle CrowdTwist integration, type: userTask, lane: HR_SPEC, page: 13, notes: "Enable integration with Oracle CrowdTwist to configure reward programs for volunteering projects. After enabling, use Oracle CrowdTwist Control Center to manage the program. Volunteers can earn and redeem points for completed activities.", next: [S05]}
+      - {id: S05, name: View survey results, type: userTask, lane: HR_SPEC, page: 13, notes: "Volunteers use Assess Project to rate completed volunteering projects. As an administrator, use View Results to see and analyze how a volunteering project has fared.", next: [S06]}
+      - {id: S06, name: Add or modify survey questions, type: userTask, lane: HR_SPEC, page: 13, notes: You can also add or modify questions in a survey., next: [S07]}
+      - {id: S07, name: Create and send newsletter, type: userTask, lane: HR_SPEC, page: 13, notes: "You can create and send newsletters to keep volunteers posted on updates related to a volunteering campaign. Steps: 1. Click My Client Groups > Volunteering. 2. Click Newsletters and then Add. 3. Select all volunteers or email lists as recipients and click Continue. 4. Add subject, body, format content, preview, and edit details if required. 5. Click Submit.", next: [E01]}
+      - {id: E01, name: Volunteering projects assessed, type: endEvent, lane: HR_SPEC, page: 13}
+  - id: VOL-VOA-05
+    name: Create a Volunteering Newsletter
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create a Volunteering Newsletter", type: startEvent, lane: HR_SPEC, page: 13, next: [S01]}
+      - {id: S01, name: Navigate to Volunteering section, type: userTask, lane: HR_SPEC, page: 13, next: [S02]}
+      - {id: S02, name: "Select My Client Groups > Volunteering", type: userTask, lane: HR_SPEC, page: 13, next: [S03]}
+      - {id: S03, name: Click Newsletters and then Add, type: userTask, lane: HR_SPEC, page: 13, next: [S04]}
+      - {id: S04, name: Select recipients and click Continue, type: userTask, lane: HR_SPEC, page: 13, notes: Select all volunteers or email lists as recipients for the newsletter., next: [S05]}
+      - {id: S05, name: "Add subject, body, format content, and preview", type: userTask, lane: HR_SPEC, page: 13, notes: "If required, edit the details of the newsletter.", next: [S06]}
+      - {id: S06, name: Click Submit when done, type: userTask, lane: HR_SPEC, page: 13, next: [E01]}
+      - {id: E01, name: Volunteering Newsletter created and sent, type: endEvent, lane: HR_SPEC, page: 14}
+  - id: VOL-VOA-06
+    name: How You Generate Notifications for Work Life Cloud Service Applications
+    page: 14
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Generate Notifications for Work Life Cloud Service Applications, type: startEvent, lane: HR_SPEC, page: 14, next: [S02]}
+      - {id: S02, name: Access the Scheduled Processes work area, type: userTask, lane: HR_SPEC, page: 14, notes: Use this work area to schedule and run the Generate Notifications for Work Life Cloud Application process., next: [S03]}
+      - {id: S03, name: Schedule or run the process, type: userTask, lane: HR_SPEC, page: 14, notes: "By default, the process is scheduled to run every 2 hours. You can change this frequency.", next: [S04]}
+      - {id: S04, name: Process runs and generates notifications for Work Life Cloud applications, type: serviceTask, lane: SYS_HCM, page: 15, app_service: Work Life Cloud Service Applications, notes: "The process generates notifications for Personal Brand, Volunteering, and Wellness applications. For Personal Brand, organizational survey notifications are sent only after the connector job is run in Personal Brand Administration.", next: [E01]}
+      - {id: E01, name: Notifications generated for Work Life Cloud Service Applications, type: endEvent, lane: SYS_HCM, page: 15}
+  - id: VOL-VOA-07
+    name: Enable Oracle CrowdTwist Integration
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enable Oracle CrowdTwist Integration, type: startEvent, lane: HR_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: Navigate to Settings in Volunteering, type: userTask, lane: HR_SPEC, page: 15, notes: "Go to My Client Groups > Volunteering and click Settings.", next: [S03]}
+      - {id: S03, name: Open Configure Rewards section, type: userTask, lane: HR_SPEC, page: 15, notes: Click Edit in the Configure Rewards section., next: [S04]}
+      - {id: S04, name: Select Enable integration, type: userTask, lane: HR_SPEC, page: 15, notes: Select Enable integration to configure the integration with CrowdTwist., next: [S05]}
+      - {id: S05, name: Enter CrowdTwist credentials, type: userTask, lane: HR_SPEC, page: 15, notes: "Enter the client ID, Environment, and API key fields obtained from CrowdTwist.", next: [S06]}
+      - {id: S06, name: Save integration settings, type: userTask, lane: HR_SPEC, page: 15, notes: Click Save., next: [S07]}
+      - {id: S07, name: Verify integration success, type: serviceTask, lane: SYS_HCM, page: 15, app_service: Volunteering Administration, notes: "If successful, the link to CrowdTwist Control Center displays. The system checks for volunteer details and creates their record in CrowdTwist Control Center (name only if email and default address available). Credits reward points when volunteers enter hours for completed projects with configured rewards. Disassociates activities from volunteering projects if unavailable or disabled.", next: [E01]}
+      - {id: E01, name: "Integration complete: Configure points and rewards in CrowdTwist Control Center", type: endEvent, lane: SYS_HCM, page: 15, notes: The process is complete. Points and rewards for volunteering activities can be configured in Oracle CrowdTwist Control Center.}
+  - id: VOL-VOA-08
+    name: How You Synchronize Data Between Oracle CrowdTwist and Volunteering
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enable Oracle CrowdTwist Integration, type: startEvent, lane: HR_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: Navigate to Settings in Volunteering, type: userTask, lane: HR_SPEC, page: 15, notes: "Go to My Client Groups > Volunteering and click Settings.", next: [S03]}
+      - {id: S03, name: Open Configure Rewards section, type: userTask, lane: HR_SPEC, page: 15, notes: Click Edit in the Configure Rewards section., next: [S04]}
+      - {id: S04, name: Select Enable integration, type: userTask, lane: HR_SPEC, page: 15, notes: Select Enable integration to configure the integration with CrowdTwist., next: [S05]}
+      - {id: S05, name: Enter CrowdTwist credentials, type: userTask, lane: HR_SPEC, page: 15, notes: "Enter the values for the client ID, Environment, and API key fields that you got from CrowdTwist.", next: [S06]}
+      - {id: S06, name: Save integration settings, type: userTask, lane: HR_SPEC, page: 15, notes: Click Save., next: [S07]}
+      - {id: S07, name: Verify integration and configure points, type: userTask, lane: HR_SPEC, page: 15, notes: "If the integration is successful, use the link to go to the CrowdTwist Control Center to configure points and rewards for volunteering projects.", next: [S08]}
+      - {id: S08, name: Run Synchronize CrowdTwist Data process, type: userTask, lane: HR_SPEC, page: 15, notes: "Use the Synchronize CrowdTwist Data process in the Scheduled Processes work area to synchronize data between Oracle CrowdTwist and Volunteering. Although the frequency is 24 hours, you can schedule the process to run at a frequency that meets your requirements.", next: [S09]}
+      - {id: S09, name: System synchronizes data, type: serviceTask, lane: SYS_HCM, page: 15, app_service: Volunteering Administration, notes: "If CrowdTwist integration is enabled: Checks for volunteer details and creates their record in CrowdTwist Control Center (creates volunteer's name only if email address and default address is available). Credits reward points every time a volunteer enters hours for a completed volunteering project, if the project has rewards configured. Disassociates activities from volunteering projects if activities aren't available or are disabled in CrowdTwist.", next: [E01]}
+      - {id: E01, name: Data synchronized between Oracle CrowdTwist and Volunteering, type: endEvent, lane: SYS_HCM, page: 15}
+  - id: VOL-VOA-09
+    name: How You Associate Points to Volunteering Projects
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Associate Points to Volunteering Projects", type: startEvent, lane: HR_SPEC, page: 15, next: [S01]}
+      - {id: S01, name: Enable Oracle CrowdTwist Integration, type: userTask, lane: HR_SPEC, page: 15, notes: You need to obtain a license from Oracle CrowdTwist., next: [S02]}
+      - {id: S02, name: "Navigate to Settings in My Client Groups > Volunteering", type: userTask, lane: HR_SPEC, page: 15, notes: Click Settings., next: [S03]}
+      - {id: S03, name: Edit Configure Rewards section, type: userTask, lane: HR_SPEC, page: 15, notes: Click Edit in the Configure Rewards section., next: [S04]}
+      - {id: S04, name: Select Enable integration, type: userTask, lane: HR_SPEC, page: 15, notes: Select Enable integration to configure the integration with CrowdTwist., next: [S05]}
+      - {id: S05, name: "Enter Client ID, Environment, and API key values", type: userTask, lane: HR_SPEC, page: 15, notes: "Enter the values for the client ID, Environment, and API key fields that you got from CrowdTwist.", next: [S06]}
+      - {id: S06, name: Save integration settings, type: userTask, lane: HR_SPEC, page: 15, notes: Click Save., next: [S07]}
+      - {id: S07, name: Verify integration success and configure points in CrowdTwist Control Center, type: userTask, lane: HR_SPEC, page: 15, notes: "If the integration is successful, use the link to go to the CrowdTwist Control Center to configure points and rewards for volunteering projects.", next: [S08]}
+      - {id: S08, name: Configure Synchronize CrowdTwist Data process frequency, type: userTask, lane: HR_SPEC, page: 15, notes: "Use the Synchronize CrowdTwist Data process in the Scheduled Processes work area to synchronize data between Oracle CrowdTwist and Volunteering. Although the frequency is 24 hours, you can schedule the process to run at a frequency that meets your requirements.", next: [S09]}
+      - {id: S09, name: Associate CrowdTwist Activity with Volunteering Project, type: userTask, lane: HR_SPEC, page: 16, notes: "Create a custom activity with the same display name as the volunteering project in CrowdTwist. Associate that custom activity to that volunteering project during approval process. Remember, you can associate an activity to only one volunteering project.", next: [S10]}
+      - {id: S10, name: Run Synchronize CrowdTwist Data job and verify point association, type: userTask, lane: HR_SPEC, page: 16, notes: "When the Synchronize CrowdTwist Data job is run, it synchronizes the points from the activity you configured and associates it to the volunteering project. Volunteers see the points when they register for the project.", next: [E01]}
+      - {id: E01, name: Volunteering projects configured with CrowdTwist integration and points associated, type: endEvent, lane: HR_SPEC, page: 16}
+  - id: VOL-VOA-10
+    name: FAQs for Volunteering Administration
+    page: 16
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

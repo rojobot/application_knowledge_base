@@ -1,0 +1,1029 @@
+# Process catalog -- Microsoft Fabric analytics platform (FAB-ANA). Skeleton, started 2026-11-07.
+# Microsoft Fabric only: administration, workspaces, OneLake, Data Factory, warehouse, semantic models,
+# Power BI and governance. Typed from the Microsoft Learn tables of contents retrieved 2026-11-07.
+# Developer guides, what's new, trials, troubleshooting, Real-Time Intelligence, Data Science, Databases
+# and Copilot branches are omitted. No steps are modelled.
+# The Fabric capacity, tenant settings and licensed experiences are unrecorded.
+# TOCs used (saved in data/collected/source/fabric_web/): fabric_toc.json = https://learn.microsoft.com/en-us/fabric/fundamentals/toc.json;
+# fabric_admin_toc.json = https://learn.microsoft.com/en-us/fabric/admin/toc.json; fabric_cicd_toc.json = https://learn.microsoft.com/en-us/fabric/cicd/toc.json;
+# fabric_onelake_toc.json = https://learn.microsoft.com/en-us/fabric/onelake/toc.json; fabric_data-engineering_toc.json = https://learn.microsoft.com/en-us/fabric/data-engineering/toc.json;
+# fabric_data-factory_toc.json = https://learn.microsoft.com/en-us/fabric/data-factory/toc.json; fabric_data-warehouse_toc.json = https://learn.microsoft.com/en-us/fabric/data-warehouse/toc.json;
+# fabric_governance_toc.json = https://learn.microsoft.com/en-us/fabric/governance/toc.json; power-bi_create-reports_toc.json = https://learn.microsoft.com/en-us/power-bi/create-reports/toc.json.
+# Also saved but not used: fabric_security_toc.json (fabric/security/toc.json), power-bi_connect-data_toc.json, power-bi_transform-model_toc.json.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+guide:
+  id: FAB-ANA
+  name: Microsoft Fabric
+  product: Microsoft Fabric
+  title: Microsoft Fabric
+  target_release: unrecorded
+  source_release: Microsoft Learn outline, 2026-11-07
+  source_doc: https://learn.microsoft.com/en-us/fabric/fundamentals/toc.json
+  source_part_no: not-applicable
+  source_file: data/collected/source/fabric_web/fabric_toc.json
+  target_index: https://learn.microsoft.com/en-us/fabric/fundamentals/toc.json
+  version_note: Skeleton, 2026-11-07. Titles taken from the public Learn tables of contents; no administrator
+    tenant was available. Up to 10 L3 per area (owner, 2026-11-07). SEM, DFA and WHS follow TOC order;
+    ADM, WSP, ONE, PBI and SEC are selected across the listed branches.
+refs:
+  ms_learn:
+    title: Microsoft Fabric fundamentals documentation table of contents (thin; the sibling TOCs listed in the file header were used for the area branches)
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/toc.json
+  learn_purview_fabric:
+    title: Use Microsoft Purview to govern Microsoft Fabric
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric
+  art_fab_adm_01:
+    title: "Enable Fabric for your organization"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/fabric-switch
+  art_fab_adm_02:
+    title: "Understand Fabric admin roles"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/roles
+  art_fab_adm_03:
+    title: "Find your Fabric home region"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/find-fabric-home-region
+  art_fab_adm_04:
+    title: "Manage capacities in OneLake catalog"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-capacities
+  art_fab_adm_05:
+    title: "Manage capacities in Admin portal"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/capacity-settings
+  art_fab_adm_06:
+    title: "About tenant settings"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/about-tenant-settings
+  art_fab_adm_07:
+    title: "Delegate settings"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/delegate-settings
+  art_fab_adm_08:
+    title: "Tenant settings index"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/tenant-settings-index
+  art_fab_adm_09:
+    title: "Service interruption notifications"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-interruption-notifications
+  art_fab_adm_10:
+    title: "Diagnostic query text storage"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/admin/query-text-storage
+  art_fab_wsp_01:
+    title: "Understand workspaces"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces
+  art_fab_wsp_02:
+    title: "Create a workspace"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/create-workspaces
+  art_fab_wsp_03:
+    title: "Assign workspace roles"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  art_fab_wsp_04:
+    title: "Create items in workspaces"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/create-items-in-workspaces
+  art_fab_wsp_05:
+    title: "Create folders in workspaces"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces-folders
+  art_fab_wsp_06:
+    title: "Give users access to workspaces"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/give-access-workspaces
+  art_fab_wsp_07:
+    title: "Introduction to deployment pipelines"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  art_fab_wsp_08:
+    title: "Get started with deployment pipelines"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/get-started-with-deployment-pipelines
+  art_fab_wsp_09:
+    title: "Understand the deployment process"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process
+  art_fab_wsp_10:
+    title: "Deploy content to a stage"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/deploy-content
+  art_fab_one_01:
+    title: "What is OneLake?"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  art_fab_one_02:
+    title: "Get data into OneLake"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/quickstart-get-data
+  art_fab_one_03:
+    title: "Use data across Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/quickstart-consume-data
+  art_fab_one_04:
+    title: "Ingest data and analyze with Azure Databricks"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-open-access-quickstart
+  art_fab_one_05:
+    title: "Architecture patterns"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/architecture-patterns
+  art_fab_one_06:
+    title: "Implement medallion lakehouse architecture in Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture
+  art_fab_one_07:
+    title: "Choose shortcuts or mirroring"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/unify-data
+  art_fab_one_08:
+    title: "What are shortcuts?"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  art_fab_one_09:
+    title: "Lakehouse: Overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  art_fab_one_10:
+    title: "Create a lakehouse"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-engineering/create-lakehouse
+  art_fab_dfa_01:
+    title: "What is Data Factory?"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview
+  art_fab_dfa_02:
+    title: "Guided Data Factory lab"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/guided-lab-experience
+  art_fab_dfa_03:
+    title: "Bring Azure Data Factory to Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-bring-azure-data-factory-to-fabric
+  art_fab_dfa_04:
+    title: "Data Factory: Introduction"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-end-to-end-introduction
+  art_fab_dfa_05:
+    title: "Module 1 - Create a pipeline"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-end-to-end-pipeline
+  art_fab_dfa_06:
+    title: "Module 2 - Transform data with a dataflow"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-end-to-end-dataflow
+  art_fab_dfa_07:
+    title: "Module 3 - Automate and send notification"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-end-to-end-integration
+  art_fab_dfa_08:
+    title: "Data integration strategy"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/decision-guide-data-integration
+  art_fab_dfa_09:
+    title: "Data movement strategy"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/decision-guide-data-movement
+  art_fab_dfa_10:
+    title: "Create a Copy job"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/quickstart-copy-job
+  art_fab_whs_01:
+    title: "Warehouse: Overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  art_fab_whs_02:
+    title: "Warehouse: Architecture"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/architecture
+  art_fab_whs_03:
+    title: "1. Create a warehouse"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/create-warehouse
+  art_fab_whs_04:
+    title: "2. Create a table"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/create-table
+  art_fab_whs_05:
+    title: "3. Ingest data"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-into-table
+  art_fab_whs_06:
+    title: "4. Validate data"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/validate-data
+  art_fab_whs_07:
+    title: "5. Query the warehouse"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  art_fab_whs_08:
+    title: "6. Create reports"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/create-reports
+  art_fab_whs_09:
+    title: "Warehouse: Connectivity"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/connectivity
+  art_fab_whs_10:
+    title: "How to connect"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/data-warehouse/how-to-connect
+  art_fab_sem_01:
+    title: "Understand Direct Lake"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  art_fab_sem_02:
+    title: "Develop Direct Lake models"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-develop
+  art_fab_sem_03:
+    title: "How Direct Lake works"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works
+  art_fab_sem_04:
+    title: "Understand Direct Lake query performance"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  art_fab_sem_05:
+    title: "Integrate Direct Lake security"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration
+  art_fab_sem_06:
+    title: "Analyze Direct Lake query processing"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-analyze-query-processing
+  art_fab_sem_07:
+    title: "Use Direct Lake in Power BI web modeling"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-web-modeling
+  art_fab_sem_08:
+    title: "Use Direct Lake in Power BI Desktop"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  art_fab_sem_09:
+    title: "Use Direct Lake in Power BI Project (PBIP) (preview)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-project
+  art_fab_sem_10:
+    title: "Build reports"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/building-reports
+  art_fab_pbi_01:
+    title: "Power BI reports overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-reports-overview
+  art_fab_pbi_02:
+    title: "Tour the report editor"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/service-the-report-editor-take-a-tour
+  art_fab_pbi_03:
+    title: "Use Report view in Power BI Desktop"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-view
+  art_fab_pbi_04:
+    title: "Use Report view in the Power BI service"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/service-interact-with-a-report-in-editing-view
+  art_fab_pbi_05:
+    title: "End-to-end: From raw data to a shared Power BI app"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/tutorial-end-to-end-power-bi
+  art_fab_pbi_06:
+    title: "Power BI Desktop: From Excel to report"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report
+  art_fab_pbi_07:
+    title: "Power BI Desktop: From dimensional model to report"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dimensional-model-report
+  art_fab_pbi_08:
+    title: "Power BI service: From Excel to report"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/service-from-excel-to-stunning-report
+  art_fab_pbi_09:
+    title: "Power BI Home"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-home
+  art_fab_pbi_10:
+    title: "Power BI ribbon"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-ribbon
+  art_fab_sec_01:
+    title: "Governance overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/governance-compliance-overview
+  art_fab_sec_02:
+    title: "Standards compliance"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/standards-compliance
+  art_fab_sec_03:
+    title: "Microsoft Purview and Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric
+  art_fab_sec_04:
+    title: "Governance: Get started"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/get-started-with-fabric-governance
+  art_fab_sec_05:
+    title: "Microsoft Purview Information Protection"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  art_fab_sec_06:
+    title: "Protected sensitivity labels"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/protected-sensitivity-labels
+  art_fab_sec_07:
+    title: "Default label policy"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/sensitivity-label-default-label-policy
+  art_fab_sec_08:
+    title: "Mandatory label policy"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/mandatory-label-policy
+  art_fab_sec_09:
+    title: "Protection polices overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/protection-policies-overview
+  art_fab_sec_10:
+    title: "Configure a DLP policy for Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/data-loss-prevention-configure
+areas:
+- id: FAB-ANA-ADM
+  name: Administration and capacity
+  chapter: 1
+  processes:
+  - id: FAB-ANA-ADM-01
+    name: "Enable Fabric for your organization"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_01.
+  - id: FAB-ANA-ADM-02
+    name: "Understand Fabric admin roles"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_02.
+  - id: FAB-ANA-ADM-03
+    name: "Find your Fabric home region"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_03.
+  - id: FAB-ANA-ADM-04
+    name: "Manage capacities in OneLake catalog"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_04.
+  - id: FAB-ANA-ADM-05
+    name: "Manage capacities in Admin portal"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_05.
+  - id: FAB-ANA-ADM-06
+    name: "About tenant settings"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_06.
+  - id: FAB-ANA-ADM-07
+    name: "Delegate settings"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_07.
+  - id: FAB-ANA-ADM-08
+    name: "Tenant settings index"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_08.
+  - id: FAB-ANA-ADM-09
+    name: "Service interruption notifications"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_09.
+  - id: FAB-ANA-ADM-10
+    name: "Diagnostic query text storage"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_adm_10.
+- id: FAB-ANA-WSP
+  name: Workspaces and deployment pipelines
+  chapter: 2
+  processes:
+  - id: FAB-ANA-WSP-01
+    name: "Understand workspaces"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_01.
+  - id: FAB-ANA-WSP-02
+    name: "Create a workspace"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_02.
+  - id: FAB-ANA-WSP-03
+    name: "Assign workspace roles"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_03.
+  - id: FAB-ANA-WSP-04
+    name: "Create items in workspaces"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_04.
+  - id: FAB-ANA-WSP-05
+    name: "Create folders in workspaces"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_05.
+  - id: FAB-ANA-WSP-06
+    name: "Give users access to workspaces"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_06.
+  - id: FAB-ANA-WSP-07
+    name: "Introduction to deployment pipelines"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_07.
+  - id: FAB-ANA-WSP-08
+    name: "Get started with deployment pipelines"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_08.
+  - id: FAB-ANA-WSP-09
+    name: "Understand the deployment process"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_09.
+  - id: FAB-ANA-WSP-10
+    name: "Deploy content to a stage"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: FABRIC_ADMIN
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_wsp_10.
+- id: FAB-ANA-ONE
+  name: OneLake and lakehouse
+  chapter: 3
+  processes:
+  - id: FAB-ANA-ONE-01
+    name: "What is OneLake?"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_01.
+  - id: FAB-ANA-ONE-02
+    name: "Get data into OneLake"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_02.
+  - id: FAB-ANA-ONE-03
+    name: "Use data across Fabric"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_03.
+  - id: FAB-ANA-ONE-04
+    name: "Ingest data and analyze with Azure Databricks"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_04.
+  - id: FAB-ANA-ONE-05
+    name: "Architecture patterns"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_05.
+  - id: FAB-ANA-ONE-06
+    name: "Implement medallion lakehouse architecture in Fabric"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_06.
+  - id: FAB-ANA-ONE-07
+    name: "Choose shortcuts or mirroring"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_07.
+  - id: FAB-ANA-ONE-08
+    name: "What are shortcuts?"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_08.
+  - id: FAB-ANA-ONE-09
+    name: "Lakehouse: Overview"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_09.
+  - id: FAB-ANA-ONE-10
+    name: "Create a lakehouse"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_one_10.
+- id: FAB-ANA-DFA
+  name: Data Factory
+  chapter: 4
+  processes:
+  - id: FAB-ANA-DFA-01
+    name: "What is Data Factory?"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_01.
+  - id: FAB-ANA-DFA-02
+    name: "Guided Data Factory lab"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_02.
+  - id: FAB-ANA-DFA-03
+    name: "Bring Azure Data Factory to Fabric"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_03.
+  - id: FAB-ANA-DFA-04
+    name: "Data Factory: Introduction"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_04.
+  - id: FAB-ANA-DFA-05
+    name: "Module 1 - Create a pipeline"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_05.
+  - id: FAB-ANA-DFA-06
+    name: "Module 2 - Transform data with a dataflow"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_06.
+  - id: FAB-ANA-DFA-07
+    name: "Module 3 - Automate and send notification"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_07.
+  - id: FAB-ANA-DFA-08
+    name: "Data integration strategy"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_08.
+  - id: FAB-ANA-DFA-09
+    name: "Data movement strategy"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_09.
+  - id: FAB-ANA-DFA-10
+    name: "Create a Copy job"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_dfa_10.
+- id: FAB-ANA-WHS
+  name: Warehouse
+  chapter: 5
+  processes:
+  - id: FAB-ANA-WHS-01
+    name: "Warehouse: Overview"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_01.
+  - id: FAB-ANA-WHS-02
+    name: "Warehouse: Architecture"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_02.
+  - id: FAB-ANA-WHS-03
+    name: "1. Create a warehouse"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_03.
+  - id: FAB-ANA-WHS-04
+    name: "2. Create a table"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_04.
+  - id: FAB-ANA-WHS-05
+    name: "3. Ingest data"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_05.
+  - id: FAB-ANA-WHS-06
+    name: "4. Validate data"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_06.
+  - id: FAB-ANA-WHS-07
+    name: "5. Query the warehouse"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_07.
+  - id: FAB-ANA-WHS-08
+    name: "6. Create reports"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_08.
+  - id: FAB-ANA-WHS-09
+    name: "Warehouse: Connectivity"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_09.
+  - id: FAB-ANA-WHS-10
+    name: "How to connect"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_ENG
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_whs_10.
+- id: FAB-ANA-SEM
+  name: Semantic models and Direct Lake
+  chapter: 6
+  processes:
+  - id: FAB-ANA-SEM-01
+    name: "Understand Direct Lake"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_01.
+  - id: FAB-ANA-SEM-02
+    name: "Develop Direct Lake models"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_02.
+  - id: FAB-ANA-SEM-03
+    name: "How Direct Lake works"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_03.
+  - id: FAB-ANA-SEM-04
+    name: "Understand Direct Lake query performance"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_04.
+  - id: FAB-ANA-SEM-05
+    name: "Integrate Direct Lake security"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_05.
+  - id: FAB-ANA-SEM-06
+    name: "Analyze Direct Lake query processing"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_06.
+  - id: FAB-ANA-SEM-07
+    name: "Use Direct Lake in Power BI web modeling"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_07.
+  - id: FAB-ANA-SEM-08
+    name: "Use Direct Lake in Power BI Desktop"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_08.
+  - id: FAB-ANA-SEM-09
+    name: "Use Direct Lake in Power BI Project (PBIP) (preview)"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_09.
+  - id: FAB-ANA-SEM-10
+    name: "Build reports"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sem_10.
+- id: FAB-ANA-PBI
+  name: Power BI
+  chapter: 7
+  processes:
+  - id: FAB-ANA-PBI-01
+    name: "Power BI reports overview"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_01.
+  - id: FAB-ANA-PBI-02
+    name: "Tour the report editor"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_02.
+  - id: FAB-ANA-PBI-03
+    name: "Use Report view in Power BI Desktop"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_03.
+  - id: FAB-ANA-PBI-04
+    name: "Use Report view in the Power BI service"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_04.
+  - id: FAB-ANA-PBI-05
+    name: "End-to-end: From raw data to a shared Power BI app"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_05.
+  - id: FAB-ANA-PBI-06
+    name: "Power BI Desktop: From Excel to report"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_06.
+  - id: FAB-ANA-PBI-07
+    name: "Power BI Desktop: From dimensional model to report"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_07.
+  - id: FAB-ANA-PBI-08
+    name: "Power BI service: From Excel to report"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_08.
+  - id: FAB-ANA-PBI-09
+    name: "Power BI Home"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_09.
+  - id: FAB-ANA-PBI-10
+    name: "Power BI ribbon"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: BI_DEV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_pbi_10.
+- id: FAB-ANA-SEC
+  name: Security and governance
+  chapter: 8
+  processes:
+  - id: FAB-ANA-SEC-01
+    name: "Governance overview"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_01.
+  - id: FAB-ANA-SEC-02
+    name: "Standards compliance"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_02.
+  - id: FAB-ANA-SEC-03
+    name: "Microsoft Purview and Fabric"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_03, learn_purview_fabric.
+  - id: FAB-ANA-SEC-04
+    name: "Governance: Get started"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_04.
+  - id: FAB-ANA-SEC-05
+    name: "Microsoft Purview Information Protection"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_05.
+  - id: FAB-ANA-SEC-06
+    name: "Protected sensitivity labels"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_06.
+  - id: FAB-ANA-SEC-07
+    name: "Default label policy"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_07.
+  - id: FAB-ANA-SEC-08
+    name: "Mandatory label policy"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_08.
+  - id: FAB-ANA-SEC-09
+    name: "Protection polices overview"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_09.
+  - id: FAB-ANA-SEC-10
+    name: "Configure a DLP policy for Fabric"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_fab_sec_10.

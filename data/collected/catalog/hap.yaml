@@ -1,0 +1,916 @@
+# Process catalog -- HCM Approvals (HAP). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: HAP
+  name: HCM Approvals
+  product: Oracle Fusion Cloud Human Resources
+  title: Using Common Features for HCM
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/faucf/using-common-features-for-hcm.pdf
+  source_part_no: G34738-06
+  source_file: faucf_using-common-features-for-hcm.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/faucf/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  impl_apps_workflow:
+    title: Implementing Applications
+    guide: Implementing Applications
+    release: 26D
+    part_no: G59630-01
+    file: facia_26d_implementing-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/facia/implementing-applications.pdf
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: HAP-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: HAP-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: HAP-WNA
+  name: Workflow Notifications and Approvals
+  chapter: 1
+  page: 341
+  processes:
+  - id: HAP-WNA-01
+    name: Overview of Notifications and Approvals
+    page: 341
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HAP-WNA-02
+    name: Roles That Give Workflow Administrators Access
+    page: 341
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Workflow administrators need roles for access and management, type: startEvent, lane: HR_SPEC, page: 341, next: [S02]}
+      - {id: S02, name: Assign appropriate workflow roles to administrators, type: userTask, lane: HR_SPEC, page: 341, notes: "Workflow administrators for a specific product family need a predefined, family-specific workflow role to access tasks and manage submitted tasks. They also need BPM Workflow System Admin Role (BPMWorkflowAdmin) to define approval rules. For multiple families, use custom roles with appropriate family-specific roles or BPM Workflow All Domains Administrator Role (BPMWorkflowAllDomainsAdmin) for all families.", next: [S03]}
+      - {id: S03, name: Configure roles based on administrator needs, type: userTask, lane: HR_SPEC, page: 342, notes: "If administrators manage workflow for multiple product families, give them a custom role with the appropriate family-specific workflow roles added. If they manage workflow for all product families, give them BPM Workflow All Domains Administrator Role. Assign only BPM Workflow All Domains Administrator Role if access to all product families is truly needed; otherwise use specific family roles.", next: [S04]}
+      - {id: S04, name: Verify role assignments and permissions, type: userTask, lane: HR_SPEC, page: 342, notes: All administrators can see to-do tasks regardless of their workflow role. Only those with BPM Workflow All Domains Administrator Role or BPM Workflow System Admin Role have the Skip Current Assignment action., next: [S05]}
+      - {id: S05, name: Search for workflow tasks to configure, type: userTask, lane: HR_SPEC, page: 343, notes: "In the Setup and Maintenance work area, go to Manage Task Configurations in Application Extensions. In BPM Worklist, on the Task Configuration tab, run a search in Tasks to be configured pane. Search is case-sensitive; use * for all tasks. Only default tasks are included by default; click Show to include active versions.", next: [S06]}
+      - {id: S06, name: Select workflow task from search results, type: userTask, lane: HR_SPEC, page: 343, notes: "Search against attributes like task title (on General subtab), application name, and category. Search does not match the task name shown in results. Change search term if needed.", next: [S07]}
+      - {id: S07, name: Configure selected workflow task, type: userTask, lane: HR_SPEC, page: 343, notes: Work on the specific workflow task in BPM Worklist. Configure approval rules and routing policies as needed., next: [S08]}
+      - {id: S08, name: Manage notifications for workflow tasks, type: userTask, lane: HR_SPEC, page: 343, notes: "If you have BPM Workflow System Admin Role (BPMWorkflowAdmin), you can disable or enable email and in-app notifications for all users. Notifications are sent via Things to Finish section on home page and global header notifications list.", next: [E01]}
+      - {id: E01, name: Workflow task configuration complete, type: endEvent, lane: HR_SPEC, page: 343}
+  - id: HAP-WNA-03
+    name: Search for Workflow Tasks to Configure
+    page: 343
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Search for Workflow Tasks to Configure", type: startEvent, lane: HR_SPEC, page: 343, next: [S01]}
+      - {id: S01, name: Navigate to Manage Task Configurations, type: userTask, lane: HR_SPEC, page: 343, notes: Go to the Setup and Maintenance work area. Use the Application Extensions functional area or a different functional area depending on your offering., next: [S02]}
+      - {id: S02, name: Run search in BPM Worklist, type: userTask, lane: HR_SPEC, page: 343, notes: "On the Task Configuration tab, run a search in the Tasks to be configured pane. Search is case-sensitive and matches against attributes like task title (on General subtab), application name, and category, but not the task name in results.", next: [S03]}
+      - {id: S03, name: Adjust search term if needed, type: userTask, lane: HR_SPEC, page: 343, notes: "If no results or desired results are not found, change the search term and try again. Use * to get all tasks.", next: [S04]}
+      - {id: S04, name: Select task from results, type: userTask, lane: HR_SPEC, page: 343, notes: "Select the desired workflow task from the search results. Only default tasks are included by default; click Show and select Active Versions to include active tasks.", next: [E01]}
+      - {id: E01, name: Task configuration search complete, type: endEvent, lane: HR_SPEC, page: 343, notes: The process ends after selecting a workflow task from the search results.}
+  - id: HAP-WNA-04
+    name: Disable or Enable Workflow Notifications
+    page: 343
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Disable or Enable Workflow Notifications, type: startEvent, lane: HR_SPEC, page: 343, next: [S02]}
+      - {id: S02, name: Navigate to Application Preferences, type: userTask, lane: HR_SPEC, page: 344, notes: "Click the Notifications icon in the global header, then Show All. Click Worklist on the Notifications page. In BPM Worklist, click your user name and select Administration.", next: [S03]}
+      - {id: S03, name: Open Application Preferences, type: userTask, lane: HR_SPEC, page: 344, notes: "On the Administration tab, open the Application Preferences page and go to the Notification section.", next: [S04]}
+      - {id: S04, name: Select Notification Mode, type: userTask, lane: HR_SPEC, page: 344, notes: "Select a value from the Notification Mode list: All (default), None, Email, or In-app.", next: [S05]}
+      - {id: S05, name: Save the Notification Mode, type: userTask, lane: HR_SPEC, page: 344, notes: Click Save., next: [E01]}
+      - {id: E01, name: Workflow Notifications Disabled or Enabled, type: endEvent, lane: HR_SPEC, page: 345}
+  - id: HAP-WNA-05
+    name: How do I sync in-app notifications for all users in Fusion Applications?
+    page: 345
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HAP-WNA-06
+    name: How You Define Approvals for Human Capital Management
+    page: 345
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Sync in-app notifications for all users, type: startEvent, lane: HR_SPEC, page: 345, next: [S02]}
+      - {id: S02, name: Run Synchronize Notifications in Global Header scheduled process, type: userTask, lane: HR_SPEC, page: 345, notes: "Requires Manage Scheduled Job Definition (FND_MANAGE_SCHEDULED_JOB_DEFINITION_PRIV) privilege. Removes notifications older than 30 days and those acted on elsewhere.", next: [S03]}
+      - {id: S03, name: Schedule the Synchronize Notifications process, type: userTask, lane: HR_SPEC, page: 345, notes: "Leave type as Job. Search for and select Synchronize Notifications in Global Header. Use Advanced option to schedule every two hours (max frequency: every 30 minutes). Submit the process.", next: [S04]}
+      - {id: S04, name: Process runs and may take hours to finish, type: serviceTask, lane: SYS_HCM, page: 345, app_service: Workflow Notifications and Approvals, notes: Process might take hours if running for the first time or after an extended period of inactivity., next: [S05]}
+      - {id: S05, name: Manage approval policies using tasks, type: userTask, lane: HR_SPEC, page: 345, notes: Uses Manage Approval Transactions for Human Capital Management and Manage Task Configurations for Human Capital Management., next: [S06]}
+      - {id: S06, name: Configure approval policies via Manage Approval Transactions page, type: userTask, lane: HR_SPEC, page: 345, notes: "Select approvers for tasks (Hire, Promote, Transfer, Terminate), arrange approvers in sequence, define approval rules for each approver, and configure conditions for each rule.", next: [S07]}
+      - {id: S07, name: Configure approval policies via Manage Task Configurations page, type: userTask, lane: HR_SPEC, page: 345, notes: Navigates to BPM Worklist. Review and configure approval policies for HCM tasks. Recommended to use Manage Approval Transactions task instead., next: [S08]}
+      - {id: S08, name: Configure approval details using UI, type: userTask, lane: HR_SPEC, page: 346, notes: "Configure when to issue approval notifications, who can access task contents, what actions are available to approvers, what to do when errors occur during approval routing, when tasks expire or should be escalated, and when approvers can add additional approvers.", next: [S09]}
+      - {id: S09, name: Note on Advanced Mode rule modifications, type: userTask, lane: HR_SPEC, page: 346, notes: HCM Simplified UI does not allow modification of rules created using Advanced Mode in the BPM Worklist. Must continue to use BPM Worklist to make changes if originally created there., next: [S10]}
+      - {id: S10, name: Review Approval Management configuration options, type: userTask, lane: HR_SPEC, page: 346, notes: "Options determine actions available to participants. Approver can reject (stops process by default). Second-level manager can push transaction back to first-level manager for second review. Insertion of approvers in list is permitted. Approvers can delegate responsibilities.", next: [S11]}
+      - {id: S11, name: Change default settings for approval flow, type: userTask, lane: HR_SPEC, page: 346, notes: Changing default settings of Approval Management configuration options changes available actions or action outcomes for the approval flow., next: [S12]}
+      - {id: S12, name: Monitor HCM approvals using Transaction Console, type: userTask, lane: HR_SPEC, page: 346, notes: "Navigate to Tools and then Transaction Console. See current status of all approval tasks, monitor failed tasks (withdraw or reassign), search based on user defined criteria, save search criteria.", next: [E01]}
+      - {id: E01, name: HCM Approvals managed and monitored, type: endEvent, lane: HR_SPEC, page: 346}
+  - id: HAP-WNA-07
+    name: How You Manage HCM Approval Transactions
+    page: 346
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Manage HCM Approval Transactions", type: startEvent, lane: HR_APP_ADMIN, page: 346, next: [S01]}
+      - {id: S01, name: Access Transaction Console for HCM Approvals, type: userTask, lane: HR_APP_ADMIN, page: 346, notes: Navigate to Tools and then Transaction Console in the Navigator menu., next: [S02]}
+      - {id: S02, name: Monitor approval tasks status, type: userTask, lane: HR_APP_ADMIN, page: 346, notes: View current status of all approval tasks in the application., next: [S03]}
+      - {id: S03, name: Monitor failed tasks and take action, type: userTask, lane: HR_APP_ADMIN, page: 346, notes: Monitor tasks that have failed and take appropriate actions like withdraw or reassign to resolve stuck transactions., next: [S04]}
+      - {id: S04, name: Search approval tasks by criteria, type: userTask, lane: HR_APP_ADMIN, page: 346, notes: Search approval tasks based on user defined criteria., next: [S05]}
+      - {id: S05, name: Save search criteria, type: userTask, lane: HR_APP_ADMIN, page: 346, notes: Save the user defined search criteria., next: [S06]}
+      - {id: S06, name: Export queried results to spreadsheet, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: Export the search results to a spreadsheet., next: [S07]}
+      - {id: S07, name: Set up approval rules and routing policies, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: Configure the approval rules and routing policies for HCM transactions., next: [S08]}
+      - {id: S08, name: Set up transaction flows to bypass approvals, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: Configure the transaction flows to bypass approvals if needed., next: [S09]}
+      - {id: S09, name: View or configure approval rules for a transaction, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: Search for the transaction and click the Configure button in the Rules column in the search results to open the Rules configuration page where you can edit and save approval rules., next: [S10]}
+      - {id: S10, name: View Transaction Summary tab information, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: "Monitor all tasks in the application and search/filter results based on various criteria. View whether a process has failed or is pending, and how many instances have failed or are pending.", next: [S11]}
+      - {id: S11, name: View error message for failed processes, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: "For failed processes, view the error message generated in the application. For pending processes, view the list of approvers.", next: [S12]}
+      - {id: S12, name: View current status of approval, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: View the current status of the approval which shows who the transaction is with or who might have already approved it., next: [S13]}
+      - {id: S13, name: Withdraw a failed process, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: "If you withdraw the process, then the process is canceled and you can either start or submit a new transaction.", next: [S14]}
+      - {id: S14, name: Configure approval rules and resubmit process, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: "If you do not withdraw the process, configure the approval rules and resubmit the process.", next: [S15]}
+      - {id: S15, name: Drill-down to details page for transaction, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: Select a transaction and drill-down to the details page., next: [S16]}
+      - {id: S16, name: Download diagnostic log for transaction, type: userTask, lane: HR_APP_ADMIN, page: 347, notes: Download a diagnostic log that gives more information on the transaction. View attachments details in the log., next: [S17]}
+      - {id: S17, name: View Archived Transaction Summary tab, type: userTask, lane: HR_APP_ADMIN, page: 348, notes: You need to have the Review Archived Approval Transactions privilege to view this tab. Lists transactions that have been archived by the Archive Transaction Console Completed Transactions scheduled process., next: [S18]}
+      - {id: S18, name: Filter archived transactions, type: userTask, lane: HR_APP_ADMIN, page: 348, notes: "Filter the transactions on this tab by Transaction ID, Object name, and Process name.", next: [S19]}
+      - {id: S19, name: View details of archived transactions, type: userTask, lane: HR_APP_ADMIN, page: 348, notes: "Click the object name to view its details such as approval history, comments and attachments, issue comments, and timeline. Download the details of the archived transactions.", next: [S20]}
+      - {id: S20, name: Enable Bypass Approvals option for transaction, type: userTask, lane: HR_APP_ADMIN, page: 348, notes: "Override the automatic initiation of the approval process upon submitting a transaction. If you bypass approval for a transaction, the transaction is committed immediately upon submit and is not routed for approval.", next: [S21]}
+      - {id: S21, name: Select Deferred processing option for termination transaction, type: userTask, lane: HR_APP_ADMIN, page: 348, notes: Postpone processing the transaction until the termination date. This option is typically used in future-dated terminations., next: [S22]}
+      - {id: S22, name: Download diagnostic log for pending or error transaction, type: userTask, lane: HR_APP_ADMIN, page: 348, notes: "If you download the diagnostic log for a pending or error transaction, you can see the details in the Task Level Configuration and Transaction History sections.", next: [S23]}
+      - {id: S23, name: Create and set profile option for display, type: userTask, lane: HR_APP_ADMIN, page: 348, notes: The display of the Task Level Configuration and Transaction History sections is controlled through a profile option which you need to create and set to False., next: [E01]}
+      - {id: E01, name: HCM Approval Transactions managed, type: endEvent, lane: HR_APP_ADMIN, page: 348}
+  - id: HAP-WNA-08
+    name: How You Simulate Approval Rules
+    page: 348
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Simulate Approval Rules", type: startEvent, lane: HR_SPEC, page: 348, next: [S01]}
+      - {id: S01, name: Create and enable HCM_TEST_APPROVAL_RULES_ENABLED profile option, type: userTask, lane: HR_SPEC, page: 348, notes: Make it updatable at the site level. Set it to true., next: [S02]}
+      - {id: S02, name: Ensure Review HCM Approval Transactions as Administrator duty role is assigned, type: userTask, lane: HR_SPEC, page: 349, notes: "Must include the Test Approval Rules (PER_TEST_APPROVAL_RULES_PRIV) function privilege.", next: [S03]}
+      - {id: S03, name: Navigate to the Transaction Console and click the Approvals tab, type: userTask, lane: HR_SPEC, page: 349, notes: "If testing is available for the process, the Test Rules icon will be displayed.", next: [S04]}
+      - {id: S04, name: Search for the rule to test, type: userTask, lane: HR_SPEC, page: 349, notes: "Specify the transaction name, user name, or the status of the submitted transaction.", next: [S05]}
+      - {id: S05, name: Click Test Rules icon to go to the Approval Rules configuration page, type: userTask, lane: HR_SPEC, page: 349, notes: "If testing is available for the process, the Test Rules icon is displayed.", next: [S06]}
+      - {id: S06, name: Click Simulate on the Test Approvals Rules page, type: userTask, lane: HR_SPEC, page: 349, notes: Review the processing message and check for errors., next: [S07]}
+      - {id: S07, name: Correct configuration if errors are found, type: userTask, lane: HR_SPEC, page: 349, notes: "Navigate back to Configure Rules, make changes, commit the changes and then test the rules again.", next: [S08]}
+      - {id: S08, name: Verify errors are removed after retesting, type: userTask, lane: HR_SPEC, page: 349, notes: "If the configuration passes the test, you can use the rule.", next: [E01]}
+      - {id: E01, name: Approval rules simulation complete, type: endEvent, lane: HR_SPEC, page: 349}
+  - id: HAP-WNA-09
+    name: Simulate Approval Rules
+    page: 349
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Configure and test approval rules, type: startEvent, lane: HR_SPEC, page: 349, next: [S02]}
+      - {id: S02, name: Create and enable HCM_TEST_APPROVAL_RULES profile option, type: userTask, lane: HR_SPEC, page: 349, notes: Make it updatable at the site level. Set it to true., next: [S03]}
+      - {id: S03, name: Verify Review HCM Approval Transactions as Administrator role and privileges, type: userTask, lane: HR_SPEC, page: 349, notes: Ensure you have the ORA_PER_REVIEW_HCM_APPROVAL_TRANSACTIONS duty role which includes the PER_TEST_APPROVAL_RULES function privilege., next: [S04]}
+      - {id: S04, name: Navigate to Approvals tab in Transaction Console, type: userTask, lane: HR_SPEC, page: 349, notes: Click the Approvals tab., next: [S05]}
+      - {id: S05, name: Search for the rule to test, type: userTask, lane: HR_SPEC, page: 349, notes: "Specify the transaction name, user name, or the status of the submitted transaction.", next: [S06]}
+      - {id: S06, name: Click Test Rules icon if available, type: userTask, lane: HR_SPEC, page: 349, notes: "If testing is available for the process, the Test Rules icon is displayed.", next: [S07]}
+      - {id: S07, name: Go to Approval Rules configuration page, type: userTask, lane: HR_SPEC, page: 349, notes: Click the Test Rules icon., next: [S08]}
+      - {id: S08, name: Simulate approval rules, type: userTask, lane: HR_SPEC, page: 349, notes: Click Simulate., next: [S09]}
+      - {id: S09, name: Review processing message and check for errors, type: userTask, lane: HR_SPEC, page: 349, next: [S10]}
+      - {id: S10, name: Handle errors by configuring and retesting rules, type: userTask, lane: HR_SPEC, page: 349, notes: "Navigate back to Configure Rules, make changes, commit the changes and then test the rules again.", next: [E01]}
+      - {id: E01, name: Approval rules simulation complete, type: endEvent, lane: HR_SPEC, page: 349}
+  - id: HAP-WNA-10
+    name: Export and Import Rules Using SOA Composer
+    page: 349
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Export and Import Rules Using SOA Composer", type: startEvent, lane: HR_SPEC, page: 349, next: [S01]}
+      - {id: S01, name: Prepare for testing approval rules, type: userTask, lane: HR_SPEC, page: 349, notes: Create a new profile option HCM_TEST_APPROVAL_RULES_ENABLED and enable it. Make it updatable at the site level. Set it to true., next: [S02]}
+      - {id: S02, name: Verify role privileges, type: userTask, lane: HR_SPEC, page: 349, notes: "Ensure you have the Review HCM Approval Transactions as Administrator (ORA_PER_REVIEW_HCM_APPROVAL_TRANSACTIONS) duty role which includes the Test Approval Rules (PER_TEST_APPROVAL_RULES_PRIV) function privilege.", next: [S03]}
+      - {id: S03, name: Navigate to Approvals tab, type: userTask, lane: HR_SPEC, page: 349, notes: "Navigate to the Transaction Console, click the Approvals tab.", next: [S04]}
+      - {id: S04, name: Search for rule to test, type: userTask, lane: HR_SPEC, page: 349, notes: "Search for the rule you want to test either by specifying the transaction name, user name, or the status of the submitted transaction. If testing is available for the process, the Test Rules icon is displayed.", next: [S05]}
+      - {id: S05, name: Click Test Rules icon, type: userTask, lane: HR_SPEC, page: 349, notes: Click the Test Rules icon to go to the Approval Rules configuration page., next: [S06]}
+      - {id: S06, name: Simulate approval rules, type: userTask, lane: HR_SPEC, page: 349, notes: "In the Test Approvals Rules page, click Simulate. Review the processing message and check for errors.", next: [S07]}
+      - {id: S07, name: Handle errors in rules, type: userTask, lane: HR_SPEC, page: 349, notes: "In case of errors, navigate back to Configure Rules, make changes, commit the changes and then test the rules again.", next: [S08]}
+      - {id: S08, name: Prepare for exporting approval rules, type: userTask, lane: HR_SPEC, page: 349, notes: "Ensure you have the BPM Admin Role (BPMProcessAdmin) to be able to import or export rules. Ensure the source and target environments must be at the same patch level as well as the same release version of the composites or the import process will fail. Export SOA runtime changes, that is modified tasks and rules only.", next: [S09]}
+      - {id: S09, name: Modify exported file for specific composites, type: userTask, lane: HR_SPEC, page: 349, notes: Modify the exported file to include only specific composites for import in case there are saved or uncommitted approval rule changes unwanted in the target instance., next: [S10]}
+      - {id: S10, name: Export SOA Changes from source environment, type: userTask, lane: HR_SPEC, page: 350, notes: "Open SOA Composer in the source environment using the URL: https://host:port/soa/composer. Go to the Export/Import menu and click Export SOA Changes. Wait for the processing to complete. The process creates an archive file.", next: [S11]}
+      - {id: S11, name: Download and save archive, type: userTask, lane: HR_SPEC, page: 350, notes: "When complete, click Download and save the archive onto your local drive.", next: [S12]}
+      - {id: S12, name: Open archive and extract file, type: userTask, lane: HR_SPEC, page: 350, notes: "Use the appropriate application such to open the archive. From the archive, extract the CS_SOA_ExportList.txt file.", next: [S13]}
+      - {id: S13, name: Edit and save composite list, type: userTask, lane: HR_SPEC, page: 350, notes: "Edit to include only the composites you want to import. Save, then drag and drop this file back to the archive.", next: [S14]}
+      - {id: S14, name: Confirm jar ready for import, type: userTask, lane: HR_SPEC, page: 350, notes: Click Yes to confirm. The jar is ready for import., next: [S15]}
+      - {id: S15, name: Import SOA Changes in target environment, type: userTask, lane: HR_SPEC, page: 350, notes: "In SOA Composer in the target environment, go to the Export/Import menu and click Import SOA Changes. Click Choose File and select the modified archive to import, then click Import.", next: [S16]}
+      - {id: S16, name: Verify migrated rules, type: userTask, lane: HR_SPEC, page: 350, notes: "When the import is complete, check the rule configurations in the Transaction Manager: Rules page to verify if the migrated rule appears.", next: [E01]}
+      - {id: E01, name: Export and Import Rules Using SOA Composer complete, type: endEvent, lane: HR_SPEC, page: 350}
+  - id: HAP-WNA-11
+    name: Run Diagnostics Test for a Failed Transaction
+    page: 350
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Run Diagnostics Test for a Failed Transaction", type: startEvent, lane: HR_SPEC, page: 350, next: [S01]}
+      - {id: S01, name: Open SOA Composer in the source environment, type: userTask, lane: HR_SPEC, page: 350, next: [S02]}
+      - {id: S02, name: Export SOA Changes, type: userTask, lane: HR_SPEC, page: 350, notes: "Go to the Export/Import menu and click Export SOA Changes. Wait for processing to complete; an archive file is created.", next: [S03]}
+      - {id: S03, name: Download and save the archive, type: userTask, lane: HR_SPEC, page: 350, notes: Click Download and save the archive onto your local drive., next: [S04]}
+      - {id: S04, name: Open the archive with an appropriate application, type: userTask, lane: HR_SPEC, page: 350, notes: Use the appropriate application such as to open the archive., next: [S05]}
+      - {id: S05, name: Extract and modify CS_SOA_ExportList.txt, type: userTask, lane: HR_SPEC, page: 350, notes: "From the archive, extract the CS_SOA_ExportList.txt file. Edit to include only the composites you want to import. Save, then drag and drop this file back to the archive. Click Yes to confirm; the jar is ready for import.", next: [S06]}
+      - {id: S06, name: Import SOA Changes in the target environment, type: userTask, lane: HR_SPEC, page: 350, notes: "In SOA Composer in the target environment, go to the Export/Import menu and click Import SOA Changes. Click Choose File and select the modified archive to import, then click Import.", next: [S07]}
+      - {id: S07, name: Verify migrated rule in Transaction Manager, type: userTask, lane: HR_SPEC, page: 350, notes: "When the import is complete, check the rule configurations in the Transaction Manager: Rules page to verify if the migrated rule appears.", next: [S08]}
+      - {id: S08, name: Filter failed transactions in Transaction Console, type: userTask, lane: HR_SPEC, page: 351, notes: "In the Transaction Console, filter by failed transactions. Enter a keyword to find the failed transaction in a specific process.", next: [S09]}
+      - {id: S09, name: Drill-down and copy Transaction ID, type: userTask, lane: HR_SPEC, page: 351, notes: Click on the transaction to drill-down for the transaction details. Copy the transaction ID from this page., next: [S10]}
+      - {id: S10, name: Navigate to Run Diagnostic Tests, type: userTask, lane: HR_SPEC, page: 351, notes: "Navigate to your user image or name in the global header, and from the Settings and Actions menu, select Run Diagnostic Tests.", next: [S11]}
+      - {id: S11, name: Configure Diagnostic Dashboard test, type: userTask, lane: HR_SPEC, page: 351, notes: "In the Diagnostic Dashboard, enter Fetch transaction in the Test Name field. In the search results, select the Fetch Transaction Details check box. Then click Add to Run.", next: [S12]}
+      - {id: S12, name: Enter required input values, type: userTask, lane: HR_SPEC, page: 351, notes: "In the Run Tests section, click the Required Input Values Missing warning icon. In the Input Parameters dialog box, paste the Transaction ID in the New Value column. Click OK.", next: [S13]}
+      - {id: S13, name: Run the diagnostic test, type: userTask, lane: HR_SPEC, page: 351, notes: Enter a name in the Run Name field and click Run. Click OK in the confirmation message., next: [S14]}
+      - {id: S14, name: Refresh test status, type: userTask, lane: HR_SPEC, page: 351, notes: "In the Run Status section, click Refresh to update the status of the diagnostic test.", next: [S15]}
+      - {id: S15, name: View and download diagnostic report, type: userTask, lane: HR_SPEC, page: 351, notes: "When the test run is completed, expand the folder and click the View Test Results icon in the Report Column. On the details page, click Transaction Details Report. Download this diagnostic report.", next: [E01]}
+      - {id: E01, name: "Diagnostic test completed: include report in SR for further analysis", type: endEvent, lane: HR_SPEC, page: 351, notes: You can now include this report in your SR for further analysis.}
+  - id: HAP-WNA-12
+    name: Resubmitting Approval Transactions
+    page: 351
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Resubmitting Approval Transactions", type: startEvent, lane: HR_APP_ADMIN, page: 351, next: [S01]}
+      - {id: S01, name: Enable resubmitting approval transactions, type: userTask, lane: HR_APP_ADMIN, page: 351, notes: Create and set the profile options listed in the table to TRUE. Profile options control the Resubmit action for approval transactions., next: [S02]}
+      - {id: S02, name: Configure resubmission alert notification, type: userTask, lane: HR_APP_ADMIN, page: 351, notes: "Search for and select the TAC_RESUBMIT_ALERT alert in Alerts Composer. Edit the template and configure the notification according to organization's requirements using recipient_list, initiator_UserName, process_name, object_name functions.", next: [S03]}
+      - {id: S03, name: Resubmit approval transactions, type: userTask, lane: HR_APP_ADMIN, page: 352, notes: "Select the transactions in the Transaction Summary tab and then select the Resubmit action. Transactions can be resubmitted if they are stuck, aborted, withdrawn, or rejected. Note that this action may not be visible if any existing approval transaction can potentially contradict with any of the transactions selected for resubmission.", next: [E01]}
+      - {id: E01, name: Approval transactions resubmitted successfully, type: endEvent, lane: HR_APP_ADMIN, page: 352}
+  - id: HAP-WNA-13
+    name: Archiving Completed Approval Transactions
+    page: 352
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Archiving Completed Approval Transactions, type: startEvent, lane: HR_SPEC, page: 352, next: [S02]}
+      - {id: S02, name: Configure Approval Transactions for Archiving, type: userTask, lane: HR_SPEC, page: 352, notes: "Go to the Approval Rules tab of the Transaction Console. For each approval process, specify the archive period in the Archive Transactions column.", next: [S03]}
+      - {id: S03, name: Select archive periods for each approval process, type: exclusiveGateway, lane: HR_SPEC, page: 352, notes: "You can select one of these archive periods: 3 months, 6 months, 9 months, or Don't archive. The default archive period is 3 months.", next: [{to: S04, label: "3 months"}, {to: S05, label: "6 months"}, {to: S06, label: "9 months"}, {to: S07, label: "Don't archive"}]}
+      - {id: S04, name: Archive period set to 3 months, type: endEvent, lane: HR_SPEC, page: 352, notes: The default archive period is 3 months.}
+      - {id: S05, name: Archive period set to 6 months, type: endEvent, lane: HR_SPEC, page: 352}
+      - {id: S06, name: Archive period set to 9 months, type: endEvent, lane: HR_SPEC, page: 352}
+      - {id: S07, name: "Archive period set to Don't archive", type: endEvent, lane: HR_SPEC, page: 352}
+  - id: HAP-WNA-14
+    name: Assignments and Routing
+    page: 354
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Define the Due Date and Expiration Policies for Workflow Tasks, type: startEvent, lane: HR_SPEC, page: 354, next: [S02]}
+      - {id: S02, name: Navigate to Task Configuration in BPM Worklist, type: userTask, lane: HR_SPEC, page: 354, notes: "Go to Setup and Maintenance work area > Manage Task Configurations task. In BPM Worklist, on the T ask Configuration tab, search for the workflow task in the Tasks to be configured pane.", next: [S03]}
+      - {id: S03, name: Edit Task Configuration, type: userTask, lane: HR_SPEC, page: 354, notes: Select the task from the search results and click the Edit task icon in the toolbar., next: [S04]}
+      - {id: S04, name: Open Deadlines Subtab, type: userTask, lane: HR_SPEC, page: 378, notes: Open the Deadlines subtab and make your changes., next: [S05]}
+      - {id: S05, name: Commit Task Configuration Changes, type: userTask, lane: HR_SPEC, page: 378, notes: "Click the Commit task icon in the Tasks to be configured toolbar when you're ready to roll out your changes.", next: [E01]}
+      - {id: E01, name: Due Date and Expiration Policies configured for workflow task, type: endEvent, lane: HR_SPEC, page: 378}
+  - id: HAP-WNA-15
+    name: Define the Due Date and Expiration Policies for Workflow Tasks
+    page: 378
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A workflow task should finish within a general time frame, type: startEvent, lane: HR_APP_ADMIN, page: 378, next: [S02]}
+      - {id: S02, name: In Setup and Maintenance open Manage Task Configurations or another approval setup task, type: userTask, lane: HR_APP_ADMIN, page: 379, next: [S03]}
+      - {id: S03, name: "In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured list and open it", type: userTask, lane: HR_APP_ADMIN, page: 379, next: [S04]}
+      - {id: S04, name: "Set a due date, expiration policies, or both", type: userTask, lane: HR_APP_ADMIN, page: 379, notes: "The assignee is reminded before the due date. A task that passes its due date does not expire; one with an expiration policy can expire and then reaches a final state that nobody can update.", next: [S05]}
+      - {id: S05, name: Click the Commit task icon in the Tasks to be configured toolbar to roll out the setup, type: userTask, lane: HR_APP_ADMIN, page: 381, next: [E01]}
+      - {id: E01, name: Due date and expiration policies in place, type: endEvent, lane: HR_APP_ADMIN, page: 381}
+  - id: HAP-WNA-16
+    name: Predefined Approval Rules for Oracle Fusion Global Human Resources Tasks
+    page: 381
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Predefined Approval Rules for Oracle Fusion Global Human Resources Tasks", type: startEvent, lane: SYS_HCM, page: 381, next: [S01]}
+      - {id: S01, name: Task expires and pending assignees get another collective 30 weekdays, type: serviceTask, lane: SYS_HCM, page: 381, app_service: Workflow Notifications and Approvals, notes: "If they all don't act within that period, they get another 30 weekdays before the task goes to a final Expired status.", next: [S02]}
+      - {id: S02, name: Search for Workflow Tasks to Configure, type: userTask, lane: HR_SPEC, page: 381, notes: "Use the Transaction Console to search for a transaction and click that transaction to see the default rules. In the Transaction Console, on the Approval Rules tab, Transaction Manager: Rules page, use Find to search for a Process Name.", next: [S03]}
+      - {id: S03, name: Configure Rules for Predefined Approval Rules, type: userTask, lane: HR_SPEC, page: 381, notes: Click Configure Rules to see the predefined approval rules. Predefined rules are delivered in both the Transaction Console and the BPM Worklist application., next: [S04]}
+      - {id: S04, name: Review Approval by First-Level and Second-Level Managers, type: userTask, lane: HR_SPEC, page: 382, notes: "For Transfer (Line Manager), Promotion (Line Manager), Change Manager, Change Location, Change Working Hours tasks, approval by the transaction submitter's first-level and second-level managers is required. Attributes shown in the table are enabled for use in customer-defined approval rules; predefined rules don't use them.", next: [S05]}
+      - {id: S05, name: Review Approval by First-Level Manager, type: userTask, lane: HR_SPEC, page: 383, notes: "For Manage Document Record task (creation, deletion, and editing of relevant objects), approval by the transaction submitter's first-level manager is required. Attributes shown in the table are enabled for use in customer-defined approval rules; predefined rules do not use them.", next: [S06]}
+      - {id: S06, name: Review Approval by Worker, type: userTask, lane: HR_SPEC, page: 383, notes: "For Share Data Access and Share Personal Info tasks, approval by the worker whose information is shared is required if the task is performed by a manager or Human Resource Specialist.", next: [S07]}
+      - {id: S07, name: Review No Predefined Approval Rules, type: userTask, lane: HR_SPEC, page: 384, notes: "For Change Address, Change Marital Status, Create Employment Terms, Employment, Manage Grades, Manage Grade Ladders, Manage Grade Rates, Manage Jobs tasks, no predefined approval rules exist. Attributes shown in the table are enabled for use in customer-defined approval rules.", next: [S08]}
+      - {id: S08, name: Review Other Global Human Resources Tasks, type: userTask, lane: HR_SPEC, page: 384, notes: "For other Global Human Resources tasks such as Checklist Templates, no predefined approval rules exist and no attributes are enabled for customer-defined approval rules. Transactions without approval rules or for which no approval task flows exist are approved automatically when approvals are enabled.", next: [E01]}
+      - {id: E01, name: Predefined Approval Rules reviewed for Oracle Fusion Global Human Resources Tasks, type: endEvent, lane: HR_SPEC, page: 384}
+  - id: HAP-WNA-17
+    name: Approval Management Configuration Options for Oracle Fusion Human Capital Management
+    page: 384
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Oracle Fusion Human Capital Management approval configuration options exist, type: startEvent, lane: HR_APP_ADMIN, page: 384, next: [S02]}
+      - {id: S02, name: Configure ad hoc insertion of approvers, type: userTask, lane: HR_APP_ADMIN, page: 384, notes: Default value is True. Allows users to add approvers and modify/remove added approvers., next: [S03]}
+      - {id: S03, name: Configure allow delegate, type: userTask, lane: HR_APP_ADMIN, page: 384, notes: "Default value is True. Allows approvers to delegate responsibilities; one approver replaces another without altering the list.", next: [S04]}
+      - {id: S04, name: Configure allow push back, type: userTask, lane: HR_APP_ADMIN, page: 384, notes: Default value is True. Allows an approver to push a transaction back to the previous approver for a second review., next: [S05]}
+      - {id: S05, name: Configure allow reassign, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: "Default value is True. Allows any approver to reassign the approval to a different approver; the list recalculates based on the new approver.", next: [S06]}
+      - {id: S06, name: Configure allow request information, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: Default value is True. Allows approvers to request more information from another approver or the transaction submitter., next: [S07]}
+      - {id: S07, name: Configure allow self-approval, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: Default value is False. Prevents the transaction submitter from approving their own transaction., next: [S08]}
+      - {id: S08, name: Configure allow withdraw, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: "Default value is True. Allows requester or administrator to withdraw a transaction during incomplete approval; approvers who approved are notified and the transaction is removed from pending worklists.", next: [S09]}
+      - {id: S09, name: Configure on error notify, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: Default value is Human Resources Application Administrator. Automatically notifies the administrator when an error occurs., next: [S10]}
+      - {id: S10, name: Configure period before task expires and escalates, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: Default values are None for both. Approval tasks do not expire or escalate to other approvers., next: [S11]}
+      - {id: S11, name: Configure escalated approver and repeated approver frequency, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: "Default values are None for escalated approver and Once per approval for repeated approver frequency. Tasks aren't escalated to other approvers; an approver receives one notification per transaction even if appearing multiple times.", next: [S12]}
+      - {id: S12, name: Configure re-evaluate approver list and rejection outcome, type: userTask, lane: HR_APP_ADMIN, page: 385, notes: "Default values are True for re-evaluate approver list and Stop all for rejection outcome. The approver list regenerates after every response; when an approver rejects a transaction, the approval process stops and the transaction is canceled.", next: [E01]}
+      - {id: E01, name: Approval management configuration options configured, type: endEvent, lane: HR_APP_ADMIN, page: 385}
+  - id: HAP-WNA-18
+    name: Guidelines for Managing Approval Rules
+    page: 385
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HAP-WNA-19
+    name: Approver Types
+    page: 387
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Define approver types for approval sequence, type: startEvent, lane: HR_SPEC, page: 387, next: [S02]}
+      - {id: S02, name: Select approver type to include in sequence, type: exclusiveGateway, lane: HR_SPEC, page: 387, next: [{to: S03, label: Management Hierarchy or Supervisory Hierarchy}, {to: S04, label: Users}, {to: S05, label: Approval Groups}, {to: S06, label: Position Hierarchy}, {to: S07, label: Responsibility Holders}, {to: S08, label: Application Roles}, {to: S09, label: Job Level}]}
+      - {id: S03, name: Add predefined or custom manager types, type: userTask, lane: HR_SPEC, page: 387, notes: "Predefined types include Line manager, Resource manager, Project manager, Regional manager. Additional enterprise-defined managers appear automatically in the Approvers section of Manage Approval Rules page.", next: [S10]}
+      - {id: S04, name: Add Oracle Fusion Applications users, type: userTask, lane: HR_SPEC, page: 387, notes: Include one or more users in the approval sequence., next: [S10]}
+      - {id: S05, name: Add Approval Groups, type: userTask, lane: HR_SPEC, page: 387, notes: Create approval groups using the BPM Worklist. Enter names of existing approval groups when defining the approval sequence., next: [S10]}
+      - {id: S06, name: Add Position Hierarchy, type: userTask, lane: HR_SPEC, page: 387, notes: "Position holders are invited to approve the transaction. For positions with multiple holders, the first position holder to approve approves the transaction.", next: [S10]}
+      - {id: S07, name: Add Responsibility Holders, type: userTask, lane: HR_SPEC, page: 387, notes: "Predefined responsibilities include Human Resources Representative, Benefits Representative, Union Representative, Payroll Representative. Additional enterprise-defined responsibility types appear automatically in the Approvers section of Manage Approval Rules page.", next: [S10]}
+      - {id: S08, name: Add Application Roles, type: userTask, lane: HR_SPEC, page: 387, notes: Use existing duty roles for security purposes. Users with job or data roles that inherit the duty role become transaction approvers., next: [S10]}
+      - {id: S09, name: Add Job Level, type: userTask, lane: HR_SPEC, page: 387, notes: Job level routings are based on the manager hierarchy defined in Oracle Fusion Human Capital Management. Approval list is generated from a starting level specified in a rule until an approver with sufficient job level is found., next: [S10]}
+      - {id: S10, name: Drag and drop approvers into approval flow, type: userTask, lane: HR_SPEC, page: 387, notes: Include any number of approvers of various types in the approval sequence by dragging and dropping them into the approval flow., next: [S11]}
+      - {id: S11, name: Verify approver configuration, type: userTask, lane: HR_SPEC, page: 387, notes: "Ensure responsibility holders are already defined in the application if using a responsibility holder. For example, all employees must have HR representatives assigned to them if an HR representative is included as an approver.", next: [E01]}
+      - {id: E01, name: Approver types configured for approval sequence, type: endEvent, lane: HR_SPEC, page: 387}
+  - id: HAP-WNA-20
+    name: HCM Approval Rules
+    page: 388
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: HCM Approval Rules", type: startEvent, lane: SYS_HCM, page: 388, next: [S01]}
+      - {id: S01, name: Approver assignment depends on Representative Type and ORA_PER_AOR_REPRESENTATIVES_LIMIT, type: serviceTask, lane: SYS_HCM, page: 388, app_service: Workflow Notifications and Approvals, notes: "The application routes approval notifications to representatives by first checking if the configured Representative Type has an active assignment on the current date. If no representative has an active assignment on the current date, the notification is routed to the representative who is active as of the effective start date of the transaction. ORA_PER_AOR_REPRESENTATIVES_LIMIT determines the search radius used to look for different types of representatives used in approvals.", next: [S02]}
+      - {id: S02, name: Ensure responsibility holders are defined if using a responsibility holder, type: userTask, lane: HR_SPEC, page: 388, notes: "If you use a responsibility holder, ensure that responsibility holders are already defined in the application. For example, if you include an HR representative as an approver for an employee process, then all employees must have HR representatives assigned to them.", next: [S03]}
+      - {id: S03, name: Select approval actions for the rule, type: userTask, lane: HR_SPEC, page: 389, notes: "Specify who the approvers are and what actions they can take. Options include: Approval required (notifications issued, response required), Automatic approval (no notifications, transaction approved/rejected automatically based on Set Outcome To attribute), or FYI only (notifications issued, no response expected).", next: [S04]}
+      - {id: S04, name: Define IF statements for conditions, type: userTask, lane: HR_SPEC, page: 389, notes: "IF statements are tests that determine when an approval rule takes effect. You can specify multiple IF statements joined with AND operators (all must be true) or OR operators (at least one must be true). Examples include specifying the worker's department is Sales or the worker's job is Area Manager.", next: [S05]}
+      - {id: S05, name: Define THEN statements for actions, type: userTask, lane: HR_SPEC, page: 389, notes: "THEN statements specify who the approvers are and what actions they can take. Actions include Approval required, Automatic approval, or FYI only.", next: [S06]}
+      - {id: S06, name: Configure job level routings if applicable, type: userTask, lane: HR_SPEC, page: 388, notes: Job level routings are based on the manager hierarchy defined in Oracle Fusion Human Capital Management. The approval list is generated based on the starting level specified in a rule and continues until an approver with a sufficient job level is found. The approval flow uses the job level defined in the Manage Jobs interface., next: [S07]}
+      - {id: S07, name: Configure application roles if applicable, type: userTask, lane: HR_SPEC, page: 388, notes: "You can use any of the existing duty roles to include in your approval sequence. If your enterprise defines duty roles for security purposes, you can enter the duty role to include them in the approval sequence. Users with job or data roles that inherit the duty role become transaction approvers.", next: [S08]}
+      - {id: S08, name: Create or duplicate approval rules for tasks, type: userTask, lane: HR_SPEC, page: 388, notes: "Using the Manage Approval Transactions for Human Capital Management task, specify one or more approval rules for each task. To create more than one approval rule, add a rule or duplicate a selected rule and edit it as appropriate. When multiple rules are created, they are evaluated in the order of their priorities. If priorities are the same, they are executed sequentially in an undefined order.", next: [S09]}
+      - {id: S09, name: Configure rules using Advanced Mode if needed, type: userTask, lane: HR_SPEC, page: 389, notes: "Use the advanced mode when you have different rules and each condition in the approval rule needs to be evaluated. For example, configure a change assignment approval rule based on a requestor's role where the requestor could have multiple roles (e.g., line manager and HR specialist) and you want to use different rules for different combinations.", next: [S10]}
+      - {id: S10, name: Sign into BPM Worklist and select approval rule, type: userTask, lane: HR_SPEC, page: 389, notes: "In the Tasks to be configured panel search for and select an approval rule. If the task isn't in an editable mode, click the Edit icon.", next: [E01]}
+      - {id: E01, name: HCM Approval Rules configured, type: endEvent, lane: HR_SPEC, page: 389}
+  - id: HAP-WNA-21
+    name: Configure HCM Approval Rules Using Advanced Mode
+    page: 389
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Configure HCM Approval Rules Using Advanced Mode", type: startEvent, lane: HR_SPEC, page: 389, next: [S01]}
+      - {id: S01, name: Sign into BPM Worklist and select an approval rule, type: userTask, lane: HR_SPEC, page: 389, notes: "Search for the approval rule in the Tasks to be configured panel. If not in editable mode, click the Edit icon.", next: [S02]}
+      - {id: S02, name: Navigate to Assignees tab and go to rule, type: userTask, lane: HR_SPEC, page: 390, notes: "Click the Assignees tab, then click Go to rule.", next: [S03]}
+      - {id: S03, name: Select General Rule in Advanced Add or Modify Options, type: userTask, lane: HR_SPEC, page: 390, notes: Click the Advanced Add or Modify Options drop-down menu and select General Rule., next: [S04]}
+      - {id: S04, name: Select new rule and open Properties, type: userTask, lane: HR_SPEC, page: 390, notes: Select the new rule that displays and click Properties., next: [S05]}
+      - {id: S05, name: Enter details and select Advanced Mode, type: userTask, lane: HR_SPEC, page: 390, notes: Enter details for the new rule and select the Advanced Mode. Click OK., next: [S06]}
+      - {id: S06, name: Add patterns to define conditions, type: userTask, lane: HR_SPEC, page: 390, notes: "Add patterns, each representing an object in the condition.", next: [S07]}
+      - {id: S07, name: Select simple test for collection pattern, type: userTask, lane: HR_SPEC, page: 390, notes: "After the collection pattern, click the Advanced Add or Modify Options icon and select simple test.", next: [S08]}
+      - {id: S08, name: Define condition within collection, type: userTask, lane: HR_SPEC, page: 390, notes: "Define a condition that the rule would match on within the collection, selecting attributes under the folder named after the variable. Add more conditions if needed.", next: [S09]}
+      - {id: S09, name: Surround selected tests with parentheses, type: userTask, lane: HR_SPEC, page: 390, notes: "In the toolbar for the collection pattern, click the Surround selected tests with parenthesis icon and select Surround. This groups conditions together.", next: [S10]}
+      - {id: S10, name: Select match type for collection, type: userTask, lane: HR_SPEC, page: 390, notes: "In the drop-down list before the collection pattern, select how you want the rule to match against the collection. Options are Each, At least one, None, and Aggregate.", next: [S11]}
+      - {id: S11, name: Configure Then section for approval actions, type: userTask, lane: HR_SPEC, page: 390, notes: "Configure the Then section to specify approvers and their actions (Approval required, Automatic approval, or FYI only).", next: [S12]}
+      - {id: S12, name: Review rules and commit changes, type: userTask, lane: HR_SPEC, page: 390, notes: Review the rules and click Commit to save your changes., next: [E01]}
+      - {id: E01, name: Approval rule configured in Advanced Mode, type: endEvent, lane: HR_SPEC, page: 390, notes: The approval rule is now configured using the advanced mode with defined conditions and actions.}
+  - id: HAP-WNA-22
+    name: Edit an Approval Rule to Include a Null Condition
+    page: 390
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Edit an Approval Rule to Include a Null Condition", type: startEvent, lane: HR_SPEC, page: 390, next: [S01]}
+      - {id: S01, name: Open Transaction Console and Approval Rules tab, type: userTask, lane: HR_SPEC, page: 390, next: [S02]}
+      - {id: S02, name: Find the process for which you want to edit the rule, type: userTask, lane: HR_SPEC, page: 390, notes: You can only edit the Change Personal Information task at this point., next: [S03]}
+      - {id: S03, name: Click Configure Rules for that process, type: userTask, lane: HR_SPEC, page: 390, next: [S04]}
+      - {id: S04, name: Select the condition to which you want to add the null value check, type: userTask, lane: HR_SPEC, page: 390, next: [S05]}
+      - {id: S05, name: Select Automatically build a null condition, type: userTask, lane: HR_SPEC, page: 390, next: [S06]}
+      - {id: S06, name: Click Edit Selection, type: userTask, lane: HR_SPEC, page: 390, next: [S07]}
+      - {id: S07, name: Click OK in the Edit Condition Expression window, type: userTask, lane: HR_SPEC, page: 390, next: [S08]}
+      - {id: S08, name: Confirm in the warning message, type: userTask, lane: HR_SPEC, page: 390, notes: Click Yes when prompted., next: [S09]}
+      - {id: S09, name: Close the condition details and save the rule, type: userTask, lane: HR_SPEC, page: 390, next: [E01]}
+      - {id: E01, name: Null condition added to approval rule, type: endEvent, lane: HR_SPEC, page: 390}
+  - id: HAP-WNA-23
+    name: Management Hierarchy Approval-Rule Attributes
+    page: 391
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Define approval policies using Manage Approval Transactions for Human Capital Management task, type: startEvent, lane: HR_SPEC, page: 391, next: [S02]}
+      - {id: S02, name: Create approval rules for manager hierarchies, type: userTask, lane: HR_SPEC, page: 391, notes: Rules are created for predefined and locally defined types. This topic describes the values that can be specified in the THEN statements of approval rules., next: [S03]}
+      - {id: S03, name: Configure Action Type attribute, type: userTask, lane: HR_SPEC, page: 391, notes: "Allows users to choose from: Approval required (participants need to act on the transaction), Information only (participants get FYI notifications), and Automatic approval (participants do not need to act, transaction is auto approved). Default value is Approval required.", next: [S04]}
+      - {id: S04, name: Configure Route Using attribute, type: userTask, lane: HR_SPEC, page: 391, notes: "Allows users to choose which manager to route through: Resource manager, Line manager, Project manager, Regional manager, Customer—Defined Manager. Default value is Line Manager.", next: [S05]}
+      - {id: S05, name: Configure Approval Chain of attribute, type: userTask, lane: HR_SPEC, page: 391, notes: "Allows users to choose which approval chain to use: Requester, User, Worker, Worker's Current Line Manager, Worker's Proposed Line Manager. Default value is Requester.", next: [S06]}
+      - {id: S06, name: Configure Start With attribute, type: userTask, lane: HR_SPEC, page: 391, notes: "Identifies both the first approver and the manager hierarchy. By default, approval requests are sent to the requester's first-level manager, and the manager hierarchy is the one associated with the requester's primary assignment. The requester is the worker who submits the transaction. Options include: Manager, Employee, Second Level Manager, Manager.", next: [S07]}
+      - {id: S07, name: Configure Number of Levels attribute, type: userTask, lane: HR_SPEC, page: 392, notes: "Controls how far up the selected manager hierarchy approval requests are sent. The first level is based on the Start With value. Approval routing stops when either the number of levels or the topmost approver is reached, whichever occurs first. Default value is Worker's Current Line Manager.", next: [S08]}
+      - {id: S08, name: Configure Top Approver attribute, type: userTask, lane: HR_SPEC, page: 392, notes: "Specifies an approver above whom approvals are not routed. Approval routing stops when either the number of levels or the topmost approver is reached, whichever occurs first. For the top approver value, you can select: A different manager (first-level or second-level, as appropriate), A user who is a manager from the same manager hierarchy as the initial approver. If you select a user who is not a manager or is from a different manager hierarchy from the initial approver, then the topmost approver is not found. In this case, routing of approvals stops when the number-of-levels value is reached. Options include: Worker, Worker's Proposed Line Manager, Requester, User, Manager, Second Level Manager, Manager.", next: [S09]}
+      - {id: S09, name: Configure Set Outcome To attribute, type: userTask, lane: HR_SPEC, page: 393, notes: "Specifies the outcome for automatic approvals. If you set this value to Approve, then all identified approvers are recorded as having approved the transaction, even though the approval is automatic. Similarly, if you set this value to Reject, then all identified approvers are recorded as having rejected the transaction. Options include: Approve, Reject. Default value is None.", next: [S10]}
+      - {id: S10, name: Create approval rules for position hierarchy, type: userTask, lane: HR_SPEC, page: 393, notes: "When you define approval policies using the Manage Approval Transactions for Human Capital Management task, you can create one or more approval rules for a specified position hierarchy.", next: [S11]}
+      - {id: S11, name: Configure Job Level attribute, type: userTask, lane: HR_SPEC, page: 393, notes: "The number of job levels. Approvals are routed to approvers between the initial and topmost approvers in the position hierarchy based on this value. You can specify the job levels as absolute values (for example, a minimum of 2 and a maximum of 4). Alternatively, you can specify the values relative to either the initial approver or the requester. The requester is the person who submits the transaction.", next: [S12]}
+      - {id: S12, name: Configure Minimum and maximum values relative to attribute, type: userTask, lane: HR_SPEC, page: 393, notes: At most 1 relative to initial approver. At least 1 relative to initial approver., next: [S13]}
+      - {id: S13, name: Configure Absolute minimum and maximum values attribute, type: userTask, lane: HR_SPEC, page: 393, notes: At most 1 relative to initial approver. At least 1 relative to initial approver., next: [E01]}
+      - {id: E01, name: Approval rules configured for manager and position hierarchies, type: endEvent, lane: HR_SPEC, page: 393}
+  - id: HAP-WNA-24
+    name: Position Hierarchy Approval-Rule Attributes
+    page: 393
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Define position hierarchy approval rule attributes, type: startEvent, lane: HR_SPEC, page: 393, next: [S02]}
+      - {id: S02, name: Set outcome for automatic approvals, type: userTask, lane: HR_SPEC, page: 393, notes: Specify the outcome for automatic approvals. Options are Approve or Reject. Default is None., next: [S03]}
+      - {id: S03, name: Define approval rule action type, type: userTask, lane: HR_SPEC, page: 394, notes: "Choose the action type for the approval rule. Options are Approval required, Information only, or Automatic approval. Default is Approval required.", next: [S04]}
+      - {id: S04, name: Set job level for approvals, type: userTask, lane: HR_SPEC, page: 394, notes: Specify the number of job levels. Approvals route between initial and topmost approvers based on this value. Can be absolute values or relative to initial approver/requester., next: [S05]}
+      - {id: S05, name: Select position hierarchy, type: userTask, lane: HR_SPEC, page: 394, notes: Choose the name of the position hierarchy. Can select from all position hierarchies in the enterprise., next: [S06]}
+      - {id: S06, name: Set starting position, type: userTask, lane: HR_SPEC, page: 394, notes: "Specify the position of the first approver. Notification sent to all workers with this position; transaction approved by first worker to approve.", next: [S07]}
+      - {id: S07, name: Set top position, type: userTask, lane: HR_SPEC, page: 394, notes: "Specify the position of the topmost approver. Notification sent to all workers with this position; transaction approved by first worker to approve.", next: [S08]}
+      - {id: S08, name: Define approval rule inclusion, type: userTask, lane: HR_SPEC, page: 394, notes: "Choose which approvers to include. Options are All Approvers, First and last approvers, or Last approver only. Default is All Approvers.", next: [E01]}
+      - {id: E01, name: Position hierarchy approval rule defined, type: endEvent, lane: HR_SPEC, page: 395}
+  - id: HAP-WNA-25
+    name: How You Define an HCM Approval Policy
+    page: 395
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Define an HCM Approval Policy", type: startEvent, lane: HR_SPEC, page: 395, next: [S01]}
+      - {id: S01, name: "Navigate to Manage Approval Rules: Hire an Employee page", type: userTask, lane: HR_SPEC, page: 395, notes: "In the Setup and Maintenance work area, click Search, search for Manage Approval Transactions for Human Capital Management, click the task name in Search Results, enter Hire in Name field, click Search.", next: [S02]}
+      - {id: S02, name: Configure Hire an Employee task, type: userTask, lane: HR_SPEC, page: 396, notes: Click Configure button in Rules column for Hire an Employee transaction., next: [S03]}
+      - {id: S03, name: Assemble approval sequence, type: userTask, lane: HR_SPEC, page: 396, notes: Confirm Line Manager entry in Approval Sequence region. Click Add icon on Human Resources Representative entry to add it to the right of Line Manager., next: [S04]}
+      - {id: S04, name: Define approval rule for trainee grades, type: userTask, lane: HR_SPEC, page: 396, notes: "Select Line Manager entry in Approval Sequence region. Click Edit icon. Enter SalesHiresTraineeGrades in Name field. Add condition: Department == Sales and Grade <= 3. Set Action to Approval required, Route Using to Line Manager, Approval Chain of Requester to Start with Manager, Number of Levels to 1, Top Approver to Manager.", next: [S05]}
+      - {id: S05, name: Define approval rule for professional grades, type: userTask, lane: HR_SPEC, page: 397, notes: "Click Add Rule. Click Edit icon. Enter SalesHiresProfessionalGrades in Name field. Add conditions: Department == Sales and Grade > 3 and Grade <= 6. Set Action to Approval required, Route Using to Line manager, Approval Chain of Requester to Start with Second Level Manager, Number of Levels to 1, Top Approver to Second Level Manager.", next: [S06]}
+      - {id: S06, name: Define approval rule for all grades, type: userTask, lane: HR_SPEC, page: 397, notes: Select Human Resources Representative entry in Approval Sequence region. Click Edit icon in Rules region. Enter SalesHiresAll Grades in Name field., next: [S07]}
+      - {id: S07, name: Configure SalesHiresAllGrades rule, type: userTask, lane: HR_SPEC, page: 398, notes: "Complete condition: Department == Sales. Set Action to Information Only, Representative Type to Human Resource Representative, Representative of Worker's Proposed Representative to Human Resource Representative.", next: [S08]}
+      - {id: S08, name: Submit approval policy configuration, type: userTask, lane: HR_SPEC, page: 398, notes: Click Submit., next: [E01]}
+      - {id: E01, name: HCM Approval Policy defined for Hire an Employee transaction, type: endEvent, lane: HR_SPEC, page: 398, notes: Approval policy is configured for the Hire an Employee task. The process ends here as per the provided text.}
+  - id: HAP-WNA-26
+    name: Delegate Approvals
+    page: 398
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Delegate Approvals", type: startEvent, lane: HR_SPEC, page: 398, next: [S01]}
+      - {id: S01, name: Configure SalesHiresAllGrades rule condition, type: userTask, lane: HR_SPEC, page: 398, notes: Set Department attribute to equal Sales., next: [S02]}
+      - {id: S02, name: Configure SalesHiresAllGrades rule action, type: userTask, lane: HR_SPEC, page: 398, notes: "Set Action to Information Only, Representative Type to Human Resource Representative, and Representative of to Worker's Proposed Representative.", next: [S03]}
+      - {id: S03, name: Submit rule configuration, type: userTask, lane: HR_SPEC, page: 398, notes: Click Submit to save the rule., next: [S04]}
+      - {id: S04, name: Create approval delegation rule for self, type: userTask, lane: HR_MGR, page: 399, notes: "Go to Me > Roles and Delegation. On the Account Management page, go to the Approval Delegations section. Click Add. Enter a unique Rule Name, select an approval Category, set Start Date (and time), and select Delegate To. Optionally enter an End Date (and time). Select Allow this user to approve their own transaction if needed. Save changes.", next: [S05]}
+      - {id: S05, name: Create approval delegation rule for others, type: userTask, lane: HR_SPEC, page: 400, notes: "Go to My Client Groups > Person Management. Search for the person whose approvals you want to delegate. Click Actions > Personal and Employment > User Account. On the Account Management page, go to the Approval Delegations section. Click Add. Enter a unique Rule Name, select an approval Category, set Start Date (and time), and select Delegate To. Optionally enter an End Date (and time). Select Allow this user to approve their own transaction if needed. Save changes.", next: [E01]}
+      - {id: E01, name: Approval delegation rules created and effective, type: endEvent, lane: HR_SPEC, page: 400, notes: "Notifications are sent to the delegated person (and the original approver for others). Approvals are routed to the delegated person during the effective period."}
+  - id: HAP-WNA-27
+    name: How You Modify Approval Notifications Using Page Composer
+    page: 400
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Modify approval notifications using Page Composer, type: startEvent, lane: HR_APP_ADMIN, page: 400, next: [S02]}
+      - {id: S02, name: Click the Edit button on the notification, type: userTask, lane: HR_APP_ADMIN, page: 401, notes: Opens the notification in either design view or source view. Users with HR_APP_ADMIN role or PER_CUSTOMIZE_APPROVAL_NOTIFICATION_PRIV can modify notifications., next: [S03]}
+      - {id: S03, name: Choose view to edit notification, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 401, notes: "Design view is for functional users; Source view is for technical users.", next: [{to: S04, label: Design View}, {to: S05, label: Source View}]}
+      - {id: S04, name: Make changes in Design View, type: userTask, lane: HR_APP_ADMIN, page: 401, notes: "Supports changing display (header font, hiding regions), page style (stylesheet), content style (font, background, margins), and adding customer-defined content (HTML tags, links, web pages). Click Apply to preview changes. Click Reset Page to restore default state.", next: [S06]}
+      - {id: S05, name: Make changes in Source View, type: userTask, lane: HR_APP_ADMIN, page: 401, notes: Supports defining header and body text. Requires understanding of ADF components., next: [S06]}
+      - {id: S06, name: Preview changes before submitting, type: userTask, lane: HR_APP_ADMIN, page: 401, notes: Click Apply button to preview. Modifications made in a Worklist notification are also visible in an email notification., next: [E01]}
+      - {id: E01, name: Notification modified successfully, type: endEvent, lane: HR_APP_ADMIN, page: 402, notes: Any modifications made to a notification will affect all notifications of the same transaction type.}
+  - id: HAP-WNA-28
+    name: Example of Modifying an Approval Notification Using Page Composer
+    page: 402
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HAP-WNA-29
+    name: FAQs for Approvals
+    page: 403
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HAP-WNA-30
+    name: Workflow Notifications Setup
+    page: 407
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Define when to send workflow notifications, type: startEvent, lane: HR_SPEC, page: 407, next: [S02]}
+      - {id: S02, name: Navigate to Manage Task Configurations, type: userTask, lane: HR_SPEC, page: 407, notes: Go to the Setup and Maintenance work area. Use the Application Extensions functional area or a different functional area depending on the offering., next: [S03]}
+      - {id: S03, name: Search for workflow task in BPM Worklist, type: userTask, lane: HR_SPEC, page: 407, notes: "In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane.", next: [S04]}
+      - {id: S04, name: Edit the workflow task, type: userTask, lane: HR_SPEC, page: 407, notes: Select the task from search results and click the Edit task icon in the toolbar., next: [S05]}
+      - {id: S05, name: Configure notification scenarios, type: userTask, lane: HR_SPEC, page: 407, notes: Click the Notifications subtab. Click the Add Notification icon to add more scenarios or edit existing ones., next: [S06]}
+      - {id: S06, name: Set notification trigger and recipient, type: userTask, lane: HR_SPEC, page: 407, notes: "In the Task Status column, select when to send the notification (e.g., Alerted, Update, Update Outcome, All other actions). In the Recipient column, select whom to notify (Assignees, Initiator, Approvers, Owner, Reviewers, Additional Assignees). For Additional Assignees, use the Expression Builder to specify an XPATH or email address.", next: [S07]}
+      - {id: S07, name: Remove notification scenarios if needed, type: userTask, lane: HR_SPEC, page: 408, notes: Select a row and click the Delete Notification icon to remove any notification scenario., next: [S08]}
+      - {id: S08, name: Commit task configuration changes, type: userTask, lane: HR_SPEC, page: 408, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S09]}
+      - {id: S09, name: Set up reminders for workflow tasks, type: userTask, lane: HR_SPEC, page: 408, notes: "On the Notifications subtab, select the Enable Reminder check box. From the Repeat list, select the number of reminders to send. From the Initiating Action list, select an option for when to send a reminder (After Assignment or Before Expiration). Define a frequency for when to send the first reminder and the time between reminders.", next: [S10]}
+      - {id: S10, name: Commit reminder configuration changes, type: userTask, lane: HR_SPEC, page: 408, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S11]}
+      - {id: S11, name: Set Add Reminder Prefix profile option, type: userTask, lane: HR_SPEC, page: 409, notes: "In the Setup and Maintenance work area, use the Manage Applications Core Administrator Profile Values task in the Application Extensions functional area. Set the Add Reminder Prefix to Notification Title (BPM_REMINDER_PREFIX) profile option to false if you don't want the word Reminder at the beginning of notification titles.", next: [S12]}
+      - {id: S12, name: Configure task aggregation to minimize notifications, type: userTask, lane: HR_SPEC, page: 409, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Click the Configuration subtab. In the Miscellaneous section, select a value from the Task Aggregation list (None, Once per task, or Once per stage).", next: [S13]}
+      - {id: S13, name: Commit task aggregation configuration changes, type: userTask, lane: HR_SPEC, page: 409, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S14]}
+      - {id: S14, name: Remove prefix from subject lines and titles in workflow notifications, type: userTask, lane: HR_SPEC, page: 410, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Click the Notifications subtab. For any notification scenarios in the subtab, select the Exclude Notification Prefix check box.", next: [S15]}
+      - {id: S15, name: Commit prefix removal configuration changes, type: userTask, lane: HR_SPEC, page: 410, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S16]}
+      - {id: S16, name: Show Approve and Reject options in notifications, type: userTask, lane: HR_SPEC, page: 410, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Click the Access subtab. In the Actions section, select No Signature Required for the Signature Policy list. Click the Configuration subtab. In the Approval Pre-conditions section, select Optional for the Approve and Reject lists. Make sure that the Perform update outcome only from task form check box isn't selected.", next: [S17]}
+      - {id: S17, name: Commit approve/reject options configuration changes, type: userTask, lane: HR_SPEC, page: 410, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S18]}
+      - {id: S18, name: Add header content to workflow email notifications, type: userTask, lane: HR_SPEC, page: 411, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Open the Notifications subtab. For each notification scenario in the Notifications subtab, the Notification Header column determines what's in the email header. Change the value to null or enter HTML formatting for company name/logo.", next: [S19]}
+      - {id: S19, name: Add company name or logo to email header, type: userTask, lane: HR_SPEC, page: 412, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Open the Notifications subtab. For the specific notification scenario on the Notifications subtab, click the icon in the Notification Header column. In the Edit Notification Message dialog box, delete any existing content and enter the company name or logo URL in the Notification Message field.", next: [S20]}
+      - {id: S20, name: Set up the From field in workflow email notifications, type: userTask, lane: HR_SPEC, page: 412, notes: "In the Setup and Maintenance work area, go to the Manage Applications Core Administrator Profile Values task in the Application Extensions functional area. Set the From and Reply To Email Address Configuration Enabled (ORA_FND_BPM_FROM_EMAIL_ADDRESS_ENABLED) profile option to Yes at the Site level. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Open the Notifications subtab. Click the Expand More icon. Select one of the Email: From and Reply To address options (Default email address, Submitter, or specific email address).", next: [S21]}
+      - {id: S21, name: Commit From field configuration changes, type: userTask, lane: HR_SPEC, page: 413, notes: Click the Save icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S22]}
+      - {id: S22, name: "Set up sender policy framework (SPF)", type: userTask, lane: HR_SPEC, page: 413, notes: "Make sure that Sender Policy Framework (SPF) is set up. Verify that whichever email address you want to use is valid.", next: [S23]}
+      - {id: S23, name: Add sender name to the From field, type: userTask, lane: HR_SPEC, page: 414, notes: "In BPM Worklist, click your user name and select Administration. On the Application Preferences page that's on the Administration tab, select one of the Email \"From:\" Display Name options (Specify text to display, Submitter, or Previous Approver). Click Save.", next: [S24]}
+      - {id: S24, name: Specify sender name for specific workflow task, type: userTask, lane: HR_SPEC, page: 415, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Open the Notifications subtab. Click the Expand More icon. Select one of the Email \"From:\" Display Name options (Not Applicable, Enter text surrounded by quotes, or use Expression Builder for task submitter's user name). Click Save.", next: [S25]}
+      - {id: S25, name: Enable or disable email attachments in workflow notifications, type: userTask, lane: HR_SPEC, page: 416, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Click the Notifications subtab. Expand the More section. Select or deselect the Send task attachments with email notifications check box.", next: [S26]}
+      - {id: S26, name: Commit attachment configuration changes, type: userTask, lane: HR_SPEC, page: 416, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S27]}
+      - {id: S27, name: Set maximum number and size of email attachments, type: userTask, lane: HR_SPEC, page: 416, notes: "Click the Notifications icon in the global header. Click Show All. On the Notifications page, click the Worklist button. In BPM Worklist, click your user name and select Administration. On the Application Preferences page, go to the Notification section. Enter a whole number in the Maximum Number of Email Attachments field and a whole number up to 10 in the Maximum Size of Email Attachments (in MB) field.", next: [S28]}
+      - {id: S28, name: Commit attachment size configuration changes, type: userTask, lane: HR_SPEC, page: 416, notes: Click Save., next: [S29]}
+      - {id: S29, name: Send test workflow email notifications to one address, type: userTask, lane: HR_SPEC, page: 417, notes: "Click the Notifications icon in the global header. Click Show All. On the Notifications page, click the Worklist button. In BPM Worklist, click your user name and select Administration. On the Application Preferences page that's on the Administration tab, click the Test Notification Email Address icon. Enter an email address in the Test Notification Email Address field.", next: [S30]}
+      - {id: S30, name: Commit test notification email configuration changes, type: userTask, lane: HR_SPEC, page: 417, notes: "Click OK and then Save. After testing, delete the email address that was entered.", next: [S31]}
+      - {id: S31, name: Configure more settings for workflow email notifications, type: userTask, lane: HR_SPEC, page: 417, notes: "In the Setup and Maintenance work area, go to the Manage Task Configurations task in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from search results and click the Edit task icon in the toolbar. Click the Notifications subtab. Expand the More section. Configure options such as Make notification secure (exclude details), Hide End User Web URL in notifications, Make notification actionable, or Send task attachments with email notifications.", next: [S32]}
+      - {id: S32, name: Commit additional notification configuration changes, type: userTask, lane: HR_SPEC, page: 417, notes: "If you make any changes, click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes.", next: [E01]}
+      - {id: E01, name: Workflow Notifications Setup complete, type: endEvent, lane: HR_SPEC, page: 417}
+  - id: HAP-WNA-31
+    name: Configurable Workflow Notifications
+    page: 417
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Drafted from truncated source text."
+    steps:
+      - {id: S01, name: Configurable workflow notifications enabled for HCM business processes, type: startEvent, lane: HR_SPEC, page: 417, next: [S02]}
+      - {id: S02, name: Configure profile options to specify HCM applications using BI Publisher reports, type: userTask, lane: HR_SPEC, page: 419, notes: "You configure profile options in the Setup and Maintenance work area. The application checks individual product profile values first, then family-level profile options. Product-level takes precedence over family-level.", next: [S03]}
+      - {id: S03, name: Configure email and in-app notification profile options, type: userTask, lane: HR_SPEC, page: 421, notes: Use the Manage Administrator Profile Values task. Enter True for the desired profile option code to enable BI Publisher notifications for specific business processes., next: [S04]}
+      - {id: S04, name: Configure refresh interval for notification changes, type: userTask, lane: HR_SPEC, page: 423, notes: "Enter a whole number (e.g., 15 minutes) to reflect changes sooner. The refresh automatically resets to 1440 minutes (24 hours) after more than 8 hours if not changed.", next: [S05]}
+      - {id: S05, name: Edit predefined report layout templates in Microsoft Word, type: userTask, lane: HR_SPEC, page: 431, notes: "Download and install the Template Builder for Word. Edit copies of predefined .rtf templates to modify prompts, headers, or add data model attributes.", next: [S06]}
+      - {id: S06, name: Preview and validate modified layout templates, type: userTask, lane: HR_SPEC, page: 435, notes: "Use BI Publisher to load sample XML data from the data model. Preview HTML output, validate template, and check accessibility before uploading.", next: [S07]}
+      - {id: S07, name: Upload modified report layout templates to BI Publisher catalog, type: userTask, lane: HR_SPEC, page: 439, notes: Select the uploaded template as the default layout for the data model. Save the report to enable notifications using the customized content., next: [S08]}
+      - {id: S08, name: Verify configurable workflow notifications are active, type: endEvent, lane: HR_SPEC, page: 451}
+  - id: HAP-WNA-32
+    name: Workflow Task Life Cycle Setup
+    page: 472
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Workflow Task Life Cycle Setup", type: startEvent, lane: HR_SPEC, page: 472, next: [S01]}
+      - {id: S01, name: Navigate to Workflow Notifications in Catalog, type: userTask, lane: HR_SPEC, page: 472, next: [S02]}
+      - {id: S02, name: Select Workflow Notifications folder, type: userTask, lane: HR_SPEC, page: 472, notes: "Navigate to Shared Folders > Custom > Human Capital Management and select Workflow Notifications.", next: [S03]}
+      - {id: S03, name: Edit NoteSentToManagerReport configuration, type: userTask, lane: HR_SPEC, page: 472, notes: Click Edit on the NoteSentToManagerReport page., next: [S04]}
+      - {id: S04, name: Add new layout to data model, type: userTask, lane: HR_SPEC, page: 472, notes: Click Add New Layout on the right side of the NoteSentToManagerReport Data Model page., next: [S05]}
+      - {id: S05, name: Upload RTF template for notifications, type: userTask, lane: HR_SPEC, page: 472, notes: "Click Upload icon in the Upload or Generate Layout section. In the dialog box, enter Updated Feedback Notifications Template as the name, browse and select the modified UpdatedNoteSentToManagerReport.rtf template from local drive, select RTF Template type, and select English (United States) locale.", next: [S06]}
+      - {id: S06, name: Complete upload and set default layout, type: userTask, lane: HR_SPEC, page: 472, notes: Click Upload to open the Processing dialog box. Click View a list on the right side of the page. Select the Default Layout check box for the Updated Feedback Notifications Template row., next: [S07]}
+      - {id: S07, name: Save report configuration, type: userTask, lane: HR_SPEC, page: 472, notes: Click the Save Report icon on the right side of the page., next: [S08]}
+      - {id: S08, name: Configure task update source, type: userTask, lane: HR_SPEC, page: 473, notes: "In the Setup and Maintenance work area, go to Manage Task Configurations in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane.", next: [S09]}
+      - {id: S09, name: Edit task configuration, type: userTask, lane: HR_SPEC, page: 473, notes: Select the task from search results and click the Edit task icon in the toolbar., next: [S10]}
+      - {id: S10, name: Open configuration subtab, type: userTask, lane: HR_SPEC, page: 473, notes: Open the Configuration subtab., next: [S11]}
+      - {id: S11, name: Set update source and comment requirements, type: userTask, lane: HR_SPEC, page: 473, notes: "Select Perform update outcome only from task form check box in the Approval Pre-conditions section. Select an option for Approve and Reject lists (Required, Optional, or Not Allowed) to control comment entry.", next: [S12]}
+      - {id: S12, name: Configure signature policy, type: userTask, lane: HR_SPEC, page: 473, notes: "Click the Access tab. Select a value for the Signature Policy list (No Signature Required or Password Required). Note: Settings apply only to new tasks submitted after finishing these steps.", next: [S13]}
+      - {id: S13, name: Commit task configuration changes, type: userTask, lane: HR_SPEC, page: 473, notes: Click the Commit task icon on the Tasks to be configured toolbar., next: [S14]}
+      - {id: S14, name: Configure FYI notification expiration period, type: userTask, lane: HR_SPEC, page: 474, notes: "In the Setup and Maintenance work area, go to Manage Applications Core Administrator Profile Values task in the Application Extensions functional area. Leave the FYI Notifications Expiration Period (FND_NOTIFICATION_EXP_PERIOD) profile option with default value of 7 at Site level or replace it with a different number.", next: [S15]}
+      - {id: S15, name: Configure automatic withdrawal settings, type: userTask, lane: HR_SPEC, page: 474, notes: "Set the task expiration to Do Nothing on the Deadlines subtab within the Task Configuration tab in BPM Worklist. Set the Open Tasks Withdrawn After Number of Days field on the Application Preferences page (accessible via Administration tab in BPM Worklist) to 180 days.", next: [S16]}
+      - {id: S16, name: Set dashboard worklist timeout interval, type: userTask, lane: HR_SPEC, page: 476, notes: "Click Navigator > Others > My Dashboard. Activate a sandbox if needed. Click initials in global header and select Edit Pages in Administration menu group. Click Add Content button to place region. Open Application Content folder and click Add for Worklist: Notifications and Approvals item. Save work.", next: [S17]}
+      - {id: S17, name: Define dashboard timeout interval, type: userTask, lane: HR_SPEC, page: 476, notes: "In the Setup and Maintenance work area, use Manage Application Toolkit Administrator Profile Values task in the Application Extensions functional area. Set the Welcome Dashboard Worklist Timeout Interval profile option to a value if performance issues are noticed.", next: [S18]}
+      - {id: S18, name: Archive and purge workflow tasks, type: serviceTask, lane: SYS_HCM, page: 475, app_service: Workflow Task Management, notes: "Tasks with final status (Completed, Errored, Expired, or Withdrawn) are automatically archived once a day. Tasks last updated over 30 days ago are purged daily at midnight.", next: [E01]}
+      - {id: E01, name: Workflow Task Life Cycle Setup Complete, type: endEvent, lane: HR_SPEC, page: 477}
+  - id: HAP-WNA-33
+    name: Monitor and Troubleshoot
+    page: 477
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Monitor and Troubleshoot", type: startEvent, lane: HR_SPEC, page: 477, next: [S01]}
+      - {id: S01, name: Audit workflow task configurations, type: userTask, lane: HR_SPEC, page: 477, next: [S02]}
+      - {id: S02, name: Check audit level settings, type: userTask, lane: HR_SPEC, page: 477, notes: "Ensure audit level is set to Low, Medium, or High for Oracle SOA Suite on the Manage Audit Policies page. If the Maintain Common Reference Objects feature is not enabled at the offering level, the setup task may not be visible.", next: [S03]}
+      - {id: S03, name: Review audit policies and reports, type: userTask, lane: HR_SPEC, page: 477, notes: Access the Audit Policies and Audit Reports work areas to get audit results about changes to task configurations., next: [S04]}
+      - {id: S04, name: Check for workflow task issues, type: exclusiveGateway, lane: HR_SPEC, page: 478, next: [{to: S05, label: "Task isn't getting assigned to approvers"}, {to: S06, label: "Assignees don't get a notification"}, {to: S07, label: "Assignees can't approve by email"}, {to: S08, label: Pending task prevents further update}]}
+      - {id: S05, name: Verify approval rule settings, type: userTask, lane: HR_SPEC, page: 478, notes: "Click Show Advanced Settings for the rule set and rules to ensure they are active and effective. If routing to an approval group, verify the group exists and has members. If using supervisory hierarchy, check manager positions, supervisor hierarchy depth, top participant definition, and automatic routing settings. Review rule conditions.", next: [S09]}
+      - {id: S06, name: Investigate notification issues, type: userTask, lane: HR_SPEC, page: 478, notes: "Look for the transaction in Transaction Console with an error. Withdraw if possible. Review error and logs. Check notifications list in global header or Worklist: Approvals and Notifications work area.", next: [S10]}
+      - {id: S07, name: Check email notification settings, type: userTask, lane: HR_SPEC, page: 478, notes: "Verify if the issue is email-only by checking other areas like notifications list or Worklist. Ensure Make notification actionable check box is selected in Notifications subtab. Confirm assignee hasn't already acted on the task elsewhere.", next: [S10]}
+      - {id: S08, name: Address pending task delays, type: userTask, lane: HR_SPEC, page: 479, notes: "Remind assignee to act on the task. Find out who created the task and check for errors. If recent upgrade caused the issue, resolve it. Withdraw the task if needed via Transaction Console.", next: [S10]}
+      - {id: S09, name: Check approval completion status, type: userTask, lane: HR_SPEC, page: 479, notes: Verify all approvers acted on the task. Check if any approver rejected. Review expiration policies in Deadlines subtab. Confirm task creator received notifications about errors., next: [S10]}
+      - {id: S10, name: Monitor workflow transactions, type: userTask, lane: HR_SPEC, page: 480, notes: "Use Transaction Manager: Transactions page in Transaction Console work area. Track statuses and download spreadsheets. Download diagnostic logs for failed transactions.", next: [S11]}
+      - {id: S11, name: Manage transaction actions, type: userTask, lane: HR_SPEC, page: 480, notes: "Select transactions and use Actions menu to set priority, manage transactions, or download spreadsheets. Use filters for keyword searches.", next: [S12]}
+      - {id: S12, name: Review transaction details, type: userTask, lane: HR_SPEC, page: 480, notes: "View approval history for in-progress/completed transactions. For failed transactions, review issues, diagnostic logs, and take corrective actions like reassigning or reconfiguring rules.", next: [S13]}
+      - {id: S13, name: Archive completed transactions, type: userTask, lane: HR_SPEC, page: 482, notes: "Run Archive Transaction Console Completed Transactions scheduled process. Ensure transactions meet criteria: Completed status for at least three months (default), all workflow tasks archived and purged.", next: [S14]}
+      - {id: S14, name: Edit data cache for stuck transactions, type: userTask, lane: HR_SPEC, page: 485, notes: Use Edit Data Cache action on Transaction Summary page. Enter XML path to correct or add nodes. Revert changes if needed., next: [S15]}
+      - {id: S15, name: Review employee vacation and delegation rules, type: userTask, lane: HR_SPEC, page: 486, notes: "Run Employee Vacation and Delegation Rules Report. Set From Date and To Date parameters. Choose Rule Status (Active, Inactive, or All). Ensure proper privileges are granted.", next: [S16]}
+      - {id: S16, name: Reassign pending approvals for inactive managers, type: userTask, lane: HR_SPEC, page: 487, notes: Run Reassign Pending Approvals for Terminations and Correct Invalid Supervisor Assignments Process. Set schedule to run at least once a day., next: [S17]}
+      - {id: S17, name: Process completed, type: endEvent, lane: HR_SPEC, page: 488}
+  - id: HAP-WNA-34
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: HAP-WFA
+  name: Workflow Approvals and Notifications
+  chapter: 2
+  page: 285
+  doc: impl_apps_workflow
+  processes:
+  - id: HAP-WFA-01
+    name: Configure Workflow Approvals and Notifications
+    page: 285
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Configure Workflow Approvals and Notifications", type: startEvent, lane: HR_SPEC, page: 285, next: [S01]}
+      - {id: S01, name: Enable Approval Routing Administration feature, type: userTask, lane: HR_SPEC, page: 285, notes: Navigate to the Offerings work area and enable the Approval Routing Administration feature at the offering level., next: [S02]}
+      - {id: S02, name: Access Application Extensions functional area, type: userTask, lane: HR_SPEC, page: 285, notes: "After enabling the feature, access the Application Extensions functional area to manage workflow tasks.", next: [S03]}
+      - {id: S03, name: Manage Task Configurations and Approval Groups, type: userTask, lane: HR_SPEC, page: 285, notes: Use the Manage Task Configurations and Manage Approval Groups tasks within Application Extensions to configure workflow tasks., next: [S04]}
+      - {id: S04, name: Configure approval settings in BPM Worklist, type: userTask, lane: HR_SPEC, page: 285, notes: "Most setup and configuration related to workflow is done in BPM Worklist. Depending on the offering, use a different functional area or tool if needed.", next: [S05]}
+      - {id: S05, name: Track workflow tasks in Transaction Console, type: userTask, lane: HR_SPEC, page: 286, notes: Use the Transactions page in the Transaction Console work area to keep track of workflow tasks and jump in when needed., next: [S06]}
+      - {id: S06, name: Access workflow data tables and APIs, type: userTask, lane: HR_SPEC, page: 286, notes: "Use tables starting with FND_BPM in the Oracle Fusion Cloud Applications Tables and Views for Common Features guide, or the Manage Tasks API in the REST API for Common Features guide. Do not query other tables or use undocumented APIs.", next: [E01]}
+      - {id: E01, name: Workflow Approvals and Notifications configured, type: endEvent, lane: HR_SPEC, page: 286, notes: Configuration of workflow approvals and notifications is complete.}
+  - id: HAP-WFA-02
+    name: Roles That Give Workflow Administrators Access
+    page: 286
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Workflow administrators need roles for access and management, type: startEvent, lane: HR_SPEC, page: 286, next: [S02]}
+      - {id: S02, name: Identify required workflow roles for product families, type: userTask, lane: HR_SPEC, page: 286, notes: "Administrators need a predefined family-specific workflow role to access and manage tasks. They also need BPM Workflow System Admin Role (BPMWorkflowAdmin) to define approval rules.", next: [S03]}
+      - {id: S03, name: Select appropriate role for administrators, type: exclusiveGateway, lane: HR_SPEC, page: 286, notes: Choose between family-specific roles or the All Domains Administrator Role based on administrator needs., next: [{to: S04, label: All product families}, {to: S05, label: Specific product family}]}
+      - {id: S04, name: Assign BPM Workflow All Domains Administrator Role, type: userTask, lane: HR_SPEC, page: 286, notes: "Use custom role with BPMWorkflowAllDomainsAdmin for administrators managing all product families. CAUTION: Assign only if access to all families is truly needed.", next: [S06]}
+      - {id: S05, name: Assign family-specific workflow role, type: userTask, lane: HR_SPEC, page: 286, notes: "Use custom role with appropriate family-specific roles (e.g., BPMWorkflowFINAdmin for Financials, BPMWorkflowHCMAdmin for Human Capital Management). Use corresponding roles for multiple families but not all.", next: [S06]}
+      - {id: S06, name: Assign roles to administrators, type: userTask, lane: HR_SPEC, page: 287, notes: All administrators can see to-do tasks. Only those with BPM Workflow All Domains Administrator Role or BPM Workflow System Admin Role have Skip Current Assignment action., next: [E01]}
+      - {id: E01, name: "Roles assigned: workflow administrators can access and manage tasks", type: endEvent, lane: HR_SPEC, page: 287}
+  - id: HAP-WFA-03
+    name: Search for Workflow Tasks to Configure
+    page: 287
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Search for Workflow Tasks to Configure, type: startEvent, lane: HR_SPEC, page: 287, next: [S02]}
+      - {id: S02, name: Navigate to Manage Task Configurations, type: userTask, lane: HR_SPEC, page: 287, notes: "Go to the Setup and Maintenance work area, then the Manage Task Configurations task in the Application Extensions functional area. May use a different functional area or another approval setup task depending on the offering.", next: [S03]}
+      - {id: S03, name: Run Search in BPM Worklist, type: userTask, lane: HR_SPEC, page: 287, notes: "In BPM Worklist, on the Task Configuration tab, run a search in the Tasks to be configured pane. The search is case-sensitive and searches against attributes like task title (on General subtab), application name, and category. It does not match against the task name seen in search results.", next: [S04]}
+      - {id: S04, name: Adjust Search Term if Necessary, type: userTask, lane: HR_SPEC, page: 287, notes: "If no results are returned or the desired tasks are not found, change the search term and try again. Use * to get all tasks in the search results.", next: [S05]}
+      - {id: S05, name: Include Active Versions if Needed, type: userTask, lane: HR_SPEC, page: 288, notes: Only default tasks are included in search results by default. Click Show and select the Active Versions check box to get both default and active tasks., next: [S06]}
+      - {id: S06, name: Select Task from Search Results, type: userTask, lane: HR_SPEC, page: 287, notes: Select the specific workflow task to configure from the search results., next: [S07]}
+      - {id: S07, name: Configure Selected Workflow Task, type: userTask, lane: HR_SPEC, page: 287, notes: Work on the specific workflow task in BPM Worklist. Most configuration applies to specific tasks after selecting from search results., next: [E01]}
+      - {id: E01, name: Workflow Task Configuration Complete, type: endEvent, lane: HR_SPEC, page: 287}
+  - id: HAP-WFA-04
+    name: Assignments and Routing
+    page: 288
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Define the Due Date and Expiration Policies for Workflow Tasks, type: startEvent, lane: HR_SPEC, page: 288, next: [S02]}
+      - {id: S02, name: Navigate to Manage Task Configurations, type: userTask, lane: HR_SPEC, page: 310, notes: "Go to the Setup and Maintenance work area, then go to the Manage Task Configurations task in the Application Extensions functional area.", next: [S03]}
+      - {id: S03, name: Open BPM Worklist and Edit Task Configuration, type: userTask, lane: HR_SPEC, page: 310, notes: "In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane. Select the task from the search results and click the Edit task icon in the toolbar.", next: [S04]}
+      - {id: S04, name: Open Deadlines subtab to set Due Date and Expiration Policies, type: userTask, lane: HR_SPEC, page: 310, notes: "Open the Deadlines subtab and make your changes. The due date reminds the assignee before it passes but doesn't expire the task. Expiration policies can cause the task to expire based on settings.", next: [S05]}
+      - {id: S05, name: Commit Task Configuration Changes, type: userTask, lane: HR_SPEC, page: 310, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out your changes., next: [E01]}
+      - {id: E01, name: Due Date and Expiration Policies defined for workflow task, type: endEvent, lane: HR_SPEC, page: 310}
+  - id: HAP-WFA-05
+    name: Define the Due Date and Expiration Policies for Workflow Tasks
+    page: 310
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Define Due Date and Expiration Policies for Workflow Tasks, type: startEvent, lane: HR_SPEC, page: 310, next: [S02]}
+      - {id: S02, name: Navigate to Task Configuration Setup, type: userTask, lane: HR_SPEC, page: 310, notes: Go to the Setup and Maintenance work area. Access Manage Task Configurations or another approval setup task in Application Extensions or a functional area., next: [S03]}
+      - {id: S03, name: Search for the Workflow Task, type: userTask, lane: HR_SPEC, page: 310, notes: "In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane.", next: [S04]}
+      - {id: S04, name: Open Task Configuration, type: userTask, lane: HR_SPEC, page: 310, notes: Select the task from search results and click the Edit task icon in the toolbar., next: [S05]}
+      - {id: S05, name: Open Deadlines Subtab, type: userTask, lane: HR_SPEC, page: 310, notes: Open the Deadlines subtab and make your changes., next: [S06]}
+      - {id: S06, name: Commit Task Configuration, type: userTask, lane: HR_SPEC, page: 310, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [S07]}
+      - {id: S07, name: Specify Due Date, type: userTask, lane: HR_SPEC, page: 311, notes: "On the Deadlines subtab, specify how much time to give approvers. For example, enter 14 days for the Due Date fields. This means the task is due 14 days after creation.", next: [S08]}
+      - {id: S08, name: Set Expiration Policies, type: userTask, lane: HR_SPEC, page: 311, notes: "Expand the Expiration Settings section. Indicate how the task would expire: Task Level (if all approvals aren't done within a time frame) or Assignee Level (if assignee doesn't act). Leave at Do Nothing if no expiration policy is desired.", next: [S09]}
+      - {id: S09, name: Configure Expiration Settings Based on Level, type: userTask, lane: HR_SPEC, page: 312, notes: "Enter a duration and optionally select the Exclude Saturday and Sunday check box. If Escalate or Renew is selected, indicate Maximum Escalation Levels (how many times to go up management chain) or Maximum Renewals (how many times task can get renewed).", next: [S10]}
+      - {id: S10, name: Review Expiration Behavior, type: userTask, lane: HR_SPEC, page: 312, notes: "Verify behavior: Sequential routing passes task to next assignee with new duration. Parallel routing gives current assignees time. Task Level expires if all approvals aren't done after first assignee is routed.", next: [S11]}
+      - {id: S11, name: Commit Changes to Roll Out, type: userTask, lane: HR_SPEC, page: 310, notes: Click the Commit task icon in the Tasks to be configured toolbar when ready to roll out changes., next: [E01]}
+      - {id: E01, name: Due Date and Expiration Policies Defined, type: endEvent, lane: HR_SPEC, page: 313, notes: The due date and expiration policies are now defined for the workflow task. The guide does not state further actions or outcomes after this point.}
+  - id: HAP-WFA-06
+    name: Workflow Notifications
+    page: 313
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Workflow Notifications", type: startEvent, lane: HR_SPEC, page: 313, next: [S01]}
+      - {id: S01, name: Manage Notification Mode, type: userTask, lane: HR_SPEC, page: 313, next: [S02]}
+      - {id: S02, name: Set Notification Mode, type: userTask, lane: HR_SPEC, page: 314, notes: "Select a value from the Notification Mode list: All (default), None, Email, or In-app. Click Save.", next: [S03]}
+      - {id: S03, name: Set Up Notification Scenarios, type: userTask, lane: HR_SPEC, page: 315, notes: "Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Click Notifications subtab. Add Notification scenarios by selecting Task Status (e.g., Alerted, Update, Update Outcome, All other actions) and Recipient (Assignees, Initiator, Approvers, Owner, Reviewers, Additional Assignees). For Additional Assignees, use Expression Builder to specify XPATH or email address. Click Commit task icon.", next: [S04]}
+      - {id: S04, name: Set Up Reminders, type: userTask, lane: HR_SPEC, page: 316, notes: "On Notifications subtab, select Enable Reminder check box. Select number of reminders from Repeat list. Select Initiating Action (After Assignment or Before Expiration). Define frequency for first reminder and time between reminders. Click Commit task icon.", next: [S05]}
+      - {id: S05, name: Set Up Task Aggregation, type: userTask, lane: HR_SPEC, page: 317, notes: "Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Click Configuration subtab. In Miscellaneous section, select a value from Task Aggregation list: None, Once per task, or Once per stage. Click Commit task icon.", next: [S06]}
+      - {id: S06, name: Remove Prefix from Subject Lines and Titles, type: userTask, lane: HR_SPEC, page: 318, notes: "Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Click Notifications subtab. For any notification scenarios, select Exclude Notification Prefix check box. Click Commit task icon.", next: [S07]}
+      - {id: S07, name: Show Approve and Reject Options in Notifications, type: userTask, lane: HR_SPEC, page: 319, notes: "Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Click Access subtab. In Actions section, select No Signature Required for Signature Policy list. Click Configuration subtab. In Approval Pre-conditions section, select Optional for Approve and Reject lists. Ensure Perform update outcome only from task form check box isn't selected. Click Commit task icon.", next: [S08]}
+      - {id: S08, name: Sync In-App Notifications for All Users, type: userTask, lane: HR_SPEC, page: 320, notes: "Run Synchronize Notifications in Global Header#scheduled process on a regular basis. Click Schedule New Process in Scheduled Processes. Leave type as Job. Search for and select Synchronize Notifications in Global Header. Use Advanced option to schedule the process (recommended every two hours). Submit the process.", next: [S09]}
+      - {id: S09, name: Add Header Content to Workflow Email Notifications, type: userTask, lane: HR_SPEC, page: 321, notes: "Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Open Notifications subtab. For specific notification scenarios, click icon in Notification Header column. In Edit Notification Message dialog box, enter text or HTML in Notification Message field (e.g., 'Oracle' for company name, '<img src=\"...\"...' for logo). Click Save.", next: [S10]}
+      - {id: S10, name: Set Up From Field in Workflow Email Notifications, type: userTask, lane: HR_SPEC, page: 322, notes: "Make sure Sender Policy Framework (SPF) is set up and email address is valid. Set From and Reply To Email Address Configuration Enabled profile option to Yes at Site level. Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Open Notifications subtab. Click Expand More icon. Select one of Email: From and Reply To address options (Default email address, Submitter, or specific email address). Click Save.", next: [S11]}
+      - {id: S11, name: Add Sender Name to the From Field, type: userTask, lane: HR_SPEC, page: 323, notes: "Click Notifications icon in global header > Show All > Notifications page > Worklist button. In BPM Worklist, click user name and select Administration. On Application Preferences page, go to Notification section. Select one of Email \"From:\" Display Name options (Specify text, Submitter, or Previous Approver). Click Save.", next: [S12]}
+      - {id: S12, name: Set Up Attachments in Workflow Email Notifications, type: userTask, lane: HR_SPEC, page: 324, notes: "Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Click Notifications subtab. Expand More section. Select or deselect Send task attachments with email notifications check box. Click Commit task icon.", next: [S13]}
+      - {id: S13, name: Set Maximum Number and Size of Attachments, type: userTask, lane: HR_SPEC, page: 325, notes: "Click Notifications icon in global header > Show All > Notifications page > Worklist button. In BPM Worklist, click user name and select Administration. On Application Preferences page, go to Notification section. Enter whole number for Maximum Number of Email Attachments field. Enter whole number up to 10 for Maximum Size of Email Attachments (in MB) field. Click Save.", next: [S14]}
+      - {id: S14, name: Send Test Workflow Email Notifications to One Address, type: userTask, lane: HR_SPEC, page: 326, notes: "Click Notifications icon in global header > Show All > Notifications page > Worklist button. In BPM Worklist, click user name and select Administration. On Application Preferences page, click Test Notification Email Address icon. Enter email address in Test Notification Email Address field. Click OK and Save.", next: [S15]}
+      - {id: S15, name: More Setup for Workflow Email Notifications, type: userTask, lane: HR_SPEC, page: 327, notes: "Go to Setup and Maintenance > Manage Task Configurations. In BPM Worklist, search for the workflow task in Tasks to be configured pane. Select the task and click Edit task icon. Click Notifications subtab. Expand More section. Check or uncheck Make notification secure (exclude details), Hide End User Web URL in notifications, Make notification actionable, Send task attachments with email notifications. Click Commit task icon.", next: [E01]}
+      - {id: E01, name: Workflow Notifications configured, type: endEvent, lane: HR_SPEC, page: 327}
+  - id: HAP-WFA-07
+    name: Define Where and How Users Can Act On Workflow Tasks
+    page: 333
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Upload Modified Layout Template, type: startEvent, lane: HR_SPEC, page: 333, next: [S02]}
+      - {id: S02, name: Open report in Custom folder and view list, type: userTask, lane: HR_SPEC, page: 333, notes: Click Edit for the report within the Custom folder if not already open. Click View a list link., next: [S03]}
+      - {id: S03, name: Create layout template, type: userTask, lane: HR_SPEC, page: 333, notes: Click the Create icon on the table toolbar., next: [S04]}
+      - {id: S04, name: Upload layout file, type: userTask, lane: HR_SPEC, page: 333, notes: "In the Upload or Generate Layout section, click Upload. Upload your edited .rtf file with a unique layout name.", next: [S05]}
+      - {id: S05, name: Set default layout and save report, type: userTask, lane: HR_SPEC, page: 333, notes: "Back on the page for editing the report, go back to the list view. Select the Default Layout checkbox for your layout template. Click the Save Report icon.", next: [S06]}
+      - {id: S06, name: Configure workflow task actions, type: userTask, lane: HR_SPEC, page: 334, notes: "Go to Setup and Maintenance work area, then Manage Task Configurations in the Application Extensions functional area. In BPM Worklist, on the Task Configuration tab, search for the workflow task in the Tasks to be configured pane.", next: [S07]}
+      - {id: S07, name: Edit task configuration, type: userTask, lane: HR_SPEC, page: 334, notes: Select the task from search results and click the Edit task icon in the toolbar. Open the Configuration subtab., next: [S08]}
+      - {id: S08, name: Configure update and comment settings, type: userTask, lane: HR_SPEC, page: 334, notes: "Select Perform update outcome only from task form check box in the Approval Pre-conditions section to restrict updates to application. Select an option for Approve and Reject lists (Required, Optional, or Not allowed) to control comments.", next: [S09]}
+      - {id: S09, name: Configure signature policy and commit changes, type: userTask, lane: HR_SPEC, page: 334, notes: "Click the Access tab. Select a value for the Signature Policy list (No Signature Required or Password Required). Click the Commit task icon to roll out changes.", next: [E01]}
+      - {id: E01, name: "Workflow Task Actions configured: Note on new tasks only", type: endEvent, lane: HR_SPEC, page: 334, notes: "These settings apply only to new tasks that users submit after finishing these steps, not to tasks already in progress. For in-app UIs, validation applies right before approving or rejecting."}
+  - id: HAP-WFA-08
+    name: Change Workflow Task Titles
+    page: 334
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Workflow task titles shown in notifications need to be changed, type: startEvent, lane: HR_APP_ADMIN, page: 334, next: [S02]}
+      - {id: S02, name: In Setup and Maintenance open Manage Task Configurations or another approval setup task, type: userTask, lane: HR_APP_ADMIN, page: 334, next: [S03]}
+      - {id: S03, name: On the Task Configuration tab of BPM Worklist open the task, type: userTask, lane: HR_APP_ADMIN, page: 334, next: [S04]}
+      - {id: S04, name: "Define the task title, and a separate title for each language that needs one", type: userTask, lane: HR_APP_ADMIN, page: 335, next: [S05]}
+      - {id: S05, name: "Click the Commit task icon to roll out the change; it applies only to tasks submitted afterwards", type: userTask, lane: HR_APP_ADMIN, page: 335, next: [E01]}
+      - {id: E01, name: Task titles updated, type: endEvent, lane: HR_APP_ADMIN, page: 335}
+  - id: HAP-WFA-09
+    name: Workflow Task Life Cycle
+    page: 335
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Workflow Task Life Cycle", type: startEvent, lane: HR_SPEC, page: 335, next: [S01]}
+      - {id: S01, name: Define a Single Title for All Languages, type: userTask, lane: HR_SPEC, page: 335, notes: "If different titles are needed for specific languages, skip this section and follow the steps in the next section.", next: [S02]}
+      - {id: S02, name: "Define what's shown as the title at runtime", type: userTask, lane: HR_SPEC, page: 335, notes: "Use the expression builder to define what's shown as the title at runtime.", next: [S03]}
+      - {id: S03, name: Click OK, type: userTask, lane: HR_SPEC, page: 335, next: [S04]}
+      - {id: S04, name: Click the Commit task icon in the Tasks to be configured toolbar, type: userTask, lane: HR_SPEC, page: 335, notes: Roll out your changes when ready., next: [S05]}
+      - {id: S05, name: Define Different Titles for Specific Languages, type: userTask, lane: HR_SPEC, page: 335, notes: Repeat these steps for each language where you want to override the predefined title., next: [S06]}
+      - {id: S06, name: Click the second Title icon after the Title field, type: userTask, lane: HR_SPEC, page: 335, notes: On the General subtab., next: [S07]}
+      - {id: S07, name: Select a language in the Locale list, type: userTask, lane: HR_SPEC, page: 335, notes: In the Translations dialog box., next: [S08]}
+      - {id: S08, name: Click the Add Row icon, type: userTask, lane: HR_SPEC, page: 335, next: [S09]}
+      - {id: S09, name: Enter the title key and locale name, type: userTask, lane: HR_SPEC, page: 335, notes: "In the Key column, enter whatever you want to identify this title with. In the column with the locale name, enter the title that users see. Use numbers in braces for variables (e.g., {0}, {1}).", next: [S10]}
+      - {id: S10, name: Edit the title if it has variables, type: userTask, lane: HR_SPEC, page: 335, notes: "Click the Edit icon. In the Edit Arguments dialog box, click the Expression Builder icon in the Value column.", next: [S11]}
+      - {id: S11, name: "Define what's shown in the title at runtime", type: userTask, lane: HR_SPEC, page: 335, notes: "Use the expression builder to define what's shown in the title at runtime instead of the variable.", next: [S12]}
+      - {id: S12, name: Click OK to get back to the Translations dialog box, type: userTask, lane: HR_SPEC, page: 335, next: [S13]}
+      - {id: S13, name: Add more rows and define more titles if needed, type: userTask, lane: HR_SPEC, page: 335, notes: Optionally add more rows and define more titles in the Translations dialog box for this language., next: [S14]}
+      - {id: S14, name: Select the title to use and click OK, type: userTask, lane: HR_SPEC, page: 335, notes: "In the Translations dialog box, select the title to use for this language, and click OK.", next: [S15]}
+      - {id: S15, name: Click the Commit task icon in the Tasks to be configured toolbar, type: userTask, lane: HR_SPEC, page: 335, notes: Roll out your changes when ready., next: [S16]}
+      - {id: S16, name: Set When to Automatically Dismiss or Withdraw Workflow Tasks, type: userTask, lane: HR_SPEC, page: 335, notes: "FYI tasks must be dismissed. For FYI tasks, the FND_NOTIFICATION_EXP_PERIOD profile option controls when they are eligible to be automatically dismissed.", next: [S17]}
+      - {id: S17, name: Set the FYI Notifications Expiration Period, type: userTask, lane: HR_SPEC, page: 336, notes: "In the Setup and Maintenance work area, go to the Manage Applications Core Administrator Profile Values task in the Application Extensions functional area. Leave the profile option with the default value of 7 at the Site level, or replace it with a different number.", next: [S18]}
+      - {id: S18, name: Set when All Other Tasks are Eligible to Be Automatically Withdrawn, type: userTask, lane: HR_SPEC, page: 336, notes: "All other tasks (the ones that aren't FYI) are eligible to be automatically withdrawn if both of these things happen: The expiration settings for the particular task is set to Do Nothing on the Deadlines subtab, within the Task Configuration tab in BPM Worklist. Assignees don't take action to send the task to a final status within 180 days after the task was created.", next: [S19]}
+      - {id: S19, name: Set when Eligible Tasks Are Automatically Dismissed or Withdrawn, type: userTask, lane: HR_SPEC, page: 336, notes: "FYI tasks: A process runs every three days, starting the first day of each month. All other tasks: A process runs every three days, starting the second day of each month.", next: [S20]}
+      - {id: S20, name: Set Profile Option Values, type: userTask, lane: HR_SPEC, page: 336, next: [S21]}
+      - {id: S21, name: Define the Due Date and Expiration Policies for Workflow Tasks, type: userTask, lane: HR_SPEC, page: 336, next: [S22]}
+      - {id: S22, name: "How do I update existing setup data?", type: userTask, lane: HR_SPEC, page: 336, next: [S23]}
+      - {id: S23, name: How Workflow Tasks Are Archived and Purged, type: userTask, lane: HR_SPEC, page: 336, notes: "Workflow tasks with a final status of Completed, Errored, Expired, or Withdrawn can be archived and purged. In progress tasks with statuses like Assigned, Information Requested, or Suspended aren't eligible.", next: [S24]}
+      - {id: S24, name: Archive, type: userTask, lane: HR_SPEC, page: 337, notes: "Tasks are automatically archived once a day without you having to set anything up. The process runs in this order: Extract Workflow Tasks for Archive, Process Translations for Workflow Tasks Archive, Upload Workflow Task Attachments for Archive.", next: [S25]}
+      - {id: S25, name: Purge, type: userTask, lane: HR_SPEC, page: 337, notes: Archived tasks that were last updated over 30 days ago are purged without you doing any setup. The purge runs daily at midnight., next: [S26]}
+      - {id: S26, name: Submit Scheduled Processes and Process Sets, type: userTask, lane: HR_SPEC, page: 338, next: [S27]}
+      - {id: S27, name: View Status and Other Details for Scheduled Processes, type: userTask, lane: HR_SPEC, page: 338, next: [S28]}
+      - {id: S28, name: Oracle Fusion Cloud Applications Tables and Views for Common Features, type: userTask, lane: HR_SPEC, page: 338, next: [S29]}
+      - {id: S29, name: Set Up the Approvals Work Area, type: userTask, lane: HR_SPEC, page: 338, notes: "By default, when users click Navigator > Tools > Worklist, they get the Worklist: Notifications and Approvals work area. You can set things up so that they get the Approvals work area instead with Navigator > Tools > Approvals.", next: [S30]}
+      - {id: S30, name: Ensure your environment is enabled for hybrid search, type: userTask, lane: HR_SPEC, page: 338, notes: "In the Setup and Maintenance work area, on the Setup page, open the Tasks panel tab and click Review Topology. If you don't see this link, ask your security administrator to give you the Review Topology Manager (ASM_REVIEW_TOPOLOGY_HIERARCHY) privilege.", next: [S31]}
+      - {id: S31, name: Validate Oracle Hybrid Search, type: userTask, lane: HR_SPEC, page: 338, notes: "In the Diagnostic Tests tab, select the Enterprise Application Configuration subtab. In the Enterprise Application list, search for and select Oracle Hybrid Search. There are two Validate External Enterprise Application Endpoint URL rows, one with an active Run icon. Click the Run icon in the Validate External Enterprise Application Endpoint URL row in which it's available.", next: [S32]}
+      - {id: S32, name: Wait for process to complete and check URL, type: userTask, lane: HR_SPEC, page: 338, notes: Wait a few minutes for the process to complete. The Validate Enterprise Application and Module Endpoint URLs page should show a URL in the External Endpoint URL column for Oracle Hybrid Search., next: [S33]}
+      - {id: S33, name: Run Create Approvals Search Index scheduled process, type: userTask, lane: HR_SPEC, page: 338, notes: "In the Scheduled Processes work area, run the Create Approvals Search Index scheduled process, which batches processing to build an index of workflows. Don't schedule this to run on a recurring basis.", next: [S34]}
+      - {id: S34, name: Reingest tasks in the index if needed, type: userTask, lane: HR_SPEC, page: 338, notes: "In some cases, you might need to run the process again in the future. In the Process Details, set the Reingest optional parameter to Yes and enter a date from which to ingest tasks.", next: [S35]}
+      - {id: S35, name: Wait for the Create Approvals Search Index process to finish running, type: userTask, lane: HR_SPEC, page: 338, next: [S36]}
+      - {id: S36, name: Set Up the Approvals Work Area Complete, type: endEvent, lane: HR_SPEC, page: 338}
+  - id: HAP-WFA-10
+    name: Set Up the Approvals Work Area
+    page: 338
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Set Up the Approvals Work Area", type: startEvent, lane: HR_SPEC, page: 338, next: [S01]}
+      - {id: S01, name: Ensure environment is enabled for hybrid search, type: userTask, lane: HR_SPEC, page: 338, notes: "If the Approvals work area is enabled, it replaces the Worklist: Notifications and Approvals work area. If you don't see Review Topology Manager (ASM_REVIEW_TOPOLOGY_HIERARCHY) privilege, ask your security administrator to give you this privilege.", next: [S02]}
+      - {id: S02, name: Review Topology and Validate Oracle Hybrid Search, type: userTask, lane: HR_SPEC, page: 338, notes: "In the Setup and Maintenance work area, on the Setup page, open the Tasks panel tab and click Review Topology. In the Diagnostic Tests tab, select the Enterprise Application Configuration subtab. In the Enterprise Application list, search for and select Oracle Hybrid Search. There are two Validate External Enterprise Application Endpoint URL rows, one with an active Run icon. Click the Run icon in the Validate External Enterprise Application Endpoint URL row in which it's available. Wait a few minutes for the process to complete. The Validate Enterprise Application and Module Endpoint URLs page should show a URL in the External Endpoint URL column for Oracle Hybrid Search.", next: [S03]}
+      - {id: S03, name: Run Create Approvals Search Index scheduled process, type: userTask, lane: HR_SPEC, page: 338, notes: "In the Scheduled Processes work area, run the Create Approvals Search Index scheduled process, which batches processing to build an index of workflows. Don't schedule this to run on a recurring basis. This process creates search indexes for existing workflow tasks. The search engine for the Approvals work area uses these indexes. In some cases, you might need to run the process again in the future, for example to apply new settings or features retroactively to existing tasks. In the Process Details, to reingest tasks in your index after an initial run set the following options: Select Yes for the Reingest optional parameter. In the From optional parameter, enter a date from which to ingest tasks. If you leave this blank, all tasks are ingested. When you reingest, the existing index is dropped after 14 days of workflows are ingested and used in the new index. The new index and the application remain available, but the open approvals count may be lower while background tasks are ingesting remaining tasks.", next: [S04]}
+      - {id: S04, name: Make sure the Create Approvals Search Index process is done running, type: userTask, lane: HR_SPEC, page: 338, next: [S05]}
+      - {id: S05, name: "Set the Approval Requests UI Enabled (ORA_FND_APPROVALS) profile option", type: userTask, lane: HR_SPEC, page: 339, notes: "In the Setup and Maintenance work area, go to the Manage Applications Core Administrator Profile Values task in the Application Extensions functional area. On the Manage Applications Core Administrator Profile Values page, search for and select the Approval Requests UI Enabled profile option. In the Profile Values section, set the profile value depending on whether you want the Approvals work area to be available to all users or only some users.", next: [S06]}
+      - {id: S06, name: Configure Profile Values for Approval Requests UI Enabled, type: userTask, lane: HR_SPEC, page: 339, notes: "- For all users, select Yes in the Profile Value column for the Site level.\n- For only some users:\na. Leave the profile value set to No at the Site level.\nb. Click the New icon on the toolbar.\nc. In the new row, select User in the Profile Level column.\nd. In the User Name column, select the user you want to make the work area available to.\ne. Select Yes in the Profile Value column.\nf. Repeat steps ii through v to add more users.", next: [S07]}
+      - {id: S07, name: Click Save and Close, type: userTask, lane: HR_SPEC, page: 339, next: [E01]}
+      - {id: E01, name: Approvals work area available to users, type: endEvent, lane: HR_SPEC, page: 339, notes: Users can get to the Approvals work area next time they sign in.}
+  - id: HAP-WFA-11
+    name: Set Up the Worklist Region on My Dashboard
+    page: 339
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Set Up the Worklist Region on My Dashboard", type: startEvent, lane: HR_SPEC, page: 339, next: [S01]}
+      - {id: S01, name: Set the Approval Requests UI Enabled profile option, type: userTask, lane: HR_SPEC, page: 339, notes: "Navigate to Setup and Maintenance > Manage Applications Core Administrator Profile Values in Application Extensions. Search for and select the Approval Requests UI Enabled profile option.", next: [S02]}
+      - {id: S02, name: Set Profile Value for all users or only some users, type: exclusiveGateway, lane: HR_SPEC, page: 339, notes: Choose whether the Approvals work area is available to all users or only specific users., next: [{to: S03, label: For all users}, {to: S04, label: For only some users}]}
+      - {id: S03, name: Set Profile Value to Yes at Site level, type: userTask, lane: HR_SPEC, page: 339, notes: Select Yes in the Profile Value column for the Site level., next: [S05]}
+      - {id: S04, name: Set Profile Value to No at Site level and add users, type: userTask, lane: HR_SPEC, page: 339, notes: "Leave the profile value set to No at the Site level. Click the New icon on the toolbar. In the new row, select User in the Profile Level column. In the User Name column, select the user you want to make the work area available to. Select Yes in the Profile Value column. Repeat steps ii through v to add more users.", next: [S05]}
+      - {id: S05, name: Click Save and Close, type: userTask, lane: HR_SPEC, page: 339, notes: Users can get to the Approvals work area next time they sign in., next: [S06]}
+      - {id: S06, name: Set Up the Worklist Region on My Dashboard, type: userTask, lane: HR_SPEC, page: 340, notes: "The Worklist: Notifications and Approvals region displays the workflow tasks assigned to the user. You can add this region to My Dashboard for all users, and set the Welcome Dashboard Worklist Timeout Interval (ATK_HOME_PAGE_WORKLIST_TIMEOUT) profile option.", next: [S07]}
+      - {id: S07, name: "Add the Worklist: Notifications and Approvals region to My Dashboard", type: userTask, lane: HR_SPEC, page: 340, notes: "Click Navigator > Others > My Dashboard. If the Page Composer isn't active, click the Activate a sandbox link in the warning dialog box to activate a sandbox with that tool. Click your initials in the global header, and select Edit Pages in the Administration menu group. Click the Add Content button where you want to place the region. Open the Application Content folder in the Add Content dialog box. Click Add for the Worklist: Notifications and Approvals item. Click Close. Save your work, and then click the Close button.", next: [S08]}
+      - {id: S08, name: Define the Timeout Interval, type: userTask, lane: HR_SPEC, page: 340, notes: "When users open My Dashboard and it contains the Worklist: Notifications and Approvals region, data for the region is retrieved. The Welcome Dashboard Worklist Timeout Interval profile option determines how long to continue retrieving before timing out and displaying no data. In the Setup and Maintenance work area, use Functional Area: Application Extensions > Task: Manage Application Toolkit Administrator Profile Values. If you don't see this task, make sure that the Application Toolkit Component Maintenance feature is enabled at the offering level in the Offerings work area. On the Manage Application Toolkit Administrator Profile Values page, set the Welcome Dashboard Worklist Timeout Interval profile option. If you don't set a value for this profile option, which is blank by default, then the region doesn't time out. Retrieving data for the Worklist region affects the performance of My Dashboard as a whole. So, select a value for this profile option if your users have the Worklist region on My Dashboard and notice performance issues. After the timeout, users can refresh the region to try retrieving the data again.", next: [E01]}
+      - {id: E01, name: Worklist Region Added and Timeout Interval Defined, type: endEvent, lane: HR_SPEC, page: 340}
+  - id: HAP-WFA-12
+    name: Monitor and Troubleshoot
+    page: 340
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Monitor and Troubleshoot", type: startEvent, lane: HR_SPEC, page: 340, next: [S01]}
+      - {id: S01, name: "Add Worklist: Notifications and Approvals content", type: userTask, lane: HR_SPEC, page: 340, notes: "Click Add Content button where you want to place the region. Open Application Content folder in Add Content dialog box. Click Add for Worklist: Notifications and Approvals item. Click Close. Save work and click Close.", next: [S02]}
+      - {id: S02, name: Define Welcome Dashboard Worklist Timeout Interval, type: userTask, lane: HR_SPEC, page: 340, notes: "In Setup and Maintenance work area, use Functional Area: Application Extensions. Use Task: Manage Application Toolkit Administrator Profile Values. If task not seen, ensure Application Toolkit Component Maintenance feature is enabled at offering level in Offerings work area. Set Welcome Dashboard Worklist Timeout Interval profile option. Default is blank (no timeout). Select value if users have region on My Dashboard and notice performance issues. After timeout, users can refresh region to try retrieving data again.", next: [S03]}
+      - {id: S03, name: Audit Changes Made to Task Configurations, type: userTask, lane: HR_SPEC, page: 341, notes: "Use Audit Reports work area to get audit results. Search on Product: Oracle SOA Suite (SOA). Event Type: SOA DT@RT Change.", next: [S04]}
+      - {id: S04, name: Check Audit Policies Setup, type: userTask, lane: HR_SPEC, page: 341, notes: "Workflow tasks are audited as long as audit level is set to Low, Medium, or High for Oracle SOA Suite on Manage Audit Policies page. Check setup in Setup and Maintenance work area using Manage Audit Policies task in Application Extensions functional area. If task not seen, ensure Maintain Common Reference Objects feature is enabled at offering level.", next: [S05]}
+      - {id: S05, name: "Check Task Isn't Getting Assigned to Approvers", type: userTask, lane: HR_SPEC, page: 341, notes: "If users see message that approval history can't be displayed, check rule set and rules. Click Show Advanced Settings icon for rule set and rules to make sure both are active and effective. If rule routes to approval group, ensure group exists and has members. If list builder uses supervisory hierarchy: check enough manager positions, supervisor hierarchy goes up far enough from task creator or person task created for, top participant defined in rule, rule not configured to always route to implementation user instead of managers. Review rules to make sure conditions have enough information to be true. If rule defined to automatically approve or reject, ask task creator to try submitting transaction again.", next: [S06]}
+      - {id: S06, name: "Check Assignees Don't Get a Notification", type: userTask, lane: HR_SPEC, page: 341, notes: "In Transaction Console work area, look for transaction with error. If available as option, withdraw transaction. Otherwise, review error and logs if any, and address issue.", next: [S07]}
+      - {id: S07, name: "Check Assignees Can't Approve By Email", type: userTask, lane: HR_SPEC, page: 342, notes: "Confirm issue with notification. Task creator or current assignee can check tasks with errors in notifications list in global header or Worklist: Approvals and Notifications work area. Check if email-only issue; can assignee approve from somewhere else? If not, open task configuration and make sure Make notification actionable check box is selected in More section of Notifications subtab. Did assignee already take action on task elsewhere, outside email?", next: [S08]}
+      - {id: S08, name: Check Pending Task Prevents Further Update, type: userTask, lane: HR_SPEC, page: 342, notes: "If no movement on task for a while, future approvers can't act. Could be nothing wrong; remind assignee to act. Find out who created task and check if there's an error with the task. If recently had upgrade and error wasn't already there before upgrade, resolve issue. If creator wants to withdraw task, whether there's an error or not, they can do that themselves or have you withdraw for them from Transaction Console work area.", next: [S09]}
+      - {id: S09, name: "Check Approvals Are Complete But Result Isn't Reflected", type: userTask, lane: HR_SPEC, page: 342, notes: "Even though workflow task has Completed status, expected next action might not have happened. Check if all approvers acted on the task; did any approver reject? Has task expired? Check task configuration to see if expiration policies are set on Deadlines subtab. Task creator should have received notification if it expired. Did task creator get any notifications about errors with the task? In Worklist: Notifications and Approvals work area, they should select Any for Status filter to make sure they review all notifications. Note: If Approvals work area is enabled, it replaces Worklist: Notifications and Approvals work area.", next: [S10]}
+      - {id: S10, name: Manage Workflow Transactions in Transaction Console, type: userTask, lane: HR_SPEC, page: 343, notes: "Use Transaction Manager: Transactions page in Transaction Console work area to manage transactions. Track transaction statuses and download spreadsheets with information about transactions. Download and review diagnostic logs for transactions. Depending on access, might be able to reassign or recover the transaction.", next: [S11]}
+      - {id: S11, name: Find Transactions, type: userTask, lane: HR_SPEC, page: 343, notes: "Click Navigator > Tools > Transaction Console. If tabs, make sure on Transaction Summary tab. On Transaction Manager: Transactions page, check Last Refresh time stamp after page title to see when transaction statuses were last updated. Click Refresh icon if needed; can refresh any time as long as someone else didn't already start a refresh. Can also click Refresh icon for specific row in table to refresh individual transactions. Also, Refresh Transaction Administrator Console Transaction Status scheduled process automatically runs to refresh the statuses. View transactions with status matching default Status filter, e.g., Failed. Remove filter to get results for all statuses. Use search and filters to apply own criteria, e.g., find transactions that are priority 1 or submitted by specific person, or use more performant fields. Can use search to find results based on keywords in Name or Process Name column, or specifically use Name or Process Name filters. Name is the person or object workflow task applies to; process reflects type of workflow task. Can personalize filters to add or hide filters and create saved searches for future use. Recommended to use more performant Assignee Name field instead of Assigned To, and select Assignee Role field to search for transactions assigned to specified role. If Submitted By field is part of saved search, may be prompted to re-create search to take advantage of more performant Submitted By field.", next: [S12]}
+      - {id: S12, name: Act On Transactions Without Opening Details, type: userTask, lane: HR_SPEC, page: 343, notes: "Select one or more transactions from results table. Optionally use Priority menu to set issue priority so can later filter on priority to find these transactions. Open Actions menu and select an action. If selected more than one transaction, see only actions that can apply to all of them.", next: [S13]}
+      - {id: S13, name: Use Transaction Details, type: userTask, lane: HR_SPEC, page: 343, notes: "What you can see and do in transaction details depends on transaction status and access. For transactions in progress or completed, might see approval history showing who already approved and current assignee if any.", next: [S14]}
+      - {id: S14, name: Manage Included Sections in Logs, type: userTask, lane: HR_SPEC, page: 347, notes: "Create and set profile options to include Rule Details, Audit Trail, Task Level Configuration and Transaction History sections in diagnostic logs for any pending or failed transactions in transaction details page in Transaction Console work area. If users have access to these sections, they can download logs with audit trail history, rule details, and review configuration and approval history for tasks that need attention. Audit Trail section shows approval history. Rule Details section shows rule details for a transaction; dependent on inclusion of audit trail. Task Level Configuration section shows details of current task configuration in BPM Worklist for the process type of selected transaction. Transaction History section shows all approval stages a transaction has passed through based on approval rule configuration; dependent on inclusion of audit trail. Sections' inclusion controlled using two profile options: HRC_TXN_TAC_DISABLE_RULE_AUDIT_TRAIL disables audit trail segment and rule details; if audit trail disabled, task level configuration isn't available and that section isn't included; also disables Rule Details section. Might disable audit trail and other sections in cases where there's a performance issue. HRC_TXN_TAC_DISABLE_EXTN_LOG disables Task Level Configuration section; need to create this profile option to use it.", next: [S15]}
+      - {id: S15, name: Create Profile Option HRC_TXN_TAC_DISABLE_EXTN_LOG, type: userTask, lane: HR_SPEC, page: 348, notes: "In Setup and Maintenance work area, go to Manage Applications Core Profile Options task in Application Extensions functional area for your offering. On Manage Applications Core Profile Options page, click New icon. On Create Profile Option page, enter HRC_TXN_TAC_DISABLE_EXTN_LOG as profile option code. Enter display name that can easily remember to help find later, e.g., Disable Diagnostic Log. From Application list, select Common Work Setup. From Module list, select Application Common. Specify a start date. Click Save and Close. On Manage Profile Options page, make sure new profile option is selected in Search Results: Profile Options subsection. In <Profile Option>: Profile Option Levels subsection, select Enabled and Updatable check boxes for Site level. Save work.", next: [S16]}
+      - {id: S16, name: Set Profile Options HRC_TXN_TAC_DISABLE_EXTN_LOG and HRC_TXN_TAC_DISABLE_RULE_AUDIT_TRAIL, type: userTask, lane: HR_SPEC, page: 348, notes: "In Setup and Maintenance work area, go to Manage Applications Core Administrator Profile Values task in Application Extensions functional area. Set profile options at Site level depending on what sections want to include. Table shows: If HRC_TXN_TAC_DISABLE_RULE_AUDIT_TRAIL exists False, Audit Trail, Rule Details, and Task Level Configuration sections included. If HRC_TXN_TAC_DISABLE_RULE_AUDIT_TRAIL exists True, Audit Trail, Rule Details, and Task Level Configuration sections not included; if HRC_TXN_TAC_DISABLE_EXTN_LOG is set to false or doesn't exist, Transaction History section included. If HRC_TXN_TAC_DISABLE_RULE_AUDIT_TRAIL exists Not set, only Transaction History section included, if HRC_TXN_TAC_DISABLE_EXTN_LOG exists and is set to false or doesn't exist. If HRC_TXN_TAC_DISABLE_EXTN_LOG exists True, Task Level Configuration and Transaction History sections not included; if HRC_TXN_TAC_DISABLE_RULE_AUDIT_TRAIL is set to False or doesn't exist, Audit Trail, Rule Details, and Task Level Configuration, and Transaction History sections included; if HRC_TXN_TAC_DISABLE_RULE_AUDIT_TRAIL is set to True, Audit Trail, Rule Details, and Task Level Configuration sections aren't included because they're part of audit trail segment, but Transaction History section is included. If HRC_TXN_TAC_DISABLE_EXTN_LOG exists Not set, same as if set to False.", next: [S17]}
+      - {id: S17, name: Create Profile Option TAC_DISCLOSE_APPROVAL_HISTORY, type: userTask, lane: HR_SPEC, page: 349, notes: "In Setup and Maintenance work area, go to Manage Applications Core Profile Options task in Application Extensions functional area for your offering. On Manage Applications Core Profile Options page, click New icon. On Create Profile Option page, enter TAC_DISCLOSE_APPROVAL_HISTORY as profile option code. Enter display name that can easily remember to help find later, e.g., Transaction Console Disclose Approval History. From Application list, select Common Work Setup. From Module list, select Common Architecture. Specify a start date. Click Save and Close. On Manage Profile Options page, make sure new profile option is selected in Search Results: Profile Options subsection. In <Profile Option>: Profile Option Levels subsection, select Enabled and Updatable check boxes for Site level. Save work.", next: [S18]}
+      - {id: S18, name: Set Profile Option TAC_DISCLOSE_APPROVAL_HISTORY, type: userTask, lane: HR_SPEC, page: 349, notes: "In Setup and Maintenance work area, go to Manage Applications Core Administrator Profile Values task in Application Extensions functional area. Set TAC_DISCLOSE_APPROVAL_HISTORY profile option to true at Site level. If set to true, Approval History section will be in collapsed mode and users need to expand to view details. If set to false or if profile option isn't defined, then approval history displays after opening the transaction.", next: [S19]}
+      - {id: S19, name: Archive and Purge Transactions, type: userTask, lane: HR_SPEC, page: 350, notes: "Run Archive Transaction Console Completed Transactions scheduled process to remove transactions from page. Transaction must meet criteria: has Completed status for at least certain amount of time; default is three months. If have access to Approval Rules tab in Transaction Console work area, can change duration for all transactions of specific business processes: 3 months, 6 months, 9 months, Don't archive. All workflow tasks in transaction must be already archived and purged. Before starting, need custom job role with Run Approval Transactions Archive Process (PER_RUN_APPROVAL_TRANSACTIONS_ARCHIVE_PROCESS_PRIV) privilege. Strongly advised to schedule process to run once a day during off hours. Make sure process doesn't try to start while another run of same process is still going; process is self-incompatible and only one instance can run at any given time. Time it takes for process to finish depends on volume of transactions, but usually ends in minutes. If taking hours or longer, something most likely wrong. Submit Scheduled Processes and Process Sets.", next: [S20]}
+      - {id: S20, name: Set Days Parameter for Archiving Transactions, type: userTask, lane: HR_SPEC, page: 351, notes: "Create and set profile option to make Days parameter available for Archive Transaction Console Completed Transactions scheduled process. Process includes only transactions that have Completed status for at least specified number of days. For example, if user enters 30 for parameter, scheduled process includes transactions that have Completed status for 30 days or longer. If Days parameter isn't available, process would use settings on Account Rules tab of Transaction Console work area; there, for all transactions of specific business processes, default duration is three months. Can change setting for individual business processes to another duration, or to not archive at all. Days parameters let user decide if they want to override or use those settings when submit scheduled process. If have access to Approval Rules tab, most likely don't need to make Days parameter available. But say company has a need to archive immediately at any given time, for one or more business processes; in that case, need Days parameter because shortest duration for setting on Approval Rules tab is three months.", next: [S21]}
+      - {id: S21, name: Create Profile Option HRC_ARCHIVE_DAYS_SHOW, type: userTask, lane: HR_SPEC, page: 351, notes: "In Setup and Maintenance work area, go to Manage Applications Core Profile Options task in Application Extensions functional area for your offering. On Manage Applications Core Profile Options page, click New icon. On Create Profile Option page, enter HRC_ARCHIVE_DAYS_SHOW as profile option code. Enter display name that can easily remember to help find later. From Application list, select Common Work Setup. From Module list, select Application Common. Specify a start date. Click Save and Close. On Manage Applications Core Profile Options page, make sure new profile option is selected in Search Results: Profile Options subsection. In <Profile Option>: Profile Option Levels subsection, select Enabled and Updatable check boxes for Site level. Save work.", next: [S22]}
+      - {id: S22, name: Set Profile Option HRC_ARCHIVE_DAYS_SHOW, type: userTask, lane: HR_SPEC, page: 351, notes: "In Setup and Maintenance work area, go to Manage Applications Core Administrator Profile Values task in Application Extensions functional area. Set profile option at Site level depending on what sections want to include.", next: [E01]}
+      - {id: E01, name: Archive and Purge Transactions complete, type: endEvent, lane: HR_SPEC, page: 351}

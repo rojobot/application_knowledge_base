@@ -1,0 +1,438 @@
+# Process catalog -- Oracle Fusion Subledger Accounting (SLA).
+# Wave 1 operating flows are drafted from the 26D Using guide; later waves remain L3 skeletons.
+
+guide:
+  id: SLA
+  name: Subledger Accounting
+  product: Oracle Fusion Cloud Financials
+  title: Using Subledger Accounting
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/fausl/using-subledger-accounting.pdf
+  source_part_no: G59668-01
+  source_file: fausl_26d_using-subledger-accounting.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/fausl/index.html
+  version_note: >-
+    26D is the latest source release reviewed for this scope. The 82-page Using guide and the 80-page
+    Implementing guide were retrieved and checked against their title pages and tables of contents.
+    The Implementing guide is recorded as a reference and will be detailed in a later wave.
+
+refs:
+  impl_sla: {title: "Implementing Subledger Accounting", guide: "Implementing Subledger Accounting", release: 26D, part_no: G59667-01, file: "faisl_26d_implementing-subledger-accounting.pdf", url: "https://docs.oracle.com/en/cloud/saas/financials/26d/faisl/implementing-subledger-accounting.pdf"}
+
+areas:
+  - id: SLA-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: SLA-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: SLA-ACC
+    name: Create Accounting
+    chapter: 2
+    page: 3
+    processes:
+      - id: SLA-ACC-01
+        name: Submit and Review Create Accounting
+        page: 3
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Covers batch submission, execution parameters, and the execution report. Source: Using Subledger Accounting 26D, pp.3-5."
+        steps:
+          - {id: S01, name: "Accounting events are ready for processing", type: startEvent, lane: GL_MGR, page: 3, next: [S02]}
+          - {id: S02, name: "Select subledger application, ledger, category, and end date", type: userTask, lane: GL_MGR, page: 3, next: [S03]}
+          - {id: S03, name: "Choose Draft or Final mode and event selection", type: userTask, lane: GL_MGR, page: 3, next: [S04]}
+          - {id: S04, name: "Set report style and transfer/post preferences", type: userTask, lane: GL_MGR, page: 4, next: [S05]}
+          - {id: S05, name: "Submit Create Accounting", type: serviceTask, lane: SYS_SLA, page: 3, app_service: Create Accounting, next: [S06]}
+          - {id: S06, name: "Process accounting events and create entries", type: serviceTask, lane: SYS_SLA, page: 3, app_service: Create Accounting, next: [S07]}
+          - {id: S07, name: "Process completed successfully or with warning?", type: exclusiveGateway, lane: SYS_SLA, page: 5, next: [{to: S08, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: S08, name: "Retrieve the automatically generated execution report", type: userTask, lane: GL_MGR, page: 5, next: [E01]}
+          - {id: E01, name: "Accounting run reviewed", type: endEvent, lane: GL_MGR, page: 5}
+          - {id: E02, name: "To SLA-ACC-05 Review and Correct Accounting Exceptions", type: endEvent, lane: GL_MGR, page: 13}
+
+      - id: SLA-ACC-02
+        name: Create Accrual Reversal Accounting
+        page: 7
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Process incomplete accrual reversals whose accounting dates are within the selected end date. Source: Using Subledger Accounting 26D, pp.7-8."
+        steps:
+          - {id: S01, name: "Incomplete accrual reversals are due for accounting", type: startEvent, lane: GL_MGR, page: 7, next: [S02]}
+          - {id: S02, name: "Select application, ledger, category, end date, and event filter", type: userTask, lane: GL_MGR, page: 7, next: [S03]}
+          - {id: S03, name: "Set report, transfer, and posting options", type: userTask, lane: GL_MGR, page: 8, next: [S04]}
+          - {id: S04, name: "Submit Create Accrual Reversal Accounting", type: serviceTask, lane: SYS_SLA, page: 7, app_service: Create Accrual Reversal Accounting, next: [S05]}
+          - {id: S05, name: "Validate and complete eligible reversal entries", type: serviceTask, lane: SYS_SLA, page: 7, app_service: Create Accrual Reversal Accounting, next: [S06]}
+          - {id: S06, name: "Validation successful?", type: exclusiveGateway, lane: SYS_SLA, page: 7, next: [{to: E01, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: E01, name: "Reversal entries finalized and transferred as selected", type: endEvent, lane: SYS_SLA, page: 7}
+          - {id: E02, name: "To SLA-ACC-05 Review and Correct Accounting Exceptions", type: endEvent, lane: GL_MGR, page: 13}
+
+      - id: SLA-ACC-03
+        name: Transfer and Post Subledger Journals
+        page: 9
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Transfer may occur during Create Accounting or later; posting additionally depends on the posting option and privilege. Source: Using Subledger Accounting 26D, pp.9-10."
+        steps:
+          - {id: S01, name: "Final subledger journal entries are ready for General Ledger", type: startEvent, lane: GL_MGR, page: 9, next: [S02]}
+          - {id: S02, name: "Choose transfer during accounting or a later transfer process", type: userTask, lane: GL_MGR, page: 9, next: [S03]}
+          - {id: S03, name: "Transfer eligible subledger journals to General Ledger", type: serviceTask, lane: SYS_SLA, page: 9, app_service: Post Subledger Journal Entries, next: [S04]}
+          - {id: S04, name: "Posting enabled and user has posting privilege?", type: exclusiveGateway, lane: GL_MGR, page: 9, next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S05, name: "Post transferred journals in General Ledger", type: serviceTask, lane: SYS_GL, page: 9, app_service: General Ledger Posting, next: [E02]}
+          - {id: E01, name: "Journals transferred; posting not performed", type: endEvent, lane: GL_MGR, page: 9}
+          - {id: E02, name: "Journals transferred and posted", type: endEvent, lane: GL_MGR, page: 9}
+
+      - id: SLA-ACC-04
+        name: Diagnose Subledger Accounting Events
+        page: 12
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Diagnostic collection is optional and can affect performance; enable only when required. Source: Using Subledger Accounting 26D, pp.12-13."
+        steps:
+          - {id: S01, name: "Accounting issue requires event-level diagnosis", type: startEvent, lane: GL_MGR, page: 12, next: [S02]}
+          - {id: S02, name: "Enable SLA diagnostic collection when needed", type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [S03]}
+          - {id: S03, name: "Run Create Accounting to collect source and rule data", type: serviceTask, lane: SYS_SLA, page: 12, app_service: Create Accounting, next: [S04]}
+          - {id: S04, name: "Submit Accounting Event Diagnostic report", type: serviceTask, lane: SYS_SLA, page: 12, app_service: Accounting Event Diagnostic, next: [S05]}
+          - {id: S05, name: "Review source values and determine required correction", type: userTask, lane: GL_MGR, page: 12, next: [S06]}
+          - {id: S06, name: "Correct source data or accounting rules and rerun accounting", type: userTask, lane: GL_MGR, page: 13, next: [S07]}
+          - {id: S07, name: "Purge diagnostic data when no longer needed", type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [E01]}
+          - {id: E01, name: "Accounting event diagnosis completed", type: endEvent, lane: GL_MGR, page: 13}
+
+      - id: SLA-ACC-05
+        name: Review and Correct Accounting Exceptions
+        page: 13
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Uses Manage Accounting Errors to search, assess actions, correct, and resubmit failed accounting. Source: Using Subledger Accounting 26D, pp.13-14."
+        steps:
+          - {id: S01, name: "Accounting exception is reported", type: startEvent, lane: GL_MGR, page: 13, next: [S02]}
+          - {id: S02, name: "Search errors by ledger, subledger, and optional category", type: userTask, lane: GL_MGR, page: 13, next: [S03]}
+          - {id: S03, name: "Review recommended and alternate corrective actions", type: userTask, lane: GL_MGR, page: 13, next: [S04]}
+          - {id: S04, name: "Choose recommended action or navigate to correct the cause", type: userTask, lane: GL_MGR, page: 13, next: [S05]}
+          - {id: S05, name: "Mark corrective action taken for follow-up", type: userTask, lane: GL_MGR, page: 13, next: [S06]}
+          - {id: S06, name: "Resubmit Create Accounting in the selected mode", type: serviceTask, lane: SYS_SLA, page: 13, app_service: Create Accounting, next: [S07]}
+          - {id: S07, name: "Errors resolved?", type: exclusiveGateway, lane: GL_MGR, page: 13, next: [{to: E01, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: E01, name: "Accounting exceptions resolved", type: endEvent, lane: GL_MGR, page: 13}
+          - {id: E02, name: "Return to exception search and correction", type: endEvent, lane: GL_MGR, page: 13}
+
+      - id: SLA-ACC-06
+        name: Resolve Untransferred Journal Entries
+        page: 14
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Covers final entries not transferred, draft/error entries, and Journal Import failures. Source: Using Subledger Accounting 26D, pp.14-15."
+        steps:
+          - {id: S01, name: "Journal entry remains untransferred", type: startEvent, lane: GL_MGR, page: 14, next: [S02]}
+          - {id: S02, name: "Determine whether entry is Draft, in error, or Final and eligible", type: userTask, lane: GL_MGR, page: 14, next: [S03]}
+          - {id: S03, name: "Correct draft/error cause or select eligible Final entries", type: userTask, lane: GL_MGR, page: 14, next: [S04]}
+          - {id: S04, name: "Submit Post Subledger Journal Entries for eligible entries", type: serviceTask, lane: SYS_SLA, page: 15, app_service: Post Subledger Journal Entries, next: [S05]}
+          - {id: S05, name: "Review Journal Import or transfer report for errors", type: userTask, lane: GL_MGR, page: 15, next: [S06]}
+          - {id: S06, name: "Transfer succeeded?", type: exclusiveGateway, lane: GL_MGR, page: 15, next: [{to: E01, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: E01, name: "Eligible journal entries transferred", type: endEvent, lane: GL_MGR, page: 15}
+          - {id: E02, name: "To SLA-ACC-05 Review and Correct Accounting Exceptions", type: endEvent, lane: GL_MGR, page: 13}
+
+  - id: SLA-ADJ
+    name: Subledger Journal Adjustments
+    chapter: 3
+    page: 17
+    processes:
+      - id: SLA-ADJ-01
+        name: Manage Subledger Journal Adjustments
+        page: 17
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Create or update adjustment headers and lines, review balance impact, complete, reverse, or delete according to status. Source: Using Subledger Accounting 26D, pp.17-18."
+        steps:
+          - {id: S01, name: "Adjustment is created or selected for maintenance", type: startEvent, lane: GL_MGR, page: 17, next: [S02]}
+          - {id: S02, name: "Enter or update header and journal lines", type: userTask, lane: GL_MGR, page: 17, next: [S03]}
+          - {id: S03, name: "Review projected account balance impact", type: userTask, lane: GL_MGR, page: 17, next: [S04]}
+          - {id: S04, name: "Adjustment status is Final?", type: exclusiveGateway, lane: GL_MGR, page: 18, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+          - {id: S05, name: "Reverse final adjustment using configured reversal option", type: userTask, lane: GL_MGR, page: 18, next: [E01]}
+          - {id: S06, name: "Complete adjustment, or edit, duplicate, or delete as appropriate", type: userTask, lane: GL_MGR, page: 17, next: [S07]}
+          - {id: S07, name: "Posting enabled and user has posting privilege?", type: exclusiveGateway, lane: GL_MGR, page: 17, next: [{to: S08, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: S08, name: "Post adjustment to General Ledger", type: serviceTask, lane: SYS_GL, page: 17, app_service: General Ledger Posting, next: [E03]}
+          - {id: E01, name: "Final adjustment reversed", type: endEvent, lane: GL_MGR, page: 18}
+          - {id: E02, name: "Adjustment completed and transferred, not posted", type: endEvent, lane: GL_MGR, page: 17}
+          - {id: E03, name: "Adjustment completed and posted", type: endEvent, lane: GL_MGR, page: 17}
+
+      - id: SLA-ADJ-02
+        name: Create Manual Subledger Journal Entries
+        page: 18
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Manual entries can be created online or by spreadsheet; foreign-currency balancing and posting depend on configured accounts and privileges. Source: Using Subledger Accounting 26D, pp.18-20."
+        steps:
+          - {id: S01, name: "Manual subledger journal entry is required", type: startEvent, lane: GL_MGR, page: 18, next: [S02]}
+          - {id: S02, name: "Enter journal header, lines, descriptions, and supporting references", type: userTask, lane: GL_MGR, page: 18, next: [S03]}
+          - {id: S03, name: "Enter currency and conversion details when needed", type: userTask, lane: GL_MGR, page: 18, next: [S04]}
+          - {id: S04, name: "Calculate foreign-currency gain or loss balancing line when applicable", type: serviceTask, lane: SYS_SLA, page: 18, app_service: Manual Subledger Journal, next: [S05]}
+          - {id: S05, name: "Review projected entered and accounted balances", type: userTask, lane: GL_MGR, page: 18, next: [S06]}
+          - {id: S06, name: "Complete entry as Final", type: userTask, lane: GL_MGR, page: 18, next: [S07]}
+          - {id: S07, name: "User has General Ledger posting privilege?", type: exclusiveGateway, lane: GL_MGR, page: 18, next: [{to: S08, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S08, name: "Post journal to General Ledger", type: serviceTask, lane: SYS_GL, page: 18, app_service: General Ledger Posting, next: [E02]}
+          - {id: E01, name: "Final entry transferred to General Ledger", type: endEvent, lane: GL_MGR, page: 18}
+          - {id: E02, name: "Manual entry completed and posted", type: endEvent, lane: GL_MGR, page: 18}
+
+  - id: SLA-JRN
+    name: Subledger Journal Entries
+    chapter: 4
+    page: 25
+    processes:
+      - id: SLA-JRN-01
+        name: Review and Analyze Subledger Journal Entries
+        page: 25
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Search and inspect entries, source transactions, supporting references, and rule evaluation. Analyze Journal Entry access requires the relevant security grant. Source: Using Subledger Accounting 26D, pp.25-29."
+        steps:
+          - {id: S01, name: "Journal or accounting event requires review", type: startEvent, lane: GL_MGR, page: 25, next: [S02]}
+          - {id: S02, name: "Search by status, event, entry, line, or other criteria", type: userTask, lane: GL_MGR, page: 25, next: [S03]}
+          - {id: S03, name: "Review journal details, T-account view, transaction, and supporting references", type: userTask, lane: GL_MGR, page: 25, next: [S04]}
+          - {id: S04, name: "Rule derivation needs diagnosis?", type: exclusiveGateway, lane: GL_MGR, page: 26, next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S05, name: "Open Analyze Journal Entry where authorized", type: userTask, lane: GL_MGR, page: 26, next: [S06]}
+          - {id: S06, name: "Review source values and evaluated accounting rules", type: userTask, lane: GL_MGR, page: 26, next: [E01]}
+          - {id: E01, name: "Journal review completed", type: endEvent, lane: GL_MGR, page: 27}
+
+      - id: SLA-JRN-02
+        name: Correct Account and Reverse Transaction Accounting
+        page: 25
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 1. Direct account correction requires the override privilege; transaction reversals rely on reversal and replacement distributions. Source: Using Subledger Accounting 26D, pp.25, 29-30."
+        steps:
+          - {id: S01, name: "Previously accounted journal requires correction or reversal", type: startEvent, lane: GL_MGR, page: 25, next: [S02]}
+          - {id: S02, name: "Select account correction or transaction reversal", type: exclusiveGateway, lane: GL_MGR, page: 25, next: [{to: S03, label: "Correct account"}, {to: S04, label: "Reverse transaction"}]}
+          - {id: S03, name: "Required account-override privilege available?", type: exclusiveGateway, lane: GL_MGR, page: 25, next: [{to: S05, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: S04, name: "Create reversal and replacement distributions", type: userTask, lane: GL_MGR, page: 29, next: [S06]}
+          - {id: S05, name: "Correct account on completed journal entry", type: userTask, lane: GL_MGR, page: 25, next: [S06]}
+          - {id: S06, name: "Transfer and post corrected accounting as permitted", type: serviceTask, lane: SYS_SLA, page: 25, app_service: Subledger Accounting, next: [E01]}
+          - {id: E01, name: "Corrected or reversed accounting recorded", type: endEvent, lane: GL_MGR, page: 29}
+          - {id: E02, name: "Correction requires authorized role or approved reversal path", type: endEvent, lane: GL_MGR, page: 25}
+
+  - id: SLA-BAL
+    name: Subledger Balances
+    chapter: 5
+    page: 31
+    processes:
+      - id: SLA-BAL-01
+        name: Maintain Supporting Reference and Control Balances
+        page: 31
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 2. Imported initial supporting-reference balances are environment-specific; final initialization entries aren't transferred to GL. Draft entries don't update balances. Source: Using Subledger Accounting 26D, pp.31-41."
+        steps:
+          - {id: S01, name: "Supporting-reference or third-party balances require initialization, adjustment, or refresh", type: startEvent, lane: GL_MGR, page: 31, next: [S02]}
+          - {id: S02, name: "Select the balance operation", type: exclusiveGateway, lane: GL_MGR, page: 31, next: [{to: S03, label: "Initialize or adjust"}, {to: S04, label: "Update current balances"}, {to: S05, label: "Carry forward period balances"}]}
+          - {id: S03, name: "Prepare and upload the applicable balance spreadsheet", type: userTask, lane: GL_MGR, page: 31, next: [S06]}
+          - {id: S04, name: "Run Update Subledger Accounting Balances if automatic update failed", type: serviceTask, lane: SYS_SLA, page: 40, app_service: Update Subledger Accounting Balances, next: [E02]}
+          - {id: S05, name: "Run Carry Forward when period opening did not complete normally", type: serviceTask, lane: SYS_SLA, page: 40, app_service: Carry Forward Subledger Accounting Balances, next: [E03]}
+          - {id: S06, name: "Validate uploaded data and create final balance entries", type: serviceTask, lane: SYS_SLA, page: 32, app_service: Supporting Reference Balance Import, next: [S07]}
+          - {id: S07, name: "Confirm entries are final and balances are updated", type: userTask, lane: GL_MGR, page: 32, next: [E01]}
+          - {id: E01, name: "Initial or adjusted balances recorded", type: endEvent, lane: GL_MGR, page: 32}
+          - {id: E02, name: "Supporting-reference and third-party balances refreshed", type: endEvent, lane: SYS_SLA, page: 40}
+          - {id: E03, name: "Balances carried forward to the current period", type: endEvent, lane: SYS_SLA, page: 40}
+
+  - id: SLA-ADV
+    name: Advanced Subledger Accounting
+    chapter: 6
+    page: 43
+    processes:
+      - id: SLA-ADV-01
+        name: Manage Multiperiod Accounting
+        page: 43
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 2. Recognition requires start/end dates in transaction objects and final accounting for the initial entry; data must remain available through final recognition. Source: Using Subledger Accounting 26D, pp.43-45, 51-52."
+        steps:
+          - {id: S01, name: "Transaction amount must be recognized across accounting periods", type: startEvent, lane: GL_MGR, page: 43, next: [S02]}
+          - {id: S02, name: "Enter transaction and populate multiperiod start and end dates", type: userTask, lane: GL_MGR, page: 44, next: [S03]}
+          - {id: S03, name: "Create accounting event and submit Create Accounting", type: serviceTask, lane: SYS_SLA, page: 44, app_service: Create Accounting, next: [S04]}
+          - {id: S04, name: "Initial accounting entry is Final?", type: exclusiveGateway, lane: SYS_SLA, page: 44, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+          - {id: S05, name: "Submit Create Multiperiod Accounting for recognition entries", type: serviceTask, lane: SYS_SLA, page: 44, app_service: Create Multiperiod Accounting, next: [S07]}
+          - {id: S06, name: "Resolve the initial accounting exception and complete initial entry", type: userTask, lane: GL_MGR, page: 44, next: [S05]}
+          - {id: S07, name: "Review execution report and period recognition", type: userTask, lane: GL_MGR, page: 43, next: [E01]}
+          - {id: E01, name: "Multiperiod accounting run reviewed", type: endEvent, lane: GL_MGR, page: 43}
+
+      - id: SLA-ADV-02
+        name: Manage Third-Party Control Accounts
+        page: 52
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 2. Customer, supplier, and third-party control types require valid party information; General Ledger prevents manual posting to accounts with a control type other than No. Source: Using Subledger Accounting 26D, pp.53-54."
+        steps:
+          - {id: S01, name: "Transaction or subledger journal uses a control account", type: startEvent, lane: GL_MGR, page: 53, next: [S02]}
+          - {id: S02, name: "Determine the configured control-account type", type: userTask, lane: GL_MGR, page: 53, next: [S03]}
+          - {id: S03, name: "Customer, supplier, or third-party information required?", type: exclusiveGateway, lane: GL_MGR, page: 53, next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: S04, name: "Associate valid party information with the journal line", type: userTask, lane: GL_MGR, page: 53, next: [S05]}
+          - {id: S05, name: "Create and validate subledger accounting", type: serviceTask, lane: SYS_SLA, page: 53, app_service: Create Accounting, next: [S06]}
+          - {id: S06, name: "Control account blocks manual General Ledger posting?", type: exclusiveGateway, lane: SYS_GL, page: 53, next: [{to: E01, label: "Yes"}, {to: E03, label: "No"}]}
+          - {id: E01, name: "Post through valid subledger accounting with party detail", type: endEvent, lane: SYS_SLA, page: 53}
+          - {id: E02, name: "Continue with the configured non-control account treatment", type: endEvent, lane: GL_MGR, page: 53}
+          - {id: E03, name: "Subledger entry accounted for General Ledger", type: endEvent, lane: SYS_GL, page: 53}
+
+  - id: SLA-RPT
+    name: Subledger Accounting Reporting
+    chapter: 7
+    page: 55
+    processes:
+      - id: SLA-RPT-01
+        name: Run and Analyze Subledger Accounting Reports
+        page: 55
+        node_type: report
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 2. Covers generic journals, account analysis, third-party detail, and audit reporting. Defer jurisdiction-specific fiscal-reporting obligations for non-Canadian countries. Source: Using Subledger Accounting 26D, pp.55-62, 67-70."
+        steps:
+          - {id: S01, name: "Reconciliation, audit, or accounting analysis is required", type: startEvent, lane: GL_MGR, page: 55, next: [S02]}
+          - {id: S02, name: "Select a predefined report or SLA real-time subject area", type: userTask, lane: GL_MGR, page: 56, next: [S03]}
+          - {id: S03, name: "Set ledger, period, account, status, source, and party filters as needed", type: userTask, lane: GL_MGR, page: 61, next: [S04]}
+          - {id: S04, name: "Schedule the report or open the applicable analytics", type: serviceTask, lane: SYS_SLA, page: 55, app_service: Subledger Accounting Reports, next: [S05]}
+          - {id: S05, name: "Review journal detail, account balances, or audit trail", type: userTask, lane: GL_MGR, page: 60, next: [S06]}
+          - {id: S06, name: "Supporting-reference or third-party balances are missing?", type: exclusiveGateway, lane: GL_MGR, page: 74, next: [{to: S07, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S07, name: "Refresh SLA balances and rerun the analysis", type: serviceTask, lane: SYS_SLA, page: 40, app_service: Update Subledger Accounting Balances, next: [S04]}
+          - {id: E01, name: "Report reviewed for reconciliation or audit", type: endEvent, lane: GL_MGR, page: 62}
+
+  - id: SLA-SRC
+    name: Subledger Application and Sources
+    chapter: 1
+    page: 1
+    doc: impl_sla
+    processes:
+      - id: SLA-SRC-01
+        name: Assign Accounting Attributes and Sources
+        page: 1
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 3. Required header and line attributes must be assigned valid sources; reversal and multiperiod dates are conditional assignments. Source: Implementing Subledger Accounting 26D, pp.1-8."
+        steps:
+          - {id: S01, name: "Accounting attributes need to be mapped for a subledger event class", type: startEvent, lane: FIN_APP_ADMIN, page: 1, doc: impl_sla, next: [S02]}
+          - {id: S02, name: "Select subledger application, event class, and accounting attribute", type: userTask, lane: FIN_APP_ADMIN, page: 1, doc: impl_sla, next: [S03]}
+          - {id: S03, name: "Assign source values to required header and line attributes", type: userTask, lane: FIN_APP_ADMIN, page: 1, doc: impl_sla, next: [S04]}
+          - {id: S04, name: "Assign valid currency, amount, date, event, and distribution sources", type: userTask, lane: FIN_APP_ADMIN, page: 2, doc: impl_sla, next: [S05]}
+          - {id: S05, name: "Accrual reversal or multiperiod dates required?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 2, doc: impl_sla, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S06, name: "Assign the appropriate optional date sources to the event class", type: userTask, lane: FIN_APP_ADMIN, page: 2, doc: impl_sla, next: [E01]}
+          - {id: E01, name: "Accounting attribute assignments saved", type: endEvent, lane: FIN_APP_ADMIN, page: 8, doc: impl_sla}
+
+  - id: SLA-RUL
+    name: Subledger Accounting Setup
+    chapter: 2
+    page: 9
+    doc: impl_sla
+    processes:
+      - id: SLA-RUL-01
+        name: Manage Accounting Rules and Mapping Sets
+        page: 9
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 3. Covers methods, journal entry rule sets, line and account rules, mapping sets, descriptions, formulas, and supporting references. Source: Implementing Subledger Accounting 26D, pp.9-47."
+        steps:
+          - {id: S01, name: "Accounting method or event-class rule design is required", type: startEvent, lane: FIN_APP_ADMIN, page: 9, doc: impl_sla, next: [S02]}
+          - {id: S02, name: "Select the subledger accounting method and applicable chart of accounts", type: userTask, lane: FIN_APP_ADMIN, page: 9, doc: impl_sla, next: [S03]}
+          - {id: S03, name: "Define journal entry rule sets for the event classes and types", type: userTask, lane: FIN_APP_ADMIN, page: 10, doc: impl_sla, next: [S04]}
+          - {id: S04, name: "Define journal line rules and accounting classifications", type: userTask, lane: FIN_APP_ADMIN, page: 15, doc: impl_sla, next: [S05]}
+          - {id: S05, name: "Derive full accounts or segments using account rules and mapping sets", type: userTask, lane: FIN_APP_ADMIN, page: 22, doc: impl_sla, next: [S06]}
+          - {id: S06, name: "Define descriptions, formulas, and supporting references as required", type: userTask, lane: FIN_APP_ADMIN, page: 35, doc: impl_sla, next: [S07]}
+          - {id: S07, name: "Assign rule sets to the accounting method and event classes", type: userTask, lane: FIN_APP_ADMIN, page: 13, doc: impl_sla, next: [E01]}
+          - {id: E01, name: "Accounting rules configured for the selected events", type: endEvent, lane: FIN_APP_ADMIN, page: 14, doc: impl_sla}
+
+      - id: SLA-RUL-02
+        name: Migrate Accounting Configuration and Manage Transaction Account Builder
+        page: 48
+        doc: impl_sla
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 3. Configuration migration does not migrate supporting-reference initial balances; see SLA-BAL-01. Source: Implementing Subledger Accounting 26D, pp.48-56."
+        steps:
+          - {id: S01, name: "Accounting configuration must be migrated or transaction defaults maintained", type: startEvent, lane: FIN_APP_ADMIN, page: 48, doc: impl_sla, next: [S02]}
+          - {id: S02, name: "Select configuration migration or Transaction Account Builder maintenance", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 48, doc: impl_sla, next: [{to: S03, label: "Migrate configuration"}, {to: S05, label: "Maintain transaction account defaults"}]}
+          - {id: S03, name: "Export or prepare the required configuration package", type: userTask, lane: FIN_APP_ADMIN, page: 48, doc: impl_sla, next: [S04]}
+          - {id: S04, name: "Import the package and review migration results", type: userTask, lane: FIN_APP_ADMIN, page: 48, doc: impl_sla, next: [E01]}
+          - {id: S05, name: "Review transaction account types, sources, and rule assignments", type: userTask, lane: FIN_APP_ADMIN, page: 49, doc: impl_sla, next: [E02]}
+          - {id: E01, name: "Accounting configuration migrated", type: endEvent, lane: FIN_APP_ADMIN, page: 48, doc: impl_sla}
+          - {id: E02, name: "Transaction Account Builder defaults reviewed", type: endEvent, lane: FIN_APP_ADMIN, page: 49, doc: impl_sla}
+
+  - id: SLA-SEC
+    name: Security for Subledger Accounting
+    chapter: 3
+    page: 59
+    doc: impl_sla
+    processes:
+      - id: SLA-SEC-01
+        name: Manage SLA Security and Posting Controls
+        page: 59
+        doc: impl_sla
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 3. SLA access uses function and data security; GL data access sets and segment-value security govern applicable inquiry and adjustment contexts. Source: Implementing Subledger Accounting 26D, pp.59-66."
+        steps:
+          - {id: S01, name: "SLA users and posting responsibilities require access design", type: startEvent, lane: FIN_APP_ADMIN, page: 59, doc: impl_sla, next: [S02]}
+          - {id: S02, name: "Identify required inquiry, accounting, adjustment, and posting tasks", type: userTask, lane: FIN_APP_ADMIN, page: 59, doc: impl_sla, next: [S03]}
+          - {id: S03, name: "Assign required function privileges and job roles", type: userTask, lane: FIN_APP_ADMIN, page: 59, doc: impl_sla, next: [S04]}
+          - {id: S04, name: "Apply General Ledger data access sets and applicable segment security", type: userTask, lane: FIN_APP_ADMIN, page: 61, doc: impl_sla, next: [S05]}
+          - {id: S05, name: "Should posting from subledger be disabled for this access profile?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 60, doc: impl_sla, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S06, name: "Disable subledger posting while retaining permitted transfer and inquiry", type: userTask, lane: FIN_APP_ADMIN, page: 60, doc: impl_sla, next: [E01]}
+          - {id: E01, name: "SLA function and data access configured", type: endEvent, lane: FIN_APP_ADMIN, page: 66, doc: impl_sla}
+
+  - id: SLA-OPT
+    name: Advanced Setup and Reference
+    chapter: 4
+    page: 67
+    doc: impl_sla
+    processes:
+      - id: SLA-OPT-01
+        name: Manage SLA Profile Options and Accrual Reversals
+        page: 67
+        doc: impl_sla
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "Wave 4. Diagnostic collection can affect performance. EBS and PeopleSoft GL transfer targets are non-Fusion integrations and deferred from the Canadian Fusion scope. Source: Implementing Subledger Accounting 26D, pp.67-70."
+        steps:
+          - {id: S01, name: "SLA processing options or accrual reversal behavior require configuration", type: startEvent, lane: FIN_APP_ADMIN, page: 67, doc: impl_sla, next: [S02]}
+          - {id: S02, name: "Select the relevant SLA profile options and processing values", type: userTask, lane: FIN_APP_ADMIN, page: 67, doc: impl_sla, next: [S03]}
+          - {id: S03, name: "Diagnostic capture needed for troubleshooting?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 68, doc: impl_sla, next: [{to: S04, label: "Yes, temporarily"}, {to: S05, label: "No"}]}
+          - {id: S04, name: "Enable diagnostics only for the troubleshooting period", type: userTask, lane: FIN_APP_ADMIN, page: 68, doc: impl_sla, next: [S05]}
+          - {id: S05, name: "Accrual reversal required for an event class?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 68, doc: impl_sla, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S06, name: "Assign the reversal date source and configure event eligibility", type: userTask, lane: FIN_APP_ADMIN, page: 70, doc: impl_sla, next: [S07]}
+          - {id: S07, name: "Select reversal method and schedule Create Accrual Reversal Accounting", type: userTask, lane: FIN_APP_ADMIN, page: 70, doc: impl_sla, next: [S08]}
+          - {id: S08, name: "Ensure General Ledger reversal is not also enabled for the same source and category", type: userTask, lane: FIN_APP_ADMIN, page: 68, doc: impl_sla, next: [E01]}
+          - {id: E01, name: "SLA options and applicable accrual reversals configured", type: endEvent, lane: FIN_APP_ADMIN, page: 70, doc: impl_sla}

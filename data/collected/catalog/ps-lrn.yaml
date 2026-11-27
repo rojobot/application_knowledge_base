@@ -1,0 +1,129 @@
+# Process catalog -- PeopleSoft Enterprise Learning Management (PS-LRN). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM 9.2 is being replaced by Oracle Fusion Cloud HCM. Its learning processes map to the
+# replacement processes in Oracle Learning (LRN, data/collected/catalog/lrn.yaml).
+# Drafted from Oracle's public PeopleSoft Enterprise Learning Management 9.2 PeopleBooks, not from the business's
+# configuration: no current-state document has been supplied, and whether Enterprise Learning Management is licensed
+# and in use is to confirm. Every process is l4-draft with relevance review until the business confirms it.
+#
+# Instructors have no lane of their own: roster and grading steps use LEARNING_ADMIN.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-LRN
+  name: PeopleSoft Enterprise Learning Management (legacy)
+  product: Oracle PeopleSoft Enterprise Learning Management 9.2 (legacy)
+  title: Class scheduling to recorded completion in PeopleSoft Enterprise Learning Management
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: PeopleSoft Enterprise Learning Management 9.2 PeopleBooks
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from PeopleSoft Enterprise Learning Management 9.2 PeopleBooks (image 24). Whether
+    the module is in use, which classes need approval, payment methods and waitlist rules are not confirmed for this
+    business. Unreviewed.
+
+refs:
+  elm_classes:
+    title: "PeopleSoft ELM 9.2 PeopleBooks, Understanding Management of Classes"
+    release: "ELM 9.2 PeopleBooks image 24"
+    url: https://docs.oracle.com/cd/F95750_01/elm92pbr24/eng/elm/aelm/UnderstandingManagementOfClasses.html
+  elm_enrollment:
+    title: "PeopleSoft ELM 9.2 PeopleBooks, Understanding Enrollment and Registration"
+    release: "ELM 9.2 PeopleBooks image 24"
+    url: https://docs.oracle.com/cd/F95750_01/elm92pbr24/eng/elm/aelm/UnderstandingEnrollmentandRegistration-857b8b.html
+  replacement:
+    title: LRN, Oracle Learning (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/lrn.yaml
+
+areas:
+- id: PS-LRN-CAT
+  name: Catalogue and classes
+  chapter: 1
+  processes:
+  - id: PS-LRN-CAT-01
+    name: "Schedule a class for a course and publish it to the learning catalogue"
+    node_type: process
+    primary_role: LEARNING_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft ELM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Which courses are scheduled as classes here is not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [LRN-OFA-01, LRN-OFA-02, LRN-CRW-02, LRN-AEO-03]
+    notes: >-
+      With the course, facilities, instructors and learning component types defined, the administrator defines the
+      class details (price, learning period, enrolment limits, waitlist and drop rules), its learning components
+      (sessions, webcasts, web-based content, tests and so on) and completion rules, activates it and runs the
+      Create Catalog Index process so learners can find it. Session dates, facilities and instructors are set on the
+      session components; the page read does not detail them. In the replacement a course has offerings with
+      instructor-led or self-paced activities, capacity and waitlist rules. Unreviewed.
+    steps:
+      - {id: S01, name: "A course needs a scheduled class", type: startEvent, lane: LEARNING_ADMIN, ref: elm_classes,
+         maps_to: [LRN-OFA-01/S00], next: [S02]}
+      - {id: S02, name: "Create the class for the course and define its details: price, learning period, duration, enrolment limits, waitlist and drop rules", type: userTask, lane: LEARNING_ADMIN, ref: elm_classes,
+         maps_to: [LRN-OFA-01/S02, LRN-OFA-01/S03, LRN-OFA-01/S04, LRN-OFA-01/S05, LRN-OFA-01/S06, LRN-CRW-02/S01, LRN-CRW-02/S03],
+         notes: "In PeopleSoft the delivery method is set on the course; in Oracle the offering is instructor-led, blended or self-paced.", next: [S03]}
+      - {id: S03, name: "Define the learning components of the class (sessions, webcasts, assignments, web-based content, tests, surveys)", type: userTask, lane: LEARNING_ADMIN, ref: elm_classes,
+         maps_to: [LRN-OFA-02/S01, LRN-OFA-02/S06, LRN-OFA-02/S07], next: [S04]}
+      - {id: S04, name: "Define the completion rules for the class", type: userTask, lane: LEARNING_ADMIN, ref: elm_classes,
+         maps_to: [], notes: "No step in the mapped LRN processes sets offering completion rules.", next: [S05]}
+      - {id: S05, name: "Set approval steps for the class if enrolments must be approved", type: userTask, lane: LEARNING_ADMIN, ref: elm_enrollment,
+         maps_to: [LRN-AEO-03/S05, LRN-AEO-03/S06], notes: "PeopleSoft does not route enrolments for approval unless approval steps are set for the course or class.", next: [S06]}
+      - {id: S06, name: "Activate the class on Classes - Class Details", type: userTask, lane: LEARNING_ADMIN, ref: elm_classes,
+         maps_to: [LRN-OFA-01/S07], next: [S07]}
+      - {id: S07, name: "Run Create Catalog Index so the class appears in catalogue searches", type: serviceTask, lane: SYS_PEOPLESOFT, ref: elm_classes,
+         maps_to: [], notes: "Retired: no catalogue index process is described in LRN for a new offering.", next: [E01]}
+      - {id: E01, name: "Class open for enrolment: to PS-LRN-ENR-01", type: endEvent, lane: SYS_PEOPLESOFT, ref: elm_classes,
+         maps_to: [LRN-OFA-01/E01]}
+
+- id: PS-LRN-ENR
+  name: Enrolment and completion
+  chapter: 2
+  processes:
+  - id: PS-LRN-ENR-01
+    name: "Enrol a learner in a class and record completion"
+    node_type: process
+    primary_role: LEARNING_ADMIN
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft ELM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Who enrols, approvals and payment are not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [LRN-MEL-03, LRN-MTL-02, LRN-CRW-02, LRN-OFA-07, LRN-MEL-01]
+    notes: >-
+      A learner enrols from the catalogue, a manager enrols a team member, or an administrator enrols individuals or
+      groups (overriding prerequisites and cut-off dates if needed). Prerequisites and the enrolment cut-off are
+      checked; a configured approval leaves the request Pending approval until a manager or administrator approves;
+      a full class with a waitlist sets Waitlisted, and cash or cheque payment sets Pending payment. Attendance and
+      passing statuses recorded on the roster drive the class status (Completed or Not completed) through the
+      completion engine. Programs (certifications, curricula), drops and denials are not drawn; the page read names
+      no Denied status. Unreviewed.
+    steps:
+      - {id: S01, name: "A learner needs training", type: startEvent, lane: EMPLOYEE, ref: elm_enrollment,
+         maps_to: [LRN-MEL-03/S00], next: [S02]}
+      - {id: S02, name: "Who enrols the learner?", type: exclusiveGateway, lane: EMPLOYEE, ref: elm_enrollment,
+         maps_to: [], notes: "Oracle has the same three routes (self-service, My Team, administrator) in separate processes.",
+         next: [{to: S03, label: "Learner"}, {to: S04, label: "Manager"}, {to: S05, label: "Administrator"}]}
+      - {id: S03, name: "Search the catalogue and enrol in a class, or add it to the learning plan (Planned)", type: userTask, lane: EMPLOYEE, ref: elm_enrollment,
+         maps_to: [LRN-MEL-03/S01, LRN-MEL-03/S02, LRN-MEL-03/S03, LRN-MEL-03/S04], next: [S06]}
+      - {id: S04, name: "Enrol a team member, or add the class to their learning plan", type: userTask, lane: LINE_MGR, ref: elm_enrollment,
+         maps_to: [LRN-MTL-02/S01, LRN-MTL-02/S03], next: [S06]}
+      - {id: S05, name: "Enrol individuals, a group or a mass enrolment, overriding prerequisites, approvals or cut-off dates if needed", type: userTask, lane: LEARNING_ADMIN, ref: elm_enrollment,
+         maps_to: [LRN-CRW-02/S04], next: [S06]}
+      - {id: S06, name: "Approval required for the class?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: elm_enrollment,
+         maps_to: [], notes: "Prerequisites and the enrolment cut-off are checked first. Oracle sets the initial learning record status (Requested for approval) as configured in LRN-AEO-03 (setup only).",
+         next: [{to: S07, label: "Yes, Pending approval"}, {to: S08, label: "No"}]}
+      - {id: S07, name: "Approve the enrolment request", type: userTask, lane: LINE_MGR, ref: elm_enrollment,
+         maps_to: [], notes: "A manager or administrator approves. No transactional enrolment approval step in LRN.", next: [S08]}
+      - {id: S08, name: "Set the enrolment status: Enrolled, Waitlisted when the class is full and has a waitlist, or Pending payment for cash or cheque", type: serviceTask, lane: SYS_PEOPLESOFT, ref: elm_enrollment,
+         maps_to: [LRN-CRW-02/S03], notes: "A waitlisted learner is enrolled automatically when a seat frees before the start date; after it, the administrator enrols them on Maintain Class Roster. An administrator changes Pending payment to Enrolled.", next: [S09]}
+      - {id: S09, name: "Record attendance and passing statuses for the learning components on the roster and grading pages", type: userTask, lane: LEARNING_ADMIN, ref: elm_enrollment,
+         maps_to: [LRN-OFA-07/S02, LRN-OFA-07/S04, LRN-OFA-07/S05], next: [S10]}
+      - {id: S10, name: "The completion engine sets the class status to Completed or Not completed and marks linked learning objectives met", type: serviceTask, lane: SYS_PEOPLESOFT, ref: elm_enrollment,
+         maps_to: [LRN-OFA-07/S03], next: [E01]}
+      - {id: E01, name: "Completion recorded in the learner's training record", type: endEvent, lane: SYS_PEOPLESOFT, ref: elm_enrollment,
+         maps_to: [LRN-MEL-01/E02]}

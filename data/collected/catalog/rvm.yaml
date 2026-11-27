@@ -1,0 +1,1088 @@
+# Process catalog -- Revenue Management (RVM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: RVM
+  name: Revenue Management
+  product: Oracle Fusion Cloud Financials
+  title: Using Revenue Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/fafrm/using-revenue-management.pdf
+  source_part_no: G59655-01
+  source_file: fafrm_26d_using-revenue-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/fafrm/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/rvm_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+  sg_rvm_rma_29: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Close Current Revenue Accounting Period (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_rma_30: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Open Revenue Accounting Period (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_mrm_03: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Process Contract Revisions (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_rer_03: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Process Revenue Recognition (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_drm_08: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Extract Customer Transaction Data from Receivables Invoices (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_drm_09: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Extract Customer Transaction Data from Sales Orders (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_rma_31: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Review Accounting Details (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_mrm_04: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Review Contracts Requiring Attention (login required)", release: "Revised, 2025", url: "https://navigator.oracle.com"}
+  sg_rvm_mrm_05: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Review Customer Contracts and Transaction Price Allocation (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_rmr_05: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Review Revenue Contract Account Activities Report (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_drm_10: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Validate Contract for Revenue Compliancy (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_rvm_drm_11: {title: "Oracle Navigator step guide, Customer Contract to Revenue: Validate and Identify Customer Transaction Data (login required)", release: "2026", url: "https://navigator.oracle.com"}
+areas:
+- id: RVM-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: RVM-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: RVM-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: RVM-OVE-01
+    name: Overview of Revenue Management
+    page: 1
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-OVE-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: RVM-MRM
+  name: Manage Revenue Management
+  chapter: 2
+  page: 3
+  processes:
+  - id: RVM-MRM-01
+    name: Manage Customer Contracts
+    page: 3
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes several independent management activities (Update Freeze Date, Create Recurring Service Line, Terminate a Recurring Service Line) rather than one sequential process; each is modeled as an alternative branch from the start. The 'Manage Customer Contracts' section also contains extensive reference information on contract definitions and eligibility rules which are not modeled. Drafted from truncated source text."
+    steps:
+      - {id: S01, name: Choose a contract management task, type: startEvent, lane: AR_SPEC, page: 3, next: [{to: S02, label: Update Freeze Date}, {to: S04, label: Create Recurring Service Line}, {to: S06, label: Terminate a Recurring Service Line}]}
+      - {id: S02, name: Update the freeze date, type: userTask, lane: AR_SPEC, page: 4, notes: "Can be done manually on Edit Customer Contract page or in bulk via Manage Customer Contracts with Freeze action; a future date can be set to delay processing until all obligations are finalized.", next: [E01]}
+      - {id: S04, name: Set recurring attributes in FBDI, type: userTask, lane: AR_SPEC, page: 30, notes: "Populate Recurring Indicator (Y), Frequency (1), Pattern (MO), and Amount for each line in the Revenue Basis Data Import template.", next: [S05]}
+      - {id: S05, name: Run validation and identification, type: userTask, lane: AR_SPEC, page: 31, notes: "Sequentially run Validate Customer Contract Source Data (correct errors via spreadsheet if needed) then Identify Customer Contracts.", next: [E02]}
+      - {id: S06, name: Enter termination date in FBDI, type: userTask, lane: AR_SPEC, page: 39, notes: Populate only the Termination Date attribute on the original source document line in the Revenue Basis Data Import template., next: [S07]}
+      - {id: S07, name: Run renewal and identification, type: userTask, lane: AR_SPEC, page: 39, notes: Run Create Contract Renewal Source Data then Identify Customer Contracts to stop future recurring cycles., next: [E03]}
+      - {id: E01, name: "End: Freeze Date Updated", type: endEvent, lane: AR_SPEC, page: 4}
+      - {id: E02, name: "End: Recurring Line Created", type: endEvent, lane: AR_SPEC, page: 31}
+      - {id: E03, name: "End: Recurring Line Terminated", type: endEvent, lane: AR_SPEC, page: 39}
+  - id: RVM-MRM-02
+    name: Manage Standalone Selling Prices
+    page: 36
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes several independent management paths (spreadsheet upload, direct import via template, and automated calculation), so they are modeled as parallel branches from a 'Which task?' gateway. The system-side logic for identifying the SSP during revenue allocation is omitted as it is an internal application rule rather than a user procedure."
+    steps:
+      - {id: S01, name: Start managing standalone selling prices, type: startEvent, lane: FIN_APP_ADMIN, page: 36, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 37, next: [{to: S03, label: Upload via spreadsheet}, {to: S04, label: Import via Revenue Basis Data Import template}, {to: S05, label: Use automated calculation}]}
+      - {id: S03, name: Upload standalone selling prices using the Create Standalone Selling Prices spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 38, next: [E01]}
+      - {id: S04, name: Assign standalone selling prices using the Revenue Basis Data Import template, type: userTask, lane: FIN_APP_ADMIN, page: 40, next: [E02]}
+      - {id: S05, name: Run the Calculate Observed Standalone Selling Prices process, type: userTask, lane: FIN_APP_ADMIN, page: 41, next: [E03]}
+      - {id: E01, name: "End: Upload complete", type: endEvent, lane: FIN_APP_ADMIN, page: 46}
+      - {id: E02, name: "End: Import complete", type: endEvent, lane: FIN_APP_ADMIN, page: 51}
+      - {id: E03, name: "End: Calculation complete", type: endEvent, lane: FIN_APP_ADMIN, page: 42}
+  - id: RVM-MRM-03
+    name: "Process Contract Revisions"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_mrm_03
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Process Contract Revisions", type: startEvent, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S02]}
+      - {id: S02, name: "Once the Contract is revised, Run the following Scheduled Processes to fetch the revised detail.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S03]}
+      - {id: S03, name: "Select Navigator.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S04]}
+      - {id: S04, name: "Select Tool.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S05]}
+      - {id: S05, name: "Select Scheduled Processes.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S06]}
+      - {id: S06, name: "Select Name drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S07]}
+      - {id: S07, name: "Select Search...", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S08]}
+      - {id: S08, name: "Enter Import Billing Data in Name field and then select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S09]}
+      - {id: S09, name: "Select / Highlight Import Billing Data and then select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S10]}
+      - {id: S10, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S11]}
+      - {id: S11, name: "Select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S12]}
+      - {id: S12, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S13]}
+      - {id: S13, name: "Select Refresh until the process Status gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S14]}
+      - {id: S14, name: "Select Name drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S15]}
+      - {id: S15, name: "Select Search...", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S16]}
+      - {id: S16, name: "Enter Import Billing in Name field and then select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S17]}
+      - {id: S17, name: "Select / Highlight Import Billing Data from Oracle Fusion Receivables and then select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S18]}
+      - {id: S18, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S19]}
+      - {id: S19, name: "Select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S20]}
+      - {id: S20, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S21]}
+      - {id: S21, name: "Select Refresh until the process Status gets Succeeded for all the process.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S22]}
+      - {id: S22, name: "Select Name drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S23]}
+      - {id: S23, name: "Select Search...", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S24]}
+      - {id: S24, name: "Enter Validate Customer in Name field and then select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S25]}
+      - {id: S25, name: "Select / Highlight Validate Customer Contract Source Data and then select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S26]}
+      - {id: S26, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S27]}
+      - {id: S27, name: "Select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S28]}
+      - {id: S28, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S29]}
+      - {id: S29, name: "Select Refresh until the process Status gets Succeeded for all the process.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S30]}
+      - {id: S30, name: "Select Name drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S31]}
+      - {id: S31, name: "Select Search...", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S32]}
+      - {id: S32, name: "Enter Identify Customer in Name field and then select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S33]}
+      - {id: S33, name: "Select / Highlight Identify Customer Contract and then select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S34]}
+      - {id: S34, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S35]}
+      - {id: S35, name: "Select a value for Ledger from the drop-down values and then select Report Style as Detail.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S36]}
+      - {id: S36, name: "Select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S37]}
+      - {id: S37, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S38]}
+      - {id: S38, name: "Select Refresh until the process Status gets Succeeded for all the process. Note: This takes longer time to get Succeeded, until then select Refresh.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S39]}
+      - {id: S39, name: "Select Home.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S40]}
+      - {id: S40, name: "Select Others.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S41]}
+      - {id: S41, name: "Select Revenue Management.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S42]}
+      - {id: S42, name: "Select Tasks.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S43]}
+      - {id: S43, name: "Select Manage Customer Contracts.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S44]}
+      - {id: S44, name: "Search for the Contract that has been revised. Note: You can search with Source Document Number or the Contract Number.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S45]}
+      - {id: S45, name: "Select the Number link.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [S46]}
+      - {id: S46, name: "Review and verify the revised contract.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_03, next: [E01]}
+      - {id: E01, name: "Process Contract Revisions complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_mrm_03}
+  - id: RVM-MRM-04
+    name: "Review Contracts Requiring Attention"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (Revised, 2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_mrm_04
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Review Contracts Requiring Attention", type: startEvent, lane: REV_ACCT, ref: sg_rvm_mrm_04, next: [S02]}
+      - {id: S02, name: "Navigate: Others > Revenue Management > Pending Review", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_04, next: [S03]}
+      - {id: S03, name: "Highlight the Contract row you want to mark as Reviewed, and then select Mark as Reviewed.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_04, next: [S04]}
+      - {id: S04, name: "Enter the Comment and then select Save and Close.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_04, next: [S05]}
+      - {id: S05, name: "Once you mark as reviewed, the contract disappears from Pending Review list.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_04, next: [E01]}
+      - {id: E01, name: "Review Contracts Requiring Attention complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_mrm_04}
+  - id: RVM-MRM-05
+    name: "Review Customer Contracts and Transaction Price Allocation"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_mrm_05
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Review Customer Contracts and Transaction Price Allocation", type: startEvent, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S02]}
+      - {id: S02, name: "Navigate: Others > Revenue Management > Tasks > Manage Customer Contracts", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S03]}
+      - {id: S03, name: "Enter the search criteria and then select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S04]}
+      - {id: S04, name: "Select the required Number link.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S05]}
+      - {id: S05, name: "Verify the Transaction Price.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S06]}
+      - {id: S06, name: "Select Performance Obligations.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S07]}
+      - {id: S07, name: "Review Performance Obligations.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S08]}
+      - {id: S08, name: "Select Promised Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S09]}
+      - {id: S09, name: "Select Expand Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S10]}
+      - {id: S10, name: "Select Line Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S11]}
+      - {id: S11, name: "Verify Line Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S12]}
+      - {id: S12, name: "Select Line Reference Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [S13]}
+      - {id: S13, name: "Verify Line Reference Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_mrm_05, next: [E01]}
+      - {id: E01, name: "Review Customer Contracts and Transaction Price Allocation complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_mrm_05}
+- id: RVM-RER
+  name: Recognize Revenue
+  chapter: 3
+  page: 57
+  processes:
+  - id: RVM-RER-01
+    name: How Revenue Recognition Is Processed
+    page: 57
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RER-02
+    name: Can Revenue Management receive different versions of sublines or satisfaction events?
+    page: 59
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RER-03
+    name: "Process Revenue Recognition"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_rer_03
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Process Revenue Recognition", type: startEvent, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S02]}
+      - {id: S02, name: "Navigate: Others > Revenue Management > Tasks > Process Recognition", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S03]}
+      - {id: S03, name: "Select a value for Ledger from the drop-down and select Report Style as Detail.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S04]}
+      - {id: S04, name: "Select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S05]}
+      - {id: S05, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S06]}
+      - {id: S06, name: "Select Navigator.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S07]}
+      - {id: S07, name: "Select Tools.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S08]}
+      - {id: S08, name: "Select Scheduled Processes.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [S09]}
+      - {id: S09, name: "Select Refresh until the process Status gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rer_03, next: [E01]}
+      - {id: E01, name: "Process Revenue Recognition complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_rer_03}
+- id: RVM-RMA
+  name: Revenue Management Accounting
+  chapter: 4
+  page: 61
+  processes:
+  - id: RVM-RMA-01
+    name: Overview of Revenue Management Accounting
+    page: 61
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-02
+    name: IFRS 15 and ASC 606 Revenue Standards
+    page: 62
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide stops at step 3 (Allocate transaction prices) as the next section begins immediately after; therefore, only steps 1 through 4 are modeled."
+    steps:
+      - {id: S00, name: "Start: IFRS 15 and ASC 606 Revenue Standards", type: startEvent, lane: AR_SPEC, page: 62, next: [S01]}
+      - {id: S01, name: Identify contracts with customers, type: userTask, lane: AR_SPEC, page: 62, notes: "Apply to each agreed contract meeting specified criteria; may require combining contracts or accounting for modifications.", next: [S02]}
+      - {id: S02, name: Identify performance obligations in contracts, type: userTask, lane: AR_SPEC, page: 62, notes: "Separate distinct goods or services; a good/service is distinct if the customer can benefit on its own or with readily available resources.", next: [S03]}
+      - {id: S03, name: Determine transaction prices, type: userTask, lane: AR_SPEC, page: 62, notes: "Estimate fixed/variable consideration; adjust for time value of money if significant financing component exists; include variable amounts only when reversal is unlikely.", next: [S04]}
+      - {id: S04, name: Allocate transaction prices, type: userTask, lane: AR_SPEC, page: 62, next: [E01]}
+      - {id: E01, name: Revenue recognition steps completed through allocation, type: endEvent, lane: AR_SPEC, page: 62}
+  - id: RVM-RMA-03
+    name: Five Key Steps to Revenue Recognition
+    page: 62
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three satisfaction measurement models (Period Based, Quantity Based, Percentage Based) and a specific accounting event called an Initial Performance Event; these are modeled as the five required steps of revenue recognition."
+    steps:
+      - {id: S00, name: "Start: Five Key Steps to Revenue Recognition", type: startEvent, lane: AR_SPEC, page: 62, next: [S01]}
+      - {id: S01, name: Identify contracts with customers, type: userTask, lane: AR_SPEC, page: 62, next: [S02]}
+      - {id: S02, name: Identify performance obligations in contracts, type: userTask, lane: AR_SPEC, page: 62, next: [S03]}
+      - {id: S03, name: Determine the transaction prices, type: userTask, lane: AR_SPEC, page: 62, next: [S04]}
+      - {id: S04, name: Allocate transaction prices, type: userTask, lane: AR_SPEC, page: 63, next: [S05]}
+      - {id: S05, name: Recognize revenue when performance obligations are satisfied, type: userTask, lane: AR_SPEC, page: 63, notes: "Includes three satisfaction measurement models: Period Based (monthly recognition), Quantity Based (event-based on delivery), and Percentage Based (proportion of completion). Also includes the Initial Performance Event which books the obligation against contract asset/liability.", next: [E01]}
+      - {id: E01, name: Revenue recognized, type: endEvent, lane: AR_SPEC, page: 63}
+  - id: RVM-RMA-04
+    name: Accounting in Revenue Management
+    page: 63
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes how Revenue Management creates accounting entries for various events (initial performance, satisfaction, billing, and their reversals). The three satisfaction measurement models—Period Based, Quantity Based, and Percentage Based—are not modeled as a choice because the guide does not offer them as options to select; they are presented as types of models supported by the application. Reversals are included as distinct accounting events rather than conditional branches since each is an independent event type."
+    steps:
+      - {id: S00, name: "Start: Accounting in Revenue Management", type: startEvent, lane: SYS_FIN, page: 63, next: [S01]}
+      - {id: S01, name: Create initial performance event, type: serviceTask, lane: SYS_FIN, page: 63, app_service: Initial Performance Event, notes: "Books the entire amount of the performance obligation against contract asset and liability. Debit: Contract Asset; Credit: Contract Liability.", next: [S02]}
+      - {id: S02, name: Create satisfaction event, type: serviceTask, lane: SYS_FIN, page: 64, app_service: Satisfaction Event, notes: "Moves amount from Contract Liability to Contract Revenue when obligation is fulfilled. Debit: Contract Liability; Credit: Contract Revenue.", next: [S03]}
+      - {id: S03, name: Create billing event, type: serviceTask, lane: SYS_FIN, page: 64, app_service: Billing Event, notes: "Moves amount from Contract Revenue Clearing (and Discount Clearing) to Contract Asset when bill is applied. Debit: Contract Revenue Clearing; Credit: Contract Asset.", next: [S04]}
+      - {id: S04, name: Reverse initial performance event, type: serviceTask, lane: SYS_FIN, page: 65, app_service: Reversal of Initial Performance Event, notes: "Used when an earlier event is imported after the initial event. Debit: Contract Liability; Credit: Contract Asset.", next: [S05]}
+      - {id: S05, name: Reverse satisfaction event, type: serviceTask, lane: SYS_FIN, page: 65, app_service: Reversal of Satisfaction Event, notes: "Used when a negative quantity is imported. Debit: Contract Revenue; Credit: Contract Liability.", next: [S06]}
+      - {id: S06, name: Reverse billing event, type: serviceTask, lane: SYS_FIN, page: 65, app_service: Reversal of Billing Event, notes: "Used during contract modification. Debit: Contract Asset; Credit: Contract Revenue Clearing and Discount Clearing.", next: [E01]}
+      - {id: E01, name: Accounting events processed, type: endEvent, lane: SYS_FIN, page: 65}
+  - id: RVM-RMA-05
+    name: Contract Asset and Contract Liability Accounts
+    page: 66
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two balance sheet accounts (Contract asset and Contract liability) used to offset each other; it also lists three options for how the business may choose to process accruals, revenue entries, or control revenue posting at the performance obligation level."
+    steps:
+      - {id: S01, name: Identify required balance sheet accounts, type: startEvent, lane: FIN_APP_ADMIN, page: 66, next: [S02]}
+      - {id: S02, name: Select revenue processing approach, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 66, next: [{to: S03, label: At the performance obligation level}, {to: S04, label: At the invoice level}, {to: S05, label: Controlled at the performance obligation level}]}
+      - {id: S03, name: Process accrual and revenue entries per performance obligation, type: userTask, lane: FIN_APP_ADMIN, page: 66, next: [E01]}
+      - {id: S04, name: Recognize consideration in the asset account at invoice level, type: userTask, lane: FIN_APP_ADMIN, page: 66, next: [E01]}
+      - {id: S05, name: Control revenue posting at the performance obligation level, type: userTask, lane: FIN_APP_ADMIN, page: 66, notes: Revenue can be broken down in accounts by detail., next: [E01]}
+      - {id: E01, name: Accounts configured for contract asset and liability, type: endEvent, lane: FIN_APP_ADMIN, page: 66}
+  - id: RVM-RMA-06
+    name: Contract Asset Account
+    page: 66
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three distinct accounting treatments rather than a single linear procedure: revenue recognition at the performance obligation level, recognizing consideration in the asset account at the invoice level, and using the Contract Clearing account for billing system integration. Each is modeled as an independent branch from the start."
+    steps:
+      - {id: S01, name: Choose revenue recognition method, type: startEvent, lane: FIN_APP_ADMIN, page: 66, next: [{to: S02, label: At performance obligation level}, {to: S03, label: At invoice level}, {to: S04, label: Via Contract Clearing account}]}
+      - {id: S02, name: Process accrual and revenue at performance obligation level, type: userTask, lane: FIN_APP_ADMIN, page: 66, notes: Allows for granular control over revenue posting by breaking it down in revenue accounts by detail., next: [E01]}
+      - {id: S03, name: Recognize consideration in the asset account at invoice level, type: userTask, lane: FIN_APP_ADMIN, page: 66, notes: "The system may use the Allocation Discount account to match performance obligation values (allocated) with customer-facing transaction values (invoice).", next: [E02]}
+      - {id: S04, name: Credit invoices via Contract Clearing account, type: userTask, lane: FIN_APP_ADMIN, page: 67, notes: "Used when integrating with external billing systems; the application credits the asset account and debits the clearing account upon receiving invoice data.", next: [E03]}
+      - {id: E01, name: "End: Performance obligation level", type: endEvent, lane: FIN_APP_ADMIN, page: 66}
+      - {id: E02, name: "End: Invoice level", type: endEvent, lane: FIN_APP_ADMIN, page: 67}
+      - {id: E03, name: "End: Clearing account", type: endEvent, lane: FIN_APP_ADMIN, page: 67}
+  - id: RVM-RMA-07
+    name: Contract Liability Account
+    page: 67
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: RVM-RMA-08
+    name: Allocation Discount Account
+    page: 67
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state a manual configuration procedure; it describes how the system automatically handles discount/premium differences when an invoice matches all attributes except valuation, and how subsequent invoices eliminate that difference."
+    steps:
+      - {id: S01, name: Identify if allocation differs from invoice amount, type: startEvent, lane: SYS_FIN, page: 67, next: [S02]}
+      - {id: S02, name: Determine if discount or premium exists, type: exclusiveGateway, lane: SYS_FIN, page: 67, next: [{to: S03, label: "Discount (allocated > invoice)"}, {to: S04, label: "Premium (allocated < invoice)"}]}
+      - {id: S03, name: Debit Allocation Discount account, type: serviceTask, lane: SYS_FIN, page: 67, app_service: Revenue Management Accounting, next: [S05]}
+      - {id: S04, name: Credit Allocation Discount account, type: serviceTask, lane: SYS_FIN, page: 67, app_service: Revenue Management Accounting, next: [S05]}
+      - {id: S05, name: Mark right to invoice as exercised and transfer difference, type: serviceTask, lane: SYS_FIN, page: 67, app_service: Revenue Management Accounting, notes: "Performed when an invoice corresponds to a performance obligation in every attribute except valuation; the difference is moved to the Discount Allocation account.", next: [S06]}
+      - {id: S06, name: Eliminate difference on subsequent invoices, type: serviceTask, lane: SYS_FIN, page: 67, app_service: Revenue Management Accounting, next: [E01]}
+      - {id: E01, name: End of contract shows zero balance, type: endEvent, lane: SYS_FIN, page: 67}
+  - id: RVM-RMA-09
+    name: Contract Clearing Account
+    page: 67
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two paths based on whether an invoice meets receivable criteria and how it is matched to a contract asset."
+    steps:
+      - {id: S01, name: Determine if the issued invoice matches a valid receivable, type: startEvent, lane: SYS_FIN, page: 68, next: [S02]}
+      - {id: S02, name: "What is the match status?", type: exclusiveGateway, lane: SYS_FIN, page: 68, next: [{to: S03, label: Matches}, {to: S04, label: Does not meet receivable criteria}]}
+      - {id: S03, name: Credit the asset account and debit the clearing account, type: serviceTask, lane: SYS_FIN, page: 67, app_service: Contract Clearing Entry, notes: "The system processes data indicating an invoice was issued; the clearing account balance should remain zero.", next: [E01]}
+      - {id: S04, name: Transfer the invoice to a contra receivables account, type: userTask, lane: AP_MGR, page: 68, notes: "Used when an invoice cannot be matched to an asset; offsets the receivable.", next: [E02]}
+      - {id: E01, name: Clearing account entry complete, type: endEvent, lane: SYS_FIN, page: 68}
+      - {id: E02, name: Contra receivable transfer complete, type: endEvent, lane: AP_MGR, page: 68}
+  - id: RVM-RMA-10
+    name: Revenue Write-Off Account
+    page: 68
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific Revenue Write-Off account must be selected in Manage System Options; it only requires that a write-off account is configured there so the system can post immaterial differences. The two options for setting up the account on the P&L (distinct, included, or related) are listed as configuration choices."
+    steps:
+      - {id: S00, name: "Start: Revenue Write-Off Account", type: startEvent, lane: FIN_APP_ADMIN, page: 68, next: [S01]}
+      - {id: S01, name: Set Revenue Write-Off account in Manage System Options, type: userTask, lane: FIN_APP_ADMIN, page: 68, next: [S02]}
+      - {id: S02, name: "Which P&L representation to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 68, next: [{to: S03, label: distinct from regular revenue accounts}, {to: S04, label: included in regular revenue accounts}, {to: S05, label: related to regular revenue accounts}]}
+      - {id: S03, name: Set as distinct from regular revenue accounts, type: userTask, lane: FIN_APP_ADMIN, page: 68, next: [E01]}
+      - {id: S04, name: Set as included in regular revenue accounts, type: userTask, lane: FIN_APP_ADMIN, page: 68, next: [E01]}
+      - {id: S05, name: Set as related to regular revenue accounts, type: userTask, lane: FIN_APP_ADMIN, page: 68, next: [E01]}
+      - {id: E01, name: Revenue Write-Off account configured, type: endEvent, lane: FIN_APP_ADMIN, page: 68}
+  - id: RVM-RMA-11
+    name: Basic Accounting Entries in Revenue Management
+    page: 68
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct accounting sequences based on whether fulfillment or invoicing is performed first; both paths share common entries (Initial performance, Invoicing with allocation discount > invoice amount, and Invoicing with allocation discount < invoice amount). The Revenue Write-Off account setup is a configuration step described before the sequence tables."
+    steps:
+      - {id: S00, name: "Start: Basic Accounting Entries in Revenue Management", type: startEvent, lane: FIN_APP_ADMIN, page: 68, next: [S01]}
+      - {id: S01, name: Set up Revenue Write-Off account in Manage System Options for Revenue Management, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: "Used to write off small differences from long-term accounting, division, and rounding; can be set as a revenue account on the P&L.", next: [S02]}
+      - {id: S02, name: Determine first action performed on performance obligation, type: exclusiveGateway, lane: SYS_FIN, page: 68, next: [{to: S03, label: Fulfillment}, {to: S04, label: Invoicing}]}
+      - {id: S03, name: Execute Fulfillment sequence, type: userTask, lane: SYS_FIN, page: 68, notes: "Sequence: Initial performance event → Fulfillment (recognize revenue) → Invoicing (discount > invoice amount)", next: [E01]}
+      - {id: S04, name: Execute Invoicing sequence, type: userTask, lane: SYS_FIN, page: 69, notes: "Sequence: Invoicing (initial performance) → Invoicing (discount > invoice amount) → Invoicing (discount < invoice amount) → Fulfillment (recognize revenue)", next: [E02]}
+      - {id: E01, name: Fulfillment path complete, type: endEvent, lane: SYS_FIN, page: 68}
+      - {id: E02, name: Invoicing path complete, type: endEvent, lane: SYS_FIN, page: 69}
+  - id: RVM-RMA-12
+    name: Example of Accounting Before ASC 606 and IFRS-15
+    page: 69
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-13
+    name: Example of ASC 606 and IFRS-15 Accounting
+    page: 70
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-14
+    name: Clear Residual Account Balances on Fully Satisfied Contracts
+    page: 72
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state how a user manually identifies contracts with residual balances before running the automated process; it only describes eligibility criteria and system statuses."
+    steps:
+      - {id: S00, name: "Start: Clear Residual Account Balances on Fully Satisfied Contracts", type: startEvent, lane: FIN_APP_ADMIN, page: 72, next: [S01]}
+      - {id: S01, name: Define Revenue Write-Off account in System Options, type: userTask, lane: FIN_APP_ADMIN, page: 72, notes: Required before the write-off functionality can be enabled., next: [S02]}
+      - {id: S02, name: Set Exclude from Automatic Write-Off option on Edit Customer Contract page, type: userTask, lane: FIN_APP_ADMIN, page: 73, notes: "Contracts already manually written off should be set to Yes; eligible contracts must be No or blank.", next: [S03]}
+      - {id: S03, name: Run Residual Account Balance Write-Off process from Scheduled Processes, type: userTask, lane: FIN_APP_ADMIN, page: 73, notes: Requires the Ledger parameter., next: [S04]}
+      - {id: S04, name: System identifies eligible contracts and creates write-off journals, type: serviceTask, lane: SYS_FIN, page: 73, app_service: Residual Account Balance Write-Off, notes: "Eligibility: fully satisfied (expired or early immaterial termination), status 'Eligible for final adjustment', and not excluded.", next: [E01]}
+      - {id: E01, name: "Contracts marked Final adjusted; no further activity allowed", type: endEvent, lane: SYS_FIN, page: 73}
+  - id: RVM-RMA-15
+    name: Residual Account Balance Write-Off Process
+    page: 73
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process includes a configuration phase (setting up the Revenue Write-Off account) and an execution phase with two mutually exclusive actions: Review Draft or Perform Final Adjustment."
+    steps:
+      - {id: S00, name: "Start: Residual Account Balance Write-Off Process", type: startEvent, lane: FIN_APP_ADMIN, page: 73, next: [S01]}
+      - {id: S01, name: Define the Revenue Write-Off account, type: userTask, lane: FIN_APP_ADMIN, page: 73, notes: "Set in Manage System Options for Revenue Management; this account is used as the offset to the clearing entry.", next: [S02]}
+      - {id: S02, name: Select action mode for write-off, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 74, next: [{to: S03, label: Review Draft}, {to: S04, label: Perform Final Adjustment}]}
+      - {id: S03, name: Generate list of eligible contracts, type: serviceTask, lane: SYS_FIN, page: 74, app_service: Residual Balance Review, notes: "Default mode; displays details of residual balances that would be written off.", next: [E01]}
+      - {id: S04, name: Create write-off journals and update status, type: serviceTask, lane: SYS_FIN, page: 74, app_service: Residual Balance Adjustment, notes: "Creates adjustment journal entries; sets contract Residual Balance Adjustment status to Final adjusted.", next: [E02]}
+      - {id: E01, name: Eligible contracts listed for review, type: endEvent, lane: FIN_APP_ADMIN, page: 74}
+      - {id: E02, name: "Write-off complete; status set to Final adjusted", type: endEvent, lane: FIN_APP_ADMIN, page: 75}
+  - id: RVM-RMA-16
+    name: Contract Residual Account Balance Write-Off Report
+    page: 75
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as report generation followed by validation; S03 now links to an explicit end event instead of ending on a user task."
+    steps:
+      - {id: S00, name: "Start: Contract Residual Account Balance Write-Off Report", type: startEvent, lane: AR_MGR, page: 75, next: [S01]}
+      - {id: S01, name: Run Contract Residual Account Balance Write-Off report, type: userTask, lane: AR_MGR, page: 75, next: [S02]}
+      - {id: S02, name: Generate report, type: serviceTask, lane: SYS_FIN, page: 75, app_service: Revenue Management Accounting Report Generation, next: [S03]}
+      - {id: S03, name: Validate contracts and balances to be written off, type: userTask, lane: AR_MGR, page: 75, notes: "The report displays the list of eligible contracts, full satisfaction date, latest activity date, and balances for Contract Clearing, Revenue, Asset, Liability, and Discount accounts; use this to validate before write-off.", next: [E01]}
+      - {id: E01, name: Validation complete, type: endEvent, lane: AR_MGR, page: 75}
+  - id: RVM-RMA-17
+    name: Residual Balance Adjustment Status
+    page: 75
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct activities: reviewing a report after the write-off process and viewing statuses in the Edit Customer Contract page; they are modeled as parallel branches from one start event."
+    steps:
+      - {id: S01, name: Start residual balance adjustment status review, type: startEvent, lane: AR_SPEC, page: 75, next: [S02, S03]}
+      - {id: S02, name: Validate contracts and balances using the report, type: userTask, lane: AR_SPEC, page: 75, notes: "The Contract Residual Account Balance Write-Off report is generated after the write-off process completes. It lists contract details (satisfaction date, activity date), balances for Contract Clearing, Revenue, Asset, Liability, and Discount accounts.", next: [E01]}
+      - {id: S03, name: View residual balance adjustment status in Edit Customer Contract, type: userTask, lane: AR_SPEC, page: 75, notes: "Status values: Not eligible for final adjustment (initial); No residual balance (fully satisfied with no balances in Asset/Liability/Discount accounts); Eligible for final adjustment (fully satisfied); Final adjusted (write-off journals created).", next: [E02]}
+      - {id: E01, name: "End: report validation complete", type: endEvent, lane: AR_SPEC, page: 75}
+      - {id: E02, name: "End: status review complete", type: endEvent, lane: AR_SPEC, page: 76}
+  - id: RVM-RMA-18
+    name: Considerations for Clearing Residual Account Balances
+    page: 76
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-19
+    name: Immaterial Contract Changes
+    page: 76
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three types of immaterial contract changes (termination, addition, or both) and a system option to disable override from source; these are modeled as an exclusive gateway for the administrator's configuration choice. The subsequent section on how revenue is allocated is omitted per instructions."
+    steps:
+      - {id: S01, name: Identify immaterial contract change type, type: startEvent, lane: AR_SPEC, page: 76, next: [S02]}
+      - {id: S02, name: "Which change type to process?", type: exclusiveGateway, lane: AR_SPEC, page: 76, next: [{to: S03, label: Termination of a line}, {to: S04, label: Addition of a new line}, {to: S05, label: Both termination and addition}]}
+      - {id: S03, name: Process termination change, type: userTask, lane: AR_SPEC, page: 76, notes: "Includes upgrades and early terminations; recognized revenue remains intact while unrecognized is reallocated.", next: [S06]}
+      - {id: S04, name: Process addition change, type: userTask, lane: AR_SPEC, page: 76, notes: "Includes adding devices or new lines; uses standalone selling price as of contract inception for existing obligations.", next: [S06]}
+      - {id: S05, name: Process both termination and addition, type: userTask, lane: AR_SPEC, page: 76, notes: Combines the two change types into a single processing step., next: [S06]}
+      - {id: S06, name: Configure system options for nonledger contracts, type: userTask, lane: FIN_APP_ADMIN, page: 77, notes: Enable Disable Override from Source in Manage System Options for Revenue Management when using default conversion type on a nonledger-denominated contract., next: [E01]}
+      - {id: E01, name: Immaterial change processed and configured, type: endEvent, lane: AR_SPEC, page: 77}
+  - id: RVM-RMA-20
+    name: How Revenue Is Allocated Due to Immaterial Changes
+    page: 77
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-21
+    name: Guidelines for Performing Immaterial Changes
+    page: 78
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-22
+    name: Example of an Immaterial Change Due to Termination
+    page: 78
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-23
+    name: Example of an Immaterial Change Due to an Upgrade
+    page: 79
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-24
+    name: Prospective Accounting for Immaterial Price Changes
+    page: 81
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that prospective accounting is only applicable when performance obligations are identified through identification rules and not via a template; otherwise retrospective accounting applies. For over-time lines split into two, the original line retains its unit selling price while the new line receives the revised price."
+    steps:
+      - {id: S00, name: "Start: Prospective Accounting for Immaterial Price Changes", type: startEvent, lane: FIN_APP_ADMIN, page: 81, next: [S01]}
+      - {id: S01, name: Determine if change is for full or partial period, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 81, next: [{to: S02, label: Full Period}, {to: S03, label: "Partial Period (Split)"}]}
+      - {id: S02, name: Prepare revision line for full period change, type: userTask, lane: FIN_APP_ADMIN, page: 81, notes: "Set Quantity, Revised unit Selling Price, revised plan dates (Start/End), Line Amount, and set Immaterial Change Option to 'Immaterial'. Contract Revision Date is either Plan Start or Plan End.", next: [S04]}
+      - {id: S03, name: Prepare two lines for split period change, type: userTask, lane: FIN_APP_ADMIN, page: 81, notes: "Line 1: Revised plan dates and existing unit selling price. Line 2 (new): revised plan dates with new unit selling price; set Add to Existing Contract = Y and Action Code = CREATE NEW PO.", next: [S04]}
+      - {id: S04, name: Prepare new line for added point-in-time obligation, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "For a new point-in-time line: Set Quantity, Unit Selling Price, Service Duration, Line Amount, Plan Start/End dates; set Add to Existing Contract = Y and Action Code = CREATE NEW PO.", next: [S05]}
+      - {id: S05, name: Select type of immaterial change for point-in-time line, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 83, next: [{to: S06, label: Unit Selling Price Change}, {to: S07, label: Quantity Change}, {to: S08, label: Unit List Price Change}]}
+      - {id: S06, name: Configure unit selling price change attributes, type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: "Quantity: No change; Unit Selling Price: Revised; Line Amount: Revised.", next: [S09]}
+      - {id: S07, name: Configure quantity change attributes, type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: "Quantity: Revised; Unit Selling Price: No change; Line Amount: Revised.", next: [S09]}
+      - {id: S08, name: Configure unit list price change attributes, type: userTask, lane: FIN_APP_ADMIN, page: 84, notes: "Quantity: No change; Unit Selling Price: No change; Unit List Price: Revised.", next: [S09]}
+      - {id: S09, name: "Import via Revenue Basis Data Import (FBDI)", type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: Upload the prepared lines using the Revenue Basis Data Import FBDI template., next: [E01]}
+      - {id: E01, name: "Import complete: prospective accounting applied", type: endEvent, lane: SYS_FIN, page: 84}
+  - id: RVM-RMA-25
+    name: Example of Prospective Accounting for Over-Time Immaterial Price Changes
+    page: 84
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-26
+    name: Example of Prospective Accounting for Point-in-Time Immaterial Price Changes
+    page: 87
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-RMA-27
+    name: Sweep Subledger Transactions to Another Period Process
+    page: 89
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which user role is required, only that a specific privilege must be held."
+    steps:
+      - {id: S00, name: "Start: Sweep Subledger Transactions to Another Period Process", type: startEvent, lane: FIN_APP_ADMIN, page: 89, next: [S01]}
+      - {id: S01, name: Navigate to Scheduled Processes, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S02]}
+      - {id: S02, name: Click Schedule New Process, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S03]}
+      - {id: S03, name: Select Sweep Transactions to Another Period, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S04]}
+      - {id: S04, name: Choose execution mode, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 89, next: [{to: S05, label: Review}, {to: S06, label: Sweep}]}
+      - {id: S05, name: Run in Review mode, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: Used to review invalid transactions before sweeping., next: [S07]}
+      - {id: S06, name: Run in Sweep mode, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: Sweeps invalid transactions to another accounting period., next: [S07]}
+      - {id: S07, name: Set process parameters, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: "Subledger Transactions must be set to Revenue Management; Ledger is selected from the list of accessible ledgers.", next: [S08]}
+      - {id: S08, name: Run process, type: serviceTask, lane: SYS_FIN, page: 89, app_service: Sweep Transactions to Another Period, next: [E01]}
+      - {id: E01, name: Process complete, type: endEvent, lane: SYS_FIN, page: 89}
+  - id: RVM-RMA-28
+    name: Sweep Transactions to Another Period
+    page: 89
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is only intended for Revenue Management transactions; selecting Receivables would use a different flow not detailed in this section."
+    steps:
+      - {id: S00, name: "Start: Sweep Transactions to Another Period", type: startEvent, lane: FIN_APP_ADMIN, page: 89, next: [S01]}
+      - {id: S01, name: "Navigate to Tools > Scheduled Processes", type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S02]}
+      - {id: S02, name: Click Schedule New Process, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S03]}
+      - {id: S03, name: Select Sweep Transactions to Another Period, type: userTask, lane: FIN_APP_ADMIN, page: 89, next: [S04]}
+      - {id: S04, name: Set process parameters, type: userTask, lane: FIN_APP_ADMIN, page: 89, notes: "Subledger Transactions must be set to Revenue Management. Ledger, From Period, and To Period are also required.", next: [S05]}
+      - {id: S05, name: Choose execution type, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 90, next: [{to: S06, label: Review}, {to: S07, label: Sweep}]}
+      - {id: S06, name: Run in Review mode, type: userTask, lane: FIN_APP_ADMIN, page: 90, notes: Preview invalid transactions without sweeping them., next: [S08]}
+      - {id: S07, name: Run in Sweep mode, type: userTask, lane: FIN_APP_ADMIN, page: 90, notes: Sweep invalid transactions to the selected open or future enterable period., next: [S08]}
+      - {id: S08, name: Submit process, type: userTask, lane: FIN_APP_ADMIN, page: 90, next: [S09]}
+      - {id: S09, name: Generate Sweep Distributions to Another Period Report, type: serviceTask, lane: SYS_FIN, page: 90, app_service: Sweep Distribution Generation, next: [E01]}
+      - {id: E01, name: Report generated, type: endEvent, lane: SYS_FIN, page: 90}
+  - id: RVM-RMA-29
+    name: "Close Current Revenue Accounting Period"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_rma_29
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Close Current Revenue Accounting Period", type: startEvent, lane: REV_ACCT, ref: sg_rvm_rma_29, next: [S02]}
+      - {id: S02, name: "Navigate: Others > Revenue Management > Tasks > Manage Accounting Periods > Ledger link", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_29, next: [S03]}
+      - {id: S03, name: "Highlight / Select the required Accounting Period and then select Close Period.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_29, next: [E01]}
+      - {id: E01, name: "Close Current Revenue Accounting Period complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_rma_29}
+  - id: RVM-RMA-30
+    name: "Open Revenue Accounting Period"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_rma_30
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Open Revenue Accounting Period", type: startEvent, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [S02]}
+      - {id: S02, name: "Navigate: Others > Revenue Management > Tasks > Manage Accounting Periods > Ledger link", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [S03]}
+      - {id: S03, name: "Select First Period from the drop-down values and then select OK. Ex: Oct-24.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [S04]}
+      - {id: S04, name: "Select the required Accounting Period row and then select Open Period. Ex: Nov-24.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [S05]}
+      - {id: S05, name: "Select Yes.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [S06]}
+      - {id: S06, name: "Select Refresh until the Accounting Period appears.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [S07]}
+      - {id: S07, name: "Select the required Accounting Period row and then select Open Period. Ex: Nov-24.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [S08]}
+      - {id: S08, name: "Select Done.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_30, next: [E01]}
+      - {id: E01, name: "Open Revenue Accounting Period complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_rma_30}
+  - id: RVM-RMA-31
+    name: "Review Accounting Details"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_rma_31
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Review Accounting Details", type: startEvent, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S02]}
+      - {id: S02, name: "Navigate: Others > Revenue Management > Tasks > Manage Customer Contracts", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S03]}
+      - {id: S03, name: "Enter the search criteria and then select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S04]}
+      - {id: S04, name: "Select the required Number link.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S05]}
+      - {id: S05, name: "Select Actions drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S06]}
+      - {id: S06, name: "Select View Accounting.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S07]}
+      - {id: S07, name: "Review the Accounting Lines and then select Done.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S08]}
+      - {id: S08, name: "Select Save and Close.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [S09]}
+      - {id: S09, name: "Select Done.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rma_31, next: [E01]}
+      - {id: E01, name: "Review Accounting Details complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_rma_31}
+- id: RVM-IRM
+  name: Integrate Revenue Management with Other Applications
+  chapter: 5
+  page: 91
+  processes:
+  - id: RVM-IRM-01
+    name: Overview of Revenue Management Integration
+    page: 91
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-IRM-02
+    name: Guidelines for Integrating Revenue Management with Order Management and Cost Management
+    page: 92
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-IRM-03
+    name: Guidelines for Integrating Revenue Management with Subscription Management
+    page: 94
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-IRM-04
+    name: Prospective Accounting for Immaterial Price Changes in Subscription Products
+    page: 95
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two main paths: a price adjustment (which can be a simple revision or an amendment/close/suspend action) and the pricing term path. The system automatically performs prospective accounting after receiving the lines from Subscription Management."
+    steps:
+      - {id: S01, name: Identify the type of subscription change, type: startEvent, lane: BILL_SPEC, page: 95, next: [S02]}
+      - {id: S02, name: "Which action is being performed?", type: exclusiveGateway, lane: BILL_SPEC, page: 95, next: [{to: S03, label: Price Adjustment}, {to: S12, label: Pricing Term}]}
+      - {id: S03, name: Select the specific adjustment type, type: exclusiveGateway, lane: BILL_SPEC, page: 95, next: [{to: S04, label: Close}, {to: S05, label: Amend}, {to: S06, label: Suspend}, {to: S07, label: Renewal}]}
+      - {id: S04, name: "Set Revenue Accounting to Prospective in Subscription Management (Close)", type: userTask, lane: BILL_SPEC, page: 95, next: [S08]}
+      - {id: S05, name: "Set Revenue Accounting to Prospective in Subscription Management (Amend)", type: userTask, lane: BILL_SPEC, page: 95, next: [S08]}
+      - {id: S06, name: "Set Revenue Accounting to Prospective in Subscription Management (Suspend)", type: userTask, lane: BILL_SPEC, page: 95, next: [S08]}
+      - {id: S07, name: "Set Revenue Accounting to Prospective in Subscription Management (Renewal)", type: userTask, lane: BILL_SPEC, page: 95, next: [S08]}
+      - {id: S08, name: Subscription Management sends revision and new revenue lines, type: serviceTask, lane: SYS_AR, page: 95, app_service: Subscription Line Export, next: [S09]}
+      - {id: S09, name: Revenue Management reallocates transaction price from revision date, type: serviceTask, lane: SYS_AR, page: 95, app_service: Prospective Accounting Engine, next: [E01]}
+      - {id: S12, name: "Set Revenue Accounting to Prospective in Subscription Management (Pricing Term)", type: userTask, lane: BILL_SPEC, page: 96, next: [S13]}
+      - {id: S13, name: Revenue Management reallocates transaction price from revision date, type: serviceTask, lane: SYS_AR, page: 96, app_service: Prospective Accounting Engine, next: [E02]}
+      - {id: E01, name: "End: Price Adjustment processed with prospective accounting", type: endEvent, lane: SYS_AR, page: 95}
+      - {id: E02, name: "End: Pricing Term processed with prospective accounting", type: endEvent, lane: SYS_AR, page: 96}
+  - id: RVM-IRM-05
+    name: Guidelines for Using Prospective Accounting with Subscription Products
+    page: 96
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-IRM-06
+    name: Integration with Distributed Order Orchestration Integrated Subscriptions
+    page: 97
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration options under 'Revenue Management System Options' and a set of operational rules/points to keep in mind; these are modeled as the two branches of the 'Which rule to configure?' gateway."
+    steps:
+      - {id: S01, name: Start integration setup, type: startEvent, lane: FIN_APP_ADMIN, page: 97, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 97, next: [{to: S03, label: Enable Order Management integration}, {to: S04, label: Configure System Options}]}
+      - {id: S03, name: Enable Integrate Order Management with Subscription Management to Process Subscriptions feature in Order Management, type: userTask, lane: FIN_APP_ADMIN, page: 97, next: [E01]}
+      - {id: S04, name: Configure Revenue Management System Options, type: userTask, lane: FIN_APP_ADMIN, page: 97, notes: "Assign Extraction Start Date and Revenue Clearing Account for Source Document Type DOO Sales Order; assign Revenue Clearing Account for Source Document Type Oracle Subscription Management.", next: [E01]}
+      - {id: E01, name: Integration configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 98}
+  - id: RVM-IRM-07
+    name: Guidelines for Integrating Revenue Management with Enterprise Contracts and Project Billing
+    page: 99
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-IRM-08
+    name: Guidelines for Integrating Revenue Management with Receivables
+    page: 104
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-IRM-09
+    name: Guidelines for Integrating Revenue Management with Oracle E-Business Suite
+    page: 106
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: RVM-RMR
+  name: Revenue Management Reporting
+  chapter: 6
+  page: 109
+  processes:
+  - id: RVM-RMR-01
+    name: Revenue Contract Account Activity Report
+    page: 109
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not specify who runs the report or exports it; these are modeled as a general user task and an export choice."
+    steps:
+      - {id: S00, name: "Start: Revenue Contract Account Activity Report", type: startEvent, lane: AR_SPEC, page: 109, next: [S01]}
+      - {id: S01, name: Run Revenue Contract Account Activity Report, type: userTask, lane: AR_SPEC, page: 109, next: [S02]}
+      - {id: S02, name: Choose export format for further analysis, type: exclusiveGateway, lane: AR_SPEC, page: 109, next: [{to: S03, label: Excel}, {to: S04, label: Flat file}, {to: S05, label: "Analytical tool (Essbase)"}]}
+      - {id: S03, name: Export to Excel and use Pivot Table functionality, type: userTask, lane: AR_SPEC, page: 109, notes: "In Excel, use Excel Pivot Table functionality to group and summarize data by account class, account, and period", next: [E01]}
+      - {id: S04, name: Export to flat file format, type: userTask, lane: AR_SPEC, page: 109, next: [E01]}
+      - {id: S05, name: "Export to analytical tool (Essbase)", type: userTask, lane: AR_SPEC, page: 109, notes: Used during the transition period to support analysis of the data for restatement or disclosure purposes, next: [E01]}
+      - {id: E01, name: Report exported and ready for analysis, type: endEvent, lane: AR_SPEC, page: 109}
+  - id: RVM-RMR-02
+    name: Standalone Selling Price Report
+    page: 109
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific export format (Excel, Flat file, or Essbase) is chosen by the user; all three are modeled as branches from a choice gateway."
+    steps:
+      - {id: S00, name: "Start: Standalone Selling Price Report", type: startEvent, lane: AR_MGR, page: 110, next: [S01]}
+      - {id: S01, name: "Navigate to Shared Folders > Financials > Revenue Management > Standalone Selling Price", type: userTask, lane: AR_MGR, page: 110, next: [S02]}
+      - {id: S02, name: Run the report using Oracle Business Intelligence Publisher, type: userTask, lane: AR_MGR, page: 109, next: [S03]}
+      - {id: S03, name: Select export format for further analysis, type: exclusiveGateway, lane: AR_MGR, page: 109, next: [{to: S04, label: Excel}, {to: S05, label: Flat file}, {to: S06, label: "Essbase (during transition)"}]}
+      - {id: S04, name: Use Excel Pivot Table functionality to group and summarize data, type: userTask, lane: AR_MGR, page: 109, next: [E01]}
+      - {id: S05, name: Export to flat file format, type: userTask, lane: AR_MGR, page: 109, next: [E01]}
+      - {id: S06, name: Use Essbase for restatement or disclosure analysis, type: userTask, lane: AR_MGR, page: 109, next: [E01]}
+      - {id: E01, name: Export complete, type: endEvent, lane: AR_MGR, page: 109}
+  - id: RVM-RMR-03
+    name: Open Performance Obligation Report
+    page: 110
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents two paths for printing: using the seeded report with a fixed 'Visible' option, or copying it to a custom folder and changing the print option to 'All'. The latter is required when complete results are needed. Export limits of approximately one million rows apply; batches may be used if filters exceed this."
+    steps:
+      - {id: S01, name: Open Performance Obligation Report, type: startEvent, lane: AR_MGR, page: 110, next: [S02]}
+      - {id: S02, name: "Which printing option is needed?", type: exclusiveGateway, lane: AR_MGR, page: 110, next: [{to: S03, label: "Use seeded report (Visible only)"}, {to: S04, label: Print all results}]}
+      - {id: S03, name: "View, print or export from seeded version", type: userTask, lane: AR_MGR, page: 110, notes: The Print option is set to Visible by default and cannot be changed in the seeded version., next: [E01]}
+      - {id: S04, name: Copy seeded report to custom folder, type: userTask, lane: AR_MGR, page: 111, next: [S05]}
+      - {id: S05, name: Open the copied report, type: userTask, lane: AR_MGR, page: 111, next: [S06]}
+      - {id: S06, name: Change print option from Visible to All, type: userTask, lane: AR_MGR, page: 111, next: [S07]}
+      - {id: S07, name: Save the updated report, type: userTask, lane: AR_MGR, page: 111, next: [E02]}
+      - {id: E01, name: "End: Seeded report used", type: endEvent, lane: AR_MGR, page: 110}
+      - {id: E02, name: "End: Custom report with All option saved", type: endEvent, lane: AR_MGR, page: 111}
+  - id: RVM-RMR-04
+    name: Revenue Management Subject Areas, Folders, and Attributes
+    page: 112
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a conceptual structure rather than a procedure; therefore, it is modeled as a configuration flow where an administrator selects which subject area to configure and then proceeds through the folder and attribute hierarchy. The specific fact measures listed on page 121 are included in the notes for the Fact Folder step."
+    steps:
+      - {id: S01, name: Select a Revenue Management subject area, type: startEvent, lane: FIN_APP_ADMIN, page: 112, next: [S02]}
+      - {id: S02, name: "Which subject area to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 112, next: [{to: S03, label: Revenue Management - Customer Contracts Real Time}, {to: S04, label: Revenue Management - Standalone Selling Price Real Time}]}
+      - {id: S03, name: Configure Customer Contracts Real Time subject area, type: userTask, lane: FIN_APP_ADMIN, page: 112, next: [S05]}
+      - {id: S04, name: Configure Standalone Selling Price Real Time subject area, type: userTask, lane: FIN_APP_ADMIN, page: 112, next: [S05]}
+      - {id: S05, name: Configure folders within the subject area, type: userTask, lane: FIN_APP_ADMIN, page: 112, notes: "Includes fact and dimension folders. For Standalone Selling Price, this includes subfolders: Standalone Selling Price Amounts and Standalone Selling Price Details.", next: [S06]}
+      - {id: S06, name: Configure fact folder measures, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: "Measures include: Average SSP, Count of Lines within SSP Tolerance, Highest SSP, Line Count, Lowest SSP, Percentage of Lines Within SSP Tolerance, Required Tolerance Range Coverage Percentage, SSP Tolerance High Percent, SSP Tolerance Low Percentage, Standard Deviation, Total Amount, Total Quantity, Unit SSP", next: [S07]}
+      - {id: S07, name: Configure dimension folder attributes, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: "Attributes include: Pricing Dimension Structure Instance Name, Tolerance Range Coverage and Minimum Line Count.", next: [E01]}
+      - {id: E01, name: Subject area configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 123}
+  - id: RVM-RMR-05
+    name: "Review Revenue Contract Account Activities Report"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_rmr_05
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Review Revenue Contract Account Activities Report", type: startEvent, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S02]}
+      - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S03]}
+      - {id: S03, name: "Enter Revenue Contract Account Activities Report in the Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S04]}
+      - {id: S04, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S05]}
+      - {id: S05, name: "Select a drop-down value for Ledger, Period From, Period To and then select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S06]}
+      - {id: S06, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S07]}
+      - {id: S07, name: "Select Refresh until the process gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S08]}
+      - {id: S08, name: "Select Revenue Contract Account Activities Report.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S09]}
+      - {id: S09, name: "Select Process Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S10]}
+      - {id: S10, name: "Select Republish Republish Online.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [S11]}
+      - {id: S11, name: "A new window appears, select Actions drop-down and then select Export to download and review the report.", type: userTask, lane: REV_ACCT, ref: sg_rvm_rmr_05, next: [E01]}
+      - {id: E01, name: "Review Revenue Contract Account Activities Report complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_rmr_05}
+- id: RVM-DRM
+  name: Define Revenue Management
+  chapter: 7
+  page: 115
+  processes:
+  - id: RVM-DRM-01
+    name: Review Source Data and Perform Initial Setup
+    page: 115
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a detailed explanation of 'Extraction start date' and its role in iterative modeling, which is captured as part of the integration setup; the two methods for setting up item relationships are consolidated into one configuration step with both options listed in notes."
+    steps:
+      - {id: S01, name: Start initial setup, type: startEvent, lane: FIN_APP_ADMIN, page: 115, next: [S02]}
+      - {id: S02, name: Configure processing options, type: userTask, lane: FIN_APP_ADMIN, page: 116, notes: "Set Invalid Line Handling (Reject line or Reject contract).", next: [S03]}
+      - {id: S03, name: Configure currency conversion, type: userTask, lane: FIN_APP_ADMIN, page: 116, notes: "Set Conversion Rate Type, Disable Override from Source (see detailed section on p.120), and Reference Currency options.", next: [S04]}
+      - {id: S04, name: Configure integration sources, type: userTask, lane: FIN_APP_ADMIN, page: 117, notes: "Set Source Document Type, Revenue Clearing Account, and Extraction Start Date (see details on p.118). Configure Oracle Receivables Transaction Sources including Ledger, Transaction Source, and End Date.", next: [S05]}
+      - {id: S05, name: Configure accounting and thresholds, type: userTask, lane: FIN_APP_ADMIN, page: 119, notes: "Set Primary Ledger, Allocation Currency Basis, Revenue Management Ledger, Adoption Period (must be a future period), and the five Revenue Management accounts. Set Threshold Amounts for Transaction Price Exemption, Discount Exemption, and Transaction Price Review.", next: [S06]}
+      - {id: S06, name: "Set item relationships (if applicable)", type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: "For third-party sources: use either the Spoke System Items subtab or the Cross-References subtab.", next: [S07]}
+      - {id: S07, name: Configure profile options, type: userTask, lane: FIN_APP_ADMIN, page: 122, notes: "Set Number of Processes and Processing Unit Size (see recommended values on p.123).", next: [E01]}
+      - {id: E01, name: Initial setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 123}
+  - id: RVM-DRM-02
+    name: Pricing Dimensions and Standalone Selling Prices
+    page: 123
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration table of profile options (Processing Unit Size, Number of Processes) and a procedure to create value sets, structures, assignments, bands, and the SSP profile with an example upload flow. The REST API subsection is treated as part of the setup/upload path."
+    steps:
+      - {id: S00, name: "Start: Pricing Dimensions and Standalone Selling Prices", type: startEvent, lane: FIN_APP_ADMIN, page: 123, next: [S01]}
+      - {id: S01, name: Set processing unit parameters, type: userTask, lane: FIN_APP_ADMIN, page: 123, notes: "Configure Processing Unit Size (default 1000) and Number of Processes based on revenue line volume as per the recommendation table.", next: [S02]}
+      - {id: S02, name: Create value sets and assign values, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: "Create Customer Classification (Tier 1-3), Quantity Band (4 ranges), Geographic Region (4 regions), and Country (4 values).", next: [S03]}
+      - {id: S03, name: Create pricing dimension structure, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: "Create WG_VRM_Structure with segments: Customer Classification, Quantity Band, Geographic Region.", next: [S04]}
+      - {id: S04, name: Create pricing dimension assignments, type: userTask, lane: FIN_APP_ADMIN, page: 127, notes: "Map documents (Projects, Sales Orders, Service Orders, Receivables) to segments: Customer Classification, Line Quantity, Bill-to Customer.", next: [S05]}
+      - {id: S05, name: Create pricing dimension bands, type: userTask, lane: FIN_APP_ADMIN, page: 127, notes: "Define Quantity band for hardware and software; set band with countries/region.", next: [S06]}
+      - {id: S06, name: Create standalone selling price profile, type: userTask, lane: FIN_APP_ADMIN, page: 132, notes: "Define name, description, SSP representation (unit price/discount), and assign the pricing dimension assignment.", next: [S07]}
+      - {id: S07, name: Upload standalone selling prices via spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 134, notes: "Use the Create SSP button to open the dialog; enter period and currency; add items/memo lines in the generated spreadsheet; upload.", next: [E01]}
+      - {id: E01, name: SSP repository populated, type: endEvent, lane: FIN_APP_ADMIN, page: 134}
+  - id: RVM-DRM-03
+    name: Customer Contract Identification
+    page: 136
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a reference table of predefined contract identification rules (Identify customer contract based on party, source document, and source document line) which is not modeled as a procedure; the 'Create Contract Identification Rule' subsection is modeled as a configuration flow for creating a custom rule using an extensible attribute."
+    steps:
+      - {id: S01, name: Start contract identification setup, type: startEvent, lane: FIN_APP_ADMIN, page: 136, next: [S02]}
+      - {id: S02, name: Choose which rule to configure, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 136, next: [{to: S03, label: Use a predefined rule}, {to: S04, label: Create custom rule with extensible attribute}]}
+      - {id: S03, name: Select one of the three predefined contract identification rules, type: userTask, lane: FIN_APP_ADMIN, page: 137, notes: "The three predefined rules are: Identify customer contract based on party (and time duration), Identify customer contract based on source document, and Identify customer contract based on source document line.", next: [E01]}
+      - {id: S04, name: Configure the new custom rule header fields, type: userTask, lane: FIN_APP_ADMIN, page: 138, notes: "Set Name to 'By Customer and Extensible Line Char 41', Priority to 20, Enabled to Yes, Freeze Period to 2, and Description as 'Customer Account Number'.", next: [S05]}
+      - {id: S05, name: Configure matching group 1 for the custom rule, type: userTask, lane: FIN_APP_ADMIN, page: 139, notes: "Set Source Document Type to Third Party, Source Document Attribute Name to Bill-to Customer Party Identifier, Matching group to 1, Copy to Reference to Disable, and Use as Contract Group Number to Disable.", next: [S06]}
+      - {id: S06, name: Configure matching group 2 for the custom rule, type: userTask, lane: FIN_APP_ADMIN, page: 140, notes: "Set Source Document Type to Third Party, Source Document Attribute Name to Extensible line character attribute 41, Matching group to 2, Copy to Reference to Enable, and Use as Contract Group Number to Disable.", next: [S07]}
+      - {id: S07, name: Save the new contract identification rule, type: userTask, lane: FIN_APP_ADMIN, page: 140, next: [S08]}
+      - {id: S08, name: Identify contracts and set freeze dates, type: serviceTask, lane: SYS_FIN, page: 140, app_service: Identify Customer Contracts, notes: The system runs the Identify Customer Contracts process to group orders into contracts and set the contract freeze date., next: [E02]}
+      - {id: E01, name: "End: Predefined rule selected", type: endEvent, lane: FIN_APP_ADMIN, page: 137}
+      - {id: E02, name: "End: Custom rule created and contracts identified", type: endEvent, lane: SYS_FIN, page: 140}
+  - id: RVM-DRM-04
+    name: Performance Obligation Setup and Processing
+    page: 141
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Revenue Allocation, Recognition, and Accounting' starting on page 157 is excluded as per instructions."
+    steps:
+      - {id: S00, name: "Start: Performance Obligation Setup and Processing", type: startEvent, lane: AR_SPEC, page: 141, next: [S01]}
+      - {id: S01, name: View Contract Activity Detail Report, type: userTask, lane: AR_SPEC, page: 141, notes: "Two options: select the contract group on Manage Customer Contracts and click View Contract Activities; or use the Action window on Edit Customer Contract for an individual contract.", next: [S02]}
+      - {id: S02, name: Create Performance Satisfaction Plan, type: userTask, lane: AR_SPEC, page: 141, notes: "Four plan types when the satisfaction measure model is Period: Daily revenue rate (all periods), Daily revenue rate (partial periods), Fixed schedule, or Variable schedule.", next: [S03]}
+      - {id: S03, name: Create Performance Obligation Identification Rule, type: userTask, lane: AR_SPEC, page: 142, notes: "Three predefined rules: based on item number, item classification, or source document line. Use a custom rule if needed.", next: [S04]}
+      - {id: S04, name: Configure matching groups and exclusions, type: userTask, lane: AR_SPEC, page: 143, notes: "Example setup: two matching groups (one using a named attribute, one using Extensible line character attribute 43) with an exclusion condition for fees.", next: [S05]}
+      - {id: S05, name: "Create Rule for Devices, Text and Data Plans", type: userTask, lane: AR_SPEC, page: 144, notes: "Header fields: Name (Device, Text and Data Plans), Priority (30), Enabled (Yes), Exempt from Allocation (No), Satisfaction Method (Allow Partial).", next: [S06]}
+      - {id: S06, name: Create Rule for Fees, type: userTask, lane: AR_SPEC, page: 146, notes: "Header fields: Name (Telecommunications Fees), Priority (65), Enabled (Yes), Exempt from Allocation (Yes), Satisfaction Method (Allow Partial).", next: [S07]}
+      - {id: S07, name: Devolve Performance Obligations, type: userTask, lane: AR_SPEC, page: 149, notes: Set Devolve Performance Obligation to Yes on the Edit Performance Obligation Identification Rule page or the Manage Implied Performance Obligation Template page., next: [S08]}
+      - {id: S08, name: Create a Performance Obligation Template, type: userTask, lane: AR_SPEC, page: 152, notes: "Example: Name (PC-Bundle), Satisfaction Method (Allow partial), Priority (30), Enabled (Yes), Exempt from Allocation (No), Derive pricing dimension combination (Enabled), Use Residual Approach (Enabled).", next: [S09]}
+      - {id: S09, name: Duplicate a Performance Obligation Template, type: userTask, lane: AR_SPEC, page: 153, notes: "Use the Actions menu to duplicate; new name must be entered before saving. Priority increments by one.", next: [S10]}
+      - {id: S10, name: Delete a Performance Obligation Template, type: userTask, lane: AR_SPEC, page: 154, notes: Only templates not in use can be deleted. Set Enabled to No or set an end date for those still needed., next: [S11]}
+      - {id: S11, name: Create an Implied Performance Obligation Template, type: userTask, lane: AR_SPEC, page: 155, notes: "Header: Name (Free Car Charger with Phone), Satisfaction Method (Require complete). Promised Details tab: Item (Car Charger), Quantity (1). Included Conditions: Exclusion where item number equals Mobile Phone A.", next: [S12]}
+      - {id: S12, name: Create Additional Satisfaction Event Rules, type: userTask, lane: AR_SPEC, page: 156, notes: "Define rules with Name, type (Customer Acceptance, Proof of Delivery, or Payment), Basis for Fulfillment Date, and Priority.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: AR_SPEC, page: 156}
+  - id: RVM-DRM-05
+    name: Revenue Allocation, Recognition, and Accounting
+    page: 157
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is divided into three distinct configuration areas: Revenue Allocation Basis (page 157), REST API Access (pages 158–159), and System Options for Transaction Currency (pages 162–163). The guide models these as a multi-branch configuration flow. Guidance on how the system works is kept in notes rather than modeled as process steps."
+    steps:
+      - {id: S01, name: Start revenue management configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 157, next: [S02]}
+      - {id: S02, name: "Which revenue allocation feature to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 157, next: [{to: S03, label: Allocation Basis}, {to: S04, label: REST API Access}, {to: S05, label: Transaction Currency Options}, {to: S06, label: Identification Rules}]}
+      - {id: S03, name: Configure Allocation Basis for bundle components, type: userTask, lane: FIN_APP_ADMIN, page: 157, notes: "Enable 'Derive pricing dimension combination' in the Create Performance Obligation Template page and set Allocation Basis to Extended SSP amount. This requires uploading component selling prices for each eligible item/combination.", next: [E01]}
+      - {id: S04, name: Configure REST API access for revenue release, type: userTask, lane: FIN_APP_ADMIN, page: 158, notes: "Create a new role in Security Console with Permission Groups: Read/Create Revenue Source Document Additional Subline; Read Revenue Source Document Line; Read Revenue Source Document; Read Revenue Pricing Line. Assign the All Rows, All Fields security view to each group and assign the role to relevant users.", next: [E02]}
+      - {id: S05, name: Set Allocation Currency Basis in System Options, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: "In Manage System Options for Revenue Management set the option to either Entered (use transaction currency amounts) or Accounted (convert non-ledger contracts to ledger currency at inception). This is a ledger-based option applied only to new/unprocessed lines.", next: [E03]}
+      - {id: S06, name: Set Performance Obligation Identification Rules, type: userTask, lane: FIN_APP_ADMIN, page: 162, notes: On the Manage Performance Obligation Identification Rules page set the Foreign Currency Treatment option to either Monetary or Nonmonetary and assign it as a grouping attribute. This determines which contract liability account is used for accounting distributions., next: [E04]}
+      - {id: E01, name: Allocation Basis configured, type: endEvent, lane: FIN_APP_ADMIN, page: 157}
+      - {id: E02, name: REST API access configured, type: endEvent, lane: FIN_APP_ADMIN, page: 159}
+      - {id: E03, name: Transaction currency options set, type: endEvent, lane: FIN_APP_ADMIN, page: 162}
+      - {id: E04, name: Identification rules configured, type: endEvent, lane: FIN_APP_ADMIN, page: 163}
+  - id: RVM-DRM-06
+    name: Extensibility and Contract Display
+    page: 165
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct configuration paths: one for header-level attributes and one for line-level attributes. The process branches at a gateway to choose between them; each path follows the same sequence of steps but substitutes 'VRM Source Document' or 'VRM Source Document Lines' in step 2."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 165, next: [S02]}
+      - {id: S02, name: "Which level to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 165, next: [{to: S03, label: Header Level}, {to: S04, label: Line Level}]}
+      - {id: S03, name: Navigate to Manage Descriptive Flexfields and search for VRM Source Document, type: userTask, lane: FIN_APP_ADMIN, page: 166, next: [S05]}
+      - {id: S04, name: Navigate to Manage Descriptive Flexfields and search for VRM Source Document Lines, type: userTask, lane: FIN_APP_ADMIN, page: 167, next: [S05]}
+      - {id: S05, name: Select the row and click Edit in Actions menu, type: userTask, lane: FIN_APP_ADMIN, page: 166, next: [S06]}
+      - {id: S06, name: Click Manage Contexts and search, type: userTask, lane: FIN_APP_ADMIN, page: 166, next: [S07]}
+      - {id: S07, name: Highlight FUSION_OSS and click Edit in Actions menu, type: userTask, lane: FIN_APP_ADMIN, page: 166, next: [S08]}
+      - {id: S08, name: Create a new segment with the specified values, type: userTask, lane: FIN_APP_ADMIN, page: 166, notes: "Values: Name=Quote Number; Description=Quote Number; Code=Automatically populated: Quote Number; API Name=Automatically populated: quoteNumber; Enabled=Yes; Data Type=Character; Table Column=SRC_ATTRIBUTE_CHAR41; Value Set=30; Prompt=Quote Number; Display Type=Text Box; Display Size=15", next: [S09]}
+      - {id: S09, name: Save and Close, type: userTask, lane: FIN_APP_ADMIN, page: 167, next: [S10]}
+      - {id: S10, name: Deploy Flexfield, type: userTask, lane: FIN_APP_ADMIN, page: 167, next: [E01]}
+      - {id: E01, name: "End: Extensible attribute configured and visible in Line Details section of Promised Details tab after relogin", type: endEvent, lane: FIN_APP_ADMIN, page: 167}
+  - id: RVM-DRM-07
+    name: FAQs for Define Revenue Management
+    page: 167
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: RVM-DRM-08
+    name: "Extract Customer Transaction Data from Receivables Invoices"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_drm_08
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Extract Customer Transaction Data from Receivables Invoices", type: startEvent, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S02]}
+      - {id: S02, name: "For Brazil, to ensure the billing information flows correctly into Revenue Management, enter a non-tax category value (e.g. “Delivery Order for Products”) for the field Transaction Business Category for sales orders, subscription invoices, and AR manual transactions.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S03]}
+      - {id: S03, name: "Select Navigator.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S04]}
+      - {id: S04, name: "Select Tools.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S05]}
+      - {id: S05, name: "Select Scheduled Processes.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S06]}
+      - {id: S06, name: "Select Schedule New Process.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S07]}
+      - {id: S07, name: "Enter Extract Sales Orders for Revenue Management in the Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S08]}
+      - {id: S08, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S09]}
+      - {id: S09, name: "Select Business Unit from the drop-down values and then select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S10]}
+      - {id: S10, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S11]}
+      - {id: S11, name: "Select Refresh until the process gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S12]}
+      - {id: S12, name: "Select Schedule New Process.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S13]}
+      - {id: S13, name: "Select the Name drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S14]}
+      - {id: S14, name: "Select Search...", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S15]}
+      - {id: S15, name: "Search for the keyword Extract Revenue in Name field, and select Extract Revenue Basis Data from Oracle Fusion Application and then select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S16]}
+      - {id: S16, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S17]}
+      - {id: S17, name: "Select Document Type as Oracle Fusion Receivables and then select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S18]}
+      - {id: S18, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [S19]}
+      - {id: S19, name: "Select Refresh until the process gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_08, next: [E01]}
+      - {id: E01, name: "Extract Customer Transaction Data from Receivables Invoices complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_drm_08}
+  - id: RVM-DRM-09
+    name: "Extract Customer Transaction Data from Sales Orders"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_drm_09
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Extract Customer Transaction Data from Sales Orders", type: startEvent, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S02]}
+      - {id: S02, name: "For Brazil, to ensure the billing information flows correctly into Revenue Management, enter a non-tax category value (e.g. “Delivery Order for Products”) for the field Transaction Business Category for sales orders, subscription invoices, and AR manual transactions.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S03]}
+      - {id: S03, name: "Select Navigator.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S04]}
+      - {id: S04, name: "Select Tools.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S05]}
+      - {id: S05, name: "Select Scheduled Processes.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S06]}
+      - {id: S06, name: "Select Schedule New Process.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S07]}
+      - {id: S07, name: "Enter Extract Sales Orders for Revenue Management in the Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S08]}
+      - {id: S08, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S09]}
+      - {id: S09, name: "Select Business Unit from the drop-down values and then select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S10]}
+      - {id: S10, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S11]}
+      - {id: S11, name: "Select Refresh until the process gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S12]}
+      - {id: S12, name: "Select Schedule New Process.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S13]}
+      - {id: S13, name: "Select the Name drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S14]}
+      - {id: S14, name: "Select Search...", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S15]}
+      - {id: S15, name: "Search for the keyword Extract Revenue in Name field, and select Extract Revenue Basis Data from Oracle Fusion Application and then select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S16]}
+      - {id: S16, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S17]}
+      - {id: S17, name: "Select Document Type as Oracle Fusion Receivables and then select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S18]}
+      - {id: S18, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [S19]}
+      - {id: S19, name: "Select Refresh until the process gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_09, next: [E01]}
+      - {id: E01, name: "Extract Customer Transaction Data from Sales Orders complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_drm_09}
+  - id: RVM-DRM-10
+    name: "Validate Contract for Revenue Compliancy"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_drm_10
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Validate Contract for Revenue Compliancy", type: startEvent, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S02]}
+      - {id: S02, name: "Navigate: Others > Revenue Management > Tasks > Manage Customer Contracts", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S03]}
+      - {id: S03, name: "Enter the search criteria and select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S04]}
+      - {id: S04, name: "Select the Number link.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S05]}
+      - {id: S05, name: "Select Performance Obligations.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S06]}
+      - {id: S06, name: "Verify Performance Obligations.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S07]}
+      - {id: S07, name: "Verify the Transaction Price and Revenue Recognized to Current Period.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S08]}
+      - {id: S08, name: "Select Promised Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S09]}
+      - {id: S09, name: "Select Expand Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S10]}
+      - {id: S10, name: "Select Satisfaction Events.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S11]}
+      - {id: S11, name: "Verify Satisfaction Events.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S12]}
+      - {id: S12, name: "You can verify the additional details here.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S13]}
+      - {id: S13, name: "Select Line Reference Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [S14]}
+      - {id: S14, name: "Verify Line Reference Details.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_10, next: [E01]}
+      - {id: E01, name: "Validate Contract for Revenue Compliancy complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_drm_10}
+  - id: RVM-DRM-11
+    name: "Validate and Identify Customer Transaction Data"
+    node_type: process
+    primary_role: REV_ACCT
+    relevance: review
+    relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+    status: l4-draft
+    doc: sg_rvm_drm_11
+    notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+    steps:
+      - {id: S01, name: "Start: Validate and Identify Customer Transaction Data", type: startEvent, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S02]}
+      - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S03]}
+      - {id: S03, name: "Enter Validate Customer Contract Source Data in the Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S04]}
+      - {id: S04, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S05]}
+      - {id: S05, name: "Select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S06]}
+      - {id: S06, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S07]}
+      - {id: S07, name: "Select Refresh until the process gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S08]}
+      - {id: S08, name: "Select Schedule New Process.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S09]}
+      - {id: S09, name: "Select the Name drop-down.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S10]}
+      - {id: S10, name: "Select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S11]}
+      - {id: S11, name: "Enter Identify in the Name field and then select Search.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S12]}
+      - {id: S12, name: "Select Identify Customer Contracts and then select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S13]}
+      - {id: S13, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S14]}
+      - {id: S14, name: "Select Ledger from dropdown, Report Style as Detail and then select Submit.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S15]}
+      - {id: S15, name: "Select OK.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [S16]}
+      - {id: S16, name: "Select Refresh until the process gets Succeeded.", type: userTask, lane: REV_ACCT, ref: sg_rvm_drm_11, next: [E01]}
+      - {id: E01, name: "Validate and Identify Customer Transaction Data complete", type: endEvent, lane: REV_ACCT, ref: sg_rvm_drm_11}

@@ -1,0 +1,348 @@
+# Process catalog -- Oracle PeopleSoft Inventory (PSF-IN). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its inventory processes map to the
+# replacement processes in Oracle Fusion Cloud Inventory Management (IVM), Receiving (RCG) and Cost Management (SCC).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 56; three pages from the
+# Update Image 52 library where the 9.2.056 page was not found), not from the business's configuration: no
+# current-state document has been supplied. Every process is l4-draft with relevance review until the business
+# confirms it.
+# Auto-putaway, express putaway, blind and manual counts, ad hoc and fixed bin replenishment, intercompany billing
+# and warehouse management system integrations are not modelled.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-IN
+  name: PeopleSoft Inventory (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Inventory (legacy)
+  title: Putaway, stock request fulfillment, transfers, counts, replenishment and costing in PeopleSoft Inventory
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 56"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, Inventory and Cost Management
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (Inventory and Cost Management, Update
+    Image 56; the interunit transfer and replenishment pages are cited from the Update Image 52 library). The
+    business's PeopleSoft image, inventory business units, storage locations, fulfillment set-up, count types,
+    replenishment set-up, cost profiles and general ledger target are not confirmed. Auto-putaway, express putaway,
+    blind and manual counts, ad hoc and fixed bin replenishment, intercompany billing and warehouse management system
+    integrations are not modelled. Unreviewed.
+
+refs:
+  in_receipts_staging:
+    title: "PeopleSoft Inventory: Material Receipts and Staging"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-inventory/material-receipts-staging.html
+  in_putaway:
+    title: "PeopleSoft Inventory: Putaway Processing (Load Staged Items, Putaway Plan, Stockroom Feedback, Complete Putaway)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-inventory/putaway-processing.html
+  in_fulfillment:
+    title: "PeopleSoft Inventory: Fulfillment Steps (reservation, order release, picking feedback, picking confirmation, shipping, depletion)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-inventory/fulfillment-steps.html
+  in_stock_transfers:
+    title: "PeopleSoft Inventory: Understanding Stock Transfers Between Business Units"
+    release: "9.2 PeopleBooks library fscm92pbr52 (Update Image 52)"
+    url: https://docs.oracle.com/cd/G17334_01/fscm92pbr52/eng/fscm/sinv/UnderstandingStockTransfersBetweenBusinessUnits-9f241a.html
+  in_interunit:
+    title: "PeopleSoft Inventory: Performing Interunit and Intercompany Transfers"
+    release: "9.2 PeopleBooks library fscm92pbr52 (Update Image 52)"
+    url: https://docs.oracle.com/cd/G17334_01/fscm92pbr52/eng/fscm/sinv/PerformingInterunitandIntercompanyTransfers-9f2428.html
+  in_counts:
+    title: "PeopleSoft Inventory: Count Processes (Event Creation, Counting Sheet, Item Counts, Reconciliation, Stock Quantity Update)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-inventory/count-processes.html
+  in_replenishment:
+    title: "PeopleSoft Inventory: Understanding Inventory Replenishment Processing"
+    release: "9.2 PeopleBooks library fscm92pbr52 (Update Image 52)"
+    url: https://docs.oracle.com/cd/G17334_01/fscm92pbr52/eng/fscm/sinv/UnderstandingInventoryReplenishmentProcessing-9f2151.html
+  cm_costing:
+    title: "PeopleSoft Cost Management: Understanding Transaction Costing and Accounting Entry Creation"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-cost-management/understanding-transaction-costing-accounting-entry-creation.html
+  replacement:
+    title: IVM, Oracle Inventory Management (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/ivm.yaml
+  replacement_rcg:
+    title: RCG, Oracle Receiving (the replacement for putaway)
+    release: not-applicable
+    url: data/collected/catalog/rcg.yaml
+  replacement_scc:
+    title: SCC, Oracle Cost Management (the replacement for transaction costing and accounting)
+    release: not-applicable
+    url: data/collected/catalog/scc.yaml
+
+areas:
+- id: PSF-IN-PUT
+  name: Receiving and putaway
+  chapter: 1
+  processes:
+  - id: PSF-IN-PUT-01
+    name: "Put away received stock: staging, putaway plan, stockroom feedback and Complete Putaway"
+    node_type: process
+    primary_role: INVENTORY_USER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether multistep putaway or auto-putaway is used, and whether directed putaway rules exist, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [RCG-PUT-01, IVM-MOB-07]
+    notes: >-
+      Receipts from Purchasing, interunit and RMA receiving are written to the staging interface; Load Staged Items
+      assigns putaway locations, the stockroom works from the Putaway Plan and records exceptions on Stockroom
+      Feedback, and Complete Putaway (INPPPTWY) updates the quantities and inbound cost. The auto-putaway job, which
+      runs the same processes in one step, and express putaway are not modelled. In the replacement received lines wait
+      as Awaiting Put Away and the put away transaction itself updates on-hand. Unreviewed.
+    steps:
+      - {id: S01, name: "Items are received in Purchasing, or by interunit or RMA receiving, and must be put away", type: startEvent, lane: INVENTORY_USER, ref: in_receipts_staging,
+         maps_to: [RCG-PUT-01/S01, IVM-MOB-07/S01], next: [S02]}
+      - {id: S02, name: "Receiving writes each item to the staging interface table (STAGED_INF_INV) and landed cost to STGCOST_INF_INV", type: serviceTask, lane: SYS_PEOPLESOFT, ref: in_receipts_staging,
+         maps_to: [], notes: "Retired: Oracle keeps received lines in Awaiting Put Away; there is no staging table.", next: [S03]}
+      - {id: S03, name: "Run Load Staged Items (INPSSTGE) to move the items to the putaway staging tables and assign the default or directed putaway location", type: userTask, lane: INVENTORY_USER, ref: in_putaway,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle has no load step and the destination is entered or defaulted at put away (RCG-PUT-01 S07).", next: [S04]}
+      - {id: S04, name: "Validation errors found by Load Staged Items?", type: exclusiveGateway, lane: INVENTORY_USER, ref: in_putaway,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle validates the put away line when it is submitted.",
+         next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Correct the errors on Correct Staged Errors", type: userTask, lane: INVENTORY_USER, ref: in_putaway,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; see S04.", next: [S06]}
+      - {id: S06, name: "Check the default plan on Review Plan and change it on Review Plan or Alternate Plan if needed", type: userTask, lane: INVENTORY_USER, ref: in_putaway,
+         maps_to: [RCG-PUT-01/S02], next: [S07]}
+      - {id: S07, name: "Print the Putaway Plan report (INC3500), or the Material Putaway Plan (INS3500) with bar codes for data collection", type: userTask, lane: INVENTORY_USER, ref: in_putaway,
+         maps_to: [], notes: "No putaway plan report in the mapped replacement steps; the put away line shows the destination.", next: [S08]}
+      - {id: S08, name: "Record the actual locations and quantities on Stockroom Feedback (Putaway option), or run Inventory Putaway (INPZPWFB) for data collection feedback", type: userTask, lane: INVENTORY_USER, ref: in_putaway,
+         maps_to: [RCG-PUT-01/S03, RCG-PUT-01/S04, RCG-PUT-01/S07, IVM-MOB-07/S03, IVM-MOB-07/S04], next: [S09]}
+      - {id: S09, name: "Run Complete Putaway (INPPPTWY)", type: userTask, lane: INVENTORY_USER, ref: in_receipts_staging,
+         maps_to: [IVM-MOB-07/S06], next: [S10]}
+      - {id: S10, name: "Complete Putaway updates the available quantity and inbound cost, and calculates availability, retest and expiration dates for lot-controlled items", type: serviceTask, lane: SYS_PEOPLESOFT, ref: in_putaway,
+         maps_to: [IVM-MOB-07/S06], next: [E01]}
+      - {id: E01, name: "Stock is in its storage location and available", type: endEvent, lane: INVENTORY_USER, ref: in_putaway,
+         maps_to: [RCG-PUT-01/E01, IVM-MOB-07/E01]}
+
+- id: PSF-IN-FUL
+  name: Stock request fulfillment
+  chapter: 2
+  processes:
+  - id: PSF-IN-FUL-01
+    name: "Fulfill a material stock request: reserve, release, pick, confirm, ship and deplete"
+    node_type: process
+    primary_role: INVENTORY_USER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which fulfillment steps are combined or run automatically, and whether packing or a warehouse system is used, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [IVM-TRX-04, IVM-TRX-08, IVM-TRX-09, IVM-MOB-14]
+    notes: >-
+      Material stock request (MSR) demand lines move through the fulfillment states: reservation makes them
+      releasable, Order Release creates the picking plan, picking feedback and Picking Confirmation confirm them,
+      shipping marks them shipped and Deplete On Hand Quantity reduces on-hand and writes the costing records.
+      PeopleBooks lets sites combine or skip steps; sales orders from Order Management follow the same states and are
+      not modelled separately. In the replacement internal requests are movement requests with reservations and pick
+      slips; the pick confirmation transacts the stock. Unreviewed.
+    steps:
+      - {id: S01, name: "Stock is needed from the inventory business unit", type: startEvent, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-TRX-04/S01], next: [S02]}
+      - {id: S02, name: "Enter the material stock request (MSR); its demand lines are unfulfilled", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-TRX-04/S03], next: [S03]}
+      - {id: S03, name: "Reserve the lines with Reserve Materials, online at MSR entry, or on the Fulfillment Workbench", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-TRX-08/S02], next: [S04]}
+      - {id: S04, name: "Reservation and backorder rules met, so the line is releasable?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: in_fulfillment,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle movement request lines are not held in a releasable state.",
+         next: [{to: S05, label: "No"}, {to: S06, label: "Yes"}]}
+      - {id: S05, name: "Review the Unreserved Demand Lines Report (INS6400); the line stays unfulfilled", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; shortages are reviewed with Identify Item Shortages (IVM-REP-14), not mapped here.", next: [E02]}
+      - {id: S06, name: "Run Order Release to release the lines and create a push pick plan (Create Allocations) or a pull pick plan, and print the picking plan", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-TRX-04/S05, IVM-TRX-08/S04], next: [S07]}
+      - {id: S07, name: "Pick the stock and enter the picking results on Material Picking Feedback or the Fulfillment Workbench", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-TRX-04/S06, IVM-TRX-09/S02], next: [S08]}
+      - {id: S08, name: "Run Picking Confirmation to confirm the lines, decrease on-hand at the storage locations and relieve the allocations", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-TRX-09/S06], next: [S09]}
+      - {id: S09, name: "Pack into shipping containers?", type: exclusiveGateway, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [], notes: "No choice step in the mapped replacement steps; packing is part of IVM-MOB-14 S05.",
+         next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+      - {id: S10, name: "Pack the stock in the Packing Session component", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-MOB-14/S05], next: [S11]}
+      - {id: S11, name: "Ship the lines on Shipping/Issues, Ship and Invoice, the Fulfillment Workbench or Shipping Request", type: userTask, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-MOB-14/S06], next: [S12]}
+      - {id: S12, name: "Deplete On Hand Quantity reduces on-hand balances, removes soft reservations, writes the costing records to TRANSACTION_INV and sets the lines to depleted", type: serviceTask, lane: SYS_PEOPLESOFT, ref: in_fulfillment,
+         maps_to: [], notes: "Retired: Oracle transacts the stock when the pick slip is confirmed (IVM-TRX-09 S06); there is no separate depletion step.", next: [E01]}
+      - {id: E01, name: "Stock issued; the demand lines are depleted", type: endEvent, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [IVM-TRX-04/E01, IVM-MOB-14/E01]}
+      - {id: E02, name: "Demand line left unfulfilled until stock can be reserved", type: endEvent, lane: INVENTORY_USER, ref: in_fulfillment,
+         maps_to: [], notes: "No equivalent end in the mapped replacement steps; see S05."}
+
+- id: PSF-IN-TRF
+  name: Transfers between business units
+  chapter: 3
+  processes:
+  - id: PSF-IN-TRF-01
+    name: "Transfer stock to another inventory business unit (interunit transfer)"
+    node_type: process
+    primary_role: INVENTORY_USER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether interunit transfers are used, which accounting approach applies (in-transit, interunit receivables and payables, or interunit sale) and whether transfers are billed are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [IVM-TRO-08, IVM-TRO-01, IVM-TRX-03]
+    notes: >-
+      The source business unit creates the transfer as a material stock request or an express issue, fulfills and
+      depletes it, and the destination unit receives it on InterUnit and RMA Receiving and puts it away; Cost
+      Management accounts for it from the transaction group set at depletion. Intercompany billing through PeopleSoft
+      Billing (BIINIU) is shown only as a branch. In the replacement the request is a transfer order or a direct
+      interorganization transfer. Unreviewed.
+    steps:
+      - {id: S01, name: "Stock must move from one inventory business unit to another", type: startEvent, lane: INVENTORY_USER, ref: in_stock_transfers,
+         maps_to: [IVM-TRO-08/S01, IVM-TRX-03/S01], next: [S02]}
+      - {id: S02, name: "Create the transfer as a material stock request or an express issue?", type: exclusiveGateway, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [], notes: "No choice step in the mapped replacement steps; Oracle offers a transfer order (IVM-TRO-08) or a direct interorganization transfer (IVM-TRX-03).",
+         next: [{to: S03, label: "Material stock request"}, {to: S05, label: "Express issue"}]}
+      - {id: S03, name: "Enter the material stock request in Create/Update Stock Request, or let a planning message or purchase order sourcing create it", type: userTask, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [IVM-TRO-08/S02, IVM-TRO-08/S03, IVM-TRO-08/S05, IVM-TRO-08/S06], next: [S04]}
+      - {id: S04, name: "Reserve, pick and confirm the picks through standard fulfillment (PSF-IN-FUL-01)", type: userTask, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [IVM-TRO-01/S03], next: [S06]}
+      - {id: S05, name: "Add an express issue transfer on Express Issue, which skips standard fulfillment", type: userTask, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [IVM-TRX-03/S04], next: [S06]}
+      - {id: S06, name: "Run Deplete On Hand Qty (Depletion), which assigns the interunit or intercompany transaction group", type: userTask, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [IVM-TRX-03/S05], next: [S07]}
+      - {id: S07, name: "Intercompany transfer billed through PeopleSoft Billing?", type: exclusiveGateway, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; intercompany invoicing is outside the Oracle inventory transfer flows.",
+         next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Run Interunit Transfer Billing (BIINIU) to calculate VAT, invoice the receiving unit and start voucher creation", type: serviceTask, lane: SYS_PEOPLESOFT, ref: in_interunit,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; see S07.", next: [S09]}
+      - {id: S09, name: "The destination business unit receives the stock on InterUnit and RMA Receiving, which stages it for putaway (STAGED_INF_INV)", type: userTask, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [IVM-TRO-01/S03, IVM-TRX-03/S05], next: [S10]}
+      - {id: S10, name: "Put the stock away (PSF-IN-PUT-01), in owned or non-owned locations according to ownership in both units", type: userTask, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [IVM-TRO-01/S03], next: [S11]}
+      - {id: S11, name: "Cost Management creates the accounting lines for the transfer from the transaction group (PSF-IN-CST-01)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: in_interunit,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; transfer accounting is in Oracle Cost Management (SCC), outside the transfer flows.", next: [E01]}
+      - {id: E01, name: "Stock transferred to the destination business unit", type: endEvent, lane: INVENTORY_USER, ref: in_interunit,
+         maps_to: [IVM-TRO-01/E01, IVM-TRX-03/E01]}
+
+- id: PSF-IN-CNT
+  name: Counts
+  chapter: 4
+  processes:
+  - id: PSF-IN-CNT-01
+    name: "Count stock and update quantities (system-defined count)"
+    node_type: process
+    primary_role: INVENTORY_USER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether full physical inventories or cycle counts are used, whether counts are blind and whether data collection devices are used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [IVM-PHY-03, IVM-PHY-04, IVM-PHY-05, IVM-PHY-06, IVM-PHY-07]
+    notes: >-
+      A non-blind system-defined count: Event Creation builds the counting event, the counting sheet is printed or sent
+      to devices, the counts are entered, the Physical Accounting Reconciliation report shows the adjustments, and Stock
+      Quantity Update posts them. Blind and manual counts follow the same steps in another order and are not modelled.
+      In the replacement a physical inventory takes a snapshot, prints tags, records them, approves adjustments outside
+      tolerance and posts them; cycle counts (IVM-CNT-02) are similar. Unreviewed.
+    steps:
+      - {id: S01, name: "A physical inventory or cycle count is due", type: startEvent, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-03/S01], next: [S02]}
+      - {id: S02, name: "Run Event Creation (INPCCREA) to add the count lines from the storage location quantities, with status New", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-03/S03, IVM-PHY-03/S04], next: [S03]}
+      - {id: S03, name: "Produce the counting sheet or device file on Counting Sheet; the lines become Ready to Update Stock Quantities", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-04/S03, IVM-PHY-04/S04, IVM-PHY-04/S05], next: [S04]}
+      - {id: S04, name: "Count the items at the storage locations, recording only quantities that differ from the system balance", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-05/S01], next: [S05]}
+      - {id: S05, name: "Enter the count data on Item Counts, or load device data with Count Data Load or Physical Inventory (INPIPHYS)", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-05/S02, IVM-PHY-05/S03, IVM-PHY-05/S07], next: [S06]}
+      - {id: S06, name: "Run the Physical Accounting Reconciliation report; Reconciliation (INS5050) calculates the adjustments", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-06/S02], next: [S07]}
+      - {id: S07, name: "Data entry or timing errors?", type: exclusiveGateway, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-06/S03], next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Correct the counts on Item Counts", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-06/S05], notes: "Oracle rejects the adjustment and the tag is recorded again; there is no correction page.", next: [S06]}
+      - {id: S09, name: "Run Stock Quantity Update (INPOPOST) to update on-hand for the lines Ready to Update Stock Quantities", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-06/S04, IVM-PHY-07/S02, IVM-PHY-07/S03, IVM-PHY-07/S04], notes: "PeopleBooks shows no approval of variances; Oracle approves adjustments outside tolerance before posting (IVM-PHY-06 S04).", next: [S10]}
+      - {id: S10, name: "Lines left in error (for example container in multiple locations)?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: in_counts,
+         maps_to: [IVM-PHY-07/S05], next: [{to: S11, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S11, name: "Review the errors on Item Counts and Message Log Inquiry, correct them and rerun Stock Quantity Update", type: userTask, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-07/S06], next: [S09]}
+      - {id: E01, name: "Count lines are Stock Quantity Updated", type: endEvent, lane: INVENTORY_USER, ref: in_counts,
+         maps_to: [IVM-PHY-07/E01]}
+
+- id: PSF-IN-RPL
+  name: Replenishment
+  chapter: 5
+  processes:
+  - id: PSF-IN-RPL-01
+    name: "Replenish stock at the reorder point"
+    node_type: process
+    primary_role: INVENTORY_USER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether reorder point, ad hoc or fixed bin replenishment is used, and how reorder points are set, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [IVM-REP-01]
+    notes: >-
+      Reorder points are set by hand or by Calculate Replenishment Parameters; Create Replenishment Requests
+      (IN_REPLEN_AE) compares available plus on-order quantity with the reorder point and writes requests, which the
+      Requisition Loader turns into purchasing requisitions. Ad hoc replenishment from backorders and fixed bin
+      replenishment are not modelled. In the replacement min-max planning recommends the reorder and can create the
+      requisitions. Unreviewed.
+    steps:
+      - {id: S01, name: "Stock levels must be kept at or above each item's reorder point", type: startEvent, lane: INVENTORY_USER, ref: in_replenishment,
+         maps_to: [IVM-REP-01/S01], next: [S02]}
+      - {id: S02, name: "Set the reorder points on Setup Item Replenishment, or calculate them with Calculate Replenishment Parameters (IN_RPL_PRM)", type: userTask, lane: INVENTORY_USER, ref: in_replenishment,
+         maps_to: [IVM-REP-01/S02], next: [S03]}
+      - {id: S03, name: "Run Create Replenishment Requests (IN_REPLEN_AE)", type: userTask, lane: INVENTORY_USER, ref: in_replenishment,
+         maps_to: [IVM-REP-01/S03], next: [S04]}
+      - {id: S04, name: "Available on-hand plus on-order at or below the reorder point, with no Ready request already open?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: in_replenishment,
+         maps_to: [IVM-REP-01/S04], next: [{to: S05, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S05, name: "A replenishment request is written to REPLEN_RQST_INV", type: serviceTask, lane: SYS_PEOPLESOFT, ref: in_replenishment,
+         maps_to: [IVM-REP-01/S05], next: [S06]}
+      - {id: S06, name: "Review, cancel or print the requests on Manage Replenishment Requests", type: userTask, lane: INVENTORY_USER, ref: in_replenishment,
+         maps_to: [], notes: "No review step in IVM-REP-01; the min-max report output is the review.", next: [S07]}
+      - {id: S07, name: "Is PeopleSoft Purchasing installed?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: in_replenishment,
+         maps_to: [], notes: "Not needed in the replacement: Oracle Procurement always receives the requisitions.",
+         next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Requisition Loader (PO_REQLOAD) loads the requests into Purchasing as requisitions", type: serviceTask, lane: SYS_PEOPLESOFT, ref: in_replenishment,
+         maps_to: [IVM-REP-01/S05], next: [E01]}
+      - {id: S09, name: "Cancel the requests manually", type: userTask, lane: INVENTORY_USER, ref: in_replenishment,
+         maps_to: [], notes: "Retired: see S07.", next: [E01]}
+      - {id: E01, name: "Replenishment requested", type: endEvent, lane: INVENTORY_USER, ref: in_replenishment,
+         maps_to: [IVM-REP-01/E01]}
+      - {id: E02, name: "No replenishment needed", type: endEvent, lane: INVENTORY_USER, ref: in_replenishment,
+         maps_to: [IVM-REP-01/E01]}
+
+- id: PSF-IN-CST
+  name: Costing and accounting
+  chapter: 6
+  processes:
+  - id: PSF-IN-CST-01
+    name: "Cost inventory transactions and send the accounting to the general ledger"
+    node_type: process
+    primary_role: SCM_OPS_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. The cost profiles, how often Cost Accounting Creation runs and whether unposted lines are edited are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [SCC-VAL-06, SCC-VAL-07]
+    notes: >-
+      Cost Accounting Creation (CM_CSTACCTG) runs Transaction Costing (CM_COSTING) and Accounting Line Creation
+      (CM_ALC) on the inventory transactions; the lines can be edited before Journal Generator summarizes them into
+      journals for General Ledger. PeopleBooks does not describe error review or period close on this page. In the
+      replacement transactions are transferred to Cost Management, costed into distributions, and Create Accounting
+      creates the journal entries. The cost accountant lane uses SCM_OPS_MGR, the role the replacement flows use.
+      Unreviewed.
+    steps:
+      - {id: S01, name: "Inventory transactions are recorded in TRANSACTION_INV", type: startEvent, lane: SCM_OPS_MGR, ref: cm_costing,
+         maps_to: [SCC-VAL-06/S01], next: [S02]}
+      - {id: S02, name: "Run Cost Accounting Creation (CM_CSTACCTG), which runs both steps in one stream or either one alone", type: userTask, lane: SCM_OPS_MGR, ref: cm_costing,
+         maps_to: [SCC-VAL-06/S02, SCC-VAL-06/S05], next: [S03]}
+      - {id: S03, name: "Transaction Costing (CM_COSTING) attaches a cost to each transaction from the item's cost profile", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_costing,
+         maps_to: [SCC-VAL-06/S07, SCC-VAL-06/S08], next: [S04]}
+      - {id: S04, name: "Accounting Line Creation (CM_ALC) creates the accounting entries in CM_ACCTG_LINE", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cm_costing,
+         maps_to: [SCC-VAL-07/S24, SCC-VAL-07/S27, SCC-VAL-07/S28], notes: "In Oracle the cost processor creates cost distributions, reviewed on Costing Transactions and Distributions.", next: [S05]}
+      - {id: S05, name: "Entries need changing before posting?", type: exclusiveGateway, lane: SCM_OPS_MGR, ref: cm_costing,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle has no editing of generated entries.",
+         next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Change the entries on Edit Unposted Accounting Lines", type: userTask, lane: SCM_OPS_MGR, ref: cm_costing,
+         maps_to: [], notes: "Retired: Oracle corrections are made on the transaction or cost, not on the generated entries.", next: [S07]}
+      - {id: S07, name: "Run Journal Generator (JRNL_GEN_REQUEST) to summarize the accounting entries into journal entries", type: userTask, lane: SCM_OPS_MGR, ref: cm_costing,
+         maps_to: [SCC-VAL-07/S05, SCC-VAL-07/S06, SCC-VAL-07/S07, SCC-VAL-07/S09, SCC-VAL-07/S10, SCC-VAL-07/S15], next: [S08]}
+      - {id: S08, name: "General Ledger posts the journal entries to the ledgers", type: userTask, lane: GL_MGR, ref: cm_costing,
+         maps_to: [SCC-VAL-07/S20, SCC-VAL-07/S21, SCC-VAL-07/S22], next: [E01]}
+      - {id: E01, name: "Inventory costs in the general ledger", type: endEvent, lane: SCM_OPS_MGR, ref: cm_costing,
+         maps_to: [SCC-VAL-07/E01]}

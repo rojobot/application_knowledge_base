@@ -1,0 +1,1447 @@
+# Process catalog -- Fast Formulas (FFM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FFM
+  name: Fast Formulas
+  product: Oracle Fusion Cloud Human Resources
+  title: Administering Fast Formulas
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/oapff/administering-fast-formulas.pdf
+  source_part_no: G34673-03
+  source_file: oapff_administering-fast-formulas.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/oapff/index.html
+  version_note: 'Skeleton built 2026-10-20 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FFM-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: FFM-OVE-01
+    name: Overview of Using Formulas
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-OVE-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields,
+      page layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FFM-WRF
+  name: Writing Formulas
+  chapter: 2
+  page: 3
+  processes:
+  - id: FFM-WRF-01
+    name: Overview of Writing Formulas
+    page: 3
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-WRF-02
+    name: Improve Formula Performance
+    page: 4
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: performance guidance and code examples, no task sequence. Confirm at review."
+  - id: FFM-WRF-03
+    name: Formula Compilation Errors
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: table of compilation error types, no task sequence. Confirm at review."
+  - id: FFM-WRF-04
+    name: Formula Execution Errors
+    page: 8
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: table of execution error types, no task sequence. Confirm at review."
+  - id: FFM-WRF-05
+    name: Example of Writing a Fast Formula Using Expression Editor
+    page: 10
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-WRF-06
+    name: Example of Writing a Fast Formula Using Formula Text
+    page: 11
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-WRF-07
+    name: Formula Compilation
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The text lists the Compile Formula parameters but no outcomes of a failed compile; compile errors are covered in FFM-WRF-03. Page 14 FAQ adds that the process is run after creating or updating several formulas at once."
+    steps:
+      - {id: S01, name: Formulas created or updated and not yet compiled, type: startEvent, lane: PAYROLL_MGR, page: 12, next: [S02]}
+      - {id: S02, name: "Open Submit a Flow under My Client Groups, Payroll", type: userTask, lane: PAYROLL_MGR, page: 12, next: [S03]}
+      - {id: S03, name: Select the legislative data group, type: userTask, lane: PAYROLL_MGR, page: 12, next: [S04]}
+      - {id: S04, name: Search for and select the Compile Formula flow, type: userTask, lane: PAYROLL_MGR, page: 12, next: [S05]}
+      - {id: S05, name: Enter the payroll flow name and the optional parameters, type: userTask, lane: PAYROLL_MGR, page: 13, notes: "Optional parameters: Formula, Formula Type, Status (compiled and not compiled, or not compiled only), Scope (predefined and user defined, predefined, or user defined by enterprise and LDG, LDG or legislation) and Process Multithreaded. When multithreaded, the process sets its own thread count and ignores the Threads value in the Process Configuration Group", next: [S06]}
+      - {id: S06, name: Submit the flow, type: userTask, lane: PAYROLL_MGR, page: 13, next: [S07]}
+      - {id: S07, name: Monitor the status of the process, type: userTask, lane: PAYROLL_MGR, page: 13, next: [E01]}
+      - {id: E01, name: Formulas compiled and available for use, type: endEvent, lane: PAYROLL_MGR, page: 13}
+  - id: FFM-WRF-08
+    name: FAQs for Writing Formulas
+    page: 14
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: FFM-FFC
+  name: Fast Formula Components
+  chapter: 3
+  page: 15
+  processes:
+  - id: FFM-FFC-01
+    name: Overview of Using Fast Formula Components
+    page: 15
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FFC-02
+    name: Types of Variables
+    page: 18
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: variable type reference, no task sequence. Confirm at review."
+  - id: FFM-FFC-03
+    name: Formula Statements
+    page: 18
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula statement syntax reference. Confirm at review."
+  - id: FFM-FFC-04
+    name: Naming Schemes for Variables
+    page: 22
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: naming scheme and reserved word reference. Confirm at review."
+  - id: FFM-FFC-05
+    name: Database Items
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: database item types and descriptions; the Generate Flexfield Database Items process is named but not described as steps. Confirm at review."
+  - id: FFM-FFC-06
+    name: Overview of Generating Flexfield Database Items
+    page: 25
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FFC-07
+    name: Example of Generating Flexfield Database Items
+    page: 26
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FFC-08
+    name: Formula Operators
+    page: 28
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: operator reference. Confirm at review."
+  - id: FFM-FFC-09
+    name: Literals
+    page: 29
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: literal syntax reference. Confirm at review."
+  - id: FFM-FFC-10
+    name: How Formulas Determine Variable Data Types
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: data type rules reference. Confirm at review."
+  - id: FFM-FFC-11
+    name: Array Variables
+    page: 32
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: array variable syntax reference. Confirm at review."
+  - id: FFM-FFC-12
+    name: Formula Contexts
+    page: 34
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: context reference. Confirm at review."
+  - id: FFM-FFC-13
+    name: Overview of Working Storage Area
+    page: 35
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FFC-14
+    name: Overview of Calling a Formula from a Formula
+    page: 36
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FFC-15
+    name: Examples of Calling a Formula from a Formula
+    page: 38
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: code examples comparing two call methods, not a task sequence. Confirm at review."
+- id: FFM-FFF
+  name: Fast Formula Functions
+  chapter: 4
+  page: 41
+  processes:
+  - id: FFM-FFF-01
+    name: Overview of Fast Formula Functions
+    page: 41
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FFF-02
+    name: Text Formula Functions
+    page: 41
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function reference. Confirm at review."
+  - id: FFM-FFF-03
+    name: Numeric Formula Functions
+    page: 45
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function reference. Confirm at review."
+  - id: FFM-FFF-04
+    name: Date Formula Functions
+    page: 46
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function reference. Confirm at review."
+  - id: FFM-FFF-05
+    name: Data Conversion Formula Functions
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function reference. Confirm at review."
+  - id: FFM-FFF-06
+    name: Miscellaneous Formula Functions
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function reference. Confirm at review."
+- id: FFM-FOP
+  name: Formulas for Payroll
+  chapter: 5
+  page: 53
+  processes:
+  - id: FFM-FOP-01
+    name: Overview of Payroll Formulas
+    page: 53
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FOP-02
+    name: Create Conversion Formulas for Proration
+    page: 54
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The text gives the formula steps only; it does not say where the proration formula is selected beyond referring to the element (see Set Up Element Proration)."
+    steps:
+      - {id: S01, name: Modified rate conversion exists and a custom proration conversion is needed, type: startEvent, lane: PAYROLL_MGR, page: 55, next: [S02]}
+      - {id: S02, name: Create a formula of type Payroll Run Proration, type: userTask, lane: PAYROLL_MGR, page: 55, next: [S03]}
+      - {id: S03, name: Search for and copy the predefined Rate Conversion Proration formula, type: userTask, lane: PAYROLL_MGR, page: 55, notes: "The predefined proration formula GLB_EARN_PRORATION controls proration; some countries or territories supply predefined formulas as a base", next: [S04]}
+      - {id: S04, name: Add the suffix _PRORATE to the formula name, type: userTask, lane: PAYROLL_MGR, page: 55, next: [S05]}
+      - {id: S05, name: Update the formula inputs, type: userTask, lane: PAYROLL_MGR, page: 55, notes: "PRORATE_START_DATE, PRORATE_END_DATE, SOURCE_PERIODICITY, DAYS_WORKED, RATE_CONV_FORMULA, HOURS_WORKED, IN_AMOUNT, UNIT_TYPE, PRORATION_UNIT", next: [S06]}
+      - {id: S06, name: Add the formula outputs for the element input values, type: userTask, lane: PAYROLL_MGR, page: 55, next: [S07]}
+      - {id: S07, name: "Save, submit and compile the formula", type: userTask, lane: PAYROLL_MGR, page: 55, next: [E01]}
+      - {id: E01, name: User-defined proration formula ready to select as the element proration formula, type: endEvent, lane: PAYROLL_MGR, page: 54}
+  - id: FFM-FOP-03
+    name: Configure Periodicity Conversion Rules
+    page: 55
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Describes the rate conversion formula setup; the recommendation to create a related proration formula is a note only (see FFM-FOP-02)."
+    steps:
+      - {id: S01, name: A different periodicity value than the predefined one is needed, type: startEvent, lane: PAYROLL_MGR, page: 55, next: [S02]}
+      - {id: S02, name: Search the Fast Formulas task for formulas of type Rate Conversion, type: userTask, lane: PAYROLL_MGR, page: 56, next: [S03]}
+      - {id: S03, name: Display the rate conversion formula to copy, type: userTask, lane: PAYROLL_MGR, page: 56, next: [S04]}
+      - {id: S04, name: Create a new formula of type Rate Conversion and copy in the formula text, type: userTask, lane: PAYROLL_MGR, page: 56, next: [S05]}
+      - {id: S05, name: Edit the periodicity values, type: userTask, lane: PAYROLL_MGR, page: 56, notes: For example 7.5 hours per day instead of 8 for the WORKHOUR periodicity, next: [S06]}
+      - {id: S06, name: "Save, submit and compile the formula", type: userTask, lane: PAYROLL_MGR, page: 56, next: [S07]}
+      - {id: S07, name: Use the Elements task to find the element and the formula that calculates it, type: userTask, lane: PAYROLL_MGR, page: 56, next: [S08]}
+      - {id: S08, name: Edit that formula so the rate converter call names the new rate conversion formula, type: userTask, lane: PAYROLL_MGR, page: 56, next: [S09]}
+      - {id: S09, name: "Save, submit and recompile the formula", type: userTask, lane: PAYROLL_MGR, page: 56, next: [E01]}
+      - {id: E01, name: Element uses the new periodicity conversion, type: endEvent, lane: PAYROLL_MGR, page: 56}
+  - id: FFM-FOP-04
+    name: Element Input Validation Formula Type
+    page: 56
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference (where selected, contexts, inputs, returns, samples); no task sequence. Confirm at review."
+  - id: FFM-FOP-05
+    name: User Table Validation Formula Type
+    page: 59
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference with a sample; the only action is selecting the formula on a user-defined column. Confirm at review."
+  - id: FFM-FOP-06
+    name: Payroll User Interface Configuration Formula Type
+    page: 60
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The text names the creation and attach actions but gives no page-level click path; the sample formulas and the input and return variable tables are reference only. Each preference needs its own formula."
+    steps:
+      - {id: S01, name: Default payment method preference needs to be overridden, type: startEvent, lane: PAYROLL_MGR, page: 60, next: [S02]}
+      - {id: S02, name: Create a formula of type Payroll User Interface Configuration on the Fast Formulas page, type: userTask, lane: PAYROLL_MGR, page: 60, notes: "One formula per preference; preferences cannot be combined in a single formula. Database items are not supported, use GET_VALUE_SET to fetch other data (the value set Value Attributes Table Alias must be empty)", next: [S03]}
+      - {id: S03, name: Attach the formula to the matching row of the PAYROLL_USER_INTERFACE_CONFIGURATION user-defined table, type: userTask, lane: PAYROLL_MGR, page: 60, notes: "Rows: Default Organization Payment Method, Execute Personal Payment Method Validation, Maximum Number of Personal Payment Methods, Payment Types Available to Workers, Prevent Edit Personal Payment Method, Show Percentage or Amount", next: [E01]}
+      - {id: E01, name: Payment method preference overridden, type: endEvent, lane: PAYROLL_MGR, page: 60}
+  - id: FFM-FOP-07
+    name: Payroll Access to HR Formula Type
+    page: 65
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference (contexts, inputs, returns) with a sample; no task sequence. Confirm at review."
+  - id: FFM-FOP-08
+    name: Payroll Relationship Group Formula Type
+    page: 68
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference with sample; only action is selecting the formula on the Object Groups page. Confirm at review."
+  - id: FFM-FOP-09
+    name: Flow Schedule Formula Type
+    page: 69
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference and design points, no ordered task sequence. Confirm at review."
+  - id: FFM-FOP-10
+    name: Balance Exception Formula Type
+    page: 71
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference; only action is entering the formula on Create Balance Exception. Confirm at review."
+  - id: FFM-FOP-11
+    name: Element Skip Formula Type
+    page: 72
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The text says the formula must be written and validated before the element is defined. It states the skip_flag return rule and that only one skip formula applies to an element."
+    steps:
+      - {id: S01, name: Element must be processed conditionally in payroll runs, type: startEvent, lane: PAYROLL_MGR, page: 72, next: [S02]}
+      - {id: S02, name: Write the skip rule formula using the Element Skip formula type in the Formulas window, type: userTask, lane: PAYROLL_MGR, page: 73, notes: "The formula must set and return a local text variable named skip_flag, Y to skip, N to process. It must be consistent with other element processing rules such as frequency rules", next: [S03]}
+      - {id: S03, name: Validate the formula, type: userTask, lane: PAYROLL_MGR, page: 73, notes: Must be done before the element is defined so the formula can be picked from the list on the Element window, next: [S04]}
+      - {id: S04, name: Associate the formula to the element in the Skip Formula field, type: userTask, lane: PAYROLL_MGR, page: 73, notes: Only one skip formula can be associated with each element, next: [E01]}
+      - {id: E01, name: Payroll runs process or skip the element per the formula, type: endEvent, lane: PAYROLL_MGR, page: 73}
+  - id: FFM-FOP-12
+    name: Get the Rate Amount for an Assignment Base Rate
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function parameter description for GET_SALARY_RATE_DATA, no task sequence. Confirm at review."
+- id: FFM-FAM
+  name: Formulas for Absence Management
+  chapter: 6
+  page: 75
+  processes:
+  - id: FFM-FAM-01
+    name: Options to Define Qualification Plans
+    page: 75
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: overview of qualification plan options, no task sequence. Confirm at review."
+  - id: FFM-FAM-02
+    name: Options to Define Accrual Plans
+    page: 76
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: overview of accrual plan options, no task sequence. Confirm at review."
+  - id: FFM-FAM-03
+    name: Formulas for Accrual Plans
+    page: 78
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: table of rules and formula types, reference only. Confirm at review."
+  - id: FFM-FAM-04
+    name: Global Absence Accrual Matrix Formula
+    page: 80
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 81, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 81, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 81, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 81, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, go to the table in the Accrual Matrix section", type: userTask, lane: HR_APP_ADMIN, page: 81, next: [S06]}
+      - {id: S06, name: Select the formula in the Accrual Formula column of the table, type: userTask, lane: HR_APP_ADMIN, page: 81, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 81}
+  - id: FFM-FAM-05
+    name: Global Absences Annual Accrual Limit
+    page: 84
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 84, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 84, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 84, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 84, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Plan Limits section, select Formula in the Annual Accrual Limit Rule field", type: userTask, lane: HR_APP_ADMIN, page: 84, next: [S06]}
+      - {id: S06, name: Select the formula in the Limit Formula field, type: userTask, lane: HR_APP_ADMIN, page: 85, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 85}
+  - id: FFM-FAM-06
+    name: Global Absences Annual Accrual Limit Proration
+    page: 87
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 87, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 87, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 87, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 87, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Plan Limits section, select a value other than None in the Annual Accrual Limit Rule field", type: userTask, lane: HR_APP_ADMIN, page: 87, next: [S06]}
+      - {id: S06, name: Select Formula in the Limit Proration Rule field, type: userTask, lane: HR_APP_ADMIN, page: 87, next: [S07]}
+      - {id: S07, name: Select the formula in the Limit Proration Formula field, type: userTask, lane: HR_APP_ADMIN, page: 87, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 87}
+  - id: FFM-FAM-07
+    name: Global Absence Carryover
+    page: 89
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 89, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 89, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 90, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 90, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Plan Limits section, select Formula in the Carryover Rule field", type: userTask, lane: HR_APP_ADMIN, page: 90, next: [S06]}
+      - {id: S06, name: Select the formula in the Carryover Formula field, type: userTask, lane: HR_APP_ADMIN, page: 90, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 90}
+  - id: FFM-FAM-08
+    name: Global Absence Carryover Proration
+    page: 92
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 92, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 92, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 92, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 92, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Plan Limits section, select a value other than None in the Carryover Rule field", type: userTask, lane: HR_APP_ADMIN, page: 92, next: [S06]}
+      - {id: S06, name: Select Formula in the Carryover Proration field, type: userTask, lane: HR_APP_ADMIN, page: 92, next: [S07]}
+      - {id: S07, name: Select the formula in the Carryover Proration Formula field, type: userTask, lane: HR_APP_ADMIN, page: 92, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 92}
+  - id: FFM-FAM-09
+    name: Global Absence Ceiling
+    page: 94
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 94, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 94, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 94, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 95, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Plan Limits section, select Formula in the Ceiling Rule field", type: userTask, lane: HR_APP_ADMIN, page: 95, next: [S06]}
+      - {id: S06, name: Select the formula in the Ceiling Formula field, type: userTask, lane: HR_APP_ADMIN, page: 95, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 95}
+  - id: FFM-FAM-10
+    name: Global Absence Ceiling Proration
+    page: 97
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 97, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 97, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 97, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 97, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Plan Limits section, select a value other than None in the Ceiling Rule field", type: userTask, lane: HR_APP_ADMIN, page: 97, next: [S06]}
+      - {id: S06, name: Select Formula in the Ceiling Proration field, type: userTask, lane: HR_APP_ADMIN, page: 97, next: [S07]}
+      - {id: S07, name: Select the formula in the Ceiling Proration Formula field, type: userTask, lane: HR_APP_ADMIN, page: 97, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 97}
+  - id: FFM-FAM-11
+    name: Global Absence Discretionary Disbursement Rule
+    page: 99
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 100, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 100, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 100, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 100, next: [S05]}
+      - {id: S05, name: "On the Entries and Balances tab, Discretionary Disbursements section, select Formula in the Disbursement Rule field", type: userTask, lane: HR_APP_ADMIN, page: 100, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 100}
+  - id: FFM-FAM-12
+    name: Global Absence Elective Disbursement Evaluation Formula
+    page: 102
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here. The navigation in the source for this formula type repeats the Carryover Proration fields rather than naming an elective disbursement field; modelled as written."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 102, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 102, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 102, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 102, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Plan Limits section, select a value other than None in the Carryover Rule field", type: userTask, lane: HR_APP_ADMIN, page: 102, next: [S06]}
+      - {id: S06, name: Select Formula in the Carryover Proration field, type: userTask, lane: HR_APP_ADMIN, page: 102, next: [S07]}
+      - {id: S07, name: Select the formula in the Carryover Proration Formula field, type: userTask, lane: HR_APP_ADMIN, page: 102, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 102}
+  - id: FFM-FAM-13
+    name: Global Absence Discretionary Donation Rule
+    page: 105
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here. The navigation in the source for this formula type names the Disbursement Rule field; modelled as written."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 106, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 106, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 106, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 106, next: [S05]}
+      - {id: S05, name: "On the Entries and Balances tab, Discretionary Disbursements section, select Formula in the Disbursement Rule field", type: userTask, lane: HR_APP_ADMIN, page: 106, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 106}
+  - id: FFM-FAM-14
+    name: Global Absence Partial Period Accrual Rate
+    page: 108
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 108, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 108, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 108, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 108, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Accrual Attributes section, select the formula in the Partial Accrual Period Formula field", type: userTask, lane: HR_APP_ADMIN, page: 108, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 108}
+  - id: FFM-FAM-15
+    name: Global Absence Plan Duration
+    page: 111
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 111, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 111, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 111, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 111, next: [S05]}
+      - {id: S05, name: "On the Plan Attributes tab, General Attributes section, select the formula in the Conversion Formula field", type: userTask, lane: HR_APP_ADMIN, page: 111, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 111}
+  - id: FFM-FAM-16
+    name: Global Absence Plan Enrollment End
+    page: 114
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 114, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 114, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 114, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 114, next: [S05]}
+      - {id: S05, name: "On the Participation tab, Termination Rules section, select Formula in the Enrollment End Rule field", type: userTask, lane: HR_APP_ADMIN, page: 115, next: [S06]}
+      - {id: S06, name: Select the formula in the End Date Formula field, type: userTask, lane: HR_APP_ADMIN, page: 115, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 115}
+  - id: FFM-FAM-17
+    name: Global Absence Plan Enrollment Start
+    page: 116
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 116, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 116, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 116, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 116, next: [S05]}
+      - {id: S05, name: "On the Participation tab, Enrollment Rules section, select Formula in the Enrollment Start Rule field", type: userTask, lane: HR_APP_ADMIN, page: 116, next: [S06]}
+      - {id: S06, name: Select the formula in the Start Date Formula field, type: userTask, lane: HR_APP_ADMIN, page: 116, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 116}
+  - id: FFM-FAM-18
+    name: Global Absence Plan Period Anniversary Event Date
+    page: 118
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 118, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S05]}
+      - {id: S05, name: "On the Plan Attributes tab, Plan Term section, select Anniversary year in the Type field", type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S06]}
+      - {id: S06, name: Select Formula in the Anniversary Event Rule field, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S07]}
+      - {id: S07, name: Select the formula in the Anniversary Event Formula field, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 118}
+  - id: FFM-FAM-19
+    name: Global Absence Plan Use Rate
+    page: 120
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 120, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 120, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 120, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 120, next: [S05]}
+      - {id: S05, name: "On the Entries and Balances tab, Rates section, choose Formula in the Absence Payment Rule field", type: userTask, lane: HR_APP_ADMIN, page: 120, next: [S06]}
+      - {id: S06, name: Select the formula in the Formula field, type: userTask, lane: HR_APP_ADMIN, page: 120, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 120}
+  - id: FFM-FAM-20
+    name: Global Absence Proration
+    page: 124
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 125, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Accrual Attributes section, select Formula in the Accrual Proration Rule field", type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S06]}
+      - {id: S06, name: Select the formula in the Accrual Proration Formula field, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 125}
+  - id: FFM-FAM-21
+    name: Global Absence Rollover
+    page: 127
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 127, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 127, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 127, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 127, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Year End Processing section, select Limited by formula in the Rollover Rule field", type: userTask, lane: HR_APP_ADMIN, page: 127, next: [S06]}
+      - {id: S06, name: Select the formula in the Limit Formula field, type: userTask, lane: HR_APP_ADMIN, page: 127, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 127}
+  - id: FFM-FAM-22
+    name: Global Absence Rollover Proration
+    page: 129
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 130, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 130, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 130, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 130, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Year End Processing section, select a value other than Not Applicable in the Rollover Rule field", type: userTask, lane: HR_APP_ADMIN, page: 130, next: [S06]}
+      - {id: S06, name: Select Formula in the Limit Proration Rule field, type: userTask, lane: HR_APP_ADMIN, page: 130, next: [S07]}
+      - {id: S07, name: Select the formula in the Limit Proration Formula field, type: userTask, lane: HR_APP_ADMIN, page: 130, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 130}
+  - id: FFM-FAM-23
+    name: Global Absence Target Plan
+    page: 132
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 132, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 132, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 132, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 132, next: [S05]}
+      - {id: S05, name: "On the Participation tab, Transfer Rules section, check Transfer positive balance and select a value in the required Limit Rule field", type: userTask, lane: HR_APP_ADMIN, page: 132, next: [S06]}
+      - {id: S06, name: Select the formula in the Target Plan Formula field, type: userTask, lane: HR_APP_ADMIN, page: 132, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 132}
+  - id: FFM-FAM-24
+    name: Global Absence Transfer
+    page: 134
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 134, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 134, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 134, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 134, next: [S05]}
+      - {id: S05, name: "On the Participation tab, Transfer Rules section, check Transfer positive balance and select Limited by Formula in the Limit Rule field", type: userTask, lane: HR_APP_ADMIN, page: 135, next: [S06]}
+      - {id: S06, name: Select the formula in the Limit Formula field, type: userTask, lane: HR_APP_ADMIN, page: 135, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 135}
+  - id: FFM-FAM-25
+    name: Global Absence Transfer Proration
+    page: 137
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 137, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 137, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 137, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 137, next: [S05]}
+      - {id: S05, name: "On the Participation tab, Transfer Rules section, check Transfer positive balance and select a value other than Unlimited in the Limit Rule field", type: userTask, lane: HR_APP_ADMIN, page: 137, next: [S06]}
+      - {id: S06, name: Select the formula in the Limit Proration Formula field, type: userTask, lane: HR_APP_ADMIN, page: 137, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 137}
+  - id: FFM-FAM-26
+    name: Global Absence Vesting Period
+    page: 139
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 139, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 139, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 139, next: [S04]}
+      - {id: S04, name: Select Accrual in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 139, next: [S05]}
+      - {id: S05, name: "On the Accruals tab, Accrual Attributes section, select Formula in the Accrual Vesting Rule field", type: userTask, lane: HR_APP_ADMIN, page: 139, next: [S06]}
+      - {id: S06, name: Select the formula in the Vesting Period Formula field, type: userTask, lane: HR_APP_ADMIN, page: 139, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 139}
+  - id: FFM-FAM-27
+    name: Formulas for Qualification Plans
+    page: 142
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: section intro only, no task sequence. Confirm at review."
+  - id: FFM-FAM-28
+    name: Global Absence Plan Duration
+    page: 142
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 143, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 143, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 143, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 143, next: [S05]}
+      - {id: S05, name: "On the Plan Attributes tab, General Attributes section, select the formula in the Conversion Formula field", type: userTask, lane: HR_APP_ADMIN, page: 143, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 143}
+  - id: FFM-FAM-29
+    name: Global Absence Band Entitlement
+    page: 146
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 146, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 146, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 146, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 146, next: [S05]}
+      - {id: S05, name: "On the Entitlements tab, Qualification Band Matrix table, add a matrix line", type: userTask, lane: HR_APP_ADMIN, page: 146, next: [S06]}
+      - {id: S06, name: "With the matrix line selected, add a row in the Qualification Details table", type: userTask, lane: HR_APP_ADMIN, page: 146, next: [S07]}
+      - {id: S07, name: Choose the formula in the Entitlement Formula field, type: userTask, lane: HR_APP_ADMIN, page: 146, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 146}
+  - id: FFM-FAM-30
+    name: Global Absence Plan Enrollment Start Date
+    page: 151
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 151, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 151, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 152, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 152, next: [S05]}
+      - {id: S05, name: "On the Participations tab, Enrollment Rules section, choose Formula in the Qualification Date Rule field", type: userTask, lane: HR_APP_ADMIN, page: 152, next: [S06]}
+      - {id: S06, name: Select the formula in the Formula field, type: userTask, lane: HR_APP_ADMIN, page: 152, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 152}
+  - id: FFM-FAM-31
+    name: Global Absence Plan Entitlement
+    page: 155
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 155, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 155, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 155, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 155, next: [S05]}
+      - {id: S05, name: "On the Entitlements tab, Entitlement Attributes section, choose Formula in the Entitlement Definition Type field", type: userTask, lane: HR_APP_ADMIN, page: 155, next: [S06]}
+      - {id: S06, name: Select the formula in the Entitlement Formula field, type: userTask, lane: HR_APP_ADMIN, page: 155, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 155}
+  - id: FFM-FAM-32
+    name: Global Absence Plan Roll Backward End
+    page: 163
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 163, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 163, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 163, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 163, next: [S05]}
+      - {id: S05, name: "On the Plan Attributes tab, Plan Term section, choose Rolling backward in the Type field", type: userTask, lane: HR_APP_ADMIN, page: 163, next: [S06]}
+      - {id: S06, name: Select Formula in the Start Rule field, type: userTask, lane: HR_APP_ADMIN, page: 163, next: [S07]}
+      - {id: S07, name: Choose the formula in the Start Formula field, type: userTask, lane: HR_APP_ADMIN, page: 163, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 163}
+  - id: FFM-FAM-33
+    name: Global Absence Plan Roll Forward Start
+    page: 168
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 168, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 168, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 168, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 168, next: [S05]}
+      - {id: S05, name: "On the Plan Attributes tab, Plan Term section, choose Rolling forward in the Type field", type: userTask, lane: HR_APP_ADMIN, page: 168, next: [S06]}
+      - {id: S06, name: Select Formula in the Start Rule field, type: userTask, lane: HR_APP_ADMIN, page: 168, next: [S07]}
+      - {id: S07, name: Choose the formula in the Start Formula field, type: userTask, lane: HR_APP_ADMIN, page: 168, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 168}
+  - id: FFM-FAM-34
+    name: Global Absence Plan Use Rate
+    page: 173
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence plan, type: startEvent, lane: HR_APP_ADMIN, page: 173, next: [S02]}
+      - {id: S02, name: Open Absence Plans in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S03]}
+      - {id: S03, name: Create an absence plan from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S04]}
+      - {id: S04, name: Select Qualification in the Plan Type field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S05]}
+      - {id: S05, name: "On the Entries and Balances tab, Rates section, choose Formula in the Absence Payment Rule field", type: userTask, lane: HR_APP_ADMIN, page: 173, next: [S06]}
+      - {id: S06, name: Select the formula in the Formula field, type: userTask, lane: HR_APP_ADMIN, page: 173, next: [E01]}
+      - {id: E01, name: Formula attached to the absence plan definition, type: endEvent, lane: HR_APP_ADMIN, page: 173}
+  - id: FFM-FAM-35
+    name: Formulas for Absence Type
+    page: 178
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: section intro only, no task sequence. Confirm at review."
+  - id: FFM-FAM-36
+    name: Global Absence Entry Validation
+    page: 178
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence type, type: startEvent, lane: HR_APP_ADMIN, page: 178, next: [S02]}
+      - {id: S02, name: Open Absence Types in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 178, next: [S03]}
+      - {id: S03, name: Create an absence type from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 178, next: [S04]}
+      - {id: S04, name: Click Continue in the Create Absence Type dialog box, type: userTask, lane: HR_APP_ADMIN, page: 178, next: [S05]}
+      - {id: S05, name: "On the Type Attributes tab, General Attributes section, select the formula in the Validation Formula field", type: userTask, lane: HR_APP_ADMIN, page: 179, next: [E01]}
+      - {id: E01, name: Formula attached to the absence type definition, type: endEvent, lane: HR_APP_ADMIN, page: 179}
+  - id: FFM-FAM-37
+    name: Global Absence Linkage Exclusion
+    page: 184
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence type, type: startEvent, lane: HR_APP_ADMIN, page: 185, next: [S02]}
+      - {id: S02, name: Open Absence Types in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 185, next: [S03]}
+      - {id: S03, name: Create an absence type from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 185, next: [S04]}
+      - {id: S04, name: Choose Illness or injury in the Pattern field and click Continue, type: userTask, lane: HR_APP_ADMIN, page: 185, next: [S05]}
+      - {id: S05, name: "On the Type Attributes tab, Linkage section, choose Duration or Chained in the Linkage Rule field", type: userTask, lane: HR_APP_ADMIN, page: 185, next: [S06]}
+      - {id: S06, name: Select the formula in the Exclusion Formula field, type: userTask, lane: HR_APP_ADMIN, page: 185, next: [E01]}
+      - {id: E01, name: Formula attached to the absence type definition, type: endEvent, lane: HR_APP_ADMIN, page: 185}
+  - id: FFM-FAM-38
+    name: Global Absence Type Duration
+    page: 190
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives only the attach step; how the formula itself is written, compiled or tested, and its contexts, inputs and return values, are reference content not modelled here."
+    steps:
+      - {id: S01, name: Formula has been created and is ready to attach to the absence type, type: startEvent, lane: HR_APP_ADMIN, page: 190, next: [S02]}
+      - {id: S02, name: Open Absence Types in the Absence Administration work area, type: userTask, lane: HR_APP_ADMIN, page: 190, next: [S03]}
+      - {id: S03, name: Create an absence type from the Search Results toolbar, type: userTask, lane: HR_APP_ADMIN, page: 190, next: [S04]}
+      - {id: S04, name: Click Continue in the Create Absence Type dialog box, type: userTask, lane: HR_APP_ADMIN, page: 190, next: [S05]}
+      - {id: S05, name: "On the Type Attributes tab, General Attributes section, select the formula in the Conversion Formula field", type: userTask, lane: HR_APP_ADMIN, page: 190, next: [E01]}
+      - {id: E01, name: Formula attached to the absence type definition, type: endEvent, lane: HR_APP_ADMIN, page: 190}
+  - id: FFM-FAM-39
+    name: Frequently Used Formula Functions
+    page: 193
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function reference, no task sequence. Confirm at review."
+  - id: FFM-FAM-40
+    name: Database Items
+    page: 200
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: database item reference, no task sequence. Confirm at review."
+- id: FFM-FCP
+  name: Formulas for Compensation Plans
+  chapter: 7
+  page: 201
+  processes:
+  - id: FFM-FCP-01
+    name: Overview of Formulas for Compensation Plans
+    page: 201
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FCP-02
+    name: Formula Type Is Compensation Currency Selection
+    page: 201
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference (contexts, inputs, returns, sample). Confirm at review."
+  - id: FFM-FCP-03
+    name: Formula Type Is Compensation Default and Override
+    page: 203
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference (contexts, inputs, returns, sample). Confirm at review."
+  - id: FFM-FCP-04
+    name: Formula Type Is Compensation Hierarchy Determination
+    page: 206
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference (contexts, inputs, returns, sample). Confirm at review."
+  - id: FFM-FCP-05
+    name: Formula Type Is Compensation Person Selection
+    page: 208
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference; named batch processes are only where it is selected. Confirm at review."
+  - id: FFM-FCP-06
+    name: Formula Type for Total Compensation Item
+    page: 210
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula type reference (contexts, inputs, returns, sample). Confirm at review."
+  - id: FFM-FCP-07
+    name: Using Profiles DBI in Fast Formula
+    page: 214
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source also gives two code examples (not modelled) and the contexts needed (Person Id, Effective Date, TALENT_PROFILE_CONTENT_TYPE). With Enhanced Talent Profiles the formula loops through the data and uses SECTION_CONTEXT to find the section."
+    steps:
+      - {id: S01, name: Profile DBI values are needed in a compensation formula, type: startEvent, lane: HR_APP_ADMIN, page: 214, next: [S02]}
+      - {id: S02, name: Create a fast formula of type Generic Formula for Profile Content, type: userTask, lane: HR_APP_ADMIN, page: 214, notes: Only this seeded formula type requires the three contexts for the HRT_PERSON_GENERIC_CONTENT_TYPE DBIs, next: [S03]}
+      - {id: S03, name: Set the contexts and return the needed profile DBI values, type: userTask, lane: HR_APP_ADMIN, page: 214, notes: "Contexts: Person Id, Effective Date, TALENT_PROFILE_CONTENT_TYPE. The DBIs to use in the compensation formula go in the return statement", next: [S04]}
+      - {id: S04, name: "In the Compensation Default and Override formula, set the contexts before calling the profile formula", type: userTask, lane: HR_APP_ADMIN, page: 214, next: [S05]}
+      - {id: S05, name: Reference the profile formula to read the values in its return statement, type: userTask, lane: HR_APP_ADMIN, page: 214, next: [S06]}
+      - {id: S06, name: Use the returned values in the compensation formula, type: userTask, lane: HR_APP_ADMIN, page: 214, next: [E01]}
+      - {id: E01, name: Compensation formula uses profile content values, type: endEvent, lane: HR_APP_ADMIN, page: 214}
+- id: FFM-FOB
+  name: Formulas for Benefits
+  chapter: 8
+  page: 217
+  processes:
+  - id: FFM-FOB-01
+    name: Overview of Benefits Formulas
+    page: 217
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FOB-02
+    name: Person Change Causes Life Event
+    page: 217
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-03
+    name: Participation and Rate Eligibility
+    page: 222
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-04
+    name: Rounding
+    page: 225
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-05
+    name: Age Calculation
+    page: 226
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-06
+    name: Person Selection
+    page: 228
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-07
+    name: Benefits Extract Custom Data Rule
+    page: 230
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-08
+    name: Life Event Reason Timeliness
+    page: 231
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-09
+    name: Coverage Amount Calculation
+    page: 233
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-10
+    name: Rate Value Calculation
+    page: 235
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-11
+    name: Dependent Eligibility
+    page: 238
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-12
+    name: Age Determination Date
+    page: 240
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-13
+    name: Enrollment Opportunity
+    page: 242
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-14
+    name: Beneficiary Certification Required
+    page: 246
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-15
+    name: Compensation Calculation
+    page: 248
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-16
+    name: Post Election Edit
+    page: 250
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-17
+    name: Enrollment Period Start Date
+    page: 256
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-18
+    name: Default Enrollment
+    page: 257
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-19
+    name: Evaluate Life Event
+    page: 262
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-20
+    name: Waiting Period Value and UOM
+    page: 264
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-21
+    name: Coverage Amount Limit
+    page: 266
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-22
+    name: Rate Periodization
+    page: 267
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-23
+    name: Dependent Certification Required
+    page: 271
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-24
+    name: Length of Service Date to Use
+    page: 273
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-25
+    name: Enrollment Certification Required
+    page: 275
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-26
+    name: Coverage Upper Limit
+    page: 278
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-27
+    name: Rate Start Date
+    page: 279
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-28
+    name: Enrollment Coverage Start Date
+    page: 281
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-29
+    name: Default to Assign Pending Action
+    page: 282
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-30
+    name: Extra Input
+    page: 289
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: formula-type reference (contexts, database items, inputs, returns, sample formula); no task sequence. Confirm at review."
+  - id: FFM-FOB-31
+    name: Common Mistakes in Formulas
+    page: 291
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: list of common mistakes with callouts, no task sequence (troubleshooting steps are modelled under FFM-FOB-32). Confirm at review."
+  - id: FFM-FOB-32
+    name: Formula Debugging and Troubleshooting
+    page: 296
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives the debug statements and the troubleshooting order; it does not say how to read the logs or trace output. It also warns not to delete a formula attached to a benefits plan design, and not to recreate a deleted formula under the same name (edit it or create a new formula instead)."
+    steps:
+      - {id: S01, name: Formula does not return the correct values or the end result is not as expected, type: startEvent, lane: HR_APP_ADMIN, page: 296, next: [S02]}
+      - {id: S02, name: Place debug statements in the formula as necessary, type: userTask, lane: HR_APP_ADMIN, page: 296, notes: "ESS_LOG_WRITE messages appear in the batch process log files; HR_TRACE messages appear in the PL/SQL trace file", next: [S03]}
+      - {id: S03, name: Test with the seeded codes first, type: userTask, lane: HR_APP_ADMIN, page: 296, notes: The formula must be removed before testing the seeded functionality, next: [S04]}
+      - {id: S04, name: Use hard coded values and test a simple fast formula, type: userTask, lane: HR_APP_ADMIN, page: 296, next: [S05]}
+      - {id: S05, name: Replace any functions with hard coded values and test, type: userTask, lane: HR_APP_ADMIN, page: 296, next: [S06]}
+      - {id: S06, name: Trace the formula to gather details of the values passed, type: userTask, lane: HR_APP_ADMIN, page: 296, next: [S07]}
+      - {id: S07, name: "Do the steps resolve the problem?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 296, next: [{to: E01, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S08, name: Provide the results to Oracle for review, type: userTask, lane: HR_APP_ADMIN, page: 296, next: [E02]}
+      - {id: E01, name: Formula problem resolved, type: endEvent, lane: HR_APP_ADMIN, page: 296}
+      - {id: E02, name: Results sent to Oracle, type: endEvent, lane: HR_APP_ADMIN, page: 296}
+  - id: FFM-FOB-33
+    name: Formula – FAQ
+    page: 297
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FFM-FOB-34
+    name: 'Appendix 1: Contexts'
+    page: 300
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: contexts appendix, reference tables. Confirm at review."
+  - id: FFM-FOB-35
+    name: 'Appendix 2: Input Values'
+    page: 321
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: input values appendix, reference tables. Confirm at review."
+  - id: FFM-FOB-36
+    name: 'Appendix 3: Formula Function'
+    page: 341
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: function appendix, reference only. Confirm at review."
+  - id: FFM-FOB-37
+    name: 'Appendix 4: Formula Errors: Compile time'
+    page: 350
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: compile-time error table, reference only. Confirm at review."
+  - id: FFM-FOB-38
+    name: 'Appendix 5: Formula Errors: Run time'
+    page: 351
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: run-time error table, reference only. Confirm at review."
+  - id: FFM-FOB-39
+    name: 'Appendix 6: Database Items'
+    page: 352
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: database items appendix, reference tables. Confirm at review."
+- id: FFM-FPM
+  name: Formulas for Performance Management
+  chapter: 9
+  page: 369
+  processes:
+  - id: FFM-FPM-01
+    name: How You Use Fast Formulas in Performance Documents
+    page: 369
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The text gives no click path for the template and section setup, and refers to a My Oracle Support note for the list of database items."
+    steps:
+      - {id: S01, name: Performance document sections need calculated ratings, type: startEvent, lane: HR_APP_ADMIN, page: 369, next: [S02]}
+      - {id: S02, name: Create a fast formula of type Performance Rating Calculation in Manage Fast Formulas, type: userTask, lane: HR_APP_ADMIN, page: 369, notes: "Setup and Maintenance work area. The formula holds the items and rules that calculate the section rating from worker, manager and participant ratings", next: [S03]}
+      - {id: S03, name: Add database items to the formula, type: userTask, lane: HR_APP_ADMIN, page: 369, notes: "DBIs can rate other attributes than the overall item rating, for example goal measurement attributes", next: [S04]}
+      - {id: S04, name: "In each section to calculate (Overall Summary, Profile Content, Performance Goals, Development Goals) select the fast formula calculation rule and the fast formula", type: userTask, lane: HR_APP_ADMIN, page: 369, next: [S05]}
+      - {id: S05, name: On the Process tab of the performance template select the option to use calculated ratings, type: userTask, lane: HR_APP_ADMIN, page: 369, next: [S06]}
+      - {id: S06, name: Select which roles can see calculated ratings, type: userTask, lane: HR_APP_ADMIN, page: 369, next: [E01]}
+      - {id: E01, name: Performance document calculates section ratings, type: endEvent, lane: HR_APP_ADMIN, page: 369}
+- id: FFM-FTL
+  name: Formulas for Time and Labor and Workforce Management
+  chapter: 10
+  page: 371
+  processes:
+  - id: FFM-FTL-01
+    name: Where to find DBI and Fast Formula Info for Time and Labor and Workforce Management?
+    page: 371
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

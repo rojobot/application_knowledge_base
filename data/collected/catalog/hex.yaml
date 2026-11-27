@@ -1,0 +1,805 @@
+# Process catalog -- HCM Extracts (HEX). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: HEX
+  name: HCM Extracts
+  product: Oracle Fusion Cloud Human Resources
+  title: HCM Extracts
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/fahex/hcm-extracts.pdf
+  source_part_no: G34706-06
+  source_file: fahex_hcm-extracts.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/fahex/index.html
+  version_note: 'Skeleton built 2026-10-20 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: HEX-WHE
+  name: Working with HCM Extracts
+  chapter: 1
+  page: 1
+  processes:
+  - id: HEX-WHE-01
+    name: Introduction to HCM Extracts
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.1 introduces HCM Extracts and BI Publisher and the output formats, with no procedure."
+  - id: HEX-WHE-02
+    name: Extract Components
+    page: 2
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.2-4 describe the extract components (definitions, data groups, records, attributes, threading database item, conditional actions, exclusion rules). The source recommends avoiding conditional actions and exclusion rules for performance and troubleshooting reasons."
+  - id: HEX-WHE-03
+    name: HCM Extract Types
+    page: 4
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.4 is a table of the extract types (Archive Retrieval, Benefit Carrier, Full Profile, HR Archive, Large Object, Recruiting Archive, Payroll Interface, Other Payroll Archive) and their purpose."
+  - id: HEX-WHE-04
+    name: Overview of Global Payroll Interface Extract
+    page: 5
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-WHE-05
+    name: Best Practices for Viewing User Entity Details
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: User entity details needed to create a data group, type: startEvent, lane: HR_APP_ADMIN, page: 6, next: [S02]}
+      - {id: S02, name: Open View User Entity Details in the Data Exchange work area, type: userTask, lane: HR_APP_ADMIN, page: 6, notes: "Navigator > My Client Groups > Data Exchange. The same page opens when creating a data group on the Design tab of Extract Definitions", next: [S03]}
+      - {id: S03, name: Search by keyword or user entity name and open the user entity, type: userTask, lane: HR_APP_ADMIN, page: 6, next: [S04]}
+      - {id: S04, name: "Is it valid as a root data group?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 6, notes: "Valid for Root Data Group is Yes when Multiple Rows is Yes and Context Required is No, for example PER_EXT_SEC_PERSON_UE. A single-row entity such as PER_PER_PERSON_DETAILS_UE must not be the root", next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: Review the SQL query and calculate the row estimate, type: userTask, lane: HR_APP_ADMIN, page: 7, notes: "The row count is an estimate and may not match the extract output, which also depends on filter criteria, expressions and fast formulas", next: [S06]}
+      - {id: S06, name: "Review whether it is historic, the contexts it needs and sets, and the extracts already using it", type: userTask, lane: HR_APP_ADMIN, page: 7, notes: "A historic entity returns data regardless of effective date; others return data as of the effective date. EFFECTIVE_DATE is set by default; other contexts such as PERSON_ID must be set. The Extracts Using User Entity tab shows existing designs that can be copied", next: [E01]}
+      - {id: E01, name: User entity chosen for the data group, type: endEvent, lane: HR_APP_ADMIN, page: 7}
+  - id: HEX-WHE-06
+    name: User Entities in HCM Extracts
+    page: 7
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.7-10 are a table of often used user entities and the 11 large object user entities, which only the Large Object extract type can use."
+  - id: HEX-WHE-07
+    name: HCM Extracts Templates
+    page: 10
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract needed for a common integration such as payroll interface, type: startEvent, lane: HR_APP_ADMIN, page: 10, next: [S02]}
+      - {id: S02, name: "Template or predefined extract?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 10, notes: "Templates exist for Global Payroll Interface, Other Payroll Archive and Calculation Card Report. Predefined extracts such as Work Structure and Worker cannot be edited", next: [{to: S03, label: Template}, {to: S05, label: Predefined extract}]}
+      - {id: S03, name: Choose the data elements and predefined filter criteria, type: userTask, lane: HR_APP_ADMIN, page: 10, notes: For example choosing address lets you filter to work addresses by the address types defined in your implementation. Selecting the objects builds the extract definition, next: [S04]}
+      - {id: S04, name: "Define the delivery options; add data groups and elements if needed", type: userTask, lane: HR_APP_ADMIN, page: 10, notes: An extract built from a template is like any other extract, next: [E01]}
+      - {id: S05, name: "Copy the predefined extract; do not run the original", type: userTask, lane: HR_APP_ADMIN, page: 11, notes: "Work Structure returns business units, legal entities, departments, grades, jobs, locations and positions. Worker returns names, phones, emails, national identifiers, addresses, legislative data, accruals, absences, work relationship, work term, assignment, work measure, supervisor and salary", next: [S06]}
+      - {id: S06, name: "Update the copy: filter criteria, remove unneeded data groups, review records and attributes", type: userTask, lane: HR_APP_ADMIN, page: 11, next: [S07]}
+      - {id: S07, name: "Generate and compile the fast formulas, validate the design and refine the parameters", type: userTask, lane: HR_APP_ADMIN, page: 11, next: [E01]}
+      - {id: E01, name: Extract definition ready to preview and run, type: endEvent, lane: HR_APP_ADMIN, page: 11}
+  - id: HEX-WHE-08
+    name: Define Extracts
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from the FAST Bank worked example (p.11-20): one extract with a Departments data group and an Employees data group, delivered as XML to a third party and PDF by email. The example values (FAST Bank, attribute names) are Oracle's, not the business's."
+    steps:
+      - {id: S01, name: "Decide what to extract, its structure and how it is delivered", type: startEvent, lane: HR_APP_ADMIN, page: 11, notes: "Decide the number of extracts, data groups, records, attributes and any fast formulas (criteria, rule, advanced condition or record level) before starting", next: [S02]}
+      - {id: S02, name: Create the extract definition, type: userTask, lane: HR_APP_ADMIN, page: 12, notes: "Extract Definitions > Add > Create New. Select the extract type, session effective date, name (used for the XML tag), start date, consumer and Changes Only setting, or a source template. The application generates the parameters for the type", next: [S03]}
+      - {id: S03, name: Set the effective date defaulting rule if the extract will be scheduled, type: userTask, lane: HR_APP_ADMIN, page: 14, notes: "Define tab > Parameters > Advanced View > Parameter Basis. To rename an extract for a later version, use Copy or Rename and run a new baseline if incremental", next: [S04]}
+      - {id: S04, name: Create the root data group and the child data groups, type: userTask, lane: HR_APP_ADMIN, page: 14, notes: "Design tab. The root data group uses a user entity and a threading database item; Enable Object Snapshot appears only on the root. Create the child group with its own user entity", next: [S05]}
+      - {id: S05, name: Connect the child data group to its parent, type: userTask, lane: HR_APP_ADMIN, page: 15, notes: "Connect Data Groups tab: parent database item to child database item, for example Extract Organization ID to Extract Assignment Department ID", next: [S06]}
+      - {id: S06, name: Define filter criteria for each data group, type: userTask, lane: HR_APP_ADMIN, page: 15, notes: "Filters tab: an expression, a fast formula returning Y or N, or both (both then apply). Expressions are appended to the user entity SQL so they are more efficient", next: [S07]}
+      - {id: S07, name: Create the records and set their sequence and next data group, type: userTask, lane: HR_APP_ADMIN, page: 16, notes: "Records are detail records processed in sequence order; Next Data Group says which group is processed next", next: [S08]}
+      - {id: S08, name: Create the attributes for each record, type: userTask, lane: HR_APP_ADMIN, page: 17, notes: "Database items, decoded values, database item groups, strings, parameters, summary elements (for example a count of records), record calculations and rules. Check Hidden, Required and Wrap as CDATA; use Wrap as CDATA when special characters cause failures (p.19)", next: [S09]}
+      - {id: S09, name: Define the delivery options, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: "Deliver tab: BI Publisher template, output type, delivery type such as Email or FTP, option name, output name, and server details for FTP", next: [S10]}
+      - {id: S10, name: Validate the definition and export the XML schema if needed, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: "Export XML Schema downloads the .xsd with the data groups, records and attributes", next: [S11]}
+      - {id: S11, name: Preview the extract with sample parameter values, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: "Preview tab, user-defined extracts only, enabled after validation. Optionally run with Debug set to Yes and enter a Threading Object ID. Download the sample XML to build BI Publisher templates, and the log", next: [S12]}
+      - {id: S12, name: Submit the extract, type: userTask, lane: HR_APP_ADMIN, page: 20, notes: "The definition creates a payroll flow with the same name. Submit Extracts: instance name, effective date, schedule or run now", next: [S13]}
+      - {id: S13, name: Review the instance on View Extract Results, type: userTask, lane: HR_APP_ADMIN, page: 20, notes: See HEX-WHE-11, next: [E01]}
+      - {id: E01, name: Extract run and output available, type: endEvent, lane: HR_APP_ADMIN, page: 20}
+  - id: HEX-WHE-09
+    name: Extract Deleted Object Details
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from p.20-23. The table of tracked objects and keys (salary, evaluations, assignments, element entries and others) is reference and is not repeated as steps."
+    steps:
+      - {id: S01, name: Downstream application needs to know which objects were deleted, type: startEvent, lane: HR_APP_ADMIN, page: 20, next: [S02]}
+      - {id: S02, name: "Build an extract on the Event Object Changes user entity (HRC_EVT_OBJ_CHANGES_UE)", type: userTask, lane: HR_APP_ADMIN, page: 20, notes: The method relies on data captured by the HCM Events framework, next: [S03]}
+      - {id: S03, name: "Filter on operation type in ('DELETE', 'DELETE CHANGES', 'ZAP')", type: userTask, lane: HR_APP_ADMIN, page: 21, next: [S04]}
+      - {id: S04, name: Run the extract and send the key details to the downstream application, type: userTask, lane: HR_APP_ADMIN, page: 21, next: [S05]}
+      - {id: S05, name: Purge the event data periodically with Purge HCM Event Archive Data, type: userTask, lane: HR_APP_ADMIN, page: 20, notes: For improved application response, next: [E01]}
+      - {id: E01, name: Deleted object details delivered, type: endEvent, lane: HR_APP_ADMIN, page: 21}
+  - id: HEX-WHE-10
+    name: How Extracts are Validated
+    page: 23
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-WHE-11
+    name: Review Extract Run Details
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract run failed or did not produce the expected results, type: startEvent, lane: HR_APP_ADMIN, page: 23, next: [S02]}
+      - {id: S02, name: "Open View Extract Results and search by instance, extract, date range or status", type: userTask, lane: HR_APP_ADMIN, page: 24, notes: "Navigator > My Client Groups > Data Exchange", next: [S03]}
+      - {id: S03, name: Open the instance and review its tabs, type: userTask, lane: HR_APP_ADMIN, page: 24, notes: "General information, Criteria (parameters such as Baseline Only and Changes Only), Instance Details (process hierarchy and downloadable logs), Changes Only Details (attribute change since the last successful run), Extract Delivery Options (output files), Diagnostics (phase bar graph) and Extract Run Analysis (comparison with other instances)", next: [S04]}
+      - {id: S04, name: Download the process logs and find the slow or failed phase, type: userTask, lane: HR_APP_ADMIN, page: 25, notes: "Phases: preprocessing, archive, root data group, XML generation, formatting in BIP, report delivery", next: [E01]}
+      - {id: E01, name: Cause of the run result identified, type: endEvent, lane: HR_APP_ADMIN, page: 25}
+  - id: HEX-WHE-12
+    name: Extract Configuration Groups
+    page: 25
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extracts need custom logging or performance settings, type: startEvent, lane: HR_APP_ADMIN, page: 25, next: [S02]}
+      - {id: S02, name: Copy a pre-seeded extract configuration group, type: userTask, lane: HR_APP_ADMIN, page: 25, notes: "Data Exchange > Extract Configuration Groups > Actions > Copy, then name it", next: [S03]}
+      - {id: S03, name: Set override values for the parameters and features, type: userTask, lane: HR_APP_ADMIN, page: 25, notes: "Parameters include BI output size, maximum errors allowed (20), chunk size (20), threads (1), multithreaded XML generation, changes-only delete mode, logging category and formula log level. Features include BIP XML splitting and merging (No), download consolidated output only, include null values, store intermediate XML, and suppress UCM or SFTP delivery for an empty file (p.27-28)", next: [S04]}
+      - {id: S04, name: Validate and save, type: userTask, lane: HR_APP_ADMIN, page: 26, next: [S05]}
+      - {id: S05, name: Select the group when submitting extracts or in Payroll Process Configuration, type: userTask, lane: HR_APP_ADMIN, page: 26, notes: "It appears as Process Configuration Group on Submit Extract Instance and as a Configuration Group in Payroll Process Configuration. Groups can be exported to and imported from XML; an existing group can be overwritten or kept on import", next: [E01]}
+      - {id: E01, name: Extract runs use the custom configuration group, type: endEvent, lane: HR_APP_ADMIN, page: 26}
+  - id: HEX-WHE-13
+    name: Security Configuration
+    page: 28
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.28-30 are a table of the privileges needed to configure, submit and view extracts (Manage HCM Extract Definition, Run HCM Extract, Run HCM Extracts Report, Manage Payroll Flow Pattern, Download data for Extracts Export). Viewing and submitting also need a payroll flow pattern security profile."
+  - id: HEX-WHE-14
+    name: Retention Period for Archive Data
+    page: 30
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.30 states one rule: archive data from full runs is kept 7 days, then purged automatically."
+  - id: HEX-WHE-15
+    name: Purge Extracts Archive Information
+    page: 30
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Archive data from full extract runs is taking space, type: startEvent, lane: HR_APP_ADMIN, page: 30, notes: "Archives from non-incremental runs older than 7 days are purged automatically; this process removes redundant data sooner", next: [S02]}
+      - {id: S02, name: Run Purge Extracts Archive Data in Report Mode and read the report, type: userTask, lane: HR_APP_ADMIN, page: 30, notes: "Report Mode Yes lists the extract name, type, archive row count and storage that would be recovered. The Purge Recommendation Report in the BIP catalog lists the top 20 storage-consuming extracts. Only one instance of this job can run at a time", next: [S03]}
+      - {id: S03, name: Choose the extracts to purge, type: userTask, lane: HR_APP_ADMIN, page: 31, next: [S04]}
+      - {id: S04, name: Run the process with Report Mode set to No, type: userTask, lane: HR_APP_ADMIN, page: 30, notes: "Purges the archive data for the selected Extract List, including payroll actions, object actions and action information rows. Running it for full extracts gives the most benefit", next: [E01]}
+      - {id: E01, name: Archive data purged, type: endEvent, lane: HR_APP_ADMIN, page: 31, notes: "Archive data of an ex-employee can also be purged with the Remove Person Information process by selecting Extracts Archive; leftover data may be re-extracted unless the person is excluded from the extract (p.31)"}
+  - id: HEX-WHE-16
+    name: Delete HCM Extracts Documents in UCM
+    page: 32
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract output files stored in UCM should be cleaned up, type: startEvent, lane: HR_APP_ADMIN, page: 32, next: [S02]}
+      - {id: S02, name: Run Delete HCM Extract Documents with Report Mode Yes, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Needs the Manage Scheduled Processes privilege and the Submit a Payroll Flow duty. Parameters: Report Mode and Extract Definition", next: [S03]}
+      - {id: S03, name: Run it again with Report Mode No to purge eligible documents, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Covers files for Email, FTP and None delivery stored as attachments, and content from the WebCenter Content and Inbound Interface options. Customer-defined extracts keep 7 days; predefined extracts have their own period. Payments, Payroll Archive and Payslip extract types are not purged (p.33)", next: [E01]}
+      - {id: E01, name: Redundant extract documents removed from UCM, type: endEvent, lane: HR_APP_ADMIN, page: 33}
+  - id: HEX-WHE-17
+    name: Extracts Process Diagnostics Report
+    page: 33
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract design or run needs diagnosing, type: startEvent, lane: HR_APP_ADMIN, page: 33, next: [S02]}
+      - {id: S02, name: Submit Extracts Process Diagnostics Report from Scheduled Processes, type: userTask, lane: HR_APP_ADMIN, page: 33, notes: "Navigator > Tools > Scheduled Processes > Schedule New Process. Design-time diagnostics can also be started from Extract Definitions with Validate > Run Extended Validation", next: [S03]}
+      - {id: S03, name: "Which scope?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 33, next: [{to: S04, label: Design Time}, {to: S05, label: Runtime}, {to: S06, label: Data}, {to: S07, label: Changes Only}]}
+      - {id: S04, name: Select the extract definition, type: userTask, lane: HR_APP_ADMIN, page: 33, notes: "User-defined definitions only. Reports on context reset, threading database item use, historic entities, delivery options, and design practices that hurt performance (advanced and override conditions, record sort order)", next: [S08]}
+      - {id: S05, name: Select the extract run, type: userTask, lane: HR_APP_ADMIN, page: 34, notes: "Reports parameter values, data volume, delivery status with BIP job IDs, and phase timings (archive, XML generation, BIP, delivery)", next: [S08]}
+      - {id: S06, name: Select the extract run, type: userTask, lane: HR_APP_ADMIN, page: 34, notes: "Reports transformation details, processed and error records, invalid characters, and empty tag names without a threading database item", next: [S08]}
+      - {id: S07, name: "Select the run, the mode category and the attribute name and ID", type: userTask, lane: HR_APP_ADMIN, page: 34, notes: "Modes: Previous Extract Run, Object Extracted But Not Expected, Object Not Extracted, Record Not Extracted, Unwanted Record Extracted (p.34-35)", next: [S08]}
+      - {id: S08, name: "Define schedule, output and notifications and submit; review the log and report", type: userTask, lane: HR_APP_ADMIN, page: 33, next: [E01]}
+      - {id: E01, name: Diagnostics report reviewed and corrective actions identified, type: endEvent, lane: HR_APP_ADMIN, page: 33}
+  - id: HEX-WHE-18
+    name: OTBI Reporting for HCM Extract Definitions
+    page: 35
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.35-36 list the OTBI folders in the HCM Integrations Real Time subject area (extract attributes, data groups, definition, delivery option, parameters, runs, facts, process configuration group)."
+  - id: HEX-WHE-19
+    name: FAQs for Working with HCM Extracts
+    page: 36
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-WHE-20
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields,
+      page layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: HEX-WEH
+  name: Working with Enhanced HCM Extracts
+  chapter: 2
+  page: 47
+  processes:
+  - id: HEX-WEH-01
+    name: Overview of Enhanced HCM Extracts
+    page: 47
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-WEH-02
+    name: Enable and Upgrade Extracts to Use Enhanced Extracts
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extracts should run on the enhanced extracts engine, type: startEvent, lane: HR_APP_ADMIN, page: 47, notes: "Not enabled by default. Supported types: Benefits Carrier, HR Archive, Other Payroll Archive, Payroll Interface, Full Profile, Recruitment Archive", next: [S02]}
+      - {id: S02, name: "Set the extract type to 2.0 (HEX_V2) in the System Defaults extract configuration group", type: userTask, lane: HR_APP_ADMIN, page: 48, notes: "Extract Configuration Groups > System Defaults > override value for each type", next: [S03]}
+      - {id: S03, name: "New extract or upgrade an existing one?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 48, next: [{to: S04, label: New}, {to: S05, label: Upgrade}]}
+      - {id: S04, name: Create the definition with an upgraded extract type and check that Version is Enhanced, type: userTask, lane: HR_APP_ADMIN, page: 48, next: [E01]}
+      - {id: S05, name: "Select Upgrade Extract from Actions, name the new extract and validate", type: userTask, lane: HR_APP_ADMIN, page: 48, notes: The upgrade creates a new extract definition on the enhanced engine, next: [S06]}
+      - {id: S06, name: "Did the migration validation succeed?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 48, next: [{to: S07, label: "Yes"}, {to: S08, label: Error}]}
+      - {id: S07, name: "Continue, confirm the upgrade and check the Version is Enhanced", type: userTask, lane: HR_APP_ADMIN, page: 48, next: [S09]}
+      - {id: S08, name: "Download the log, fix or temporarily copy the definition, and revalidate", type: userTask, lane: HR_APP_ADMIN, page: 48, next: [S09]}
+      - {id: S09, name: Enable the delivery options and submit the extract, type: userTask, lane: HR_APP_ADMIN, page: 48, notes: "All delivery options are disabled on migration. A custom flow is created for the migrated extract; manual changes made to the source flow must be repeated in it", next: [E01]}
+      - {id: E01, name: Extract running on the enhanced engine, type: endEvent, lane: HR_APP_ADMIN, page: 48}
+  - id: HEX-WEH-03
+    name: Enhanced Extract Processing and Performance Features
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enhanced extracts need tuning for large volumes or a safer preview, type: startEvent, lane: HR_APP_ADMIN, page: 49, next: [S02]}
+      - {id: S02, name: "Copy a seeded V2 extract configuration group, for example Extreme Performance V2", type: userTask, lane: HR_APP_ADMIN, page: 49, notes: "Seeded groups: Extract Default V2, High Performance V2, Extreme Performance V2. Extract Configuration Groups > copy", next: [S03]}
+      - {id: S03, name: Enable preprocessing multithreading if needed, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "ORA_HEX_MULT_THRD_PRE_PROC (default Disabled) and ORA_HEX_PRE_PROC_THREAD_COUNT (2 to 32, default 8). Supports only Person ID, Assignment ID, Payroll Relationship ID, Period of Service ID and Payroll Assignment ID objects; definitions that do not support it must be updated first", next: [S04]}
+      - {id: S04, name: Enable output file chunking if needed, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "ORA_HEX_OUTPUT_CHUNKING (Y or N, default Y) and ORA_HEX_OUTPUT_CHUNK_SIZE (records per chunk, default 50000). Not supported for Documents of Record or bursting", next: [S05]}
+      - {id: S05, name: Preview the output with a sample BI Publisher run, type: userTask, lane: HR_APP_ADMIN, page: 51, notes: "Extract Definitions > select the extract > Preview, enter an effective date, choose a delivery option and click Show Report. Custom extracts only. Check data formatting, layout, template configuration and delivery behavior", next: [E01]}
+      - {id: E01, name: Enhanced extract tuned and previewed, type: endEvent, lane: HR_APP_ADMIN, page: 51}
+  - id: HEX-WEH-04
+    name: Configure BI Publisher Data Models and Reports for Enhanced Extracts
+    page: 52
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enhanced extract needs formatted report output, type: startEvent, lane: HR_APP_ADMIN, page: 52, notes: "Enhanced extracts store output in new tables, so BI Publisher data models must reference them", next: [S02]}
+      - {id: S02, name: "Which data model fits the environment?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 52, next: [{to: S03, label: Only enhanced extracts}, {to: S04, label: Both earlier and enhanced extracts}]}
+      - {id: S03, name: Use GlobalExtractsDataModel, type: userTask, lane: HR_APP_ADMIN, page: 52, notes: "/Shared Folders/Human Capital Management/Extracts/Data Models/GlobalExtractsDataModel", next: [S05]}
+      - {id: S04, name: Use UnifiedExtractsDataModel, type: userTask, lane: HR_APP_ADMIN, page: 52, notes: "Same folder. Output tables: HEX_RUN_SEED_OUTPUT (seeded extracts, retention over 90 days), HEX_RUN_CUST_OUTPUT (custom extracts and seeded full runs up to 90 days), HEX_RUN_CHG_OUTPUT (changes-only runs)", next: [S05]}
+      - {id: S05, name: Create and save the BI Publisher report on that data model, type: userTask, lane: HR_APP_ADMIN, page: 53, next: [S06]}
+      - {id: S06, name: "Add a delivery option with the report path, template name and output format", type: userTask, lane: HR_APP_ADMIN, page: 54, notes: "Open the extract definition > Extract Delivery Options > add", next: [S07]}
+      - {id: S07, name: Submit the extract and validate the output on View Extract Results, type: userTask, lane: HR_APP_ADMIN, page: 54, notes: "Check the XML output, BI Publisher formatting, bursting behavior, delivery processing and report rendering", next: [E01]}
+      - {id: E01, name: Report output verified for the enhanced extract, type: endEvent, lane: HR_APP_ADMIN, page: 54}
+- id: HEX-FDH
+  name: Filtering and Delivering HCM Extracts
+  chapter: 3
+  page: 55
+  processes:
+  - id: HEX-FDH-01
+    name: Guidelines for Using Different Modes for HCM Extracts
+    page: 55
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-FDH-02
+    name: Filter Extracts Using Advanced Filter Criteria
+    page: 56
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from the Extracting Employees on Leave example (p.56-57): employees with approved leave starting in the next seven days."
+    steps:
+      - {id: S01, name: Complex filtering needed that expressions cannot express, type: startEvent, lane: HR_APP_ADMIN, page: 56, notes: Advanced criteria can improve performance over fast formulas but need an understanding of table aliases and SQL, next: [S02]}
+      - {id: S02, name: Add a data group on the person user entity and open the user entity details, type: userTask, lane: HR_APP_ADMIN, page: 56, notes: "Design tab; Advanced shows the Query tab with tables and aliases", next: [S03]}
+      - {id: S03, name: Add a filter criterion in basic mode, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "For example Extract Person System Person Type = 'EMP', which becomes (pptum.system_person_type='EMP') in Advanced mode", next: [S04]}
+      - {id: S04, name: Append the SQL construct with an EXISTS clause, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "Read runtime parameters with pay_report_utils.get_parameter_value_date('ESS PARAMETER'), for example EFFECTIVE_DATE", next: [S05]}
+      - {id: S05, name: Validate the SQL and click OK, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "Recreate the criteria if it must exceed 4000 characters (p.67)", next: [S06]}
+      - {id: S06, name: Run the extract in GMZFT logging mode and check the logs, type: userTask, lane: HR_APP_ADMIN, page: 57, next: [E01]}
+      - {id: E01, name: Advanced filter criteria verified, type: endEvent, lane: HR_APP_ADMIN, page: 57}
+  - id: HEX-FDH-03
+    name: HCM Extract Formula Types
+    page: 57
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.57-58 are a table of the four extract fast formula types (Extract Criteria, Extract Rule, Extract Advanced Condition, Extract Record) and where each is selected."
+  - id: HEX-FDH-04
+    name: Guidelines for Delivering Extracts
+    page: 58
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-FDH-05
+    name: Define the BI Publisher Template in HCM Extracts
+    page: 62
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from the FAST Bank headcount example (p.62-65)."
+    steps:
+      - {id: S01, name: Extracted XML must be formatted and delivered, type: startEvent, lane: HR_APP_ADMIN, page: 62, notes: "BI Publisher is included with Core HR, so no separate license", next: [S02]}
+      - {id: S02, name: Export the XML schema for the extract, type: userTask, lane: HR_APP_ADMIN, page: 63, notes: "Extract Definitions > Validate > Extract Execution Tree > Export XML Schema", next: [S03]}
+      - {id: S03, name: Create the RTF template in Word with the Template Builder plug-in, type: userTask, lane: HR_APP_ADMIN, page: 63, notes: "Load the XSD and use All Fields for a default layout, then arrange the fields and save", next: [S04]}
+      - {id: S04, name: Create the BI report on the global extracts data model, type: userTask, lane: HR_APP_ADMIN, page: 63, notes: "Navigator > Tools > Reports and Analytics > Browse Catalog > Create > Report > Use Data Model. Use globalReportsDataModel (GlobalExtractsDataModel) unless the output must be burst; save in /Shared Folders/Custom/Human Capital Management/", next: [S05]}
+      - {id: S05, name: Upload the RTF layout and save the report, type: userTask, lane: HR_APP_ADMIN, page: 63, notes: "Layout name, template file, type RTF Template, locale", next: [S06]}
+      - {id: S06, name: Give the extract process account access to the report, type: userTask, lane: IT_SEC_MGR, page: 64, notes: "The Enterprise Scheduler Job Application Identity for HCM (fusion_apps_hcm_ess_appid) needs full control or the BI Consumer Role", next: [S07]}
+      - {id: S07, name: Test the report from BI with the extract instance name as input, type: userTask, lane: HR_APP_ADMIN, page: 64, next: [S08]}
+      - {id: S08, name: "Burst the output as Documents of Record?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 64, next: [{to: S09, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S09, name: "Copy the data model, set Split By, Deliver By and the bursting query, and match the bursting node in the delivery option", type: userTask, lane: HR_APP_ADMIN, page: 64, notes: "Split By is the X-path of a unique data element. Take care entering Split By and Deliver By: typed content cannot be corrected with backspace, seen, or pasted. Delivery details: key PersonID, document name, locale, person ID path and system document type. To merge instead of burst, choose delivery type None and disable bursting (p.65)", next: [E01]}
+      - {id: E01, name: Report template ready for the delivery option, type: endEvent, lane: HR_APP_ADMIN, page: 64}
+  - id: HEX-FDH-06
+    name: Compress Output in HCM Extracts
+    page: 65
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract output sent through WebCenter Content should be smaller, type: startEvent, lane: HR_APP_ADMIN, page: 65, notes: Compression speeds large file transfers and uses less disk space, next: [S02]}
+      - {id: S02, name: "Which compression option?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 65, next: [{to: S03, label: Yes Compress First}, {to: S04, label: Yes Encrypt First}, {to: S05, label: "No"}]}
+      - {id: S03, name: "Compress, then encrypt", type: serviceTask, lane: SYS_HCM, page: 65, notes: "The most efficient option: a smaller file transmits faster", next: [E01]}
+      - {id: S04, name: "Encrypt, then compress", type: serviceTask, lane: SYS_HCM, page: 65, next: [E01]}
+      - {id: S05, name: Neither compress nor encrypt, type: serviceTask, lane: SYS_HCM, page: 66, next: [E01]}
+      - {id: E01, name: Output delivered as configured, type: endEvent, lane: SYS_HCM, page: 66}
+  - id: HEX-FDH-07
+    name: Best Practices for Delivering Encrypted Data Using HCM Extracts
+    page: 66
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract must deliver encrypted data, type: startEvent, lane: HR_APP_ADMIN, page: 66, next: [S02]}
+      - {id: S02, name: Choose the WebCenter Content delivery type on the Deliver page, type: userTask, lane: HR_APP_ADMIN, page: 66, next: [S03]}
+      - {id: S03, name: "Enter the integration name, encryption mode and file name", type: userTask, lane: HR_APP_ADMIN, page: 66, notes: Makes the extract identifiable in WebCenter Content with the correct encryption mode and file name. Key setup is at HEX-TED-01, next: [S04]}
+      - {id: S04, name: Transfer the encrypted file manually or with scripts, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: "See Oracle Fusion File Transfer Automation and Data Security on My Oracle Support (not in the sources)", next: [E01]}
+      - {id: E01, name: Encrypted extract available in WebCenter Content, type: endEvent, lane: HR_APP_ADMIN, page: 66}
+  - id: HEX-FDH-08
+    name: Define SFTP Configurations
+    page: 66
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract output must be delivered to an SFTP server, type: startEvent, lane: HR_APP_ADMIN, page: 66, next: [S02]}
+      - {id: S02, name: Open File Transfer Configurations in the Data Exchange work area and click Add, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: "Defining it here avoids the BIP layer and improves runtime efficiency; SFTP definitions in BIP Administration still work", next: [S03]}
+      - {id: S03, name: "Enter the Details, Server and Security regions and save", type: userTask, lane: HR_APP_ADMIN, page: 66, notes: "Password-based authentication only; use the BIP-based SFTP delivery option for key-based authentication", next: [S04]}
+      - {id: S04, name: Select the configuration in a delivery option on the Extract Definitions page, type: userTask, lane: HR_APP_ADMIN, page: 66, next: [E01]}
+      - {id: E01, name: Extract output delivered over SFTP, type: endEvent, lane: HR_APP_ADMIN, page: 66, notes: "Extracts does not keep the files delivered over SFTP and they cannot be downloaded from View Extract Results: review them only in the remote directory"}
+  - id: HEX-FDH-09
+    name: Efficient Processing of Large XML Files in BI Publisher
+    page: 67
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Large XML output from an extract fails or is slow in BI Publisher, type: startEvent, lane: HR_APP_ADMIN, page: 67, notes: "Needs the BI Administrator privilege. The source recommends this for XML over 1 GB (p.39)", next: [S02]}
+      - {id: S02, name: Add Split and Process large XML output to a payroll process configuration group with default Y, type: userTask, lane: HR_APP_ADMIN, page: 67, notes: "Payroll > Payroll Process Configuration; use this group when running the extract", next: [S03]}
+      - {id: S03, name: Check the extract has a threading database item that is also an attribute in a threading record, type: userTask, lane: HR_APP_ADMIN, page: 67, next: [S04]}
+      - {id: S04, name: Create a new delivery option that attaches the BI template, type: userTask, lane: HR_APP_ADMIN, page: 67, notes: Delivery options created before the threading database item was defined do not use chunking, next: [S05]}
+      - {id: S05, name: "In BI Administration > Runtime Configuration set Enable Data Chunking to True and Data Chunk Size to 100 MB", type: userTask, lane: HR_APP_ADMIN, page: 67, next: [S06]}
+      - {id: S06, name: Check Enable Chunking in the report properties, type: userTask, lane: HR_APP_ADMIN, page: 67, next: [E01]}
+      - {id: E01, name: Large XML output is split and processed in chunks, type: endEvent, lane: HR_APP_ADMIN, page: 67, notes: "Chunk tags appear in the extract XML and interim outputs show on the BIP Report Job History page. Chunking does not apply to PDF and text output, and Excel chunks land in separate worksheets (p.39)"}
+  - id: HEX-FDH-10
+    name: FAQs for Filtering and Delivering HCM Extracts
+    page: 67
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HEX-FLP
+  name: Flow Patterns
+  chapter: 4
+  page: 75
+  processes:
+  - id: HEX-FLP-01
+    name: Flow Patterns for Extracts and Reports
+    page: 75
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.75 states that each extract or report has a flow pattern, usually one flow task that defines the submission parameters, edited with Manage Payroll Flow Pattern or Refine Extracts. Each pattern needs a security profile and a legislative data group. The editing steps are modelled at HEX-FLP-06."
+  - id: HEX-FLP-02
+    name: Checklist and Flow Tasks
+    page: 75
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A flow is submitted, type: startEvent, lane: HR_APP_ADMIN, page: 75, next: [S02]}
+      - {id: S02, name: The application creates an instance of the flow and a checklist, type: serviceTask, lane: SYS_HCM, page: 75, notes: "The checklist can include automatic tasks (extracts, reports, processes) and manual tasks such as a verification task", next: [S03]}
+      - {id: S03, name: Monitor the flow statistics and task status on the Checklist page, type: userTask, lane: HR_APP_ADMIN, page: 75, notes: "Also shows the number of connected, linked and related flows. The View Flows page links to the checklist of a single flow", next: [S04]}
+      - {id: S04, name: "What is the task status?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 76, notes: The actions available depend on the task status and on the tasks before and after it, next: [{to: S05, label: Completed with alerts}, {to: S06, label: Manual task}, {to: S07, label: Verification required}, {to: E01, label: Completed}]}
+      - {id: S05, name: "Open the process results, correct the records in error and resubmit the task", type: userTask, lane: HR_APP_ADMIN, page: 76, notes: "Roll Back Errors places the rolled-back records in a payroll relationship group, which can also hold employees who are not in error. Roll Back All rolls back several tasks without selecting each one (p.76-77)", next: [S03]}
+      - {id: S06, name: Validate the manual task and mark it complete so downstream tasks can start, type: userTask, lane: HR_APP_ADMIN, page: 76, notes: For example a manager checks the generated payments register before the payments task. A task can also be reassigned with Change Owner, next: [S03]}
+      - {id: S07, name: Verify the task so the flow moves on, type: userTask, lane: HR_APP_ADMIN, page: 76, notes: "The Verify option is set on the Tasks tab of the flow pattern and keeps the task active until a flow owner verifies it. It applies to processes, not manual tasks, and shows only for completed tasks", next: [S03]}
+      - {id: E01, name: Flow tasks completed, type: endEvent, lane: HR_APP_ADMIN, page: 77, notes: "Submit a Report adds an ad hoc report after a task; it runs once the previous task has completed and can be resubmitted, with View History for the submissions (p.77)"}
+  - id: HEX-FLP-03
+    name: How Tasks Within Flow Patterns are Edited
+    page: 77
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-FLP-04
+    name: Flow Pattern Parameters
+    page: 78
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Flow parameters need to be set for a flow pattern, type: startEvent, lane: HR_APP_ADMIN, page: 78, notes: "Task action parameters control how a task is processed and relates to others; flow parameters are a subset supplying the information the flow needs", next: [S02]}
+      - {id: S02, name: Add or edit the flow parameter, type: userTask, lane: HR_APP_ADMIN, page: 79, notes: "Add from the available task parameters or update an existing one. Parameters that cannot be derived or defaulted need a manual entry. A base flow parameter name is not shown in the UI; a matching report parameter name defaults its list of values", next: [S03]}
+      - {id: S03, name: Set Display and Display Format, type: userTask, lane: HR_APP_ADMIN, page: 79, notes: "Display: Mandatory (shown, required), Yes (shown, optional) or No (derived, hidden). Formats include Date, Choice List, Lookup Choice List, Number, Smart LOV, Text, Value Set, Typed Search, WebCenter Content File and Integer (p.80)", next: [S04]}
+      - {id: S04, name: Set Usage and Sequence, type: userTask, lane: HR_APP_ADMIN, page: 81, notes: An output parameter is hidden and derived from the parameter basis. Give a lower sequence to a lookup that another depends on, next: [S05]}
+      - {id: S05, name: Choose the parameter basis and basis value, type: userTask, lane: HR_APP_ADMIN, page: 82, notes: "Constant Bind, Bind to Context, Bind to Flow Parameter, Bind to Flow Task Parameter, Bind to Task Parameter, No value, Post SQL Bind (calculated, not shown) or SQL Bind (calculated and shown before submission)", next: [E01]}
+      - {id: E01, name: Flow parameters ready for submission, type: endEvent, lane: HR_APP_ADMIN, page: 83}
+  - id: HEX-FLP-05
+    name: Flow Task Start and Due Dates
+    page: 83
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Flow owners need notice before a task starts and is due, type: startEvent, lane: HR_APP_ADMIN, page: 83, next: [S02]}
+      - {id: S02, name: Set the task start and due dates on the Tasks page of the flow pattern, type: userTask, lane: HR_APP_ADMIN, page: 83, notes: "Select the flow parameter date as the basis and optionally offset it plus or minus. The start date applies to notifications only; the flow start date is set when scheduling the flow", next: [S03]}
+      - {id: S03, name: Specify the notifications the task owner receives, type: userTask, lane: HR_APP_ADMIN, page: 84, notes: "Error and warning messages when a task starts or ends, driven by the duration dates and offsets", next: [S04]}
+      - {id: S04, name: Optionally set how long notifications are kept, type: userTask, lane: HR_APP_ADMIN, page: 84, notes: Notification Expiration Offset in Manage Payroll Process Configuration, next: [E01]}
+      - {id: E01, name: Task owners notified ahead of start and due dates, type: endEvent, lane: HR_APP_ADMIN, page: 84}
+  - id: HEX-FLP-06
+    name: Examples of Editing Flow Patterns
+    page: 84
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A flow pattern needs to be edited for a business requirement, type: startEvent, lane: HR_APP_ADMIN, page: 84, notes: Use the Payroll Flow Pattern task or Refine Extracts in the Data Exchange work area, next: [S02]}
+      - {id: S02, name: "Which change?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 84, next: [{to: S03, label: Fixed value for a parameter}, {to: S04, label: Capture a reason}, {to: S05, label: Add tasks or run concurrently}, {to: S06, label: Date that increments on a schedule}]}
+      - {id: S03, name: "Set Display No, Usage Input Parameter, Parameter Basis Constant Bind and the constant value", type: userTask, lane: HR_APP_ADMIN, page: 84, notes: "Example: a constant process configuration group, hidden to avoid data entry mistakes", next: [E01]}
+      - {id: S04, name: "Add the Reason parameter with Display Yes, Text format and Context Binding to Payroll Flow", type: userTask, lane: HR_APP_ADMIN, page: 85, notes: "Example: verify and track why managers issue checks", next: [E01]}
+      - {id: S05, name: "Add the tasks with the same activity and task group, number their sequence, and set each task's following task", type: userTask, lane: HR_APP_ADMIN, page: 85, notes: "Example: two extract reports and a manual verification task after Calculate Gross Earnings, with sequences 10, 20, 30 and 40. The two reports both follow Calculate Gross Earnings so they run concurrently", next: [E01]}
+      - {id: S06, name: "Edit the task parameter: Parameter Basis Context Binding and Basis Value System Date", type: userTask, lane: HR_APP_ADMIN, page: 86, notes: "Example: the process date of a weekly scheduled extract increments by itself", next: [E01]}
+      - {id: E01, name: Flow pattern edited, type: endEvent, lane: HR_APP_ADMIN, page: 86}
+  - id: HEX-FLP-07
+    name: Add a BI Publisher Report to a Flow
+    page: 86
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from the worked example (p.86-90), which reports on flow instance, flow status and checklist status. The SQL and names are Oracle's example, not the business's."
+    steps:
+      - {id: S01, name: A BI Publisher report should run as part of a flow, type: startEvent, lane: HR_APP_ADMIN, page: 86, notes: Needs the BI Publisher Developer or Administrator role, next: [S02]}
+      - {id: S02, name: Create the data model with an SQL query data set and parameters, type: userTask, lane: HR_APP_ADMIN, page: 87, notes: "Reports and Analytics > Browse Catalog > /Shared Folders/Custom > New > Data Model. Data source ApplicationDB_HCM, standard SQL, three string parameters. Save, then test with View, Table View, Validate, Export and View Engine Log (p.88)", next: [S03]}
+      - {id: S03, name: Create the RTF report on the data model, type: userTask, lane: HR_APP_ADMIN, page: 88, notes: "Create Report > Use Data Model > choose portrait or landscape > drag fields into the table (sample data must be saved on the data model) > save in Shared Folders/Custom. Test it and add roles such as BI Consumer Role under Permissions (p.88-89)", next: [S04]}
+      - {id: S04, name: Create a user-defined flow pattern that runs the report, type: userTask, lane: HR_APP_ADMIN, page: 89, notes: "Payroll > Flow Patterns > Create. Set LDG, status Active, connector status Task Flow, activity Statutory, task Run BI Publisher Report", next: [S05]}
+      - {id: S05, name: Add the three flow parameters and bind them to the report arguments, type: userTask, lane: HR_APP_ADMIN, page: 89, notes: "The first argument is the first bind variable of the SQL (Bind to Flow). Set Report Path as a Constant with the .xdo path such as /Custom/yourBIreport.xdo", next: [S06]}
+      - {id: S06, name: "Save the flow, submit it with Submit a Flow and open the report from the checklist", type: userTask, lane: HR_APP_ADMIN, page: 89, notes: "Refresh the checklist until it completes, then open the Run BI Publisher Report link", next: [E01]}
+      - {id: E01, name: Report output generated by the flow, type: endEvent, lane: HR_APP_ADMIN, page: 90}
+  - id: HEX-FLP-08
+    name: Create a Flow within a Flow
+    page: 90
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from the Transfer Batch worked example (p.90-92), which adds a batch-lines error report to a copy of the Transfer Batch flow."
+    steps:
+      - {id: S01, name: "A flow needs to run another flow, for example an error report after a batch transfer", type: startEvent, lane: HR_APP_ADMIN, page: 90, next: [S02]}
+      - {id: S02, name: Copy the existing flow pattern and name the copy, type: userTask, lane: HR_APP_ADMIN, page: 90, notes: "Payroll Checklist > Manage Payroll Flow Patterns > select Transfer Batch > Copy", next: [S03]}
+      - {id: S03, name: Add a hidden Batch Name parameter derived with a Post SQL Bind, type: userTask, lane: HR_APP_ADMIN, page: 90, notes: "select batch_name from pay_batch_headers where batch_id = :BATCH", next: [S04]}
+      - {id: S04, name: "Add the Submit Another Flow task and name it, with activity Statutory and task group Reporting", type: userTask, lane: HR_APP_ADMIN, page: 91, next: [S05]}
+      - {id: S05, name: Set the task parameters, type: userTask, lane: HR_APP_ADMIN, page: 91, notes: "Flow Name as a Constant Bind (case-sensitive); From Flow Instance ID and From Flow Task Instance ID by Context Binding; Use to Calculate Results Y; Parameter Name 1 Batch Name and Parameter Value 1 Bind to Flow Batch Name", next: [S06]}
+      - {id: S06, name: Set the task sequence and submit the flow pattern, type: userTask, lane: HR_APP_ADMIN, page: 92, notes: "Start Flow, Transfer Batch, Run Batch Lines Report, End Flow", next: [S07]}
+      - {id: S07, name: Test with a batch that errors, type: userTask, lane: HR_APP_ADMIN, page: 92, notes: "If the transfer fails, skip the Transfer Batch task, go to the report task and open the PDF to see the batch line errors", next: [E01]}
+      - {id: E01, name: Parent flow reports batch line errors, type: endEvent, lane: HR_APP_ADMIN, page: 92}
+  - id: HEX-FLP-09
+    name: FAQs for Flow Patterns
+    page: 93
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HEX-TED
+  name: Transferring Encrypted Data
+  chapter: 5
+  page: 95
+  processes:
+  - id: HEX-TED-01
+    name: Set up Encryption for File Transfer
+    page: 95
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Files must be encrypted for transfer between Oracle HCM Cloud and your servers, type: startEvent, lane: IT_SEC_MGR, page: 95, notes: "PGP-based, through WebCenter Content, for HCM Data Loader and HCM Extracts", next: [S02]}
+      - {id: S02, name: Import your public key on the Security Console Certificates page, type: userTask, lane: IT_SEC_MGR, page: 96, notes: "Needs the IT Security Manager role. Certificate Type PGP, a unique alias, then Browse and Import and Close. Your key encrypts outbound files; you decrypt with your private key", next: [S03]}
+      - {id: S03, name: Generate the PGP key pair with the alias fusion-key, type: userTask, lane: IT_SEC_MGR, page: 96, notes: "Alias must be fusion-key or the encryption APIs cannot decrypt inbound files. Set a passphrase (if forgotten, a service request may be needed to delete the key), RSA, key length 1024 or 2048", next: [S04]}
+      - {id: S04, name: Export the public key fusion-key_pub.asc, type: userTask, lane: IT_SEC_MGR, page: 96, notes: "Use it to encrypt files inbound to Oracle HCM Cloud. Outbound signed files: encrypt with customer-key_pub, sign with fusion-key_priv, verify with fusion-key_pub. Inbound signed files: encrypt with fusion-key_pub, sign with customer-key_priv, verified with customer-key_pub (p.95)", next: [E01]}
+      - {id: E01, name: Encryption keys in place for file transfer, type: endEvent, lane: IT_SEC_MGR, page: 96}
+  - id: HEX-TED-02
+    name: Transfer Files Automatically from HCM Extracts with PGP Encryption
+    page: 97
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extract output must be delivered encrypted to WebCenter Content, type: startEvent, lane: HR_APP_ADMIN, page: 97, notes: "Set up the encryption keys first (HEX-TED-01). You write your own programs to collect the files", next: [S02]}
+      - {id: S02, name: Choose the WebCenter Content delivery type on the Deliver page of the extract, type: userTask, lane: HR_APP_ADMIN, page: 97, next: [S03]}
+      - {id: S03, name: Enter the Integration Name and choose the Encryption Mode, type: userTask, lane: HR_APP_ADMIN, page: 97, notes: "Encryption mode comes from the ORA_HRC_FILE_ENCRYPT_TYPE lookup type. The content ID is generated as UCMFAnnnnnn; the title is HEXTV1CON_{Integration Name}_{Encryption Type}_{Date Time Stamp}; author FUSION_APPS_HCM_ESS_APPID, security group FAFusionImportExport, account hcm$/extracts$/export$", next: [S04]}
+      - {id: S04, name: "To deliver unformatted XML, set the output to Data with no template name", type: userTask, lane: HR_APP_ADMIN, page: 98, next: [S05]}
+      - {id: S05, name: Download the encrypted file with command-line tools or a web service call and decrypt it, type: userTask, lane: HR_APP_ADMIN, page: 98, notes: "gpg --decrypt <file> --output <output>, using your private key; verify signed files with the HCM Cloud public key", next: [E01]}
+      - {id: E01, name: Encrypted extract output decrypted, type: endEvent, lane: HR_APP_ADMIN, page: 98}
+- id: HEX-HDL
+  name: HCM Data Loader Extracts
+  chapter: 6
+  page: 99
+  processes:
+  - id: HEX-HDL-01
+    name: Overview of HCM Data Loader Extracts
+    page: 99
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-HDL-02
+    name: Setting Up HCM Data Loader Extracts
+    page: 99
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: An HCM Data Loader extract is needed, type: startEvent, lane: HR_APP_ADMIN, page: 99, notes: "Four predefined extracts: HCM Data Loader Data Set Summary, Compensation Changes Extract (most useful in a coexistence scenario), Integration Object User Key Refresh, and Integration Object User Key Map Extract. Output is XML by default", next: [S02]}
+      - {id: S02, name: Copy the predefined extract, type: userTask, lane: HR_APP_ADMIN, page: 100, notes: "Data Exchange > Extract Definitions > Actions > Copy or Rename", next: [S03]}
+      - {id: S03, name: Add a delivery option to the copy, type: userTask, lane: HR_APP_ADMIN, page: 100, notes: "Deliver tab > Add. For XML output set Output Type to Data, and specify Delivery Option Name, Output Name and Delivery Type", next: [S04]}
+      - {id: S04, name: Compile all formulas and wait for the check marks, type: userTask, lane: HR_APP_ADMIN, page: 100, notes: "Validate > Compile All Formula, refresh until all succeed, then Submit", next: [S05]}
+      - {id: S05, name: Configure the parameters with Refine Extracts, type: userTask, lane: HR_APP_ADMIN, page: 101, notes: "Edit Display, Sequence, Parameter Basis and Basis Value. Typical settings: Effective Date by Context Binding to System Date; Show Messages Y and Show Stack Trace N for the Data Set Summary; Extract Target HDL for Compensation Changes; rename the Business Object parameter to Business Object Discriminator for the user key extracts (p.101-104)", next: [E01]}
+      - {id: E01, name: HCM Data Loader extract ready to run, type: endEvent, lane: HR_APP_ADMIN, page: 104}
+  - id: HEX-HDL-03
+    name: Running HCM Data Loader Extracts
+    page: 104
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Run a configured HCM Data Loader extract, type: startEvent, lane: HR_APP_ADMIN, page: 104, next: [S02]}
+      - {id: S02, name: "Open Submit Extracts, find the extract and enter a payroll flow name", type: userTask, lane: HR_APP_ADMIN, page: 105, next: [S03]}
+      - {id: S03, name: "Which extract?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 105, next: [{to: S04, label: Data Set Summary}, {to: S05, label: Compensation Changes}, {to: S06, label: User Key Refresh or Map}]}
+      - {id: S04, name: "Enter one of Content ID, Process ID or Data Set Name", type: userTask, lane: HR_APP_ADMIN, page: 105, notes: All three are on the Import and Load Data page. Leave Process Configuration Group blank, next: [S07]}
+      - {id: S05, name: "Identify the compensation run by Plan and Period Name, Process Id or Run Id", type: userTask, lane: HR_APP_ADMIN, page: 105, next: [S07]}
+      - {id: S06, name: "Enter Business Object, Component Discriminator and Include Child Components", type: userTask, lane: HR_APP_ADMIN, page: 106, notes: File discriminators are on the Business Object Details page. For large volumes set Include Child Components to No and extract each component separately. The Map extract also takes an optional Source System Owner. Run Refresh before Map, next: [S07]}
+      - {id: S07, name: Click Next to Review and Submit, type: userTask, lane: HR_APP_ADMIN, page: 107, next: [S08]}
+      - {id: S08, name: "Download the output from View Extract Results > Extract Delivery Options", type: userTask, lane: HR_APP_ADMIN, page: 107, next: [E01]}
+      - {id: E01, name: Extract output available, type: endEvent, lane: HR_APP_ADMIN, page: 108}
+- id: HEX-BDE
+  name: Benefits Data Extract
+  chapter: 7
+  page: 109
+  processes:
+  - id: HEX-BDE-01
+    name: Guidelines for Extracting Benefits Data Using HCM Extracts
+    page: 109
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-BDE-02
+    name: Configure Benefits for Extracting Data
+    page: 110
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Benefits enrollment data must be extracted for plan carriers, type: startEvent, lane: HR_APP_ADMIN, page: 110, notes: One XML file per benefits carrier. Tasks are in the Plan Configuration work area, next: [S02]}
+      - {id: S02, name: Create the plan carrier on Manage Plan Carriers and set the extract options, type: userTask, lane: HR_APP_ADMIN, page: 110, notes: "Active status; the Mapping tab maps lookup codes to the values transmitted to carriers and edits affect all carriers using the lookup. Extract type full or changes only (full after an enrollment period closes), output file name from the recipient, processing frequency (often after payroll runs), processing type", next: [S03]}
+      - {id: S03, name: "Standard layout, partner transformation or custom layout?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 111, notes: "By default all carriers get the same format. Oracle's partner BenefitsXML can transform and deliver to a carrier's specification; otherwise transform and deliver yourself", next: [{to: S04, label: Custom layout}, {to: S05, label: Standard or partner}]}
+      - {id: S04, name: Upload the custom layout for the carrier, type: userTask, lane: HR_APP_ADMIN, page: 111, notes: "XML layout of tables, record type (FIXEDWIDTH or CSV) and fields with name, source (TABLE or CONSTANT), width and padding. It becomes the carrier's default layout (p.115-121)", next: [S05]}
+      - {id: S05, name: Enter the file transfer details obtained from the recipient, type: userTask, lane: HR_APP_ADMIN, page: 111, notes: "Host, remote folder, user name, password. Alternatively transmit to the Oracle cloud and have the recipient download from there", next: [S06]}
+      - {id: S06, name: Enter the extract plan type name on each plan type, type: userTask, lane: HR_APP_ADMIN, page: 112, notes: "Manage Plan Types > Update. The option type of the plan type must be Health Coverage, Spending Account or Life Insurance Coverage; other types are not supported (p.109)", next: [S07]}
+      - {id: S07, name: Enter the extract plan code on each plan, type: userTask, lane: HR_APP_ADMIN, page: 112, notes: "Manage Benefits Plan Details > Edit Plan Additional Configuration. The code comes from the carrier, such as UHCORCL001", next: [S08]}
+      - {id: S08, name: Enter the extract option name on each option, type: userTask, lane: HR_APP_ADMIN, page: 112, notes: "Manage Benefit Options > Update, for example Participant Only becomes Employee Only. Valid names are at HEX-BDE-03", next: [E01]}
+      - {id: E01, name: Plan carriers configured for the benefits extract, type: endEvent, lane: HR_APP_ADMIN, page: 112, notes: "Guidelines (p.109): select the Benefits Carrier extract type; map contact lookups accurately (a NULL marital status will not map); each participant and dependent needs exactly one Home address or none is extracted; terminated participants and dependents drop out after the second run following termination; the root data group is PER_EXT_SEC_PERSON_UE, sequenced Person, Dependents, Beneficiaries, Enrollments, Rates and coverage (p.109-110)"}
+  - id: HEX-BDE-03
+    name: Valid Extract Names
+    page: 113
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.113-114 are two lists of valid benefits extract names (20 plan type names such as Health, Dental, Vision, and 28 option names such as Employee Only, Family, Two Party). They are supplied by Oracle partner BenefiX and can be extended."
+  - id: HEX-BDE-04
+    name: Generate and Transmit Benefit Extracts
+    page: 114
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Benefits enrollment data is due to a carrier, type: startEvent, lane: HR_APP_ADMIN, page: 114, notes: "Prerequisite: plan carriers and plan types, plans and options configured (HEX-BDE-02). Each carrier gets its own extract covering all its plans", next: [S02]}
+      - {id: S02, name: Open Extract Benefits Data in the Evaluation and Reporting work area and click Submit, type: userTask, lane: HR_APP_ADMIN, page: 114, next: [S03]}
+      - {id: S03, name: "Enter the carrier, extract type (full or changes only) and whether to transmit with the request", type: userTask, lane: HR_APP_ADMIN, page: 115, notes: "Generally run full after an enrollment period closes, then periodic or scheduled runs, often after payroll runs", next: [S04]}
+      - {id: S04, name: "Submit and open the request ID to review, query and download the extracted records", type: userTask, lane: HR_APP_ADMIN, page: 115, next: [S05]}
+      - {id: S05, name: Transmit the extract if it was not transmitted with the request, type: userTask, lane: HR_APP_ADMIN, page: 115, notes: The Transmit icon on the most recent request can be used before or after viewing the details, next: [E01]}
+      - {id: E01, name: Extract file delivered to the carrier, type: endEvent, lane: HR_APP_ADMIN, page: 115}
+  - id: HEX-BDE-05
+    name: Example of a Custom Layout for Benefits Extract
+    page: 115
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HEX-SAE
+  name: Salary Extracts
+  chapter: 8
+  page: 123
+  processes:
+  - id: HEX-SAE-01
+    name: User Entities for Extracting Rate-Based Salary Components
+    page: 123
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.123-124 list the attributes returned by the rate-based salary user entities ORA_CMP_ASSIGNMENT_SALARY_RATES_UE (on a date) and ..._RGE_UE (for a range), and name the GET_SALARY_RATE_DATA function."
+  - id: HEX-SAE-02
+    name: User Entities for Extracting Simple Salary Components
+    page: 124
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.124-126 list the attributes returned by the simple salary component user entities ORA_CMP_ASSIGNMENT_SALARY_SIMPLE_COMPONENT_UE (on a date) and ..._RGE_UE (for a range)."
+- id: HEX-TRS
+  name: Talent Review and Succession Management Data Extract
+  chapter: 9
+  page: 127
+  processes:
+  - id: HEX-TRS-01
+    name: Guidelines for Extracting Talent Review Data Using HCM Extracts
+    page: 127
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-TRS-02
+    name: Guidelines for Extracting Succession Management Data Using HCM Extracts
+    page: 128
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HEX-TRD
+  name: Time Repository Data Extracts
+  chapter: 10
+  page: 131
+  processes:
+  - id: HEX-TRD-01
+    name: Overview of HCM Extracts for Time and Labor and Scheduling
+    page: 131
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HEX-TRD-02
+    name: Data Groups and Records for the Time Repository
+    page: 133
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.133-134 are a table of the time repository data group hierarchy (time card header, header attribute, day, day attribute, entry, entry attribute) with the HWM_EXT user entities for calculated and reported time, and examples of filter conditions."
+  - id: HEX-TRD-03
+    name: Published Schedule Extract
+    page: 134
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Published workforce management schedules are needed outside Oracle, type: startEvent, lane: HR_APP_ADMIN, page: 134, next: [S02]}
+      - {id: S02, name: Submit the delivered Published Schedule Extract with its parameters, type: userTask, lane: HR_APP_ADMIN, page: 134, notes: "Parameters: Assignment Number, Effective Date, Person Number, Start Date", next: [S03]}
+      - {id: S03, name: The extract returns assignments and their published shifts, type: serviceTask, lane: SYS_HCM, page: 135, notes: "Level 1 HWM Assignment (HWM_EXT_PERSON_ASSIGNMENT_UE); level 2 HWM Published Schedule (HWM_EXT_PUBLISHED_SCHEDULE_ALL_UE), including shifts that overlap an absence, for a period and a person or assignment", next: [E01]}
+      - {id: E01, name: Published schedule extract produced, type: endEvent, lane: SYS_HCM, page: 135}
+  - id: HEX-TRD-04
+    name: Time Entries Ready To Transfer Extracts
+    page: 135
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Unapproved but appropriately prepared time entries must go to a third-party payroll, type: startEvent, lane: HR_APP_ADMIN, page: 135, next: [S02]}
+      - {id: S02, name: Submit the Time Entries Ready To Transfer extract with its parameters, type: userTask, lane: HR_APP_ADMIN, page: 135, notes: "Parameters: Assignment Number, Consumer, Effective Date, From Approval Date, LDG or Business Unit, Person Number, Start Date. Leave Consumer blank to extract all time consumers, or select one", next: [S03]}
+      - {id: S03, name: "Do previously transferred entries that were adjusted later need to be included?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 135, next: [{to: S04, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S04, name: Copy the extract and add the previous-transfer user entity under the entry level, type: userTask, lane: HR_APP_ADMIN, page: 135, notes: "Add HWM_EXT_TIMEENTRY_PREV_XFR_UE linked by Time Record Group Id, Version and Time Consumer; the time consumer database items filter each level to the same consumer (p.136)", next: [E01]}
+      - {id: E01, name: Time entries extracted for transfer, type: endEvent, lane: HR_APP_ADMIN, page: 136, notes: "After loading, send each entry's status back with the statusChangeRequests REST service and run Update Extracted Time Cards from Ready to Transfer to Transferred (p.131)"}
+  - id: HEX-TRD-05
+    name: Time Cards Ready To Transfer Extracts
+    page: 136
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Approved time cards must go to a third-party payroll, type: startEvent, lane: HR_APP_ADMIN, page: 136, next: [S02]}
+      - {id: S02, name: Submit the Time Cards Ready To Transfer extract with its parameters, type: userTask, lane: HR_APP_ADMIN, page: 136, notes: "Parameters: Assignment Number, Consumer, Effective Date, From Approval Date, LDG or Business Unit, Person Number, Start Date. Three-level hierarchy: time card ready to transfer (HWM_EXT_TIMECARD_XFR_UE), calculated time card (HWM_EXT_TIMECARD_ENTRY_XFR_UE), time entry attributes (HWM_EXT_TIMEENTRY_ATTRB_UE)", next: [S03]}
+      - {id: S03, name: "Do previously transferred time cards that were adjusted later need to be included?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 136, next: [{to: S04, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S04, name: Copy the extract and add the previous-transfer user entity, type: userTask, lane: HR_APP_ADMIN, page: 137, notes: "Link HWM_EXT_TIMEENTRY_PREV_XFR_UE to HWM_EXT_TIMECARD_ENTRY_XFR or HWM_EXT_TIMEENTRY_PREV_XFR by Time Record Group Id, Version and Time Consumer. Leaving Consumer blank extracts all consumers", next: [E01]}
+      - {id: E01, name: Time cards extracted for transfer, type: endEvent, lane: HR_APP_ADMIN, page: 137}
+  - id: HEX-TRD-06
+    name: Time and Payroll Info for Reconciliation
+    page: 137
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Worked time must be reconciled with paid time, type: startEvent, lane: HR_APP_ADMIN, page: 137, next: [S02]}
+      - {id: S02, name: Submit the Time and Payroll Info for Reconciliation extract with its parameters, type: userTask, lane: HR_APP_ADMIN, page: 137, notes: "Parameters: Department, HCM Group, Include retroactive updates made after this pay period starts, Location, Payroll Name, Payroll Period. Includes time cards that cross the current payroll period and people who should have submitted a time card but did not", next: [S03]}
+      - {id: S03, name: Compare the reported time in Time and Labor with the time paid in Global Payroll, type: userTask, lane: HR_APP_ADMIN, page: 137, notes: "A difference of 0 means the hours reconcile; a negative difference means some hours did not transfer to payroll. Two levels: person and assignment details (ORA_HWM_PERSON_ASSIGNMENT_DETAILS_UE) and time and calculation card details (ORA_HWM_TIME_CARD_CALCULATION_CARD_SUMMARY_INFO_UE), p.138", next: [E01]}
+      - {id: E01, name: Time and payroll differences identified, type: endEvent, lane: HR_APP_ADMIN, page: 138}

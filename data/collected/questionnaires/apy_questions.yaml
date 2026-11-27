@@ -1,0 +1,682 @@
+# Payables questionnaire v2 (single source). Rewritten for the business (not yet issued): prefix PAY -> APY with the same
+# numbers, shared-fact and policy placeholders, and new questions I2P-INV-Q23..123 from policy and interim findings.
+# Reorganized by business process on 2026-10-04. Sections are processes (`process:` holds the code) and every
+# question ID is <process code>-Q<n>, for example C2C-PAY-Q4. `was:` holds the pre-reorganization ID;
+# questionnaires/id_map.yaml lists every old -> new pair.
+# IDs are FROZEN once a questionnaire has gone out: never renumber or reuse one. A new question needs no id;
+# the renderer gives it the next free number in its section. Retired questions: delete them; their answers
+# move to the Archive sheet and the number is not reused.
+
+prefix: APY
+title: Payables Questionnaire
+version: v3
+business_intro: This questionnaire helps us understand how Accounts Payable works today, so we can compare it with how the new Oracle system works.
+  Please answer in your own words; approximate numbers are fine. If a question doesn't apply to your area, say so. Questions marked SHARED-...
+  are in the shared questionnaire.
+sections:
+- name: Organization and Current Systems
+  process: I2P-ORG
+  shared: [SHARED-ORG-Q1, SHARED-ORG-Q2, SHARED-ORG-Q3]
+  questions:
+  - id: I2P-ORG-Q1
+    text: Describe the organization of your accounting department.
+    catalog_note: none - organization context
+    was: APY-01
+  - id: I2P-ORG-Q2
+    text: How many people work in the department? What are their primary responsibilities?
+    catalog_note: none - organization context
+    was: APY-02
+  - id: I2P-ORG-Q3
+    text: What systems do you use now to support your GL and AP needs? (Financial software, spreadsheets, budgeting.)
+    catalog_note: none - current systems (interim NetSuite / Basware)
+    was: APY-03
+  - id: I2P-ORG-Q4
+    text: Does each business/cost center perform financial accounting?
+    catalog_note: GL (cross-module)
+    was: APY-04
+  - id: I2P-ORG-Q5
+    text: With which other applications do your current financials systems interface, including Asset Management, Payroll, Utility Billing, Grant
+      Management, Procurement, and Fabric/Data Lake reporting platforms?
+    catalog: [I2P-INV-02, I2P-INV-11]
+    was: APY-05
+  - id: I2P-ORG-Q6
+    text: Are there any Provincial, Federal, or Municipal regulatory requirements that impact invoice processing or payment approvals?
+    catalog: [I2P-INV-14, I2P-PAY-01]
+    was: APY-06
+  - id: I2P-ORG-Q7
+    text: 'Are there separate operating, capital, reserve, utility, library, housing, or board entities that require separate reporting? Current
+      business units: {{fact:business_units}}. Related entities outside the ERP: {{fact:entities_outside_erp}}.'
+    catalog: [I2P-INV-12, CFG-ENT-01]
+    note: Reads GL facts business_units / entities_outside_erp once wording can change.
+    was: APY-07
+- name: Supplier Master and Onboarding
+  process: I2P-SUP
+  questions:
+  - id: I2P-SUP-Q1
+    text: Do you have a single consolidated vendor list?
+    catalog: [CFG-SUP-01, PRO-SUP-02, PRO-SUP-03]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-08
+  - id: I2P-SUP-Q2
+    text: How do you handle vendors with multiple addresses?
+    catalog: [CFG-SUP-01, PRO-SUP-02]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-09
+  - id: I2P-SUP-Q3
+    text: Which CRA information returns, if any, do you prepare for supplier payments (for example T4A or T5018), and are they prepared per supplier
+      or per supplier site?
+    catalog: [CFG-TAX-08]
+    catalog_note: not covered by this guide (its 1096/1099 reports are US-only); confirm obligations with Tax
+    was: APY-10
+  - id: I2P-SUP-Q4
+    text: Do you pay vendors on a priority basis?
+    catalog: [I2P-PAY-01]
+    was: APY-11
+  - id: I2P-SUP-Q5
+    text: How do you handle vendor numbering? Do you want to keep vendor numbers the same or can they change?
+    catalog: [CFG-SUP-01, PRO-SUP-17]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-12
+  - id: I2P-SUP-Q6
+    text: Do you enter employees as vendors? If not, how do you pay employee expenses?
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    catalog: [I2P-INV-03, EXP-EXP-01]
+    note: Employee reimbursements normally flow through Oracle Expenses as payment requests (outside this guide).
+    was: APY-13
+  - id: I2P-SUP-Q7
+    text: Do you have shared vendors between companies? How many?
+    catalog: [CFG-SUP-01, PRO-SUP-02]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-14
+  - id: I2P-SUP-Q8
+    text: How many vendors do you have?
+    catalog: [PRO-SUI-01]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-15
+  - id: I2P-SUP-Q9
+    text: Do you have vendors in vendor groups?
+    catalog: [I2P-PAY-01, CFG-SUP-01]
+    was: APY-16
+  - id: I2P-SUP-Q10
+    text: Do you have vendors that always send invoices with the same accounting distributions? Which ones and what are the distributions?
+    catalog: [I2P-INV-07]
+    was: APY-17
+  - id: I2P-SUP-Q11
+    text: Do you use default or standard Distribution Sets with vendors?
+    catalog: [I2P-INV-07]
+    was: APY-18
+  - id: I2P-SUP-Q12
+    text: Do you have a standard naming convention for vendors when the name is similar to "John Smith" (e.g., "Smith John" vs. "John Smith")?
+    catalog: [CFG-SUP-01, PRO-SUP-17, PRO-SUP-20]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-19
+  - id: I2P-SUP-Q13
+    text: Please supply a copy of your vendor file layout.
+    catalog: [PRO-SUP-23]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-20
+  - id: I2P-SUP-Q14
+    text: Do suppliers require validation against CRA business numbers or HST registration numbers?
+    catalog: [CFG-TAX-11, CFG-SUP-01]
+    catalog_note: none - supplier master (Procurement guides)
+    was: APY-21
+  - id: I2P-SUP-Q15
+    text: 'Do you maintain separate supplier classifications for: Contractors / Consultants / Utilities / Government agencies / Not-for-profit
+      organizations / Indigenous organizations / Grant recipients?'
+    catalog: [CFG-SUP-01, PRO-SUP-02]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-22
+  - id: I2P-SUP-Q16
+    text: Do you require supplier diversity tracking or reporting? Does the municipality track supplier diversity categories, and is reporting
+      required on local, Indigenous, or diverse suppliers?
+    catalog: [CFG-SUP-01, CFG-SUP-04]
+    catalog_note: none - supplier master and reporting
+    note: 'Merged: orig. Q17, Q28, Q29'
+    was: APY-23
+  - id: I2P-SUP-Q17
+    text: Do suppliers submit invoices through a supplier portal, email, EDI, or paper?
+    catalog: [I2P-INV-02, I2P-INV-10, I2P-INV-13, CFG-SUP-03]
+    note: See also SHARED-P2P-Q3
+    was: APY-24
+  - id: I2P-SUP-Q18
+    text: Do you use / allow self-service supplier registration?
+    catalog: [CFG-SUP-02, PRO-REG-01, PRO-REG-02]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-25
+  - id: I2P-SUP-Q19
+    text: Are there supplier insurance, WSIB, licensing, or compliance requirements that must be verified before payment? Must these documents
+      be renewed periodically?
+    catalog: [I2P-INV-08, CFG-SUP-04]
+    note: 'Merged: orig. Q20, Q25, Q26, Q27'
+    was: APY-26
+  - id: I2P-SUP-Q20
+    text: Do departments independently request supplier creation or modifications, and is there a requirement to monitor duplicate suppliers across
+      departments?
+    catalog: [CFG-APR-03, PRO-SUP-18, PRO-SUP-19, PRO-SUP-20]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-27
+  - id: I2P-SUP-Q21
+    text: 'How are supplier banking changes validated: is independent verification with the supplier required before EFT is activated, are changes
+      audited, and is anyone who changes banking details prevented from approving payments to that supplier?'
+    catalog: [CFG-SUP-05, CFG-APR-03, PRO-SUP-18, PRO-SUP-19, PRO-SUP-15]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    note: 'Merged: orig. Q21, Q30, Q31 + Audit section overlap'
+    was: APY-28
+- name: Invoice Entry, Matching and Approval
+  process: I2P-INV
+  shared: [SHARED-P2P-Q1 (2/3/4-way matching)]
+  questions:
+  - id: I2P-INV-Q1
+    text: Do you enter Payables Invoices by batches? Do you use control totals?
+    catalog: [I2P-INV-01, I2P-INV-02]
+    was: APY-29
+  - id: I2P-INV-Q2
+    text: Who enters Payables Invoices and how often?
+    catalog: [I2P-INV-01]
+    was: APY-30
+  - id: I2P-INV-Q3
+    text: Are Payables Invoices billed to distinct companies, cost centers or other?
+    catalog: [I2P-INV-07]
+    was: APY-31
+  - id: I2P-INV-Q4
+    text: Standard payment terms are {{fact:standard_payment_terms}}. Which other terms are used, and are the 30 days counted as calendar days
+      or business days?
+    catalog: [I2P-INV-01]
+    confirms_facts: [standard_payment_terms]
+    was: APY-32
+  - id: I2P-INV-Q5
+    text: How many Payables Invoices per period do you enter?
+    catalog: [I2P-INV-01, I2P-INV-02]
+    was: APY-33
+  - id: I2P-INV-Q6
+    text: What type of taxes do you record on Payables Invoices?
+    catalog: [I2P-INV-09]
+    was: APY-34
+  - id: I2P-INV-Q7
+    text: What types of recurring payments do you make, and what recurring periods do you require?
+    catalog: [I2P-INV-04]
+    was: APY-35
+  - id: I2P-INV-Q8
+    text: How are invoices numbered when not numbered on the original document? (e.g. Supplier ID + Invoice ID)
+    catalog: [I2P-INV-01]
+    was: APY-36
+  - id: I2P-INV-Q9
+    text: How are you currently matching Payables Invoices to purchase orders?
+    catalog: [I2P-INV-01, I2P-INV-06]
+    was: APY-37
+  - id: I2P-INV-Q10
+    text: Do you receive Payables Invoices at a central location, and how are they stored once entered?
+    catalog: [I2P-INV-13]
+    was: APY-38
+  - id: I2P-INV-Q11
+    text: What is your procedure for employee and vendor advances?
+    catalog: [I2P-INV-05]
+    was: APY-39
+  - id: I2P-INV-Q12
+    text: Do invoices require coding by departmental staff prior to approval?
+    catalog: [I2P-INV-07, I2P-INV-14]
+    was: APY-40
+  - id: I2P-INV-Q13
+    text: 'Minimum approvals required by payment type: {{fact:invoice_min_approvals}}. Routing starts at the lowest approval level of the responsible
+      Division and moves up until the minimum approvals are met and the approver''s limit covers the amount. Does routing also depend on cost
+      centre, project, funding source, or capital vs operating? Where is the Division hierarchy maintained?'
+    catalog: [I2P-INV-14]
+    confirms_facts: [invoice_min_approvals]
+    was: APY-41
+  - id: I2P-INV-Q14
+    text: Should invoice capture continue in Basware, or move to Oracle's built-in invoice capture? What does Basware do today (capture, coding,
+      approval, matching) that must continue?
+    catalog: [I2P-INV-13]
+    note: 'Key scope decision: Basware (interim) vs Oracle IDR (I2P-INV-13).'
+    was: APY-42
+  - id: I2P-INV-Q15
+    text: 'Do you require electronic invoice matching against: Purchase Orders / Receipts / Contracts?'
+    catalog: [I2P-INV-01]
+    was: APY-43
+  - id: I2P-INV-Q16
+    text: Do utility invoices require special processing or automated interfaces?
+    catalog: [I2P-INV-02, I2P-INV-04]
+    was: APY-44
+  - id: I2P-INV-Q17
+    text: Do grant-funded expenditures require separate tracking and approvals?
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    catalog: [GRM-DET-01, PJC-PRC-04, I2P-INV-14]
+    note: See also SHARED-FAP-Q3
+    was: APY-45
+  - id: I2P-INV-Q18
+    text: How are construction holdbacks managed under provincial legislation?
+    catalog: [PRO-PO-02, I2P-INV-01]
+    catalog_note: 'Linked 6 October 2026 after a guide-text check. Oracle supports holdbacks as retainage in Complex Work Procurement (Using Procurement 26D, Create Purchase Order chapter): retainage rates and caps on purchase order lines, progress payment schedules and work confirmations; matched invoices withhold retainage automatically and it is released later. Whether this meets the Construction Act''s holdback and prompt payment rules needs a BA review.'
+    note: See also SHARED-FAP-Q2
+    was: APY-46
+  - id: I2P-INV-Q19
+    text: Are progress payments processed against capital projects?
+    catalog: [I2P-INV-01]
+    note: See also SHARED-FAP-Q2
+    was: APY-47
+  - id: I2P-INV-Q20
+    text: Do any invoices require funding allocation across multiple departments or projects?
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    catalog: [I2P-INV-07, PJC-PRC-02]
+    was: APY-48
+  - id: I2P-INV-Q21
+    text: Is there a requirement to track recoverable vs non-recoverable HST?
+    catalog: [I2P-INV-09]
+    was: APY-49
+  - id: I2P-INV-Q22
+    text: 'What percentage of invoices are: PO Matched / Non-PO / Utility / Interdepartmental / Grant Related / Other?'
+    catalog: [I2P-INV-01, I2P-INV-02, I2P-INV-12]
+    was: APY-50
+  - id: I2P-INV-Q23
+    text: When part of an invoice is disputed, how is the undisputed portion paid, and how are disputes tracked and resolved?
+    catalog: [I2P-INV-08]
+    note: Policy H.vi (POL-AP-19)
+    was: APY-118
+  - id: I2P-INV-Q24
+    text: Which purchases may be invoiced without a purchase order under the Procurement Policy, and how is that checked today?
+    catalog: [I2P-INV-08]
+    note: Policy H.ii (POL-AP-13)
+    was: APY-119
+  - id: I2P-INV-Q25
+    text: "Which supplier invoice types are handled beyond a standard PO-matched invoice (assets, services with project detail, customer refund invoices, debit memos from returns, employee expenses)? Give rough volumes and who processes each."
+    catalog: [I2P-INV-17, I2P-INV-18, I2P-INV-19, I2P-INV-24, I2P-INV-25, I2P-INV-26, I2P-INV-27]
+  - id: I2P-INV-Q26
+    text: "How are matching tolerance violations (price, quantity, quality inspection) found and resolved today? Describe the tolerances, who resolves holds, and how long they stay open."
+    catalog: [I2P-INV-21, I2P-INV-22, I2P-INV-23]
+  - id: I2P-INV-Q27
+    text: "Are invoices scanned or captured automatically? Describe the channels, how the status of a scanned invoice is tracked, and who corrects capture errors."
+    catalog: [I2P-INV-20, I2P-INV-28]
+  - id: I2P-INV-Q28
+    text: "When are supplier invoices cancelled instead of corrected, who may cancel, and what accounting and notification follow?"
+    catalog: [I2P-INV-16]
+- name: Supplier Portal
+  process: I2P-INV-10
+  shared: [SHARED-P2P-Q3 (supplier portal usage)]
+  questions:
+  - id: I2P-INV-10-Q1
+    text: Which supplier self-service functions are currently enabled?
+    catalog: [I2P-INV-10]
+    was: APY-106
+- name: Taxes and Withholding
+  process: I2P-INV-09
+  questions:
+  - id: I2P-INV-09-Q1
+    text: Do you require HST processing? Do different transaction types require different HST recovery rates?
+    catalog: [I2P-INV-09, CFG-TAX-02]
+    was: APY-73
+  - id: I2P-INV-09-Q2
+    text: Are PSAB reporting requirements affected by tax treatment?
+    catalog: [I2P-INV-09]
+    was: APY-74
+  - id: I2P-INV-09-Q3
+    text: 'Current HST set-up: {{fact:hst_registrations}}. How are HST rebates and recoveries calculated today, and do different rebate rates
+      apply to the business, boards, or affiliated entities?'
+    catalog: [I2P-INV-09, CFG-TAX-02, CFG-TAX-03]
+    note: Reads Tax fact 'hst_registrations' (86.46% ITC flag) once wording can change.
+    was: APY-75
+  - id: I2P-INV-09-Q4
+    text: Are there any transactions involving GST/HST self-assessment?
+    catalog: [I2P-INV-09, CFG-TAX-06]
+    was: APY-76
+  - id: I2P-INV-09-Q5
+    text: Are tax codes automatically defaulted from suppliers?
+    catalog: [I2P-INV-09, CFG-TAX-06, CFG-TAX-03]
+    was: APY-77
+  - id: I2P-INV-09-Q6
+    text: Are tax reporting reconciliations performed monthly?
+    catalog: [I2P-INV-09, I2P-BAL-02]
+    was: APY-78
+  - id: I2P-INV-09-Q7
+    text: Do you withhold tax on any supplier payments (for example Regulation 105 withholding on fees paid to non-residents for services in Canada)? Oracle's 1096/1099 reports are US-only. If so, how often are returns prepared, which entities are included,
+      and what review and approval process is used before filing?
+    catalog: [I2P-BAL-04, I2P-BAL-05]
+    note: This covers statutory tax filing and reporting; confirm with the business Tax function whether any Canadian withholding returns are required.
+    was: APY-79
+- name: Payments
+  process: I2P-PAY
+  shared:
+  - SHARED-P2P-Q2 (payment methods and proportions)
+  questions:
+  - id: I2P-PAY-Q1
+    text: The preferred payment method is {{fact:preferred_payment_method}}. Is EFT enrollment managed centrally or by departments, and which
+      payments still need cheques or wires?
+    catalog: [I2P-PAY-01, I2P-PAY-05]
+    confirms_facts: [preferred_payment_method]
+    was: APY-51
+  - id: I2P-PAY-Q2
+    text: How many different sites issue cheques, and how many cheques are written per period?
+    catalog: [I2P-PAY-01, I2P-PAY-02]
+    was: APY-52
+  - id: I2P-PAY-Q3
+    text: Do you need a priority system or sorting sequence for writing cheques?
+    catalog: [I2P-PAY-01]
+    was: APY-53
+  - id: I2P-PAY-Q4
+    text: What is your cheque cycle time?
+    catalog: [I2P-PAY-01]
+    was: APY-54
+  - id: I2P-PAY-Q5
+    text: Do you have multiple cheque formats? Can you provide a copy of the current format?
+    catalog: [I2P-PAY-05]
+    was: APY-55
+  - id: I2P-PAY-Q6
+    text: Do you track discounts taken? Do you pay cheques based on due date or discount date?
+    catalog: [I2P-PAY-01, CFG-SUP-06]
+    was: APY-56
+  - id: I2P-PAY-Q7
+    text: Do you write manual cheques? How many and on what bank accounts?
+    catalog: [I2P-PAY-02]
+    was: APY-57
+  - id: I2P-PAY-Q8
+    text: Do you have different liability accounts?
+    catalog: [I2P-INV-07, I2P-PAY-04]
+    was: APY-58
+  - id: I2P-PAY-Q9
+    text: Does someone have to approve cheques (or the cheque register) before they are run/printed?
+    catalog: [I2P-PAY-01, CFG-APR-05]
+    was: APY-59
+  - id: I2P-PAY-Q10
+    text: Do you have a minimum or maximum cheque amount? Do you want one?
+    catalog: [I2P-PAY-01]
+    was: APY-60
+  - id: I2P-PAY-Q11
+    text: Do you have any logic or sequencing when paying cheques?
+    catalog: [I2P-PAY-01]
+    was: APY-61
+  - id: I2P-PAY-Q12
+    text: How do you do cheque reconciliation? Do you get a bank tape, and in what format? Are positive-pay services used?
+    catalog: [C2C-CSH-04, I2P-PAY-05]
+    note: Interim design sends RBC a payee-match (positive pay) file.
+    was: APY-62
+  - id: I2P-PAY-Q13
+    text: Do you use preprinted cheque stock?
+    catalog: [I2P-PAY-05]
+    was: APY-63
+  - id: I2P-PAY-Q14
+    text: Do you have security requirements when running cheques, including specific signatures required over a certain dollar amount?
+    catalog: [I2P-PAY-05]
+    was: APY-64
+  - id: I2P-PAY-Q15
+    text: What is your policy for canceling cheques?
+    catalog: [I2P-PAY-03]
+    was: APY-65
+  - id: I2P-PAY-Q16
+    text: Are electronic payment files transmitted directly to banks?
+    catalog: [I2P-PAY-05]
+    was: APY-66
+  - id: I2P-PAY-Q17
+    text: Do payment approvals require dual authorization? Are payment limits established by role or approval authority?
+    catalog: [I2P-PAY-01, CFG-APR-05]
+    was: APY-67
+  - id: I2P-PAY-Q18
+    text: Is there a requirement to support emergency payments?
+    catalog: [I2P-PAY-02]
+    was: APY-68
+  - id: I2P-PAY-Q19
+    text: 'Are separate payment processes/runs used for: Vendors / Employee reimbursements / Grants / Refunds / Operating / Capital / Utilities
+      / Other?'
+    catalog: [I2P-PAY-01]
+    was: APY-69
+  - id: I2P-PAY-Q20
+    text: 'Current banking: {{fact:banks}}. How many bank accounts are used for AP payments, and are payment runs separated by business unit or
+      bank account?'
+    catalog: [C2C-CSH-01, I2P-PAY-01]
+    note: Reads Cash Management fact 'banks' once wording can change.
+    was: APY-70
+  - id: I2P-PAY-Q21
+    text: Are Payment Process Requests (PPRs) currently centralized or decentralized?
+    catalog: [I2P-PAY-01]
+    was: APY-71
+  - id: I2P-PAY-Q22
+    text: 'Do supplier payments require payment grouping by: Supplier / Business Unit / Bank Account / Currency?'
+    catalog: [I2P-PAY-01]
+    was: APY-72
+  - id: I2P-PAY-Q23
+    text: Payments are currently released through several approval levels before they go to the bank. Should payment release approval continue
+      in the new system, and at which levels?
+    catalog: [I2P-PAY-01, CFG-APR-05]
+    note: 'Interim design: three-level payment approval'
+    was: APY-122
+  - id: I2P-PAY-Q24
+    text: "Which payment methods and routes are used beyond the standard payment run: quick payments, manual payments, cheque requests and electronic payment requests? Say who initiates each and what approvals apply."
+    catalog: [I2P-PAY-06, I2P-PAY-07, I2P-PAY-11, I2P-PAY-12]
+  - id: I2P-PAY-Q25
+    text: "How are customer refunds and employee expense reimbursements paid through Payables today, and who submits and approves these electronic payment requests?"
+    catalog: [I2P-PAY-09, I2P-PAY-10]
+  - id: I2P-PAY-Q26
+    text: "How are refunds received from suppliers recorded and applied, and how often does this happen?"
+    catalog: [I2P-PAY-08]
+- name: Treasury and Banking
+  process: I2P-CSH
+  questions:
+  - id: I2P-CSH-Q1
+    text: How is Cash Management done today?
+    catalog: [C2C-CSH-05, C2C-CSH-07]
+    was: APY-86
+  - id: I2P-CSH-Q2
+    text: Are bank statements currently imported electronically? Which formats are received (BAI2, CAMT.053, other)?
+    catalog: [C2C-CSH-02]
+    was: APY-87
+- name: Public Sector Spending Controls
+  process: I2P-CTL
+  shared:
+  - SHARED-BUD-Q1 (budgetary control required)
+  - SHARED-BUD-Q2 (level of control)
+  - SHARED-BUD-Q4 (budget override / audit trail)
+  questions:
+  - id: I2P-CTL-Q1
+    text: 'Invoice approval limits by position are: {{fact:invoice_approval_limits}}. Do they differ for operating and capital spending, and what
+      exceptions exist?'
+    catalog: [I2P-INV-14, CFG-APR-05, CFG-APR-01]
+    confirms_facts: [invoice_approval_limits]
+    was: APY-79
+  - id: I2P-CTL-Q2
+    text: Are Council-approved budgets used as spending controls? Must invoices be checked against available budget before approval?
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    catalog: [I2P-INV-08, FPS-BUC-01, FPS-BUC-08, FPS-ENA-03]
+    was: APY-80
+  - id: I2P-CTL-Q3
+    text: Which procurement by-law or spending-policy rules should the system enforce automatically (for example, non-PO invoices only for permitted
+      purchases, or checks for split purchases)?
+    catalog: [I2P-INV-08, I2P-INV-14, CFG-APR-02]
+    was: APY-81
+  - id: I2P-CTL-Q4
+    text: How are approval delegations recorded today (delegate, scope, limits, period), and how are they revoked when roles change?
+    catalog: [I2P-INV-14, CFG-APR-06]
+    note: Policy J (POL-AP-23)
+    was: APY-120
+  - id: I2P-CTL-Q5
+    text: For contracts, recurring accounts and leases, who is the contract or account owner, and where is that owner recorded? (The policy allows
+      approval to be delegated to them.)
+    catalog: [I2P-INV-14]
+    note: Policy G Table 2 (POL-AP-08)
+    was: APY-121
+- name: Grants, Capital Projects and Infrastructure
+  process: I2P-CAP
+  shared:
+  - SHARED-FAP-Q3 (grant-funded tracking, approval workflows, funding audits)
+  - SHARED-FAP-Q2 (progress draws, construction holdbacks)
+  - SHARED-FAP-Q1 (capitalization tracking, CIP)
+  questions:
+  - id: I2P-CAP-Q1
+    text: Are invoices allocated between capital and operating budgets?
+    catalog: [I2P-INV-07, I2P-INV-11]
+    was: APY-82
+  - id: I2P-CAP-Q2
+    text: Are development charge funded expenditures required to be tracked and reported separately?
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    catalog: [PJC-PRC-02, FPS-BUC-07]
+    was: APY-83
+  - id: I2P-CAP-Q3
+    text: Is Project Financial Management implemented? Are invoices currently charged directly to projects?
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    catalog: [PJC-PRC-01, PJC-PRC-02, PJC-PRC-06]
+    was: APY-84
+  - id: I2P-CAP-Q4
+    text: Are project expenditures billed to external funding agencies?
+    catalog: [GRM-PER-01, PJB-PCB-01]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    was: APY-85
+- name: Period Close and Accounting
+  process: I2P-BAL-06
+  shared: [SHARED-CLS-Q1, SHARED-CLS-Q2, SHARED-CLS-Q3, SHARED-CLS-Q4]
+  questions:
+  - id: I2P-BAL-06-Q1
+    text: What is the procedure for AP close, and do you have documentation on it?
+    catalog: [I2P-BAL-06]
+    was: APY-94
+  - id: I2P-BAL-06-Q2
+    text: Do you pass information in batch or real time?
+    catalog: [I2P-BAL-06]
+    was: APY-95
+  - id: I2P-BAL-06-Q3
+    text: Is there a requirement to accrue non-invoiced receipts at period end, and are month-end accruals performed centrally or by departments?
+    catalog: [I2P-BAL-06]
+    was: APY-96
+  - id: I2P-BAL-06-Q4
+    text: Are service-level targets established for month-end close?
+    catalog: [I2P-BAL-06]
+    was: APY-97
+  - id: I2P-BAL-06-Q5
+    text: How often do you post information to your General Ledger? Do you post detail or summary information, and if detail, are you interested
+      in posting summary?
+    catalog: [I2P-PAY-04, I2P-BAL-06]
+    was: APY-98
+  - id: I2P-BAL-06-Q6
+    text: Are you on a cash or accrual basis accounting system?
+    catalog: [I2P-PAY-04]
+    was: APY-99
+- name: Reporting
+  process: I2P-BAL-01
+  shared: [SHARED-RPT-Q1, SHARED-RPT-Q2, SHARED-RPT-Q3]
+  questions:
+  - id: I2P-BAL-01-Q1
+    text: Which monthly AP reports do you run, and which new ones do you need?
+    catalog: [I2P-BAL-01, I2P-BAL-02, I2P-BAL-03]
+    was: APY-107
+  - id: I2P-BAL-01-Q2
+    text: Do you require cash flow statements or just cash requirement reports?
+    catalog: [I2P-BAL-03, C2C-CSH-05]
+    was: APY-108
+  - id: I2P-BAL-01-Q3
+    text: Are there reporting requirements for Council, Committees, or Executive Leadership? Are open data or public disclosure reports required?
+    catalog: [I2P-BAL-01]
+    was: APY-109
+  - id: I2P-BAL-01-Q4
+    text: 'Do you require reporting by: Department / Division / Program / Project / Ward / Funding Source?'
+    catalog: [I2P-BAL-01]
+    was: APY-110
+  - id: I2P-BAL-01-Q5
+    text: Do you require supplier spend analytics or proactive spend dashboards?
+    catalog: [I2P-BAL-01]
+    was: APY-111
+  - id: I2P-BAL-01-Q6
+    text: Do you require compliance reporting for prompt-payment legislation?
+    catalog: [I2P-BAL-03, I2P-PAY-01]
+    note: Ontario Construction Act prompt-payment rules apply to construction contracts; confirm scope with Legal.
+    was: APY-112
+  - id: I2P-BAL-01-Q7
+    text: 'Do you require reporting on: Capital Projects / Grants / Development Charges / Reserve Funds / Other?'
+    catalog: [I2P-BAL-01]
+    was: APY-113
+- name: Audit and Compliance
+  process: I2P-AUD
+  questions:
+  - id: I2P-AUD-Q1
+    text: Are there Auditor General reporting requirements?
+    catalog: [I2P-BAL-02, I2P-BAL-03]
+    was: APY-88
+  - id: I2P-AUD-Q2
+    text: What document retention period is required for AP records? Are electronic records acceptable for audit purposes?
+    catalog: [I2P-INV-13]
+    was: APY-89
+  - id: I2P-AUD-Q3
+    text: Is segregation of duties formally audited?
+    catalog: [ISC-SEF-03, ISC-SEF-07]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    note: See also SHARED-SEC-Q2
+    was: APY-90
+  - id: I2P-AUD-Q4
+    text: Are there annual external audit requirements related to Accounts Payable?
+    catalog: [I2P-BAL-06]
+    was: APY-91
+  - id: I2P-AUD-Q5
+    text: Are fraud detection or duplicate invoice controls required?
+    catalog: [I2P-INV-08]
+    was: APY-92
+  - id: I2P-AUD-Q6
+    text: Are records subject to Municipal Freedom of Information and Protection of Privacy Act (MFIPPA) requirements?
+    catalog_note: cross-cutting - records and privacy
+    was: APY-93
+- name: Security and Segregation of Duties
+  process: I2P-SEC
+  shared: [SHARED-SEC-Q1, SHARED-SEC-Q2]
+  questions: []
+- name: Conversion and Data Migration
+  process: I2P-MIG
+  shared: [SHARED-MIG-Q1, SHARED-MIG-Q2]
+  questions:
+  - id: I2P-MIG-Q1
+    text: How many active and inactive suppliers currently exist? Does supplier banking information, attachments, and payment history need to
+      be converted?
+    catalog_note: cross-cutting - conversion
+    was: APY-114
+  - id: I2P-MIG-Q2
+    text: Do open invoices and outstanding credits need to be converted?
+    catalog_note: cross-cutting - conversion
+    was: APY-115
+  - id: I2P-MIG-Q3
+    text: How many years of AP history are required?
+    catalog_note: cross-cutting - conversion
+    was: APY-116
+  - id: I2P-MIG-Q4
+    text: Are duplicate suppliers currently known to exist, and is supplier data cleansing required before conversion?
+    catalog_note: cross-cutting - conversion
+    was: APY-117
+- name: Other
+  process: I2P-OTH
+  analyst_note: Budgetary control / encumbrance / budget-checking point — already captured under Public Sector Controls above via SHARED-BUD-Q1,
+    SHARED-BUD-Q2, SHARED-BUD-Q3; original document repeated this here.
+  questions:
+  - id: I2P-OTH-Q1
+    text: Who needs to be trained on Payables and in what functional areas?
+    catalog_note: none - training
+    was: APY-100
+  - id: I2P-OTH-Q2
+    text: Has anyone in your group ever performed an AP implementation before?
+    catalog_note: none - team experience
+    was: APY-101
+  - id: I2P-OTH-Q3
+    text: Do you invoice or pay in currencies other than {{fact:currencies}}? Is a foreign currency used at invoice entry, payment, or both?
+    catalog: [I2P-INV-01, I2P-PAY-01]
+    note: See also SHARED-FX-Q1; Reads GL fact 'currencies' once wording can change.
+    was: APY-102
+  - id: I2P-OTH-Q4
+    text: Are Expenses used for employee reimbursements?
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    catalog: [I2P-INV-03, EXP-ERE-01, EXP-EXP-01]
+    was: APY-103
+  - id: I2P-OTH-Q5
+    text: What percentage of invoices currently originate from Procurement purchase orders?
+    catalog: [I2P-INV-01]
+    was: APY-104
+  - id: I2P-OTH-Q6
+    text: Are Fixed Assets implemented? Do invoices currently create CIP assets, and are capital projects currently capitalized automatically?
+    catalog: [I2P-INV-11]
+    note: See also SHARED-FAP-Q1
+    was: APY-105
+  - id: I2P-OTH-Q7
+    text: How are purchasing card transactions and employee reimbursements processed and approved today, and by whom?
+    catalog: [EXP-CCD-01, EXP-CCD-02, EXP-ERA-01, EXP-EXP-01]
+    catalog_note: Links checked against the guides 2026-10-06; supplier master now cataloged in PRO, expenses in EXP, budgetary control in FPS, grants in GRM, project costing in PJC.
+    note: Policy C (POL-AP-02)
+    was: APY-123
+- name: "Accounts Payable Balances"
+  process: I2P-BAL
+  questions:
+  - id: I2P-BAL-Q1
+    text: "Who opens and closes the Payables period, and what checks come first (unaccounted invoices, holds, unposted payments)? Describe the calendar and usual month-end problems."
+    catalog: [I2P-BAL-07, I2P-BAL-08]
+  - id: I2P-BAL-Q2
+    text: "Which Payables aging, accounting, reconciliation and period-close reports are used today, who reviews them, and how is Payables reconciled to the general ledger?"
+    catalog: [I2P-BAL-09, I2P-BAL-10, I2P-BAL-11, I2P-BAL-12]

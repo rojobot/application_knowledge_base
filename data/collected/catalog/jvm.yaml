@@ -1,0 +1,1892 @@
+# Process catalog -- Joint Venture Management (JVM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: JVM
+  name: Joint Venture Management
+  product: Oracle Fusion Cloud Financials
+  title: Using Joint Venture Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/fajvu/using-joint-venture-management.pdf
+  source_part_no: G59669-01
+  source_file: fajvu_26d_using-joint-venture-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/fajvu/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/jvm_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: JVM-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: JVM-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: JVM-IJV
+  name: Introduction to Joint Venture Management
+  chapter: 1
+  page: 1
+  processes:
+  - id: JVM-IJV-01
+    name: Introduction to Oracle Joint Venture Management
+    page: 1
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section describes several independent configuration capabilities rather than a single linear procedure: setup of partners, overhead methods (fixed or variable), and the option to use direct billing; these are modeled as parallel branches from a 'Which feature?' gateway. The guide also mentions an optional integration with Project Costing for cost adjustments."
+    steps:
+      - {id: S01, name: Start Joint Venture Management setup, type: startEvent, lane: FIN_APP_ADMIN, page: 1, next: [S02]}
+      - {id: S02, name: "Which feature to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 1, next: [{to: S03, label: Partner Setup}, {to: S04, label: Overhead Methods}, {to: S05, label: Direct Billing}, {to: S06, label: Project Costing Integration}]}
+      - {id: S03, name: Set up partners once for multiple joint ventures, type: userTask, lane: FIN_APP_ADMIN, page: 2, notes: "Partners can be defined once and added to many JVs; the guide also notes rounding support and minimum amount thresholds.", next: [E01]}
+      - {id: S04, name: Select overhead method type, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 2, next: [{to: S07, label: Fixed Amount}, {to: S08, label: Variable Rate}]}
+      - {id: S05, name: Enable direct billing option, type: userTask, lane: FIN_APP_ADMIN, page: 2, notes: Allows applying a full transaction amount to an individual partner., next: [E01]}
+      - {id: S06, name: "Configure Project Costing integration (optional)", type: userTask, lane: FIN_APP_ADMIN, page: 2, notes: Enables cost adjustments from JV distributions to be imported into Project Costing with override options for task and expenditure type., next: [E01]}
+      - {id: S07, name: Configure fixed overhead amount, type: userTask, lane: FIN_APP_ADMIN, page: 2, notes: Set a periodic adjustment to automatically adjust the fixed amount., next: [E01]}
+      - {id: S08, name: Configure variable overhead rate, type: userTask, lane: FIN_APP_ADMIN, page: 2, notes: "Options include percentage of costs (with or without sliding scale) or a flat rate (with or without sliding scale).", next: [E01]}
+      - {id: E01, name: JV Management setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 3}
+  - id: JVM-IJV-02
+    name: How Oracle Joint Venture Management Works
+    page: 3
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process stops before 'Manage Joint Venture Data in Microsoft Excel' on page 5 as that is a different procedure. The system automatically runs three scheduled processes: Identify, Create Distributions, and Create Invoices/Journals."
+    steps:
+      - {id: S00, name: "Start: How Oracle Joint Venture Management Works", type: startEvent, lane: AP_MGR, page: 3, next: [S01]}
+      - {id: S01, name: Set up joint venture definitions, type: userTask, lane: AP_MGR, page: 3, notes: Includes ownership definition with stakeholder percentages and effective date ranges for split calculation., next: [S02]}
+      - {id: S02, name: Identify joint venture transactions, type: serviceTask, lane: SYS_FIN, page: 3, app_service: Identify Joint Venture Transactions, next: [S03]}
+      - {id: S03, name: Review transactions in work area, type: userTask, lane: AP_MGR, page: 4, notes: Option to associate a different ownership definition or a direct billed partner., next: [S04]}
+      - {id: S04, name: Calculate splits and create distributions, type: serviceTask, lane: SYS_FIN, page: 4, app_service: Create Joint Venture Distributions, next: [S05]}
+      - {id: S05, name: Review distributions in work area, type: userTask, lane: AP_MGR, page: 4, notes: "View partner share, original transaction amount, and distribution details.", next: [S06]}
+      - {id: S06, name: Create invoices and internal transfer journals, type: serviceTask, lane: SYS_FIN, page: 4, app_service: Create Joint Venture Invoices and Journal Entries, next: [E01]}
+      - {id: E01, name: Distributions processed with associated invoices/journals, type: endEvent, lane: SYS_FIN, page: 4}
+  - id: JVM-IJV-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: JVM-MJV
+  name: Manage Joint Venture Data in Microsoft Excel
+  chapter: 2
+  page: 5
+  processes:
+  - id: JVM-MJV-01
+    name: Manage Joint Venture Data in Microsoft Excel
+    page: 5
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes a multi-step process using Oracle Visual Builder Add-in for Excel to manage joint venture data via spreadsheets. The flow follows the stated procedure: download, update/add/delete in Excel, and upload changes back to Oracle."
+    steps:
+      - {id: S00, name: "Start: Manage Joint Venture Data in Microsoft Excel", type: startEvent, lane: AP_MGR, page: 5, next: [S01]}
+      - {id: S01, name: Download the spreadsheet from FSM or the JV application, type: userTask, lane: AP_MGR, page: 5, next: [S02]}
+      - {id: S02, name: Verify or install the latest Oracle Visual Builder Add-in for Excel, type: userTask, lane: AP_MGR, page: 6, next: [S03]}
+      - {id: S03, name: Download data into the worksheet using selection criteria, type: userTask, lane: AP_MGR, page: 6, next: [S04]}
+      - {id: S04, name: Update fields in the spreadsheet as needed, type: userTask, lane: AP_MGR, page: 7, next: [S05]}
+      - {id: S05, name: "Add new records using Insert Rows (for supported record types)", type: userTask, lane: AP_MGR, page: 7, next: [S06]}
+      - {id: S06, name: "Mark rows for delete (for supported record types)", type: userTask, lane: AP_MGR, page: 7, next: [S07]}
+      - {id: S07, name: Click Upload Changes to send updates back to Oracle, type: userTask, lane: AP_MGR, page: 8, next: [S08]}
+      - {id: S08, name: Review upload status and error details in the right pane, type: userTask, lane: AP_MGR, page: 8, next: [E01]}
+      - {id: E01, name: Changes uploaded and reviewed, type: endEvent, lane: AP_MGR, page: 8}
+- id: JVM-IDJ
+  name: Identify and Distribute Joint Venture Transactions
+  chapter: 3
+  page: 9
+  processes:
+  - id: JVM-IDJ-01
+    name: Overview of Joint Venture Transactions and Distributions
+    page: 9
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-IDJ-02
+    name: Identify Joint Venture Transactions
+    page: 10
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is split into four independent paths based on the 'Processing Mode' selection in step 3 of each section. Each path ends at its own end event. The report review step (clicking the .txt file) is omitted as it is a post-completion action and not part of the configuration/execution flow."
+    steps:
+      - {id: S00, name: "Start: Identify Joint Venture Transactions", type: startEvent, lane: AP_MGR, page: 10, next: [S01]}
+      - {id: S01, name: Select Identify Joint Venture Transactions from Quick Actions, type: userTask, lane: AP_MGR, page: 10, next: [S02]}
+      - {id: S02, name: Choose Processing Mode, type: exclusiveGateway, lane: SYS_FIN, page: 10, next: [{to: S03, label: Identify Joint Venture Transactions}, {to: S04, label: Update Joint Venture Transaction Status for Paid Transactions}, {to: S05, label: Identify Joint Venture Transactions and Apply Assignment Rules in the Same Process}, {to: S06, label: Apply Ownership Definition Assignment Rules only}]}
+      - {id: S03, name: "Set identification filters (Legal Entity, JV, Ledger, Period, Source)", type: userTask, lane: AP_MGR, page: 10, next: [E01]}
+      - {id: S04, name: Set date range for paid transactions, type: userTask, lane: AP_MGR, page: 12, next: [E02]}
+      - {id: S05, name: "Set advanced assignment options (Ownership Def Assignment Rules and Bypass)", type: userTask, lane: AP_MGR, page: 13, next: [E03]}
+      - {id: S06, name: "Set Bypass Default Ownership Definition Assignment (Yes/No)", type: userTask, lane: AP_MGR, page: 14, next: [E04]}
+      - {id: E01, name: Identify Joint Venture Transactions complete, type: endEvent, lane: SYS_FIN, page: 16}
+      - {id: E02, name: Update Paid Status complete, type: endEvent, lane: SYS_FIN, page: 13}
+      - {id: E03, name: Identify and Apply Assignment Rules complete, type: endEvent, lane: SYS_FIN, page: 14}
+      - {id: E04, name: Apply Assignment Rules Only complete, type: endEvent, lane: SYS_FIN, page: 15}
+  - id: JVM-IDJ-03
+    name: Create Distributions from Joint Venture Transactions
+    page: 16
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process only recognizes transactions in 'Available to Process' status; if a transaction or stakeholder is marked 'Distribution Only', the resulting distribution inherits that status with a 'Process Complete' status. The guide also mentions reviewing details via the .txt file under the Process Details tab after completion."
+    steps:
+      - {id: S00, name: "Start: Create Distributions from Joint Venture Transactions", type: startEvent, lane: FIN_APP_ADMIN, page: 16, next: [S01]}
+      - {id: S01, name: Navigate to Create Joint Venture Distributions, type: userTask, lane: FIN_APP_ADMIN, page: 16, next: [S02]}
+      - {id: S02, name: Select Processing Mode, type: userTask, lane: FIN_APP_ADMIN, page: 16, notes: Ensure the Create Joint Venture Distributions default mode is selected., next: [S03]}
+      - {id: S03, name: Configure transaction filters, type: userTask, lane: FIN_APP_ADMIN, page: 16, notes: "Fields: Legal Entity (filter by entity), Joint Venture (single or multiple active JVs only), Ledger (leave blank for primary ledger), Process By (Period, Accounting Date range with From/To, or leave blank for all available).", next: [S04]}
+      - {id: S04, name: Set Distribution Process Type, type: userTask, lane: FIN_APP_ADMIN, page: 16, notes: "Select Distributions (other options are for carried interest agreements).", next: [S05]}
+      - {id: S05, name: Submit the request, type: userTask, lane: FIN_APP_ADMIN, page: 17, next: [E01]}
+      - {id: E01, name: Distributions created, type: endEvent, lane: SYS_FIN, page: 17}
+  - id: JVM-IDJ-04
+    name: Manage Joint Venture Transactions and Distributions
+    page: 17
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section 'Correcting Issues with Joint Venture Transactions and Distributions' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Manage Joint Venture Transactions and Distributions", type: startEvent, lane: FIN_APP_ADMIN, page: 17, next: [S01]}
+      - {id: S01, name: Submit the Identify Joint Venture Transactions process, type: userTask, lane: FIN_APP_ADMIN, page: 17, next: [S02]}
+      - {id: S02, name: Review processing details in the report, type: userTask, lane: FIN_APP_ADMIN, page: 17, notes: "Access via Process Details tab -> ...more link next to Attachment -> .txt file", next: [S03]}
+      - {id: S03, name: Choose which work area to access, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 17, next: [{to: S04, label: Joint Venture Transactions}, {to: S05, label: Joint Venture Distributions}]}
+      - {id: S04, name: Navigate to Joint Venture Transactions work area, type: userTask, lane: FIN_APP_ADMIN, page: 17, next: [S06]}
+      - {id: S05, name: Navigate to Joint Venture Distributions work area, type: userTask, lane: FIN_APP_ADMIN, page: 17, next: [S06]}
+      - {id: S06, name: Search and filter records in the work area, type: userTask, lane: FIN_APP_ADMIN, page: 18, next: [S07]}
+      - {id: S07, name: Manage Joint Venture Transactions, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 19, next: [{to: S08, label: View details}, {to: S09, label: "Override values (unprocessed only)"}, {to: S10, label: Update status for errors/hold}]}
+      - {id: S08, name: Review transaction details and source journals, type: userTask, lane: FIN_APP_ADMIN, page: 20, notes: "Drill down to GL or Subledger Journal links if security is enabled; see Third-Party Type for Subledger sources", next: [S11]}
+      - {id: S09, name: "Edit transaction fields (unprocessed only)", type: userTask, lane: FIN_APP_ADMIN, page: 21, notes: "Includes Description, Status, Ownership definition, Direct billed stakeholder, Transaction date, and Distribution Only; use Excel for mass updates", next: [S11]}
+      - {id: S10, name: Update transaction status to Available to Process, type: userTask, lane: FIN_APP_ADMIN, page: 20, notes: "For unpaid transactions: run 'Update Joint Venture Transaction Status for Paid Transactions' or manually update after payment; for error statuses: correct first then set to Awaiting Payment before re-enabling", next: [S11]}
+      - {id: S11, name: Remove joint venture transactions, type: userTask, lane: FIN_APP_ADMIN, page: 22, notes: "Only for statuses other than Process Complete; removal does not affect source systems (GL/Subledger)", next: [S12]}
+      - {id: S12, name: Manage Joint Venture Distributions, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 23, next: [{to: S13, label: View distribution details}, {to: S14, label: Edit distributions}]}
+      - {id: S13, name: Review distribution and source transaction, type: userTask, lane: FIN_APP_ADMIN, page: 24, notes: "Source Transaction Reference: Payables = invoice number; Payroll Costing = concatenated ID/element/period", next: [S15]}
+      - {id: S14, name: "Edit distribution fields (not processed)", type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: "Includes Distribution Status and Distribution Only; use Excel for mass updates", next: [S15]}
+      - {id: S15, name: Delete distributions, type: userTask, lane: FIN_APP_ADMIN, page: 24, notes: "Deletes all distributions for a transaction; removes only if not Process Complete (except Distribution Only); automatically sets transaction to Available to Process on deletion", next: [E01]}
+      - {id: E01, name: "End: Joint Venture Transactions and Distributions managed", type: endEvent, lane: FIN_APP_ADMIN, page: 25}
+  - id: JVM-IDJ-05
+    name: Correcting Issues with Joint Venture Transactions and Distributions
+    page: 25
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "Several independent corrective actions are described rather than one sequential flow; therefore the branches at each issue type. The 'Update Project Details' and 'Update Transactions and Distributions for Billable Assets' sections are modeled as separate paths from the main correction branch."
+    steps:
+      - {id: S01, name: Identify the issue to resolve, type: startEvent, lane: AP_MGR, page: 25, next: [S02]}
+      - {id: S02, name: "Which issue needs correction?", type: exclusiveGateway, lane: SYS_FIN, page: 25, next: [{to: S03, label: Transaction Split}, {to: S04, label: Incorrectly Identified Transactions}, {to: S05, label: Missing or Invalid Dates}, {to: S06, label: Missing Ownership Definitions}, {to: S07, label: Ownership Not Effective}, {to: S08, label: Inactive Stakeholder}, {to: S09, label: Incorrect Amounts}, {to: S10, label: "Update Project Details (Exception)"}, {to: S11, label: Update for Billable Assets}]}
+      - {id: S03, name: Delete distributions and override ownership, type: userTask, lane: AP_MGR, page: 25, notes: "Remove from Distributions work area; in Transactions work area override with the direct billed stakeholder.", next: [E01]}
+      - {id: S04, name: Delete distributions and remove transactions, type: userTask, lane: AP_MGR, page: 25, notes: "Remove from Distributions; remove transaction from Transactions work area; update JV definition with correct account/project.", next: [E01]}
+      - {id: S05, name: Update date and rerun distribution process, type: userTask, lane: AP_MGR, page: 26, notes: "Set correct transaction date in Transactions work area; run Create Joint Venture Distributions.", next: [E01]}
+      - {id: S06, name: Fix missing ownership definition, type: userTask, lane: AP_MGR, page: 29, notes: "Set default in Joint Ventures; remove from Transactions; run Identify without bypassing default.", next: [E01]}
+      - {id: S07, name: Update ownership definition or override, type: userTask, lane: AP_MGR, page: 29, notes: Either create/assign new valid ownership definition OR override directly in Manage in Excel / Transactions work area., next: [E01]}
+      - {id: S08, name: Activate stakeholder or replace, type: userTask, lane: AP_MGR, page: 29, notes: Either set status to Active OR assign a different active direct billed stakeholder., next: [E01]}
+      - {id: S09, name: Delete distributions and correct ownership/percentages, type: userTask, lane: AP_MGR, page: 30, notes: "Remove from Distributions; update ownership definition or percentages in Joint Ventures.", next: [E01]}
+      - {id: S10, name: Run Identify with Update Project Details mode, type: userTask, lane: AP_MGR, page: 27, notes: "Exception only. Select Processing Mode: Update Project Details on Transactions; select Draft or Final.", next: [E01]}
+      - {id: S11, name: Run Identify with Billable Assets mode, type: userTask, lane: AP_MGR, page: 31, notes: "Select Processing Mode: Update Transactions and Distributions for Billable Assets; enter From Date.", next: [E01]}
+      - {id: E01, name: Issue resolved or process completed, type: endEvent, lane: SYS_FIN, page: 32}
+- id: JVM-PJV
+  name: Process Joint Venture Overhead
+  chapter: 4
+  page: 33
+  processes:
+  - id: JVM-PJV-01
+    name: About Processing Joint Venture Overhead
+    page: 33
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-PJV-02
+    name: Before You Can Process Joint Venture Overhead
+    page: 34
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which user role performs setup or execution; a general administrator/manager lane is used. The draft mode review step includes the verification of the generated text file as described in the guidance."
+    steps:
+      - {id: S00, name: "Start: Before You Can Process Joint Venture Overhead", type: startEvent, lane: FIN_APP_ADMIN, page: 34, next: [S01]}
+      - {id: S01, name: Set up overhead methods for each joint venture, type: userTask, lane: FIN_APP_ADMIN, page: 34, next: [S02]}
+      - {id: S02, name: Verify timing for cost-based overhead methods, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Ensure distributions are generated but invoices are not yet generated; only 'Available to process' statuses are used.", next: [S03]}
+      - {id: S03, name: Decide whether a periodic adjustment factor is assigned, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 34, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: Run the process in Draft mode to review adjustments, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: Verify the generated text file before running in Final mode., next: [S06]}
+      - {id: S05, name: Skip adjustment step and proceed to calculation, type: userTask, lane: FIN_APP_ADMIN, page: 34, next: [E01]}
+      - {id: S06, name: Run the process in Final mode with adjustment factors, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Select 'Apply Periodic Adjustment Factors' and fill in the Periodic Adjustment Factor field.", next: [E02]}
+      - {id: E01, name: Ready for overhead calculation, type: endEvent, lane: FIN_APP_ADMIN, page: 34}
+      - {id: E02, name: Adjustments applied and ready for calculation, type: endEvent, lane: FIN_APP_ADMIN, page: 34}
+  - id: JVM-PJV-03
+    name: Apply Periodic Adjustments to an Overhead Method
+    page: 34
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide specifies that this process should only be performed if a periodic adjustment factor is set up and assigned to an overhead method; otherwise the user proceeds directly to the next task (not modeled). The draft mode allows verification via a generated text file before running in final mode."
+    steps:
+      - {id: S00, name: "Start: Apply Periodic Adjustments to an Overhead Method", type: startEvent, lane: FIN_APP_ADMIN, page: 34, next: [S01]}
+      - {id: S01, name: Start process from Home page, type: userTask, lane: FIN_APP_ADMIN, page: 34, next: [S02]}
+      - {id: S02, name: Select processing mode and adjustment factor mode, type: userTask, lane: FIN_APP_ADMIN, page: 34, notes: "Set Processing Mode to Apply Periodic Adjustment Factors; select Draft or Final for the Adjustment Factor Mode.", next: [S03]}
+      - {id: S03, name: Enter adjustment factor details, type: userTask, lane: FIN_APP_ADMIN, page: 35, notes: "Complete fields: Periodic Adjustment Factor; Joint Venture; Overhead Method (blank if multiple); Adjustment Factor Value from Date and to Date.", next: [S04]}
+      - {id: S04, name: Submit adjustment request, type: userTask, lane: FIN_APP_ADMIN, page: 35, next: [S05]}
+      - {id: S05, name: "Verify adjustments in draft mode (optional)", type: userTask, lane: FIN_APP_ADMIN, page: 35, notes: "After completion, access the generated text file to verify percentage/rate changes before running in Final mode.", next: [S06]}
+      - {id: S06, name: Verify applied adjustment in final mode, type: userTask, lane: FIN_APP_ADMIN, page: 35, notes: "After running in Final mode: search for the periodic adjustment factor and check the Applied column in the Factor Values section.", next: [E01]}
+      - {id: E01, name: Adjustments applied to overhead method, type: endEvent, lane: FIN_APP_ADMIN, page: 35}
+  - id: JVM-PJV-04
+    name: Generate Joint Venture Overhead Transactions
+    page: 35
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes two paths depending on whether a draft or final run is performed; the first path includes reviewing the generated text file and verifying in the Factor Values section, while the second follows the standard submission-to-log flow. The 'Source Transaction Date' field has four options (Current period end date, Prior Period End Date, System Date, User specified date), which are consolidated into one configuration step."
+    steps:
+      - {id: S00, name: "Start: Generate Joint Venture Overhead Transactions", type: startEvent, lane: FIN_APP_ADMIN, page: 36, next: [S01]}
+      - {id: S01, name: Select Process Joint Venture Overhead from Quick Actions, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [S02]}
+      - {id: S02, name: Set Processing Mode to Create Joint Venture Source Transactions, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [S03]}
+      - {id: S03, name: Configure Basic Options Parameters, type: userTask, lane: FIN_APP_ADMIN, page: 36, notes: "Fields include Joint Venture (blank for all), Effective Date, Source Transaction Date (options: Current period end date, Prior Period End Date, System Date, User specified date), Accounting Period, Overhead Method, and Allow Negative Overhead.", next: [S04]}
+      - {id: S04, name: Submit the process, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [S05]}
+      - {id: S05, name: "What mode was used?", type: exclusiveGateway, lane: SYS_FIN, page: 36, next: [{to: S06, label: Draft}, {to: S07, label: Final}, {to: S08, label: Standard}]}
+      - {id: S06, name: Review the generated text file, type: userTask, lane: FIN_APP_ADMIN, page: 35, notes: "View details of adjustments applied to the overhead method including factor date, percentage, original/updated rates, and Catch Up status.", next: [E01]}
+      - {id: S07, name: Verify adjustment in Factor Values section, type: userTask, lane: FIN_APP_ADMIN, page: 35, notes: "Search for and open the periodic adjustment factor; check the Applied column in the Factor Values section.", next: [E02]}
+      - {id: S08, name: View process details via log file, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [E03]}
+      - {id: E01, name: Draft review complete, type: endEvent, lane: SYS_FIN, page: 35}
+      - {id: E02, name: Final verification complete, type: endEvent, lane: SYS_FIN, page: 35}
+      - {id: E03, name: Standard submission complete, type: endEvent, lane: SYS_FIN, page: 36}
+  - id: JVM-PJV-05
+    name: Identify Joint Venture Overhead Transactions for Distribution
+    page: 36
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which user role performs these actions; a general administrator or manager lane is used."
+    steps:
+      - {id: S00, name: "Start: Identify Joint Venture Overhead Transactions for Distribution", type: startEvent, lane: FIN_APP_ADMIN, page: 36, next: [S01]}
+      - {id: S01, name: Navigate to Process Joint Venture Overhead, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [S02]}
+      - {id: S02, name: Set Processing Mode to Create Joint Venture Source Transactions, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [S03]}
+      - {id: S03, name: Configure Basic Options Parameters, type: userTask, lane: FIN_APP_ADMIN, page: 36, notes: "Fields to set: Joint Venture (blank for all), Effective Date (blank for current date), Source Transaction Date (options: Current period end, Prior Period End, System Date, or User specified with a manual date field), Accounting Period (for percentage of costs methods only), Overhead Method (blank for all), and Allow Negative Overhead (default No).", next: [S04]}
+      - {id: S04, name: Submit the process, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [S05]}
+      - {id: S05, name: Monitor submission status, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [S06]}
+      - {id: S06, name: Review log after completion, type: userTask, lane: FIN_APP_ADMIN, page: 36, next: [E01]}
+      - {id: E01, name: Process submitted and log available, type: endEvent, lane: FIN_APP_ADMIN, page: 36}
+  - id: JVM-PJV-06
+    name: Distribute Joint Venture Overhead
+    page: 37
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state what a user must do before running the process; it only describes the system's actions after execution."
+    steps:
+      - {id: S00, name: "Start: Distribute Joint Venture Overhead", type: startEvent, lane: FIN_APP_ADMIN, page: 37, next: [S01]}
+      - {id: S01, name: Run Create Joint Venture Distributions, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [S02]}
+      - {id: S02, name: Split overhead by stakeholder percentage, type: serviceTask, lane: SYS_FIN, page: 37, app_service: Joint Venture Distribution Engine, notes: "Uses the ownership definition assigned to each overhead method; distributions are created with a status of 'Available to process'", next: [E01]}
+      - {id: E01, name: Distributions available in work area, type: endEvent, lane: SYS_FIN, page: 37}
+  - id: JVM-PJV-07
+    name: Invoice Joint Venture Overhead
+    page: 37
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is split into two main stages: distribution and invoicing. The guide refers to external processes (Create Joint Venture Distributions, Create Joint Venture Invoices and Journal Entries) which are modeled as system tasks; the guide does not detail those internal flows."
+    steps:
+      - {id: S00, name: "Start: Invoice Joint Venture Overhead", type: startEvent, lane: SYS_FIN, page: 37, next: [S01]}
+      - {id: S01, name: Distribute Joint Venture Overhead, type: serviceTask, lane: SYS_FIN, page: 37, app_service: Create Joint Venture Distributions, notes: "Splits overhead transactions according to each stakeholder’s percentage defined in the ownership definition assigned to an overhead method.", next: [S02]}
+      - {id: S02, name: Invoice Joint Venture Overhead, type: serviceTask, lane: SYS_FIN, page: 38, app_service: Create Joint Venture Invoices and Journal Entries, notes: Creates invoices from overhead distributions to recoup joint venture overhead costs., next: [E01]}
+      - {id: E01, name: Overhead processed and invoiced, type: endEvent, lane: SYS_FIN, page: 38}
+- id: JVM-CPM
+  name: Create and Process Manual Joint Venture Source Transactions
+  chapter: 5
+  page: 39
+  processes:
+  - id: JVM-CPM-01
+    name: About Manual Joint Venture Source Transactions
+    page: 39
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-CPM-02
+    name: Create a Manual Joint Venture Source Transaction
+    page: 40
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists two ways to add transactions: via the UI or using 'Manage in Excel' (which allows batch entry). The flow uses an exclusive gateway for this choice. Step S05 combines all required fields from steps 3-9 into one task with details in notes, and step S10 is a final status change before creation."
+    steps:
+      - {id: S00, name: "Start: Create a Manual Joint Venture Source Transaction", type: startEvent, lane: AP_MGR, page: 40, next: [S01]}
+      - {id: S01, name: Navigate to Joint Venture Management Source Transactions, type: userTask, lane: AP_MGR, page: 40, next: [S02]}
+      - {id: S02, name: Choose entry method, type: exclusiveGateway, lane: AP_MGR, page: 40, next: [{to: S03, label: Add via UI}, {to: S04, label: Manage in Excel}]}
+      - {id: S03, name: Enter transaction details on New Source Transaction form, type: userTask, lane: AP_MGR, page: 40, notes: "Fields include: Joint Venture selection; Distribution Type (Cost or Revenue); Transaction Date; Accounting Date; Partner Account (receivables for cost / payables for revenue); Transaction Description; Debit/Credit amount in Amounts area; Ownership Details (ownership definition or direct billed stakeholder); Project Information (Project Number, Task Number, Expenditure Type if applicable); Notes.", next: [S05]}
+      - {id: S04, name: Add multiple transactions via spreadsheet, type: userTask, lane: AP_MGR, page: 40, notes: Use the provided spreadsheet which contains instructions on how to complete columns reflecting UI fields., next: [S05]}
+      - {id: S05, name: Set status to Available to Process and create, type: userTask, lane: AP_MGR, page: 41, next: [E01]}
+      - {id: E01, name: Manual transaction created and eligible for processing, type: endEvent, lane: SYS_FIN, page: 41}
+  - id: JVM-CPM-03
+    name: Identify Manual Joint Venture Source Transactions for Distribution
+    page: 41
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which specific user role runs the Identify Joint Venture Transactions process; a general administrator lane is used."
+    steps:
+      - {id: S00, name: "Start: Identify Manual Joint Venture Source Transactions for Distribution", type: startEvent, lane: FIN_APP_ADMIN, page: 41, next: [S01]}
+      - {id: S01, name: Run the Identify Joint Venture Transactions process, type: userTask, lane: FIN_APP_ADMIN, page: 41, next: [S02]}
+      - {id: S02, name: Select Joint Venture Source Transactions as the Transaction Source, type: userTask, lane: FIN_APP_ADMIN, page: 41, notes: This parameter selection is required during process completion to identify manual transactions for distribution., next: [S03]}
+      - {id: S03, name: Identify manual transactions in Joint Venture Management, type: serviceTask, lane: SYS_FIN, page: 41, app_service: JV Transaction Identification, next: [E01]}
+      - {id: E01, name: Manual JV source transactions identified for distribution, type: endEvent, lane: SYS_FIN, page: 41}
+  - id: JVM-CPM-04
+    name: Distribute Manual Joint Venture Source Transactions
+    page: 41
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state what a user must do before running Identify Joint Venture Transactions; it only mentions selecting Joint Venture Source Transactions as the Transaction Source parameter."
+    steps:
+      - {id: S00, name: "Start: Distribute Manual Joint Venture Source Transactions", type: startEvent, lane: AP_MGR, page: 41, next: [S01]}
+      - {id: S01, name: Change status to Available to Process and click Create, type: userTask, lane: AP_MGR, page: 41, next: [S02]}
+      - {id: S02, name: Run Identify Joint Venture Transactions process, type: userTask, lane: AP_MGR, page: 41, notes: Select Joint Venture Source Transactions for the Transaction Source parameter., next: [S03]}
+      - {id: S03, name: Run Create Joint Venture Distributions process, type: userTask, lane: AP_MGR, page: 41, next: [S04]}
+      - {id: S04, name: Distributions created in Available to Process status, type: serviceTask, lane: SYS_FIN, page: 41, app_service: Create Joint Venture Distributions, next: [E01]}
+      - {id: E01, name: Distributions ready for invoicing, type: endEvent, lane: SYS_FIN, page: 41}
+  - id: JVM-CPM-05
+    name: Invoice Manual Joint Venture Source Transactions
+    page: 41
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which user role runs these processes; a general accounting or manager lane is used based on the mention of joint venture accountants and managers."
+    steps:
+      - {id: S00, name: "Start: Invoice Manual Joint Venture Source Transactions", type: startEvent, lane: AP_MGR, page: 41, next: [S01]}
+      - {id: S01, name: Set status to Available to Process, type: userTask, lane: AP_MGR, page: 41, notes: "For manual transactions to be eligible for processing, the status must be changed from Editing to Available to Process.", next: [S02]}
+      - {id: S02, name: Click Create, type: userTask, lane: AP_MGR, page: 41, next: [S03]}
+      - {id: S03, name: Run Identify Joint Venture Transactions, type: userTask, lane: AP_MGR, page: 41, notes: Select Joint Venture Source Transactions for the Transaction Source parameter., next: [S04]}
+      - {id: S04, name: Run Create Joint Venture Distributions, type: userTask, lane: AP_MGR, page: 41, notes: "Distributes manual transactions according to ownership definition or direct billed stakeholder; distributions land in Available to Process status.", next: [S05]}
+      - {id: S05, name: Run Create Joint Venture Invoices and Journal Entries, type: userTask, lane: AP_MGR, page: 41, notes: Creates invoices from the distributions of manual transactions., next: [E01]}
+      - {id: E01, name: Invoices created for manual joint venture source transactions, type: endEvent, lane: AP_MGR, page: 42}
+- id: JVM-MAJ
+  name: Manage Joint Venture Source Transactions
+  chapter: 6
+  page: 43
+  processes:
+  - id: JVM-MAJ-01
+    name: Manage Joint Venture Source Transactions
+    page: 43
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state a specific order of operations; therefore, the process is modeled as independent tasks from the start event. The 'Search' and 'Sort' actions are grouped into one step with details in notes."
+    steps:
+      - {id: S01, name: Start Joint Venture Source Transactions management, type: startEvent, lane: AR_SPEC, page: 43, next: [S02, S03]}
+      - {id: S02, name: Search and sort transactions, type: userTask, lane: AR_SPEC, page: 43, notes: "Use the Search to narrow the list using any grid data; columns can also be sorted.", next: [E01]}
+      - {id: S03, name: Manage transaction status and edits, type: userTask, lane: AR_SPEC, page: 43, notes: "Overhead transactions default to Available to Process; manual transactions must be changed from Editing to Available to Process before processing. Transactions can only be edited if they haven't been processed yet.", next: [E02]}
+      - {id: E01, name: "End: Search and sort complete", type: endEvent, lane: AR_SPEC, page: 43}
+      - {id: E02, name: "End: Status management complete", type: endEvent, lane: AR_SPEC, page: 43}
+  - id: JVM-MAJ-02
+    name: Access the Joint Venture Source Transactions Work Area
+    page: 43
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which specific grid columns are available for sorting; it only mentions that any data found in the grid can be used as search criteria."
+    steps:
+      - {id: S00, name: "Start: Access the Joint Venture Source Transactions Work Area", type: startEvent, lane: AR_SPEC, page: 43, next: [S01]}
+      - {id: S01, name: Navigate to Joint Venture Management from Navigator, type: userTask, lane: AR_SPEC, page: 43, next: [S02]}
+      - {id: S02, name: Click Source Transactions, type: userTask, lane: AR_SPEC, page: 43, next: [S03]}
+      - {id: S03, name: Use Search to narrow the list of transactions, type: userTask, lane: AR_SPEC, page: 43, notes: Search criteria can include any data that can be found in the grid., next: [S04]}
+      - {id: S04, name: Sort on columns as needed, type: userTask, lane: AR_SPEC, page: 43, next: [E01]}
+      - {id: E01, name: Work area accessed, type: endEvent, lane: AR_SPEC, page: 43}
+  - id: JVM-MAJ-03
+    name: Search for Joint Venture Source Transactions
+    page: 43
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not specify a required search term or sort order; the user may use any grid data as criteria."
+    steps:
+      - {id: S00, name: "Start: Search for Joint Venture Source Transactions", type: startEvent, lane: AR_SPEC, page: 43, next: [S01]}
+      - {id: S01, name: Navigate to Source Transactions, type: userTask, lane: AR_SPEC, page: 43, next: [S02]}
+      - {id: S02, name: Apply search criteria or sort, type: userTask, lane: AR_SPEC, page: 43, notes: "Use the Search feature with any grid data as criteria; sorting is also available on all columns.", next: [E01]}
+      - {id: E01, name: Transaction list displayed, type: endEvent, lane: AR_SPEC, page: 43}
+  - id: JVM-MAJ-04
+    name: About Joint Venture Source Transaction Details
+    page: 43
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-MAJ-05
+    name: Edit Joint Venture Source Transactions
+    page: 44
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which user role performs these actions; they are modeled as a general administrator or specialist. The 'Manage in Excel' option is treated as an alternative path for bulk updates of manual transactions."
+    steps:
+      - {id: S01, name: Identify the transaction type, type: startEvent, lane: FIN_APP_ADMIN, page: 44, next: [S02]}
+      - {id: S02, name: "Which transaction type is being edited?", type: exclusiveGateway, lane: SYS_FIN, page: 44, next: [{to: S03, label: Manual}, {to: S04, label: Overhead}]}
+      - {id: S03, name: Choose update method for manual transaction, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 44, next: [{to: S05, label: Single via UI}, {to: S06, label: Bulk via Excel}]}
+      - {id: S05, name: Update manual transaction details in the work area, type: userTask, lane: FIN_APP_ADMIN, page: 44, notes: "Click the transaction ID and update fields; status must be set to Available to Process for eligibility.", next: [E01]}
+      - {id: S06, name: Update multiple manual transactions via Manage in Excel, type: userTask, lane: FIN_APP_ADMIN, page: 44, notes: "Use the spreadsheet to update columns that reflect UI fields; includes a list of values for applicable fields.", next: [E01]}
+      - {id: S04, name: Update overhead transaction details, type: userTask, lane: FIN_APP_ADMIN, page: 45, notes: "Only Status, Transaction date, and Accounting date may be changed for unprocessed overhead transactions.", next: [S07]}
+      - {id: S07, name: Bulk update multiple source transactions, type: userTask, lane: FIN_APP_ADMIN, page: 45, notes: Select the desired rows in the Joint Venture Transactions Work area and click Edit to make updates., next: [E02]}
+      - {id: E01, name: Manual transaction updated, type: endEvent, lane: SYS_FIN, page: 45}
+      - {id: E02, name: Overhead/Bulk update complete, type: endEvent, lane: SYS_FIN, page: 45}
+  - id: JVM-MAJ-06
+    name: Delete Joint Venture Source Transactions
+    page: 45
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    steps:
+      - {id: S01, name: Start deletion process, type: startEvent, lane: AP_MGR, page: 45, next: [S02]}
+      - {id: S02, name: Select transactions to delete, type: userTask, lane: AP_MGR, page: 45, notes: "Manually select one or more rows, or use the Select All checkbox (which selects all records matching the filter criteria). Only transactions not in Process Complete status can be deleted.", next: [S03]}
+      - {id: S03, name: Click Delete, type: userTask, lane: AP_MGR, page: 45, next: [E01]}
+      - {id: E01, name: Transactions deleted, type: endEvent, lane: AP_MGR, page: 45}
+- id: JVM-DFP
+  name: Set Up and Draw from Partner Contributions
+  chapter: 7
+  page: 47
+  processes:
+  - id: JVM-DFP-01
+    name: About Joint Venture Partner Contributions
+    page: 47
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-DFP-02
+    name: Methods to Create Partner Contributions
+    page: 47
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process ends at 'Draw from partner contributions' as the subsequent section is a different business process."
+    steps:
+      - {id: S00, name: "Start: Methods to Create Partner Contributions", type: startEvent, lane: SYS_FIN, page: 47, next: [S01]}
+      - {id: S01, name: Choose creation method, type: exclusiveGateway, lane: SYS_FIN, page: 47, next: [{to: S02, label: From Partner Contribution Requests}, {to: S03, label: Through a Scheduled Process}, {to: S04, label: Manually Create}]}
+      - {id: S02, name: Set up request in application or spreadsheet, type: userTask, lane: SYS_FIN, page: 47, notes: "Detail can be based on open amounts in stakeholder cost distributions or a specific gross amount; frequency can be one-time, daily, weekly, or monthly.", next: [S05]}
+      - {id: S03, name: Run scheduled process over the request, type: serviceTask, lane: SYS_FIN, page: 47, app_service: "Process Joint Venture Partner Contributions – Process Partner Contribution Requests", next: [S06]}
+      - {id: S04, name: Enter details in work area or upload spreadsheet, type: userTask, lane: SYS_FIN, page: 48, notes: "One partner contribution per combination of joint venture, stakeholder, and start date.", next: [S07]}
+      - {id: S05, name: Generate contributions via scheduled process, type: serviceTask, lane: SYS_FIN, page: 48, app_service: Scheduled Process for Partner Contributions, next: [S08]}
+      - {id: S06, name: Generate contributions based on ownership or single stakeholder, type: serviceTask, lane: SYS_FIN, page: 48, app_service: Scheduled Process for Partner Contributions, next: [S08]}
+      - {id: S07, name: Invoice stakeholders for contributions, type: exclusiveGateway, lane: SYS_FIN, page: 48, next: [{to: S09, label: Run scheduled process to create Receivables invoices}, {to: S10, label: Manually create Receivables invoice or journal entry}]}
+      - {id: S08, name: Draw from the contributions, type: serviceTask, lane: SYS_FIN, page: 48, app_service: Draw from Partner Contributions, next: [E01]}
+      - {id: S09, name: Run scheduled process to create Receivables invoices, type: serviceTask, lane: SYS_FIN, page: 48, app_service: Create Receivables Invoices from Partner Contributions, next: [S08]}
+      - {id: S10, name: Manually create and associate Receivables invoice/journal entry, type: userTask, lane: SYS_FIN, page: 48, next: [S08]}
+      - {id: E01, name: Draw complete, type: endEvent, lane: SYS_FIN, page: 48}
+  - id: JVM-DFP-03
+    name: Partner Contributions for Nonoperated Joint Ventures
+    page: 48
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes two distinct paths: a manual creation flow (direct entry or spreadsheet upload) and an automated batch import from requests; the process combines these into one setup step with notes on both methods. The invoicing section is modeled as a choice between scheduled processing or manual association."
+    steps:
+      - {id: S00, name: "Start: Partner Contributions for Nonoperated Joint Ventures", type: startEvent, lane: AP_MGR, page: 48, next: [S01]}
+      - {id: S01, name: Create partner contribution, type: userTask, lane: AP_MGR, page: 48, notes: "Can be done directly in the Partner Contributions work area or by uploading a spreadsheet. Only one per combination of joint venture, stakeholder, and start date.", next: [S02]}
+      - {id: S02, name: Choose invoicing method, type: exclusiveGateway, lane: AP_MGR, page: 48, next: [{to: S03, label: Run scheduled process}, {to: S04, label: Manual invoice or journal entry}]}
+      - {id: S03, name: Run automated receivable invoicing, type: serviceTask, lane: SYS_AR, page: 48, app_service: Partner Contribution Invoicing, next: [S05]}
+      - {id: S04, name: Create and associate manual invoice/journal entry, type: userTask, lane: AP_MGR, page: 48, notes: "Manually create a Receivables invoice or journal entry of the agreed amount, then associate it with the partner contribution.", next: [S05]}
+      - {id: S05, name: Set status to Available to Draw, type: userTask, lane: AP_MGR, page: 49, next: [S06]}
+      - {id: S06, name: Draw from the contribution, type: userTask, lane: AP_MGR, page: 49, notes: Used to cover cost distributions., next: [E01]}
+      - {id: E01, name: Partner contribution active and drawn, type: endEvent, lane: AP_MGR, page: 49}
+  - id: JVM-DFP-04
+    name: Prerequisites to Setting Up Partner Contributions
+    page: 49
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists four setup tasks as prerequisites before partner contributions can be set up; each task refers to a separate configuration area not detailed in this section."
+    steps:
+      - {id: S00, name: "Start: Prerequisites to Setting Up Partner Contributions", type: startEvent, lane: APP_IMPL, page: 49, next: [S01]}
+      - {id: S01, name: Set up receivable accounts for partner contribution invoices, type: userTask, lane: APP_IMPL, page: 49, next: [S02]}
+      - {id: S02, name: Enable the creation of accounting entries for invoices fully covered by partner contributions, type: userTask, lane: APP_IMPL, page: 49, next: [S03]}
+      - {id: S03, name: Set up currency conversion rates and rate types for multi-currency partner contribution invoices, type: userTask, lane: APP_IMPL, page: 49, next: [S04]}
+      - {id: S04, name: Derive partner contribution accounts for internal stakeholders when applicable, type: userTask, lane: APP_IMPL, page: 49, notes: Required only if distributed costs for an internal stakeholder are covered by partner contributions, next: [E01]}
+      - {id: E01, name: Prerequisites complete, type: endEvent, lane: APP_IMPL, page: 49}
+  - id: JVM-DFP-05
+    name: Create Partner Contributions from Partner Contribution Requests
+    page: 49
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists four setup tasks as prerequisites before creating requests: receivable accounts, zero amount invoice accounting, currency conversion rates/types, and internal stakeholder account derivation."
+    steps:
+      - {id: S00, name: "Start: Create Partner Contributions from Partner Contribution Requests", type: startEvent, lane: AP_MGR, page: 49, next: [S01]}
+      - {id: S01, name: Choose request type, type: exclusiveGateway, lane: AP_MGR, page: 49, next: [{to: S02, label: Requested Amount}, {to: S03, label: Open Distribution Amounts}]}
+      - {id: S02, name: Define request from requested amount, type: userTask, lane: AP_MGR, page: 51, notes: "Enter name/description; select Active joint venture and liability account; set start/end dates; enter gross amount; choose ownership definition (split by percentage) or direct billed stakeholder; optionally specify preferred currency and conversion date.", next: [S04]}
+      - {id: S03, name: Define request from open distribution amounts, type: userTask, lane: AP_MGR, page: 52, notes: "Select 'Use Open Distribution Amount' checkbox; optionally use ownership definition or direct billed stakeholder to filter distributions; complete amount and schedule fields.", next: [S04]}
+      - {id: S04, name: Set processing frequency, type: userTask, lane: AP_MGR, page: 51, notes: "Select Daily, Weekly (requires Start/End/Run Day), Monthly (requires Run Day), or One-time.", next: [S05]}
+      - {id: S05, name: Run generation process, type: userTask, lane: AP_MGR, page: 53, notes: "Navigate to Joint Venture Management > Process Joint Venture Partner Contributions; set Schedule (matching request frequency); select Processing Mode 'Process Partner Contribution Requests'; optionally filter by Legal Entity, JV, or specific Request; enter Run Day and Description.", next: [S06]}
+      - {id: S06, name: System creates partner contributions, type: serviceTask, lane: SYS_FIN, page: 53, app_service: Partner Contribution Generation, notes: "Creates contributions in Ready to Invoice status; populates Entered Amount for non-primary currency; adds request name to distributions when using open amounts.", next: [E01]}
+      - {id: E01, name: Partner contributions created, type: endEvent, lane: SYS_FIN, page: 53}
+  - id: JVM-DFP-06
+    name: Create Partner Contributions Through a Scheduled Process
+    page: 57
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process includes several optional configuration points: a preferred currency (recommended even when same as ledger), an account set or project set to reserve contributions, and invoice generation with its own date/conversion settings. The report is accessed via the Process Details tab's attachment link."
+    steps:
+      - {id: S00, name: "Start: Create Partner Contributions Through a Scheduled Process", type: startEvent, lane: AR_MGR, page: 58, next: [S01]}
+      - {id: S01, name: Open Joint Venture Management, type: userTask, lane: AR_MGR, page: 58, next: [S02]}
+      - {id: S02, name: Select Process Joint Venture Partner Contributions, type: userTask, lane: AR_MGR, page: 58, next: [S03]}
+      - {id: S03, name: Set Processing Mode and Contribution Method, type: userTask, lane: AR_MGR, page: 58, notes: "Choose Create Partner Contributions; select split via ownership definition or direct assign to a single stakeholder.", next: [S04]}
+      - {id: S04, name: Select Legal Entity and Joint Venture, type: userTask, lane: AR_MGR, page: 58, next: [S05]}
+      - {id: S05, name: "Enter required fields (Ownership/Stakeholder, Start Date, Amount, Account)", type: userTask, lane: AR_MGR, page: 58, next: [S06]}
+      - {id: S06, name: "Configure optional fields (Currency, Invoices, Account/Project Sets)", type: userTask, lane: AR_MGR, page: 59, notes: "Includes preferred currency, invoice generation toggle with date/conversion settings, and account/project sets.", next: [S07]}
+      - {id: S07, name: Submit the process, type: userTask, lane: AR_MGR, page: 59, next: [S08]}
+      - {id: S08, name: System creates partner contributions and optional invoices, type: serviceTask, lane: SYS_AR, page: 59, app_service: JV Partner Contribution Creation, next: [S09]}
+      - {id: S09, name: Review processing details report, type: userTask, lane: AR_MGR, page: 59, notes: Navigate to Process Details tab and open the .txt file in the Attachment section., next: [E01]}
+      - {id: E01, name: Partner contributions created, type: endEvent, lane: SYS_AR, page: 59}
+  - id: JVM-DFP-07
+    name: Manually Create Partner Contributions
+    page: 59
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    steps:
+      - {id: S01, name: Partner contributions must be created by hand for a joint venture, type: startEvent, lane: FIN_APP_ADMIN, page: 59, next: [S02]}
+      - {id: S02, name: Open the Create Partner Contributions page and select the joint venture and the contribution details, type: userTask, lane: FIN_APP_ADMIN, page: 59, next: [S03]}
+      - {id: S03, name: "Enter the preferred currency to use for the contributions and receivables invoices, even when it equals the primary ledger currency", type: userTask, lane: FIN_APP_ADMIN, page: 59, notes: Leaving it blank can produce invoices in different currencies when stakeholders have an invoice currency override., next: [S04]}
+      - {id: S04, name: "Create invoices automatically?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 59, next: [{to: S05, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S05, name: "Enter the invoice date (default the current date), the accounting date for Receivables (default the last day of the open period) and the conversion date type (invoice date or system date)", type: userTask, lane: FIN_APP_ADMIN, page: 59, next: [S06]}
+      - {id: S06, name: "Submit; partner contribution invoices are created in Receivables", type: serviceTask, lane: SYS_AR, page: 60, next: [E01]}
+      - {id: S07, name: "Submit; partner contributions are created without invoices", type: serviceTask, lane: SYS_FIN, page: 60, next: [E01]}
+      - {id: E01, name: Partner contributions created, type: endEvent, lane: FIN_APP_ADMIN, page: 60}
+  - id: JVM-DFP-08
+    name: Create Partner Contribution Invoices Through a Scheduled Process
+    page: 60
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is split into two distinct paths: manual association (steps S03–S05) and automated creation via the scheduled process (steps S10–S13). Step S13 includes the system's automatic updates to status, amounts, and receivable references; step S05 is the manual alternative for adding an invoice or journal entry."
+    steps:
+      - {id: S01, name: Start partner contribution setup, type: startEvent, lane: AP_MGR, page: 60, next: [S02]}
+      - {id: S02, name: "Which setup method?", type: exclusiveGateway, lane: AP_MGR, page: 60, next: [{to: S03, label: Manual association}, {to: S10, label: Scheduled process}]}
+      - {id: S03, name: "Enter stakeholder, dates, and amounts", type: userTask, lane: AP_MGR, page: 60, notes: "Includes setting the account set (Editing/Active), project set, and optional joint venture partner contribution account.", next: [S04]}
+      - {id: S04, name: Save or Submit, type: userTask, lane: AP_MGR, page: 60, notes: "Saving keeps the record in Pending status; submitting moves it toward a usable state.", next: [S05]}
+      - {id: S05, name: Add manual invoice or journal entry, type: userTask, lane: AP_MGR, page: 60, notes: "Use Actions > Add Invoice or Add Journal after the contribution is saved.", next: [E01]}
+      - {id: S10, name: Set status to Ready to Invoice, type: userTask, lane: AP_MGR, page: 61, notes: Required before the automated scheduled process can pick it up., next: [S11]}
+      - {id: S11, name: "Run Process Joint Venture Partner Contributions – Create Partner Contribution Invoices", type: userTask, lane: AP_MGR, page: 62, notes: "Navigate Home > Joint Venture Management > Quick Actions. Select Processing Mode: Partner Contribution Invoices.", next: [S12]}
+      - {id: S12, name: Configure run parameters, type: userTask, lane: AP_MGR, page: 62, notes: "Set Business Unit, Legal Entity (caution on access), Joint Venture(s), and default dates.", next: [S13]}
+      - {id: S13, name: System creates invoices and updates records, type: serviceTask, lane: SYS_AR, page: 61, app_service: Create Partner Contribution Invoices, notes: "Updates status to Available to Draw; populates receivable fields (transaction type, amount, etc.); sets error status if failure occurs.", next: [E02]}
+      - {id: E01, name: Manual association complete, type: endEvent, lane: AP_MGR, page: 60}
+      - {id: E02, name: Automated invoices created, type: endEvent, lane: SYS_AR, page: 62}
+  - id: JVM-DFP-09
+    name: Associate a Manual Receivables Invoice or Journal Entry to a Partner Contribution
+    page: 62
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists three independent tasks with no stated order: Create a Manual Receivables Invoice or Journal Entry, Associate the Invoice or Journal Entry to the Partner Contribution, and Set a Partner Contribution to Available to Draw. Each is modeled as its own branch from an exclusive gateway."
+    steps:
+      - {id: S01, name: Start association process, type: startEvent, lane: AR_MGR, page: 62, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: AR_MGR, page: 62, next: [{to: S03, label: Create Manual Invoice or Journal}, {to: S04, label: Associate Invoice or Journal}, {to: S05, label: Set to Available to Draw}]}
+      - {id: S03, name: Create a Manual Receivables Invoice or Journal Entry for a Partner Contribution, type: userTask, lane: AR_MGR, page: 62, notes: "For each stakeholder, the managing partner creates an invoice/journal entry for the agreed contribution amount. The transaction number and date are recorded for later use.", next: [E01]}
+      - {id: S04, name: Associate the Invoice or Journal Entry to the Partner Contribution, type: userTask, lane: AR_MGR, page: 62, notes: "Open the partner contribution ID in the work area. Select Actions > Add Invoice (or Add Journal). Enter the transaction number and date from the previously created invoice/journal.", next: [E02]}
+      - {id: S05, name: Set a Partner Contribution to Available to Draw, type: userTask, lane: AR_MGR, page: 63, notes: "After association, change the status to Available to Draw. If an account or project set is assigned, ensure they are Active before changing status.", next: [E03]}
+      - {id: E01, name: "End: Create Manual Invoice/Journal", type: endEvent, lane: AR_MGR, page: 62}
+      - {id: E02, name: "End: Associate Invoice/Journal", type: endEvent, lane: AR_MGR, page: 63}
+      - {id: E03, name: "End: Set to Available to Draw", type: endEvent, lane: AR_MGR, page: 63}
+  - id: JVM-DFP-10
+    name: Draw from Partner Contributions
+    page: 63
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists several configuration options (Legal Entity, Joint Venture, Stakeholder, Process By, Process Credit Cost Distributions, Allow Open Amount to Exceed Contribution Amount) that determine which distributions are processed; these are modeled as a single configuration step with the full list in notes. The process also includes an automated report generation after submission."
+    steps:
+      - {id: S00, name: "Start: Draw from Partner Contributions", type: startEvent, lane: AP_SPEC, page: 63, next: [S01]}
+      - {id: S01, name: Enter transaction details on Partner Contribution Invoice or Journal, type: userTask, lane: AP_SPEC, page: 63, next: [S02]}
+      - {id: S02, name: Submit the invoice or journal entry, type: userTask, lane: AP_SPEC, page: 63, next: [S03]}
+      - {id: S03, name: Set partner contribution status to Available to Draw, type: userTask, lane: AP_SPEC, page: 64, next: [S04]}
+      - {id: S04, name: Configure processing options for the run, type: userTask, lane: AP_SPEC, page: 65, notes: "Options include: Legal Entity (filter by entity), Joint Venture (single or multiple), Stakeholder (blank for all), Process By (Period vs Accounting Date range), Process Credit Cost Distributions (default Yes), and Allow Open Amount to Exceed Contribution Amount (default Yes).", next: [S05]}
+      - {id: S05, name: Run the Assign and Draw Partner Contributions process, type: userTask, lane: AP_SPEC, page: 65, next: [S06]}
+      - {id: S06, name: Generate processing details report, type: serviceTask, lane: SYS_FIN, page: 65, app_service: Partner Contribution Processing Report, next: [E01]}
+      - {id: E01, name: "Process complete: review report in Process Details tab", type: endEvent, lane: SYS_FIN, page: 65}
+  - id: JVM-DFP-11
+    name: Manage Partner Contribution Requests
+    page: 67
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section describes three independent management paths (UI, Excel, Status configuration) and a status-dependent action table; all are modeled as parallel branches from one start event."
+    steps:
+      - {id: S01, name: Choose how to manage requests, type: startEvent, lane: FIN_APP_ADMIN, page: 67, next: [{to: S02, label: Work area UI}, {to: S03, label: Excel upload}, {to: S04, label: Status configuration}, {to: S05, label: Delete request}, {to: S06, label: Manage contributions via work area}]}
+      - {id: S02, name: Use Partner Contribution Requests work area, type: userTask, lane: FIN_APP_ADMIN, page: 67, next: [E01]}
+      - {id: S03, name: Use Excel spreadsheet for bulk updates, type: userTask, lane: FIN_APP_ADMIN, page: 67, next: [E02]}
+      - {id: S04, name: Configure Partner Contribution Request statuses, type: userTask, lane: FIN_APP_ADMIN, page: 67, notes: "Pending (initial), Active (enable processing), On Hold (pause), Closed (finalize)", next: [E03]}
+      - {id: S05, name: Delete a request, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: Only allowed if partner contributions have not been created for the request, next: [E04]}
+      - {id: S06, name: Manage Partner Contributions via work area, type: userTask, lane: FIN_APP_ADMIN, page: 68, next: [S07]}
+      - {id: S07, name: Perform action based on status, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 68, next: [{to: S08, label: Pending}, {to: S09, label: Invoiced}, {to: S10, label: Journal Created}, {to: S11, label: Ready to Invoice}, {to: S12, label: Ready to Cancel}]}
+      - {id: S08, name: Edit Pending contribution, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: "Can change description, joint venture, start date, stakeholder, account, and amount (manual creations only)", next: [E05]}
+      - {id: S09, name: Edit Invoiced contribution, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: "Can change description, account, transaction number, and date", next: [E05]}
+      - {id: S10, name: Edit Journal Created contribution, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: "Can change description, account, transaction number, and date", next: [E05]}
+      - {id: S11, name: Edit Ready to Invoice contribution, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: Can change description only, next: [E05]}
+      - {id: S12, name: Edit Ready to Cancel contribution, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: "Can change description and credit memo details (transaction date, reason, cancellation date)", next: [E05]}
+      - {id: E01, name: "End: Request management via UI", type: endEvent, lane: FIN_APP_ADMIN, page: 67}
+      - {id: E02, name: "End: Request management via Excel", type: endEvent, lane: FIN_APP_ADMIN, page: 67}
+      - {id: E03, name: "End: Status configuration", type: endEvent, lane: FIN_APP_ADMIN, page: 67}
+      - {id: E04, name: "End: Delete request", type: endEvent, lane: FIN_APP_ADMIN, page: 68}
+      - {id: E05, name: "End: Contribution status actions", type: endEvent, lane: FIN_APP_ADMIN, page: 68}
+  - id: JVM-DFP-12
+    name: Manage Partner Contributions
+    page: 68
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section contains multiple independent management actions (Add Amount, Cancel Transaction, Close Contribution, Transfer Contribution, Reverse Draw, Add Attachments, Delete). These are modeled as parallel branches from a single start event. The 'Delete' branch includes the prerequisite that transactions must be removed first when deleting a canceled/transferred contribution."
+    steps:
+      - {id: S01, name: Select action for partner contribution, type: startEvent, lane: EMPLOYEE, page: 68, next: [{to: S02, label: "Add Amount (Manual)"}, {to: S03, label: "Add Amount (Scheduled)"}, {to: S04, label: Cancel Transaction}, {to: S05, label: Close Contribution}, {to: S06, label: Transfer Contribution}, {to: S07, label: Reverse Draw}, {to: S08, label: Add Attachments}, {to: S09, label: Delete Contribution}]}
+      - {id: S02, name: Enter manual additional amount details, type: userTask, lane: EMPLOYEE, page: 71, next: [E01]}
+      - {id: S03, name: Enter details and run invoicing process, type: userTask, lane: EMPLOYEE, page: 72, next: [E01]}
+      - {id: S04, name: Enter cancellation details and save, type: userTask, lane: EMPLOYEE, page: 75, next: [E01]}
+      - {id: S05, name: Enter closure details and submit, type: userTask, lane: EMPLOYEE, page: 82, next: [E01]}
+      - {id: S06, name: Enter transfer details and submit, type: userTask, lane: EMPLOYEE, page: 87, next: [E01]}
+      - {id: S07, name: Select distributions and reverse draw, type: userTask, lane: EMPLOYEE, page: 90, next: [E01]}
+      - {id: S08, name: Navigate to stakeholder and add attachment, type: userTask, lane: EMPLOYEE, page: 91, next: [E01]}
+      - {id: S09, name: Delete related transactions then delete contribution, type: userTask, lane: EMPLOYEE, page: 93, next: [E01]}
+      - {id: E01, name: Action complete, type: endEvent, lane: EMPLOYEE, page: 93}
+  - id: JVM-DFP-13
+    name: FAQs About Partner Contributions
+    page: 91
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+- id: JVM-CIJ
+  name: Create Invoices for Joint Venture Distributions
+  chapter: 8
+  page: 93
+  processes:
+  - id: JVM-CIJ-01
+    name: About Creating Invoices for Joint Venture Distributions
+    page: 93
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-CIJ-02
+    name: Prerequisites to Creating Joint Venture Invoices
+    page: 97
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section lists two setup topics that an application implementation consultant must complete before invoice creation; these are modeled as a single configuration step with the specific topic names in the notes."
+    steps:
+      - {id: S00, name: "Start: Prerequisites to Creating Joint Venture Invoices", type: startEvent, lane: APP_IMPL, page: 97, next: [S01]}
+      - {id: S01, name: Setup Oracle Financials for JV Invoices, type: userTask, lane: APP_IMPL, page: 97, notes: "The consultant must complete: Overview of the Setup in Oracle Financials to Create Receivables Invoices for Joint Ventures and Overview of the Setup in Oracle Financials to Create Payables Invoices for Joint Ventures.", next: [E01]}
+      - {id: E01, name: "Setup complete: ready for invoice creation", type: endEvent, lane: APP_IMPL, page: 97}
+  - id: JVM-CIJ-03
+    name: Run the Process to Create Joint Venture Invoices
+    page: 98
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide notes that if invoice netting is configured in the joint venture definition, the Type selection may be ignored by the process; also lists default behaviors for blank fields on Invoice Date (current date), Accounting Date (last day of current open period), and Conversion Date (system date)."
+    steps:
+      - {id: S00, name: "Start: Run the Process to Create Joint Venture Invoices", type: startEvent, lane: AR_SPEC, page: 98, next: [S01]}
+      - {id: S01, name: Navigate to Create Joint Venture Invoices, type: userTask, lane: AR_SPEC, page: 98, next: [S02]}
+      - {id: S02, name: Select Processing Mode, type: userTask, lane: AR_SPEC, page: 98, next: [S03]}
+      - {id: S03, name: Select Invoice Type, type: userTask, lane: AR_SPEC, page: 98, next: [S04]}
+      - {id: S04, name: Define distribution filters, type: userTask, lane: AR_SPEC, page: 98, notes: "Options include Business Unit, Legal Entity (caution: may show entities without access), and Joint Venture (only Active status).", next: [S05]}
+      - {id: S05, name: Select Process By method, type: userTask, lane: AR_SPEC, page: 98, notes: "Choices: Period, Accounting Date (with From/To range), or blank for all available distributions.", next: [S06]}
+      - {id: S06, name: Select invoicing partner, type: userTask, lane: AR_SPEC, page: 99, next: [S07]}
+      - {id: S07, name: Set default invoice dates, type: userTask, lane: AR_SPEC, page: 99, next: [S08]}
+      - {id: S08, name: Submit the process, type: userTask, lane: AR_SPEC, page: 99, next: [E01]}
+      - {id: E01, name: Invoices created and reports available in Process Details tab, type: endEvent, lane: AR_SPEC, page: 99}
+  - id: JVM-CIJ-04
+    name: Complete the Accounting of Joint Venture Invoices
+    page: 99
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process 'Create Accounting' is skipped if automatic posting to General Ledger was configured; otherwise, a manual step is included for the AR/AP manager."
+    steps:
+      - {id: S01, name: Start accounting of joint venture invoices, type: startEvent, lane: GL_MGR, page: 99, next: [S02]}
+      - {id: S02, name: Run Create Accounting process, type: userTask, lane: GL_MGR, page: 99, notes: Performed by a user with the General Accounting Manager role to create accounting entries in Receivables or Payables., next: [S03]}
+      - {id: S03, name: "Which accounting setup?", type: exclusiveGateway, lane: SYS_FIN, page: 99, next: [{to: S04, label: Auto-post enabled}, {to: S05, label: Manual post required}]}
+      - {id: S04, name: Skip manual posting step, type: userTask, lane: AR_MGR, page: 99, notes: Step skipped when Create Accounting was set up to automatically post to General Ledger., next: [S06]}
+      - {id: S05, name: Post Subledger Transactions to the General Ledger, type: userTask, lane: AR_MGR, page: 99, notes: "Performed by an AR manager (Receivables) or AP manager (Payables).", next: [S06]}
+      - {id: S06, name: Run Update Accounting for Invoices mode, type: userTask, lane: EMPLOYEE, page: 100, notes: Performed by a joint venture accountant. Updates distributions from posted invoices and changes status to Process Complete., next: [S07]}
+      - {id: S07, name: Configure update parameters, type: userTask, lane: EMPLOYEE, page: 101, notes: "Set Processing Mode to Update Accounting for Invoices; select Source (Receivables/Payables/Both); optionally filter by Business Unit, Legal Entity, Joint Venture, and date range.", next: [S08]}
+      - {id: S08, name: Set Update Receivable and Liability Accounts flag, type: userTask, lane: EMPLOYEE, page: 101, notes: "Select No to only update partner account; select Yes to also update receivable/liability accounts.", next: [S09]}
+      - {id: S09, name: Submit and review report, type: userTask, lane: EMPLOYEE, page: 101, notes: "After submission, access the .txt file via Process Details > Attachment.", next: [E01]}
+      - {id: E01, name: Accounting complete, type: endEvent, lane: EMPLOYEE, page: 101}
+  - id: JVM-CIJ-05
+    name: Review Joint Venture Invoices
+    page: 101
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which specific user role performs these actions; a general business user is assumed."
+    steps:
+      - {id: S00, name: "Start: Review Joint Venture Invoices", type: startEvent, lane: PUBLIC_USER, page: 101, next: [S01]}
+      - {id: S01, name: Navigate to Joint Venture Management Invoices, type: userTask, lane: PUBLIC_USER, page: 101, next: [S02]}
+      - {id: S02, name: Search for joint venture invoices, type: userTask, lane: PUBLIC_USER, page: 101, notes: "Use fields like JV name, invoice number, or date; a suggested filter may be applied.", next: [S03]}
+      - {id: S03, name: Select the Distributions count for an invoice, type: userTask, lane: PUBLIC_USER, page: 101, next: [S04]}
+      - {id: S04, name: Review distribution details, type: userTask, lane: PUBLIC_USER, page: 102, notes: "View Details and Additional Details; Source may show 'Subledger - Payables' for payables transactions.", next: [S05]}
+      - {id: S05, name: "Review subledger journal entries (if applicable)", type: userTask, lane: PUBLIC_USER, page: 102, notes: Requires specific security to access the linked subledger accounting entries., next: [S06]}
+      - {id: S06, name: Review related distributions, type: userTask, lane: PUBLIC_USER, page: 102, next: [E01]}
+      - {id: E01, name: Invoice review complete, type: endEvent, lane: PUBLIC_USER, page: 102}
+  - id: JVM-CIJ-06
+    name: Correcting Issues with Creating Joint Venture Invoices
+    page: 102
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists three categories of configuration issues that prevent invoice creation: missing/incorrect customer or supplier sites, incomplete invoicing partner data (missing specific site with no available primary), and incorrect account setup in the Revenue or Item Expense accounting classes. For each category, a corresponding fix is provided."
+    steps:
+      - {id: S00, name: "Start: Correcting Issues with Creating Joint Venture Invoices", type: startEvent, lane: FIN_APP_ADMIN, page: 102, next: [S01]}
+      - {id: S01, name: Identify which configuration issue to resolve, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 102, next: [{to: S02, label: Missing or incorrect customer/supplier site}, {to: S03, label: Incomplete invoicing partner data}, {to: S04, label: Incorrect or incomplete invoice distributions setup}]}
+      - {id: S02, name: Fix missing or incorrect customer/supplier site, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: "Ensure a bill-to site is set for customers and a supplier site for suppliers in the invoicing partner setup. If blank, the system defaults to primary sites; if those are unavailable, creation fails.", next: [E01]}
+      - {id: S03, name: Fix incomplete invoicing partner data, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: "When a specific site is not listed on the Invoicing Partners page and no primary site exists, invoice creation fails.", next: [E01]}
+      - {id: S04, name: Fix incorrect or incomplete invoice distributions setup, type: userTask, lane: FIN_APP_ADMIN, page: 103, notes: "Choose one: enable 'Exclude joint venture transactions' in the JV definition OR override a segment of the partner account with an account not identified as distributable.", next: [E02]}
+      - {id: E01, name: "Issue resolved: site configuration fixed", type: endEvent, lane: FIN_APP_ADMIN, page: 103}
+      - {id: E02, name: "Issue resolved: account setup corrected", type: endEvent, lane: FIN_APP_ADMIN, page: 103}
+  - id: JVM-CIJ-07
+    name: FAQs When Creating Joint Venture Invoices
+    page: 103
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+- id: JVM-PIT
+  name: Process Internal Transfer Journals
+  chapter: 9
+  page: 105
+  processes:
+  - id: JVM-PIT-01
+    name: About Processing Internal Transfer Journals
+    page: 105
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-PIT-02
+    name: Before Processing Internal Transfer Journals
+    page: 105
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state what specific configuration values are required in 'Set Up the Joint Ventures Subledger for Internal Transfer Journals', only that a joint venture application administrator must perform that setup."
+    steps:
+      - {id: S00, name: "Start: Before Processing Internal Transfer Journals", type: startEvent, lane: PROJ_APP_ADMIN, page: 105, next: [S01]}
+      - {id: S01, name: Enable internal transfer journals, type: userTask, lane: PROJ_APP_ADMIN, page: 105, notes: A joint venture application administrator must set up the Joint Venture Subledger to enable internal transfer journals., next: [E01]}
+      - {id: E01, name: Internal transfer journals enabled, type: endEvent, lane: PROJ_APP_ADMIN, page: 105}
+  - id: JVM-PIT-03
+    name: Create Internal Transfer Journals
+    page: 105
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes three distinct processes: Create Internal Transfer Journals (the primary flow), Create Accounting, and Update Accounting Status. The 'Review' section is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Create Internal Transfer Journals", type: startEvent, lane: GL_MGR, page: 106, next: [S01]}
+      - {id: S01, name: Select Create Joint Venture Invoices and Journal Entries from Quick Actions, type: userTask, lane: GL_MGR, page: 106, next: [S02]}
+      - {id: S02, name: Set Processing Mode to Create Internal Transfer Journals, type: userTask, lane: GL_MGR, page: 106, next: [S03]}
+      - {id: S03, name: "Enter selection criteria (Legal Entity, Joint Venture, Stakeholder)", type: userTask, lane: GL_MGR, page: 106, notes: "Leave blank to process all. Legal entity filters by association; only Active joint ventures are processed.", next: [S04]}
+      - {id: S04, name: "Select Process By (Period or Accounting Date)", type: userTask, lane: GL_MGR, page: 106, notes: "If Period: select period. If Accounting Date: enter From/To range. Blank defaults to earliest open period.", next: [S05]}
+      - {id: S05, name: Enter GL Accounting Date, type: userTask, lane: GL_MGR, page: 107, notes: Blank defaults to system date., next: [S06]}
+      - {id: S06, name: Submit and verify creation of internal transfer journals, type: userTask, lane: GL_MGR, page: 107, notes: "Check process report for the generated document name; distribution status should be Accounting in Progress.", next: [S07]}
+      - {id: S07, name: Run Create Accounting process, type: userTask, lane: GL_MGR, page: 108, notes: May require ORA_GL_GENERAL_ACCOUNTING_MANAGER_JOB role. Set Subledger to Joint Ventures and Process Category to Internal Transfer., next: [S08]}
+      - {id: S08, name: "Complete accounting parameters (End Date, Accounting Mode, etc.)", type: userTask, lane: GL_MGR, page: 108, notes: Set End Date based on the event date from S06. Set Accounting Mode to Final and Transfer/Post in GL to Yes., next: [S09]}
+      - {id: S09, name: Submit Create Accounting, type: userTask, lane: GL_MGR, page: 108, next: [S10]}
+      - {id: S10, name: Run Update Accounting for Journals process, type: userTask, lane: GL_MGR, page: 109, next: [S11]}
+      - {id: S11, name: Set Processing Mode to Update Accounting for Journals, type: userTask, lane: GL_MGR, page: 109, next: [S12]}
+      - {id: S12, name: Submit and verify status update, type: userTask, lane: GL_MGR, page: 109, notes: "After completion, access the report to view all documents where status was changed.", next: [E01]}
+      - {id: E01, name: Accounting completed and statuses updated, type: endEvent, lane: GL_MGR, page: 109}
+  - id: JVM-PIT-04
+    name: Review Internal Transfer Journals
+    page: 109
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists four distinct applications (Joint Venture Journals, Joint Venture Distributions, Subledger Accounting, and General Accounting) as valid paths to review internal transfer journals; each is modeled as a branch from the initial choice."
+    steps:
+      - {id: S01, name: Select application for review, type: startEvent, lane: FIN_APP_ADMIN, page: 109, next: [{to: S02, label: Joint Venture Journals}, {to: S03, label: Joint Venture Distributions}, {to: S04, label: Subledger Accounting}, {to: S05, label: General Accounting}]}
+      - {id: S02, name: Search and view journal details in JV Journals, type: userTask, lane: FIN_APP_ADMIN, page: 109, notes: "Navigate to Joint Venture Management > Journals; search by document number, accounting status, or accounting type.", next: [E02]}
+      - {id: S03, name: Navigate from JV Distributions to transaction details, type: userTask, lane: FIN_APP_ADMIN, page: 110, notes: "Search by joint venture name and 'process complete' status; sort on Cost Center; click Distribution ID then the Target Transaction ID link.", next: [E03]}
+      - {id: S04, name: Search and review in Subledger Accounting, type: userTask, lane: FIN_APP_ADMIN, page: 110, notes: "Use Quick Actions > Review Subledger Journals for Joint Ventures; set Ledger to primary ledger of BU, Source to Joint Ventures, Status to Final, and Category to Internal Transfer.", next: [E04]}
+      - {id: S05, name: Locate via batch name in General Accounting, type: userTask, lane: FIN_APP_ADMIN, page: 111, notes: "Use the Manage Journals task; search on the journal batch name entered during Create Accounting.", next: [E05]}
+      - {id: E02, name: "End: JV Journals path", type: endEvent, lane: FIN_APP_ADMIN, page: 109}
+      - {id: E03, name: "End: JV Distributions path", type: endEvent, lane: FIN_APP_ADMIN, page: 110}
+      - {id: E04, name: "End: Subledger path", type: endEvent, lane: FIN_APP_ADMIN, page: 110}
+      - {id: E05, name: "End: General Accounting path", type: endEvent, lane: FIN_APP_ADMIN, page: 111}
+  - id: JVM-PIT-05
+    name: Delete Unaccounted Internal Transfer Journals
+    page: 111
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is only applicable to journals with a status of Unprocessed; deleting them reverts associated distributions to 'Available to process' so stakeholder or distribution changes can be made."
+    steps:
+      - {id: S00, name: "Start: Delete Unaccounted Internal Transfer Journals", type: startEvent, lane: AP_MGR, page: 111, next: [S01]}
+      - {id: S01, name: Access the internal transfer journal, type: userTask, lane: AP_MGR, page: 111, next: [S02]}
+      - {id: S02, name: Click Delete Accounting, type: userTask, lane: AP_MGR, page: 111, next: [E01]}
+      - {id: E01, name: "Unaccounted journal deleted; distributions set to Available to process", type: endEvent, lane: SYS_FIN, page: 112}
+- id: JVM-CPI
+  name: Create Payables Invoices to Pay the Managing Partner for Nonoperated Joint Venture Costs
+  chapter: 10
+  page: 113
+  processes:
+  - id: JVM-CPI-01
+    name: About Payables Invoices for Nonoperated Joint Venture Costs
+    page: 113
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-CPI-02
+    name: Prerequisites to Creating Payables Invoices for Nonoperated Joint Ventures
+    page: 115
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section contains a list of three mutually exclusive actions that can be taken after reviewing an error in the 'Manage Distributions in Error' subsection."
+    steps:
+      - {id: S01, name: Identify required setup, type: startEvent, lane: APP_IMPL, page: 115, next: [S02]}
+      - {id: S02, name: Set up Oracle Fusion Cloud Financials, type: userTask, lane: APP_IMPL, page: 115, notes: Setup must be completed as described in Overview of the Setup in Oracle Financials to Create Payables Invoices for Joint Ventures, next: [S03]}
+      - {id: S03, name: Set up nonoperated joint venture definitions, type: userTask, lane: AP_MGR, page: 115, notes: Setup as described in Set Up a Nonoperated Joint Venture Definition, next: [S04]}
+      - {id: S04, name: Choose error resolution action, type: exclusiveGateway, lane: AP_MGR, page: 115, next: [{to: S05, label: Change to On Hold}, {to: S06, label: Mark as Distribution Only}, {to: S07, label: Delete distribution}]}
+      - {id: S05, name: Change status to On Hold, type: userTask, lane: AP_MGR, page: 115, notes: Use when the error cannot be resolved sooner, next: [E01]}
+      - {id: S06, name: Mark as Distribution Only, type: userTask, lane: AP_MGR, page: 115, notes: Use when analysis determines the distribution should not have been included in the invoicing process, next: [E02]}
+      - {id: S07, name: Delete error distribution, type: userTask, lane: AP_MGR, page: 115, notes: "Deletes all distributions in Error/Available/On Hold status from the same transaction; sets transaction to Available to Process", next: [E03]}
+      - {id: E01, name: Status updated to On Hold, type: endEvent, lane: AP_MGR, page: 115}
+      - {id: E02, name: Marked as Distribution Only, type: endEvent, lane: AP_MGR, page: 115}
+      - {id: E03, name: Deleted and reset to Available, type: endEvent, lane: AP_MGR, page: 115}
+  - id: JVM-CPI-03
+    name: Run the Process to Create Payables Invoices to Pay the Managing Partner
+    page: 115
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists several mutually exclusive options under 'Process By': Period, Accounting Date (with From/To fields), or blank (all available). These are modeled as branches from a gateway. The system automatically generates reports and sets default dates for Invoice Date, Accounting Date, and Conversion Date when left blank."
+    steps:
+      - {id: S01, name: Start the Create Joint Venture Invoices and Journal Entries process, type: startEvent, lane: AR_SPEC, page: 115, next: [S02]}
+      - {id: S02, name: Set Processing Mode and Type to Payables, type: userTask, lane: AR_SPEC, page: 115, next: [S03]}
+      - {id: S03, name: "Select distributions to process (Business Unit, Legal Entity, Joint Venture)", type: userTask, lane: AR_SPEC, page: 116, next: [S04]}
+      - {id: S04, name: "Choose how to filter distributions (Process By)", type: exclusiveGateway, lane: AR_SPEC, page: 116, next: [{to: S05, label: Period}, {to: S06, label: Accounting Date}, {to: S07, label: "Blank (All available)"}]}
+      - {id: S05, name: Enter the specific period, type: userTask, lane: AR_SPEC, page: 116, next: [S08]}
+      - {id: S06, name: Enter From and To dates for the accounting date range, type: userTask, lane: AR_SPEC, page: 116, next: [S08]}
+      - {id: S07, name: Leave blank to select all available distributions, type: userTask, lane: AR_SPEC, page: 116, next: [S08]}
+      - {id: S08, name: Optionally select an invoicing partner and set default dates, type: userTask, lane: AR_SPEC, page: 116, next: [S09]}
+      - {id: S09, name: Submit the process, type: userTask, lane: AR_SPEC, page: 116, next: [S10]}
+      - {id: S10, name: System generates invoices and reports, type: serviceTask, lane: SYS_AR, page: 116, app_service: Create Joint Venture Invoices and Journal Entries, next: [E01]}
+      - {id: E01, name: Invoices created successfully, type: endEvent, lane: SYS_AR, page: 116}
+  - id: JVM-CPI-04
+    name: Review Joint Venture Payables Invoices
+    page: 117
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state a specific sequence of actions; it describes what information is available in the work area and references two other topics (Review Joint Venture Invoices, Correcting Issues with Creating Joint Venture Invoices) that are not included here. The process ends at the last supported step."
+    steps:
+      - {id: S00, name: "Start: Review Joint Venture Payables Invoices", type: startEvent, lane: AP_SPEC, page: 117, next: [S01]}
+      - {id: S01, name: Use the Joint Venture Invoices work area, type: userTask, lane: AP_SPEC, page: 117, next: [E01]}
+      - {id: E01, name: "End: Review Joint Venture Payables Invoices", type: endEvent, lane: AP_SPEC, page: 117}
+- id: JVM-PTB
+  name: Process Transactions Based on Carried Interest Agreements
+  chapter: 11
+  page: 119
+  processes:
+  - id: JVM-PTB-01
+    name: About Processing Transactions for Carried Interest Agreements
+    page: 119
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-PTB-02
+    name: Before You Can Process Transactions for Carried Interest Agreements
+    page: 120
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section describes three independent tasks (setup, review, and deletion) with no stated order; each is modeled as a branch from the 'Which task?' gateway. The setup path includes an exclusive choice for Distribution Process Type."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 120, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 120, next: [{to: S03, label: Setup}, {to: S04, label: Review}, {to: S05, label: Delete}]}
+      - {id: S03, name: Set up carried interest agreement, type: userTask, lane: FIN_APP_ADMIN, page: 120, notes: Optional penalty definitions can be configured here., next: [S06]}
+      - {id: S06, name: "Which Distribution Process Type?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 121, next: [{to: S07, label: Carried Interest Distributions}, {to: S08, label: Both}]}
+      - {id: S07, name: Set Distribution Process Type to Carried Interest Distributions, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: Use this option to create carried interest distributions only., next: [E01]}
+      - {id: S08, name: Set Distribution Process Type to Both, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: Use this option to create distributions for a carried interest agreement and carried interest distributions in the same process run., next: [E01]}
+      - {id: S04, name: Navigate to Carried Interest Distributions from home page, type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [E02]}
+      - {id: S05, name: Choose deletion method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 121, next: [{to: S09, label: Delete standard distributions}, {to: S10, label: Use Delete carried interest distributions mode}]}
+      - {id: S09, name: Delete standard distribution, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: Automatically deletes any associated carried interest distributions., next: [E03]}
+      - {id: S10, name: Run Create Joint Venture Distributions in Delete mode, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: Deletes carried interest distributions directly., next: [E03]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 121}
+      - {id: E02, name: Review complete, type: endEvent, lane: FIN_APP_ADMIN, page: 121}
+      - {id: E03, name: Deletion complete, type: endEvent, lane: FIN_APP_ADMIN, page: 121}
+  - id: JVM-PTB-03
+    name: Create Carried Interest Distributions
+    page: 121
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes two ways to run the process: one that creates only carried interest distributions and another that creates both standard and carried interest distributions in a single run."
+    steps:
+      - {id: S00, name: "Start: Create Carried Interest Distributions", type: startEvent, lane: FIN_APP_ADMIN, page: 121, next: [S01]}
+      - {id: S01, name: Access Create Joint Venture Distributions, type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [S02]}
+      - {id: S02, name: Complete standard settings, type: userTask, lane: FIN_APP_ADMIN, page: 121, next: [S03]}
+      - {id: S03, name: "Which Distribution Process Type?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 121, next: [{to: S04, label: Carried Interest Distributions}, {to: S05, label: Both}]}
+      - {id: S04, name: Select Carried Interest Distributions only, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: Use this option to create carried interest distributions only., next: [S06]}
+      - {id: S05, name: Select Both, type: userTask, lane: FIN_APP_ADMIN, page: 121, notes: Use this option to create distributions for a carried interest agreement and carried interest distributions in the same process run., next: [S06]}
+      - {id: S06, name: System processes distribution creation, type: serviceTask, lane: SYS_FIN, page: 121, app_service: Create Joint Venture Distributions, notes: "If the agreement is configured for penalty calculations and payout tracking, the system also calculates penalties, updates carried balances, and determines whether payout has been reached.", next: [E01]}
+      - {id: E01, name: Carried interest distributions created, type: endEvent, lane: SYS_FIN, page: 121}
+  - id: JVM-PTB-04
+    name: Review Carried Interest Distributions
+    page: 121
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which specific fields are in 'standard settings' or what details appear after clicking the Distribution ID link."
+    steps:
+      - {id: S00, name: "Start: Review Carried Interest Distributions", type: startEvent, lane: BANK, page: 121, next: [S01]}
+      - {id: S01, name: Navigate to Carried Interest Distributions, type: userTask, lane: BANK, page: 121, next: [S02]}
+      - {id: S02, name: Select the Distribution ID link, type: userTask, lane: BANK, page: 121, next: [S03]}
+      - {id: S03, name: Review additional details, type: userTask, lane: BANK, page: 121, next: [S04]}
+      - {id: S04, name: "Download and analyze in Excel (optional)", type: userTask, lane: BANK, page: 121, next: [E01]}
+      - {id: E01, name: Review complete, type: endEvent, lane: BANK, page: 121}
+  - id: JVM-PTB-05
+    name: Delete Carried Interest Distributions
+    page: 121
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes two ways to delete carried interest distributions: via standard distribution deletion (which removes associated carried interest records automatically) or through the 'Delete carried interest distributions' processing mode in Create Joint Venture Distributions. The latter allows filtering by joint venture or agreement; blank fields remove all accessible records."
+    steps:
+      - {id: S00, name: "Start: Delete Carried Interest Distributions", type: startEvent, lane: SYS_FIN, page: 122, next: [S01]}
+      - {id: S01, name: Choose deletion method, type: exclusiveGateway, lane: SYS_FIN, page: 122, next: [{to: S02, label: Delete standard distributions}, {to: S03, label: Use Delete carried interest distributions mode}]}
+      - {id: S02, name: Remove associated records, type: userTask, lane: SYS_FIN, page: 122, notes: Deleting standard distributions automatically removes any associated carried interest distributions., next: [E01]}
+      - {id: S03, name: Select deletion scope, type: userTask, lane: SYS_FIN, page: 122, notes: "Specify Joint Venture or Carried Interest Agreement; blank fields delete all accessible records.", next: [S04]}
+      - {id: S04, name: Run deletion process, type: userTask, lane: SYS_FIN, page: 122, notes: "Select 'Delete carried interest distributions' as the Processing Mode in Create Joint Venture Distributions.", next: [S05]}
+      - {id: S05, name: Update balances and penalties, type: serviceTask, lane: SYS_FIN, page: 122, app_service: Delete Carried Interest Distributions, notes: The system removes associated penalty amounts and updates related payout balances., next: [E02]}
+      - {id: E01, name: "Deletion complete (standard)", type: endEvent, lane: SYS_FIN, page: 122}
+      - {id: E02, name: "Deletion complete (direct mode)", type: endEvent, lane: SYS_FIN, page: 122}
+  - id: JVM-PTB-06
+    name: Create Carried Interest Journals
+    page: 122
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes two distinct procedures: 'Delete carried interest distributions' and 'Create Carried Interest Journals'. The latter is modeled as the primary flow since it contains a multi-step execution path with conditional selection logic. The deletion procedure is omitted from the main sequence but its steps are preserved in S02."
+    steps:
+      - {id: S01, name: Start process to create carried interest journals, type: startEvent, lane: BANK, page: 122, next: [S02]}
+      - {id: S02, name: Option to delete distributions directly, type: userTask, lane: BANK, page: 122, notes: "Alternative path: select 'Delete carried interest distributions' mode and specify Joint Venture or Carried Interest Agreement (blank = all accessible).", next: [S03]}
+      - {id: S03, name: Select Create Carried Interest Journals mode, type: userTask, lane: BANK, page: 122, next: [S04]}
+      - {id: S04, name: Filter distributions by stakeholder or agreement, type: userTask, lane: BANK, page: 122, notes: "Optional filters: Joint Venture, Carried Interest Agreement, Consenting Stakeholder, Nonconsenting Stakeholder.", next: [S05]}
+      - {id: S05, name: "Select processing method (Period vs Accounting Date)", type: exclusiveGateway, lane: SYS_FIN, page: 123, next: [{to: S06, label: Period}, {to: S07, label: Accounting Date}, {to: S08, label: "Blank (All)"}]}
+      - {id: S06, name: Enter the accounting period, type: userTask, lane: BANK, page: 123, next: [S09]}
+      - {id: S07, name: Enter accounting date range, type: userTask, lane: BANK, page: 123, notes: "From Date only = from that date to current; To Date only = before/on that date.", next: [S09]}
+      - {id: S08, name: Use default earliest open period, type: serviceTask, lane: SYS_FIN, page: 123, app_service: Default Period Selection, next: [S09]}
+      - {id: S09, name: Enter GL date for journals, type: userTask, lane: BANK, page: 123, notes: Blank uses system date., next: [S10]}
+      - {id: S10, name: Submit and generate journals, type: serviceTask, lane: SYS_FIN, page: 123, app_service: Journal Generation, next: [E01]}
+      - {id: E01, name: Verify journals and status, type: endEvent, lane: BANK, page: 123}
+  - id: JVM-PTB-07
+    name: Create Accounting for Carried Interest Journals
+    page: 123
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide presents two distinct paths for creating accounting: one via a selection of Period or Accounting Date (steps 1-7) and another with a fixed set of fields (steps 8-9). These are modeled as parallel branches from the start."
+    steps:
+      - {id: S01, name: Open Create Accounting for Joint Ventures, type: startEvent, lane: FIN_APP_ADMIN, page: 123, next: [S02, S08]}
+      - {id: S02, name: Select processing method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 123, next: [{to: S03, label: Period}, {to: S04, label: Accounting Date}]}
+      - {id: S03, name: Enter period, type: userTask, lane: FIN_APP_ADMIN, page: 123, notes: "Select the period in the field provided; if left blank with no date range, selects earliest open period", next: [S05]}
+      - {id: S04, name: Enter date range, type: userTask, lane: FIN_APP_ADMIN, page: 123, notes: "From Date only: all from that date to current; To Date only: all before/on that date; both blank with no period selects earliest open period", next: [S05]}
+      - {id: S05, name: Set accounting parameters, type: userTask, lane: FIN_APP_ADMIN, page: 123, notes: "If Process By is blank, all available distributions are selected; if GL date left blank, system date used", next: [S06]}
+      - {id: S06, name: Submit process, type: userTask, lane: FIN_APP_ADMIN, page: 123, next: [S07]}
+      - {id: S07, name: Verify journal creation, type: userTask, lane: FIN_APP_ADMIN, page: 124, notes: "Review 'Create Carried Interest Journals Report' in Attachment section; check status of distributions is 'Accounting in Progress'", next: [E01]}
+      - {id: S08, name: Fill required fields, type: userTask, lane: FIN_APP_ADMIN, page: 124, notes: "Subledger: Joint Ventures; Ledger: BU ledger; Process Category: Carried Interest; End Date: event date of entries; Accounting Mode: Final; Process Events: All; Report Style: Summary; Transfer to GL: Yes; Post in GL: optional; Journal Batch: recommended name; Include User Transaction Identifiers: No", next: [S09]}
+      - {id: S09, name: Submit and review errors, type: userTask, lane: FIN_APP_ADMIN, page: 124, notes: "Process submits multiple subprocesses; check Create Accounting Execution Report for any errors", next: [E02]}
+      - {id: E01, name: Accounting submitted and verified, type: endEvent, lane: FIN_APP_ADMIN, page: 124}
+      - {id: E02, name: Submission review finished, type: endEvent, lane: FIN_APP_ADMIN, page: 124}
+  - id: JVM-PTB-08
+    name: Update the Accounting Status of Carried Interest Journals
+    page: 124
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    steps:
+      - {id: S01, name: Carried interest journal entries need their accounting status updated and transferred to the general ledger, type: startEvent, lane: FIN_APP_ADMIN, page: 124, next: [S02]}
+      - {id: S02, name: Open Scheduled Processes and schedule Create Accounting, type: userTask, lane: FIN_APP_ADMIN, page: 124, next: [S03]}
+      - {id: S03, name: "Select the Joint Ventures subledger application, the ledger of the joint venture's business unit and the Carried Interest process category", type: userTask, lane: FIN_APP_ADMIN, page: 124, next: [S04]}
+      - {id: S04, name: "Enter the End Date; only journal entries with an event date on or before it are processed", type: userTask, lane: FIN_APP_ADMIN, page: 124, next: [S05]}
+      - {id: S05, name: "Set Transfer to General Ledger to Yes, choose whether to post automatically, name the journal batch so the journals can be found later, and set Include User Transaction Identifiers to No", type: userTask, lane: FIN_APP_ADMIN, page: 124, next: [S06]}
+      - {id: S06, name: Click Submit, type: userTask, lane: FIN_APP_ADMIN, page: 124, next: [S07]}
+      - {id: S07, name: Update the accounting status of the journals and transfer them to the general ledger, type: serviceTask, lane: SYS_GL, page: 125, next: [E01]}
+      - {id: E01, name: Carried interest journals processed, type: endEvent, lane: FIN_APP_ADMIN, page: 125}
+  - id: JVM-PTB-09
+    name: Review Carried Interest Journals
+    page: 125
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section describes four independent ways to review carried interest journals: via Joint Venture Journals, Carried Interest Distributions work area, Subledger Accounting, and General Accounting. Each path is modeled as a branch from the 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start review process, type: startEvent, lane: FIN_APP_ADMIN, page: 125, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 125, next: [{to: S03, label: Joint Venture Journals}, {to: S04, label: Carried Interest Distributions work area}, {to: S05, label: Subledger Accounting}, {to: S06, label: General Accounting}]}
+      - {id: S03, name: Navigate to Joint Venture Management Journals, type: userTask, lane: FIN_APP_ADMIN, page: 125, notes: "On the Home page, select Joint Venture Management, then Journals.", next: [S07]}
+      - {id: S04, name: Search processed distributions in work area, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: "In the Carried Interest Distributions work area, search on joint venture name and 'Process complete' status.", next: [S08]}
+      - {id: S05, name: Navigate to Review Subledger Journals for Joint Ventures, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: From the Home page select Quick Actions list., next: [S09]}
+      - {id: S06, name: Navigate to Manage Journals in General Accounting, type: userTask, lane: FIN_APP_ADMIN, page: 127, notes: On the Journals page select the Manage Journals task., next: [E06]}
+      - {id: S07, name: Search and view journal details, type: userTask, lane: FIN_APP_ADMIN, page: 125, notes: "Search by document number, accounting status, or accounting type. Select the document to see entries for distributions.", next: [E03]}
+      - {id: S08, name: Follow links to journal details, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: Select the link in Distribution ID column and then select the Accounting Header ID link., next: [E04]}
+      - {id: S09, name: Search with specific criteria, type: userTask, lane: FIN_APP_ADMIN, page: 126, notes: "Set Ledger to primary ledger of the business unit; Journal Source to Joint Ventures; Status to Final.", next: [E05]}
+      - {id: E03, name: "End: Reviewed via JV Journals", type: endEvent, lane: FIN_APP_ADMIN, page: 125}
+      - {id: E04, name: "End: Reviewed via Distributions work area", type: endEvent, lane: FIN_APP_ADMIN, page: 126}
+      - {id: E05, name: "End: Reviewed via Subledger Accounting", type: endEvent, lane: FIN_APP_ADMIN, page: 126}
+      - {id: E06, name: "End: Reviewed via General Accounting", type: endEvent, lane: FIN_APP_ADMIN, page: 127}
+  - id: JVM-PTB-10
+    name: Reverse Distributions Generated by a Carried Interest Agreement
+    page: 127
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists two reversal methods: retroactive change in ownership and manual identification; mass reversal and correcting ownership details are explicitly excluded from carried interest reversals."
+    steps:
+      - {id: S01, name: Select a reversal method, type: startEvent, lane: FIN_APP_ADMIN, page: 127, next: [{to: S02, label: Retroactive change in ownership}, {to: S03, label: Manually identify distributions for reversal}]}
+      - {id: S02, name: Determine the renegotiation scenario, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 128, next: [{to: S04, label: JV ownership renegotiation}, {to: S05, label: Carried interest agreement renegotiation}]}
+      - {id: S03, name: Mark distributions for reversal, type: userTask, lane: FIN_APP_ADMIN, page: 130, notes: "Manual marking of the distribution and its associated carried interest distribution; a reassignment distribution is also created if reassigning to a different stakeholder.", next: [S06]}
+      - {id: S04, name: Update ownership details in agreement and JV definition, type: userTask, lane: FIN_APP_ADMIN, page: 128, notes: "Includes updating the stakeholder group end date (one day prior to effective date), creating a new stakeholder group with the same name and correct percentages, and updating both the existing and new ownership definitions in the JV definition.", next: [S07]}
+      - {id: S05, name: Update carried interest agreement only, type: userTask, lane: FIN_APP_ADMIN, page: 129, notes: "Updates the stakeholder group end date and creates a new stakeholder group with renegotiated percentages; uses the existing source ownership definition.", next: [S07]}
+      - {id: S06, name: Run adjustment process for manual reversals, type: serviceTask, lane: SYS_FIN, page: 130, app_service: Manual Carried Interest Reversal, notes: "Cancels the distribution and associated carried interest distribution; creates reversed distributions.", next: [E01]}
+      - {id: S07, name: Run reversal and redistribution processes, type: serviceTask, lane: SYS_FIN, page: 129, app_service: Carried Interest Reversal and Redistribution, notes: "Reverses/redistributes both standard and carried interest distributions; sets statuses to Canceled, Reversed, or Redistributed based on the scenario.", next: [E01]}
+      - {id: E01, name: Reversals complete, type: endEvent, lane: SYS_FIN, page: 130}
+- id: JVM-CCA
+  name: Create Cost Adjustments for Project Costing
+  chapter: 12
+  page: 131
+  processes:
+  - id: JVM-CCA-01
+    name: About Creating and Sending Cost Adjustments to Oracle Project Costing
+    page: 131
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-CCA-02
+    name: 'Example: End-to-End Processing of Project Costs Through Oracle Joint Venture Management to Oracle Project Costing'
+    page: 134
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process stops at step 6 as the section after that is a different procedure. The statuses listed in the table are reference information and not modeled as steps."
+    steps:
+      - {id: S00, name: "Start: Example: End-to-End Processing of Project Costs Through Oracle Joint Venture Management to Oracle Project Costing", type: startEvent, lane: AP_MGR, page: 134, next: [S01]}
+      - {id: S01, name: Import project cost transactions from subledger accounting into Project Costing, type: userTask, lane: AP_MGR, page: 134, next: [S02]}
+      - {id: S02, name: Run Joint Venture Management processes to identify and distribute transactions by ownership percentage, type: userTask, lane: AP_MGR, page: 135, next: [S03]}
+      - {id: S03, name: "Create Receivables invoices from distributions and complete accounting (post to GL)", type: userTask, lane: AP_MGR, page: 135, next: [S04]}
+      - {id: S04, name: Run the process to generate cost adjustments for project-related distributions, type: userTask, lane: AP_MGR, page: 136, next: [S05]}
+      - {id: S05, name: "Import cost adjustments into Project Costing and review original, adjustment, and net costs", type: userTask, lane: AP_MGR, page: 136, next: [S06]}
+      - {id: S06, name: Run the process to update Project Costing status of distributions to Process Complete, type: userTask, lane: AP_MGR, page: 137, next: [E01]}
+      - {id: E01, name: Cost adjustments processed and status updated to Process Complete, type: endEvent, lane: AP_MGR, page: 137}
+  - id: JVM-CCA-03
+    name: Before You Can Create Cost Adjustments for Oracle Project Costing
+    page: 137
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which specific transaction source name to use; it only requires that a transaction source with both document and document entries is configured."
+    steps:
+      - {id: S00, name: "Start: Before You Can Create Cost Adjustments for Oracle Project Costing", type: startEvent, lane: FIN_APP_ADMIN, page: 137, next: [S01]}
+      - {id: S01, name: Configure Oracle Joint Venture Management integration with Project Costing, type: userTask, lane: FIN_APP_ADMIN, page: 137, notes: Administrator must configure the integration before accountants can run processes., next: [S02]}
+      - {id: S02, name: Set up a transaction source with document and document entries, type: userTask, lane: FIN_APP_ADMIN, page: 137, notes: "Required for identifying raw costs and burdening costs; used by both joint venture accountants and project accountants.", next: [E01]}
+      - {id: E01, name: "Configuration complete: to Create and Send Cost Adjustments", type: endEvent, lane: FIN_APP_ADMIN, page: 137}
+  - id: JVM-CCA-04
+    name: Create and Send Cost Adjustments to Oracle Project Costing
+    page: 138
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is split by role: a joint venture accountant creates adjustments, and a project accountant imports them; the third option 'Update Project Costing Status' is only run after import."
+    steps:
+      - {id: S00, name: "Start: Create and Send Cost Adjustments to Oracle Project Costing", type: startEvent, lane: COLL_MGR, page: 138, next: [S01]}
+      - {id: S01, name: Choose which cost adjustment task to perform, type: exclusiveGateway, lane: COLL_MGR, page: 138, next: [{to: S02, label: Create}, {to: S06, label: Import}, {to: S07, label: Update}]}
+      - {id: S02, name: "Create Joint Venture Distributions – Create Project Costing Adjustments mode", type: userTask, lane: COLL_MGR, page: 138, notes: Creates cost adjustments from distributions with a status of Available to Process and sets them to In Progress., next: [S03]}
+      - {id: S03, name: Configure creation parameters, type: userTask, lane: COLL_MGR, page: 139, notes: "Set Processing Mode to Create Project Costing Adjustments; keep default values for Transaction Source (Oracle Fusion Joint Venture Management), Document Entry fields; optionally select burdening document entry.", next: [S04]}
+      - {id: S04, name: Enter distribution selection criteria, type: userTask, lane: COLL_MGR, page: 139, notes: "Complete Business Unit, From/To Project Number (single or range), and Process By (Period or Accounting Date with optional date ranges).", next: [S05]}
+      - {id: S05, name: Submit creation process, type: userTask, lane: COLL_MGR, page: 140, next: [E02]}
+      - {id: S06, name: Import Costs, type: userTask, lane: AR_SPEC, page: 141, notes: "Set Transaction Source to Oracle Fusion Joint Venture Management; select Not previously imported.", next: [S08]}
+      - {id: S07, name: "Create Joint Venture Distributions – Update Project Costing Status mode", type: userTask, lane: COLL_MGR, page: 142, notes: "Only run after import; sets status to Process Complete for distributions already in Progress.", next: [S08]}
+      - {id: S08, name: Submit import process, type: userTask, lane: AR_SPEC, page: 142, next: [E03]}
+      - {id: E02, name: Cost adjustments created and set to In Progress, type: endEvent, lane: COLL_MGR, page: 140}
+      - {id: E03, name: Cost adjustments imported and status set to Process Complete, type: endEvent, lane: AR_SPEC, page: 142}
+  - id: JVM-CCA-05
+    name: Troubleshoot Cost Adjustment Processing
+    page: 142
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+- id: JVM-RJV
+  name: Reverse Joint Venture Distributions
+  chapter: 13
+  page: 145
+  processes:
+  - id: JVM-RJV-01
+    name: Distribution Reversal Methods
+    page: 145
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide specifies that only a joint venture accountant may perform reversals. The 'mass reversal' method cannot be used for distributions generated by a carried interest ownership definition; such cases must use the other two methods."
+    steps:
+      - {id: S01, name: Select reversal method, type: startEvent, lane: BANK, page: 145, next: [S02]}
+      - {id: S02, name: "Which reversal method?", type: exclusiveGateway, lane: SYS_FIN, page: 145, next: [{to: S03, label: Retroactive Ownership Change}, {to: S04, label: Correct Ownership Details}, {to: S05, label: Manually Identify Distributions}, {to: S06, label: Mass Reversal}]}
+      - {id: S03, name: Update ownership definition effective dates and create new definition, type: userTask, lane: BANK, page: 145, notes: "Exclude transactions that need reversal by updating the old definition's dates; a new definition with revised details is used for redistribution.", next: [S07]}
+      - {id: S04, name: Correct ownership details in the existing definition, type: userTask, lane: BANK, page: 145, notes: "Fix incorrect stakeholder percentages or missing stakeholders directly; no new ownership definition is required.", next: [S07]}
+      - {id: S05, name: Mark select distributions for reversal in the work area, type: userTask, lane: BANK, page: 145, notes: Used when a small number of distributions are disputed and not related to setup issues., next: [S07]}
+      - {id: S06, name: Run adjustment process for mass reversal, type: userTask, lane: BANK, page: 145, notes: "Used when setup issues (incorrect ownership assignment, partner/stakeholder setup) caused widespread errors.", next: [S07]}
+      - {id: S07, name: Run the adjustments process, type: serviceTask, lane: SYS_FIN, page: 145, app_service: JV Adjustment Engine, notes: "The system cancels original distributions (sets line type to Canceled), creates reversed records with the user-specified reason, and updates transaction status.", next: [E01]}
+      - {id: E01, name: Reversals complete, type: endEvent, lane: SYS_FIN, page: 146}
+  - id: JVM-RJV-02
+    name: How Reversals are Processed Based on the State of the Distributions
+    page: 146
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-RJV-03
+    name: Reverse Distributions Due to a Retroactive Change in Ownership
+    page: 148
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is split into two main configuration paths: updating ownership definitions (retroactive change) or creating reversed/redistributed distributions via the scheduled job. The latter includes a choice between automatic redistribution after reversal or running them separately."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 148, next: [S02]}
+      - {id: S02, name: "Which reversal method to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 148, next: [{to: S03, label: Update Ownership Definitions}, {to: S04, label: Create Reversed Distributions}]}
+      - {id: S03, name: Configure ownership definition changes, type: userTask, lane: FIN_APP_ADMIN, page: 149, notes: "Update existing ownership end date to exclude old transactions; create new ownership with same name and a start date immediately following the previous end date.", next: [E01]}
+      - {id: S04, name: Select processing mode for reversals, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: "Set Processing Mode to 'Create Joint Venture Distribution Reversals' and Reversal Source to 'Distributions identified by ownership definition change'.", next: [S05]}
+      - {id: S05, name: Choose redistribution timing, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 150, next: [{to: S06, label: Run jointly}, {to: S07, label: Run separately}]}
+      - {id: S06, name: Set automatic redistribution to Yes, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: "Sets Run Joint Venture Distributions Process option to 'Yes' so the system automatically runs Create Joint Venture Distributions after reversal.", next: [S08]}
+      - {id: S07, name: Set automatic redistribution to No, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: "Sets Run Joint Venture Distributions Process option to 'No' so the user can review reversed distributions before running Create Joint Venture Distributions in a later run.", next: [S08]}
+      - {id: S08, name: Configure redistribution filters and submit, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: "Set Process By (Period or Accounting Date range), Ledger if non-primary, then Submit.", next: [E02]}
+      - {id: E01, name: Ownership definitions updated, type: endEvent, lane: FIN_APP_ADMIN, page: 149}
+      - {id: E02, name: Reversal job configured, type: endEvent, lane: FIN_APP_ADMIN, page: 150}
+  - id: JVM-RJV-04
+    name: Reverse Distributions to Correct Ownership Details
+    page: 150
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is split into two distinct paths: correcting ownership details first, then running the automated reversal/redistribution job. The 'Run Joint Venture Distributions Process' option (Step 6 in text) determines whether redistribution happens immediately or in a subsequent run; both branches converge at the same final submission step."
+    steps:
+      - {id: S01, name: Start reversal process to correct ownership details, type: startEvent, lane: FIN_APP_ADMIN, page: 150, next: [S02]}
+      - {id: S02, name: "Which reversal path to take?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 150, next: [{to: S03, label: Correct ownership details}, {to: S04, label: Run automated reversal}]}
+      - {id: S03, name: Update the ownership definition, type: userTask, lane: FIN_APP_ADMIN, page: 151, notes: "Set status to Editing, enter change reason/details, correct stakeholder percentages (including adding/removing stakeholders), and save.", next: [S05]}
+      - {id: S04, name: Configure reversal options, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: Set Processing Mode to Create Joint Venture Distribution Reversals and Reversal Source to Distributions identified by ownership definition change., next: [S06]}
+      - {id: S05, name: Activate the corrected ownership definition, type: userTask, lane: FIN_APP_ADMIN, page: 151, notes: "Change status back to Active and save; a non-active definition will not be included in reversal processing.", next: [S07]}
+      - {id: S06, name: Configure redistribution parameters, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: "Select the joint venture (blank for all), select an ownership definition (blank for all associated with selected JV), and choose a redistribution method.", next: [S07]}
+      - {id: S07, name: Set redistribution options, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 150, next: [{to: S08, label: Run jointly}, {to: S09, label: Run separately}]}
+      - {id: S08, name: Set immediate redistribution details, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: "When Run Joint Venture Distributions Process is set to Yes; configure Period or Accounting Date (with From/To ranges) and Ledger.", next: [S10]}
+      - {id: S09, name: Schedule later redistribution, type: userTask, lane: FIN_APP_ADMIN, page: 150, notes: "When Run Joint Venture Distributions Process is set to No; the system will run this in the next scheduled Create Joint Venture Distributions process.", next: [S10]}
+      - {id: S10, name: Submit reversal job, type: userTask, lane: FIN_APP_ADMIN, page: 150, next: [E01]}
+      - {id: E01, name: "Reversal submitted; review report in Process Details tab", type: endEvent, lane: FIN_APP_ADMIN, page: 150}
+  - id: JVM-RJV-05
+    name: Reverse Distributions Manually
+    page: 151
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide presents three independent tasks (correct ownership, create reversed/reassignment distributions, reassign stakeholder) with no stated order; each is modeled as a branch from the 'Which task?' gateway. The 'Perform a Mass Reversal' section is excluded per instructions."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 151, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 151, next: [{to: S03, label: Correct ownership details}, {to: S04, label: Create reversed and reassignment distributions}, {to: S05, label: Reassign distributions to a different stakeholder}]}
+      - {id: S03, name: Correct ownership details in the joint venture definition, type: userTask, lane: FIN_APP_ADMIN, page: 151, notes: "Steps: set status to Editing; enter change reason and additional details (only if distributions already exist); correct stakeholder ownership percentages; save; set status back to Active; save again.", next: [E01]}
+      - {id: S04, name: Run the adjustments process for manually marked reversals, type: userTask, lane: FIN_APP_ADMIN, page: 152, notes: "Steps: open Scheduled Processes; select Process Joint Venture Adjustments job; set Processing Mode to Create Joint Venture Distribution Reversals; set Reversal Source to Distributions identified as ready to reverse; specify joint venture (blank for all); specify stakeholder (blank for all); submit.", next: [E02]}
+      - {id: S05, name: Reassign a distribution to a different stakeholder, type: userTask, lane: FIN_APP_ADMIN, page: 153, notes: "Steps: select distributions from one joint venture; select More Actions > Reassign Stakeholder; choose new stakeholder from drop-down; update.", next: [E03]}
+      - {id: E01, name: Ownership corrected, type: endEvent, lane: FIN_APP_ADMIN, page: 152}
+      - {id: E02, name: Reversed and reassignment distributions created, type: endEvent, lane: FIN_APP_ADMIN, page: 153}
+      - {id: E03, name: Distribution reassigned, type: endEvent, lane: FIN_APP_ADMIN, page: 153}
+  - id: JVM-RJV-06
+    name: Perform a Mass Reversal of Distributions
+    page: 153
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process stops at page 155 before 'Complete the Accounting of Reversed Distributions'. The report is accessed via a .txt attachment in the Process Details tab."
+    steps:
+      - {id: S00, name: "Start: Perform a Mass Reversal of Distributions", type: startEvent, lane: FIN_APP_ADMIN, page: 153, next: [S01]}
+      - {id: S01, name: Open Scheduled Processes and access the Process Joint Venture Adjustments job, type: userTask, lane: FIN_APP_ADMIN, page: 153, next: [S02]}
+      - {id: S02, name: Select Create Joint Venture Distribution Reversals for the processing mode, type: userTask, lane: FIN_APP_ADMIN, page: 153, next: [S03]}
+      - {id: S03, name: "Select \"Distributions for selected transactions\" for the reversal source", type: userTask, lane: FIN_APP_ADMIN, page: 153, next: [S04]}
+      - {id: S04, name: Select the joint venture with transactions whose distributions you want to reverse, type: userTask, lane: FIN_APP_ADMIN, page: 153, next: [S05]}
+      - {id: S05, name: "Select the processing method (Period or Accounting Date)", type: userTask, lane: FIN_APP_ADMIN, page: 153, notes: "If Period is selected, a period is entered. If Accounting Date is selected, From and To dates are used (blank fields expand the range). No selection defaults to the earliest open period.", next: [S06]}
+      - {id: S06, name: Enter optional refinement criteria, type: userTask, lane: FIN_APP_ADMIN, page: 153, notes: "Optional fields: Account; Project Number, Task Number, Expenditure Type (Project Costing only); Transaction ID (comma-separated).", next: [S07]}
+      - {id: S07, name: Select the transaction status after reversal, type: userTask, lane: FIN_APP_ADMIN, page: 153, notes: "Available to Process: use if re-processing is needed. Reversed: prevents further distribution.", next: [S08]}
+      - {id: S08, name: Enter reversal reasons, type: userTask, lane: FIN_APP_ADMIN, page: 153, notes: "Fields: Transaction Reversal Reason and Distribution Reversal Reason.", next: [S09]}
+      - {id: S09, name: Submit the reversal job, type: userTask, lane: FIN_APP_ADMIN, page: 153, next: [S10]}
+      - {id: S10, name: Run the reversal process, type: serviceTask, lane: SYS_FIN, page: 153, app_service: Joint Venture Distribution Reversal, notes: "Cancels original distributions and creates new ones with line type 'Reversed'.", next: [E01]}
+      - {id: E01, name: "Mass reversal complete; review report via .txt attachment in Process Details tab", type: endEvent, lane: FIN_APP_ADMIN, page: 153}
+  - id: JVM-RJV-07
+    name: Complete the Accounting of Reversed Distributions
+    page: 155
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process branches into three parallel paths based on the distribution type: Reversed Cost (Credit Memos), Reversed Revenue (Debit Memos), and Internal Transfer Journals. Each path includes a system step for creating accounting entries in Receivables/GL, which is skipped if auto-posting to GL is enabled. The 'Create Debit Memos' branch uses the same setup as the credit memo branch but with Payables debit memo selection."
+    steps:
+      - {id: S01, name: Identify distribution type for reversal, type: startEvent, lane: FIN_APP_ADMIN, page: 155, next: [S02]}
+      - {id: S02, name: "Which reversal path to follow?", type: exclusiveGateway, lane: SYS_FIN, page: 155, next: [{to: S03, label: Reversed Cost}, {to: S04, label: Reversed Revenue}, {to: S05, label: Internal Transfer}]}
+      - {id: S03, name: Prepare Reversed Distributions for Credit Memos, type: userTask, lane: FIN_APP_ADMIN, page: 156, next: [S06]}
+      - {id: S04, name: Prepare Reversed Distributions for Debit Memos, type: userTask, lane: FIN_APP_ADMIN, page: 162, next: [S07]}
+      - {id: S05, name: Create Internal Transfer Journals, type: userTask, lane: FIN_APP_ADMIN, page: 163, next: [E02]}
+      - {id: S06, name: Import AutoInvoice for Credit Memos, type: userTask, lane: AR_SPEC, page: 159, next: [S08]}
+      - {id: S07, name: Prepare Debit Memos for Revenue Distributions, type: userTask, lane: FIN_APP_ADMIN, page: 162, next: [S09]}
+      - {id: S08, name: Create Accounting for Credit Memos, type: serviceTask, lane: SYS_AR, page: 156, app_service: Oracle Receivables Create Accounting, next: [S10]}
+      - {id: S09, name: "Prepare Debit Memos for Revenue Distributions (Step 2)", type: userTask, lane: FIN_APP_ADMIN, page: 163, next: [S11]}
+      - {id: S10, name: "Post Subledger Transactions to GL (Credit)", type: serviceTask, lane: SYS_AR, page: 156, app_service: Oracle Receivables Post Subledger, next: [E01]}
+      - {id: S11, name: Create Accounting for Debit Memos, type: serviceTask, lane: SYS_AP, page: 163, app_service: Oracle Payables Create Accounting, next: [E03]}
+      - {id: E01, name: Credit Memo accounting complete, type: endEvent, lane: SYS_AR, page: 156}
+      - {id: E02, name: Internal Transfer Journal reversal complete, type: endEvent, lane: FIN_APP_ADMIN, page: 163}
+      - {id: E03, name: Debit Memo accounting complete, type: endEvent, lane: SYS_AP, page: 163}
+  - id: JVM-RJV-08
+    name: Manage Reversed, Redistributed, and Reassigned Distributions
+    page: 166
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is split into two distinct paths based on how reversals are initiated: those from retroactive ownership/ownership correction (system-generated) and those manually set in the work area. The 'Edit' procedure applies to both after selection."
+    steps:
+      - {id: S01, name: Identify reversal type, type: startEvent, lane: BANK, page: 166, next: [{to: S02, label: Retroactive/Ownership Correction}, {to: S04, label: Manually set in work area}]}
+      - {id: S02, name: Manage system-generated reversals, type: userTask, lane: BANK, page: 166, notes: "Actions vary by line type and status: Reversed (Available to Process → On Hold with reason/info; On Hold → Available to Process); Redistributed (Available to Process → On Hold + toggle 'Distribution Only'); Canceled/Credit Memo in Progress are not updatable.", next: [S03]}
+      - {id: S03, name: Manage manual reversals, type: userTask, lane: BANK, page: 167, notes: "Actions vary by line type and status: Original (Ready to Reverse → On Hold with reason; Ready to Reverse can be set back from On Hold or Process Complete); Canceled/Credit Memo in Progress are not updatable.", next: [S05]}
+      - {id: S04, name: Manage reassigned distributions, type: userTask, lane: BANK, page: 168, notes: "Reassigned (Ready to Reassign → On Hold + toggle 'Distribution Only'; On Hold → Ready to Reassign if previously in that status; Available to Process → On Hold).", next: [S05]}
+      - {id: S05, name: Select distributions for update, type: userTask, lane: BANK, page: 169, notes: "Manually select rows or use 'Select All' (limited to first 125).", next: [S06]}
+      - {id: S06, name: Open Edit dialog, type: userTask, lane: BANK, page: 169, notes: "Select 'Edit Joint Venture Distributions'. Dialog excludes distributions with status Process Complete, Invoicing in Progress, Accounting in Progress, or Credit Memo in Progress.", next: [S07]}
+      - {id: S07, name: Enter values and update, type: userTask, lane: BANK, page: 169, next: [E01]}
+      - {id: E01, name: Distributions updated, type: endEvent, lane: BANK, page: 169}
+  - id: JVM-RJV-09
+    name: Distribution Reversal Examples
+    page: 169
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section describes four distinct reversal methods: retroactive ownership change (via adjustments), incorrect detail correction (via updates + adjustments), manual selection, and mass reversal with setup fix. The process branches at the start so each path is independent as per the guide."
+    steps:
+      - {id: S01, name: Select distributions to reverse, type: startEvent, lane: BANK, page: 169, next: [{to: S02, label: Retroactive ownership change}, {to: S03, label: Incorrect ownership details}, {to: S04, label: Manual reversal}, {to: S05, label: "Mass reversal (setup issue)"}]}
+      - {id: S02, name: Update ownership definition and run adjustments, type: userTask, lane: BANK, page: 170, notes: "Shorten original definition; create new one with revised percentages. Adjustments process then cancels old lines and creates reversed/redistributed entries.", next: [E02]}
+      - {id: S03, name: Update ownership definition and run adjustments, type: userTask, lane: BANK, page: 172, notes: "Correct the percentage error in the active ownership definition first; then run the adjustments process to cancel/reverse and redistribute.", next: [E03]}
+      - {id: S04, name: Manually select and create reversals, type: userTask, lane: BANK, page: 173, notes: "Select specific distribution in work area (status becomes Ready to Reverse); run Create Joint Venture Distribution Reversals; reassign the reversed amount to another stakeholder.", next: [E04]}
+      - {id: S05, name: Fix account set and run adjustments with parameters, type: userTask, lane: BANK, page: 174, notes: "Add filter to exclude non-distributable accounts; run Adjustments in 'Create Joint Venture Distribution Reversals' mode using specific date/account filters.", next: [E05]}
+      - {id: E02, name: Reversed and redistributed, type: endEvent, lane: BANK, page: 170}
+      - {id: E03, name: Corrected ownership reversal complete, type: endEvent, lane: BANK, page: 172}
+      - {id: E04, name: Manual reversal and reassignment done, type: endEvent, lane: BANK, page: 173}
+      - {id: E05, name: Mass reversal complete, type: endEvent, lane: BANK, page: 175}
+  - id: JVM-RJV-10
+    name: FAQs When Reversing Joint Venture Distributions
+    page: 176
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+- id: JVM-MOM
+  name: Manage Operational Measures and States
+  chapter: 14
+  page: 177
+  processes:
+  - id: JVM-MOM-01
+    name: About Operational Measures and States
+    page: 177
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-MOM-02
+    name: About Measure Types
+    page: 178
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-MOM-03
+    name: Add Measure Types
+    page: 178
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists two methods for adding measure types: one by one in the UI or via Excel upload; each branch reflects that choice and its corresponding fields."
+    steps:
+      - {id: S00, name: "Start: Add Measure Types", type: startEvent, lane: FIN_APP_ADMIN, page: 178, next: [S01]}
+      - {id: S01, name: "Navigate to Setup and Maintenance > Joint Venture Management", type: userTask, lane: FIN_APP_ADMIN, page: 178, next: [S02]}
+      - {id: S02, name: Select Manage Operational Measure Types task, type: userTask, lane: FIN_APP_ADMIN, page: 178, next: [S03]}
+      - {id: S03, name: "Choose how to add measure type(s)", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 178, next: [{to: S04, label: "One at a time (UI)"}, {to: S05, label: Multiple via Excel}]}
+      - {id: S04, name: Complete New Measure Type form in UI, type: userTask, lane: FIN_APP_ADMIN, page: 178, notes: "Fields: Measure Type (name), Unit of Measure (Units/Hours), Value Type (Number/Percent), Description. Under Measure Requirements: Include Primary Segment Value and Include Reference.", next: [S06]}
+      - {id: S05, name: Upload measure types from Excel, type: userTask, lane: FIN_APP_ADMIN, page: 178, notes: Use the provided spreadsheet which contains instructions for each column and a list of valid values., next: [S06]}
+      - {id: S06, name: Submit or Save and New, type: userTask, lane: FIN_APP_ADMIN, page: 179, next: [E01]}
+      - {id: E01, name: Measure type added successfully, type: endEvent, lane: FIN_APP_ADMIN, page: 179}
+  - id: JVM-MOM-04
+    name: Add Operational Measures
+    page: 179
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide lists two configuration options under 'Add Operational Measures' (Include Primary Segment Value and Include Reference) which are modeled as a choice at the start of the setup flow; the Excel import path is treated as an alternative entry point to the manual form."
+    steps:
+      - {id: S01, name: Choose how to add measures, type: startEvent, lane: BANK, page: 179, next: [{to: S02, label: "Via Excel (multiple)"}, {to: S03, label: "Via UI form (single/batch)"}]}
+      - {id: S02, name: Use Manage in Excel link, type: userTask, lane: BANK, page: 179, notes: The spreadsheet contains instructions on how to complete the columns and a list of values for fields when applicable., next: [E02]}
+      - {id: S03, name: ": Which measure type configuration?", type: exclusiveGateway, lane: BANK, page: 179, next: [{to: S04, label: Require Primary Segment Value}, {to: S05, label: Require Reference}]}
+      - {id: S04, name: Set measure type with primary segment, type: userTask, lane: BANK, page: 179, notes: "If not selected, all measures for this type are recorded at the joint venture level.", next: [S06]}
+      - {id: S05, name: Set measure type with reference, type: userTask, lane: BANK, page: 179, notes: "If not selected, the reference field is not required.", next: [S06]}
+      - {id: S06, name: Enter measure details in UI form, type: userTask, lane: BANK, page: 179, notes: "Select Measure Type; system auto-populates Description, Unit of Measure, and Value Type (number or percent). Fill Joint Venture, Primary Segment Value (if required), Reference (if required), Measure Date, and Measure Value (max 9 decimal places).", next: [S07]}
+      - {id: S07, name: Submit or Save and New, type: userTask, lane: BANK, page: 180, next: [E03]}
+      - {id: E02, name: Excel import complete, type: endEvent, lane: BANK, page: 179}
+      - {id: E03, name: UI form submission complete, type: endEvent, lane: BANK, page: 180}
+  - id: JVM-MOM-05
+    name: Add and Manage Operational States
+    page: 180
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which system validates uniqueness before submission; users must ensure unique names manually."
+    steps:
+      - {id: S00, name: "Start: Add and Manage Operational States", type: startEvent, lane: BANK, page: 181, next: [S01]}
+      - {id: S01, name: Navigate to Operational States, type: userTask, lane: BANK, page: 181, next: [S02]}
+      - {id: S02, name: Choose method to add operational states, type: exclusiveGateway, lane: BANK, page: 181, next: [{to: S03, label: Add via UI}, {to: S04, label: Manage in Excel}]}
+      - {id: S03, name: Complete New Operational State details, type: userTask, lane: BANK, page: 181, notes: "Fields: Joint Venture, Primary Segment Value (if applicable), Reported Date, State (from list of values)", next: [S05]}
+      - {id: S04, name: Use Excel spreadsheet to add multiple states, type: userTask, lane: BANK, page: 181, notes: The spreadsheet contains instructions on how to complete the columns and a list of values for fields when applicable, next: [S06]}
+      - {id: S05, name: Enter reason for change, type: userTask, lane: BANK, page: 181, notes: Select a reason from the Reason section and add additional details if needed, next: [S07]}
+      - {id: S06, name: Submit or Save and New, type: userTask, lane: BANK, page: 181, next: [E01]}
+      - {id: S07, name: Submit or Save and New, type: userTask, lane: BANK, page: 181, next: [E02]}
+      - {id: E01, name: Operational state added via Excel, type: endEvent, lane: BANK, page: 181}
+      - {id: E02, name: Operational state added via UI, type: endEvent, lane: BANK, page: 181}
+  - id: JVM-MOM-06
+    name: Create Statistical Journal Entries for Operational Measures
+    page: 181
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide describes a multi-step process to create, account, and update statistical journal entries from operational measures; it also includes an optional step for adding operational states which is modeled as a branch."
+    steps:
+      - {id: S01, name: Start creating statistical journal entries, type: startEvent, lane: COLL_MGR, page: 182, next: [S02]}
+      - {id: S02, name: Decide whether to add operational states, type: exclusiveGateway, lane: COLL_MGR, page: 182, next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: Add operational states, type: userTask, lane: COLL_MGR, page: 182, notes: "Navigate to Joint Venture Management > Operational States and add via the UI or Excel; set JV, Primary Segment Value, Reported Date, State, and Reason.", next: [S05]}
+      - {id: S04, name: Skip adding operational states, type: userTask, lane: COLL_MGR, page: 182, next: [S05]}
+      - {id: S05, name: Run the process to create statistical journal entries, type: userTask, lane: COLL_MGR, page: 184, notes: "Select Create Joint Venture Invoices and Journal Entries; set Processing Mode to Create Statistical Journal Entries; optionally filter by Legal Entity, JV, Measure Type, Operational State range, or date range.", next: [S06]}
+      - {id: S06, name: Review the log of created entries, type: userTask, lane: COLL_MGR, page: 185, next: [S07]}
+      - {id: S07, name: Run the Create Accounting process, type: userTask, lane: COLL_MGR, page: 185, notes: "Select Create Accounting for Joint Ventures; set Subledger Application to Joint Ventures and use the same Ledger as in S05; select Process Category: Operational Measure.", next: [S08]}
+      - {id: S08, name: Run the process to update accounting status, type: userTask, lane: COLL_MGR, page: 186, notes: "Select Create Joint Venture Invoices and Journal Entries; set Processing Mode to Update Accounting for Journals.", next: [E01]}
+      - {id: E01, name: Accounting complete, type: endEvent, lane: COLL_MGR, page: 186}
+  - id: JVM-MOM-07
+    name: Manage Operational Measures and Statistical Journal Entries
+    page: 186
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section describes several independent tasks (Update Accounting Status, Review Details, Change Status, Delete/Reverse) with no stated order; they are modeled as branches from a 'Which task?' gateway. The deletion and reversal paths include conditional logic based on the operational measure's status ('Accounting in progress', 'Process complete') and line type."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: AP_MGR, page: 186, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SYS_FIN, page: 186, next: [{to: S03, label: Update Accounting Status}, {to: S04, label: Review Details}, {to: S05, label: Change Status}, {to: S06, label: Delete/Reverse}]}
+      - {id: S03, name: Update Accounting Status of Operational Measures, type: userTask, lane: AP_MGR, page: 186, notes: "Select Create Joint Venture Invoices and Journal Entries; set Processing Mode to Update Accounting for Journals; optionally filter by Legal Entity or Joint Venture.", next: [S07]}
+      - {id: S04, name: Review Operational Measure Details, type: userTask, lane: AP_MGR, page: 187, notes: "Use search to find measures; click the link in the Measure Type column for additional details.", next: [E02]}
+      - {id: S05, name: Change Status of Operational Measures, type: userTask, lane: AP_MGR, page: 188, notes: "Toggle between Available to process, On hold, or user-defined status. Cannot change if in Accounting in progress or Process complete.", next: [E03]}
+      - {id: S06, name: Determine deletion vs reversal path, type: exclusiveGateway, lane: SYS_FIN, page: 189, next: [{to: S07, label: Accounting in progress}, {to: S08, label: Process complete}]}
+      - {id: S07, name: Delete uncommitted accounting and measure, type: userTask, lane: AP_MGR, page: 189, notes: "For measures in 'Accounting in progress', first click Review Transaction on the details page and select Delete Accounting to remove the unposted subledger entry.", next: [E04]}
+      - {id: S08, name: Reverse fully accounted measure, type: userTask, lane: AP_MGR, page: 190, notes: "For measures in 'Process complete', use the reverse action which creates a new record with line type Reversed and status Available to process.", next: [S09]}
+      - {id: S09, name: Run reversal processes, type: userTask, lane: AP_MGR, page: 191, notes: "After reversing in the work area, run Create Joint Venture Invoices and Journal Entries (Create Statistical Journal Entries for Operational Measures mode) and the Accounting process.", next: [E05]}
+      - {id: E02, name: "End: Details reviewed", type: endEvent, lane: AP_MGR, page: 187}
+      - {id: E03, name: "End: Status changed", type: endEvent, lane: AP_MGR, page: 188}
+      - {id: E04, name: "End: Unprocessed measure deleted", type: endEvent, lane: AP_MGR, page: 190}
+      - {id: E05, name: "End: Reversed and re-posted", type: endEvent, lane: AP_MGR, page: 191}
+- id: JVM-GRJ
+  name: Generate Reports for Joint Ventures
+  chapter: 15
+  page: 193
+  processes:
+  - id: JVM-GRJ-01
+    name: About Joint Venture Reports
+    page: 193
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The section lists four distinct reporting methods (BI Publisher, OTBI, JADE, and Financial reports) rather than a single procedure; each is modeled as an independent task from one gateway. The 'Before Users Can Generate' subsection is excluded because it refers to another process ('Configure Access to BI Publisher Catalog')."
+    steps:
+      - {id: S01, name: Select reporting method, type: startEvent, lane: FIN_APP_ADMIN, page: 193, next: [S02]}
+      - {id: S02, name: "Which reporting method?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 193, next: [{to: S03, label: BI Publisher}, {to: S04, label: OTBI}, {to: S05, label: JADE}, {to: S06, label: Financial reports}]}
+      - {id: S03, name: Generate joint interest billing report via BI Publisher, type: userTask, lane: FIN_APP_ADMIN, page: 193, notes: "Use Oracle Business Intelligence Publisher to build, print, and deliver reports. Requires a pre-configured template and output format in the joint venture definition.", next: [E01]}
+      - {id: S04, name: Generate operational reporting via OTBI, type: userTask, lane: FIN_APP_ADMIN, page: 193, notes: "Use Oracle Transactional Business Intelligence to report on transactions and distributions with GL/SLA info; allows custom report templates.", next: [E02]}
+      - {id: S05, name: Generate audit reports via JADE, type: userTask, lane: FIN_APP_ADMIN, page: 193, notes: Use Joint Audit Data Exchange to provide external auditors with a subset of transactional data for costs and expenses., next: [E03]}
+      - {id: S06, name: Generate financial reports by joint venture stakeholder, type: userTask, lane: FIN_APP_ADMIN, page: 193, notes: "Use Oracle Fusion Cloud Financials tools to create balance sheets, income statements, and cash flows for stakeholders.", next: [E04]}
+      - {id: E01, name: "End: BI Publisher report generated", type: endEvent, lane: FIN_APP_ADMIN, page: 193}
+      - {id: E02, name: "End: OTBI report generated", type: endEvent, lane: FIN_APP_ADMIN, page: 193}
+      - {id: E03, name: "End: JADE audit report generated", type: endEvent, lane: FIN_APP_ADMIN, page: 193}
+      - {id: E04, name: "End: Stakeholder financial report generated", type: endEvent, lane: FIN_APP_ADMIN, page: 193}
+  - id: JVM-GRJ-02
+    name: Joint Interest Billing Reports
+    page: 193
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process only recognizes distributions with a 'Process Complete' status. If errors occur during generation, details are included in the .txt file under Process Details."
+    steps:
+      - {id: S00, name: "Start: Joint Interest Billing Reports", type: startEvent, lane: PUBLIC_USER, page: 193, next: [S01]}
+      - {id: S01, name: Navigate to Tools and Scheduled Processes, type: userTask, lane: PUBLIC_USER, page: 193, next: [S02]}
+      - {id: S02, name: Search for Submit Joint Interest Billing Report by job, type: userTask, lane: PUBLIC_USER, page: 193, next: [S03]}
+      - {id: S03, name: "Select report filters (JV, Stakeholder, Process By)", type: userTask, lane: PUBLIC_USER, page: 194, notes: "Leave JV or Stakeholder blank to include all. If Period is selected, leave the period field blank for earliest open period; otherwise enter a date range under Accounting Date.", next: [S04]}
+      - {id: S04, name: Enter Report Date and select template source, type: userTask, lane: PUBLIC_USER, page: 194, notes: "Leave Report Date blank to use current date. Choose between Template Source (from JV definition) or Override Template.", next: [S05]}
+      - {id: S05, name: Select Delivery Method and Sender Email, type: userTask, lane: PUBLIC_USER, page: 194, notes: "Default is Email. If using Stakeholder or Override template, a sender email is required.", next: [S06]}
+      - {id: S06, name: Set Include Distributions Created by JV Management option, type: userTask, lane: PUBLIC_USER, page: 194, notes: Select Yes only when using JV Management to generate distributions for financial reporting., next: [S07]}
+      - {id: S07, name: Submit the report process, type: userTask, lane: PUBLIC_USER, page: 194, next: [S08]}
+      - {id: S08, name: Generate and deliver reports, type: serviceTask, lane: SYS_FIN, page: 194, app_service: Joint Interest Billing Report Generation, next: [S09]}
+      - {id: S09, name: View generated reports in Output and Delivery section, type: userTask, lane: PUBLIC_USER, page: 195, next: [E01]}
+      - {id: E01, name: Reports available for download or viewing, type: endEvent, lane: PUBLIC_USER, page: 195}
+  - id: JVM-GRJ-03
+    name: Joint Venture Operational Reporting
+    page: 195
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process combines report generation via a parent/subprocess model with OTBI analysis creation. The guide does not specify which folder or attribute to select, only the subject area and structure."
+    steps:
+      - {id: S00, name: "Start: Joint Venture Operational Reporting", type: startEvent, lane: AP_MGR, page: 195, next: [S01]}
+      - {id: S01, name: Submit report generation request, type: userTask, lane: AP_MGR, page: 195, next: [S02]}
+      - {id: S02, name: Generate reports via subprocesses, type: serviceTask, lane: SYS_FIN, page: 195, app_service: Joint Venture Report Generation, next: [S03]}
+      - {id: S03, name: View generated reports in Output and Delivery section, type: userTask, lane: AP_MGR, page: 195, next: [S04]}
+      - {id: S04, name: Open and download/generate a report from the list, type: userTask, lane: AP_MGR, page: 195, next: [S05]}
+      - {id: S05, name: Review processing details via the .txt file in the Process Details tab, type: userTask, lane: AP_MGR, page: 195, next: [S06]}
+      - {id: S06, name: "Select the Joint Venture Management – Joint Venture Transaction Real Time subject area", type: userTask, lane: AP_MGR, page: 196, next: [S07]}
+      - {id: S07, name: Select columns from fact and dimension folders for the analysis, type: userTask, lane: AP_MGR, page: 196, notes: "Fact folders contain measurable attributes; dimension folders contain hierarchical columns.", next: [E01]}
+      - {id: E01, name: Operational reports ready for use, type: endEvent, lane: SYS_FIN, page: 196}
+  - id: JVM-GRJ-04
+    name: Audit Reports for Joint Ventures
+    page: 197
+    node_type: report
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is only runnable for joint ventures associated with business units the user is authorized to manage via data security (p.198). The 'Include Distributions Created by Joint Venture Management' option applies when using JVM to generate distributions for stakeholder reporting; those are primarily created for that purpose but can be included in this audit report."
+    steps:
+      - {id: S00, name: "Start: Audit Reports for Joint Ventures", type: startEvent, lane: PUBLIC_USER, page: 198, next: [S01]}
+      - {id: S01, name: Navigate to Create Joint Venture Distributions, type: userTask, lane: PUBLIC_USER, page: 198, next: [S02]}
+      - {id: S02, name: Set Processing Mode to Export Data for Audit Report, type: userTask, lane: PUBLIC_USER, page: 198, next: [S03]}
+      - {id: S03, name: "Define transaction filters (Legal Entity, JV, or ranges)", type: userTask, lane: PUBLIC_USER, page: 198, notes: Leave blank to run over all joint ventures. Only Active status JVs are processed., next: [S04]}
+      - {id: S04, name: Select a required data selection parameter, type: exclusiveGateway, lane: PUBLIC_USER, page: 199, next: [{to: S05, label: Process By}, {to: S06, label: Transaction/Receivables Date Range}]}
+      - {id: S05, name: "Configure Process By (Period or Accounting Date)", type: userTask, lane: PUBLIC_USER, page: 199, notes: "If Period is selected, specify the period. If Accounting Date is used with only a From date, all transactions from that date to current are included.", next: [S07]}
+      - {id: S06, name: Configure Transaction or Receivables Invoice date range, type: userTask, lane: PUBLIC_USER, page: 199, notes: Both beginning and ending dates must be entered when using these parameters., next: [S07]}
+      - {id: S07, name: Set Include Distributions Created by Joint Venture Management, type: userTask, lane: PUBLIC_USER, page: 199, next: [S08]}
+      - {id: S08, name: Submit the process, type: userTask, lane: PUBLIC_USER, page: 199, next: [S09]}
+      - {id: S09, name: Extract audit report to CSV file, type: serviceTask, lane: SYS_FIN, page: 199, app_service: Audit Report Extraction, notes: "The process extracts transactional data from the Joint Venture Distributions work area and appends specific transaction references based on origin (Payables, Payroll Costing, GL, JV source, or Manual).", next: [S10]}
+      - {id: S10, name: Review processing details and download .txt file, type: userTask, lane: PUBLIC_USER, page: 199, next: [E01]}
+      - {id: E01, name: Audit report generated and available for review, type: endEvent, lane: PUBLIC_USER, page: 199}
+  - id: JVM-GRJ-05
+    name: Financial Reporting by Joint Venture Stakeholder
+    page: 199
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The process is divided into three distinct procedures: Create Stakeholder Reporting Journals, Create Accounting for Stakeholder Reporting, and Update Accounting Status of Stakeholder Reporting. Each has its own set of parameters and submission steps."
+    steps:
+      - {id: S01, name: Select which reporting task to perform, type: startEvent, lane: GL_MGR, page: 203, next: [{to: S02, label: Create Stakeholder Reporting Journals}, {to: S04, label: Create Accounting for Stakeholder Reporting}, {to: S07, label: Update Accounting Status of Stakeholder Reporting}]}
+      - {id: S02, name: Run Create Stakeholder Reporting Journals, type: userTask, lane: GL_MGR, page: 201, notes: "Select 'Create Stakeholder Reporting Journals' mode. Parameters: Legal Entity, Joint Venture, Stakeholder, Ledger (optional), and Process By (Period or Accounting Date). If Process By is blank, it selects all process complete distributions with status Available to Process.", next: [S03]}
+      - {id: S03, name: Submit and review report, type: userTask, lane: GL_MGR, page: 201, notes: "After submission, view the .txt file under Process Details > Attachment.", next: [E01]}
+      - {id: S04, name: Run Create Accounting for Stakeholder Reporting, type: userTask, lane: GL_MGR, page: 203, notes: "Select 'Stakeholder Reporting' as the process category. Parameters: Subledger Application (Joint Ventures), Ledger, End Date, Accounting Mode (Final), Process Events (All), Report Style (Summary). Set Transfer to GL and Post in GL to Yes.", next: [S05]}
+      - {id: S05, name: Submit accounting process, type: userTask, lane: GL_MGR, page: 203, notes: "The system runs multiple subprocesses; check the Create Accounting Execution Report for errors.", next: [S06]}
+      - {id: S06, name: System processes accounting, type: serviceTask, lane: SYS_GL, page: 203, app_service: Create Accounting for Joint Ventures, next: [E02]}
+      - {id: S07, name: Run Update Accounting Status of Stakeholder Reporting, type: userTask, lane: GL_MGR, page: 204, notes: "Select 'Update Accounting for Journals' mode. Parameters: Legal Entity and Joint Venture.", next: [S08]}
+      - {id: S08, name: Submit update and review status, type: userTask, lane: GL_MGR, page: 204, notes: "After completion, view the report to see all documents where the status was changed.", next: [E03]}
+      - {id: E01, name: Stakeholder Reporting Journals Created, type: endEvent, lane: GL_MGR, page: 201}
+      - {id: E02, name: Accounting Completed for Stakeholder Reporting, type: endEvent, lane: SYS_GL, page: 203}
+      - {id: E03, name: Status Update Completed, type: endEvent, lane: GL_MGR, page: 204}
+- id: JVM-MLC
+  name: Manage the Life Cycle of Joint Ventures
+  chapter: 16
+  page: 205
+  processes:
+  - id: JVM-MLC-01
+    name: About the Life Cycle of Joint Ventures
+    page: 205
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-MLC-02
+    name: Change Invoicing Partner and Stakeholder Names
+    page: 210
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The guide does not state which specific stakeholder is being updated in 'Change a Stakeholder Name', only that it must be found within the relevant joint venture definition."
+    steps:
+      - {id: S01, name: Identify the action to perform, type: startEvent, lane: FIN_APP_ADMIN, page: 210, next: [S02]}
+      - {id: S02, name: "Which name to change?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 210, next: [{to: S03, label: Invoicing Partner Name}, {to: S04, label: Stakeholder Name}]}
+      - {id: S03, name: Navigate to Manage Invoicing Partners task, type: userTask, lane: FIN_APP_ADMIN, page: 210, next: [S05]}
+      - {id: S05, name: Select the invoicing partner and enter new name, type: userTask, lane: FIN_APP_ADMIN, page: 210, next: [S06]}
+      - {id: S06, name: Run data ingest process, type: serviceTask, lane: FIN_APP_ADMIN, page: 210, app_service: Ingest Joint Venture Data, next: [E01]}
+      - {id: S04, name: Navigate to Manage Joint Venture Definitions task, type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [S07]}
+      - {id: S07, name: Open the joint venture and select the stakeholder, type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [S08]}
+      - {id: S08, name: Enter the new stakeholder name, type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [E02]}
+      - {id: E01, name: Invoicing partner name updated and ingested, type: endEvent, lane: FIN_APP_ADMIN, page: 210}
+      - {id: E02, name: Stakeholder name updated, type: endEvent, lane: FIN_APP_ADMIN, page: 211}
+  - id: JVM-MLC-03
+    name: Manage the Life Cycle of Overhead Methods
+    page: 211
+    node_type: process
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+    notes: "The procedure to rename a stakeholder is modeled first, followed by an exclusive gateway for which type of overhead method management is being performed; the 'Change Stakeholder Name' steps are included because they are part of the same section."
+    steps:
+      - {id: S00, name: "Start: Manage the Life Cycle of Overhead Methods", type: startEvent, lane: FIN_APP_ADMIN, page: 211, next: [S01]}
+      - {id: S01, name: Navigate to Setup and Maintenance, type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [S02]}
+      - {id: S02, name: Select Manage Joint Venture Definitions task, type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [S03]}
+      - {id: S03, name: Open joint venture and go to Stakeholders page, type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [S04]}
+      - {id: S04, name: "Select stakeholder and click More Actions > Edit Name", type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [S05]}
+      - {id: S05, name: Enter new name and click Update, type: userTask, lane: FIN_APP_ADMIN, page: 211, next: [S06]}
+      - {id: S06, name: "Which overhead method action?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 211, next: [{to: S07, label: Update Active Method}, {to: S08, label: View Inactive Method}]}
+      - {id: S07, name: Modify active overhead method details, type: userTask, lane: FIN_APP_ADMIN, page: 211, notes: "Can modify end date, description, minimum amount, and transaction description. If not yet used to process overhead, can also modify ownership definition, percentage, segment, segment value, partner offset account, and distribution type.", next: [E01]}
+      - {id: S08, name: Review inactive overhead method, type: userTask, lane: FIN_APP_ADMIN, page: 211, notes: "In Inactive status, no details can be changed and the method cannot be deleted or returned to Active.", next: [E01]}
+      - {id: E01, name: Overhead method lifecycle managed, type: endEvent, lane: FIN_APP_ADMIN, page: 212}
+- id: JVM-MOJ
+  name: Monitor Joint Venture Data in the Joint Venture Accounting Manager Dashboard
+  chapter: 17
+  page: 213
+  processes:
+  - id: JVM-MOJ-01
+    name: About the Joint Venture Accounting Manager Dashboard
+    page: 213
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+- id: JVM-FAQ
+  name: Frequently Asked Questions When Using Joint Venture Management
+  chapter: 18
+  page: 215
+  processes:
+  - id: JVM-FAQ-01
+    name: FAQs When Implementing Oracle Joint Venture Management
+    page: 215
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-FAQ-02
+    name: FAQs About Running Joint Venture Processes
+    page: 217
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-FAQ-03
+    name: FAQs About Joint Venture Transactions
+    page: 217
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-FAQ-04
+    name: FAQs About Partner Contributions
+    page: 218
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-FAQ-05
+    name: FAQs When Creating Joint Venture Invoices
+    page: 219
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.
+  - id: JVM-FAQ-06
+    name: FAQs About Sending Cost Adjustments to Project Costing
+    page: 220
+    node_type: reference
+    primary_role: FIN_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Joint venture management is built for shared-cost ventures (for example oil and gas). Confirm with the
+      first question whether the business has any.

@@ -1,0 +1,115 @@
+# FSCR offerings and functional areas -> Hub catalogs (BACKLOG OCP-02, 2026-11-16).
+#
+# FSCR (Oracle's Fusion Setup and Configuration Registry) owns the Oracle setup scope (OCP-01). This map says which Hub
+# catalog each FSCR offering and functional area belongs to, so a setup task can be placed next to the business process
+# it serves (OCP-03, OCP-04).
+#
+# How it resolves: a functional area listed under `areas` takes that entry; any other area of the offering takes the
+# offering's `catalogs`. An empty list is a gap and needs a `gap` note saying why. Catalog codes are the catalog file
+# names in data/collected/catalog/ (GHR = ghr.yaml).
+#
+# Built from the draft project draft-impl-project-2026-11-14 (14 offerings, 189 functional areas). A new project that
+# brings a new offering or area fails local/tests/test_fscr_offering_map.py until it is mapped here.
+
+offerings:
+  ORA_GLOBAL_HUMAN_RESOURCES:
+    name: Global Human Resources
+    catalogs: [GHR, TMB]   # Using Global Human Resources; Implementing Talent Management Base (enterprise and workforce structures)
+    areas:
+      Global Human Resources Chart of Accounts: [CFG]
+      Global Human Resources Benefits General Configuration: [BEN]
+      Global Human Resources Payroll Definition and Calendar: [PYC]
+      Global Human Resources Payroll Tools: [PYC]
+
+  ORA_HCM_SECURITY:
+    name: HCM Security
+    catalogs: [ISC]   # Securing Applications, including the HCM security chapters (ISC-IHS to ISC-AHB)
+
+  CUSTOM_HCM_TOOL:
+    name: HCM Tool
+    catalogs: []
+    gap: >-
+      A custom FSCR grouping of HCM common features, not an Oracle offering. Its areas are mapped one by one; the ones
+      left have no Hub catalog yet.
+    areas:
+      Profile Management Content Library Configuration: [TPR]
+      Profile Management Data Load, Migration, and Maintenance: [TPR]
+      Profile Rating Model Configuration: [TPR]
+      Profile Types and Content Section Configuration: [TPR]
+      Talent Profile Notifications and Alerts Configuration: [TPR]
+      Approval Options: [HAP]
+      Approval Rules: [HAP]
+      Approval Task: [HAP]
+      Alert Foundation: [HAP]
+      Person Notes Visibility: [GHR]
+      Questionnaire:
+        catalogs: []
+        gap: Questionnaires are shared by Recruiting, Learning and Performance; no Hub catalog covers the common setup.
+      Pulse Survey Foundation:
+        catalogs: []
+        gap: No Hub catalog for Oracle Touchpoints and pulse surveys.
+      Touchpoints Aggregate Data Process:
+        catalogs: []
+        gap: No Hub catalog for Oracle Touchpoints and pulse surveys.
+      HCM Filtered Lists Foundation:
+        catalogs: []
+        gap: No Hub catalog for HCM filtered lists.
+
+  ORA_IRC_HCM_COMMUNICATE:
+    name: HCM Communicate
+    catalogs: []
+    gap: No Hub catalog for Oracle HCM Communicate (employee communications). Build one from its guide before OCP-04.
+
+  ORA_GLOBAL_PAYROLL:
+    name: Global Payroll
+    catalogs: [PYC]   # Payroll for Canada; the project is Canada only
+    areas:
+      Payroll Cost Accounting: [PCS]
+      Payroll Chart of Accounts: [PCS]
+      Payroll Ledger Structure: [PCS]
+      HCM Extract: [HEX]
+      Payroll HCM Data Role: [ISC]
+      Payroll HCM Security Profile: [ISC]
+
+  ORA_WORKFORCE_ABSENCE_MANAGEMENT:
+    name: Workforce Absence Management
+    catalogs: [ABS]
+
+  ORA_BENEFITS_CONFIG:
+    name: Benefits Configuration
+    catalogs: [BEN]
+    areas:
+      Benefits HCM Data Role: [ISC]
+      Benefits HCM Security Profile: [ISC]
+      Benefits Security Console: [ISC]
+      Benefits HCM Extract: [HEX]
+
+  ORA_COMPENSATION:
+    name: Compensation
+    catalogs: [CMP]
+
+  ORA_RECRUITING:
+    name: Recruiting
+    catalogs: [REC]
+
+  ORA_GOAL_MANAGEMENT:
+    name: Goal Management
+    catalogs: [GOL]
+
+  ORA_PERFORMANCE_MANAGEMENT:
+    name: Performance Management
+    catalogs: [PRF]
+
+  ORA_LEARNING_MANAGEMENT:
+    name: Learning Management
+    catalogs: [LRN]
+    areas:
+      Learning Management HCM Security Profile: [ISC]
+
+  ORA_TALENT_REVIEW_SETUP:
+    name: Talent Review Setup
+    catalogs: [TSR]   # Implementing Talent Review and Succession Management
+
+  ORA_SUCCESSION_MANAGEMENT:
+    name: Succession Management and Talent Pool
+    catalogs: [TSR]   # TSR, not SUC: SUC is Supplier Channel Management

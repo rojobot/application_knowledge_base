@@ -1,0 +1,812 @@
+# Process catalog -- Oracle HCM Global Payroll Costing (PCS). Same schema as catalog/ghr.yaml; see README.
+# Track B of the HCM program (payroll costing). Skeleton written in Sprint 0 on 2026-10-03: L1 to L3 only, no L4
+# steps. Chart of accounts: Finance owns the fact (still Draft). Costing and Reconciling Payments is NOT a shared
+# chapter with C2C-CSH: it is payroll-side steps plus a handoff end event to Cash Management.
+
+guide:
+  id: PCS
+  name: Global Payroll Costing
+  product: Oracle Fusion Cloud Human Resources
+  title: Administering Global Payroll Costing
+  target_release: 26C
+  source_release: "unversioned (G34678-05)"
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/faipc/administering-global-payroll-costing.pdf
+  source_part_no: G34678-05
+  source_file: faipc_administering-global-payroll-costing.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/faipc/index.html
+  version_note: >-
+    Oracle HCM guides are unversioned, as for GHR: the source is the current PDF G34678-05, 112 pages,
+    copyright 2026, which states no release. source_release is therefore not a release designation.
+    RELEASE ASSUMPTION (2026-10-03): the business's go-live release is not known, so assume the latest
+    release (26D or later), as decided for GHR. Pages below are PRINTED pages (PDF page minus 6), taken
+    from the PDF outline. Payroll 26C What's New: the HCM Human Resources What's New copy in
+    source/oracle_web/ contains no Global Payroll chapter (it covers the Global Payroll Interface, the
+    Change Legal Employer dashboard and the Onboard Assistant, which supports US payroll relationships
+    only), and the separate payroll What's New has not been located. Treat payroll release deltas as
+    unchecked.
+
+refs:
+  impl_gp: {title: "Implementing Global Payroll (484pp; second source for setup detail)", release: unversioned, part_no: G34713-09, guide: "Implementing Global Payroll", file: faigp_implementing-global-payroll.pdf, url: "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/implementing-global-payroll.pdf"}
+
+areas:
+  - id: PCS-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: PCS-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: PCS-INT
+    name: "Let's Get Started"
+    chapter: 1
+    page: 1
+    processes:
+      - id: PCS-INT-01
+        name: "About this Guide"
+        page: 1
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.1). The guide is for payroll costing administration teams, such as payroll
+          managers and specialists, and assumes working payroll knowledge. It points to Implementing
+          Global Human Resources for prerequisite tasks, Administering Fast Formula, Administering
+          Global Payroll Flows and Implementing Payroll for Global. Costing questions beyond this guide
+          go to the Implementing Global Payroll guide (second source).
+      - id: PCS-INT-02
+        name: "Responsive User Experience Setup"
+        page: 2
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: review
+        relevance_note: >-
+          Page layout setup for the responsive costing pages. Confirm with the business whether it is
+          needed.
+        notes: >-
+          Not built (review row, p.2-3). Covers deep links, the CONTAINS or STARTS WITH search logic for
+          client lists of values (STARTS WITH is advised above about 15,000 records) and configuring
+          fields in the Transaction Design Studio, which needs the privilege
+          HRC_ACCESS_HCM_TRANSACTION_CONFIGURATOR_PRIV and a sandbox. This is page presentation, not
+          costing. Same content as PYC-OVW-04.
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Responsive User Experience Setup", type: startEvent, lane: HR_APP_ADMIN, page: 2, next: [S01]}
+          - {id: S01, name: Access deep links for easy navigation, type: userTask, lane: HR_APP_ADMIN, page: 2, notes: "Deep links provide direct access to HCM Cloud pages, intranet, custom/third-party apps, or documents. They help run transactions and access HR information quickly.", next: [S02]}
+          - {id: S02, name: Open the main menu, type: userTask, lane: HR_APP_ADMIN, page: 2, notes: First step to access deep links., next: [S03]}
+          - {id: S03, name: "Navigate to Tools > Deep Links", type: userTask, lane: HR_APP_ADMIN, page: 2, notes: Select the Deep Links option from the Tools menu., next: [S04]}
+          - {id: S04, name: Copy and paste deep link URLs, type: userTask, lane: HR_APP_ADMIN, page: 2, notes: "From the Deep Links page, copy the URL for a desired deep link. Paste it in the appropriate location (intranet, custom app, third-party app, or document).", next: [S05]}
+          - {id: S05, name: Review available deep links, type: userTask, lane: HR_APP_ADMIN, page: 2, notes: "When you open Deep Links, a list of all available deep links is displayed.", next: [S06]}
+          - {id: S06, name: Configure Search Logic Profile Options for Client List of Values, type: userTask, lane: HR_APP_ADMIN, page: 2, notes: "Use the CONTAINS logic to return results containing entered characters. Optionally change to STARTS WITH for better performance with large lists (>15,000 records) or unpartitioned data by set ID.", next: [S07]}
+          - {id: S07, name: Understand search logic impact, type: userTask, lane: HR_APP_ADMIN, page: 2, notes: Changing the search logic for a client list of values updates the logic in all pages where that list is used., next: [S08]}
+          - {id: S08, name: Use Transaction Design Studio for responsive configuration, type: userTask, lane: HR_APP_ADMIN, page: 2, notes: "Access TDS within HCM Experience Design Studio to configure transactions and pages. Control visibility of attributes as Delivered or Enabled, and availability based on user role, business unit, or legal employer.", next: [S09]}
+          - {id: S09, name: Sign in as HCM Application Administrator, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: "Use the privilege Access HCM Page Configurator (HRC_ACCESS_HCM_TRANSACTION_CONFIGURATOR_PRIV) to access TDS.", next: [S10]}
+          - {id: S10, name: Enable a sandbox for composing data, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: Click the HCM Experience Design Studio quick action under My Client Groups tab on the Home page., next: [S11]}
+          - {id: S11, name: Navigate to Settings and Actions, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: Click Edit Pages under Settings and Actions., next: [S12]}
+          - {id: S12, name: Select the site layer, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: Click OK after selecting the site layer., next: [S13]}
+          - {id: S13, name: Personalize responsive pages using Page Composer, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: "By default, responsive pages display often used attributes and hide less used ones. Use Page Composer to customize which attributes and tabs are displayed.", next: [E01]}
+          - {id: E01, name: Responsive User Experience Setup complete, type: endEvent, lane: HR_APP_ADMIN, page: 3, notes: "Setup of deep links, search logic, and responsive page configuration is finished."}
+      - id: PCS-INT-03
+        name: "Concepts to Understand"
+        page: 3
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.3-5): date effectivity. Date-effective objects keep physical records with
+          start and end dates (jobs, grades, locations, payrolls, positions, assignments); future-dated
+          changes can block other actions (to end an assignment before a future promotion you must
+          delete the promotion); the first or only physical record usually cannot be deleted; date-
+          enabled objects such as work relationships overwrite values without history. Relevant to
+          costing because costing setups are effective-dated: use the same effective start date as the
+          element eligibility record (p.48).
+      - id: PCS-INT-04
+        name: "Application Tools"
+        page: 6
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.6-8): payroll flows. Predefined flow patterns exist for every process and
+          report; the Payroll Cycle flow holds the best-practice sequence for a period. Flows can be
+          copied and edited, can include manual verification tasks (Oracle's example: the Financial
+          Director verifies costing results before the flow transfers costs to the general ledger), and
+          flow connectors let off-cycle and on-cycle runs be reviewed apart and then combined. Pages:
+          Submit a Flow, Checklist, Process Results Details, Errors and Warnings, View Flows. Detail is
+          in Administering Payroll Flows (not in this source set).
+  - id: PCS-SET
+    name: "Costing Setup"
+    chapter: 2
+    page: 9
+    processes:
+      - id: PCS-SET-01
+        name: "Overview of Payroll Costing"
+        page: 9
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.9-10). Payroll costing tracks every cost of compensating employees and sends
+          it to the general ledger. Flows: Calculate Payroll (costs run results through the work
+          structure and cost hierarchy), Calculate Costing of Payments (costs prepayment results and,
+          after Cash Management reconciliation, voided, cleared and external payments), Calculate
+          Retroactive Costing, Cost Adjustments, Calculate Partial Period Accruals (a pay period
+          spanning two accounting periods), Transfer to Subledger Accounting, and Reverse Transfer to
+          Subledger Accounting. The Payroll Cost Allocation key flexfield is the basis of the accounting
+          entries; cross-validation rules stop invalid combinations reaching the ledger. Costing is
+          usually set up once, during the payroll implementation, by a user with the Application
+          Implementation Consultant role (ORA_PAY_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB). Later
+          additions, such as a new payroll, department or job, need costing configuration only.
+      - id: PCS-SET-02
+        name: "Costing Setup Prerequisites"
+        page: 10
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Costing Setup Prerequisites and its sub-topics (p.10-23): Payroll Setup Tasks for
+          Financials, Subledger Accounting, Encumbrance and Liquidation, and Transfer Costs to General
+          Ledger, plus Payment Reconciliation Setup and Secure Costing of Elements. THE CHART OF
+          ACCOUNTS AND LEDGER ARE FINANCE'S: this row depends on the Finance facts (still Draft) and on
+          the Cash Management seam (C2C-CSH). As a best practice use the same account numbers in payroll
+          and the general ledger. Set up Financials before payroll components such as banks and the
+          ledger on the payroll definition. Encumbrance support (estimating future payroll cost and
+          reserving it against budgets) is a business policy question given the public-sector budget control
+          rules. New Oracle features appear on p.15-18 and p.22-23: the feature upgrade for element
+          security cannot be reverted.
+        steps:
+          - {id: S01, name: "Payroll costing is to be set up", type: startEvent, lane: PAYROLL_MGR, page: 10, next: [S02]}
+          - {id: S02, name: "Set up the chart of accounts and ledgers in Financials", type: userTask, lane: GL_MGR, page: 11, notes: "Value sets, structures, structure instances, value set values, account hierarchies, accounting calendars and account combinations (create combinations for every account payroll uses, with the same numbers as payroll, and one for reconciliation differences if payments are reconciled). Ledger: primary ledger with chart of accounts, calendar, currency and subledger accounting method (a primary ledger is needed before creating bank information); legal entities; ledger options (retained earnings account for payroll, AutoReverse after the open period); balancing segment values to legal entities and optionally to the ledger; reporting currencies; review and submit the accounting configuration; open the first period (p.11-12). Finance owns this: see the Finance facts", next: [S03]}
+          - {id: S03, name: "Choose the payroll feature options for Subledger Accounting", type: userTask, lane: GL_MGR, page: 13, notes: "The payroll feature choices (such as costing the payroll, and Maintain Subledger Application and Accounting Method) decide which Subledger Accounting tasks you see: view predefined data, and define Subledger Accounting rules for payroll", next: [S04]}
+          - {id: S04, name: "Define the Subledger Accounting rules for payroll", type: userTask, lane: GL_MGR, page: 13, notes: "Set the scope to Payroll. Account rules: for each segment of the chart of accounts that has a matching cost allocation segment, a rule using the cost allocation segment as the source, with the condition 'Assignments Payroll Name' Is not null; with dynamic combination creation on, saving the rule creates the general ledger accounts. Journal entry rule sets for the event classes Costs, Payment Costs, Run Costs and Partial Period Accrual, event types All and Reversal, from the delivered templates (do not copy existing sets): Payroll Template Cost, Run Cost, Payment Cost, Estimate Cost and Reversal Estimate Cost Rule Sets. Journal line rules; copy the Standard Accrual accounting method, add the rule sets on its Payroll tab and set it Active; subledger accounting options (summarize by GL date or period). Optional: supporting reference balances, description rules, supporting references, and payroll process configuration overrides for the accounting date (p.13-15)", next: [S05]}
+          - {id: S05, name: "Does the business want payroll encumbrances?", type: exclusiveGateway, lane: GL_MGR, page: 15, notes: "Encumbrances estimate payroll cost for future, unprocessed periods and reserve it against budgets. CLIENT DECISION", next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+          - {id: S06, name: "Set up encumbrance and liquidation", type: userTask, lane: GL_MGR, page: 16, notes: "Financials: enable encumbrance accounting on the primary ledger with a Reserve for Encumbrance Account; check the Latest Open Encumbrance Year; for the event class Encumbrance Costs set the Accrual Reversal Accounting Date Source (effective date of the costing process, start date of the next payroll period, end date of the period, regular process date, or the day after it); create a journal entry rule set for Encumbrance Costs; add it to the accounting method; submit the accounting configuration. Then: an element group for the encumbered elements, the Calculate Payroll Encumbrances flow (all active employees except those with a final close date and time card employees, using current data including approved future-dated changes; a rerun reverses earlier future encumbrances), Transfer to Subledger Accounting, Create Accounting with process category Encumbrance Costs, and review the journals. Actual payroll costing liquidates the estimate through accrual reversal (p.15-18)", next: [S07]}
+          - {id: S07, name: "Choose what is transferred to the general ledger and which accounting date is used", type: userTask, lane: PAYROLL_MGR, page: 18, notes: "Tick Transfer to General Ledger on Costing of Elements (run costs) and Costing of Payments (payment costs). Process configuration Accounting Date for Transfer to General Ledger: P process date of the run (default), E date earned, DP date paid, EVE for partial period accrual reversal (date earned from the payroll definition, else period end). Reversal and Balance Adjustment Accounting Date: P process date (default) or T end date of the transfer. Payments: unreconciled payments use the prepayment effective date; reconciled payments use the Cash Management cleared date; voided payments use the void effective date (p.19-20)", next: [S08]}
+          - {id: S08, name: "Reconcile payroll payments in Cash Management?", type: exclusiveGateway, lane: CASH_MGR, page: 20, next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+          - {id: S09, name: "Set up payment reconciliation", type: userTask, lane: CASH_MGR, page: 20, notes: "General Ledger: an account combination for reconciliation differences. Cash Management: bank statement transaction codes, cash transaction type mapping to the payment types of the organization payment methods, reconciliation tolerance rules, matching rules and rule sets, and the reconciliation differences account on the bank account. Payroll: liability, cash and cash clearing accounts for each payment source through Costing of Payment Sources, with the same account information as the general ledger (p.20-22). Seam: C2C-CSH", next: [S10]}
+          - {id: S10, name: "Set up security for the Create Accounting results", type: userTask, lane: PAYROLL_MGR, page: 15, notes: "Data roles based on job, payroll and legislative data group are generated and assigned; only users given those roles can submit Create Accounting and review the resulting entries", next: [S11]}
+          - {id: S11, name: "Secure costing of elements and persons?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 22, next: [{to: S12, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S12, name: "Enable element security in element eligibility costing and person costing", type: userTask, lane: PAYROLL_MGR, page: 22, notes: "Submit the Run Feature Upgrade Flow with the feature Enable Element Security in Element Eligibility and Person Costing: one-time and cannot be reverted. Then, in user-defined job roles or duty roles, remove the functional privilege Manage Costing of Element (PAY_MANAGE_PAYROLL_ELEMENT_CRITERIA_COSTING_PRIV) and grant the aggregate privilege ORA_PAY_MANAGE_COSTING_OF_ELEMENT; without that no elements are visible on the costing pages. Delivered roles (Payroll Implementation Duty and View Duty) already have it. No change is needed for Manage Costing for Persons (p.22-23)", next: [E01]}
+          - {id: E01, name: "Prerequisites ready: to PCS-SET-04 Costing Structure and Setup", type: endEvent, lane: PAYROLL_MGR, page: 23}
+      - id: PCS-SET-03
+        name: "How Payroll Costing Components Integrate with Other Applications"
+        page: 23
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.23-25). Costing integrates Financials (ledgers, calendars, periods, legal
+          entities, accounts), Subledger Accounting (accounting methods and rules, journal entries) and
+          Cash Management (bank accounts and reconciliation), with a cost allocation key flexfield and
+          payroll costing accounts. Costs can also go to Project Financial Management: Import Payroll
+          Costs imports costs after they are accounted; if costs were imported but payments not yet
+          issued, Reverse Transfer to Subledger Accounting reverses them, then Create Accounting in
+          Final mode posts both entries before the payroll run is corrected. Projects can be costed from
+          person assignment, from the costing configuration (a precedence-based rule set per location,
+          for projects and grants) or from time card hours. Payroll costing data can be loaded with HCM
+          Data Loader. Tip: one cost allocation flexfield can be configured for each legislative data
+          group.
+      - id: PCS-SET-04
+        name: "Costing Structure and Setup"
+        page: 26
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Payroll Cost Allocation Key Flexfield Structure, Payroll Cost Allocation Key
+          Flexfield Setup, Improve Payroll Costing Process Performance and Costing Cross-Validation
+          Rules (p.26-34). The flexfield (code COST) gives the structure of the payroll cost account
+          number, for example company, cost center, account number and project. The structure cannot be
+          updated once created, so plan reserved segments for growth. One structure instance per
+          legislative data group that needs different value sets. The chart of accounts mapping is
+          Finance's fact (still Draft): the number and order of the Accounting flexfield segments decide
+          the cost segments. Required segments with no value and no suspense account stop that person
+          from being costed. Note the guide's remark that related value set checks run only on the full
+          combination during the run, not when costing is entered.
+        steps:
+          - {id: S01, name: "The payroll cost account structure is to be defined: from PCS-SET-02 Costing Setup Prerequisites", type: startEvent, lane: PAYROLL_MGR, page: 26, next: [S02]}
+          - {id: S02, name: "Plan the Cost Allocation Key Flexfield", type: userTask, lane: PAYROLL_MGR, page: 26, notes: "Decide: one cost segment for each segment of the Accounting flexfield; segments reserved for future use (the structure cannot be updated); extra segments for context-sensitive costing, such as separate liability accounts by province; and extra segments other applications need, such as project breakdown. Example account 01.200.60001.987654 = company, cost center, account number, project code. One flexfield for each legislative data group if needs differ (p.26-27)", next: [S03]}
+          - {id: S03, name: "Create the payroll costing value sets", type: userTask, lane: PAYROLL_MGR, page: 30, notes: "Payroll Costing Value Sets. Reuse accounting value sets or a subset, or a single placeholder value for future segments. Related value sets define dependencies between two segments (both of independent type; use different value sets for project and task; redeploy the flexfield after changes; do not enable a new relationship until all related values are entered; Import Related Values for mass load). They are not applied when costing is entered, only on the full combination in the run; existing combinations that break a new relationship stay valid. An invalid combination goes to suspense if one is defined, else the run errors (p.27-28)", next: [S04]}
+          - {id: S04, name: "Define the structure and the segment labels", type: userTask, lane: PAYROLL_MGR, page: 30, notes: "Cost Allocation Key Flexfield task, the predefined flexfield COST, Structures tab: create a structure with the number of segments, then edit each segment with its value set and Segment Labels. Labels say at which cost hierarchy level a segment is entered: Element Entry, Person, Position, Job, Location, Department, Element Eligibility or Payroll (for example company at payroll level, natural account at element eligibility, cost center at department); tick Offset where the offset account can have its own value. Required or optional segment: optional shows blank; required with a suspense account goes to suspense; required with none gives an error and the person is not costed (p.28-31)", next: [S05]}
+          - {id: S05, name: "Create the structure instance and map it to the legislative data group", type: userTask, lane: PAYROLL_MGR, page: 31, notes: "Structure Instances tab: code, Enabled, Dynamic Combination Creation Allowed; per segment a value set, Required (checked in payroll processing, not at data entry) and Displayed (leave unticked to reserve); save and deploy. Legislative Data Groups task: associate the instance. The same instance can serve several LDGs with the same value sets. Until costing setups exist the LDG can be changed; after that it cannot (p.31)", next: [S06]}
+          - {id: S06, name: "Map the cost segments in the Subledger Accounting account rules", type: userTask, lane: GL_MGR, page: 31, notes: "Create the general ledger account combinations that payroll will use (not needed with dynamic combinations), then on the Account Rules page map each cost allocation segment to the matching Accounting flexfield segment (p.31-32). See PCS-SET-02", next: [S07]}
+          - {id: S07, name: "Generate the flexfield database items", type: serviceTask, lane: SYS_PYR, page: 30, app_service: "Generate Flexfield Database Items", notes: "Submit Generate Flexfield Database Items from the Payroll Checklist so formulas and extracts can use the segments", next: [S08]}
+          - {id: S08, name: "Large costing volumes?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 32, next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+          - {id: S09, name: "Create the index on the costing key flexfield segments", type: userTask, lane: PAYROLL_MGR, page: 32, notes: "Run Feature Upgrade Flow with the feature Create Index for Costing Key Flexfield, at enterprise level (no legislative data group). It indexes the most-used columns across all costing structures and drops the index if no longer applicable; it helps only when many combinations change. The log shows what changed", next: [S10]}
+          - {id: S10, name: "Need rules that forbid some combinations?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 32, next: [{to: S11, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S11, name: "Define costing cross-validation rules with HCM Data Loader", type: userTask, lane: PAYROLL_MGR, page: 33, notes: "A rule has a condition filter (when it applies) and a validation filter (what must hold); an invalid combination is not created and does not reach the ledger. Operators: starts with, ends with, equals, not equal, less or greater than (or equal), between, not between, contains, does not contain, is blank, is not blank; OR for several values of one filter and AND for several conditions. Oracle's example: company Operations may not use cost center Marketing. End-date or disable existing combinations that break a new rule, or the rule will not apply (p.32-34). Related FAQ: where to implement them (p.111)", next: [E01]}
+          - {id: E01, name: "Structure ready: to PCS-SET-05 Cost Accounts", type: endEvent, lane: PAYROLL_MGR, page: 34}
+      - id: PCS-SET-05
+        name: "Cost Accounts"
+        page: 34
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Payroll Setup for Costing Accounts and Element Costing Options (p.34-42). Accounts:
+          cost, priority, offset, suspense, default, and payment accounts (liability, cash, cash
+          clearing). The base and results elements both need costing records: cost every element
+          eligibility record of the results element. Offset accounts are defined at element eligibility,
+          not in the hierarchy, and a blank offset segment takes the cost account's value. Best practice
+          is a suspense and a default account at the PAYROLL level; otherwise every department needs
+          one. New Oracle behaviour: costing eligibility on assignment attributes (department, job,
+          position, people group) can give different offset accounts for payroll relationship elements
+          such as federal income tax; it is controlled by a process configuration date (default
+          2025/06/01) that can be set later to defer it. Costing context for a segment needs a feature
+          upgrade and a fast formula. Location costing is loaded through HCM Data Loader. The account
+          numbers come from Finance's chart of accounts.
+        steps:
+          - {id: S01, name: "Cost accounts are to be set up: from PCS-SET-04 Costing Structure and Setup", type: startEvent, lane: PAYROLL_MGR, page: 34, next: [S02]}
+          - {id: S02, name: "Which account setup?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 34, next: [{to: S03, label: "Costing options of an element"}, {to: S04, label: "Cost and priority accounts"}, {to: S05, label: "Offset accounts"}, {to: S06, label: "Payment accounts"}, {to: S07, label: "Suspense and default accounts"}, {to: S08, label: "Costing context for a segment"}, {to: S09, label: "Split a cost over several accounts"}]}
+          - {id: S03, name: "Choose the costing options of the element", type: userTask, lane: PAYROLL_MGR, page: 40, notes: "Costing of Elements, or the Costing section when creating the element. The primary classification decides if the element can be costed, be in a distribution group, and post as debit or credit. Create eligibility records for the base and results elements and cost ALL results records. Input value to cost: usually the pay value; for distributed costing it must be the primary output value. Costing type: Costed (all levels; earnings at assignment level), Distributed (all levels; employer charges and other payroll relationship elements), Fixed Costed (element entry, element eligibility and payroll levels only; deductions and balance sheet postings), Not Costed (taxable benefits that do not affect net pay, information elements). The type applies to the cost account, not the offset (p.40-41)", next: [E01]}
+          - {id: S04, name: "Set up the cost and priority accounts", type: userTask, lane: PAYROLL_MGR, page: 34, notes: "Cost accounts hold expenses and employer liabilities and are set on Costing of Departments, Jobs, Positions, Locations, Persons, Payrolls and Payment Sources. A priority account takes the highest precedence on Costing of Elements: every segment must be given, and if the percentage is below 100 the rest is built from the hierarchy (60 percent priority leaves 40 percent standard). Use it for elements that always charge one account, such as a lab hourly element charged to a grant. Element entry costing does not override a priority account, unlike fixed costing (p.34, 36-37, 42)", next: [E01]}
+          - {id: S05, name: "Set up the offset accounts", type: userTask, lane: PAYROLL_MGR, page: 38, notes: "On Costing of Elements for each eligibility record you cost, never as part of the hierarchy. Blank segments take the cost account value. Typical: standard earnings that affect net pay under cash accounting offset to an asset such as cash in bank, under accrual accounting to a payroll liability such as wages payable; employer liabilities offset to the specific liability, such as union dues. Costing eligibility on assignment attributes (department, job, position, people group) can give different offset accounts for payroll relationship elements only, for example natural account 90001 for one department and 90002 for another, above the regular offset in the hierarchy (p.37-38)", next: [E01]}
+          - {id: S06, name: "Create the liability, cash and cash clearing accounts for payment sources", type: userTask, lane: PAYROLL_MGR, page: 38, notes: "Costing of Payment Sources. Cash and accrual accounting: a cash account for each bank account. Accrual accounting: a payroll liability account for each payment source costed. If payments are reconciled: a cash clearing account for payments such as cheques with a delay before they clear. Use the same account information as the general ledger accounts used with Cash Management (p.38-39). Seam: C2C-CSH", next: [E01]}
+          - {id: S07, name: "Set up the suspense and default accounts", type: userTask, lane: PAYROLL_MGR, page: 39, notes: "On Costing of Payrolls and Costing of Departments; the department takes precedence. Best practice: set both at the payroll level. Suspense: used when net earnings of the distribution group are not available to base the split, and when a required segment has no valid value. Default: used when splits at a level do not sum to 100 percent, and when a required segment has no valid value (p.39)", next: [E01]}
+          - {id: S08, name: "Enable costing context for a segment", type: userTask, lane: PAYROLL_MGR, page: 34, notes: "Run Feature Upgrade Flow with the feature Enable Context for Costing Key Flexfield Segments, then derive the segment with a fast formula. Use when, for example, an employer liability should take the Object segment from the members' entry overrides but always the Natural Account from its own eligibility. Add an input value to the element with the context name in its Reference field, and create a run result for it by element entry, by Apply default at runtime, or by a fast formula (Oracle's example returns natural account 200003 for one business unit and 200004 for another). The new input value must exist on every related element (Calculator, Distributor, Results, Retroactive, Retroactive Results) and cannot be added to an element already in use; in the US cost the base retroactive element (p.34-36)", next: [E01]}
+          - {id: S09, name: "Allocate the cost to several accounts", type: userTask, lane: PAYROLL_MGR, page: 37, notes: "Create several accounts for an object and give each a percentage; detail at PCS-ALC-02. Distribution to elements in a group is PCS-SET-07", next: [E02]}
+          - {id: E01, name: "Accounts set: to PCS-SET-06 Cost Hierarchy", type: endEvent, lane: PAYROLL_MGR, page: 42}
+          - {id: E02, name: "Several accounts: to PCS-ALC-02 Allocate Costs to Several Accounts", type: endEvent, lane: PAYROLL_MGR, page: 37}
+      - id: PCS-SET-06
+        name: "Cost Hierarchy"
+        page: 42
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Cost Hierarchy and the costing examples (p.42-46, 54-61). The costing process
+          builds each segment of the cost account by starting at the lowest level (element entry) and
+          moving up to payroll, taking the first value it finds; an invalid combination goes to
+          suspense. For a retroactive element the current period is checked first (retro element entry,
+          then retro element eligibility) and then the original period from element entry upwards. The
+          priority account is not part of the hierarchy. The business should map, with Finance, which
+          segment is entered at which level (for example fund and cost center at department, natural
+          account at element eligibility). Position and job costing links to GHR-JOB-08 and GHR-ORG-04
+          (department and cost center), which Finance's chart of accounts fact must confirm.
+        steps:
+          - {id: S01, name: "A cost account number must be built: from PCS-SET-05 Cost Accounts", type: startEvent, lane: PAYROLL_MGR, page: 42, next: [S02]}
+          - {id: S02, name: "Decide the level at which each segment is entered", type: userTask, lane: PAYROLL_MGR, page: 42, notes: "Lowest level wins. Levels, lowest first: Element Entry, Person Element (assignment, payroll relationship), Person (assignment, payroll relationship), Position, Job, Location, Department, Costing Eligibility on Assignment Attributes (cost and offset), Element Eligibility, Payroll. Person costing at payroll relationship level applies to all the person's elements unless assignment-level overrides exist; most deduction elements are at payroll relationship level and earnings at assignment level. Example: company at payroll, cost center at department, natural account at element eligibility (p.28-29, 42-43)", next: [S03]}
+          - {id: S03, name: "Regular or retroactive element?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 43, next: [{to: S04, label: "Regular"}, {to: S05, label: "Retroactive"}]}
+          - {id: S04, name: "Build the account from the levels for the account type", type: serviceTask, lane: SYS_PYR, page: 43, app_service: "Payroll Costing", notes: "Cost account, Costed or Distributed: all levels. Cost account, Fixed: payroll, element eligibility, element entry only. Suspense and default: payroll and department. Offset and priority: element eligibility. Oracle's example for a costed element: company at payroll, cost center at element entry, expenditure type at element eligibility, project at element entry, giving 01.200.60001.987654 (p.43, 54-55)", next: [S06]}
+          - {id: S05, name: "Build the account for the retroactive element", type: serviceTask, lane: SYS_PYR, page: 43, app_service: "Payroll Costing", notes: "Check the current period first: retro element entry, then retro element eligibility (for distributed: distributed eligibility and costing eligibility on assignment attributes first). If a segment has no value, use the ORIGINAL period from element entry up through person, position, job, location, department, costing eligibility on assignment attributes, element eligibility and payroll. Calculate Payroll builds for the current period; Recalculate Payroll for Retroactive Changes looks in the current period before the original (p.43-46, 55-61)", next: [S06]}
+          - {id: S06, name: "Is the resulting combination valid?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 42, next: [{to: E01, label: "Yes"}, {to: S07, label: "No"}]}
+          - {id: S07, name: "Place the result in the suspense or default account, or raise an error", type: serviceTask, lane: SYS_PYR, page: 29, app_service: "Payroll Costing", notes: "Invalid combination: suspense account, or the default account if the amount is unallocated. A required segment with no value and no suspense account is an error and the person is not costed; an optional segment is left blank (p.29, 39, 42, 46)", next: [E01]}
+          - {id: E01, name: "Account built: to PCS-DST-01 Calculate Cost Distributions", type: endEvent, lane: SYS_PYR, page: 46}
+      - id: PCS-SET-07
+        name: "Distributed Costing"
+        page: 46
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Set Up Distributed Costing, Set Up Distributed Costing for an Element, How
+          Distributed Costing Is Calculated, the calculation example and the retroactive and negative-
+          member examples (p.46-52, 58-63). Distributed costing spreads the cost of an employer tax,
+          charge or liability over a group of earnings elements in proportion to each element's share.
+          The business's employer pension, EHT and WCB costs are the natural candidates. The offset side is
+          split across assignments, even for one assignment, unless the process configuration Date used
+          to split the distributed cost in offset account (default 2023/01/01) is moved later; the
+          offset is always split when the cost account differs. Oracle's example distributes 30,000 of
+          gross pay: income tax of 8,517 splits 5,678 and 2,839 over regular wages (20,000) and bonus
+          (10,000).
+        steps:
+          - {id: S01, name: "The cost of an employer tax or liability must be spread over earnings", type: startEvent, lane: PAYROLL_MGR, page: 46, next: [S02]}
+          - {id: S02, name: "Create the distribution group", type: userTask, lane: PAYROLL_MGR, page: 46, notes: "Object Groups, an element group with usage type Distribution Group, including element classifications or elements. The costing option of an element's primary classification decides whether it may be in the group; typically standard and supplemental earnings (p.46-47)", next: [S03]}
+          - {id: S03, name: "Confirm the element eligibility records exist for the results elements", type: userTask, lane: PAYROLL_MGR, page: 47, notes: "On Elements. Cost ALL eligibility records of the results element, even with identical costing; if there is no results element, cost the base element", next: [S04]}
+          - {id: S04, name: "Set up costing for the distributed element", type: userTask, lane: PAYROLL_MGR, page: 47, notes: "Costing of Elements, Create Costing Details (use the same effective start date as the eligibility record). Costing Type Distributed; Distribution Group; Transfer to General Ledger if costs go to the ledger; Costed Input Values: the input value with special purpose Primary Output Value; Cost Account: only the segments you do not want derived; Offset Account: usually different from earnings and deductions. Oracle's example: Employer Union Pension Expense, group Pensionable Wages, pay value costed, natural account 5220, offset to the payable account 00.000.2152 (p.47-49)", next: [S05]}
+          - {id: S05, name: "Calculate the distributed cost in the payroll run", type: serviceTask, lane: SYS_PYR, page: 50, app_service: "Distributed Costing", notes: "The cost is added to the group's elements in the ratio each contributes to the group total; a member with no run results is skipped. For each segment: if the distributed element has costing at element eligibility, its account numbers replace the member's (5220 instead of 5130 in Oracle's overtime example); if not, the member's are kept. Costing at element entry level of a member keeps the member's own costing. Offset results are spread across the assignments in the ratio of their earnings. A negative member inflates the others so the total still matches (members 50 and minus 25 with 20 to distribute give 40 and minus 20) (p.50-51, 61-62)", next: [S06]}
+          - {id: S06, name: "Is it a retroactive element?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 62, next: [{to: S07, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S07, name: "Distribute over the retro entries, and over current entries if they sum to zero", type: userTask, lane: PAYROLL_MGR, page: 62, notes: "Process configuration Distributed costing for a retro element uses normal elements (default Y). If the retro entries in the group sum to zero, the cost is spread over current-period and retro entries; with N it goes to suspense. If they sum to more than zero, only retro entries are used (p.62-63)", next: [E01]}
+          - {id: E01, name: "Distribution set up: to PCS-DST-01 Calculate Cost Distributions", type: endEvent, lane: SYS_PYR, page: 52}
+      - id: PCS-SET-08
+        name: "Person Costing"
+        page: 52
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Set Up Person Level Costing and the Person Costing Setup Example (p.52-54). Use it
+          when one person's costs belong somewhere other than their department: Oracle's example splits
+          a worker 40 and 60 between two cost centers for six months but keeps the parking allowance on
+          one. Person costing needs maintenance; it overrides everything except costing at element entry
+          level and priority accounts. If element security is on, the elements visible when adding a
+          payroll relationship are limited by the element security profile (p.22). Links to GHR-JOB-08
+          and GHR-ORG-04 (cost center on assignment). Finance owns the cost center values.
+        steps:
+          - {id: S01, name: "A person's costs differ from their department's", type: startEvent, lane: PAYROLL_MGR, page: 52, next: [S02]}
+          - {id: S02, name: "Open Costing for Persons and choose the level", type: userTask, lane: PAYROLL_MGR, page: 52, notes: "Costing for Persons, then the person. Payroll relationship folder with Create Costing: all elements the person can receive. Assignment folder with Create Costing: all assignment-level elements. An employment-level folder with Create Costing of Element: one chosen element (p.53)", next: [S03]}
+          - {id: S03, name: "Create the cost accounts with their percentages", type: userTask, lane: PAYROLL_MGR, page: 53, notes: "One account for all the cost, or several with a percentage each. Below 100 percent the rest goes to the default account. Edit or delete an individual account with its Edit icon, then Submit. Oracle's example: from 1 January, 40 percent to cost center 41533 and 60 percent to 41577 (p.53-54)", next: [S04]}
+          - {id: S04, name: "Override one element if it should be costed differently", type: userTask, lane: PAYROLL_MGR, page: 54, notes: "Select Create Costing of Element for the assignment and the element: Oracle's example costs the parking allowance 100 percent to cost center 41577 while the rest is split", next: [S05]}
+          - {id: S05, name: "Submit, and end-date the costing when it no longer applies", type: userTask, lane: PAYROLL_MGR, page: 54, notes: "The costing stays in effect until you end the record. The person's account is used unless element entry costing or a priority account applies", next: [E01]}
+          - {id: E01, name: "Person costing set: to PCS-DST-01 Calculate Cost Distributions", type: endEvent, lane: PAYROLL_MGR, page: 54}
+      - id: PCS-SET-09
+        name: "Costing Examples"
+        page: 54
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.54-63): worked examples of how the cost account is built. Regular element,
+          costed: account 01.200.60001.987654 takes company from payroll, cost center from element
+          entry, expenditure type from element eligibility and project from element entry. Retro
+          element, costed: 01.300.50001.987654, checking the retro element entry and retro element
+          eligibility before the original period. Fixed: project comes from the job level only because
+          job is not in the hierarchy for a fixed element, so the example shows the job value is
+          ignored. Distributed: when at least one segment is set on the distributed element's
+          eligibility, the set members' eligibility is ignored for the others and payroll values are
+          used (000000 for project); when none is set, members' eligibility fills them. A segment set at
+          a higher level in a member (such as person costing) still wins over the distributed element's
+          eligibility value. Retroactive distributed examples follow the same pattern with retro entries
+          first. Negative member: with members of 50 and minus 25 and a distributed amount of 20, the
+          shares are 40 and minus 20. Zero-sum retro group: if the parameter Distributed costing for a
+          retro element uses normal elements is Y (the default) and the retro entries sum to zero, the
+          deduction is spread over the current-period and retro entries; if N it goes to suspense; if
+          the retro sum is above zero only the retro entries are used. Detail at PCS-SET-06 and PCS-
+          SET-07.
+  - id: PCS-ALC
+    name: "Cost Allocation"
+    chapter: 3
+    page: 65
+    processes:
+      - id: PCS-ALC-01
+        name: "Allocate Costs to Accounts"
+        page: 65
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Allocate Costs to Accounts (p.65-66). Allocating means giving a cost several
+          accounts with a percentage each, at department, job, position or person level, or through a
+          priority account at element eligibility. Allocating at lower levels needs more maintenance but
+          gives more control over tracking. This is different from distributing costs over elements
+          (PCS-SET-07): the FAQ on p.109-110 states the difference.
+        steps:
+          - {id: S01, name: "A cost must be charged to more than one account", type: startEvent, lane: PAYROLL_MGR, page: 65, next: [S02]}
+          - {id: S02, name: "At which level?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 65, next: [{to: S03, label: "Department, job, position or person"}, {to: S04, label: "An element, through a priority account"}]}
+          - {id: S03, name: "Allocate the cost at the chosen level", type: userTask, lane: PAYROLL_MGR, page: 65, notes: "Give each account a percentage; any shortfall goes to the default account. Typical reasons: department (labour costs of a retooling facility go to another account), job or position (compare cost results by job), person (a person's time split between two departments, 50 percent each)", next: [E01]}
+          - {id: S04, name: "Charge an element to a priority account", type: userTask, lane: PAYROLL_MGR, page: 65, notes: "100 percent to one account (a lab hourly element funded from one account), or a percentage (a matching grant pays part and the standard process derives the account for the rest). Every segment of the priority account must be entered", next: [E01]}
+          - {id: E01, name: "Allocation chosen: to PCS-ALC-02 Allocate Costs to Several Accounts", type: endEvent, lane: PAYROLL_MGR, page: 66}
+      - id: PCS-ALC-02
+        name: "Allocate Costs to Several Accounts"
+        page: 66
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Allocate Costs to Several Accounts and Allocating Department Costs to Different
+          Accounts Examples (p.66-67). Allocations can be made for departments, jobs, positions and
+          people, and for the priority account of an element. Where the percentages total less than 100
+          the rest is charged: for an allocated cost account the unallocated part goes to the default
+          account; for a priority cost account the unallocated part goes to the cost account (p.66).
+        steps:
+          - {id: S01, name: "A cost is to be split over several accounts: from PCS-ALC-01 Allocate Costs to Accounts", type: startEvent, lane: PAYROLL_MGR, page: 66, next: [S02]}
+          - {id: S02, name: "Query the object and add a row for each account", type: userTask, lane: PAYROLL_MGR, page: 66, notes: "For example a job on Costing of Jobs; Costing of Departments, Positions or Persons work the same way. Oracle's example: Administration department, Create Costing Details with an effective date, Create twice (p.66-67)", next: [S03]}
+          - {id: S03, name: "Enter the segment values defined at that level and the percentage", type: userTask, lane: PAYROLL_MGR, page: 66, notes: "Only the segments entered at that level, such as the cost center (Oracle: 35 percent to Eastern District Office 814390, 65 percent to Western District Office 816560). Repeat for each account", next: [S04]}
+          - {id: S04, name: "Review the total allocation", type: userTask, lane: PAYROLL_MGR, page: 66, next: [S05]}
+          - {id: S05, name: "Is the total 100 percent?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 66, next: [{to: S06, label: "No"}, {to: E01, label: "Yes"}]}
+          - {id: S06, name: "Accept that the remainder is charged to the default or cost account", type: serviceTask, lane: SYS_PYR, page: 66, app_service: "Payroll Costing", notes: "An allocated cost account charges the unallocated percentage to the default account; a priority cost account charges it to the cost account. Make sure a default account exists (PCS-SET-05)", next: [E01]}
+          - {id: E01, name: "Allocation saved: to PCS-DST-01 Calculate Cost Distributions", type: endEvent, lane: PAYROLL_MGR, page: 67}
+      - id: PCS-ALC-03
+        name: "Allocating Department Costs to Different Accounts Examples"
+        page: 67
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.67): Oracle's example allocates 35 percent of the Administration department's
+          costs to the Eastern District Office cost center 814390 and 65 percent to the Western District
+          Office cost center 816560, on Costing of Departments, Create Costing Details, two cost account
+          rows. If the total is below 100 percent the remainder goes to the default account in the
+          payroll calculation. Detail at PCS-ALC-02.
+  - id: PCS-DST
+    name: "Cost Distributions"
+    chapter: 4
+    page: 69
+    processes:
+      - id: PCS-DST-01
+        name: "Calculate Cost Distributions"
+        page: 69
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Calculate Cost Distributions and Costing of Balance Adjustment (p.69-71). The
+          Calculate Payroll process costs the run itself; separate processes cost retroactive changes,
+          payments, cost adjustments, balance adjustments and partial period accruals through the
+          payroll cycle. The guide's heading under Calculate Retroactive Costing repeats the payments
+          text (p.69): the retroactive process compares the recalculated costs to the original results,
+          negates changed entries and creates new ones in the current process. Costing of balance
+          adjustments: set the process configuration Use costed option for distributed balance
+          adjustments to Y (default N) so that balance adjustments for a distributed element go through
+          the element's employment-level hierarchy instead of suspense when the distribution group has
+          no entries.
+        steps:
+          - {id: S01, name: "Costing results are needed: from the setup rows PCS-SET-06, SET-07, SET-08 and ALC-02", type: startEvent, lane: PAYROLL_MGR, page: 69, next: [S02]}
+          - {id: S02, name: "Calculate Payroll costs the run results", type: serviceTask, lane: SYS_PYR, page: 69, app_service: "Payroll Costing", notes: "Automatic: Calculate Payroll, QuickPay and Reverse Payroll Calculation create the costing as part of the process. Account numbers come from the cost allocation key flexfield and the hierarchy", next: [S03]}
+          - {id: S03, name: "Which other costing is needed?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 69, next: [{to: E01, label: "Retroactive changes to costing setups"}, {to: E02, label: "Payments"}, {to: E03, label: "A correction for one person"}, {to: S04, label: "A balance adjustment"}, {to: E04, label: "An estimate for a period that spans two accounting periods"}]}
+          - {id: S04, name: "Submit Costing of Balance Adjustment", type: serviceTask, lane: SYS_PYR, page: 70, app_service: "Costing of Balance Adjustment", notes: "Choose the option to cost the adjustment when you process it on Adjust Individual Balances, then submit this process with start and process dates to pick the adjustments, right after or later in the accounting cycle. Process configuration Use costed option for distributed balance adjustments: N (default) sends the result to suspense when the distribution group has no entries; Y uses the costing hierarchy for the element's employment level. It does not affect cases where the group entries exist (p.70)", next: [E05]}
+          - {id: E01, name: "Retroactive costing: to PCS-COR-02 Retroactive Costing", type: endEvent, lane: PAYROLL_MGR, page: 69}
+          - {id: E02, name: "Cost payments: to PCS-PAY-01 Cost Payroll Payments", type: endEvent, lane: PAYROLL_MGR, page: 69}
+          - {id: E03, name: "Adjust one person: to PCS-COR-03 Adjust Payroll Costs", type: endEvent, lane: PAYROLL_MGR, page: 70}
+          - {id: E04, name: "Estimate: to PCS-DST-04 Partial Period Accruals", type: endEvent, lane: PAYROLL_MGR, page: 70}
+          - {id: E05, name: "Balance adjustment costed: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: SYS_PYR, page: 70}
+      - id: PCS-DST-02
+        name: "Cost Run Results"
+        page: 71
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Payroll Processes that Generate Costing Results, How Payroll Cost Results are
+          Calculated, View Run Results with Element Entry Result Identifier, View and Verify Payroll Run
+          Results and the Payroll Costing Report (p.71-82). Processes that create costing: Adjust Cost
+          for a Person, Calculate Costing of Payments, Calculate Partial Period Accruals, Calculate
+          Payroll, Calculate QuickPay, Calculate Retroactive Costing, Costing of Balance Adjustment,
+          Create Draft and Final Accounting, Recalculate Payroll for Retroactive Changes, Reverse
+          Payroll Calculation (accounting date is the reversal's effective date, to avoid a closed
+          period, with an audit trail) and Transfer to Subledger Accounting. How a cost is calculated:
+          cost accounts are built segment by segment through the hierarchy, split by percentage,
+          unallocated to default, invalid to suspense, a debit or credit set by the element
+          classification; distributed costs are added to the group in ratio; offset uses the offset
+          segments (blank take the cost account's); payment accounts come from the payment source page
+          (p.73-74). The Payroll Costing Report is also modelled at PYC-RPT-08. Person details in drill-
+          downs are hidden by default.
+        steps:
+          - {id: S01, name: "Costing results exist and must be verified", type: startEvent, lane: PAYROLL_MGR, page: 71, next: [S02]}
+          - {id: S02, name: "Run the Payroll Costing Report", type: userTask, lane: PAYROLL_MGR, page: 79, notes: "Summary gives account numbers with net debits and credits, for a third-party GL provider; Detail breaks costs down by element entry and employee and helps trace invalid accounts. Results Reported: payroll process costing, payment process costing, or both. Dates must include the effective date of the process (the process date for adjustments, balance adjustment costing, accruals, calculations, retro, QuickPay, voids and reversals; the process end date for the rest). Extract-based by default for new users; existing users run Switch Task Version. Detail at PYC-RPT-08 (p.79-82)", next: [S03]}
+          - {id: S03, name: "View a person's costing results", type: userTask, lane: PAYROLL_MGR, page: 71, notes: "Person Results or Person Process Results, Costing Results action; or Process Results Summary, where the graph shows entries in the default and suspense accounts. The Element Entry Result Identifier attribute separates several entries of one element; if it is not shown, add a rule in HCM Experience Design Studio making it Visible in the Run Results region. Run results can be exported (p.74, 78-79)", next: [S04]}
+          - {id: S04, name: "Do the results look right?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 82, next: [{to: E01, label: "Yes"}, {to: S05, label: "No"}]}
+          - {id: S05, name: "Find out why results differ between people", type: userTask, lane: PAYROLL_MGR, page: 82, notes: "Results can differ for people in the same position and department when costs are allocated differently at person costing or at element entry level. Identify which results differ; check Costing of Persons for the elements concerned; check the costing entered on those element entries for the run (p.82)", next: [E02]}
+          - {id: E01, name: "Results verified: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: PAYROLL_MGR, page: 82}
+          - {id: E02, name: "Correction needed: to PCS-COR-01 Correct Costing for Payroll Run Results", type: endEvent, lane: PAYROLL_MGR, page: 82}
+      - id: PCS-DST-03
+        name: "FAQs for Cost Run Results"
+        page: 82
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.82). One FAQ: costing results differ for employees in the same position and
+          department when costs are allocated to different accounts at the person costing or element
+          entry level; identify the differing results, check Costing of Persons, and check the element
+          entries of the run. Modelled in PCS-DST-02.
+      - id: PCS-DST-04
+        name: "Partial Period Accruals"
+        page: 75
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Calculate Partial Period Accruals (p.70, 75-78). Estimate costs when the last
+          payroll period overlaps two accounting periods, or an accounting period must be closed quickly
+          such as at quarter end. The process reuses a previous period's costs as if every calendar day
+          cost the same. The accrual is reversed when the actual period is costed. Oracle's example: a
+          weekly period from Saturday 29 July to Friday 4 August, process date 31 July, estimate 210:
+          accrual of three sevenths, 90, debited to the cost account and credited to the offset with
+          accounting date 31 July; the reversal is dated by the Accounting Date for Transfer to General
+          Ledger parameter (for example the period end, 4 August). The guide refers to an FAQ on accrual
+          percentages above 100 that is not in this PDF. An organization that closes months before the
+          payroll period ends will use this every month end. New row added in Sprint 7.
+        steps:
+          - {id: S01, name: "A payroll period overlaps two accounting periods, or an estimate is needed to close one", type: startEvent, lane: PAYROLL_MGR, page: 75, next: [S02]}
+          - {id: S02, name: "Create an end-of-month flow pattern", type: userTask, lane: PAYROLL_MGR, page: 75, notes: "Oracle suggests one flow with Calculate Partial Period Accruals, the Payroll Costing Results report (detail or summary), Transfer to Subledger Accounting and Create Accounting (draft or final)", next: [S03]}
+          - {id: S03, name: "Submit Calculate Partial Period Accruals", type: userTask, lane: PAYROLL_MGR, page: 75, notes: "Previous Period Date: any date in a past payroll period whose costs are a fair basis (usually the latest, an earlier one if the latest had unusual expenses; for an offset payroll the process finds the runs whose process dates fall in that period). Process Date: the effective date of the estimate; the share is the number of calendar days from the start of the period to this date. Optional Payroll Relationship Group and Element Group to limit the estimate. Optional Accrual Percentage Override: for example 20 estimates one working day out of five (1 divided by 5 times 100) instead of the 3 calendar days to month end (p.75, 77)", next: [S04]}
+          - {id: S04, name: "Estimate the costs and create the offset entry", type: serviceTask, lane: SYS_PYR, page: 75, app_service: "Partial Period Accrual", notes: "Costs each person for the referenced period as if each day cost the same, using calendar days not working days, and creates an offset entry used to reverse the accrual against the actual costs. Costs the referenced results placed in suspense or default to the same accounts (p.75)", next: [S05]}
+          - {id: S05, name: "Transfer to Subledger Accounting and create accounting", type: serviceTask, lane: SYS_PYR, page: 76, notes: "Transfer to Subledger Accounting creates the Partial Period Accrual and Partial Period Accrual Reversal transactions. The accrual uses the process date as its accounting date. The reversal uses the Accounting Date for Transfer to General Ledger: P process date of the run, EVE date earned (or the period end if none), or E date earned. Review draft entries, then run final (p.76-78)", next: [S06]}
+          - {id: S06, name: "Process the payroll for the full period", type: userTask, lane: PAYROLL_MGR, page: 76, notes: "Run the actual payroll and transfer it: it creates the actual costs and reverses the accrual entries. The actual run is dated by the same parameter (process date for P and EVE, date earned for E) (p.76-78)", next: [E01]}
+          - {id: E01, name: "Accrual in place: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: PAYROLL_MGR, page: 78}
+      - id: PCS-DST-05
+        name: "Reverse Transfer to Subledger Accounting"
+        page: 72
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Payroll Process that Reverses the Subledger Accounting (p.72-73). Use it when
+          Create Accounting was run in final mode before all payroll processing was complete. Submit it
+          for each payroll process that generated costs: reversing a regular run also reverses its
+          retroactive costing and cost adjustments, and QuickPay costs are not affected unless reversed
+          themselves. It also unlocks costs already imported to projects (PCS-SET-03). New row added in
+          Sprint 7.
+        steps:
+          - {id: S01, name: "Final accounting was created before payroll processing was complete", type: startEvent, lane: PAYROLL_MGR, page: 72, next: [S02]}
+          - {id: S02, name: "Submit Reverse Transfer to Subledger Accounting for each affected payroll process", type: serviceTask, lane: SYS_PYR, page: 72, app_service: "Reverse Transfer to Subledger Accounting", notes: "Parameters: Process Date (the effective date of the reversal, required), Payroll Process (the payroll flow that created the costs, required), optional Payroll Relationship Group, Process Configuration Group and Reason. It creates entries that cancel the original ones. For example reverse the semi-monthly run for 31 August without touching the QuickPay runs", next: [S03]}
+          - {id: S03, name: "Create Accounting in final mode to post the cancelling entries", type: serviceTask, lane: SYS_PYR, page: 72, notes: "Posts the reversing entries so the original entries are cancelled in General Ledger", next: [S04]}
+          - {id: S04, name: "Correct or complete the payroll processes", type: userTask, lane: PAYROLL_MGR, page: 72, notes: "The payroll cycle is unlocked: finish or fix the earlier processing, then cost and account again", next: [E01]}
+          - {id: E01, name: "Reversed: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: PAYROLL_MGR, page: 73}
+
+  - id: PCS-COR
+    name: "Correct Costing"
+    chapter: 5
+    page: 83
+    processes:
+      - id: PCS-COR-01
+        name: "Correct Costing for Payroll Run Results"
+        page: 83
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Correct Costing for Payroll Run Results (p.83-84). Costs in suspense or default
+          accounts, or wrong accounts, can be corrected before or after the run completes. The method
+          depends on whether the payroll is complete and on the number of records. If a message says a
+          later process locks the run results, roll that process back first. Oracle's examples: a
+          manager says an employee's wages should split between two cost centers for one period (a cost
+          adjustment, which does not change the setup), and a mid-year reorganization moves the parking
+          allowance to another department from 1 July after the last run on 15 July (update the element
+          eligibility effective 1 July, then Calculate Retroactive Costing).
+        steps:
+          - {id: S01, name: "Costs sit in suspense or default accounts, or are wrong: from PCS-DST-02 Cost Run Results", type: startEvent, lane: PAYROLL_MGR, page: 83, next: [S02]}
+          - {id: S02, name: "Is the payroll complete, with payments made and costing finished?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 83, notes: "Complete means your enterprise processes payments straight after reviewing, and does costing corrections later", next: [{to: S03, label: "No"}, {to: S06, label: "Yes"}]}
+          - {id: S03, name: "How many records?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 83, next: [{to: S04, label: "A few"}, {to: S05, label: "Many"}]}
+          - {id: S04, name: "Correct the setups, mark the records for retry and retry the payroll", type: userTask, lane: PAYROLL_MGR, page: 83, notes: "For a few records, such as allocations that do not total 100 percent. If a process locks the results, roll it back first", next: [E01]}
+          - {id: S05, name: "Roll back the payroll calculation, correct the setups and rerun", type: userTask, lane: PAYROLL_MGR, page: 83, notes: "For numerous records, such as an invalid account number", next: [E01]}
+          - {id: S06, name: "A few records for one person, or a setup change?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 83, next: [{to: E02, label: "A few records, open accounting period"}, {to: E03, label: "Many errors or a setup change"}]}
+          - {id: E01, name: "Corrected before completion: to PCS-DST-01 Calculate Cost Distributions", type: endEvent, lane: PAYROLL_MGR, page: 83}
+          - {id: E02, name: "Cost adjustment: to PCS-COR-03 Adjust Payroll Costs", type: endEvent, lane: PAYROLL_MGR, page: 83}
+          - {id: E03, name: "Retroactive costing: to PCS-COR-02 Retroactive Costing", type: endEvent, lane: PAYROLL_MGR, page: 84}
+      - id: PCS-COR-02
+        name: "Retroactive Costing"
+        page: 85
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Retroactive Costing (p.85). Two processes cost retroactively, and only these two:
+          Recalculate Payroll for Retroactive Changes (costs retroactive pay results and records the
+          difference for the current period) and Calculate Retroactive Costing (recalculates costs after
+          costing setups change). If expected costing results do not appear, check there are costing
+          setups for each retroactive element. Calculate Retroactive Costing does not prorate costing
+          for setup changes made within a period. The retro pay mechanics themselves are PYC-RPT-10, and
+          it matters for the business's collective-agreement increases that the retro elements are costed.
+        steps:
+          - {id: S01, name: "Retroactive pay was recalculated, or costing setups were corrected", type: startEvent, lane: PAYROLL_MGR, page: 85, next: [S02]}
+          - {id: S02, name: "Which?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 85, next: [{to: S03, label: "Retroactive pay"}, {to: S04, label: "A change to costing setups"}]}
+          - {id: S03, name: "Recalculate Payroll for Retroactive Changes costs the retro results", type: serviceTask, lane: SYS_PYR, page: 85, app_service: "Recalculate Payroll for Retroactive Changes", notes: "Calculates retroactive pay, costs the retro results and records the difference between the original entry and the retro result for the current period. If results are missing, confirm costing setups exist for each retroactive element (p.85). Pay mechanics at PYC-RPT-10", next: [E01]}
+          - {id: S04, name: "Submit Calculate Retroactive Costing", type: serviceTask, lane: SYS_PYR, page: 85, app_service: "Calculate Retroactive Costing", notes: "Process Start Date: when the setup update takes effect. Process End Date: the end of the current payroll period, used as the accounting date. It compares recalculated and original entries and, where they differ, offsets the original and creates new entries in the current period. Does not prorate for setup changes made inside a period (p.85)", next: [E01]}
+          - {id: E01, name: "Retro costing done: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: SYS_PYR, page: 85}
+      - id: PCS-COR-03
+        name: "Adjust Payroll Costs"
+        page: 86
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Adjust Payroll Costs and the FAQs for Correct Costing (p.86-89). A cost adjustment
+          corrects missing or incomplete account numbers, or the allocated amounts or percentages, for
+          the current run only: the next run uses the original setup, so update the setup to repeat the
+          change. Audit trail: rolling back or retrying removes the audit of the entries it replaced;
+          reversing negates entries but keeps an audit trail; adjusting or retroactive costing keeps the
+          original entries. Final accounting cannot be rolled back, so after it use an adjustment or
+          retro costing for run costs and enter payment cost corrections directly in General Ledger
+          (PCS-ACC-01).
+        steps:
+          - {id: S01, name: "A costing result for one person must be corrected", type: startEvent, lane: PAYROLL_MGR, page: 86, next: [S02]}
+          - {id: S02, name: "Have prepayments started or accounting entries been created?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 88, next: [{to: S03, label: "No"}, {to: S04, label: "Yes"}]}
+          - {id: S03, name: "Correct the entry, mark the record for retry and retry the calculation", type: userTask, lane: PAYROLL_MGR, page: 88, notes: "From Person Process Results or Person Results, Costing Results action, select the rows, Adjust Cost for a Person, correct, then Mark for Retry and retry the payroll calculation. This route loses the audit trail of the replaced entries (p.88)", next: [E01]}
+          - {id: S04, name: "Open Adjust Cost for a Person", type: userTask, lane: PAYROLL_MGR, page: 86, notes: "Process Results Summary, the Calculate Payroll process, find the person, Costing Results action, then the Adjust Cost for a Person button; or the same from Person Results (p.86, 88)", next: [S05]}
+          - {id: S05, name: "Select the rows and enter the corrected amount or percentage", type: userTask, lane: PAYROLL_MGR, page: 86, notes: "Several rows selected get the same adjustment. To allocate to more accounts, add accounts. The adjustment creates an offset for the original costing entry", next: [S06]}
+          - {id: S06, name: "Transfer to Subledger Accounting", type: serviceTask, lane: SYS_PYR, page: 86, app_service: "Transfer to Subledger Accounting", next: [S07]}
+          - {id: S07, name: "Create Draft Accounting and then Create Final Accounting", type: serviceTask, lane: SYS_PYR, page: 86, app_service: "Create Accounting", notes: "Distributes the costing results (detail at PCS-ACC-02)", next: [S08]}
+          - {id: S08, name: "Update the costing setup if the same change is needed later", type: userTask, lane: PAYROLL_MGR, page: 86, notes: "Cost adjustments appear on the payroll flow's summary and the Payroll Checklist, not in the flow search. The adjustment applies to this run only (p.86, 89)", next: [E02]}
+          - {id: E01, name: "Corrected by retry: to PCS-DST-01 Calculate Cost Distributions", type: endEvent, lane: PAYROLL_MGR, page: 88}
+          - {id: E02, name: "Adjustment accounted: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: PAYROLL_MGR, page: 86}
+      - id: PCS-COR-04
+        name: "Corrective Actions for Payroll Costing Results"
+        page: 86
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Corrective Actions for Payroll Costing Results (p.86-87): three worked scenarios.
+          Review the element entry costing before changing setups, because entry-level costing overrides
+          everything except the priority account. The future-change scenario is the one that recurs at
+          year end or when a funding source closes.
+        steps:
+          - {id: S01, name: "A costing result is wrong or a funding account is changing", type: startEvent, lane: PAYROLL_MGR, page: 86, next: [S02]}
+          - {id: S02, name: "Which scenario?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 86, next: [{to: S03, label: "An element is charged to the wrong department"}, {to: S04, label: "Costs are in the default account"}, {to: S05, label: "An account will close and costing must change"}]}
+          - {id: S03, name: "Review and correct the incorrect costing", type: userTask, lane: PAYROLL_MGR, page: 86, notes: "From Person Process Results or Person Results choose Costing Results; find the element; review the costing setup including any costing entered on the person's element entry for the run; then correct by payroll phase (a cost adjustment, or correct and retry the record). Oracle's example: a housing allowance charged to the wrong department (p.86-87)", next: [E01]}
+          - {id: S04, name: "Correct the unallocated costing", type: userTask, lane: PAYROLL_MGR, page: 87, notes: "On Process Results Summary click the Default Account bar of the graph; find the records where allocated costs total below 100 percent; update the setup, for example the percentages on Person Costing for a wage split over two departments; then retry the record or process a cost adjustment (p.87)", next: [E01]}
+          - {id: S05, name: "Update the costing for the future change", type: userTask, lane: PAYROLL_MGR, page: 87, notes: "Oracle's example: an account funding project salaries closes at quarter end. Find the latest period's costing to see which departments, positions and workers use it; on Manage Costing of Elements find records with the closing account; update the wage element's costing with the date the new setup takes effect and the new account number (p.87)", next: [E01]}
+          - {id: E01, name: "Costing corrected: to PCS-DST-01 Calculate Cost Distributions", type: endEvent, lane: PAYROLL_MGR, page: 87}
+      - id: PCS-COR-05
+        name: "FAQs for Correct Costing"
+        page: 87
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.87-89), FAQs for Correct Costing. Cost a balance adjustment with Costing of
+          Balance Adjustment after the adjustment or later, with start and process dates. Results can be
+          corrected from Person Results only if prepayments and accounting have not started (adjust,
+          retry); otherwise use a cost adjustment or retroactive costing. Audit trail: roll back or
+          retry removes it, a reversal keeps it, an adjustment or retro costing keeps the original
+          entries. To change costing for a period: for a few people update their element entry costing
+          before the run; for many, update the costing setups from the effective date. A cost adjustment
+          submitted from the Cost Distribution page is found on Person Process Results, and all
+          adjustments are listed in the Payroll Checklist, not in flow search. Modelled in PCS-COR-01 to
+          COR-04.
+  - id: PCS-PAY
+    name: "Costing and Reconciling Payments"
+    chapter: 6
+    page: 91
+    processes:
+      - id: PCS-PAY-01
+        name: "Cost Payroll Payments"
+        page: 91
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Cost Payroll Payments, with Calculate Costing of Payments and Costing of
+          Unreconciled and Voided Payments (p.69-71, 91-92). Costing of payments uses ONLY the Costing
+          of Payment Sources setup, never the hierarchy. Without reconciliation it debits the payroll
+          liability and credits cash. With reconciliation it first debits liability and credits cash
+          clearing, then after reconciliation debits cash clearing and credits cash. Voiding an
+          unreconciled payment, or one already reconciled, creates reversing entries. If the payment
+          processes ran with a consolidation group and no payroll, run this with no payroll too. This
+          row is the payroll side of the seam with Cash Management (C2C-CSH). It receives handoffs from
+          PYC-RUN-05, 08, 09 and 10 and PYC-RPT-08.
+        steps:
+          - {id: S01, name: "Payments are made: from PYC-RUN-08 Payments", type: startEvent, lane: PAYROLL_MGR, page: 91, next: [S02]}
+          - {id: S02, name: "Submit Calculate Costing of Payments", type: serviceTask, lane: SYS_PYR, page: 91, app_service: "Calculate Costing of Payments", notes: "From the payroll checklist. Costs prepayments, QuickPay prepayments, external payments, voided and canceled payments and the rollup payments from the Third-Party Payment Rollup. Frequency follows accounting practice; most enterprises cost before or on the payment date. Use the Consolidation Group parameter to simplify post processing. If payments were reconciled, resubmit a few days after the payment date to cost the reconciled payments, and on the last business day of the month or bank statement cycle (p.91)", next: [S03]}
+          - {id: S03, name: "Verify the costing results for payments", type: userTask, lane: PAYROLL_MGR, page: 92, notes: "On Person Process Results or Person Results. With reconciliation there is a lag between issue and clearing, for example for cheques", next: [S04]}
+          - {id: S04, name: "Are the results wrong?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 92, notes: "Most enterprises settle account errors during implementation", next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+          - {id: S05, name: "Roll back, fix the payment source costing and resubmit", type: userTask, lane: PAYROLL_MGR, page: 92, notes: "Roll back Costing of Payments for the records costed to the wrong account, update the costing setup of the payment source, resubmit: the process negates the original costing and creates the correct one (p.92)", next: [S06]}
+          - {id: S06, name: "Are payments reconciled in Cash Management?", type: exclusiveGateway, lane: PAYROLL_MGR, page: 91, next: [{to: E01, label: "Yes"}, {to: E02, label: "No"}]}
+          - {id: E01, name: "Reconcile: to PCS-PAY-02 Reconcile Payroll Payments", type: endEvent, lane: PAYROLL_MGR, page: 92}
+          - {id: E02, name: "Account for the costs: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: PAYROLL_MGR, page: 92}
+      - id: PCS-PAY-02
+        name: "Reconcile Payroll Payments"
+        page: 92
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Reconcile Payroll Payments (p.92-95), with the Cash Management steps detailed in
+          the Credit to Cash catalog: loading the statement is C2C-CSH-02 Manage Bank Statements and
+          reconciling is C2C-CSH-04 Manage Reconciliation. This is a handoff seam, not a shared chapter:
+          payroll costs the payments before and after, and Cash Management matches the bank statement in
+          between. A difference within the tolerance rules is marked reconciled and its journal goes
+          from Cash Management to General Ledger, not through payroll; a difference outside tolerance
+          must be resolved by the payroll manager and cash manager. Setup is in PCS-SET-02. Cleared
+          status: Cleared applies to payments not reconciled or that do not normally need it, such as
+          cash and EFT; Not Cleared applies to payments awaiting reconciliation or that failed it.
+        steps:
+          - {id: S01, name: "Payments are costed and the bank statement is due: from PCS-PAY-01 Cost Payroll Payments", type: startEvent, lane: PAYROLL_MGR, page: 92, next: [S02]}
+          - {id: S02, name: "Calculate Costing of Payments for new payments", type: serviceTask, lane: SYS_PYR, page: 92, app_service: "Calculate Costing of Payments", notes: "Creates costs that debit the payroll liability account and credit the cash clearing account, for every uncosted payment in the dates: unreconciled, reconciled, void, canceled and external (p.92-93)", next: [S03]}
+          - {id: S03, name: "Transfer Payments Information to Cash Management", type: serviceTask, lane: SYS_PYR, page: 93, app_service: "Transfer Payments Information to Cash Management", notes: "Submit after the payment files are sent to the banks", next: [S04]}
+          - {id: S04, name: "Load the bank statement", type: userTask, lane: CASH_MGR, page: 93, notes: "Cash Management: a statement that covers the payroll period. Detail at C2C-CSH-02 Manage Bank Statements", next: [S05]}
+          - {id: S05, name: "Reconcile the payments automatically or manually", type: userTask, lane: CASH_MGR, page: 93, notes: "Cash Management matching and tolerance rule sets set up in PCS-SET-02. Detail at C2C-CSH-04 Manage Reconciliation. Monitor on the Overview and Manage Bank Statement pages", next: [S06]}
+          - {id: S06, name: "Is there a discrepancy outside tolerance?", type: exclusiveGateway, lane: CASH_MGR, page: 94, notes: "Within tolerance: the payment is marked reconciled and the difference goes to the reconciliation differences account in General Ledger, through Cash Management rather than payroll", next: [{to: S07, label: "Yes"}, {to: S08, label: "No"}]}
+          - {id: S07, name: "Resolve the discrepancy between the payroll manager and the cash manager", type: userTask, lane: PAYROLL_MGR, page: 94, next: [S08]}
+          - {id: S08, name: "Monitor the reconciliation status", type: userTask, lane: PAYROLL_MGR, page: 95, notes: "Person Process Results or Person Results: amounts distributed from the liability, cash clearing and cash accounts, and the cash clearing status (Cleared or Not Cleared)", next: [S09]}
+          - {id: S09, name: "Calculate Costing of Payments for the reconciled payments", type: serviceTask, lane: SYS_PYR, page: 93, app_service: "Calculate Costing of Payments", notes: "After the payments clear, typically near the end of the accounting period: debits the cash clearing account and credits the cash account (p.93)", next: [E01]}
+          - {id: E01, name: "Payments reconciled and costed: to PCS-ACC-01 Distribute Payroll Accounting", type: endEvent, lane: SYS_PYR, page: 93}
+
+  - id: PCS-ACC
+    name: "Distribute Accounting"
+    chapter: 7
+    page: 97
+    processes:
+      - id: PCS-ACC-01
+        name: "Distribute Payroll Accounting"
+        page: 97
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Distribute Payroll Accounting (p.97-98) and the FAQs (p.103). The path: transfer
+          costing results to Subledger Accounting (one transaction number for each person's results; a
+          QuickPay gives two, one for the calculation and one for the payment), create and review draft
+          journal entries, then create, transfer and post final entries. Final mode cannot be rolled
+          back. After it, correct a costed run result with a cost adjustment or retroactive costing, and
+          a costed payment result with a direct adjustment in General Ledger. The cleanest control for
+          the business is a manual task in the flow where the Financial Director verifies costing before the
+          transfer, as the flow guide suggests (PCS-INT-04).
+        steps:
+          - {id: S01, name: "Costing results are ready to be accounted: from PCS-DST-02, PCS-PAY-01, PCS-PAY-02 or PCS-COR-03", type: startEvent, lane: PAYROLL_MGR, page: 97, next: [S02]}
+          - {id: S02, name: "Transfer the costing results to Subledger Accounting", type: serviceTask, lane: SYS_PYR, page: 97, app_service: "Transfer to Subledger Accounting", notes: "Creates a transaction number for each person's results; use it on Review Journal Entries. A QuickPay creates two numbers, one for the payroll calculation and one for the payment (p.97)", next: [S03]}
+          - {id: S03, name: "Create Accounting in draft mode", type: serviceTask, lane: SYS_PYR, page: 97, app_service: "Create Accounting", notes: "Detail at PCS-ACC-02. Draft can be resubmitted, final entries cannot", next: [S04]}
+          - {id: S04, name: "Review the draft journal entries", type: userTask, lane: GL_MGR, page: 97, notes: "On Review Journal Entries or in the Create Accounting Execution report. Usually reviewed after new accounts, payrolls or elements. Detail at PCS-ACC-03", next: [S05]}
+          - {id: S05, name: "Do the entries need correcting?", type: exclusiveGateway, lane: GL_MGR, page: 97, next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+          - {id: S06, name: "Roll back the transfer, correct the costing, transfer again and redo the draft", type: userTask, lane: PAYROLL_MGR, page: 97, notes: "Roll back Transfer to Subledger Accounting from the flow checklist, fix the costing, resubmit the transfer and the draft Create Accounting", next: [S04]}
+          - {id: S07, name: "Create Accounting in final mode to transfer and post to General Ledger", type: serviceTask, lane: SYS_PYR, page: 98, app_service: "Create Accounting", notes: "After this completes you cannot roll back the posted entries", next: [S08]}
+          - {id: S08, name: "Is a posted result wrong?", type: exclusiveGateway, lane: GL_MGR, page: 98, next: [{to: S09, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S09, name: "Correct it by type of result", type: userTask, lane: PAYROLL_MGR, page: 98, notes: "A costed run result: process a cost adjustment or retroactive costing, then transfer and create accounting again (draft to review, final to post). A costed payment result: enter adjustments directly in General Ledger. If final accounting ran too early, reverse the transfer (PCS-DST-05)", next: [S02]}
+          - {id: E01, name: "Payroll accounting posted to General Ledger", type: endEvent, lane: GL_MGR, page: 98}
+      - id: PCS-ACC-02
+        name: "Create Accounting Results"
+        page: 98
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Create Accounting Results (p.98-101). Run Create Accounting from Scheduled
+          Processes in draft mode to review, then in final mode to transfer and post. Costs process
+          category: run costs such as QuickPay, cost adjustments, retroactive costing and partial period
+          accruals; Payment Costs: prepayment based costs, EFT, reconciled, voided or reversed payments;
+          leave blank for all. Accounting dates: payroll calculation, QuickPay, void and cost adjustment
+          use the process date; retroactive costing and estimate costing use the process end date;
+          reversals and balance adjustment costing use the Reversal and Balance Adjustment Accounting
+          Date parameter (T or P); reversals of cleared payments reconciled in Cash Management use the
+          date the payment cleared. An error or warning arises for a closed accounting period, a summary
+          account, or a closed or inactive account.
+        steps:
+          - {id: S01, name: "Journal entries must be created from the costing results", type: startEvent, lane: GL_MGR, page: 98, next: [S02]}
+          - {id: S02, name: "Confirm the prerequisites", type: userTask, lane: GL_MGR, page: 98, notes: "Subledger Accounting set up for payroll costing; data roles generated with the Global Payroll Template for Payroll Security in the Authorization Policy Manager and assigned by HCM role provisioning; a ledger on each payroll on Manage Payroll Definitions; the transfer option set when costing elements and payment sources (p.98)", next: [S03]}
+          - {id: S03, name: "Submit Create Accounting from Scheduled Processes", type: userTask, lane: GL_MGR, page: 99, notes: "Navigator, Scheduled Processes, Schedule New Process. Parameters: Subledger Application Payroll; Ledger; Process Category (Costs or Payment Costs; blank for all); End Date; Accounting Mode (Draft or Final); Process Events (All, or Invalid or Error to reprocess); Report Style (Summary, Detail or none); Transfer to General Ledger and Post in General Ledger (Yes only for Final); Journal Batch; Include User Transaction Identifier (shows the transfer's transaction IDs on the report) (p.99-100)", next: [S04]}
+          - {id: S04, name: "Create the journal entries", type: serviceTask, lane: SYS_PYR, page: 100, app_service: "Create Accounting", notes: "The accounting date depends on the costing process (see the row notes)", next: [S05]}
+          - {id: S05, name: "Are there errors or warnings?", type: exclusiveGateway, lane: GL_MGR, page: 101, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S06, name: "Resolve the cause and reprocess", type: userTask, lane: GL_MGR, page: 101, notes: "Closed accounting period, a summary account, or a closed or inactive account. Resubmit with Process Events set to Invalid or Error. Draft entries can be regenerated; final entries cannot, so correct them in General Ledger or by corrective costing processes (p.100-101)", next: [E01]}
+          - {id: E01, name: "Entries created: to PCS-ACC-03 Review Journal Entries", type: endEvent, lane: GL_MGR, page: 101}
+      - id: PCS-ACC-03
+        name: "Review Journal Entries"
+        page: 101
+        node_type: process
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: >-
+          Built from Review Journal Entries (p.101-102) and the FAQ on hiding person details (p.105). By
+          default the person's name is NOT shown in subledger and general ledger entries or drill-downs:
+          parameter ORA_PAY_XLA_HIDE_PERSON_DETAIL, Y or unset hides, N shows, and the same behaviour is
+          set by the process configuration Hide person details in SLA and drill down costing results (N
+          to show). That default suits privacy; changing it is a Business decision.
+        steps:
+          - {id: S01, name: "Draft entries exist: from PCS-ACC-02 Create Accounting Results", type: startEvent, lane: GL_MGR, page: 101, next: [S02]}
+          - {id: S02, name: "Open Review Journal Entries", type: userTask, lane: GL_MGR, page: 101, notes: "Needs the data roles from the prerequisites. Required fields: the Ledger associated with the payroll definition, Journal Source Payroll, and a Date range such as the payroll or accounting period. Results are listed by transaction date and number and by event class (p.101-102)", next: [S03]}
+          - {id: S03, name: "Look for one person's entries?", type: exclusiveGateway, lane: GL_MGR, page: 102, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+          - {id: S04, name: "Find the subledger transaction number for the person", type: userTask, lane: PAYROLL_MGR, page: 102, notes: "Search Person Costing, on Person Process Results choose Transfer to Subledger in the Process field, find the transaction by the process date used for the transfer, copy the Subledger Transaction Number, and enter it on Review Journal Entries (p.102)", next: [S05]}
+          - {id: S05, name: "Check the costing details behind a journal line", type: userTask, lane: GL_MGR, page: 102, notes: "Select the transaction line to see the Transaction Summary, View Transaction for the person, process, element and cost account details, expand the line for more, and for Payment Cost events the element, account and debit and credit amounts. Person name and number show only if the hide-person-details setting is N", next: [E01]}
+          - {id: E01, name: "Entries reviewed: to PCS-ACC-01 Distribute Payroll Accounting for the final run", type: endEvent, lane: GL_MGR, page: 102}
+
+  - id: PCS-FAQ
+    name: "FAQs"
+    chapter: 8
+    page: 103
+    processes:
+      - id: PCS-FAQ-01
+        name: "FAQs on Payroll Costing"
+        page: 103
+        node_type: reference
+        primary_role: PAYROLL_MGR
+        relevance: standard
+        notes: >-
+          Reference row (p.103-105), FAQs. Payroll actions costed within the process: payroll run,
+          QuickPay, reversal; costed by separate processes afterwards: payments and balance adjustments.
+          Draft versus final accounting: draft creates entries to review and you can roll back the
+          transfer and run again; final transfers and posts and cannot be rolled back. Allocating splits
+          one object's cost across accounts (PCS-ALC-01); distributing adds an element's cost to a group
+          of elements (PCS-SET-07). Parameter Distributed costing to use set element eligibility, set to
+          Y in the Default Group, makes distributed costing use the distribution group members' element
+          eligibility below the distributed element's eligibility even when the distributed element has
+          segment values; this changes the default described in PCS-SET-09, so decide it before
+          building. Parameter Distributed costing for a retroactive element uses normal elements
+          (default Y). Person details in subledger drill-downs are hidden by default (PCS-ACC-03).
+          Cross-validation rules should be set up in payroll BEFORE the first payroll run, mirroring the
+          Financials rules, so invalid combinations never reach the subledger or ledger; copy them into
+          General Ledger rules later, or rebuild a third-party system's validations as payroll rules
+          (PCS-SET-04).

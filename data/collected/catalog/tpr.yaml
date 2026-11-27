@@ -1,0 +1,1122 @@
+# Process catalog -- Enhanced Talent Profiles (TPR). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: TPR
+  name: Enhanced Talent Profiles
+  product: Oracle Fusion Cloud Talent Management
+  title: Using Enhanced Talent Profiles
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/talent-management/fauep/using-enhanced-talent-profiles.pdf
+  source_part_no: G34436-04
+  source_file: fauep_using-enhanced-talent-profiles.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/talent-management/fauep/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/tpr_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited
+    as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: TPR-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: TPR-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: TPR-IHP
+  name: Introduction to Oracle Cloud HCM Profile Management
+  chapter: 1
+  page: 1
+  processes:
+  - id: TPR-IHP-01
+    name: Oracle Cloud HCM Profile Management
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Start profile management setup, type: startEvent, lane: HR_SPEC, page: 1, next: [S02]}
+      - {id: S02, name: "Which scheduled process to run?", type: exclusiveGateway, lane: HR_SPEC, page: 1, next: [{to: S03, label: Propagate Dynamic Skills to Workers}, {to: S04, label: Synchronize Talent Data for AI Recommendations}, {to: S05, label: Manage Best Fit Batch Process}, {to: S06, label: Purge Skill Endorsement Requests}, {to: S07, label: Delete Skill Endorsements and Recalculate Skill Confirmations}, {to: S08, label: Update Profile Search Keywords}, {to: S09, label: Optimize Profile Search Keywords Index}, {to: S10, label: Synchronize Profile Search Keywords Index}]}
+      - {id: S03, name: Propagate core and role skills to workers, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: S04, name: Upload talent data to cloud storage for AI models, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: S05, name: Run best-fit analysis and persist results, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: S06, name: Purge endorsement requests, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: S07, name: Delete invalid endorsements and recalculate confirmations, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: S08, name: Update the profiles search keyword table, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: S09, name: Optimize the profiles search keyword index, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: S10, name: Synchronize profiles search keyword indexes, type: userTask, lane: HR_SPEC, page: 1, next: [E01]}
+      - {id: E01, name: Scheduled process completed, type: endEvent, lane: HR_SPEC, page: 1}
+  - id: TPR-IHP-02
+    name: Overview of Enhanced Talent Profile Scheduled Processes
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-IHP-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: TPR-PRM
+  name: Profile Management
+  chapter: 2
+  page: 3
+  processes:
+  - id: TPR-PRM-01
+    name: Profile Management Explained
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Define talent profile requirements, type: startEvent, lane: HR_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: Configure Profile Management components, type: userTask, lane: HR_SPEC, page: 3, notes: "Configuration options include the content library, profiles and profile types, content subscribers, and rating models.", next: [E01]}
+      - {id: E01, name: Profile Management configured, type: endEvent, lane: SYS_HCM, page: 3}
+  - id: TPR-PRM-02
+    name: 'Profile Management Components: How They Work Together'
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Identify which Profile Management component to configure, type: startEvent, lane: HR_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: "Which component to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 3, next: [{to: E01, label: content library}, {to: E02, label: profiles and profile types}, {to: E03, label: content subscribers}, {to: E04, label: rating models}]}
+      - {id: E01, name: Configure the content library, type: endEvent, lane: HR_SPEC, page: 3}
+      - {id: E02, name: Configure profiles and profile types, type: endEvent, lane: HR_SPEC, page: 3}
+      - {id: E03, name: Configure content subscribers, type: endEvent, lane: HR_SPEC, page: 3}
+      - {id: E04, name: Configure rating models, type: endEvent, lane: HR_SPEC, page: 3}
+- id: TPR-RAM
+  name: Rating Models
+  chapter: 3
+  page: 5
+  processes:
+  - id: TPR-RAM-01
+    name: Rating Models
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Use rating models to rate employees on performance and proficiency, type: startEvent, lane: HR_SPEC, page: 5, next: [S02]}
+      - {id: S02, name: Create a rating model using Profile Rating Models task, type: userTask, lane: HR_SPEC, page: 5, notes: Navigate to the Profiles work area and use the Profile Rating Models task., next: [S03]}
+      - {id: S03, name: Attach rating models to content sections in person profile, type: userTask, lane: HR_SPEC, page: 5, notes: "Rate employees on items within the type (e.g., Communication profile item within Competencies content section).", next: [S04]}
+      - {id: S04, name: Specify target proficiency levels for model profiles, type: userTask, lane: HR_SPEC, page: 5, notes: "Compare model profiles to employees' profiles. Managers determine best person suited; employees identify suitable positions and skill gaps.", next: [S05]}
+      - {id: S05, name: Configure rating model components, type: userTask, lane: HR_SPEC, page: 5, notes: "Include Rating Levels, Review Points, Rating Categories, and Distributions as needed.", next: [S06]}
+      - {id: S06, name: Define rating levels for Performance Management models, type: userTask, lane: HR_SPEC, page: 5, notes: "For performance management models: define numeric ratings (especially calculated ones), use whole numbers with highest number indicating best rating. Define in Skills Center content section.", next: [E01]}
+      - {id: E01, name: Rating model configured and ready for use, type: endEvent, lane: HR_SPEC, page: 5}
+  - id: TPR-RAM-02
+    name: Rating Levels
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Rating models needed for employee performance and proficiency, type: startEvent, lane: HR_SPEC, page: 5, next: [S02]}
+      - {id: S02, name: Attach rating models to person profile content sections, type: userTask, lane: HR_SPEC, page: 5, notes: "For example, rate employees on the Communication profile item within the Competencies content section. Also used for model profiles to specify target proficiency levels.", next: [S03]}
+      - {id: S03, name: Use rating models for performance and potential analysis, type: userTask, lane: HR_SPEC, page: 5, notes: "Managers compare model profiles to employees' profiles to determine best person suited. Employees compare their profile to model profiles to identify suitable positions and skill gaps.", next: [S04]}
+      - {id: S04, name: Define Rating Levels for Performance Management models, type: userTask, lane: HR_SPEC, page: 5, notes: "For performance management rating models, define numeric ratings using whole numbers with the highest number indicating the best rating. Determines high and low ratings in analytics. Must be defined for Skills Center content section.", next: [S05]}
+      - {id: S05, name: Create Rating Model via Profile Rating Models task, type: userTask, lane: HR_SPEC, page: 6, notes: "Go to Profiles work area, find Profile Rating Models task. Click Create on the Profile Rating Models page.", next: [S06]}
+      - {id: S06, name: Configure rating model fields and Rating Levels tab, type: userTask, lane: HR_SPEC, page: 6, notes: "Complete fields on Create Rating Model page using defaults where indicated. On the rating levels tab, complete fields as shown in table.", next: [S07]}
+      - {id: S07, name: Rating model created and configured, type: endEvent, lane: HR_SPEC, page: 6}
+  - id: TPR-RAM-03
+    name: Review Points
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Review Points", type: startEvent, lane: HR_SPEC, page: 6, next: [S01]}
+      - {id: S01, name: Define review points for rating models, type: userTask, lane: HR_SPEC, page: 6, next: [S02]}
+      - {id: S02, name: Define review points and point ranges for rating model, type: userTask, lane: HR_SPEC, page: 6, notes: "Review points and point ranges are used to calculate ratings. The method can be average, sum, or band calculation.", next: [S03]}
+      - {id: S03, name: Create Rating Model, type: userTask, lane: HR_SPEC, page: 6, notes: "Use the Profiles work area. Complete fields as shown in table: Code (Citizenship), Rating Name (Corporate), Description (Rating model for corporate citizenship). Use default values except where indicated.", next: [S04]}
+      - {id: S04, name: Complete rating levels fields, type: userTask, lane: HR_SPEC, page: 6, notes: Use the rating levels tab. Complete fields as shown in table., next: [E01]}
+      - {id: E01, name: "Rating Model created: to GHR-RAM-03 Review Points", type: endEvent, lane: SYS_HCM, page: 6}
+  - id: TPR-RAM-04
+    name: Rating Categories
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Rating Categories setup needed for analysis tools, type: startEvent, lane: HR_SPEC, page: 6, next: [S02]}
+      - {id: S02, name: Group rating levels into categories for analysis tools, type: userTask, lane: HR_SPEC, page: 6, notes: "Categories become labels for analytics (e.g., box chart). Do not change after setup as it affects analytics.", next: [S03]}
+      - {id: S03, name: Create Rating Model, type: userTask, lane: HR_SPEC, page: 6, notes: Complete fields in the table. Use defaults except where indicated., next: [S04]}
+      - {id: S04, name: Define review points and point ranges for rating model, type: userTask, lane: HR_SPEC, page: 6, notes: "Used to calculate ratings. Used in performance documents that use average, sum, or band calculation method.", next: [S05]}
+      - {id: S05, name: Complete rating levels tab fields, type: userTask, lane: HR_SPEC, page: 6, notes: Complete the following fields as shown in the table., next: [S06]}
+      - {id: S06, name: Rating Model created and configured, type: endEvent, lane: HR_SPEC, page: 6}
+  - id: TPR-RAM-05
+    name: Distributions
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Distributions", type: startEvent, lane: HR_SPEC, page: 6, next: [S01]}
+      - {id: S01, name: Define review points and point ranges, type: userTask, lane: HR_SPEC, page: 6, next: [S02]}
+      - {id: S02, name: Set up rating categories, type: userTask, lane: HR_SPEC, page: 6, notes: "Group rating levels into categories such as low, medium, and high for analysis tools. Do not change after setup.", next: [S03]}
+      - {id: S03, name: Configure distribution values, type: userTask, lane: HR_SPEC, page: 6, notes: "Set targeted minimum and maximum percentage of employees for each rating level. Compensation Management uses direct settings; Performance Management may use Target Ratings Distribution task.", next: [S04]}
+      - {id: S04, name: Create Rating Model, type: userTask, lane: HR_SPEC, page: 6, notes: "Navigate to Profiles work area > Profile Rating Models task. Click Create. Complete fields: Code (Citizenship), Rating Name (Corporate), Description (Rating model for corporate citizenship). Use defaults where indicated.", next: [S05]}
+      - {id: S05, name: Configure rating levels, type: userTask, lane: HR_SPEC, page: 6, notes: Complete fields on the rating levels tab as shown in the table. Use defaults where indicated., next: [E01]}
+      - {id: E01, name: Rating Model created and configured, type: endEvent, lane: HR_SPEC, page: 6}
+  - id: TPR-RAM-06
+    name: How to Create a Rating Model
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How to Create a Rating Model", type: startEvent, lane: HR_SPEC, page: 6, next: [S01]}
+      - {id: S01, name: Navigate to Profiles work area, type: userTask, lane: HR_SPEC, page: 6, next: [S02]}
+      - {id: S02, name: Find the Profile Rating Models task, type: userTask, lane: HR_SPEC, page: 6, next: [S03]}
+      - {id: S03, name: Click Create on the Profile Rating Models page, type: userTask, lane: HR_SPEC, page: 6, next: [S04]}
+      - {id: S04, name: Complete the fields on the Create Rating Model page, type: userTask, lane: HR_SPEC, page: 6, notes: "Use default values except where indicated. Fields include Code (Citizenship), Rating Name (Corporate), and Description (Rating model for corporate citizenship).", next: [S05]}
+      - {id: S05, name: Complete the fields on the rating levels tab, type: userTask, lane: HR_SPEC, page: 7, notes: "Fields include Rating Level Name and Short Description. Levels range from 1 to 5 with descriptions such as Demonstrates limited or unused influence (Level 1) up to Demonstrates high level of influence and can operate effectively in all environments (Level 5).", next: [S06]}
+      - {id: S06, name: Click Save and Close, type: userTask, lane: HR_SPEC, page: 7, next: [E01]}
+      - {id: E01, name: Rating Model created successfully, type: endEvent, lane: HR_SPEC, page: 7}
+  - id: TPR-RAM-07
+    name: How to Delete Rating Model Rating Levels
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How to Delete Rating Model Rating Levels", type: startEvent, lane: HR_SPEC, page: 7, next: [S01]}
+      - {id: S01, name: Enable a sandbox and make sure that Page Composer is available, type: userTask, lane: HR_SPEC, page: 7, notes: "The Rating Model is maintained by an HR Specialist. There is currently no way in the application to provide validations to catch where the Rating Levels is used, so the Delete button is hidden out of the box.", next: [S02]}
+      - {id: S02, name: Use the Expression Editor to enable the Delete button, type: userTask, lane: HR_SPEC, page: 7, notes: "The Rating Model is a user setup and is maintained by an HR Specialist. Profiles is a core product, and the Rating Model is part of the Content Library that can be consumed by other applications.", next: [S03]}
+      - {id: S03, name: Delete the item and disable the Delete button again, type: userTask, lane: HR_SPEC, page: 7, notes: "After enabling the Delete button and deleting the item, we recommend that you disable the Delete button again.", next: [E01]}
+      - {id: E01, name: Rating Model Rating Levels deleted, type: endEvent, lane: HR_SPEC, page: 7}
+  - id: TPR-RAM-08
+    name: How to Specify Behaviors for Competencies
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Refine job requirements by specifying behaviors for competencies, type: startEvent, lane: HR_SPEC, page: 7, next: [S02]}
+      - {id: S02, name: Create catalogs of behaviors, type: userTask, lane: HR_SPEC, page: 7, notes: Associate one behaviors catalog with each competency section that you want to enable with behaviors. The values in each catalog will be used to associate with individual competencies in the section., next: [S03]}
+      - {id: S03, name: Select Behaviors template from Item Catalogs, type: userTask, lane: HR_SPEC, page: 8, notes: "From My Client Groups > Profiles > Item Catalogs, select the Behaviors template.", next: [S04]}
+      - {id: S04, name: Enable behaviors for competencies sections in Person Profile Type, type: userTask, lane: HR_SPEC, page: 9, notes: "From My Client Groups > Profiles > Profile Types > Edit Person Profile Type. Select the Competencies section, select the Behaviors check box to enable behaviors for this competencies section, select a specific item catalog representing the catalog of behaviors to be used later for individual competencies in this competencies section, and specify the Relationship type between the behaviors and the competencies.", next: [S05]}
+      - {id: S05, name: Associate specific behaviors with individual competencies in model profiles, type: userTask, lane: HR_SPEC, page: 10, notes: "From My Client Groups > Profiles > Model Profiles > select the Profile Type: Job. Select a job profile to edit. Navigate to a competencies section, and add competencies as required for the given job profile.", next: [S06]}
+      - {id: S06, name: "Select a competency to edit, add behaviors from the behavior catalog", type: userTask, lane: HR_SPEC, page: 11, notes: "Select a competency to edit, add behaviors from the behavior catalog (that you associated earlier with the competencies section) as required for the given competency.", next: [S07]}
+      - {id: S07, name: Behaviors section shown in Skills and Qualifications page, type: serviceTask, lane: SYS_HCM, page: 12, app_service: Organization Management, notes: "After you set this up, the Behaviors section is shown in the Skills and Qualifications page.", next: [S08]}
+      - {id: S08, name: Edit Competency in Skills and Qualifications, type: userTask, lane: HR_SPEC, page: 12, notes: "Related Topics: How to Specify Behaviors for Competencies?", next: [E01]}
+      - {id: E01, name: Behaviors specified for competencies in job profiles, type: endEvent, lane: HR_SPEC, page: 13}
+- id: TPR-ETS
+  name: Evaluator Type Setup
+  chapter: 4
+  page: 13
+  processes:
+  - id: TPR-ETS-01
+    name: Improvements to Evaluator Type Setup for Competency Content Sections
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Admin wants to configure Evaluator Type Setup for Competency Content Sections, type: startEvent, lane: HR_SPEC, page: 13, next: [S02]}
+      - {id: S02, name: Admin configures Evaluator Type List of Values for a Content Section, type: userTask, lane: HR_SPEC, page: 14, notes: "Admin can choose the same setting for Employee Default and Manager Default radio buttons. If both are chosen as Official, a warning message appears that employees and managers can change the same competency.", next: [S03]}
+      - {id: S03, name: Admin decides to hide or show Evaluator Type field on Skills and Qualifications page, type: userTask, lane: HR_SPEC, page: 14, notes: "If hidden, the default evaluator type for roles defined in Person Profile Type Content Section is used. Defaults are: Employee (SELF), Manager (SUPERVISOR), HR Admin (OFFICIAL, GOAL, SUBORDINATE, CUSTOMER, EXECUTIVE COMMITTEE, MENTOR, PEER, RESOURCE MANAGER, JOURNEY). If shown, Admin settings apply.", next: [S04]}
+      - {id: S04, name: Admin configures View By filter on Skills and Qualifications page, type: userTask, lane: HR_SPEC, page: 13, notes: New selection option in View By drop-down list enables users to see All evaluator types or select only one they have access to., next: [S05]}
+      - {id: S05, name: Admin creates Competency Content Section with Evaluator Type settings, type: userTask, lane: HR_SPEC, page: 14, notes: "Evaluator type must be configured for each section that uses the competency template. Admin can display or hide evaluator type. Once set and a competency section is created, evaluator type cannot be changed by user.", next: [S06]}
+      - {id: S06, name: Admin reviews read-only settings if profile items exist for the section, type: userTask, lane: HR_SPEC, page: 15, notes: "If profile items are created for a competency section, Admin users can't change evaluator type settings. Settings will be read-only so they can view them.", next: [S07]}
+      - {id: S07, name: Admin verifies authorized end users can filter by evaluator type, type: userTask, lane: HR_SPEC, page: 14, notes: "Authorized end users can filter by evaluator type to view ratings from different evaluators. When adding or updating a competency rating, end users can see and sometimes enter an evaluator type value of their own based on Admin settings.", next: [S08]}
+      - {id: S08, name: Admin verifies no edit option for records added by other applications, type: userTask, lane: HR_SPEC, page: 14, notes: "When records are added to Skills and Qualifications page by Goal Management, Performance Management, or Learning, there's no option to edit those records.", next: [S09]}
+      - {id: S09, name: Admin verifies List of Values is read-only for existing profile item data, type: userTask, lane: HR_SPEC, page: 16, notes: "If there's existing profile item data for the section, Admins can only see the List of Values in read-only mode.", next: [E01]}
+      - {id: E01, name: Evaluator Type Setup for Competency Content Sections complete, type: endEvent, lane: HR_SPEC, page: 17}
+- id: TPR-TAP
+  name: Talent Profiles
+  chapter: 5
+  page: 17
+  processes:
+  - id: TPR-TAP-01
+    name: Talent Profiles
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: The data captured in talent profiles must be defined, type: startEvent, lane: HR_APP_ADMIN, page: 17, next: [S02]}
+      - {id: S02, name: "Which kind of profile type?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 17, next: [{to: S03, label: Person}, {to: S04, label: "Workforce structure (job, position, organization)"}]}
+      - {id: S03, name: "Use the Person Profile Type to track workers' and non-workers' skills, qualities and qualifications", type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S05]}
+      - {id: S04, name: "Use a model profile type to track the targeted and required skills, qualities and qualifications of workforce structures", type: userTask, lane: HR_APP_ADMIN, page: 17, next: [S05]}
+      - {id: S05, name: "Open the Profile Types task in the Profiles work area, through My Client Groups > Profiles > Profile Types, and select the type", type: userTask, lane: HR_APP_ADMIN, page: 19, next: [S06]}
+      - {id: S06, name: "On the Edit Profile Type page work in its three areas: Profile Definition, Content Sections and Profile properties", type: userTask, lane: HR_APP_ADMIN, page: 19, next: [S07]}
+      - {id: S07, name: Add content sections based on the predefined templates and save, type: userTask, lane: HR_APP_ADMIN, page: 19, next: [E01]}
+      - {id: E01, name: Profile type configured, type: endEvent, lane: HR_APP_ADMIN, page: 19}
+- id: TPR-PEP
+  name: Person Profile
+  chapter: 6
+  page: 19
+  processes:
+  - id: TPR-PEP-01
+    name: Person Profile
+    page: 19
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Person Profile", type: startEvent, lane: HR_SPEC, page: 19, next: [S01]}
+      - {id: S01, name: Use the Profile Types task in Profiles work area, type: userTask, lane: HR_SPEC, page: 19, notes: "Navigate to My Client Groups > Profiles > Profile Types and select the Person link to see the Edit Profile Type: Person page.", next: [S02]}
+      - {id: S02, name: "Edit Profile Type: Person", type: userTask, lane: HR_SPEC, page: 19, notes: "The Edit Profile Type: Person page is divided into three areas: Profile Definition, Content Sections, and Profile Talent Ratings.", next: [S03]}
+      - {id: S03, name: Configure Autocreate Person Profiles check box, type: userTask, lane: HR_SPEC, page: 20, notes: "The Autocreate Person Profiles check box is available on the Edit Profile Type page of the person profile type. By default, this check box is already selected.", next: [S04]}
+      - {id: S04, name: Enable Autocreate Person Profiles for new hires via HRT_CREATE_PROFILE_FOR_NEW_HIRE profile option, type: userTask, lane: HR_SPEC, page: 20, notes: "The HRT_CREATE_PROFILE_FOR_NEW_HIRE profile option is not available by default. You must create and enable this profile option at the site, product, and user profile levels.", next: [S05]}
+      - {id: S05, name: Configure HDL load for person data to create profiles, type: userTask, lane: HR_SPEC, page: 20, notes: "When loading person data via HDL, customers must also load Profile data to create a person profile.", next: [S06]}
+      - {id: S06, name: Create multiple content sections using predefined templates, type: userTask, lane: HR_SPEC, page: 20, notes: "In the Edit Profile Type page, you can create multiple content sections using the predefined templates. For example, you can create a content section named Management Competencies with the Competencies template and another content section named Engineering Competencies with the Competencies template.", next: [S07]}
+      - {id: S07, name: Define properties for each content section, type: userTask, lane: HR_SPEC, page: 20, notes: The accessibility of a content section for person profiles depends on the role and security privileges assigned to you., next: [E01]}
+      - {id: E01, name: "Person Profile configured: to GHR-PEP-02 Create and Maintain Profiles", type: endEvent, lane: HR_SPEC, page: 20, notes: "The Profile Definition page contains the name and description of the profile, together with the active status. In addition, in the case of person profiles, it provides the capability to autocreate profiles."}
+  - id: TPR-PEP-02
+    name: Profile Definition
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Profile Definition page contains name, description and active status", type: startEvent, lane: HR_SPEC, page: 20, next: [S02]}
+      - {id: S02, name: Enable or disable Autocreate Person Profiles functionality, type: userTask, lane: HR_SPEC, page: 20, notes: "Use the Autocreate Person Profiles check box in the Profile Type UI. By default, this check box is already selected.", next: [S03]}
+      - {id: S03, name: "What is Autocreate Person Profiles enabled?", type: exclusiveGateway, lane: SYS_HCM, page: 20, next: [{to: S04, label: Enabled}, {to: S05, label: Disabled}]}
+      - {id: S04, name: Profiles are automatically created when accessing Skills and Qualifications or Talent Rating UIs, type: serviceTask, lane: SYS_HCM, page: 20, app_service: Person Profile Management, notes: "The application automatically creates the person profile for that person when someone accesses the Skills and Qualifications page. For pending workers, the profile is activated on the effective hire date or effective placement date.", next: [S06]}
+      - {id: S05, name: Clear Autocreate Person Profiles to avoid duplication during external data upload, type: userTask, lane: HR_SPEC, page: 20, notes: "If the check box is cleared and no profile exists for a person, an error message appears when accessing the Skills and Qualifications page. Clearing it is required when uploading talent profile data from external sources to avoid duplication.", next: [S06]}
+      - {id: S06, name: Configure HRT_CREATE_PROFILE_FOR_NEW_HIRE profile option for new hires, type: userTask, lane: HR_SPEC, page: 20, notes: "Create and enable the HRT_CREATE_PROFILE_FOR_NEW_HIRE profile option at the site, product, and user profile levels. By default, this option is not available in the application.", next: [S07]}
+      - {id: S07, name: Load Profile data via HDL to create person profiles during data load, type: userTask, lane: HR_SPEC, page: 20, notes: "When loading person data via HDL, customers must also load Profile data to create a person profile. Adding SET ENABLE_INCREMENTAL_LOAD_EVENTS Y in the dat file may cause performance issues.", next: [S08]}
+      - {id: S08, name: Define properties for content sections using predefined templates, type: userTask, lane: HR_SPEC, page: 20, notes: "In the Edit Profile Type page, create multiple content sections using predefined templates. For example, create a Management Competencies section with the Competencies template and an Engineering Competencies section with the Competencies template.", next: [S09]}
+      - {id: S09, name: Content sections display as distinct profile sections based on role and security privileges, type: serviceTask, lane: SYS_HCM, page: 20, app_service: Organization Management, notes: The accessibility of a content section for person profiles depends on the role and security privileges assigned to the user. Content sections are configured for the profile type., next: [E01]}
+      - {id: E01, name: "Profile Definition complete: to GHR-PEP-03 Profile Items and Content Sections", type: endEvent, lane: SYS_HCM, page: 20}
+  - id: TPR-PEP-03
+    name: Content Sections
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Manage Content Sections for Person Profile, type: startEvent, lane: HR_SPEC, page: 20, next: [S02]}
+      - {id: S02, name: Navigate to Edit Profile Type page, type: userTask, lane: HR_SPEC, page: 20, notes: Use the Profiles work area task to access the profile type configuration., next: [S03]}
+      - {id: S03, name: Create or select a content section template, type: userTask, lane: HR_SPEC, page: 21, notes: "Select a predefined template (e.g., Competencies, Work History) and choose attributes to display. Templates can be reused for multiple sections.", next: [S04]}
+      - {id: S04, name: Configure content section properties, type: userTask, lane: HR_SPEC, page: 24, notes: "Set Section Name, Description, Active status, Approval Required, and Default Section settings. Configure Content Section Properties including Label (using Page Composer or EL expressions) and Field Type.", next: [S05]}
+      - {id: S05, name: Configure content section access security, type: userTask, lane: IT_SEC_MGR, page: 22, notes: "Use the Profile Content Section Access task to assign view, edit, or report access levels to roles for each content section.", next: [S06]}
+      - {id: S06, name: Regenerate data and abstract roles, type: serviceTask, lane: SYS_HCM, page: 23, app_service: Organization Management, notes: Updates data security permissions for roles that inherit job roles or have assigned security profiles. Required to ensure users can access content sections., next: [S07]}
+      - {id: S07, name: Configure Autocreate Person Profiles setting, type: userTask, lane: HR_SPEC, page: 20, notes: "Enable or disable the Autocreate Person Profiles check box on the Edit Profile Type page. If cleared and no profile exists, an error message appears when accessing Skills and Qualifications.", next: [S08]}
+      - {id: S08, name: Configure HRT_CREATE_PROFILE_FOR_NEW_HIRE profile option, type: userTask, lane: HR_SPEC, page: 20, notes: "Create and enable the HRT_CREATE_PROFILE_FOR_NEW_HIRE profile option at site, product, and user profile levels to automatically create profiles for new hires via UI.", next: [S09]}
+      - {id: S09, name: Configure HDL load settings if applicable, type: userTask, lane: HR_SPEC, page: 20, notes: Load Profile data via HDL to create person profiles. Avoid using SET ENABLE_INCREMENTAL_LOAD_EVENTS Y in dat file due to potential performance issues., next: [E01]}
+      - {id: E01, name: Content Sections configured for Person Profile, type: endEvent, lane: HR_SPEC, page: 24}
+  - id: TPR-PEP-04
+    name: Content Section Properties
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Manage content section properties for a profile, type: startEvent, lane: HR_SPEC, page: 24, next: [S02]}
+      - {id: S02, name: Select and edit a content section in Profiles work area, type: userTask, lane: HR_SPEC, page: 24, notes: Requires HR specialist or implementor role or privileges. Leading attributes cannot be edited after initial setup to avoid referential integrity issues., next: [S03]}
+      - {id: S03, name: Configure content section properties, type: userTask, lane: HR_SPEC, page: 24, notes: "Configure Section Name, Description, Active status, Approval Required, Default Section, and Content Section Properties (Label, Field Type, Value Set Name, Display, Default Value). Use Page Composer to update attribute labels with correct SectionID. Configure Descriptive Flexfield Context Code via Setup and Maintenance. Add predefined subscribers for target applications.", next: [S04]}
+      - {id: S04, name: Configure Item Catalogs if using Value Set Name, type: userTask, lane: HR_SPEC, page: 25, notes: "Create Item Catalog in Item Catalogs task using predefined templates (Behaviors, Competencies, Degrees, Education Levels, Establishment, Honors and Awards, Languages, Licenses and Certifications, Memberships, Projects, Tags). Add relevant items and descriptions. Associate the Item Catalog to the Content Section as part of the Value Set Name.", next: [S05]}
+      - {id: S05, name: Refresh HCM Data Loader files if uploading Item Catalogs, type: userTask, lane: HR_SPEC, page: 26, notes: "Requires Human Capital Integration Specialist Job role and HCM Data Loader Scope set to Full. Go to Data Exchange > My Client Groups > Data Exchange > Panel > View Business Objects. Search for Talent Management (Product Area) and Content Item (Business Object). Select rows and refresh objects. Download files, ensure they contain Value Set ID and Name, then upload.", next: [S06]}
+      - {id: S06, name: Deploy flexfields if content sections are not displaying, type: userTask, lane: HR_SPEC, page: 31, notes: "If flexfields don't display in Skills and Qualifications or Page Composer, go to Manage Descriptive Flexfields FSM task. Filter on HRT_PROFILE_ITEMS. Edit, set display type to List of Values/ Text Box in Context Segment. Save, Close, Deploy Flexfields, Sign out, Clear browser cache, Open private window, sign in, access Skills and Qualifications page.", next: [S07]}
+      - {id: S07, name: Configure content section subscribers, type: userTask, lane: HR_SPEC, page: 32, notes: "Add predefined subscriber codes (Career Development, Learning Outcomes, Oracle Recruiting Cloud Service, Recruiting, Resource Management, Talent Profile, Goals Target Outcomes, Skills Center, Journeys) to the content section. Configure subscribers by selecting attributes; ensure Display property is Summary or Detail for attributes to appear in Configure Content Section Subscriber page.", next: [E01]}
+      - {id: E01, name: Content section properties configured, type: endEvent, lane: HR_SPEC, page: 32}
+  - id: TPR-PEP-05
+    name: Define Nudges
+    page: 33
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Enable time-based notifications for workers who haven't updated their talent profiles", type: startEvent, lane: HR_SPEC, page: 33, next: [S02]}
+      - {id: S02, name: Navigate to Nudge Configuration work area, type: userTask, lane: HR_SPEC, page: 33, notes: "Go to My Client Groups > Employment > Nudge Configuration.", next: [S03]}
+      - {id: S03, name: Create a new nudge configuration, type: userTask, lane: HR_SPEC, page: 33, notes: Click Add., next: [S04]}
+      - {id: S04, name: Select nudge type and reason, type: userTask, lane: HR_SPEC, page: 33, notes: "From the Module list, select the nudge type, Talent Profile. Select the reason, Employee hasn't updated their talent profile for a period of time.", next: [S05]}
+      - {id: S05, name: Edit default configuration name and set status to Active, type: userTask, lane: HR_SPEC, page: 33, notes: "Edit the default configuration name, as applicable. Set the status to Active.", next: [S06]}
+      - {id: S06, name: Set days until nudge trigger, type: userTask, lane: HR_SPEC, page: 33, notes: "Enter the number of days that can elapse after the last update to the talent profile. The nudge is triggered when the employee doesn't update their talent profile even after this period.", next: [S07]}
+      - {id: S07, name: Configure notification channels, type: userTask, lane: HR_SPEC, page: 33, notes: "Click Add in the Channels section. Select the Email, Touchpoints card, or Check-in insight channel type. Select the Active checkbox.", next: [S08]}
+      - {id: S08, name: Select recipient and content source, type: userTask, lane: HR_SPEC, page: 33, notes: "Select the recipient of the channel type. From the Content Source list, select the default content or create your own. If you select User-defined Content, enter custom text for the channel (e.g., title and message for Email).", next: [S09]}
+      - {id: S09, name: Save nudge configuration, type: userTask, lane: HR_SPEC, page: 33, notes: Click OK., next: [S10]}
+      - {id: S10, name: Run scheduled process Process HCM Nudges, type: userTask, lane: HR_SPEC, page: 33, notes: "You must also run the scheduled process Process HCM Nudges to trigger nudges. It's recommended to run on a quarterly basis.", next: [E01]}
+      - {id: E01, name: Nudges defined and configured, type: endEvent, lane: HR_SPEC, page: 35}
+- id: TPR-PTR
+  name: Profile Talent Rating
+  chapter: 7
+  page: 35
+  processes:
+  - id: TPR-PTR-01
+    name: Profile Talent Ratings
+    page: 35
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Edit Profile Type: Person page contains Profile Talent Ratings", type: startEvent, lane: HR_SPEC, page: 35, next: [S02]}
+      - {id: S02, name: Enable Talent Ratings and Skills and Qualifications for Managers, type: userTask, lane: HR_SPEC, page: 35, notes: Use the Manage Administrator Profile Values task in the Setup and Maintenance work area to set the value of the profile options listed below., next: [S03]}
+      - {id: S03, name: Configure Profile Options, type: userTask, lane: HR_SPEC, page: 35, notes: "Set the value of the profile options listed in the table: ORA_HCM_VBCS_PWA_ENABLED (Enable VBCS Progressive Web Application User Interface) to Y; HRC_ELASTIC_SEARCH_ENABLED (HRC: Enable Elastic Search) to Y.", next: [E01]}
+      - {id: E01, name: Talent Ratings configured, type: endEvent, lane: HR_SPEC, page: 35}
+  - id: TPR-PTR-02
+    name: Talent Ratings Templates
+    page: 35
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Talent Ratings Templates", type: startEvent, lane: HR_SPEC, page: 35, next: [S01]}
+      - {id: S01, name: Manage Administrator Profile Values task, type: userTask, lane: HR_SPEC, page: 35, next: [S02]}
+      - {id: S02, name: Set profile options for enabling talent ratings and skills, type: userTask, lane: HR_SPEC, page: 35, notes: "Use the Manage Administrator Profile Values task in the Setup and Maintenance work area to set the value of the profile options listed in the table: ORA_HCM_VBCS_PWA_ENABLED (Enable VBCS Progressive Web Application User Interface) = Y; HRC_ELASTIC_SEARCH_ENABLED (HRC: Enable Elastic Search) = Y", next: [S03]}
+      - {id: S03, name: View predefined talent rating templates, type: userTask, lane: HR_SPEC, page: 36, notes: "The following table displays the predefined templates for talent ratings and their description. Depending on application settings and roles assigned, you can view, add, and update these talent ratings across multiple products within the Oracle Cloud HCM product family: Advancement readiness (Evaluate a person's readiness for the next position in their career development); Career Potential (Evaluate a person based on the execution of the person's work); N box cell assignment (Evaluate a person's current contribution and potential contribution to the organization on a box chart matrix with N boxes. N represents the number of boxes in the grid); Performance rating (Evaluate an item, section, or overall performance document); Risk of loss (Evaluate the likelihood of a person leaving the company. Configure Impact of Loss rating by using the Risk of Loss rating and selecting the Impact Rating Model in the Person Profile Type, Edit Talent Rating page); Talent score (Evaluate a person's overall value to the organization using a rating model your organization defines)", next: [S04]}
+      - {id: S04, name: Create custom talent rating template, type: userTask, lane: HR_SPEC, page: 36, notes: "You can create up to 5 custom talent ratings in addition to the existing standard talent ratings on the Edit Profile Type: Person page. Navigate to My Client Groups > Profiles> Profile Type >Edit Profile Type: Person page. In the Profile Talent Ratings section, click Add Talent Rating button. The Add Talent Rating page will be displayed. Provide a unique Section Name. Provide a Section Description. Choose a Rating Model from the rating models in the drop-down list. Select the Active checkbox. Configure the Evaluator Type Definition section for each of the Evaluator Type for Employee View or Manager View. Click Save and Close.", next: [S05]}
+      - {id: S05, name: Add roles for custom talent rating access, type: userTask, lane: HR_SPEC, page: 36, notes: "After creating the custom talent rating, you must add the roles for each of those for the employee or manager to access it. You can set up the roles using the Profile Content Section Access task in the Profiles work area by searching for the custom talent rating that you created.", next: [S06]}
+      - {id: S06, name: Configure Talent Ratings Properties, type: userTask, lane: HR_SPEC, page: 37, notes: "The configuration of the Talent Ratings includes (varies by Talent Rating): 1. Talent Rating Template Name – name of the talent rating; 2. DFF Context Code – used to create flexfields for each talent rating by selecting the Manage Descriptive Flexfields task under Setup and Maintenance. Flexfields can be updated to reflect corrected attribute name, attribute order, and attribute requirements. Additionally, flexfields can be configured to include value sets that may be required for some attributes that were previously configured with a common lookup. Consider exporting the common lookup values and importing them into the appropriate flexfield value set or manually inputting the values into the new flexfield value set. Note the following tips when creating or updating flexfields: When searching for Profile Management flexfields use the flexfield code \"HRT_PROFILE_ITEMS.\" After creating a flexfield or updating an existing flexfield, you must deploy the flexfield before you will see changes or new flexfields in the interface; 3. Description - description for the talent rating; 4. Rating Model – rating model used for the talent rating; 5. Active - whether the talent rating is active or not; 6. Evaluation Type Definition – values are predefined for each talent rating (except for Advancement Readiness that doesn't have Evaluation Type) but you can change the predefined configuration: a. Evaluator Type – instance identifier for the rating; b. Code – code for the instance identifier; c. Employee View – if checked, the employee will be able to view this instance of the rating; d. Manager View – if checked, the manager will be able to view this instance of the rating", next: [S07]}
+      - {id: S07, name: Deploy flexfields if not displaying in Talent Ratings or Page Composer, type: userTask, lane: HR_SPEC, page: 37, notes: "If flexfields don't display in the Talent Ratings or when you go to Page Composer they show as hidden, follow the steps outlined here: Go to Manage Descriptive Flexfields FSM task. Filter on HRT_PROFILE_ITEMS. Edit it. Set the display type to List of Values/ Text Box under Context Segment. Save and Close. Click on Deploy Flexfields. Logout. Clear browser cache. Open a private window and login. Access the Talent Ratings page and the flexfields should appear now.", next: [E01]}
+      - {id: E01, name: Talent Rating Templates configured, type: endEvent, lane: HR_SPEC, page: 37}
+  - id: TPR-PTR-03
+    name: Talent Ratings Properties
+    page: 37
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Talent Rating configuration needed, type: startEvent, lane: HR_SPEC, page: 37, next: [S02]}
+      - {id: S02, name: Configure Talent Rating Template Name, type: userTask, lane: HR_SPEC, page: 37, notes: "Set the name of the talent rating. Cannot delete a custom talent rating; may only set it as inactive.", next: [S03]}
+      - {id: S03, name: Configure DFF Context Code and Flexfields, type: userTask, lane: HR_SPEC, page: 37, notes: "Use the code to create flexfields for each talent rating by selecting Manage Descriptive Flexfields task under Setup and Maintenance. Update flexfields to reflect corrected attribute name, order, and requirements. Can configure value sets or manually input values. Search for Profile Management flexfields using flexfield code \"HRT_PROFILE_ITEMS\". After creating or updating a flexfield, must deploy the flexfield before changes are visible in the interface.", next: [S04]}
+      - {id: S04, name: Deploy and refresh Flexfields if hidden, type: userTask, lane: HR_SPEC, page: 37, notes: "If flexfields don't display in Talent Ratings or Page Composer (show as hidden), follow these steps: Go to Manage Descriptive Flexfields FSM task. Filter on HRT_PROFILE_ITEMS. Edit it. Set the display type to List of Values/ Text Box under Context Segment. Save and Close. Click on Deploy Flexfields. Logout. Clear browser cache. Open a private window and login. Access the Talent Ratings page and flexfields should appear now.", next: [S05]}
+      - {id: S05, name: Configure Description, type: userTask, lane: HR_SPEC, page: 37, notes: Set the description for the talent rating., next: [S06]}
+      - {id: S06, name: Configure Rating Model, type: userTask, lane: HR_SPEC, page: 37, notes: Select the rating model used for the talent rating., next: [S07]}
+      - {id: S07, name: Set Active Status, type: userTask, lane: HR_SPEC, page: 37, notes: Determine whether the talent rating is active or not., next: [S08]}
+      - {id: S08, name: Configure Evaluation Type Definition, type: userTask, lane: HR_SPEC, page: 37, notes: "Values are predefined for each talent rating (except Advancement Readiness). Can change the predefined configuration. Configure Evaluator Type instance identifier, Code for the instance identifier, Employee View checkbox, and Manager View checkbox.", next: [S09]}
+      - {id: S09, name: Talent Rating configuration complete, type: endEvent, lane: HR_SPEC, page: 38, notes: The guide does not state what happens after configuration is complete.}
+  - id: TPR-PTR-04
+    name: Updating Talent Ratings
+    page: 38
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Update talent ratings based on settings and roles, type: startEvent, lane: HR_SPEC, page: 38, next: [S02]}
+      - {id: S02, name: Navigate to Talent Ratings page, type: userTask, lane: HR_SPEC, page: 38, notes: "Managers navigate via My Team > Career and Performance > Talent Ratings. Workers navigate via Me > Career and Performance > Talent Ratings.", next: [S03]}
+      - {id: S03, name: Configure talent ratings settings, type: userTask, lane: HR_SPEC, page: 38, notes: "Navigate to My Client Groups > Profiles > Profile Types > Person Profile. Configure which ratings are available based on the table: Talent Rating (Career Potential, Performance Rating), Talent Ratings (Career Potential, Risk of loss, Talent score), Talent Review (Performance Management, Succession Management, Talent Pools, Advancement readiness).", next: [S04]}
+      - {id: S04, name: Update talent ratings on employee profile, type: userTask, lane: HR_SPEC, page: 38, notes: "The performance rating from the employee's performance document overall section is displayed on the employee's profile when configured in the performance template. The talent review process uses ratings on the profile to build information; profiles are automatically updated with calibrated ratings after a meeting. Only ratings created in Talent Ratings can be edited (e.g., cannot edit performance ratings sourced from Performance Management). Ratings are ordered by date created, then last updated.", next: [E01]}
+      - {id: E01, name: "Talent ratings updated: to GHR-TPR-04 Update Talent Ratings", type: endEvent, lane: SYS_HCM, page: 38}
+- id: TPR-CSA
+  name: Content Section Access
+  chapter: 8
+  page: 39
+  processes:
+  - id: TPR-CSA-01
+    name: Content Section Access
+    page: 39
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Access content for person profiles requires role mapping, type: startEvent, lane: HR_SPEC, page: 39, next: [S02]}
+      - {id: S02, name: Open Profile Content Section Access task in Profiles work area, type: userTask, lane: HR_SPEC, page: 39, notes: Requires IT Security Manager role or privileges to perform this task., next: [S03]}
+      - {id: S03, name: Select content section and map roles, type: userTask, lane: HR_SPEC, page: 39, notes: Identify predefined or custom job roles and abstract roles that can access the content section in person profiles., next: [S04]}
+      - {id: S04, name: Specify access level for each role, type: userTask, lane: HR_SPEC, page: 39, notes: "Levels are View (view data), Edit (edit data, includes View and Report), or Report (include in BI Publisher reports). A data security privilege is automatically granted to the role upon mapping.", next: [S05]}
+      - {id: S05, name: Save changes on Profile Content Section Access page, type: userTask, lane: HR_SPEC, page: 39, notes: Regeneration of Data and Abstract Roles is required afterward., next: [S06]}
+      - {id: S06, name: Regenerate affected roles, type: userTask, lane: HR_SPEC, page: 40, notes: "Regenerate data roles that inherit mapped job roles and abstract roles with assigned security profiles. Regenerating updates data security permissions; otherwise users cannot access content sections.", next: [S07]}
+      - {id: S07, name: Create Public View Custom role if needed, type: userTask, lane: HR_SPEC, page: 40, notes: "If custom access to content section data for other employees in the Directory is required, create a custom job role and grant content section access to it.", next: [E01]}
+      - {id: E01, name: Content Section Access configured, type: endEvent, lane: HR_SPEC, page: 40}
+  - id: TPR-CSA-02
+    name: Regeneration of Data and Abstract Roles
+    page: 40
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Changes saved on Profile Content Section Access page, type: startEvent, lane: HR_SPEC, page: 40, next: [S02]}
+      - {id: S02, name: Regenerate Data and Abstract Roles, type: userTask, lane: HR_SPEC, page: 40, notes: "Regenerating roles updates their data security permissions. If you don't regenerate relevant roles, then users can't access content sections in person profiles.", next: [S03]}
+      - {id: S03, name: Regenerate Data Roles, type: userTask, lane: HR_SPEC, page: 40, notes: Data roles that inherit any of the job roles to which you mapped a content section., next: [S04]}
+      - {id: S04, name: Regenerate Abstract Roles, type: userTask, lane: HR_SPEC, page: 40, notes: Abstract roles to which you mapped a content section and to which security profiles are assigned., next: [S05]}
+      - {id: S05, name: "Revoke Security Profiles Before Copying Roles (if applicable)", type: userTask, lane: HR_SPEC, page: 40, notes: "If you plan to copy abstract or job roles to which security profiles are assigned, then revoke the security profiles before you perform the copy. This precaution ensures that any data security policies, including those generated when you map content sections to a role, aren't copied.", next: [S06]}
+      - {id: S06, name: Verify Access and Permissions, type: userTask, lane: HR_SPEC, page: 40, notes: Ensure users can access content sections in person profiles after regeneration., next: [E01]}
+      - {id: E01, name: Data and Abstract Roles Regenerated Successfully, type: endEvent, lane: HR_SPEC, page: 40}
+  - id: TPR-CSA-03
+    name: Restrictions
+    page: 40
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Content section access configured, type: startEvent, lane: HR_SPEC, page: 40, next: [S02]}
+      - {id: S02, name: Regenerate Data and Abstract Roles, type: userTask, lane: HR_SPEC, page: 40, notes: After saving changes on the Profile Content Section Access page. Regenerating updates data security permissions so users can access content sections in person profiles., next: [S03]}
+      - {id: S03, name: "Revoke Security Profiles before copying roles (if applicable)", type: userTask, lane: HR_SPEC, page: 40, notes: "If planning to copy abstract or job roles with assigned security profiles. Ensures data security policies and generated permissions aren't copied.", next: [S04]}
+      - {id: S04, name: Verify Content Section Access Restrictions, type: userTask, lane: HR_SPEC, page: 40, notes: Content sections in person profiles are unsecured when included in Best-fit analyses and Oracle Transactional Business Intelligence reports. No access required for content sections added to model profiles., next: [S05]}
+      - {id: S05, name: "Create Public View Custom Role (if needed)", type: userTask, lane: HR_SPEC, page: 40, notes: "A custom job role is needed to access (View and/or Edit) content section data for other employees in the Directory. Must grant content section access to this role.", next: [S06]}
+      - {id: S06, name: Grant Content Section Access to Public View Custom Role, type: userTask, lane: HR_SPEC, page: 40, notes: "Required to allow the role to View and/or Edit content sections for viewing other employees' Skills and Qualifications via the Directory.", next: [S07]}
+      - {id: S07, name: "Assign Public View Custom Role to User (if needed)", type: userTask, lane: HR_SPEC, page: 40, notes: The custom role should be added to the user., next: [S08]}
+      - {id: S08, name: Content section access restrictions verified and roles regenerated, type: endEvent, lane: HR_SPEC, page: 40}
+  - id: TPR-CSA-04
+    name: Public Access to View Content Section Data
+    page: 40
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Need custom public role for viewing content section data, type: startEvent, lane: HR_SPEC, page: 40, next: [S02]}
+      - {id: S02, name: Create the Custom Public Role, type: userTask, lane: HR_SPEC, page: 41, notes: Custom role is a job role and should be added to the user. Also need to grant content section access to this role., next: [S03]}
+      - {id: S03, name: Go to Security Console and select Create Role, type: userTask, lane: HR_SPEC, page: 41, notes: "Enter the Role Name and Role Code (e.g., Custom Employee Public Profile Role). Select HCM – Job Roles under Role Category. Add any other information such as Description.", next: [S04]}
+      - {id: S04, name: Ensure Role Hierarchy is empty and add users to the role, type: userTask, lane: HR_SPEC, page: 41, notes: "Make sure the Role Hierarchy is empty. Under Users, you can add the users to the role.", next: [S05]}
+      - {id: S05, name: Save and Close the Custom Public Role creation, type: userTask, lane: HR_SPEC, page: 41, notes: Select Next and Save and Close., next: [S06]}
+      - {id: S06, name: Grant Content Section Access security to the new role, type: userTask, lane: HR_SPEC, page: 41, notes: Make sure that you grant appropriate Content Section Access security to the new role via the Profile Content Section Access task., next: [S07]}
+      - {id: S07, name: Assign person security profile and regenerate the role, type: userTask, lane: HR_SPEC, page: 41, notes: "Navigate to Manage Data Role and Security Profiles UI and assign “View all workers” person security profile (or an appropriate person security profile that identifies the correct “Other Workers” population) and select “Submit” to regenerate the role. Content section access works based on the person security profile only and not based on the public person security profile.", next: [S08]}
+      - {id: S08, name: Regenerate Data and Abstract Roles, type: serviceTask, lane: SYS_HCM, page: 40, app_service: Organization Management, notes: "After saving changes on the Profile Content Section Access page, regenerate: Data roles that inherit any of the job roles to which you mapped a content section; Abstract roles to which you mapped a content section and to which security profiles are assigned. Regenerating roles updates their data security permissions.", next: [S09]}
+      - {id: S09, name: "Revoke security profiles before copying abstract or job roles (if applicable)", type: userTask, lane: HR_SPEC, page: 40, notes: "If you plan to copy abstract or job roles to which security profiles are assigned, revoke the security profiles before you perform the copy. This precaution ensures that any data security policies, including those generated when you map content sections to a role, aren't copied.", next: [E01]}
+      - {id: E01, name: Custom Public Role created and content section access granted, type: endEvent, lane: HR_SPEC, page: 41}
+  - id: TPR-CSA-05
+    name: How to Create the Custom Public Role
+    page: 41
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How to Create the Custom Public Role", type: startEvent, lane: HR_SPEC, page: 41, next: [S01]}
+      - {id: S01, name: Go to the Security Console, type: userTask, lane: HR_SPEC, page: 41, next: [S02]}
+      - {id: S02, name: Select Create Role on the Roles page, type: userTask, lane: HR_SPEC, page: 41, next: [S03]}
+      - {id: S03, name: Enter Role Name and Role Code, type: userTask, lane: HR_SPEC, page: 41, notes: "Example: Custom Employee Public Profile Role", next: [S04]}
+      - {id: S04, name: "Select HCM – Job Roles under Role Category", type: userTask, lane: HR_SPEC, page: 41, notes: Add any other information such as Description, next: [S05]}
+      - {id: S05, name: Ensure the Role Hierarchy is empty, type: userTask, lane: HR_SPEC, page: 41, next: [S06]}
+      - {id: S06, name: Select Next and add users to the role under Users, type: userTask, lane: HR_SPEC, page: 41, notes: You can add the users to the role here, next: [S07]}
+      - {id: S07, name: Select Next and Save and Close, type: userTask, lane: HR_SPEC, page: 41, next: [S08]}
+      - {id: S08, name: Grant appropriate Content Section Access security to the new role via the Profile Content Section Access task, type: userTask, lane: HR_SPEC, page: 41, notes: "Navigate to Manage Data Role and Security Profiles UI and assign “View all workers” person security profile (or an appropriate person security profile that identifies the correct “Other Workers” population) and select “Submit” to regenerate the role. Content section access works based on the person security profile only and not based on the public person security profile", next: [E01]}
+      - {id: E01, name: Custom Public Role created and configured, type: endEvent, lane: HR_SPEC, page: 41}
+  - id: TPR-CSA-06
+    name: 'Person Profile Content Access for Roles: Examples'
+    page: 41
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Create Custom Public Role, type: startEvent, lane: HR_SPEC, page: 41, next: [S02]}
+      - {id: S02, name: Go to Security Console and select Create Role, type: userTask, lane: HR_SPEC, page: 41, next: [S03]}
+      - {id: S03, name: Enter Role Name and Role Code, type: userTask, lane: HR_SPEC, page: 41, notes: "Example: Custom Employee Public Profile Role", next: [S04]}
+      - {id: S04, name: "Select HCM – Job Roles under Role Category", type: userTask, lane: HR_SPEC, page: 41, notes: Add any other information such as Description. Make sure the Role Hierarchy is empty., next: [S05]}
+      - {id: S05, name: Select Next and add users to the role, type: userTask, lane: HR_SPEC, page: 41, notes: Users can be added here., next: [S06]}
+      - {id: S06, name: Select Next and Save and Close, type: userTask, lane: HR_SPEC, page: 41, next: [S07]}
+      - {id: S07, name: Grant Content Section Access security to the new role via Profile Content Section Access task, type: userTask, lane: HR_SPEC, page: 41, notes: "Navigate to Manage Data Role and Security Profiles UI and assign “View all workers” person security profile (or an appropriate person security profile that identifies the correct “Other Workers” population) and select “Submit” to regenerate the role.", next: [S08]}
+      - {id: S08, name: Define Content Section Access Level for each role, type: userTask, lane: HR_SPEC, page: 41, notes: "Identify which job roles and abstract roles need access to content sections and the level of access each role needs. The access level is defined as shown in the table: Competencies (Employee: Edit, Line Manager: Edit, License Manager: None), Degree (Employee: Edit, Line Manager: Edit, License Manager: None), Languages (Employee: Edit, Line Manager: Edit, License Manager: None), Licenses and Certifications (Employee: View, Line Manager: Edit, License Manager: Edit).", next: [S09]}
+      - {id: S09, name: Assign appropriate person security profile to each role, type: userTask, lane: HR_SPEC, page: 41, notes: "The organization has employee, line manager, and license manager roles. An appropriate person security profile is assigned to each role.", next: [S10]}
+      - {id: S10, name: Define tasks users with each role can perform based on access levels, type: userTask, lane: HR_SPEC, page: 42, notes: "Employee: Search for all employees in the directory and view publicly accessible content; search for own profile using searchable content; view/edit own profile content (competencies, degree, languages); view/add/remove attachments. Line Manager: Search for direct reports within person security profile on Team Talent page; view/edit secured content of direct reports' profiles (competencies, degree, languages, licenses and certifications); view/add/remove attachments for direct reports' profiles.", next: [E01]}
+      - {id: E01, name: Content Section Access configured for roles, type: endEvent, lane: HR_SPEC, page: 42}
+  - id: TPR-CSA-07
+    name: Content Access for Employees
+    page: 42
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Employee role has edit access for all content sections, type: startEvent, lane: SYS_HCM, page: 42, next: [S02]}
+      - {id: S02, name: Perform employee content access tasks, type: userTask, lane: EMPLOYEE, page: 42, notes: "Includes: search all employees and view public profile; search own profile via searchable content; view own profile (competencies, degree, languages, licenses); edit owned sections with edit access; manage attachments.", next: [E01]}
+      - {id: E01, name: Employee content access complete, type: endEvent, lane: EMPLOYEE, page: 42}
+  - id: TPR-CSA-08
+    name: Content Access for Line Managers
+    page: 42
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Content Section Access Level for the Employee Role, type: startEvent, lane: HR_SPEC, page: 42, next: [S02]}
+      - {id: S02, name: Review Content Access for Employees, type: userTask, lane: HR_SPEC, page: 42, notes: "As the employee role has edit access level for all content sections in the organization, users can search for employees and view publicly accessible profile content. They can view/edit their own profile content (competencies, degree, languages) and view/add/remove attachments.", next: [S03]}
+      - {id: S03, name: Review Content Access for Line Managers, type: userTask, lane: HR_SPEC, page: 42, notes: "As the line manager role has edit access level for all content sections in the organization, users can search direct reports on Team Talent page. They can view/edit secured content of direct reports' profiles (competencies, degree, languages, licenses and certifications) and view/add/remove attachments.", next: [S04]}
+      - {id: S04, name: "Add Content to an Employee's Profile: HR Specialist Procedure", type: userTask, lane: HR_SPEC, page: 43, notes: "Click My Client Groups > Profiles > Talent Profile. Enter employee name and click in Results section. Alternatively, use Person Management work area, search for employee, choose Talent Profile option in Actions. Use Actions menu to add sections or click Add in existing sections to edit/add content.", next: [S05]}
+      - {id: S05, name: "Add Content to a Report's Profile: Manager Procedure", type: userTask, lane: HR_SPEC, page: 43, notes: "Click My Team. In Overview page, search for and click report's person card. Click Show More to see Skills and Qualifications or Talent Ratings page. Use Actions menu to add sections or click Add in existing sections to edit/add content. On Talent Ratings page, click Add.", next: [S06]}
+      - {id: S06, name: "Add Attachments to Content Section on Employee's Profile", type: userTask, lane: HR_SPEC, page: 43, notes: "Associate attachments to items in Honors, Degrees, and Licenses and Certifications content sections of Talent Profile. Drag and drop file into attachment region or type/paste link. Attachments only possible through Skills and Qualification page.", next: [E01]}
+      - {id: E01, name: Content Access for Line Managers complete, type: endEvent, lane: HR_SPEC, page: 43}
+  - id: TPR-CSA-09
+    name: Content Access for License Managers
+    page: 43
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: License manager role has edit access to Licenses and Certifications content section, type: startEvent, lane: HR_SPEC, page: 43, next: [S02]}
+      - {id: S02, name: Search for employees within own person security profile, type: userTask, lane: HR_SPEC, page: 43, notes: "As the license manager role has edit access to only Licenses and Certifications content section in the organization, users associated with this role can search for employees within their own person security profile using the searchable profile content.", next: [S03]}
+      - {id: S03, name: View Licenses and Certifications content for employees within own person security profile, type: userTask, lane: HR_SPEC, page: 43, notes: "As the license manager role has edit access to only Licenses and Certifications content section in the organization, users associated with this role can view Licenses and Certifications content for person profiles of employees within their own person security profile.", next: [S04]}
+      - {id: S04, name: Edit Licenses and Certifications content for employees within own person security profile, type: userTask, lane: HR_SPEC, page: 43, notes: "As the license manager role has edit access to only Licenses and Certifications content section in the organization, users associated with this role can edit Licenses and Certifications content of person profiles of employees within their own person security profile.", next: [S05]}
+      - {id: S05, name: "HR specialist: Open Search Profiles page to edit or add content", type: userTask, lane: HR_SPEC, page: 43, notes: "As an HR specialist, follow these steps to either edit the content or add it to the employee's profile. Click My Client Groups > Profiles > Talent Profile to open the Search: Profiles page.", next: [S06]}
+      - {id: S06, name: Search for employee and open Skills and Qualifications page, type: userTask, lane: HR_SPEC, page: 43, notes: "Enter the name of the employee in the Search and click the employee name in the Results section to open the Skills and Qualifications page of that employee. Tip: Alternatively, in the Person Management work area, search for the employee name, choose the Talent Profile option in the Actions to open a person's Skills and Qualifications page.", next: [S07]}
+      - {id: S07, name: Add sections or edit content in Skills and Qualifications page, type: userTask, lane: HR_SPEC, page: 43, notes: "In the Skills and Qualifications page you can use the Actions menu to add sections or click Add in existing sections to either edit the content, or add it to the employee's profile.", next: [S08]}
+      - {id: S08, name: "Manager: Open report's person card and Skills/Qualifications page", type: userTask, lane: HR_SPEC, page: 43, notes: "As a manager, follow these steps to either edit the content or add it to a report's profile. Click My Team. In the Overview page, search for and click to open a report's person card. Click Show More to see the Skills and Qualifications page or the Talent Ratings page for the report.", next: [S09]}
+      - {id: S09, name: "Add sections or edit content in Manager's Skills and Qualifications page", type: userTask, lane: HR_SPEC, page: 43, notes: "On the Skills and Qualifications page, use the Actions menu to add sections, or click Add in existing sections to either edit the content, or add it to the employee's profile. On the Talent Ratings page, click Add to add to the employee’s profile.", next: [S10]}
+      - {id: S10, name: "Add attachments to content section on Employee's Profile", type: userTask, lane: HR_SPEC, page: 43, notes: "You can now associate attachments to individual items in the Honors, Degrees, and Licenses and Certifications content sections of the Talent Profile. Attach a file by dragging and dropping it into the attachment region or add a link by simply typing or pasting it in. Note: Content section attachments are only possible through the Skills and Qualification page.", next: [E01]}
+      - {id: E01, name: Content access for license managers completed, type: endEvent, lane: HR_SPEC, page: 43}
+  - id: TPR-CSA-10
+    name: 'Adding Content to an Employee''s Profile: Procedure'
+    page: 43
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "HR specialist or manager needs to add content to an employee's profile", type: startEvent, lane: HR_SPEC, page: 43, next: [S02]}
+      - {id: S02, name: "Open the employee's Talent Profile", type: userTask, lane: HR_SPEC, page: 43, notes: "As an HR specialist: Click My Client Groups > Profiles > Talent Profile to open the Search: Profiles page. Enter the name of the employee in the Search and click the employee name in the Results section to open the Skills and Qualifications page. Alternatively, in the Person Management work area, search for the employee name, choose the Talent Profile option in the Actions to open a person's Skills and Qualifications page.", next: [S03]}
+      - {id: S03, name: Add or edit content on the Skills and Qualifications page, type: userTask, lane: HR_SPEC, page: 43, notes: "Use the Actions menu to add sections or click Add in existing sections to either edit the content, or add it to the employee's profile.", next: [S04]}
+      - {id: S04, name: "Add or edit content on a report's Talent Profile (Manager)", type: userTask, lane: HR_MGR, page: 43, notes: "As a manager: Click My Team. In the Overview page, search for and click to open a report's person card. Click Show More to see the Skills and Qualifications page or the Talent Ratings page for the report. On the Skills and Qualifications page, use the Actions menu to add sections, or click Add in existing sections to either edit the content, or add it to the employee's profile. On the Talent Ratings page, click Add to add to the employee’s profile.", next: [S05]}
+      - {id: S05, name: "Add attachments to content sections (if applicable)", type: userTask, lane: HR_SPEC, page: 43, notes: "Associate attachments to individual items in the Honors, Degrees, and Licenses and Certifications content sections of the Talent Profile. Attach a file by dragging and dropping it into the attachment region or add a link by simply typing or pasting it in. Content section attachments are only possible through the Skills and Qualification page.", next: [E01]}
+      - {id: E01, name: "Content added to employee's profile", type: endEvent, lane: HR_SPEC, page: 43}
+  - id: TPR-CSA-11
+    name: 'Adding Attachments to Content Section on the Employee''s Profile: Procedure'
+    page: 43
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Add attachments to content section on employee's profile", type: startEvent, lane: HR_SPEC, page: 43, next: [S02]}
+      - {id: S02, name: "Navigate to employee's Skills and Qualifications page", type: userTask, lane: HR_SPEC, page: 43, notes: "As an HR specialist: Click My Client Groups > Profiles > Talent Profile. Enter the name of the employee in the Search and click the employee name in the Results section to open the Skills and Qualifications page. Alternatively, in the Person Management work area, search for the employee name, choose the Talent Profile option in the Actions to open a person's Skills and Qualifications page.", next: [S03]}
+      - {id: S03, name: "Add attachments to content section on employee's profile", type: userTask, lane: HR_SPEC, page: 43, notes: "You can now associate attachments to individual items in the Honors, Degrees, and Licenses and Certifications content sections of the Talent Profile. Attach a file by dragging and dropping it into the attachment region or add a link by simply typing or pasting it in. Content section attachments are only possible through the Skills and Qualification page.", next: [E01]}
+      - {id: E01, name: "Attachments added to content section on employee's profile", type: endEvent, lane: HR_SPEC, page: 43}
+- id: TPR-TPS
+  name: Talent Profile Summary Report
+  chapter: 9
+  page: 45
+  processes:
+  - id: TPR-TPS-01
+    name: Talent Profile Summary Report
+    page: 45
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Talent Profile Summary Report", type: startEvent, lane: HR_SPEC, page: 45, next: [S01]}
+      - {id: S01, name: Select the printing source, type: userTask, lane: HR_SPEC, page: 45, notes: "Choose either 'Actions - Print Profile' from the Talent Profile task in Person Management or print for one or more employees from the Talent Review dashboard.", next: [S02]}
+      - {id: S02, name: "Which section to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 45, next: [{to: S03, label: Experience}, {to: S04, label: Talent Overview}, {to: S05, label: Education and Qualification}, {to: S06, label: Career Options and Interests}, {to: S07, label: Goals}]}
+      - {id: S03, name: Configure Experience section, type: userTask, lane: HR_SPEC, page: 45, notes: Includes current and previous assignments., next: [S08]}
+      - {id: S04, name: Configure Talent Overview section, type: userTask, lane: HR_SPEC, page: 45, notes: "Includes evaluation period, overall rating, overall comments, a bar graph comparing ratings; talent ratings are optional.", next: [S08]}
+      - {id: S05, name: Configure Education and Qualification section, type: userTask, lane: HR_SPEC, page: 45, notes: "Includes competency ratings, evaluation types, degrees, licenses, certifications, honors, awards, and memberships.", next: [S08]}
+      - {id: S06, name: Configure Career Options and Interests section, type: userTask, lane: HR_SPEC, page: 45, notes: "Includes career preference, advancement readiness, willingness to travel/relocate, part-time/flexible options; preferred career moves and interest list are optional.", next: [S08]}
+      - {id: S07, name: Configure Goals section, type: userTask, lane: HR_SPEC, page: 45, notes: "Includes goal names, completion dates, statuses, descriptions; includes a graph of goal achievements.", next: [S08]}
+      - {id: S08, name: Generate Talent Profile report, type: serviceTask, lane: SYS_HCM, page: 45, app_service: Report Generation, notes: "The personal profile flag is hidden by default in the person summary; reports can be printed without personal information (DOB, ethnicity, gender, nationality, preferred name).", next: [E01]}
+      - {id: E01, name: Report generated successfully, type: endEvent, lane: SYS_HCM, page: 45}
+  - id: TPR-TPS-02
+    name: Report Sections
+    page: 45
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Report Sections", type: startEvent, lane: HR_SPEC, page: 45, next: [S01]}
+      - {id: S01, name: Select Talent Profile task in Person Management work area, type: userTask, lane: HR_SPEC, page: 45, next: [S02]}
+      - {id: S02, name: Navigate to Skills and Qualifications page, type: userTask, lane: HR_SPEC, page: 45, next: [S03]}
+      - {id: S03, name: Select Actions - Print Profile, type: userTask, lane: HR_SPEC, page: 45, next: [S04]}
+      - {id: S04, name: Configure Report Sections, type: userTask, lane: HR_SPEC, page: 45, notes: "The report can contain a person summary and five configurable sections: Experience (Current and previous assignments), Talent Overview (Performance evaluation information for up three years including evaluation period, overall rating, overall comments, bar graph comparing performance ratings; talent ratings optional), Education and Qualification (Competency ratings and evaluation types, degrees, licenses and certifications, honors and awards, memberships), Career Options and Interests (Career preference and advancement readiness information including willingness to travel, relocate, consider part-time employment, or adopt flexible work schedules; preferred career moves and any jobs in an employee's interest list optional), Goals (Development and performance goal information such as goal names, completion dates, statuses, and descriptions; includes a graph of goal achievements). The personal profile flag is hidden by default in the person summary section.", next: [S05]}
+      - {id: S05, name: Enable sandbox and make sure Page Composer is available, type: userTask, lane: HR_SPEC, page: 46, notes: Follow these steps if you need to display the personal profile flag., next: [S06]}
+      - {id: S06, name: Click structure and select the Person Summary area to edit in Page Composer, type: userTask, lane: HR_SPEC, page: 46, next: [S07]}
+      - {id: S07, name: Select the Child Components tab in Component Properties window, type: userTask, lane: HR_SPEC, page: 46, next: [S08]}
+      - {id: S08, name: "Select the Personal Profile checkbox and click Apply, then OK", type: userTask, lane: HR_SPEC, page: 46, notes: The Personal Profile checkbox is displayed in the Person summary section when unchecked by default., next: [S09]}
+      - {id: S09, name: Print Talent Profile Summary Report, type: userTask, lane: HR_SPEC, page: 47, notes: "You can print the report as a PDF, RTF, Excel, or HTML.", next: [E01]}
+      - {id: E01, name: Talent Profile Summary Report printed, type: endEvent, lane: HR_SPEC, page: 47}
+  - id: TPR-TPS-03
+    name: Print Formats
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Select print format, type: startEvent, lane: EMPLOYEE, page: 47, next: [{to: S02, label: PDF}, {to: S03, label: RTF}, {to: S04, label: Excel}, {to: S05, label: HTML}]}
+      - {id: S02, name: Generate PDF output, type: userTask, lane: EMPLOYEE, page: 47, next: [E01]}
+      - {id: S03, name: Generate RTF output, type: userTask, lane: EMPLOYEE, page: 47, next: [E01]}
+      - {id: S04, name: Generate Excel output, type: userTask, lane: EMPLOYEE, page: 47, next: [E01]}
+      - {id: S05, name: Generate HTML output, type: userTask, lane: EMPLOYEE, page: 47, next: [E01]}
+      - {id: E01, name: Report printed successfully, type: endEvent, lane: EMPLOYEE, page: 47}
+- id: TPR-MPT
+  name: Model Profile Types
+  chapter: 10
+  page: 49
+  processes:
+  - id: TPR-MPT-01
+    name: Model Profile Types
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Jobs, positions and organizations need profiles that record skills, qualifications and work requirements", type: startEvent, lane: HR_APP_ADMIN, page: 49, next: [S02]}
+      - {id: S02, name: "Open the Profile Types task and choose the Job, Position or Organization profile type", type: userTask, lane: HR_APP_ADMIN, page: 49, notes: "Jobs can be associated only with job profiles, positions only with position profiles and organizations only with organization profiles; earlier mismatched associations can be viewed and deleted but not created or edited.", next: [S03]}
+      - {id: S03, name: On the Edit Profile Type page set the attributes and the content section properties, type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S04]}
+      - {id: S04, name: "Choose what the profile identifies: targeted and required skills and qualifications, work requirements such as schedule and travel frequency, and the prerequisites of a learning activity", type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S05]}
+      - {id: S05, name: Save the profile type, type: userTask, lane: HR_APP_ADMIN, page: 50, next: [E01]}
+      - {id: E01, name: Model profile type configured, type: endEvent, lane: HR_APP_ADMIN, page: 50}
+  - id: TPR-MPT-02
+    name: Model Profile Content Sections
+    page: 50
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S01, name: Start Model Profile Content Sections configuration, type: startEvent, lane: HR_APP_ADMIN, page: 50, next: [S02]}
+      - {id: S02, name: "Which flag to configure?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 50, next: [{to: S03, label: Description}, {to: S04, label: Responsibilities}, {to: S05, label: Qualifications}, {to: S06, label: Criticality}]}
+      - {id: S03, name: Set Description flag, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "Description for the job, position, or organization", next: [E01]}
+      - {id: S04, name: Set Responsibilities flag, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "Responsibilities for the job, position, or organization", next: [E01]}
+      - {id: S05, name: Set Qualifications flag, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "Qualifications for the job, position, or organization", next: [E01]}
+      - {id: S06, name: Set Criticality flag, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "Criticality, Job Risk, Job Risk Comments, and Requires Succession Plan flag for the job, position, or organization", next: [E01]}
+      - {id: E01, name: End Model Profile Content Sections configuration, type: endEvent, lane: HR_APP_ADMIN, page: 51}
+  - id: TPR-MPT-03
+    name: Content Sections Templates
+    page: 51
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Model Profile Type does not relate to Person Profile Type, type: startEvent, lane: HR_SPEC, page: 51, next: [S02]}
+      - {id: S02, name: Review predefined content section templates, type: userTask, lane: HR_SPEC, page: 51, notes: "Predefined templates include Accomplishments, Certification, Competency, Education, Honor, Language, Membership, Skill, Special Project, and Work Requirements. Template supports construction of structured and unstructured content.", next: [S03]}
+      - {id: S03, name: Edit Profile Type to add new content sections based on predefined templates, type: userTask, lane: HR_SPEC, page: 52, notes: "Once the content section is added, determine which properties are displayed or not displayed. Put content sections in the order desired for display and define whether a content section is active.", next: [S04]}
+      - {id: S04, name: Select add new content section or specific content section link, type: userTask, lane: HR_SPEC, page: 52, notes: Directs to the Add/Edit Content Section page., next: [S05]}
+      - {id: S05, name: Configure content section properties, type: userTask, lane: HR_SPEC, page: 53, notes: "Content sections are based on Person Profile values. Configure Section Name (name of newly created or predefined content section), Section Source (name of the Person Profile content section), Description (description for the content section), and Active status (whether the content section is active). Configure Content Section Properties including Label (attribute label for the property displayed on the profile when included within a content section). Attribute labels can be updated using Page Composer with required conditions or EL expression. Each content section has a different SectionID; change SectionID when changing the label to multiple sections. Use the provided SQL query to find SectionID.", next: [E01]}
+      - {id: E01, name: Content Sections Templates configured, type: endEvent, lane: HR_SPEC, page: 53, notes: The guide does not state what happens after configuring content section properties.}
+  - id: TPR-MPT-04
+    name: Content Sections Properties
+    page: 53
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Content Sections Properties defined for Model Profile Types, type: startEvent, lane: HR_SPEC, page: 53, next: [S02]}
+      - {id: S02, name: Define content section properties based on Person Profile values, type: userTask, lane: HR_SPEC, page: 53, notes: "Properties are mostly based on Person Profile values. Configure the following: Section Name (name of newly created or predefined content section), Section Source (name of Person Profile content section), Description (description for the content section), Active (whether the content section is active or not).", next: [S03]}
+      - {id: S03, name: Configure Content Section Properties details, type: userTask, lane: HR_SPEC, page: 53, notes: "Configure the following: Label (attribute label for content section property displayed on profile; update using Page Composer with correct SectionID conditions or EL expression), Field Type (Character Large Object, Date, Decimal, Item Value Set, List of Values, Lookup, Number, Text), Display (property is displayed or not), Value Set Name (item value set used in Person Profile).", next: [S04]}
+      - {id: S04, name: Edit Content Section for Model Profile, type: userTask, lane: HR_SPEC, page: 53, notes: "Configure DFF Context Code to create flexfields by selecting Manage Descriptive Flexfields task under Setup and Maintenance. Update flexfields to reflect corrected attribute name, order, requirements, or include value sets for previously configured common lookups.", next: [S05]}
+      - {id: S05, name: Deploy flexfields after creation or update, type: userTask, lane: HR_SPEC, page: 54, notes: "After creating or updating a flexfield, deploy the flexfield to see changes or new flexfields in the interface. Use flexfield code \"HRT_PROFILE_ITEMS\" when searching for Profile Management flexfields.", next: [S06]}
+      - {id: S06, name: Review relevant attributes for Skills Center and subscribers, type: userTask, lane: HR_SPEC, page: 54, notes: Review the table of attributes relevant to Skills Center and other subscribers. Note that a leading attribute in an editing content section cannot be edited to avoid invalidating supporting attributes and referential integrity issues., next: [S07]}
+      - {id: S07, name: Create or upload Model Profile instances, type: userTask, lane: HR_SPEC, page: 56, notes: "Model profile types are templates for workforce structures (jobs, positions, organizations). Instances identify targeted/required skills, qualifications, work requirements. Create using Model Profiles task or upload using tools like HCM Data Loader.", next: [S08]}
+      - {id: S08, name: Select workforce structure for model profile instance, type: userTask, lane: HR_SPEC, page: 56, notes: "For job model profile, select job workforce structures. For position model profile, select position workforce structures. Interface displays required attributes and configured content sections.", next: [S09]}
+      - {id: S09, name: Activate model profile instance, type: userTask, lane: HR_SPEC, page: 56, notes: Associate a single workforce structure with multiple instances of a model profile. Only one instance of a model profile can be activated at any given time., next: [E01]}
+      - {id: E01, name: Model Profile instance created or updated, type: endEvent, lane: HR_SPEC, page: 56}
+  - id: TPR-MPT-05
+    name: Creating Instances of a Model Profile
+    page: 56
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "A job, position or organization needs its own profile of required skills and work requirements", type: startEvent, lane: HR_SPEC, page: 56, next: [S02]}
+      - {id: S02, name: "Create the profile by hand, or upload profile data", type: exclusiveGateway, lane: HR_SPEC, page: 56, next: [{to: S03, label: By hand}, {to: S06, label: Upload}]}
+      - {id: S03, name: "Open the Model Profiles task and create a job, position or organization profile", type: userTask, lane: HR_SPEC, page: 56, next: [S04]}
+      - {id: S04, name: "Add the matching workforce structures (only jobs to a job profile, positions to a position profile, organizations to an organization profile)", type: userTask, lane: HR_SPEC, page: 56, next: [S05]}
+      - {id: S05, name: "Complete the features selected in the profile type, such as description, criticality and requirements, and the content sections; save", type: userTask, lane: HR_SPEC, page: 56, notes: "A workforce structure can be linked to several instances of a profile, but only one instance can be active at a time.", next: [E01]}
+      - {id: S06, name: Load the profile data with HCM Data Loader, type: serviceTask, lane: SYS_HDL, page: 56, next: [E01]}
+      - {id: E01, name: Profile instance created, type: endEvent, lane: HR_SPEC, page: 57}
+  - id: TPR-MPT-06
+    name: Automated Synchronization of Linked Job and Position Profiles
+    page: 57
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Automated Synchronization of Linked Job and Position Profiles", type: startEvent, lane: HR_SPEC, page: 58, next: [S01]}
+      - {id: S01, name: Configure Synchronization settings for Job and Position Profiles, type: userTask, lane: HR_SPEC, page: 58, notes: "Navigate to My Client Groups > Profiles > Profile Types > Job > Edit. Select the Sync to position profile checkbox. Optionally select the Overwrite synced items checkbox to enable overwriting existing synced items.", next: [S02]}
+      - {id: S02, name: Select attributes to sync from job profile to position profiles, type: userTask, lane: HR_SPEC, page: 59, notes: "Select the details (attributes) to be synced. All selected attributes will be synced to associated position profiles.", next: [S03]}
+      - {id: S03, name: Save the synchronization configuration changes, type: userTask, lane: HR_SPEC, page: 60, notes: Save the changes to complete the configuration., next: [S04]}
+      - {id: S04, name: Initiate synchronization process, type: exclusiveGateway, lane: HR_SPEC, page: 61, notes: Choose the method to initiate sync., next: [{to: S05, label: From Job Profile}, {to: S06, label: From Position Profile}, {to: S07, label: Schedule in Process Scheduler}]}
+      - {id: S05, name: Initiate sync from Job Profile, type: userTask, lane: HR_SPEC, page: 61, notes: "Go to the job profile. Click Actions > Sync to Position Profiles. Only associated position profiles are synced.", next: [S08]}
+      - {id: S06, name: Initiate sync from Position Profile, type: userTask, lane: HR_SPEC, page: 62, notes: "Go to the position profile. Click Actions > Sync from Job Profile. Only that position profile is synced with the associated job profile.", next: [S08]}
+      - {id: S07, name: Schedule sync in Process Scheduler, type: userTask, lane: HR_SPEC, page: 63, notes: Schedule the job Sync Position Profile in the process scheduler. Recommended to run daily., next: [S08]}
+      - {id: S08, name: Review sync results and logs, type: userTask, lane: HR_SPEC, page: 64, notes: "Access logs to review the results of completed sync runs. Navigate to My Client Groups > Profiles > Job Profile and Position Profile Sync Log. Analyze the log for warnings, errors, and actions needed.", next: [E01]}
+      - {id: E01, name: Synchronization process completed, type: endEvent, lane: HR_SPEC, page: 65, notes: The sync process has been initiated and results reviewed. Logs are available for consistency checks.}
+- id: TPR-PRS
+  name: Profile Search
+  chapter: 11
+  page: 65
+  processes:
+  - id: TPR-PRS-01
+    name: Profile Search
+    page: 65
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Search for employee, job, position, or organization profiles based on criteria", type: startEvent, lane: HR_SPEC, page: 65, next: [S02]}
+      - {id: S02, name: Use keyword search to find profiles containing specific attributes, type: userTask, lane: HR_SPEC, page: 65, notes: "Search criteria can include Core HR attributes (e.g., Department, Work Location, Job Family), Profile Management attributes (e.g., Attachment Name, Profile Code, Rating Model Name), Accomplishments, Areas of Study, Career Preferences, Certifications, Competencies, Education, Honors and Awards, Languages, Memberships, Projects, Skills, Technical Post Details, Work History, and Work Preferences. The search is based on predefined column attributes within the content section.", next: [S03]}
+      - {id: S03, name: Verify keyword mapping and data types for accurate search results, type: userTask, lane: HR_SPEC, page: 67, notes: "Profile keyword search only returns values if the searched attribute is mapped to the correct predefined column. For example, Certificate Name must be stored in ITEM_TEXT240_3 for PMP to return results. Major must be set up as a text field type; if set up as an LOV in the Education template, it cannot be found by keyword search.", next: [S04]}
+      - {id: S04, name: Run Update Profile Search Keywords process after profile creation or modification, type: userTask, lane: HR_SPEC, page: 68, notes: "Syncs the Profile Keyword index with new profile data. Can be run in Full Mode (deletes all data from the profile keywords table and creates new data) or Incremental mode (creates only new profile data that doesn't exist in Profile Keywords).", next: [S05]}
+      - {id: S05, name: Synchronize Profile Search Keywords Index, type: userTask, lane: HR_SPEC, page: 68, notes: Copies keywords from profile records to the keywords table for faster retrieval. The Profile Search Keywords table and the Index table must be synced up., next: [S06]}
+      - {id: S06, name: Optimize Profile Search Keywords Index, type: userTask, lane: HR_SPEC, page: 68, notes: Cleans up duplicate indexes that point to the same keywords data created during synchronization., next: [S07]}
+      - {id: S07, name: Verify profile search results and troubleshoot if necessary, type: userTask, lane: HR_SPEC, page: 68, notes: "If profile search does not display results after running the processes above, verify: 1. Security profile to ensure searching employees satisfies security rules. 2. Ability to search for the person from Person Management > Search. 3. The person has a profile by navigating to Skills and Qualifications page through Person Management.", next: [E01]}
+      - {id: E01, name: "Profile search index updated: Profile Search complete", type: endEvent, lane: HR_SPEC, page: 68}
+  - id: TPR-PRS-02
+    name: Set-up for Profile Keyword Search
+    page: 68
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Profile keyword search setup needed, type: startEvent, lane: HR_SPEC, page: 68, next: [S02]}
+      - {id: S02, name: Verify field types for keyword search, type: userTask, lane: HR_SPEC, page: 68, notes: Ensure Certificate Name is stored in ITEM_TEXT240_3 and Major is set up as a text field type. The application captures data from ITEM_TEXT240_1 for search., next: [S03]}
+      - {id: S03, name: Run Update Profile Search Keywords process, type: userTask, lane: HR_SPEC, page: 68, notes: "Choose Full Mode to delete all data and create new data from profile tables, or Incremental mode to only create new profile data that doesn't exist in Profile Keywords. This process updates the index with new or modified profile record data.", next: [S04]}
+      - {id: S04, name: Synchronize Profile Search Keywords Index, type: userTask, lane: HR_SPEC, page: 68, notes: Syncs the Profile Search Keywords table and the Index table so that the index contains copied values from profile records for faster retrieval., next: [S05]}
+      - {id: S05, name: Optimize Profile Search Keywords Index, type: userTask, lane: HR_SPEC, page: 68, notes: Cleans up duplicate indexes that point to the same keywords data created during synchronization., next: [S06]}
+      - {id: S06, name: Verify profile search results, type: userTask, lane: HR_SPEC, page: 68, notes: "If search doesn't display results after running processes, verify security profile rules, ensure person can be searched from Person Management > Search, and confirm the person has a profile via Skills and Qualifications page. If Auto-Create Person Profile is checked in My client Groups > Profiles > Profile Types > Person, profiles are created automatically on first access; otherwise, use HDL.", next: [E01]}
+      - {id: E01, name: Profile search index updated and optimized, type: endEvent, lane: HR_SPEC, page: 68}
+- id: TPR-UTP
+  name: Uploading Talent Profile Data
+  chapter: 12
+  page: 71
+  processes:
+  - id: TPR-UTP-01
+    name: Uploading Talent Profile Data
+    page: 71
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Item catalogs and additional job, position or organization profile information must be loaded in bulk", type: startEvent, lane: DATA_ADMIN, page: 71, next: [S02]}
+      - {id: S02, name: "For person profiles, use the section template structures in the Enhanced Talent Profiles document on My Oracle Support to create TalentProfile.dat", type: userTask, lane: DATA_ADMIN, page: 71, next: [S03]}
+      - {id: S03, name: "For additional information on a job, position or organization profile, open the Profile Type task and select the profile type", type: userTask, lane: DATA_ADMIN, page: 71, next: [S04]}
+      - {id: S04, name: "Select the additional information to include, for a job profile the job description, responsibility and qualifications, and save the profile type", type: userTask, lane: DATA_ADMIN, page: 71, next: [S05]}
+      - {id: S05, name: "Refresh the HCM Data Loader files: open My Client Groups > Data Exchange > HCM Data Loader and View Business Objects", type: userTask, lane: DATA_ADMIN, page: 71, notes: Needs the Human Capital Integration Specialist job role and the HCM Data Loader Scope configuration parameter set appropriately., next: [S06]}
+      - {id: S06, name: Download the refreshed templates and prepare the data files, type: userTask, lane: DATA_ADMIN, page: 72, next: [S07]}
+      - {id: S07, name: Import and load the compressed file with HCM Data Loader, type: serviceTask, lane: SYS_HDL, page: 74, next: [S08]}
+      - {id: S08, name: Review the load results and correct any errors, type: userTask, lane: DATA_ADMIN, page: 75, next: [E01]}
+      - {id: E01, name: Talent profile data loaded, type: endEvent, lane: DATA_ADMIN, page: 75}
+- id: TPR-VLC
+  name: Validation of Licenses and Certifications by Third-Party Providers
+  chapter: 13
+  page: 75
+  processes:
+  - id: TPR-VLC-01
+    name: Validation of Licenses and Certifications by Third-Party Providers
+    page: 75
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Validation of Licenses and Certifications by Third-Party Providers", type: startEvent, lane: HR_SPEC, page: 75, next: [S01]}
+      - {id: S01, name: Enable Display of Last Verified by and Last Verified on, type: userTask, lane: HR_SPEC, page: 75, notes: Configuration step to enable display settings for license validation., next: [S02]}
+      - {id: S02, name: Configure Licenses and Certifications that Require Third-Party Verification, type: userTask, lane: HR_SPEC, page: 75, notes: Configuration step to specify which licenses/certifications need third-party verification., next: [S03]}
+      - {id: S03, name: Configuring Licenses and Certifications Statuses, type: userTask, lane: HR_SPEC, page: 75, notes: Configuration step to define statuses for licenses and certifications., next: [S04]}
+      - {id: S04, name: Importing the Sample HCM Extracts into the Fusion HCM System, type: userTask, lane: HR_SPEC, page: 75, notes: Configuration step to import sample extracts for validation., next: [E01]}
+      - {id: E01, name: Validation of Licenses and Certifications by Third-Party Providers configured, type: endEvent, lane: HR_SPEC, page: 75}
+  - id: TPR-VLC-02
+    name: Configuration
+    page: 75
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Configuration", type: startEvent, lane: HR_SPEC, page: 75, next: [S01]}
+      - {id: S01, name: Enable Display of Last Verified by and Last Verified on, type: userTask, lane: HR_SPEC, page: 75, notes: "Navigate to My Client Groups > Profiles > Profile Types > Person. Select Edit icon. For the Licenses and Certifications content section, set the attributes Last Verified by and Last Verified on to display on Summary or Detail.", next: [S02]}
+      - {id: S02, name: Configure Licenses and Certifications that Require Third-Party Verification, type: userTask, lane: HR_SPEC, page: 76, notes: "Navigate to My Client Groups > Profiles > Item Catalogs. Select Licenses and Certifications template. Select the licenses and certifications that require third party verification.", next: [S03]}
+      - {id: S03, name: Select requirements for a job, type: userTask, lane: HR_SPEC, page: 77, notes: "Navigate to My Client Groups > Profiles > Job Profile or Position Profile. In the job or position profile, select the licenses and certifications that are requirements for the job.", next: [S04]}
+      - {id: S04, name: Configuring Licenses and Certifications Statuses, type: userTask, lane: HR_SPEC, page: 78, notes: The administrator sets up various statuses for licenses and certifications. Use the lookup type ORA_HRT_CERT_STATUS to configure status values., next: [S05]}
+      - {id: S05, name: Importing the Sample HCM Extracts into the Fusion HCM System, type: userTask, lane: HR_SPEC, page: 79, notes: "Use the listed User Entities and their corresponding Database Items (DBIs) to retrieve licenses and certifications. For Full Extract: Use HRT_EXT_MODEL_CERTIFICATION_UE, HRT_EXT_POS_PERSON_CERTIFICATION_DETAILS_UE, HRT_EXT_JOB_PERSON_CERTIFICATION_DETAILS_UE. For Changes only Extract: Use PER_EXT_SEC_PERSON_UE, PER_EXT_SEC_ASSIGNMENT_BASIC_UE, HRT_EXT_ASG_MODEL_CERTIFICATION_UE, HRT_EXT_ASG_PERSON_CERTIFICATION_UE.", next: [S06]}
+      - {id: S06, name: Configure data mapping between Oracle HCM and Third-Party Provider, type: userTask, lane: HR_SPEC, page: 94, notes: Configure data mapping between HCM and third-party provider for both outbound file and inbound file to integrate the systems., next: [E01]}
+      - {id: E01, name: "Configuration complete: Validation of Licenses and Certifications by Third-Party Providers enabled", type: endEvent, lane: HR_SPEC, page: 95}
+- id: TPR-OTC
+  name: Other Considerations
+  chapter: 14
+  page: 95
+  processes:
+  - id: TPR-OTC-01
+    name: Use Alerts Composer for Worklist and Email Notifications
+    page: 95
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Enable notifications for Enhanced Talent Profiles, type: startEvent, lane: HR_SPEC, page: 95, next: [S02]}
+      - {id: S02, name: Navigate to Setup and Maintenance work area, type: userTask, lane: HR_SPEC, page: 95, notes: "Go to Talent Notifications > Profile Management tab", next: [S03]}
+      - {id: S03, name: Enable notifications in Profile Management, type: userTask, lane: HR_SPEC, page: 95, notes: "Check the Enable check box for each notification. Notifications include: HR profile change notification to worker, HR profile change notification to manager, Manager changes profile, Feedback notification to manager and worker.", next: [S04]}
+      - {id: S04, name: Save and Close, type: userTask, lane: HR_SPEC, page: 95, notes: Save the changes and close the tab., next: [S05]}
+      - {id: S05, name: Open Alerts Composer, type: userTask, lane: HR_SPEC, page: 95, notes: "Go to Tools > Alerts Composer.", next: [S06]}
+      - {id: S06, name: Search for HRT alerts, type: userTask, lane: HR_SPEC, page: 95, notes: Search for HRT in Alerts Composer., next: [S07]}
+      - {id: S07, name: Customize alerts if needed, type: userTask, lane: HR_SPEC, page: 95, notes: "To customize any of the alerts, click Action > Edit.", next: [E01]}
+      - {id: E01, name: Alerts Composer configured for Enhanced Talent Profiles, type: endEvent, lane: HR_SPEC, page: 95, notes: "Enhanced Talent Profiles uses Alerts Composer to send FYI worklist and email notifications, replacing Events Notifications. The Learning and Recruiting applications use the Events framework for notifications related to profile content sections they are subscribed to."}
+  - id: TPR-OTC-02
+    name: What Happens When You Update or Delete Profile Items
+    page: 95
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: What Happens When You Update or Delete Profile Items", type: startEvent, lane: HR_SPEC, page: 95, next: [S01]}
+      - {id: S01, name: Enable profile change notifications, type: userTask, lane: HR_SPEC, page: 95, next: [S02]}
+      - {id: S02, name: Navigate to Profile Management tab, type: userTask, lane: HR_SPEC, page: 95, notes: "Go to Setup and Maintenance work area > Talent Notifications > Profile Management tab", next: [S03]}
+      - {id: S03, name: Enable notification check boxes, type: userTask, lane: HR_SPEC, page: 95, notes: "Check the Enable check box for each notification: HR profile change notification to worker, HR profile change notification to manager, Manager changes profile, Feedback notification to manager and worker. See DOC ID 2234224.1 for full list.", next: [S04]}
+      - {id: S04, name: Save and Close, type: userTask, lane: HR_SPEC, page: 95, next: [S05]}
+      - {id: S05, name: Open Alerts Composer, type: userTask, lane: HR_SPEC, page: 95, notes: "Go to Tools > Alerts Composer", next: [S06]}
+      - {id: S06, name: Search for HRT alerts, type: userTask, lane: HR_SPEC, page: 95, notes: Search for HRT in Alerts Composer, next: [S07]}
+      - {id: S07, name: Customize alerts if needed, type: userTask, lane: HR_SPEC, page: 95, notes: "To customize any of the alerts, click Action > Edit. Note: Learning and Recruiting applications use the Events framework for notifications related to profile content sections they are subscribed to.", next: [S08]}
+      - {id: S08, name: Understand update and delete behavior, type: userTask, lane: HR_SPEC, page: 96, notes: "In Enhanced Talent Profiles, updating a profile item does not create a history record. Deleting profile items permanently removes them from the database. End-dating is still used for maintaining Person Profile Talent Ratings and any sections created using the Competency template.", next: [S09]}
+      - {id: S09, name: Identify templates subject to permanent deletion, type: userTask, lane: HR_SPEC, page: 96, notes: "Permanent deletion applies to these re-usable templates: Accomplishments, Career Preferences, Certifications, Education, Honor, Languages, Memberships, Special Projects, Skills, Work History, Work Preferences.", next: [S10]}
+      - {id: S10, name: Review audit tables for Enhanced Talent Profiles, type: userTask, lane: HR_SPEC, page: 96, notes: "In Enhanced Talent Profiles, the audit tables are template based. You may need to review your audit rules and modify if needed. Shadow tables supported: HRT_ACCOMPLISHMENT_ITEMS_V_, HRT_ADV_READINESS_ITEMS_V_, HRT_AREA_OF_STUDY_ITEMS_V_, HRT_CAREER_POTENTIAL_ITEMS_V_, HRT_CERTIFICATION_ITEMS_V_, HRT_COMPETENCY_ITEMS_V_.", next: [E01]}
+      - {id: E01, name: Profile update and deletion process complete, type: endEvent, lane: HR_SPEC, page: 96}
+  - id: TPR-OTC-03
+    name: Why Aren’t My Audits Working Properly?
+    page: 96
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-OTC-04
+    name: Update Talent Profiles
+    page: 97
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Performance document is complete, type: startEvent, lane: HR_SPEC, page: 97, next: [S02]}
+      - {id: S02, name: "Update worker's profile with performance document changes", type: serviceTask, lane: SYS_HCM, page: 97, app_service: Performance Management, notes: "Updates the worker's profile if configured to do so. Includes overall rating, competencies and proficiency levels from manager, competencies and goal section ratings. Worker ratings are included when populated using person profile competencies from talent profile.", next: [S03]}
+      - {id: S03, name: Performance document becomes static, type: serviceTask, lane: SYS_HCM, page: 97, app_service: Performance Management, notes: "After completion, changes to job competencies are not reflected in the performance document.", next: [S04]}
+      - {id: S04, name: Audit data inserted into shadow table sections, type: serviceTask, lane: SYS_HCM, page: 97, app_service: Performance Management, notes: "Audit data is inserted into respective sections in the shadow table (HRT_EDUCATION_ITEMS_V_, HRT_HONOR_ITEMS_V_, HRT_LANGUAGE_ITEMS_V_, HRT_MEMBERSHIP_ITEMS_V_, HRT_PERF_RATING_ITEMS_V_, HRT_SKILLS_ITEMS_V_, HRT_TALENT_RATING_ITEMS_V_), not the HRT_PROFILE_ITEMS_ table. Exception: Profile Content Items added via Oracle Learning update the old style shadow table HRT_PROFILE_ITEMS_. DFFs are not considered when auditing fields in Talent Profile content sections.", next: [S05]}
+      - {id: S05, name: Competencies added to talent profile with evaluator type, type: serviceTask, lane: SYS_HCM, page: 97, app_service: Performance Management, notes: "Competencies added by managers or employees to the performance document are added to the employee's talent profile with the evaluator type configured in the performance template.", next: [E01]}
+      - {id: E01, name: "Talent Profile updated: to GHR-TPR-OTC-04 Update Talent Profiles", type: endEvent, lane: SYS_HCM, page: 97}
+  - id: TPR-OTC-05
+    name: Considerations for Adding or Removing Competencies in Talent Profile Competency Sections
+    page: 97
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-OTC-06
+    name: About the FSM Export Import Feature
+    page: 98
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-OTC-07
+    name: About Best Fit
+    page: 98
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-OTC-08
+    name: About Deep Links
+    page: 99
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-OTC-09
+    name: How Can I Display Section Descriptions in the Skills and Qualifications page?
+    page: 99
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-OTC-10
+    name: Clean Up and Re-Activate Profile Section DFF and Profile Item Attribute Category Data
+    page: 100
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies four distinct scenarios (new section, existing active section, disabled section, reactivated section) and a note on auto-complete rule configuration: use attribute context only when descriptive flexfield segments are specified; otherwise use the English section name."
+    steps:
+      - {id: S01, name: Identify scenario for content section, type: startEvent, lane: HR_SPEC, page: 100, next: [S02]}
+      - {id: S02, name: "Which scenario applies?", type: exclusiveGateway, lane: HR_SPEC, page: 100, next: [{to: S03, label: New content section}, {to: S04, label: Existing active section}, {to: S05, label: Disabled section}, {to: S06, label: Reactivated section}]}
+      - {id: S03, name: Enable and deploy new content section DFF context, type: userTask, lane: HR_SPEC, page: 100, notes: "Manually enable the content section descriptive flexfield context; ensure at least one segment is enabled under it; then deploy.", next: [E01]}
+      - {id: S04, name: "Enable, deploy and sync existing active section", type: userTask, lane: HR_SPEC, page: 100, notes: "Manually enable the content section descriptive flexfield context; deploy.", next: [S07]}
+      - {id: S05, name: Run Sync Talent Profile Data ESS job for disabled section, type: userTask, lane: HR_SPEC, page: 100, next: [E02]}
+      - {id: S06, name: "Enable, deploy and sync reactivated section", type: userTask, lane: HR_SPEC, page: 100, notes: "Manually enable the content section descriptive flexfield context; ensure at least one segment is enabled under it; deploy.", next: [S07]}
+      - {id: S07, name: Run Sync Talent Profile Data ESS job, type: userTask, lane: HR_SPEC, page: 100, next: [E03]}
+      - {id: E01, name: "End: New section setup complete", type: endEvent, lane: HR_SPEC, page: 100}
+      - {id: E02, name: "End: Disabled section sync complete", type: endEvent, lane: HR_SPEC, page: 100}
+      - {id: E03, name: "End: Reactivated/Existing section sync complete", type: endEvent, lane: HR_SPEC, page: 100}
+  - id: TPR-OTC-11
+    name: Set Up Oracle Search Index
+    page: 101
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Set up Oracle Search Index for VBCS Talent Profile and Model Profile searches, type: startEvent, lane: HR_SPEC, page: 101, next: [S02]}
+      - {id: S02, name: Create and set the profile option HRT_PROFILE_ORACLE_SEARCH_ENABLED to Y, type: userTask, lane: HR_SPEC, page: 101, notes: "For creating the indexes mentioned below. For more details on profile options, see Overview of Profile Options.", next: [S03]}
+      - {id: S03, name: Run the initial data ingestion process to set up Oracle Search index, type: userTask, lane: HR_SPEC, page: 101, notes: "Job Name: ESS job to create index definition and perform initial ingest to OSCS. Index Name to Reingest fa-hcm-personprofile. Job Name: ESS job to create index definition and perform initial ingest to OSCS. Index Name to Reingest fa-hcm-modelprofile.", next: [E01]}
+      - {id: E01, name: "Oracle Search index set up: to GHR-TPR-OTC-12 Set Up Oracle Search for HCM", type: endEvent, lane: HR_SPEC, page: 103}
+- id: TPR-LPI
+  name: LinkedIn Profile Import
+  chapter: 15
+  page: 103
+  processes:
+  - id: TPR-LPI-01
+    name: Activating the LinkedIn Profile Import
+    page: 103
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Uses a third-party profile or data source. Check against business privacy rules before it is in scope.
+    notes: "No L4 flow built: reference table. Confirm at review."
+  - id: TPR-LPI-02
+    name: Using the LinkedIn Profile Import Feature
+    page: 103
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Uses a third-party profile or data source. Check against business privacy rules before it is in scope.
+    steps:
+      - {id: S00, name: "Start: Using the LinkedIn Profile Import Feature", type: startEvent, lane: NEW_WORKER, page: 103, next: [S01]}
+      - {id: S01, name: Employee accesses Skills and Qualifications page, type: userTask, lane: NEW_WORKER, page: 103, next: [S02]}
+      - {id: S02, name: Choose Import LinkedIn Profile, type: userTask, lane: NEW_WORKER, page: 103, next: [S03]}
+      - {id: S03, name: Enter LinkedIn credentials, type: userTask, lane: NEW_WORKER, page: 104, next: [S04]}
+      - {id: S04, name: Review access information, type: userTask, lane: NEW_WORKER, page: 105, next: [S05]}
+      - {id: S05, name: Select and review LinkedIn content for import, type: userTask, lane: NEW_WORKER, page: 106, notes: Employees can only see and import content that maps to sections they have access to. They can correct errors as they go., next: [S06]}
+      - {id: S06, name: Review LinkedIn Import limitations and requirements, type: userTask, lane: NEW_WORKER, page: 107, notes: "Current Job Indicator isn't supported. Descriptive flexfields aren't supported. If importing into a value-set restricted content section, ensure values exist in the value set or define a free form content section.", next: [S07]}
+      - {id: S07, name: Keep talent profile up to date, type: userTask, lane: NEW_WORKER, page: 108, notes: Workers can see the strength of their talent profile based on content in it. A new gauge shows Completed and Not Completed sections., next: [E01]}
+      - {id: E01, name: LinkedIn Profile Import completed, type: endEvent, lane: NEW_WORKER, page: 108}
+  - id: TPR-LPI-03
+    name: How the Sections are Mapped
+    page: 108
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-LPI-04
+    name: How the Fields are Mapped
+    page: 109
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-LPI-05
+    name: Approvals
+    page: 110
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: LinkedIn Profile Import with Approvals Enabled, type: startEvent, lane: HR_SPEC, page: 110, next: [S02]}
+      - {id: S02, name: Check if Approvals are enabled on the content section, type: userTask, lane: HR_SPEC, page: 110, notes: "If approvals are enabled on a content section that is also LinkedIn import enabled, the approvals flow will be ignored when the user is importing the LinkedIn items.", next: [S03]}
+      - {id: S03, name: Verify item adherence to approvals rule requirements, type: userTask, lane: HR_SPEC, page: 110, notes: "Once the items are added to the section that has been approvals enabled, the item will need to adhere to the approvals rule requirements. Any updates or deletion of an item in that section will need to go through approvals.", next: [E01]}
+      - {id: E01, name: LinkedIn Profile Import Complete, type: endEvent, lane: HR_SPEC, page: 110}
+  - id: TPR-LPI-06
+    name: About Importing Secondary Language Profile Data
+    page: 111
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-LPI-07
+    name: Enabling Alerts for Expiring or Expired Licenses and Certifications
+    page: 111
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Enabling Alerts for Expiring or Expired Licenses and Certifications", type: startEvent, lane: HR_SPEC, page: 111, next: [S01]}
+      - {id: S01, name: Use Alerts Composer to notify workers and managers on expired and expiring licenses and certifications, type: userTask, lane: HR_SPEC, page: 111, next: [E01]}
+      - {id: E01, name: Alerts configured, type: endEvent, lane: HR_SPEC, page: 111}
+- id: TPR-FAQ
+  name: Frequently Asked Questions
+  chapter: 16
+  page: 113
+  processes:
+  - id: TPR-FAQ-01
+    name: Can I See Source and Dates for Changes to Language Content Sections?
+    page: 113
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-FAQ-02
+    name: What's a rating category?
+    page: 113
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-FAQ-03
+    name: How can I delete an attribute from the person profile?
+    page: 113
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-FAQ-04
+    name: Can I edit the skills and qualification data of a person's profile?
+    page: 113
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-FAQ-05
+    name: How can I add content to my profile?
+    page: 114
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TPR-FAQ-06
+    name: What's a competency spider graph?
+    page: 114
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

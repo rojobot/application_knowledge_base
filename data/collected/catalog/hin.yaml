@@ -1,0 +1,151 @@
+# Process catalog -- HCM Integrations (HIN). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: HIN
+  name: HCM Integrations
+  product: Oracle Fusion Cloud Human Resources
+  title: HCM Integrations
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/faihm/hcm-integrations.pdf
+  source_part_no: G34707-02
+  source_file: faihm_hcm-integrations.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/faihm/index.html
+  version_note: 'Skeleton built 2026-10-20 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: HIN-IIH
+  name: Introduction to Integrating with Oracle HCM Cloud
+  chapter: 1
+  page: 1
+  processes:
+  - id: HIN-IIH-01
+    name: Overview of Integrating with Oracle HCM Cloud
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: HIN-IIH-02
+    name: HCM Data Loader
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.1-2 describe what HCM Data Loader and HCM Spreadsheet Data Loader are and what they load, with no procedure. The loading procedure is in the HCM Data Loader guide, cataloged as HDL."
+  - id: HIN-IIH-03
+    name: HCM Extracts
+    page: 2
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.2 describes HCM Extracts and BI Publisher in two paragraphs, with no procedure. Extract design is cataloged as HEX."
+  - id: HIN-IIH-04
+    name: Atom Feeds
+    page: 3
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.3 says only that Atom feeds publish changes (hires, terminations, transfers, promotions) for downstream applications to read. Detail is in the REST API for Oracle HCM Cloud guide, which is not in the sources."
+  - id: HIN-IIH-05
+    name: REST API
+    page: 3
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.3 says only that REST APIs view and manage HCM data. Detail is in the REST API for Oracle HCM Cloud guide, which is not in the sources."
+  - id: HIN-IIH-06
+    name: Inbound and Outbound Integrations
+    page: 3
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.3 lists inbound integrations (HCM Data Loader, HCM Spreadsheet Data Loader) and outbound integrations (HCM Extracts) with no procedure."
+  - id: HIN-IIH-07
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields,
+      page layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: HIN-HTR
+  name: HCM and Oracle Taleo Recruiting Cloud Service Integration
+  chapter: 2
+  page: 5
+  processes:
+  - id: HIN-HTR-01
+    name: 'HCM and Oracle Taleo Recruiting Cloud Service Components: How They Work Together'
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from HCM and Oracle Taleo Recruiting Cloud Service Components: How They Work Together (p.5). The source gives three stages and no detail on who performs each Taleo step or how the hire data returns to HCM, so the flow ends at the changed-data export. Whether the business uses Taleo at all is unconfirmed; Oracle Recruiting (REC) is the cataloged product."
+    steps:
+      - {id: S01, name: "Recruitment process to run across HCM and Taleo, from requisition to hire", type: startEvent, lane: HR_APP_ADMIN, page: 5, next: [S02]}
+      - {id: S02, name: Export work structures and worker data to Taleo, type: serviceTask, lane: SYS_HCM, page: 5, app_service: Taleo Export, notes: "Departments, jobs, locations and users are the data the requisition needs; see HIN-HTR-02 for the mapping and the two export processes", next: [S03]}
+      - {id: S03, name: Create a job requisition from the imported HCM data, type: userTask, lane: SYS_TALEO, page: 5, next: [S04]}
+      - {id: S04, name: Select candidates for the job requisition, type: userTask, lane: SYS_TALEO, page: 5, next: [S05]}
+      - {id: S05, name: Hire a candidate, type: userTask, lane: SYS_TALEO, page: 5, next: [S06]}
+      - {id: S06, name: Export the candidate data from Taleo, type: serviceTask, lane: SYS_TALEO, page: 5, next: [S07]}
+      - {id: S07, name: Create a pending worker in HCM, type: userTask, lane: HR_APP_ADMIN, page: 5, notes: Conversion is covered at GHR-LCY-04, next: [S08]}
+      - {id: S08, name: Convert the pending worker to an employee, type: userTask, lane: HR_APP_ADMIN, page: 5, next: [S09]}
+      - {id: S09, name: Export the changed data to Taleo, type: serviceTask, lane: SYS_HCM, page: 5, notes: "Export Changed Oracle Taleo Recruiting Cloud Service Data process (p.7)", next: [E01]}
+      - {id: E01, name: Hire completed in HCM and Taleo holds the changed data, type: endEvent, lane: SYS_HCM, page: 5}
+  - id: HIN-HTR-02
+    name: 'Exporting Data to Oracle Taleo Recruiting Cloud Service: Explained'
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Built from Exporting Data to Oracle Taleo Recruiting Cloud Service: Explained (p.5-7). The object mapping and the HCM role to Taleo user type mapping are reference tables on p.6 and are not repeated as steps. The FAQ on Large User Defined Selections (p.7) is cut off in the PDF text."
+    steps:
+      - {id: S01, name: Taleo needs HCM work structures and worker data to create and process job requisitions, type: startEvent, lane: HR_APP_ADMIN, page: 5, next: [S02]}
+      - {id: S02, name: "Is this the first export to Taleo?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 7, next: [{to: S03, label: First export}, {to: S04, label: Ongoing}]}
+      - {id: S03, name: Run Export All Oracle Taleo Recruiting Cloud Service Data in Scheduled Processes, type: userTask, lane: HR_APP_ADMIN, page: 7, notes: "Sends all work structures and worker data. Run it typically only once, at the beginning, to enable creation of job requisitions", next: [S05]}
+      - {id: S04, name: Run Export Changed Oracle Taleo Recruiting Cloud Service Data in Scheduled Processes, type: userTask, lane: HR_APP_ADMIN, page: 7, notes: "Run manually or schedule at regular intervals, for example weekly at a set time. How often depends on the likely volume and frequency of hiring", next: [S05]}
+      - {id: S05, name: Map HCM objects and roles to their Taleo equivalents, type: serviceTask, lane: SYS_HCM, page: 6, notes: "Departments to departments, jobs to requisition templates, business units to organizations, users and employees to users and candidates, locations to locations, job families to job fields. Positions, grades and legal employers go to Large User Defined Selections. HCM roles map to Taleo user types, for example PER_RECRUITING_ADMINISTRATOR_JOB to 01-RecruitingAdmin and PER_EMPLOYEE_ABSTRACT to 10-Employee (p.6)", next: [S06]}
+      - {id: S06, name: Export employees and users who can create requisitions, type: serviceTask, lane: SYS_HCM, page: 6, notes: "Managers, hiring managers and recruiters with the privilege to create requisitions. User and employee data use the same mapping in HCM", next: [E01]}
+      - {id: E01, name: Taleo holds the HCM data needed to create job requisitions, type: endEvent, lane: SYS_TALEO, page: 6}
+  - id: HIN-HTR-03
+    name: FAQs for Oracle Taleo Recruiting Cloud Service and HCM Integration
+    page: 7
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: HIN-WES
+  name: Web Services
+  chapter: 3
+  page: 9
+  processes:
+  - id: HIN-WES-01
+    name: Overview of Web Services
+    page: 9
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

@@ -1,0 +1,1941 @@
+# Process catalog -- Goal Management (GOL). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: GOL
+  name: Goal Management
+  product: Oracle Fusion Cloud Talent Management
+  title: Implementing Goal Management
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/talent-management/faigm/implementing-goal-management.pdf
+  source_part_no: G34428-01
+  source_file: faigm_implementing-goal-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/talent-management/faigm/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/gol_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited
+    as ref cfx.'
+refs:
+  using_goals:
+    title: Using Goal Management
+    guide: Using Goal Management
+    release: unversioned
+    part_no: G34437-02
+    file: faugm_using-goal-management.pdf
+    url: https://docs.oracle.com/en/cloud/saas/talent-management/faugm/using-goal-management.pdf
+  redwood_goals:
+    title: How to Implement Redwood Goals Center
+    guide: How to Implement Redwood Goals Center
+    release: unversioned
+    part_no: G19920-02
+    file: faigc_how-to-implement-redwood-goals-center.pdf
+    url: https://docs.oracle.com/en/cloud/saas/talent-management/faigc/how-to-implement-redwood-goals-center.pdf
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: GOL-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: GOL-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: GOL-INT
+  name: Introduction
+  chapter: 1
+  page: 1
+  processes:
+  - id: GOL-INT-01
+    name: Overview of Implementing Goal Management
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-INT-02
+    name: Setup Tasks for Implementing Goal Management
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section lists several independent setup tasks with no stated order; each is modeled as a branch from an exclusive gateway."
+    steps:
+      - {id: S01, name: Start Setup Tasks for Implementing Goal Management, type: startEvent, lane: APP_IMPL, page: 2, next: [S02]}
+      - {id: S02, name: "Which task to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 2, next: [{to: S03, label: Manage Administrator Profile Values}, {to: S04, label: Worker Goal Setting Lookups}, {to: S05, label: Goal Management Notification Settings}, {to: S06, label: Manage Approval Transactions for HCM}, {to: S07, label: Profile Content Section Access}, {to: S08, label: Configure HCM Data Loader}]}
+      - {id: S03, name: Manage Administrator Profile Values, type: userTask, lane: APP_IMPL, page: 2, notes: Configure profile options related to Oracle Goal Management., next: [E01]}
+      - {id: S04, name: Manage Worker Goal Setting Lookups, type: userTask, lane: APP_IMPL, page: 2, notes: Manage lookups for Oracle Goal Management., next: [E01]}
+      - {id: S05, name: Goal Management Notification Settings, type: userTask, lane: APP_IMPL, page: 2, notes: Configure notifications for actions done on performance goals., next: [E01]}
+      - {id: S06, name: Manage Approval Transactions for HCM, type: userTask, lane: APP_IMPL, page: 3, notes: "Configure approval rules for performance goals; can also disable approvals using Bypass Approval.", next: [E01]}
+      - {id: S07, name: Profile Content Section Access, type: userTask, lane: APP_IMPL, page: 3, notes: Grant access to content sections for a job or abstract role so users can add target outcomes., next: [E01]}
+      - {id: S08, name: Configure HCM Data Loader, type: userTask, lane: APP_IMPL, page: 3, notes: Control the HCM Data Loader and HCM Spreadsheet Data Loader import and load processes., next: [E01]}
+      - {id: E01, name: Setup tasks complete, type: endEvent, lane: APP_IMPL, page: 3}
+  - id: GOL-INT-03
+    name: Structure of Implementing Goal Management Guide
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is a high-level overview of implementation chapters and feature summaries; no single end-to-end configuration procedure exists in this text."
+    steps:
+      - {id: S01, name: Review the Structure of Implementing Goal Management Guide, type: startEvent, lane: APP_IMPL, page: 3, next: [S02]}
+      - {id: S02, name: Identify the implementation chapters and tasks, type: userTask, lane: APP_IMPL, page: 3, notes: "Covers approval rules, expiration policies, feedback visibility, profile content access, HCM Data Loader configuration, and Transaction Design Studio actions.", next: [S03]}
+      - {id: S03, name: Review the chapter contents for Oracle Goal Management Settings, type: userTask, lane: APP_IMPL, page: 4, notes: "Chapters include Descriptive Flexfields, Profile Options, Lookups, Notifications, Goal Approval Rules, and Contextual Notes.", next: [S04]}
+      - {id: S04, name: Review the chapters for Oracle Goal Management Implementation, type: userTask, lane: APP_IMPL, page: 5, notes: "Chapters include Goal Management Diagnostic and Integrity Checks, Personalization Using Transaction Design Studio, and Integrations.", next: [E01]}
+      - {id: E01, name: End of Structure overview, type: endEvent, lane: APP_IMPL, page: 6}
+  - id: GOL-INT-04
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: GOL-OVE
+  name: Overview
+  chapter: 2
+  page: 7
+  processes:
+  - id: GOL-OVE-01
+    name: Overview of Worker Goal Settings
+    page: 7
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-OVE-02
+    name: How You Show the Pending Goal Plans Page
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Show the Pending Goal Plans Page", type: startEvent, lane: APP_IMPL, page: 7, next: [S01]}
+      - {id: S01, name: Activate a sandbox with the Structure tool enabled, type: userTask, lane: APP_IMPL, page: 7, next: [S02]}
+      - {id: S02, name: "Navigate to Configuration > Structure", type: userTask, lane: HR_APP_ADMIN, page: 7, next: [S03]}
+      - {id: S03, name: Click the My Client Groups link, type: userTask, lane: HR_APP_ADMIN, page: 7, next: [S04]}
+      - {id: S04, name: "Select the Quick Actions tab on Edit Group: My Client Groups", type: userTask, lane: HR_APP_ADMIN, page: 7, next: [S05]}
+      - {id: S05, name: Expand the Talent node and click Pending Goal Plans, type: userTask, lane: HR_APP_ADMIN, page: 8, next: [S06]}
+      - {id: S06, name: Set the Visible property to Yes in Edit Quick Action dialog, type: userTask, lane: HR_APP_ADMIN, page: 8, next: [S07]}
+      - {id: S07, name: Save and Close the Edit Quick Action dialog, type: userTask, lane: HR_APP_ADMIN, page: 8, next: [S08]}
+      - {id: S08, name: "Save and Close the Edit Group: My Client Groups page", type: userTask, lane: HR_APP_ADMIN, page: 8, next: [S09]}
+      - {id: S09, name: "Verify the Pending Goal Plans page opens via My Client Groups > Goals > Pending Goal Plans", type: userTask, lane: HR_APP_ADMIN, page: 8, next: [S10]}
+      - {id: S10, name: Publish the sandbox if the page opens, type: userTask, lane: APP_IMPL, page: 8, next: [E01]}
+      - {id: E01, name: Pending Goal Plans page configured and verified, type: endEvent, lane: HR_APP_ADMIN, page: 8}
+  - id: GOL-OVE-03
+    name: Configure Performance Goal Library List of Values
+    page: 8
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists three default attributes (Goal name, Goal category, Goal subtype) and five additional selectable search/display fields (Business unit, Department, Job family, Legal employer). The 'Search Only Fields' section is modeled as a single step with the note that these fields are not visible to users during searching."
+    steps:
+      - {id: S00, name: "Start: Configure Performance Goal Library List of Values", type: startEvent, lane: HR_APP_ADMIN, page: 8, next: [S01]}
+      - {id: S01, name: Navigate to Performance Goal Library in Transaction Design Studio, type: userTask, lane: HR_APP_ADMIN, page: 8, next: [S02]}
+      - {id: S02, name: Select search and display fields, type: userTask, lane: HR_APP_ADMIN, page: 8, notes: "Default attributes: Goal name, Goal category, Goal subtype. Additional selectable attributes: Business unit, Department, Job family, Legal employer.", next: [S03]}
+      - {id: S03, name: Select search-only fields, type: userTask, lane: HR_APP_ADMIN, page: 9, notes: Fields selected here are not visible to users when they search for goals from the library., next: [E01]}
+      - {id: E01, name: Goal Library LOV configured, type: endEvent, lane: HR_APP_ADMIN, page: 9}
+  - id: GOL-OVE-04
+    name: Deep Links
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Deep Links", type: startEvent, lane: HR_SPEC, page: 9, next: [S01]}
+      - {id: S01, name: Open the main menu, type: userTask, lane: HR_SPEC, page: 9, next: [S02]}
+      - {id: S02, name: "Navigate to Tools > Deep Links", type: userTask, lane: HR_SPEC, page: 9, next: [S03]}
+      - {id: S03, name: Copy the URL for a deep link, type: userTask, lane: HR_SPEC, page: 9, next: [S04]}
+      - {id: S04, name: Paste the URL in the appropriate location, type: userTask, lane: HR_SPEC, page: 9, next: [E01]}
+      - {id: E01, name: Deep link copied and pasted, type: endEvent, lane: HR_SPEC, page: 9}
+  - id: GOL-OVE-05
+    name: FAQ
+    page: 9
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-DEF
+  name: Descriptive Flexfields
+  chapter: 3
+  page: 11
+  processes:
+  - id: GOL-DEF-01
+    name: Descriptive Flexfields for Goals
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section on Profile Options is a different process and is excluded per instructions."
+    steps:
+      - {id: S01, name: Identify which descriptive flexfield to define, type: startEvent, lane: APP_IMPL, page: 11, next: [S02]}
+      - {id: S02, name: "Which flexfield to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 11, next: [{to: S03, label: HRG_GOALS}, {to: S04, label: HRG_GOAL_PLANS_B}]}
+      - {id: S03, name: Define HRG_GOALS segment, type: userTask, lane: APP_IMPL, page: 11, notes: Worker goals and alignment details. These details appear on the My Goals page., next: [S05]}
+      - {id: S04, name: Define HRG_GOAL_PLANS_B segment, type: userTask, lane: APP_IMPL, page: 11, notes: Goal plan details appear on pages used to create and edit performance goal plans., next: [S05]}
+      - {id: S05, name: Deploy the configured flexfield, type: userTask, lane: APP_IMPL, page: 12, notes: Deployment ensures that the latest definition is available to users., next: [E01]}
+      - {id: E01, name: Flexfield defined and deployed, type: endEvent, lane: APP_IMPL, page: 12}
+- id: GOL-PRO
+  name: Profile Options
+  chapter: 4
+  page: 13
+  processes:
+  - id: GOL-PRO-01
+    name: Search Logic Profile Options for Client List of Values
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific profile option name to set; it only describes two logic choices (CONTAINS vs STARTS WITH) and the performance/partitioning trade-offs for each."
+    steps:
+      - {id: S00, name: "Start: Search Logic Profile Options for Client List of Values", type: startEvent, lane: HR_SPEC, page: 13, next: [S01]}
+      - {id: S01, name: Determine search logic for client list of values, type: userTask, lane: HR_SPEC, page: 13, next: [{to: S02, label: CONTAINS}, {to: S03, label: STARTS WITH}]}
+      - {id: S02, name: Set logic to CONTAINS, type: userTask, lane: HR_SPEC, page: 13, notes: "Returns results containing the characters entered (e.g. 'jo', 'sm', or 'th' for John Smith). Changes apply to all pages where this list of values is used.", next: [E01]}
+      - {id: S03, name: Set logic to STARTS WITH, type: userTask, lane: HR_SPEC, page: 13, notes: "Use when list has more than 15,000 records or data is not partitioned by set ID. Search must start with the entered characters (e.g. 'j' for John Smith). Changes apply to all pages where this list of values is used.", next: [E02]}
+      - {id: E01, name: End - CONTAINS logic configured, type: endEvent, lane: HR_SPEC, page: 13}
+      - {id: E02, name: End - STARTS WITH logic configured, type: endEvent, lane: HR_SPEC, page: 13}
+  - id: GOL-PRO-02
+    name: Goal Management Profile Options
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration table of multiple profile options grouped by purpose (Responsive, Components, Actions, Features, Editing, Assignment). Each option's default value and the effects of enabling/disabling are detailed in the source. The 'Delete All Goal Plan Assignees' heading on page 18 is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Goal Management Profile Options", type: startEvent, lane: HR_SPEC, page: 13, next: [S01]}
+      - {id: S01, name: Navigate to Manage Administrator Profile Values, type: userTask, lane: HR_SPEC, page: 13, next: [S02]}
+      - {id: S02, name: Configure Goal Management profile options, type: userTask, lane: HR_SPEC, page: 13, notes: "Set values for: HRG_GOALS_RESPONSIVE_ENABLED (Y/N), HRG_ENABLE_GOAL_LIBRARY (Yes/No), ORA_HRG_RESTRICT_LIB_GOAL (Enabled/Disabled), HRG_ENABLE_ORGANIZATION_GOAL (Enabled/Disabled), HRG_USE_GOAL_PLAN_SET (Enabled/Disabled), HRG_ENABLE_GOAL_ALIGN (Enabled/Disabled), HRG_ENABLE_GRANT_ACCESS (Enabled/Disabled), HRG_LOV_SEARCH_SHAREDGOALS_STARTSWITH (Y/N), ORA_HRG_ENABLE_INLINE_WEIGHT_UPDATE (No/Yes), HRG_ENABLE_TASK (Enabled/Disabled), HRG_ENABLE_OUTCOMES (Enabled/Disabled), HRG_USE_MEASUREMENTS (Multiple/Single/Disabled), HRG_ALLOW_DECIMALS_IN_WEIGHTS (Allowed/Not Allowed), HRG_ENABLE_GOAL_DRILLDOWN_VIEW (Yes/No), ORA_HRG_DEFAULT_GOAL_SORT_OPTION (Display sequence/Goal name/Goal category/Goal status/Goal weight/Last updated date), HRG_COMPLETED_GOAL_EDIT_OPTIONS (Never/Other), HRG_ONLINE_PROCESS_THRESHOLD (25), HRG_GP_MAX_THREADS (2-8 or 0-1), HRG_GP_MINCOUNT_EACHTHREAD (5000), HRG_GP_MINCOUNT_LASTTHREAD (1000), HRG_MASS_REQ_OPTIMIZATION_LEVEL (0-3).", next: [E01]}
+      - {id: E01, name: Goal Management profile options configured, type: endEvent, lane: HR_SPEC, page: 17}
+  - id: GOL-PRO-03
+    name: Enable Deleting All Goal Plan Assignees
+    page: 18
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Enable Deleting All Goal Plan Assignees", type: startEvent, lane: HR_APP_ADMIN, page: 19, next: [S01]}
+      - {id: S01, name: Create the HRG_ALLOW_DELETE_ALL_ASSIGNEES profile option, type: userTask, lane: HR_APP_ADMIN, page: 19, next: [S02]}
+      - {id: S02, name: Set the profile option value to Y for each user, type: userTask, lane: HR_APP_ADMIN, page: 19, notes: "Repeat steps 4 and 5 (Add a new entry with Profile Level = User, Value = Y) for every user who needs the option enabled.", next: [E01]}
+      - {id: E01, name: Delete All Assignees action enabled, type: endEvent, lane: HR_APP_ADMIN, page: 20}
+- id: GOL-LOO
+  name: Lookups
+  chapter: 5
+  page: 21
+  processes:
+  - id: GOL-LOO-01
+    name: Goal Lookups
+    page: 21
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two distinct tasks with different configuration levels: Worker Goal Setting Lookups (User/Extensible) and Manage Common Lookups (System). The process branches on which task is being configured. For each branch, the specific lookup types from the respective table are listed in the notes."
+    steps:
+      - {id: S01, name: Start goal lookup configuration, type: startEvent, lane: HR_SPEC, page: 21, next: [S02]}
+      - {id: S02, name: "Which task to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 21, next: [{to: S03, label: Worker Goal Setting Lookups}, {to: S04, label: Manage Common Lookups}]}
+      - {id: S03, name: Configure Worker Goal Setting Lookups, type: userTask, lane: HR_SPEC, page: 21, notes: "Lookups: HRG_DEV_GOAL_CATEGORY (User), HRG_GOAL_SOURCE (Extensible), HRG_GOAL_TASK_TYPE (Extensible), HRG_PRIORITY (Extensible).", next: [E01]}
+      - {id: S04, name: Configure Common Lookups, type: userTask, lane: HR_SPEC, page: 22, notes: "Lookups: HRG_APPROVAL_STATUS (System), HRG_COMPL_GOAL_EDIT_OPTIONS (System), HRG_DEV_GOAL_CATEGORY (User), HRG_GOAL_ACCESS_LEVELS (System), HRG_GOAL_ASGN_SOURCE_TYPE (System).", next: [E02]}
+      - {id: E01, name: Worker Goal Setting Lookups configured, type: endEvent, lane: HR_SPEC, page: 23}
+      - {id: E02, name: Common Lookups configured, type: endEvent, lane: HR_SPEC, page: 24}
+  - id: GOL-LOO-02
+    name: FAQ for Performance Goal Lookups
+    page: 24
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-NOT
+  name: Notifications
+  chapter: 6
+  page: 25
+  processes:
+  - id: GOL-NOT-01
+    name: Goal Notifications
+    page: 25
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists four profile options that must be set to TRUE; two are not delivered and require manual creation before setting."
+    steps:
+      - {id: S00, name: "Start: Goal Notifications", type: startEvent, lane: HR_APP_ADMIN, page: 25, next: [S01]}
+      - {id: S01, name: Set Profile Options for Goal Management Notifications, type: userTask, lane: HR_APP_ADMIN, page: 25, notes: "The administrator must set the following profile options to TRUE: BIP_EMAIL_NOTIFICATION_HCM, BIP_EMAIL_NOTIFICATION_HCM_TALENT, BIP_ONLINE_NOTIFICATION_HCM, and BIP_ONLINE_NOTIFICATION_HCM_GOALS. Note that BIP_ONLINE_NOTIFICATION_HCM_TALENT and BIP_ONLINE_NOTIFICATION_HCM_GOALS are not delivered and must be created first.", next: [S02]}
+      - {id: S02, name: Enable or disable specific goal notifications, type: userTask, lane: HR_APP_ADMIN, page: 26, notes: "The administrator can enable/disable the following actions in Goal Management Notification Settings: HR assigns a goal; HR cancels a goal; HR deletes a goal; HR generates goal plan; HR generates goal plan set; HR updates a goal; Manager aligns a goal; Manager assigns a goal; Manager cancels a goal; Manager cancels an assigned goal; Manager creates a goal; Manager creates a note for a worker goal; Manager deletes a goal; Manager deletes a goal assigned by HR; Manager deletes a note for a worker goal; Manager deletes an assigned goal; Manager or colleague cancels a goal with alignment; Manager updates a completed goal; Manager updates a goal; Organization owner publishes a goal; Worker cancels a goal assigned by HR", next: [S03]}
+      - {id: S03, name: Enable or disable worker-side notifications, type: userTask, lane: HR_APP_ADMIN, page: 27, notes: "The administrator can enable/disable the following actions: Worker completes a goal; Worker creates a goal; Worker creates a note to an assigned goal; Worker deletes a goal assigned by HR; Worker deletes a note to an assigned goal; Worker shares a goal; Worker updates a completed goal; Worker updates a goal", next: [E01]}
+      - {id: E01, name: Goal notifications configured, type: endEvent, lane: HR_APP_ADMIN, page: 27}
+  - id: GOL-NOT-02
+    name: FAQ for Notifications
+    page: 27
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-GAR
+  name: Goal Approval Rules
+  chapter: 7
+  page: 29
+  processes:
+  - id: GOL-GAR-01
+    name: Overview of Performance Goal Approval Rules
+    page: 29
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-GAR-02
+    name: Performance Goal Payload Attributes
+    page: 30
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes how to configure approval rules using payload attributes in Transaction Console; a NOT_ prefix is used to force an evaluation to false, and the manual/autoapproval rules must be mutually exclusive with inverse conditions. The table lists 21 distinct attribute values (including boolean flags, status codes, source codes, subtype codes, weighting, priority, completion date, and private flag) that can be configured as part of a rule set."
+    steps:
+      - {id: S01, name: Select the payload attribute to configure, type: startEvent, lane: HR_APP_ADMIN, page: 30, next: [S02]}
+      - {id: S02, name: Configure the chosen attribute in Transaction Console, type: userTask, lane: HR_APP_ADMIN, page: 30, notes: "The administrator sets the attribute value (e.g., Y for flags; HR/MANAGER/WORKER for source code; HIGH/MEDIUM/LOW for priority). To force a false evaluation in an expression, add the NOT_ prefix to the attribute name.", next: [E01]}
+      - {id: E01, name: Approval rule set updated with payload attributes, type: endEvent, lane: HR_APP_ADMIN, page: 32}
+  - id: GOL-GAR-03
+    name: How You Bypass Approvals for Specific Performance Goal Subprocesses
+    page: 32
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Bypass Approvals for Specific Performance Goal Subprocesses", type: startEvent, lane: HR_APP_ADMIN, page: 32, next: [S01]}
+      - {id: S01, name: Navigate to Transaction Console, type: userTask, lane: HR_APP_ADMIN, page: 32, next: [S02]}
+      - {id: S02, name: Select the Approve Performance Goal rule, type: userTask, lane: HR_APP_ADMIN, page: 32, next: [S03]}
+      - {id: S03, name: Expand the Approve Performance Goal rule, type: userTask, lane: HR_APP_ADMIN, page: 32, next: [S04]}
+      - {id: S04, name: "Which subprocess to enable bypass for?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 32, next: [{to: S05, label: Add Shared Colleague Goal}, {to: S06, label: Add Shared Manager Goal}, {to: S07, label: Add Shared Organization Goal}, {to: S08, label: Goal Align Action}, {to: S09, label: Goal Cancel Action}, {to: S10, label: Goal Copy Action}, {to: S11, label: Goal Delete Action}, {to: S12, label: Goal Extend Action}, {to: S13, label: Goal Move Action}, {to: S14, label: Goal Share Action}, {to: S15, label: Manage Goal Measurement}, {to: S16, label: Manage Goal Outcome}, {to: S17, label: Manage Goal Task}, {to: S18, label: Manage Organization Goals}, {to: S19, label: Manage Private Goals}]}
+      - {id: S05, name: Enable Bypass Approvals for Add Shared Colleague Goal, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee adds a goal that's shared by a colleague to their goal plan", next: [S20]}
+      - {id: S06, name: Enable Bypass Approvals for Add Shared Manager Goal, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee adds a goal that's shared by their manager with them to their goal plan", next: [S20]}
+      - {id: S07, name: Enable Bypass Approvals for Add Shared Organization Goal, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee adds a goal that's shared by an organization owner to their goal plan", next: [S20]}
+      - {id: S08, name: Enable Bypass Approvals for Goal Align Action, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee aligns their goal to a manager's or colleague's goal; or an organization owner shares a goal with their organization", next: [S20]}
+      - {id: S09, name: Enable Bypass Approvals for Goal Cancel Action, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: Employee cancels one or more of their goals, next: [S20]}
+      - {id: S10, name: Enable Bypass Approvals for Goal Copy Action, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: Employee copies one or more of their goals, next: [S20]}
+      - {id: S11, name: Enable Bypass Approvals for Goal Delete Action, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: Employee deletes one or more goals from their goal plan, next: [S20]}
+      - {id: S12, name: Enable Bypass Approvals for Goal Extend Action, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: Employee extends one or more goals to another goal plan, next: [S20]}
+      - {id: S13, name: Enable Bypass Approvals for Goal Move Action, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: Employee moves one or more goals to another goal plan, next: [S20]}
+      - {id: S14, name: Enable Bypass Approvals for Goal Share Action, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: Employee shares their goal, next: [S20]}
+      - {id: S15, name: Enable Bypass Approvals for Manage Goal Measurement, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee adds, removes, or updates goal measurements", next: [S20]}
+      - {id: S16, name: Enable Bypass Approvals for Manage Goal Outcome, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee adds, removes, or updates goal target outcomes", next: [S20]}
+      - {id: S17, name: Enable Bypass Approvals for Manage Goal Task, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee adds, removes, or updates goal tasks", next: [S20]}
+      - {id: S18, name: Enable Bypass Approvals for Manage Organization Goals, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee does any action such as add, update, delete, complete, cancel, move, or extend on a shared organization goal", next: [S20]}
+      - {id: S19, name: Enable Bypass Approvals for Manage Private Goals, type: userTask, lane: HR_APP_ADMIN, page: 32, notes: "Employee does any action such as add, update, copy, delete, complete, or cancel on a private goal", next: [S20]}
+      - {id: S20, name: Commit transaction immediately, type: serviceTask, lane: SYS_HCM, page: 32, app_service: Goal Approval Bypass, notes: "When enabled for a subprocess, the corresponding performance goal transaction is committed immediately. Users do not see approval messages or receive notifications.", next: [E01]}
+      - {id: E01, name: Bypass configured successfully, type: endEvent, lane: SYS_HCM, page: 32}
+  - id: GOL-GAR-04
+    name: Simulate Performance Goal Approval Rules
+    page: 34
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two ways to access the test rules page: via the Approve Performance Goal rule on the Approval Rules tab of Transaction Console, or via the Test Rules button on the rule configuration page for administrators."
+    steps:
+      - {id: S00, name: "Start: Simulate Performance Goal Approval Rules", type: startEvent, lane: HR_SPEC, page: 34, next: [S01]}
+      - {id: S01, name: Navigate to the Test Approval Rules page, type: userTask, lane: HR_SPEC, page: 34, next: [S02]}
+      - {id: S02, name: Select the transaction to simulate, type: userTask, lane: HR_SPEC, page: 34, next: [S03]}
+      - {id: S03, name: Run the simulation, type: userTask, lane: HR_SPEC, page: 34, next: [S04]}
+      - {id: S04, name: Review simulation results, type: userTask, lane: HR_SPEC, page: 35, notes: "The result lists rule name, transaction ID, implemented rules, approval request details, approval history, and approval routing. An error message appears if the simulation is not successful.", next: [E01]}
+      - {id: E01, name: Simulation complete, type: endEvent, lane: HR_SPEC, page: 35}
+  - id: GOL-GAR-05
+    name: How You Define Expiration Policies for Performance Goal Approvals
+    page: 35
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Define Expiration Policies for Performance Goal Approvals", type: startEvent, lane: HR_APP_ADMIN, page: 35, next: [S01]}
+      - {id: S01, name: Navigate to Manage Task Configurations for HCM, type: userTask, lane: HR_APP_ADMIN, page: 35, next: [S02]}
+      - {id: S02, name: Select ApprovePerformanceGoal task in BPM Worklist, type: userTask, lane: HR_APP_ADMIN, page: 35, next: [S03]}
+      - {id: S03, name: Open the Deadlines subtab via Edit task, type: userTask, lane: HR_APP_ADMIN, page: 35, next: [S04]}
+      - {id: S04, name: "Which expiration setting to configure?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 35, next: [{to: S05, label: Due Date}, {to: S06, label: Expiration Policy}]}
+      - {id: S05, name: "Set a due date (optional)", type: userTask, lane: HR_APP_ADMIN, page: 35, notes: "If set, the current assignee is reminded before the due date; tasks do not expire after the due date passes.", next: [S07]}
+      - {id: S06, name: Configure Expiration Settings, type: userTask, lane: HR_APP_ADMIN, page: 35, notes: "Expand Expiration Settings; select Task Level; enter duration (optionally exclude weekends); leave Expire only selected.", next: [S07]}
+      - {id: S07, name: Commit the task configuration, type: userTask, lane: HR_APP_ADMIN, page: 35, next: [E01]}
+      - {id: E01, name: Expiration policies defined, type: endEvent, lane: HR_APP_ADMIN, page: 35}
+  - id: GOL-GAR-06
+    name: How You Archive Draft Performance Goal Transactions
+    page: 35
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct configuration/operation paths: setting the archive eligibility period via a profile option, running the Refresh process to mark old drafts as Completed, and running the Archive completed transactions process. The guide also includes an 'Expiration Policies' section which is not part of the archiving procedure."
+    steps:
+      - {id: S00, name: "Start: How You Archive Draft Performance Goal Transactions", type: startEvent, lane: HR_APP_ADMIN, page: 36, next: [S01]}
+      - {id: S01, name: Set draft archive eligibility period, type: userTask, lane: HR_APP_ADMIN, page: 36, notes: "Configure ORA_HRC_ARCH_DRFT_PERFORMANCE_GOALS in Manage Administrator Profile Values to set the number of days before a draft is eligible for archiving (default 180).", next: [S02]}
+      - {id: S02, name: Run Refresh Transaction Administrator Console Transaction Status, type: userTask, lane: HR_APP_ADMIN, page: 36, notes: Schedule the process via Scheduled Processes. This sets draft transactions older than the profile option value to Completed status so they can be archived., next: [S03]}
+      - {id: S03, name: Run Archive Transaction Console Completed Transactions, type: userTask, lane: HR_APP_ADMIN, page: 36, notes: Use the same submission steps as Refresh but select the Archive... process. This archives the goals marked as Completed in the previous step., next: [E01]}
+      - {id: E01, name: Draft transactions archived, type: endEvent, lane: HR_APP_ADMIN, page: 36}
+  - id: GOL-GAR-07
+    name: Extract Performance Goals Transaction Data from Approvals Cache
+    page: 37
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what system is used to run the 'Extract Goals Transaction Data from Cache' process; it is modeled as a serviceTask using SYS_HCM."
+    steps:
+      - {id: S00, name: "Start: Extract Performance Goals Transaction Data from Approvals Cache", type: startEvent, lane: SYS_HCM, page: 37, next: [S01]}
+      - {id: S01, name: Run the Extract Goals Transaction Data from Cache process, type: serviceTask, lane: SYS_HCM, page: 37, app_service: Extract Goals Transaction Data from Cache, next: [S02]}
+      - {id: S02, name: Specify the transaction ID of the transaction to recover, type: userTask, lane: HR_APP_ADMIN, page: 37, notes: The transaction ID can be found in the transaction console., next: [S03]}
+      - {id: S03, name: Submit the process, type: userTask, lane: HR_APP_ADMIN, page: 37, next: [S04]}
+      - {id: S04, name: Open the process log and copy the HDL script to a .dat file, type: userTask, lane: HR_APP_ADMIN, page: 37, next: [S05]}
+      - {id: S05, name: Review and update the .dat file, type: userTask, lane: HR_APP_ADMIN, page: 37, notes: "Remove empty attributes; for CLOB fields >4000 chars move content to a text file and rename field in METADATA (e.g. CommentsText → CommentsFile); for CLOB <4000 use non-CLOB names; LongDescription is always treated as >4000.", next: [S06]}
+      - {id: S06, name: Generate a .zip file for the .dat file, type: userTask, lane: HR_APP_ADMIN, page: 38, next: [S07]}
+      - {id: S07, name: Discard or terminate the submitted goal transaction, type: userTask, lane: HR_APP_ADMIN, page: 38, next: [S08]}
+      - {id: S08, name: Import the generated .zip file using HDL Import, type: userTask, lane: HR_APP_ADMIN, page: 38, notes: "Navigate to T asks panel tab in Data Exchange work area; select Import and Load Data; click Import File; browse/select the .zip file; click Submit Now.", next: [S09]}
+      - {id: S09, name: Validate the imported goals data on the Goals page, type: userTask, lane: HR_APP_ADMIN, page: 38, next: [E01]}
+      - {id: E01, name: Goals data validated and imported successfully, type: endEvent, lane: HR_APP_ADMIN, page: 38}
+  - id: GOL-GAR-08
+    name: Examples for Configuring Goal Approval Rules
+    page: 38
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents two independent configuration scenarios: one to enable manual approval when adding a performance goal, and another specifically for target outcome additions. Both share the same final save/submit step."
+    steps:
+      - {id: S00, name: "Start: Examples for Configuring Goal Approval Rules", type: startEvent, lane: HR_SPEC, page: 38, next: [S01]}
+      - {id: S01, name: Choose which rule set to configure, type: exclusiveGateway, lane: HR_SPEC, page: 38, next: [{to: S02, label: "Goal addition (Goal Created Flag)"}, {to: S04, label: "Target outcome addition (Target Outcome Created Flag)"}]}
+      - {id: S02, name: Configure autoapproval for goal additions, type: userTask, lane: HR_SPEC, page: 39, notes: "Select PerformanceGoalAutoApproval node; use AND node with expression: Select from attribute (Performance Goals.Goal Created Flag) != 'Y'", next: [S03]}
+      - {id: S03, name: Enable manual approval for goal additions, type: userTask, lane: HR_SPEC, page: 39, notes: "Select PerformanceGoalManualApproval node; use OR node with expression: Select from attribute (Performance Goals.Goal Created Flag) == 'Y'", next: [S05]}
+      - {id: S04, name: Configure autoapproval for target outcomes, type: userTask, lane: HR_SPEC, page: 40, notes: "Select PerformanceGoalAutoApproval node; use AND node with expression: Select from attribute (Performance Goals.Target Outcome Created Flag) != 'Y'", next: [S05]}
+      - {id: S05, name: Enable manual approval for target outcomes, type: userTask, lane: HR_SPEC, page: 40, notes: "Select PerformanceGoalManualApproval node; use OR node with expression: Select from attribute (Performance Goals.Target Outcome Created Flag) == 'Y'", next: [S06]}
+      - {id: S06, name: Save and submit changes, type: userTask, lane: HR_SPEC, page: 41, next: [E01]}
+      - {id: E01, name: Approval rules updated, type: endEvent, lane: HR_SPEC, page: 41}
+  - id: GOL-GAR-09
+    name: FAQs
+    page: 41
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-CON
+  name: Contextual Notes
+  chapter: 8
+  page: 43
+  processes:
+  - id: GOL-CON-01
+    name: Contextual Notes in Application Pages
+    page: 43
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section lists four scenarios for person notes and three for object notes; these are modeled as a configuration flow under 'Which Notes component to configure?'. The decision table is also incorporated into the Person Notes branch."
+    steps:
+      - {id: S01, name: Start implementation of Contextual Notes, type: startEvent, lane: APP_IMPL, page: 43, next: [S02]}
+      - {id: S02, name: "Which Notes component to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 43, next: [{to: S03, label: Person Notes}, {to: S04, label: Object Notes}]}
+      - {id: S03, name: Configure Person Notes component, type: userTask, lane: APP_IMPL, page: 43, notes: "Includes scenarios: performance goal, development goal, career development, and role details page. Per the decision table, use 'Person Notes' for adding manager comments on a performance goal.", next: [E01]}
+      - {id: S04, name: Configure Object Notes component, type: userTask, lane: APP_IMPL, page: 43, notes: "Includes scenarios: talent review meeting, succession plan, and talent pool.", next: [E02]}
+      - {id: E01, name: Person Notes configured, type: endEvent, lane: APP_IMPL, page: 43}
+      - {id: E02, name: Object Notes configured, type: endEvent, lane: APP_IMPL, page: 43}
+  - id: GOL-CON-02
+    name: Use Contextual Notes in an Employee's Performance Goal
+    page: 43
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that using ORA_PERFORMANCE_GOAL as the Context Type is required to see notes in check-in documents; otherwise a custom string may be used."
+    steps:
+      - {id: S00, name: "Start: Use Contextual Notes in an Employee's Performance Goal", type: startEvent, lane: APP_IMPL, page: 43, next: [S01]}
+      - {id: S01, name: "Add Notes component to an employee's performance goal page", type: userTask, lane: APP_IMPL, page: 43, next: [S02]}
+      - {id: S02, name: "Configure Person Notes for an Employee's Performance Goal", type: userTask, lane: APP_IMPL, page: 45, notes: "Set Object ID to #{pageFlowScope.pWorkerPersonId}, Context Type to ORA_PERFORMANCE_GOAL (or a custom string), Context ID to #{pageFlowScope.baseGoalId}, and Show Detail Page to 'true'.", next: [S03]}
+      - {id: S03, name: Create a note in the goal page, type: userTask, lane: EMPLOYEE, page: 45, next: [E01]}
+      - {id: E01, name: Note created in the goal page, type: endEvent, lane: EMPLOYEE, page: 45}
+- id: GOL-GMD
+  name: Goal Management Diagnostic and Integrity Checks
+  chapter: 9
+  page: 47
+  processes:
+  - id: GOL-GMD-01
+    name: Data Diagnostic Test for Oracle Fusion Cloud Goal Management
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Data Diagnostic Test for Oracle Fusion Cloud Goal Management", type: startEvent, lane: HR_SPEC, page: 47, next: [S01]}
+      - {id: S01, name: Run the Goal Management Integrity Validations Test, type: userTask, lane: HR_SPEC, page: 47, next: [S02]}
+      - {id: S02, name: Select Run Diagnostic Tests from the Setting and Actions menu, type: userTask, lane: HR_SPEC, page: 47, notes: "Requires access to the Diagnostic Dashboard. The test validates data against four categories: Business Group (must exist in HR business group table), Foreign Key (attributes must not be null), Field Level (must match Oracle Goal Management business rules), and Row Count (setup tables must have more than 0 rows)", next: [S03]}
+      - {id: S03, name: Review the generated report and repair or remove invalid rows, type: userTask, lane: HR_SPEC, page: 47, next: [E01]}
+      - {id: E01, name: Integrity validation complete, type: endEvent, lane: HR_SPEC, page: 47}
+  - id: GOL-GMD-02
+    name: Goal Management Diagnostics
+    page: 47
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three independent diagnostic activities with no stated order; each is modeled as a branch from an initial choice gateway so every path is reachable."
+    steps:
+      - {id: S01, name: Select which diagnostic task to perform, type: startEvent, lane: HR_SPEC, page: 47, next: [S02, S05, S08]}
+      - {id: S02, name: Run Goal Management Integrity Validations test, type: userTask, lane: HR_SPEC, page: 47, next: [S03]}
+      - {id: S03, name: Select Run Diagnostic Tests from Setting and Actions menu, type: userTask, lane: HR_SPEC, page: 47, notes: Requires access to the Diagnostic Dashboard., next: [S04]}
+      - {id: S04, name: Review generated report and repair or remove invalid rows, type: userTask, lane: HR_SPEC, page: 47, next: [E01]}
+      - {id: S05, name: Configure which columns to hide in the report, type: userTask, lane: HR_SPEC, page: 47, notes: "Update ORA_HRG_DIAGREPORT_HIDE_COLUMN lookup; add column names to mask them.", next: [S06]}
+      - {id: S06, name: Run the Goal Management Diagnostics Report process, type: userTask, lane: HR_SPEC, page: 47, next: [S07]}
+      - {id: S07, name: View the generated report as HTML, type: userTask, lane: HR_SPEC, page: 48, notes: "Rename output file extension to .html; sections include worker goal data, profile options/flexfields, lookup values, and scheduled processes.", next: [E02]}
+      - {id: S08, name: Run the Check Goal Data Integrity process, type: userTask, lane: HR_SPEC, page: 48, notes: "Requires HRG_MANAGE_SCHEDULING_BATCH_PROCESS_PRIV privilege; fixes duplicate assignments and locked goals with pending approvals.", next: [E03]}
+      - {id: E01, name: Integrity Validations complete, type: endEvent, lane: HR_SPEC, page: 47}
+      - {id: E02, name: Diagnostics Report generated, type: endEvent, lane: HR_SPEC, page: 48}
+      - {id: E03, name: Goal Data Integrity check complete, type: endEvent, lane: HR_SPEC, page: 48}
+  - id: GOL-GMD-03
+    name: Check Data Integrity of Performance Goals
+    page: 48
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The FAQ section is excluded per instructions. The process combines diagnostic report review, integrity check execution with two possible actions (preview or update), and result verification."
+    steps:
+      - {id: S00, name: "Start: Check Data Integrity of Performance Goals", type: startEvent, lane: HR_SPEC, page: 48, next: [S01]}
+      - {id: S01, name: Generate the Goal Management Diagnostics Report, type: userTask, lane: HR_SPEC, page: 48, next: [S02]}
+      - {id: S02, name: View the generated report as HTML, type: userTask, lane: HR_SPEC, page: 48, notes: "Rename output extension to .html; sections include worker goal data, profile options/configs, lookup values, and scheduled processes.", next: [S03]}
+      - {id: S03, name: Run the Check Goal Data Integrity process, type: userTask, lane: HR_SPEC, page: 48, notes: Requires Run Goals Batch Process privilege. Fixes duplicate assignments and locked goals with pending approvals., next: [S04]}
+      - {id: S04, name: Select the integrity check action, type: exclusiveGateway, lane: SYS_HCM, page: 49, next: [{to: S05, label: Preview}, {to: S06, label: Update}]}
+      - {id: S05, name: Preview the integrity check results, type: userTask, lane: HR_SPEC, page: 49, next: [S07]}
+      - {id: S06, name: Update the integrity check results, type: userTask, lane: HR_SPEC, page: 49, next: [S07]}
+      - {id: S07, name: Download and review the .csv and log files, type: userTask, lane: HR_SPEC, page: 49, next: [E01]}
+      - {id: E01, name: Integrity check complete, type: endEvent, lane: SYS_HCM, page: 49}
+  - id: GOL-GMD-04
+    name: FAQ
+    page: 49
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-PTD
+  name: Personalization Using Transaction Design Studio
+  chapter: 10
+  page: 51
+  processes:
+  - id: GOL-PTD-01
+    name: Use Transaction Design Studio to Configure Field Displays
+    page: 51
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what specific business rules or field visibility settings are chosen; it only describes the setup steps and a note about the Drill Down to Goal Details profile option."
+    steps:
+      - {id: S00, name: "Start: Use Transaction Design Studio to Configure Field Displays", type: startEvent, lane: HR_APP_ADMIN, page: 51, next: [S01]}
+      - {id: S01, name: Sign in as HCM Application Administrator with HRC_ACCESS_HCM_TRANSACTION_CONFIGURATOR_PRIV privilege, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S02]}
+      - {id: S02, name: Enable a sandbox to compose data for configuring business objects, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S03]}
+      - {id: S03, name: Click Edit Pages under Settings and Actions, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S04]}
+      - {id: S04, name: Select the site layer and click OK, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [E01]}
+      - {id: E01, name: TDS access granted for field display configuration, type: endEvent, lane: HR_APP_ADMIN, page: 51}
+  - id: GOL-PTD-02
+    name: How You Configure Goal Management Pages Using Transaction Design Studio
+    page: 51
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that TDS configurations only apply when 'Drill Down to Goal Details' is enabled; otherwise Page Composer must be used instead."
+    steps:
+      - {id: S00, name: "Start: How You Configure Goal Management Pages Using Transaction Design Studio", type: startEvent, lane: HR_APP_ADMIN, page: 51, next: [S01]}
+      - {id: S01, name: Enable a sandbox and open HCM Experience Design Studio, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S02]}
+      - {id: S02, name: Select the site layer and click OK, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S03]}
+      - {id: S03, name: Choose which action to configure in TDS, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 52, next: [{to: S04, label: Performance Goal Details}, {to: S05, label: Performance Goal Library}]}
+      - {id: S04, name: Configure Performance Goal Details rules, type: userTask, lane: HR_APP_ADMIN, page: 52, notes: "Use this action to create rules for showing/hiding fields and marking them required. Includes region settings like 'Assign Goal', 'Review Period', 'Weight' (visible by default), and various sort options.", next: [S06]}
+      - {id: S05, name: Configure Performance Goal Library rules, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "Use this action to create rules for the library goal page. Includes attributes like 'Available To', 'Business Unit', 'Department' (visible by default), and 'Long Description' (not visible by default).", next: [S06]}
+      - {id: S06, name: Configure attributes for the selected data source, type: userTask, lane: HR_APP_ADMIN, page: 55, notes: "Select the appropriate data source (Basic Information, Measurements, or Tasks) and configure fields like 'Actual Completion Date', 'Unit of Measure', or 'Status' based on the respective table.", next: [E01]}
+      - {id: E01, name: Goal Management pages configured via TDS, type: endEvent, lane: HR_APP_ADMIN, page: 59}
+  - id: GOL-PTD-03
+    name: Configure Guided Journeys for Goal Management Pages
+    page: 60
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide requires guided journey tasks to be configured in Checklist Templates before using Transaction Design Studio; this prerequisite is not modeled as a separate step but noted at the start."
+    steps:
+      - {id: S00, name: "Start: Configure Guided Journeys for Goal Management Pages", type: startEvent, lane: HR_APP_ADMIN, page: 60, next: [S01]}
+      - {id: S01, name: Open Performance Goal Details action in TDS, type: userTask, lane: HR_APP_ADMIN, page: 60, next: [S02]}
+      - {id: S02, name: Add a rule to the action, type: userTask, lane: HR_APP_ADMIN, page: 60, next: [S03]}
+      - {id: S03, name: Configure guided journeys for page and section level, type: userTask, lane: HR_APP_ADMIN, page: 60, notes: "Edit the region in Show or Hide Regions; search/select associated guided journey and tasks to show", next: [S04]}
+      - {id: S04, name: Save changes, type: userTask, lane: HR_APP_ADMIN, page: 60, next: [E01]}
+      - {id: E01, name: Guided journeys enabled on Goal Management pages, type: endEvent, lane: HR_APP_ADMIN, page: 60}
+  - id: GOL-PTD-04
+    name: FAQs for Personalization Using Transaction Design Studio
+    page: 60
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-X01
+  name: Integrations
+  chapter: 11
+  page: 65
+  processes:
+  - id: GOL-X01-01
+    name: How Goal Management Works with Profiles
+    page: 65
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two distinct paths: configuration of target outcomes by an administrator and the addition/completion of goals by a manager or employee. The system automatically updates the talent profile upon completion."
+    steps:
+      - {id: S01, name: Start goal management with profiles, type: startEvent, lane: HR_SPEC, page: 65, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: HR_SPEC, page: 65, next: [{to: S03, label: Configure target outcomes}, {to: S10, label: Add/complete goals}]}
+      - {id: S03, name: Enable HRG_ENABLE_OUTCOMES profile option, type: userTask, lane: HR_SPEC, page: 66, next: [S04]}
+      - {id: S04, name: Configure content sections for target outcomes, type: userTask, lane: HR_SPEC, page: 67, notes: "Use GOAL subscriber code. Allowed templates: Certifications, Competencies, Education, Honors, Languages, Memberships, Special Projects, Skills.", next: [S05]}
+      - {id: S05, name: "Add target outcomes to goals (admin path)", type: userTask, lane: HR_SPEC, page: 67, notes: "Can be done via adding to library, creating/populating a plan, mass assign, or administer goals.", next: [E01]}
+      - {id: S10, name: "Add target outcomes to goals (manager/employee path)", type: userTask, lane: HR_MGR, page: 67, next: [S11]}
+      - {id: S11, name: Set rating for target outcome, type: userTask, lane: HR_MGR, page: 68, notes: "If approvals enabled: manager sets before completion. If bypassed: employee sets.", next: [S12]}
+      - {id: S12, name: Complete the performance goal, type: userTask, lane: HR_MGR, page: 68, next: [S13]}
+      - {id: S13, name: Update talent profile with target outcomes, type: serviceTask, lane: SYS_HCM, page: 68, app_service: Profile Management Update, next: [E01]}
+      - {id: E01, name: Goal and profile integrated, type: endEvent, lane: SYS_HCM, page: 68}
+  - id: GOL-X01-02
+    name: How Performance Documents Work with Performance Goals
+    page: 68
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three independent ways to add goals to a performance document, so they are modeled as branches from an exclusive gateway."
+    steps:
+      - {id: S01, name: Add goals to the performance document, type: startEvent, lane: HR_SPEC, page: 69, next: [S02]}
+      - {id: S02, name: Choose how to add goals, type: exclusiveGateway, lane: HR_SPEC, page: 69, next: [{to: S03, label: Add directly}, {to: S04, label: Import from other documents}, {to: S05, label: Associate via goal plan}]}
+      - {id: S03, name: Add individual or library goals directly, type: userTask, lane: HR_SPEC, page: 69, notes: "Only goal plans that match the performance document configuration will be available. If approvals are enabled, goals are included after approval.", next: [E01]}
+      - {id: S04, name: Import goals from other documents, type: userTask, lane: HR_SPEC, page: 69, notes: Ratings and evaluation comments are not copied during import., next: [E01]}
+      - {id: S05, name: Associate goal plans with document types, type: userTask, lane: HR_SPEC, page: 69, notes: "When a performance document is created based on an associated document type, the application adds all goals in that plan to the document.", next: [E01]}
+      - {id: E01, name: Goals added to performance document, type: endEvent, lane: HR_SPEC, page: 69}
+- id: GOL-OGM
+  name: Overview of Goal Management
+  chapter: 12
+  page: 1
+  doc: using_goals
+  processes:
+  - id: GOL-OGM-01
+    name: Overview of Goal Management
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-OGM-02
+    name: Performance Goal Measurements
+    page: 2
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes how administrators configure measurement options and calculation rules, as well as which fields are considered key performance goal fields."
+    steps:
+      - {id: S01, name: Determine the Use Goal Measurements profile option, type: startEvent, lane: HR_APP_ADMIN, page: 2, next: [S02]}
+      - {id: S02, name: Set the Use Goal Measurements profile option, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 3, next: [{to: S03, label: Single}, {to: S04, label: Multiple}]}
+      - {id: S03, name: Configure single measurement per goal, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: "When set to Single, users can select and define only a single measurement for a goal.", next: [S05]}
+      - {id: S04, name: Configure multiple measurements per goal, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: "When set to Multiple, users can define and view multiple measurements for a goal.", next: [S05]}
+      - {id: S05, name: Select calculation rule for multiple goals with same UOM, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 3, next: [{to: S06, label: Average}, {to: S07, label: Sum}]}
+      - {id: S06, name: Set Average calculation rule, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: The average of the actual and target values is used as the overall values for a goal., next: [S08]}
+      - {id: S07, name: Set Sum calculation rule, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: The sum of the actual and target values is used as the overall values for a goal., next: [S08]}
+      - {id: S08, name: Configure key performance goal fields, type: userTask, lane: HR_APP_ADMIN, page: 3, notes: "Key fields include Goal Name, Description, Success Criteria, Start Date, Target Completion Date, Priority, Category, Weight, Measurement Name, Unit of Measure, Target Type, Target Value, and Private.", next: [E01]}
+      - {id: E01, name: Goal measurement configuration complete, type: endEvent, lane: HR_APP_ADMIN, page: 3}
+  - id: GOL-OGM-03
+    name: FAQs for Overview of Goal Managenment
+    page: 3
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-REP
+  name: Review Periods
+  chapter: 13
+  page: 5
+  doc: using_goals
+  processes:
+  - id: GOL-REP-01
+    name: Review Periods in Talent Management
+    page: 5
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes how HR specialists and administrators access and manage review periods, including creation, status management (active/inactive), deletion of unused periods, and the link between goals and performance documents. The section on 'How You Manage Performance Goals for Your Team Members' is excluded as it belongs to a different process."
+    steps:
+      - {id: S01, name: Determine user role, type: startEvent, lane: HR_SPEC, page: 5, next: [S02]}
+      - {id: S02, name: Select access path by role, type: exclusiveGateway, lane: HR_SPEC, page: 5, next: [{to: S03, label: HR Specialist via Goals}, {to: S04, label: HR Specialist via Performance}, {to: S05, label: Administrator Setup and Maintenance}]}
+      - {id: S03, name: "Navigate to My Client Groups > Goals > Review Periods", type: userTask, lane: HR_SPEC, page: 5, next: [S06]}
+      - {id: S04, name: "Navigate to My Client Groups > Performance > Review Periods", type: userTask, lane: HR_SPEC, page: 5, next: [S06]}
+      - {id: S05, name: Search and use Review Periods task in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 5, next: [S06]}
+      - {id: S06, name: Manage review period details, type: userTask, lane: HR_SPEC, page: 5, notes: "Actions include: creating a new period with a unique name; setting status to active or inactive (inactive periods are hidden from some views via ORA_HRT_DISPLAY_INACTIVE_REVIEW_PERIODS); and deleting review periods that are not in use.", next: [E01]}
+      - {id: E01, name: Review period configured, type: endEvent, lane: HR_SPEC, page: 5}
+- id: GOL-MTG
+  name: Manage Team Goals
+  chapter: 14
+  page: 9
+  doc: using_goals
+  processes:
+  - id: GOL-MTG-01
+    name: How You Manage Performance Goals for Your Team Members
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section lists several independent management actions (assigning via goal plans, mass assignment, data loaders, and various manager-specific tasks like adding outcomes, notes, extending goals, etc.) rather than a single sequential procedure. The guide is modeled as an exclusive gateway over the different ways managers can allocate goals to workers."
+    steps:
+      - {id: S01, name: Manager needs to assign performance goals to team members, type: startEvent, lane: HR_MGR, page: 9, next: [S02]}
+      - {id: S02, name: Select the method to allocate goals, type: exclusiveGateway, lane: HR_MGR, page: 9, next: [{to: S03, label: Goals and Performance Overview}, {to: S04, label: Worker Person Spotlight}, {to: S05, label: "Goal Plan (HR Specialist)"}]}
+      - {id: S03, name: Add goals on the Goals and Performance Overview page, type: userTask, lane: HR_MGR, page: 9, notes: "Managers can add new goals or use existing ones from the library; when assigning their own goals to workers, worker goals align automatically. Also includes mass assignment and data loader options.", next: [E01]}
+      - {id: S04, name: "Add goals via the Goals tab in a worker's person spotlight", type: userTask, lane: HR_MGR, page: 9, notes: "Available if allowed by role; manager can add goals to all or specific direct reports.", next: [E01]}
+      - {id: S05, name: "Add goals via a goal plan (HR Specialist)", type: userTask, lane: HR_SPEC, page: 9, notes: "HR specialists can add goals directly to the plan before or after creation; additional goals may be added depending on plan settings.", next: [E01]}
+      - {id: E01, name: Goals assigned and available for management, type: endEvent, lane: HR_MGR, page: 9}
+  - id: GOL-MTG-02
+    name: How You Make Performance Goals Available to Workers
+    page: 10
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes several independent ways to make goals available (managerial assignment, HR specialist allocation, and sharing with organization/others). These are modeled as parallel branches from a single start event. The 'Share Goals' section is included because it defines an alternative path for making goals available."
+    steps:
+      - {id: S01, name: Choose how to make goals available, type: startEvent, lane: HR_SPEC, page: 10, next: [{to: S02, label: Managerial assignment}, {to: S03, label: HR specialist allocation}, {to: S04, label: Share with organization}, {to: S05, label: Share with others}]}
+      - {id: S02, name: Assign goals as a manager, type: userTask, lane: HR_MGR, page: 10, notes: "Options include: add from Goals tab in person spotlight; add on Goals and Performance Overview page; mark as shareable while adding/editing; use manager's Goals page to share with workers/colleagues; add/import into a worker's performance document.", next: [E01]}
+      - {id: S03, name: Allocate goals as an HR specialist, type: userTask, lane: HR_SPEC, page: 10, notes: "Options include: add during mass assignment process; add while creating/editing a goal plan; add via talent review meeting.", next: [E02]}
+      - {id: S04, name: Share goals with organization, type: userTask, lane: HR_SPEC, page: 11, notes: "Goal administrators or organization owners label a goal as Organization Goal; reports can then see and add it in the Goals Shared with Me section.", next: [E03]}
+      - {id: S05, name: Share goals with others, type: userTask, lane: HR_MGR, page: 11, notes: "Managers share with direct/indirect reports; workers can share with colleagues and align their own goals to shared manager or colleague goals.", next: [E04]}
+      - {id: E01, name: Managerial assignment complete, type: endEvent, lane: HR_MGR, page: 10}
+      - {id: E02, name: HR specialist allocation complete, type: endEvent, lane: HR_SPEC, page: 10}
+      - {id: E03, name: Share with organization complete, type: endEvent, lane: HR_SPEC, page: 11}
+      - {id: E04, name: Share with others complete, type: endEvent, lane: HR_MGR, page: 11}
+  - id: GOL-MTG-03
+    name: Request Feedback for Your Team Member's Performance Goals
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Request Feedback for Your Team Member's Performance Goals", type: startEvent, lane: HR_MGR, page: 11, next: [S01]}
+      - {id: S01, name: Verify eligibility to request feedback, type: userTask, lane: HR_MGR, page: 11, notes: "Criteria: active performance goal feedback template exists; drill-down mode enabled; Transaction Design Studio feedback requests enabled; manager must be able to update the performance goal.", next: [S02]}
+      - {id: S02, name: "Navigate to the worker's Goals page", type: userTask, lane: HR_MGR, page: 11, next: [S03]}
+      - {id: S03, name: Select the relevant goal plan and goals, type: userTask, lane: HR_MGR, page: 12, next: [S04]}
+      - {id: S04, name: Select the Request Feedback action, type: userTask, lane: HR_MGR, page: 12, next: [S05]}
+      - {id: S05, name: Enter feedback request details, type: userTask, lane: HR_MGR, page: 12, notes: "Fields: people whose feedback is wanted (option to share with team member); additional questions; due date; optional message. Due date and message apply to all selected goals.", next: [S06]}
+      - {id: S06, name: Submit the feedback request, type: userTask, lane: HR_MGR, page: 12, next: [S07]}
+      - {id: S07, name: Notify requested feedback providers, type: serviceTask, lane: SYS_HCM, page: 12, app_service: Feedback Notification Service, next: [E01]}
+      - {id: E01, name: Feedback request submitted and notifications sent, type: endEvent, lane: SYS_HCM, page: 12}
+  - id: GOL-MTG-04
+    name: How You Provide Feedback for Performance Goals
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains three independent paths: Request Feedback, Provide Feedback (two methods), and Revise Feedback (two methods). Each path is modeled from a separate start event under the 'Which task?' gateway. The system automatically notifies requesters when a request is submitted."
+    steps:
+      - {id: S01, name: Choose which action to perform, type: startEvent, lane: HR_SPEC, page: 12, next: [{to: S02, label: Request Feedback}, {to: S03, label: Provide Feedback via notification}, {to: S04, label: Provide Feedback from Feedback page}, {to: S05, label: Revise Feedback via notification}, {to: S06, label: Revise Feedback from Feedback page}]}
+      - {id: S02, name: "Request feedback for a team member's goal", type: userTask, lane: HR_SPEC, page: 12, notes: "Navigate to the person's Goals page, select the relevant goal plan and goals, then use Request Feedback. Set who should provide feedback (peers/direct reports optional), any additional questions, due date, and an optional message.", next: [S07]}
+      - {id: S03, name: Open the feedback notification, type: userTask, lane: EMPLOYEE, page: 12, next: [S08]}
+      - {id: S04, name: Navigate to Feedback page and select new request, type: userTask, lane: EMPLOYEE, page: 13, notes: "Go to Me > Career and Performance > Feedback. Expand 'Feedback Requests About Others' and click the link for a request with 'New' status.", next: [S09]}
+      - {id: S05, name: Open revision notification, type: userTask, lane: EMPLOYEE, page: 13, next: [S10]}
+      - {id: S06, name: Navigate to Feedback page for revision, type: userTask, lane: EMPLOYEE, page: 13, notes: "Go to Me > Career and Performance > Feedback. Expand 'Feedback Requests About Others' and click the link for a request with 'In Progress' status.", next: [S11]}
+      - {id: S07, name: Notify requstors of feedback request, type: serviceTask, lane: SYS_HCM, page: 12, app_service: Feedback Notification Service, next: [E01]}
+      - {id: S08, name: Click Provide Feedback in notification, type: userTask, lane: EMPLOYEE, page: 13, next: [S09]}
+      - {id: S09, name: Submit feedback on the Feedback page, type: userTask, lane: EMPLOYEE, page: 13, next: [E02]}
+      - {id: S10, name: Update and submit revised feedback via notification, type: userTask, lane: EMPLOYEE, page: 13, next: [E03]}
+      - {id: S11, name: Revise and submit feedback from Feedback page, type: userTask, lane: EMPLOYEE, page: 13, next: [E04]}
+      - {id: E01, name: Feedback request sent successfully, type: endEvent, lane: SYS_HCM, page: 12}
+      - {id: E02, name: Feedback submitted via notification path, type: endEvent, lane: EMPLOYEE, page: 13}
+      - {id: E03, name: Feedback revised via notification path, type: endEvent, lane: EMPLOYEE, page: 13}
+      - {id: E04, name: Feedback revised from Feedback page path, type: endEvent, lane: EMPLOYEE, page: 13}
+  - id: GOL-MTG-05
+    name: FAQs for Manage Team Goals
+    page: 14
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-MAG
+  name: Manage Your Goals
+  chapter: 15
+  page: 17
+  doc: using_goals
+  processes:
+  - id: GOL-MAG-01
+    name: How You Manage Your Performance Goals
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section lists several independent management actions (add/update, profile updates, tasks, notes, sharing, alignment, copy, move, extend, measurements, cancel/delete) with no stated order; these are modeled as branches from a 'Which task?' gateway. The notification table is excluded per the skip rule for reference tables."
+    steps:
+      - {id: S00, name: "Start: How You Manage Your Performance Goals", type: startEvent, lane: EMPLOYEE, page: 17, next: [S01]}
+      - {id: S01, name: "Open Goals page via Me > Career and Performance > Goals", type: userTask, lane: EMPLOYEE, page: 17, next: [S02]}
+      - {id: S02, name: "Which management task?", type: exclusiveGateway, lane: EMPLOYEE, page: 17, next: [{to: S03, label: Add or update goals}, {to: S04, label: Update profile with target outcomes}, {to: S05, label: Manage tasks}, {to: S06, label: Manage notes}, {to: S07, label: Share goals}, {to: S08, label: Align with organization goals}, {to: S09, label: Copy a goal}, {to: S10, label: Move a goal}, {to: S11, label: Extend a goal}, {to: S12, label: Add measurements}, {to: S13, label: Cancel or delete HR-assigned goals}]}
+      - {id: S03, name: Add performance goals and update them throughout the review cycle, type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S04, name: "Update profile by adding target outcomes to goals (if enabled)", type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S05, name: Add and update tasks for specific actions to achieve goals, type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S06, name: Add notes to goals and delete old ones, type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S07, name: Share performance goals with others, type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S08, name: Align goals to shared organization goals and manager/colleague goals, type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S09, name: Copy a goal and change plan/attributes of the new copied goal, type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S10, name: "Move a goal to another plan (removed from source)", type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S11, name: "Extend a goal to another plan (target end date must be later)", type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S12, name: "Add measurements to goals (if enabled)", type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: S13, name: "Cancel or delete goals assigned by HR specialists (if enabled)", type: userTask, lane: EMPLOYEE, page: 17, next: [E01]}
+      - {id: E01, name: Goal management action complete, type: endEvent, lane: EMPLOYEE, page: 17}
+  - id: GOL-MAG-02
+    name: Manage Your Goals
+    page: 18
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as a set of independent tasks rather than a single sequence, because each task (View, Edit, Alignment, Share) can be performed independently by the worker."
+    steps:
+      - {id: S00, name: "Start: Manage Your Goals", type: startEvent, lane: EMPLOYEE, page: 19, next: [S01]}
+      - {id: S01, name: Navigate to Goals page, type: userTask, lane: EMPLOYEE, page: 19, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: EMPLOYEE, page: 19, next: [{to: S03, label: View goals}, {to: S04, label: Edit a goal}, {to: S05, label: View alignment}, {to: S06, label: Share a goal}]}
+      - {id: S03, name: Select review period and plan, type: userTask, lane: EMPLOYEE, page: 19, notes: "Select '2020 Annual Cycle' from the review periods list and '2020 Performance Goals' from the Goal Plan list.", next: [E03]}
+      - {id: S04, name: Edit goal details in Basic Info, type: userTask, lane: EMPLOYEE, page: 19, notes: "Click the goal name (e.g., 'Bring Customer Satisfaction Levels to 90%'), click Edit in the Basic Info section, and save.", next: [E04]}
+      - {id: S05, name: Expand Alignment section, type: userTask, lane: EMPLOYEE, page: 19, notes: "Click the goal name (e.g., 'Developing the team') and expand the Alignment section to see related goals.", next: [E05]}
+      - {id: S06, name: Configure sharing options, type: userTask, lane: EMPLOYEE, page: 20, notes: "Select goals to share; ensure 'Share tasks' is checked; choose whole team (checkbox before Add Worker list), specific reports (clear checkbox before names), or search/select from the Add Worker list.", next: [S07]}
+      - {id: S07, name: Save and close sharing, type: userTask, lane: EMPLOYEE, page: 20, next: [E06]}
+      - {id: E03, name: Goals viewed, type: endEvent, lane: EMPLOYEE, page: 19}
+      - {id: E04, name: Goal edited and saved, type: endEvent, lane: EMPLOYEE, page: 19}
+      - {id: E05, name: Alignment viewed, type: endEvent, lane: EMPLOYEE, page: 19}
+      - {id: E06, name: Goal shared with selected workers, type: endEvent, lane: EMPLOYEE, page: 20}
+  - id: GOL-MAG-03
+    name: How You Manage Goals Shared With You
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Request Feedback for Your Performance Goals' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: How You Manage Goals Shared With You", type: startEvent, lane: EMPLOYEE, page: 20, next: [S01]}
+      - {id: S01, name: Ensure Share tasks checkbox is selected, type: userTask, lane: EMPLOYEE, page: 20, next: [S02]}
+      - {id: S02, name: Select whom to share the goal with, type: userTask, lane: EMPLOYEE, page: 20, notes: "Options: select 'share with whole team' checkbox before Add Worker list; clear checkbox before specific reports; or search and select a person from the Add Worker list", next: [S03]}
+      - {id: S03, name: Save and Close, type: userTask, lane: EMPLOYEE, page: 20, next: [S04]}
+      - {id: S04, name: View shared goals in Goals Shared with Me section, type: userTask, lane: EMPLOYEE, page: 20, next: [S05]}
+      - {id: S05, name: View details in Shared With section of the goal page, type: userTask, lane: EMPLOYEE, page: 20, next: [S06]}
+      - {id: S06, name: Add shared goal to your plan, type: userTask, lane: EMPLOYEE, page: 21, notes: "Select goals and click Add as My Goal; select assigned goal plan for the review period. Goals are removed from Shared with Me after adding.", next: [S07]}
+      - {id: S07, name: Remove shared goals from your plan, type: userTask, lane: EMPLOYEE, page: 21, notes: Remove goals from Goals Shared with Me section. Organization goals cannot be removed., next: [E01]}
+      - {id: E01, name: Goal management actions complete, type: endEvent, lane: EMPLOYEE, page: 21}
+  - id: GOL-MAG-04
+    name: Request Feedback for Your Performance Goals
+    page: 22
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state who is eligible to request feedback beyond 'anyone in your organization'. The system requires an active template and administrator enablement of drill-down mode and Transaction Design Studio features before a user can proceed."
+    steps:
+      - {id: S00, name: "Start: Request Feedback for Your Performance Goals", type: startEvent, lane: EMPLOYEE, page: 22, next: [S01]}
+      - {id: S01, name: Navigate to Goals page, type: userTask, lane: EMPLOYEE, page: 22, next: [S02]}
+      - {id: S02, name: Select the goal plan, type: userTask, lane: EMPLOYEE, page: 22, next: [S03]}
+      - {id: S03, name: Select the goals for feedback, type: userTask, lane: EMPLOYEE, page: 22, next: [S04]}
+      - {id: S04, name: Select Request Feedback action, type: userTask, lane: EMPLOYEE, page: 22, next: [S05]}
+      - {id: S05, name: Enter request details on Request Feedback for Me page, type: userTask, lane: EMPLOYEE, page: 22, notes: "Details include: people whose feedback is wanted (peers/direct reports if enabled), option to share with manager, checkbox to opt out of reviewing self-feedback, additional questions per goal, due date, and an optional message.", next: [S06]}
+      - {id: S06, name: Submit the request, type: userTask, lane: EMPLOYEE, page: 23, next: [E01]}
+      - {id: E01, name: Feedback request submitted, type: endEvent, lane: EMPLOYEE, page: 23}
+  - id: GOL-MAG-05
+    name: FAQs for Manage Your Goals
+    page: 23
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-GOA
+  name: Goal Actions
+  chapter: 16
+  page: 27
+  doc: using_goals
+  processes:
+  - id: GOL-GOA-01
+    name: Performance Goals Alignment
+    page: 27
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific UI fields are used during alignment; it only describes the business rules (same review period, no private goals, and automatic alignment for shared/assigned copies). The removal section is modeled as a choice between deleting an aligned goal or canceling an organization goal."
+    steps:
+      - {id: S01, name: Identify the source and target goals, type: startEvent, lane: HR_SPEC, page: 27, next: [S02]}
+      - {id: S02, name: Verify alignment eligibility, type: userTask, lane: HR_SPEC, page: 27, notes: Both goals must share the same review period. Private goals cannot be aligned to or from another goal., next: [S03]}
+      - {id: S03, name: Choose alignment action, type: exclusiveGateway, lane: HR_SPEC, page: 27, next: [{to: S04, label: Manual Alignment}, {to: S05, label: Automatic via Sharing/Assignment}, {to: S06, label: "Remove (Delete)"}, {to: S07, label: "Remove (Cancel Org Goal)"}]}
+      - {id: S04, name: Manually align goals, type: userTask, lane: HR_SPEC, page: 27, notes: "Align one goal to another; both will show the Aligned label on the Goals page.", next: [E01]}
+      - {id: S05, name: System applies automatic alignment, type: serviceTask, lane: SYS_HCM, page: 27, app_service: Goal Management, notes: "Alignment is applied automatically when a manager assigns their goal to an employee, when an organization owner shares with employees, or when goals are added from Goals Shared with Me.", next: [E01]}
+      - {id: S06, name: "Remove alignment (Delete)", type: userTask, lane: HR_SPEC, page: 27, notes: "Deleting the aligned goal removes the link; the non-deleted goal remains unaffected.", next: [E01]}
+      - {id: S07, name: "Remove alignment (Cancel Org Goal)", type: userTask, lane: HR_SPEC, page: 27, notes: Canceling an organization goal removes its alignment to all other goals., next: [E01]}
+      - {id: E01, name: Alignment established or removed, type: endEvent, lane: SYS_HCM, page: 27}
+  - id: GOL-GOA-02
+    name: How You Share Performance Goals
+    page: 27
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Share Performance Goals", type: startEvent, lane: HR_SPEC, page: 27, next: [S01]}
+      - {id: S01, name: Select the Share action for a goal on your Goals page, type: userTask, lane: HR_SPEC, page: 27, next: [S02]}
+      - {id: S02, name: Select who to share the goal with, type: userTask, lane: HR_SPEC, page: 28, notes: "Managers can share with direct reports, dotted-line reports, or selected persons (default is all team members). Employees select colleagues.", next: [S03]}
+      - {id: S03, name: Decide whether to share tasks, type: userTask, lane: HR_SPEC, page: 28, notes: "If enabled, the option allows sharing of tasks associated with goals.", next: [S04]}
+      - {id: S04, name: System sends notification to recipients, type: serviceTask, lane: SYS_HCM, page: 28, app_service: Goal Sharing Notification, next: [E01]}
+      - {id: E01, name: Goals shared successfully, type: endEvent, lane: SYS_HCM, page: 28}
+  - id: GOL-GOA-03
+    name: How You Assign Performance Goals
+    page: 28
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A manager wants team members to work on performance goals, type: startEvent, lane: LINE_MGR, page: 28, next: [S02]}
+      - {id: S02, name: "Share a goal or assign one?", type: exclusiveGateway, lane: LINE_MGR, page: 28, next: [{to: S03, label: Share}, {to: S05, label: Assign}]}
+      - {id: S03, name: "Share an existing goal with direct reports, dotted-line reports or selected people, optionally including its tasks", type: userTask, lane: LINE_MGR, page: 28, next: [S04]}
+      - {id: S04, name: "The recipient is notified; the goal details, measurements, target outcomes and tasks are shared and the goal shows a Shared label", type: serviceTask, lane: SYS_HCM, page: 28, notes: "If a worker transfers away from the manager, the goal stays in the employee's Goals Shared with Me section.", next: [E01]}
+      - {id: S05, name: "Assign your own goal or a new goal to team members for a review period; at least one selected member must have a goal plan assigned for that period, and up to 498 people can be assigned", type: userTask, lane: LINE_MGR, page: 29, next: [S06]}
+      - {id: S06, name: "Assigned goals appear in the employees' goal lists", type: serviceTask, lane: SYS_HCM, page: 30, next: [E01]}
+      - {id: E01, name: Goals shared or assigned, type: endEvent, lane: LINE_MGR, page: 30}
+  - id: GOL-GOA-04
+    name: How You Print Performance Goals
+    page: 30
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what happens after clicking Submit; it only lists the print output sections as a reference."
+    steps:
+      - {id: S00, name: "Start: How You Print Performance Goals", type: startEvent, lane: HR_MGR, page: 30, next: [S01]}
+      - {id: S01, name: Choose which goal assignment to print, type: exclusiveGateway, lane: HR_MGR, page: 30, next: [{to: S02, label: My goals}, {to: S04, label: "Team member's goals"}]}
+      - {id: S02, name: Navigate to Goals page via Career and Performance, type: userTask, lane: HR_MGR, page: 31, next: [S03]}
+      - {id: S03, name: Select review period and goal plan, type: userTask, lane: HR_MGR, page: 31, next: [S05]}
+      - {id: S04, name: "Navigate to team member's person spotlight Goals page", type: userTask, lane: HR_MGR, page: 31, next: [S05]}
+      - {id: S05, name: Select review period and goal plan, type: userTask, lane: HR_MGR, page: 31, next: [S06]}
+      - {id: S06, name: Select goals and choose Print from Actions menu, type: userTask, lane: HR_MGR, page: 31, next: [E01]}
+      - {id: E01, name: "Goals printed with person, plan, and goal details", type: endEvent, lane: SYS_HCM, page: 31}
+  - id: GOL-GOA-05
+    name: How Goal Management Settings Control Goal Actions
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains three distinct configuration areas: Goal Plan settings (Allow Updates to Goals By, Actions for Workers and Managers on HR-Assigned Goals), the system-generated Source field, and a summary table of how these settings combine. The guide treats the first two as a configuration flow for the administrator; the third is a reference table and is not modeled as a process."
+    steps:
+      - {id: S01, name: Select which Goal Plan setting to configure, type: startEvent, lane: HR_SPEC, page: 32, next: [{to: S02, label: Allow Updates to Goals By}, {to: S04, label: Actions for Workers and Managers on HR-Assigned Goals}]}
+      - {id: S02, name: Set who can update goals in the goal plan, type: userTask, lane: HR_SPEC, page: 31, notes: "Options: HR specialist; HR specialist and manager; HR specialist, manager, and worker. This controls who can update goals within a goal plan.", next: [S03]}
+      - {id: S03, name: "End: Allow Updates to Goals By", type: endEvent, lane: HR_SPEC, page: 32}
+      - {id: S04, name: Set cancel/delete permissions for HR-assigned goals, type: userTask, lane: HR_SPEC, page: 32, notes: "Options: Cancel and delete; Cancel only; Delete only. Enabled only when 'Allow Updates to Goals By' is set to 'HR specialist, manager, and worker'.", next: [S05]}
+      - {id: S05, name: "End: Actions for Workers and Managers on HR-Assigned Goals", type: endEvent, lane: HR_SPEC, page: 32}
+  - id: GOL-GOA-06
+    name: Validations for Goal Actions
+    page: 34
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a configuration flow where the system determines which goal actions are enabled based on profile options and validation rules."
+    steps:
+      - {id: S00, name: "Start: Validations for Goal Actions", type: startEvent, lane: SYS_HCM, page: 34, next: [S01]}
+      - {id: S01, name: Determine if inline weight update is allowed, type: exclusiveGateway, lane: SYS_HCM, page: 34, next: [{to: S02, label: Profile option set to No}, {to: S03, label: Profile option set to Yes}]}
+      - {id: S02, name: Enable Edit Weight action, type: serviceTask, lane: SYS_HCM, page: 34, app_service: Goal Management, notes: "When the Enable inline weight update profile option is No, the Edit Weight action can be selected.", next: [S04]}
+      - {id: S03, name: Enable Edit Weight via goal edit, type: serviceTask, lane: SYS_HCM, page: 34, app_service: Goal Management, notes: "When the Enable inline weight update profile option is Yes, the user can edit the goal weight by editing the goal.", next: [S04]}
+      - {id: S04, name: Apply general validation rules for other actions, type: serviceTask, lane: SYS_HCM, page: 35, app_service: Goal Management, notes: "The system evaluates the table on pages 35-36. Actions like Delete, Cancel, Move, Copy, Extend, Share, Align, and Assign are enabled or disabled based on whether the user created the goal, its cancellation status, completion, weight validation, draft/approval state, deletion status, privacy, and organization type.", next: [E01]}
+      - {id: E01, name: Goal actions validated, type: endEvent, lane: SYS_HCM, page: 36}
+  - id: GOL-GOA-07
+    name: Validations for Goal Actions for Goals in Performance or Check-In Documents
+    page: 36
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists a table of which actions are enabled or disabled under various conditions (e.g., whether synchronization is enabled, if the goal is rated/commented, etc.). This is modeled as a configuration flow where each branch represents one action from that list."
+    steps:
+      - {id: S00, name: "Start: Validations for Goal Actions for Goals in Performance or Check-In Documents", type: startEvent, lane: HR_SPEC, page: 36, next: [S01]}
+      - {id: S01, name: "Which goal action to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 36, next: [{to: S02, label: Delete}, {to: S03, label: Cancel}, {to: S04, label: Move}, {to: S05, label: Copy}, {to: S06, label: Extend}, {to: S07, label: Share}, {to: S08, label: Align}, {to: S09, label: Assign}, {to: S10, label: Print}]}
+      - {id: S02, name: Configure Delete action, type: userTask, lane: HR_SPEC, page: 37, notes: "Disabled for goals added to check-in or performance documents when sync is disabled; enabled only when sync is enabled and the goal isn't rated/commented.", next: [E01]}
+      - {id: S03, name: Configure Cancel action, type: userTask, lane: HR_SPEC, page: 37, notes: "Enabled for goals added to check-in; disabled when sync is disabled or the goal is rated/commented.", next: [E01]}
+      - {id: S04, name: Configure Move action, type: userTask, lane: HR_SPEC, page: 37, notes: "Disabled for goals added to check-in or performance documents when sync is disabled; enabled only when sync is enabled and the goal isn't rated/commented.", next: [E01]}
+      - {id: S05, name: Configure Copy action, type: userTask, lane: HR_SPEC, page: 37, notes: Enabled across all scenarios listed in the table., next: [E01]}
+      - {id: S06, name: Configure Extend action, type: userTask, lane: HR_SPEC, page: 37, notes: Enabled across all scenarios listed in the table., next: [E01]}
+      - {id: S07, name: Configure Share action, type: userTask, lane: HR_SPEC, page: 37, notes: Enabled across all scenarios listed in the table., next: [E01]}
+      - {id: S08, name: Configure Align action, type: userTask, lane: HR_SPEC, page: 37, notes: Enabled across all scenarios listed in the table., next: [E01]}
+      - {id: S09, name: Configure Assign action, type: userTask, lane: HR_SPEC, page: 37, notes: Enabled across all scenarios listed in the table., next: [E01]}
+      - {id: S10, name: Configure Print action, type: userTask, lane: HR_SPEC, page: 37, notes: Enabled across all scenarios listed in the table., next: [E01]}
+      - {id: E01, name: Goal action configuration complete, type: endEvent, lane: HR_SPEC, page: 37}
+  - id: GOL-GOA-08
+    name: FAQs for Goal Actions
+    page: 37
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-ORG
+  name: Organization Goals
+  chapter: 17
+  page: 39
+  doc: using_goals
+  processes:
+  - id: GOL-ORG-01
+    name: How You Create Organization Goals
+    page: 39
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state who must enable the HRG_ENABLE_ORGANIZATION_GOAL profile option; this is modeled as a configuration step for an administrator."
+    steps:
+      - {id: S00, name: "Start: How You Create Organization Goals", type: startEvent, lane: HR_APP_ADMIN, page: 39, next: [S01]}
+      - {id: S01, name: Enable organization goals, type: userTask, lane: HR_APP_ADMIN, page: 39, notes: Administrator must enable the HRG_ENABLE_ORGANIZATION_GOAL profile option., next: [S02]}
+      - {id: S02, name: Create a goal on the Goals page, type: userTask, lane: HR_MGR, page: 39, notes: User must have the Manage Performance Goal for Organization privilege., next: [S03]}
+      - {id: S03, name: Select Share this goal with your organization, type: userTask, lane: HR_MGR, page: 39, notes: A private goal cannot be shared as an organization goal., next: [S04]}
+      - {id: S04, name: Automatically share with direct reports, type: serviceTask, lane: SYS_HCM, page: 39, app_service: Goal Sharing, notes: Goals are automatically shared with employees who report to the manager., next: [E01]}
+      - {id: E01, name: Organization goal created and shared, type: endEvent, lane: SYS_HCM, page: 39}
+  - id: GOL-ORG-02
+    name: FAQs for Organization Goals
+    page: 39
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-GAD
+  name: Goal Administration
+  chapter: 18
+  page: 41
+  doc: using_goals
+  processes:
+  - id: GOL-GAD-01
+    name: Administer Goals
+    page: 41
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes two distinct administrative functions: managing various goal components (Performance Goals, Library, Plans, etc.) and managing feedback requests via the Feedback page; these are modeled as parallel branches from a single entry point. The 'Create a feedback template' procedure is excluded because it falls under the FAQ heading."
+    steps:
+      - {id: S00, name: "Start: Administer Goals", type: startEvent, lane: HR_APP_ADMIN, page: 41, next: [S01]}
+      - {id: S01, name: "Navigate to My Client Groups > Goals", type: userTask, lane: HR_APP_ADMIN, page: 41, next: [S02]}
+      - {id: S02, name: "Which goal administration task?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 41, next: [{to: S03, label: Manage Goal Components}, {to: S08, label: Manage Feedback Requests}]}
+      - {id: S03, name: Select a link on the Administrator Goals page, type: userTask, lane: HR_APP_ADMIN, page: 41, notes: "Options include: Performance Goals (cancel/delete/transfer), Performance Goal Library (add/edit/translate), Review Periods (create/edit/inactivate), Goal Plans (add/edit/manage assignees), Goal Plans Sets (create/edit - requires feature enabled), Eligibility Profiles (create/edit/delete), Setup of Performance Goals Mass Assignment and Mass Sharing (create/copy/edit/delete), Scheduled Processes for Performance Goals, Pending Goal Plans (approval via Transaction Console), Mass Assignment of Performance Goals, How You Create Goal Plans, or Goal Library", next: [E01]}
+      - {id: S08, name: Manage feedback requests on the Feedback page, type: userTask, lane: HR_SPEC, page: 42, notes: "Requires Administer Requested Feedback privilege. Actions include: Raise feedback revision request (via Actions menu > Revise; optional message may be entered), or Delete feedback request (from the person's Feedback page or from the goal's Feedback section)", next: [E02]}
+      - {id: E01, name: Goal component managed, type: endEvent, lane: HR_APP_ADMIN, page: 41}
+      - {id: E02, name: Feedback request processed, type: endEvent, lane: HR_SPEC, page: 43}
+  - id: GOL-GAD-02
+    name: FAQs for Administer Goals
+    page: 43
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-GAD-03
+    name: Approve Goals
+    page: 44
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two parallel paths after a common starting point: administrator configuration of the goal approval rule set, followed by the employee submission flow and the manager approval workflow (accessible via Worklist, Email, or Banner). System actions include locking/unlocking the plan, caching changes before approval, sending notifications to approvers, and reverting rejected changes."
+    steps:
+      - {id: S01, name: Start goal approval process, type: startEvent, lane: HR_APP_ADMIN, page: 44, next: [S02, S15]}
+      - {id: S02, name: Configure goal approval rule set, type: userTask, lane: HR_APP_ADMIN, page: 44, notes: "Administrator sets the rules in Transaction Console. If Bypass Approvals is enabled, changes do not go for approval.", next: [S03]}
+      - {id: S03, name: "Which rule to configure?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 44, next: [{to: S04, label: Default approval rules}, {to: S05, label: Custom rule set}]}
+      - {id: S04, name: Set default goal approval rules, type: userTask, lane: HR_APP_ADMIN, page: 44, next: [E01]}
+      - {id: S05, name: Set custom goal approval rules, type: userTask, lane: HR_APP_ADMIN, page: 44, next: [E01]}
+      - {id: E01, name: Rule set configured, type: endEvent, lane: HR_APP_ADMIN, page: 44}
+      - {id: S15, name: Employee submits goal changes for approval, type: userTask, lane: EMPLOYEE, page: 45, notes: Includes optional comments and attachments. Plan is locked upon submission., next: [S16]}
+      - {id: S16, name: System caches changes and notifies approver, type: serviceTask, lane: SYS_HCM, page: 45, app_service: Goal Submission Processing, next: [S17]}
+      - {id: S17, name: Approver reviews submitted goal changes, type: userTask, lane: HR_MGR, page: 46, next: [S18]}
+      - {id: S18, name: "What action does the approver take?", type: exclusiveGateway, lane: HR_MGR, page: 46, next: [{to: S19, label: Request more information}, {to: S20, label: Approve}, {to: S21, label: Reject}]}
+      - {id: S19, name: Approver requests more information, type: userTask, lane: HR_MGR, page: 46, notes: "Includes optional comments/attachments and selection of recipient (Back to me or Follow approval flow).", next: [E02]}
+      - {id: S20, name: System approves goal changes, type: serviceTask, lane: SYS_HCM, page: 46, app_service: Goal Approval Processing, notes: "Unlocks plan; removes deleted goals from the plan.", next: [E03]}
+      - {id: S21, name: System rejects goal changes, type: serviceTask, lane: SYS_HCM, page: 46, app_service: Goal Rejection Processing, notes: "Notifies employee; reverts all submitted changes.", next: [E04]}
+      - {id: E02, name: Information requested, type: endEvent, lane: HR_MGR, page: 46}
+      - {id: E03, name: Goal approved, type: endEvent, lane: SYS_HCM, page: 47}
+      - {id: E04, name: Goal rejected, type: endEvent, lane: SYS_HCM, page: 47}
+  - id: GOL-GAD-04
+    name: FAQ for Approve Goals
+    page: 48
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-MAA
+  name: Mass Assignment of Goals
+  chapter: 19
+  page: 49
+  doc: using_goals
+  processes:
+  - id: GOL-MAA-01
+    name: Mass Assignment of Performance Goals
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: An administrator wants to assign performance goals to many employees at once, type: startEvent, lane: HR_APP_ADMIN, page: 49, next: [S02]}
+      - {id: S02, name: "Open My Client Groups > Goals > Setup of Performance Goals Mass Assignment and Mass Sharing and click Add", type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S03]}
+      - {id: S03, name: "Select the process type Mass assign goals, then enter the process details, eligibility profiles, included workers and the goals", type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S04]}
+      - {id: S04, name: Click Save and Close, type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S05]}
+      - {id: S05, name: Schedule the mass assignment process, type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S06]}
+      - {id: S06, name: "When the process completes, the employees can see their assigned goals", type: serviceTask, lane: SYS_HCM, page: 49, next: [E01]}
+      - {id: E01, name: Goals assigned to employees, type: endEvent, lane: HR_APP_ADMIN, page: 49}
+  - id: GOL-MAA-02
+    name: Configure Mass Assignment Process for Performance Goals
+    page: 49
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Configure Mass Assignment Process for Performance Goals", type: startEvent, lane: HR_APP_ADMIN, page: 49, next: [S01]}
+      - {id: S01, name: Navigate to the Setup page, type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S02]}
+      - {id: S02, name: Add a new mass assignment process, type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S03]}
+      - {id: S03, name: Set process type to Mass assign goals, type: userTask, lane: HR_APP_ADMIN, page: 49, next: [S04]}
+      - {id: S04, name: Specify process details, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "Set unique name, review period, and goal plan (defaulted if active primary exists). Set requester only when creating for a manager.", next: [S05]}
+      - {id: S05, name: Add eligibility profiles, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: Eligibility profiles cannot be specified when a requester is selected., next: [S06]}
+      - {id: S06, name: Add included workers, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: Included Workers section is hidden when a requester is selected and goals are assigned only to reports of that requester., next: [S07]}
+      - {id: S07, name: Add or select goals, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "If no requester is used: add library goals or create new ones. If a requester is present: select and add the requester's goals.", next: [S08]}
+      - {id: S08, name: Save and close, type: userTask, lane: HR_APP_ADMIN, page: 50, next: [E01]}
+      - {id: E01, name: "Process created; proceed to scheduling", type: endEvent, lane: HR_APP_ADMIN, page: 50}
+  - id: GOL-MAA-03
+    name: Options for Mass Assignment of Performance Goals
+    page: 50
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "This configuration flow models a mass assignment request setup with mutually exclusive paths based on whether a requester is specified and how assignees are selected."
+    steps:
+      - {id: S01, name: Start mass assignment setup, type: startEvent, lane: HR_APP_ADMIN, page: 50, next: [S02]}
+      - {id: S02, name: "Which path to configure?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 51, next: [{to: S03, label: "No requester (direct employee selection)"}, {to: S04, label: With a manager as requester}]}
+      - {id: S03, name: Configure direct assignment, type: userTask, lane: HR_APP_ADMIN, page: 51, notes: "Set process name, review period, and goal plan. Eligibility profiles can be added to restrict by job, role, location, age, etc.", next: [S05]}
+      - {id: S04, name: Configure manager requester, type: userTask, lane: HR_APP_ADMIN, page: 51, notes: "Specify the manager's name. Eligibility profiles cannot be used in this path.", next: [S06]}
+      - {id: S05, name: Select employee assignment option, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 51, next: [{to: S07, label: Only the selected employee}, {to: S08, label: Only direct reports of the selected employee}, {to: S09, label: All people who report to the selected employee}, {to: S10, label: Selected employee and direct reports}, {to: S11, label: Selected employee and all reporting staff}]}
+      - {id: S06, name: Select manager assignee option, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 51, next: [{to: S12, label: All reports of manager}, {to: S13, label: Only direct reports of manager}, {to: S14, label: "Only selected people (manager path)"}]}
+      - {id: S07, name: Set only selected employee, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S08, name: Set only direct reports of selected employee, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S09, name: Set all people who report to selected employee, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S10, name: Set selected employee and direct reports, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S11, name: Set selected employee and all reporting staff, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S12, name: Set all reports of manager, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S13, name: Set only direct reports of manager, type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S14, name: "Set only selected people (manager path)", type: userTask, lane: HR_APP_ADMIN, page: 51, next: [S15]}
+      - {id: S15, name: Add goals and save, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: "If no requester was used, add library goals or create new ones. If a manager was specified, only that manager's goals can be added.", next: [E01]}
+      - {id: E01, name: Mass assignment request created, type: endEvent, lane: HR_APP_ADMIN, page: 52}
+  - id: GOL-MAA-04
+    name: How You Schedule a Process for Mass Assignment of Performance Goals
+    page: 52
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two ways to schedule: via 'Scheduled Processes for Performance Goals' (admin page) or through Tools > Scheduled Processes."
+    steps:
+      - {id: S01, name: Choose scheduling method, type: startEvent, lane: HR_APP_ADMIN, page: 52, next: [{to: S02, label: Scheduled Processes for Performance Goals link}, {to: S03, label: "Tools > Scheduled Processes"}]}
+      - {id: S02, name: Set process type and name, type: userTask, lane: HR_APP_ADMIN, page: 52, notes: "Process Type: Mass assign or share goals; Process Name: The name of the mass assignment process that you want to schedule", next: [E01]}
+      - {id: S03, name: Set process name, type: userTask, lane: HR_APP_ADMIN, page: 52, notes: "Name: Mass Assign Goals", next: [E02]}
+      - {id: E01, name: End - Scheduled via administrator goals page, type: endEvent, lane: HR_APP_ADMIN, page: 52}
+      - {id: E02, name: End - Scheduled via Tools, type: endEvent, lane: HR_APP_ADMIN, page: 52}
+- id: GOL-MSP
+  name: Mass Share Performance Goals
+  chapter: 20
+  page: 53
+  doc: using_goals
+  processes:
+  - id: GOL-MSP-01
+    name: Mass Sharing of Performance Goals
+    page: 53
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: An HR specialist wants to share performance goals with selected workers, type: startEvent, lane: HR_SPEC, page: 53, next: [S02]}
+      - {id: S02, name: "Open My Client Groups > Goals > Setup of Performance Goals Mass Assignment and Mass Sharing and click Add", type: userTask, lane: HR_SPEC, page: 53, next: [S03]}
+      - {id: S03, name: Select the process type Mass share goals and enter a unique process name, type: userTask, lane: HR_SPEC, page: 53, next: [S04]}
+      - {id: S04, name: "Add eligibility profiles to restrict sharing, and add the workers in the Included Workers section", type: userTask, lane: HR_SPEC, page: 53, next: [S05]}
+      - {id: S05, name: In the Goals section add existing library goals or create performance goals, type: userTask, lane: HR_SPEC, page: 53, next: [S06]}
+      - {id: S06, name: "Click Save and Close, then schedule the mass share process", type: userTask, lane: HR_SPEC, page: 53, next: [S07]}
+      - {id: S07, name: Share the goals with the selected workers when the process runs, type: serviceTask, lane: SYS_HCM, page: 53, next: [E01]}
+      - {id: E01, name: Goals shared, type: endEvent, lane: HR_SPEC, page: 53}
+  - id: GOL-MSP-02
+    name: Configure Mass Share Process for Performance Goals
+    page: 53
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Configure Mass Share Process for Performance Goals", type: startEvent, lane: HR_SPEC, page: 53, next: [S01]}
+      - {id: S01, name: Navigate to the Setup page, type: userTask, lane: HR_SPEC, page: 53, next: [S02]}
+      - {id: S02, name: Add a new mass share process, type: userTask, lane: HR_SPEC, page: 53, next: [S03]}
+      - {id: S03, name: Set process details, type: userTask, lane: HR_SPEC, page: 53, notes: "Sets unique process name and review period; selects process type as Mass share goals", next: [S04]}
+      - {id: S04, name: Configure eligibility profiles, type: userTask, lane: HR_SPEC, page: 53, notes: Add eligibility profiles to restrict sharing to employees who conform to those profiles, next: [S05]}
+      - {id: S05, name: Define included workers and goals, type: userTask, lane: HR_SPEC, page: 53, notes: "Add employees in Included Workers; add existing library goals or create new performance goals in Goals section", next: [S06]}
+      - {id: S06, name: Save and close the process, type: userTask, lane: HR_SPEC, page: 53, next: [E01]}
+      - {id: E01, name: Mass share process created, type: endEvent, lane: HR_SPEC, page: 53}
+  - id: GOL-MSP-03
+    name: Schedule a Process for Mass Sharing Performance Goals
+    page: 54
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Schedule a Process for Mass Sharing Performance Goals", type: startEvent, lane: HR_SPEC, page: 54, next: [S01]}
+      - {id: S01, name: Navigate to Scheduled Processes for Performance Goals, type: userTask, lane: HR_SPEC, page: 54, next: [S02]}
+      - {id: S02, name: Configure Basic Options, type: userTask, lane: HR_SPEC, page: 54, notes: "Set Process Type to 'Mass assign or share goals' and enter the mass share request name.", next: [S03]}
+      - {id: S03, name: Submit the process, type: userTask, lane: HR_SPEC, page: 54, next: [S04]}
+      - {id: S04, name: System processes mass share request, type: serviceTask, lane: SYS_HCM, page: 54, app_service: Goal Management, next: [S05]}
+      - {id: S05, name: Notify workers of shared goals, type: serviceTask, lane: SYS_HCM, page: 54, app_service: Goal Management, notes: Sent only if enabled in system configuration., next: [E01]}
+      - {id: E01, name: "Process complete: goals visible to workers", type: endEvent, lane: SYS_HCM, page: 54}
+- id: GOL-GOP
+  name: Goal Plans
+  chapter: 21
+  page: 55
+  doc: using_goals
+  processes:
+  - id: GOL-GOP-01
+    name: Goal Plans
+    page: 55
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific security privilege is required to create a goal plan; it only notes that creation depends on assigned privileges."
+    steps:
+      - {id: S00, name: "Start: Goal Plans", type: startEvent, lane: HR_APP_ADMIN, page: 55, next: [S01]}
+      - {id: S01, name: Navigate to Goal Plans overview page, type: userTask, lane: HR_APP_ADMIN, page: 55, notes: Use the Goal Plans link on the administrator Goals page. Do not use the Goal Plans task in Functional Setup Manager., next: [S02]}
+      - {id: S02, name: Select action for a goal plan, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 55, next: [{to: S03, label: Edit}, {to: S04, label: Delete}, {to: S05, label: Deactivate}]}
+      - {id: S03, name: Edit the goal plan, type: userTask, lane: HR_APP_ADMIN, page: 55, next: [E01]}
+      - {id: S04, name: Delete the goal plan, type: userTask, lane: HR_APP_ADMIN, page: 55, next: [E01]}
+      - {id: S05, name: Set status to inactive, type: userTask, lane: HR_APP_ADMIN, page: 55, notes: Inactive goal plans are not available for use and do not appear on application pages., next: [E01]}
+      - {id: E01, name: Goal plan managed, type: endEvent, lane: HR_APP_ADMIN, page: 55}
+  - id: GOL-GOP-02
+    name: Overview of primary goal plan
+    page: 55
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-GOP-03
+    name: How You Create Goal Plans
+    page: 56
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that these instructions apply only to regular goal plans, not primary goal plans (which are created in a different section). The process ends before the 'How You Assign Goal Plans' heading on page 58."
+    steps:
+      - {id: S00, name: "Start: How You Create Goal Plans", type: startEvent, lane: HR_SPEC, page: 56, next: [S01]}
+      - {id: S01, name: Navigate to the Goal Plans page, type: userTask, lane: HR_SPEC, page: 56, next: [S02]}
+      - {id: S02, name: Update person information, type: userTask, lane: HR_SPEC, page: 56, notes: Person information determines goal plan security and is used to update attributes like the assigner., next: [S03]}
+      - {id: S03, name: Associate a review period and set active dates, type: userTask, lane: HR_SPEC, page: 56, next: [S04]}
+      - {id: S04, name: Configure goal weights and enforcement, type: userTask, lane: HR_SPEC, page: 56, notes: "Enable entering weights; optionally enforce that the sum equals 100%.", next: [S05]}
+      - {id: S05, name: Set maximum goals and enforcement rules, type: userTask, lane: HR_SPEC, page: 57, notes: "Specify a value for Maximum Goals; optionally enable 'Enforce maximum goals' or 'Allow private goals to exceed maximum goal limit'.", next: [S06]}
+      - {id: S06, name: Select who can update the goals, type: userTask, lane: HR_SPEC, page: 57, notes: "Options: Only the HR specialist; HR specialist and manager; or HR specialist, manager, and worker.", next: [S07]}
+      - {id: S07, name: Set permissible actions for assigned goals, type: userTask, lane: HR_SPEC, page: 57, notes: "Choose from: Only cancel; Only delete; or Both cancel and delete.", next: [S08]}
+      - {id: S08, name: Select associated performance document types, type: userTask, lane: HR_SPEC, page: 57, notes: "Only select Active types where the From/To dates align with the goal plan's start and end dates.", next: [S09]}
+      - {id: S09, name: Add goals to the plan, type: userTask, lane: HR_SPEC, page: 58, notes: "Create new goals or select from a library; goals are assigned to the people the plan is assigned to.", next: [S10]}
+      - {id: S10, name: Configure eligibility profiles and worker assignments, type: userTask, lane: HR_SPEC, page: 58, notes: "Add eligibility profiles (job, location, etc.); select which workers to include or exclude; choose the scope of assignment for each employee.", next: [E01]}
+      - {id: E01, name: Goal plan created, type: endEvent, lane: HR_SPEC, page: 58}
+  - id: GOL-GOP-04
+    name: How You Assign Goal Plans
+    page: 58
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section on 'How You Delete Some Goal Plan Assignees' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: How You Assign Goal Plans", type: startEvent, lane: HR_APP_ADMIN, page: 59, next: [S01]}
+      - {id: S01, name: Navigate to Scheduled Processes for Performance Goals, type: userTask, lane: HR_APP_ADMIN, page: 59, next: [S02]}
+      - {id: S02, name: Select the Assign goal plans process type, type: userTask, lane: HR_APP_ADMIN, page: 59, next: [S03]}
+      - {id: S03, name: Select the goal plan name as the process name, type: userTask, lane: HR_APP_ADMIN, page: 59, next: [S04]}
+      - {id: S04, name: Submit the process, type: userTask, lane: HR_APP_ADMIN, page: 59, next: [S05]}
+      - {id: S05, name: Run the goal plan assignment process, type: serviceTask, lane: SYS_HCM, page: 60, app_service: Goal Plan Assignment Engine, notes: "If multithreaded batch processing is enabled, the system may create child processes based on HRG_GP_MAX_THREADS, HRG_GP_MINCOUNT_EACHTHREAD, and HRG_GP_MINCOUNT_LASTTHREAD.", next: [S06]}
+      - {id: S06, name: System applies assignment changes, type: serviceTask, lane: SYS_HCM, page: 61, app_service: Goal Assignment Update, notes: "New workers get included goals; new goals are assigned to selected workers; existing assignments remain unchanged.", next: [E01]}
+      - {id: E01, name: Goal plans successfully assigned, type: endEvent, lane: SYS_HCM, page: 62}
+  - id: GOL-GOP-05
+    name: How You Delete Some Goal Plan Assignees
+    page: 60
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Delete Some Goal Plan Assignees", type: startEvent, lane: HR_SPEC, page: 60, next: [S01]}
+      - {id: S01, name: Navigate to Goal Plans overview page, type: userTask, lane: HR_SPEC, page: 60, next: [S02]}
+      - {id: S02, name: Search for and select the goal plan, type: userTask, lane: HR_SPEC, page: 60, next: [S03]}
+      - {id: S03, name: Select the Manage Goal Plan action, type: userTask, lane: HR_SPEC, page: 60, next: [S04]}
+      - {id: S04, name: Locate specific assignees using search or filters, type: userTask, lane: HR_SPEC, page: 60, next: [S05]}
+      - {id: S05, name: Select the assignees to remove, type: userTask, lane: HR_SPEC, page: 60, next: [S06]}
+      - {id: S06, name: Click Delete, type: userTask, lane: HR_SPEC, page: 60, next: [S07]}
+      - {id: S07, name: Confirm deletion of goals and assignees, type: userTask, lane: HR_SPEC, page: 60, notes: The user must click Yes when the warning message appears that the goal plan and its goals will be permanently deleted for the selected assignees., next: [E01]}
+      - {id: E01, name: Goal plan assignees removed, type: endEvent, lane: HR_SPEC, page: 60}
+  - id: GOL-GOP-06
+    name: Add Goals to a Goal Plan
+    page: 61
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Select the page to add goals from, type: startEvent, lane: HR_SPEC, page: 61, next: [{to: S02, label: A goal plan page}, {to: S03, label: "A worker's Goals page"}, {to: S04, label: "A report's Goals page"}, {to: S05, label: Goal and Performance Overview page}, {to: S06, label: Mass assignment process page}]}
+      - {id: S02, name: Navigate to Goal Plans via My Client Groups, type: userTask, lane: HR_SPEC, page: 61, notes: "Steps: Click My Client Groups > Goals > Goal Plans; search by review period and worker/manager name; click plan to edit or add.", next: [S07]}
+      - {id: S03, name: "Navigate via Me > Career and Performance", type: userTask, lane: HR_SPEC, page: 61, notes: "Steps: Click Me > Career and Performance > Goals; select review period and goal plan.", next: [S08]}
+      - {id: S04, name: Navigate via My Team spotlight, type: userTask, lane: HR_SPEC, page: 61, notes: "Steps: Click My Team > search/click person; on spotlight page click Goals tab; select review period and goal plan.", next: [S08]}
+      - {id: S05, name: Add goals via Performance Overview, type: userTask, lane: HR_SPEC, page: 61, notes: "Steps: Click My Team > Performance Overview; select review period and persons; click Add Performance Goal.", next: [S09]}
+      - {id: S06, name: Setup Mass Assignment process, type: userTask, lane: HR_SPEC, page: 61, notes: "Steps: My Client Groups > Goals > Setup of Performance Goals Mass Assignment; edit/add process with review period and goal plan.", next: [S10]}
+      - {id: S07, name: Add library or new goal to the plan, type: userTask, lane: HR_SPEC, page: 61, notes: "In Goals section: add a library goal (duplicates not re-assigned) or create a new one.", next: [E01]}
+      - {id: S08, name: Add and save the goal, type: userTask, lane: HR_SPEC, page: 61, notes: "Select library goal or enter name to create; enter details and save.", next: [E02]}
+      - {id: S09, name: Configure per-employee goals on Overview page, type: userTask, lane: HR_SPEC, page: 62, notes: "For each employee: select goal plan; optionally check box to allow updates to key attributes; add library or new goal.", next: [E03]}
+      - {id: S10, name: Configure mass assignment goals, type: userTask, lane: HR_SPEC, page: 62, notes: "Select employees; add existing library goals or create new ones (requester's goals may be added if requester exists).", next: [E04]}
+      - {id: E01, name: Goal added via Goal Plan page, type: endEvent, lane: HR_SPEC, page: 62}
+      - {id: E02, name: Goal added via Worker/Report Goals page, type: endEvent, lane: HR_SPEC, page: 62}
+      - {id: E03, name: Goals added via Overview page, type: endEvent, lane: HR_SPEC, page: 62}
+      - {id: E04, name: Mass assignment setup complete, type: endEvent, lane: HR_SPEC, page: 62}
+  - id: GOL-GOP-07
+    name: Import Goals from Goal Plan
+    page: 62
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies a prerequisite: the start and end dates of the destination goal plan must fall within the date range of the source goal plan."
+    steps:
+      - {id: S00, name: "Start: Import Goals from Goal Plan", type: startEvent, lane: HR_SPEC, page: 62, next: [S01]}
+      - {id: S01, name: Open the goal plan, type: userTask, lane: HR_SPEC, page: 62, next: [S02]}
+      - {id: S02, name: Expand the Goals section, type: userTask, lane: HR_SPEC, page: 62, next: [S03]}
+      - {id: S03, name: "Click Actions > Import", type: userTask, lane: HR_SPEC, page: 62, next: [S04]}
+      - {id: S04, name: Select the review period containing the source plan, type: userTask, lane: HR_SPEC, page: 62, next: [S05]}
+      - {id: S05, name: Select the source goal plan, type: userTask, lane: HR_SPEC, page: 62, next: [S06]}
+      - {id: S06, name: Click Save and Close, type: userTask, lane: HR_SPEC, page: 62, next: [E01]}
+      - {id: E01, name: Goals imported from source plan, type: endEvent, lane: HR_SPEC, page: 62}
+  - id: GOL-GOP-08
+    name: How You Enforce Maximum Goals for a Goal Plan
+    page: 63
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Enforce Maximum Goals for a Goal Plan", type: startEvent, lane: HR_SPEC, page: 63, next: [S01]}
+      - {id: S01, name: Define or edit a goal plan, type: userTask, lane: HR_SPEC, page: 63, next: [S02]}
+      - {id: S02, name: Set Maximum Goals for This Goal Plan, type: userTask, lane: HR_SPEC, page: 63, notes: "If no value is specified, there is no limit on the number of goals.", next: [S03]}
+      - {id: S03, name: "Which additional setting to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 63, next: [{to: S04, label: Enforce maximum goals}, {to: S05, label: Allow private goals to exceed maximum goal limit}]}
+      - {id: S04, name: Configure Enforce maximum goals, type: userTask, lane: HR_SPEC, page: 63, notes: "If selected: managers and HR specialists cannot assign goals when the plan is at its limit. If not selected: they can override the limit.", next: [E01]}
+      - {id: S05, name: Configure Allow private goals to exceed maximum goal limit, type: userTask, lane: HR_SPEC, page: 63, notes: "If selected and private goals are enabled: workers can add private goals even when the plan is at its limit. This checkbox is disabled if private goals are not enabled via Transaction Design Studio.", next: [E01]}
+      - {id: E01, name: Goal plan limit configured, type: endEvent, lane: HR_SPEC, page: 64}
+  - id: GOL-GOP-09
+    name: Goal Plan Sort Options
+    page: 64
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains two distinct parts: a configuration table for 'Enforce maximum goals' and a procedure for setting the 'Display Sequence'. The flow combines these by having the administrator first configure the enforcement rules (modeled as an exclusive gateway over the four listed scenarios) and then proceed to configure the display sequence."
+    steps:
+      - {id: S01, name: Determine Enforce maximum goals setting, type: startEvent, lane: HR_APP_ADMIN, page: 64, next: [S02]}
+      - {id: S02, name: "Which enforcement scenario to configure?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 64, next: [{to: S03, label: "Worker: Add org/manager/HR shared goal"}, {to: S04, label: "Manager or HR specialist: Add/Copy/Extend/Move"}, {to: S05, label: Assign Manager or HR specialist}, {to: S06, label: Mass assignment of performance goals}]}
+      - {id: S03, name: Configure worker enforcement, type: userTask, lane: HR_APP_ADMIN, page: 64, notes: "When selected: error message for worker on max goals. When cleared: no error; goals added.", next: [S07]}
+      - {id: S04, name: Configure manager/HR specialist enforcement, type: userTask, lane: HR_APP_ADMIN, page: 64, notes: "When selected: error message for manager/specialist on max goals. When cleared: no error; goals added.", next: [S07]}
+      - {id: S05, name: Configure assign enforcement, type: userTask, lane: HR_APP_ADMIN, page: 64, notes: "When selected: error in log file for HR specialist. When cleared: no error; goals added.", next: [S07]}
+      - {id: S06, name: Configure mass assignment enforcement, type: userTask, lane: HR_APP_ADMIN, page: 64, notes: "When selected: error in log file for HR specialist. When cleared: no error; goals added.", next: [S07]}
+      - {id: S07, name: Configure display sequence, type: userTask, lane: HR_APP_ADMIN, page: 65, notes: Use Edit Sequence action on Display Sequence page. Disabled if approvals pending or in draft., next: [E01]}
+      - {id: E01, name: Goal Plan Sort Options configured, type: endEvent, lane: HR_APP_ADMIN, page: 65}
+  - id: GOL-GOP-10
+    name: FAQs for Goal Plans
+    page: 66
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-GPS
+  name: Goal Plan Sets
+  chapter: 22
+  page: 69
+  doc: using_goals
+  processes:
+  - id: GOL-GPS-01
+    name: Goal Plan Sets
+    page: 69
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state how a user navigates to the Goal Plan Sets link on the administrator Goals page; it only mentions that the link is displayed when the Goal Plan Sets Enabled profile option is set to Y. The process ends after submission and assignment as no further steps are described in this section."
+    steps:
+      - {id: S00, name: "Start: Goal Plan Sets", type: startEvent, lane: HR_APP_ADMIN, page: 69, next: [S01]}
+      - {id: S01, name: Verify Goal Plan Sets Enabled profile option, type: userTask, lane: HR_APP_ADMIN, page: 69, notes: The link to create goal plan sets is only displayed when this option is set to Y. Set via the Worker Goal Setting Profile Option Values task in Setup and Maintenance., next: [S02]}
+      - {id: S02, name: Select Review Period and Active Dates, type: userTask, lane: HR_SPEC, page: 70, notes: "The review period must be the same for all goals in the set. The goal plan set's active dates must fall within that review period.", next: [S03]}
+      - {id: S03, name: Add Goal Plans to the Set, type: userTask, lane: HR_SPEC, page: 70, notes: You can create a new goal plan or select existing active plans with the same review period., next: [S04]}
+      - {id: S04, name: Allocate Weights to Goal Plans, type: userTask, lane: HR_SPEC, page: 70, notes: "If enabled, the sum of weights for all goal plans in the set must equal 100.", next: [S05]}
+      - {id: S05, name: Define Assignment and Eligibility, type: userTask, lane: HR_SPEC, page: 70, notes: "Decide on the target (hierarchy or individuals), eligibility profiles, exclusions for a manager's reports, and when to schedule assignment.", next: [S06]}
+      - {id: S06, name: Submit and assign the Goal Plan Set, type: userTask, lane: HR_SPEC, page: 70, notes: "After submission, goals are assigned to a worker only when the set status is active; overlapping review periods with multiple sets may put the new set in pending.", next: [E01]}
+      - {id: E01, name: Goal Plan Set submitted and assigned, type: endEvent, lane: HR_SPEC, page: 70}
+  - id: GOL-GPS-02
+    name: Guidelines for Creating Goal Plan Sets
+    page: 70
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-GPS-03
+    name: Change the Weight of a Goal Plan in a Goal Plan Set
+    page: 71
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Change the Weight of a Goal Plan in a Goal Plan Set", type: startEvent, lane: HR_SPEC, page: 71, next: [S01]}
+      - {id: S01, name: "Navigate to My Client Groups > Goals", type: userTask, lane: HR_SPEC, page: 71, next: [S02]}
+      - {id: S02, name: Select the Worker Goal Plan Sets link, type: userTask, lane: HR_SPEC, page: 71, next: [S03]}
+      - {id: S03, name: Search for the goal plan set associated with the worker, type: userTask, lane: HR_SPEC, page: 71, next: [S04]}
+      - {id: S04, name: Click the link to the goal plan set in the Search Results table, type: userTask, lane: HR_SPEC, page: 72, next: [S05]}
+      - {id: S05, name: Select the row for the goal plan set in the workers goal plan set page, type: userTask, lane: HR_SPEC, page: 72, next: [S06]}
+      - {id: S06, name: From the Actions menu select Change Goal Plans Weight, type: userTask, lane: HR_SPEC, page: 72, next: [S07]}
+      - {id: S07, name: Update the weight for the goal plan and click OK, type: userTask, lane: HR_SPEC, page: 72, notes: "The goal plan set enforces that the sum of weights equals 100; adjust other plans in the set so they still total 100.", next: [S08]}
+      - {id: S08, name: Click Done to return to the administrator Goals page, type: userTask, lane: HR_SPEC, page: 72, next: [E01]}
+      - {id: E01, name: Goal plan weight updated, type: endEvent, lane: HR_SPEC, page: 72}
+  - id: GOL-GPS-04
+    name: How Effective Dates of Goal Plan Sets Are Assigned
+    page: 72
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-GPS-05
+    name: How You Resolve Conflict in Dates for Goal Plan Sets Due to Transfer
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state what specific dates should be entered; it only describes how to access and use the Change Dates option."
+    steps:
+      - {id: S01, name: Identify a worker with conflicting goal plan set dates due to transfer, type: startEvent, lane: HR_SPEC, page: 73, next: [S02]}
+      - {id: S02, name: Navigate to the Worker Goal Plan Sets link on the administrator Goals page, type: userTask, lane: HR_SPEC, page: 73, next: [S03]}
+      - {id: S03, name: Search for the goal plan set, type: userTask, lane: HR_SPEC, page: 73, next: [S04]}
+      - {id: S04, name: Select the Change Dates option from the Actions menu, type: userTask, lane: HR_SPEC, page: 73, notes: This action is used to change the date of a goal plan set so that an HR specialist can resolve conflicts caused by worker transfers., next: [S05]}
+      - {id: S05, name: Update the effective dates for the pending goal plan set, type: userTask, lane: HR_SPEC, page: 73, notes: "The guide does not specify which new dates to use; it only states that changing these resolves the conflict.", next: [E01]}
+      - {id: E01, name: "Conflict resolved: pending goal plan set can be activated", type: endEvent, lane: HR_SPEC, page: 73}
+  - id: GOL-GPS-06
+    name: Examples of Changing Effective Dates of Goal Plan Sets
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents two distinct scenarios: a manager requesting an extension and resolving a date conflict after a worker transfer; both are resolved by the HR specialist using the Change Dates action."
+    steps:
+      - {id: S01, name: Identify which scenario to resolve, type: startEvent, lane: HR_SPEC, page: 73, next: [{to: S02, label: "Extend a goal plan set duration (manager request)"}, {to: S04, label: Resolve date conflict after worker transfer}]}
+      - {id: S02, name: Navigate to Worker Goal Plan Sets and search for the goal plan set, type: userTask, lane: HR_SPEC, page: 74, next: [S03]}
+      - {id: S03, name: Select Change Dates from the Actions menu and update the end date, type: userTask, lane: HR_SPEC, page: 74, notes: "The manager wants to extend the duration of FY2022 Finance-UK until December 31, 2023.", next: [E01]}
+      - {id: S04, name: Navigate to Worker Goal Plan Sets and search for the conflicting goal plan sets, type: userTask, lane: HR_SPEC, page: 74, next: [S05]}
+      - {id: S05, name: Select Change Dates and update both the old and new goal plan set assignments, type: userTask, lane: HR_SPEC, page: 74, notes: "The system sets FY2022 Annual-UK to pending due to a conflict with FY2022 Annual-US; both must be updated.", next: [E02]}
+      - {id: E01, name: Goal plan set duration extended, type: endEvent, lane: HR_SPEC, page: 74}
+      - {id: E02, name: Date conflict resolved and both sets updated, type: endEvent, lane: HR_SPEC, page: 74}
+- id: GOL-GOL
+  name: Goal Library
+  chapter: 23
+  page: 75
+  doc: using_goals
+  processes:
+  - id: GOL-GOL-01
+    name: Goal Library
+    page: 75
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several search filter attributes (Goal Name, Category, Subtype, Legal Employer, Business Unit, Department, Job Family) that an administrator can configure for drill-down mode. It also mentions additional filters available via Personalize Filters and the use of Edit Goal Translation Actions for multi-language support."
+    steps:
+      - {id: S00, name: "Start: Goal Library", type: startEvent, lane: HR_SPEC, page: 75, next: [S01]}
+      - {id: S01, name: Navigate to Performance Goal Library, type: userTask, lane: HR_SPEC, page: 75, next: [S02]}
+      - {id: S02, name: Choose a library goal management task, type: exclusiveGateway, lane: HR_SPEC, page: 76, next: [{to: S03, label: Add}, {to: S04, label: Edit}, {to: S05, label: Search}, {to: S06, label: Delete}]}
+      - {id: S03, name: Add a new library goal, type: userTask, lane: HR_SPEC, page: 76, next: [S07]}
+      - {id: S04, name: Edit an existing library goal, type: userTask, lane: HR_SPEC, page: 76, next: [S08]}
+      - {id: S05, name: Search the goal library with filters, type: userTask, lane: HR_SPEC, page: 76, next: [E01]}
+      - {id: S06, name: Delete an unused library goal, type: userTask, lane: HR_SPEC, page: 76, next: [E01]}
+      - {id: S07, name: Set the goal status and access, type: userTask, lane: HR_SPEC, page: 76, notes: "Default status is Inactive; set to Active for copying. Decide whether only HR specialists or also managers/workers have access.", next: [E02]}
+      - {id: S08, name: Edit goal translations, type: userTask, lane: HR_SPEC, page: 76, next: [E02]}
+      - {id: E01, name: Goal library task complete, type: endEvent, lane: HR_SPEC, page: 76}
+      - {id: E02, name: Library goal management complete, type: endEvent, lane: HR_SPEC, page: 76}
+  - id: GOL-GOL-02
+    name: How You Create Library Goals in Goal Management
+    page: 76
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: How You Create Library Goals in Goal Management", type: startEvent, lane: HR_SPEC, page: 76, next: [S01]}
+      - {id: S01, name: Navigate to Performance Goal Library page, type: userTask, lane: HR_SPEC, page: 76, next: [S02]}
+      - {id: S02, name: Click Add button to create a new library goal, type: userTask, lane: HR_SPEC, page: 76, next: [S03]}
+      - {id: S03, name: Set Library Info attributes, type: userTask, lane: HR_SPEC, page: 76, notes: "Includes Status (default Inactive), Business Unit, Department, Legal Employer, and Job Family. Weight is hidden by default; External ID can be application-generated or user-defined.", next: [S04]}
+      - {id: S04, name: Set Basic Info attributes, type: userTask, lane: HR_SPEC, page: 77, notes: "Includes name, description, success criteria, target completion date, goal category, and subtype.", next: [S05]}
+      - {id: S05, name: Configure tasks and measurements, type: userTask, lane: HR_SPEC, page: 77, notes: "Tasks require HRG_ENABLE_TASK=Yes. Multiple measurements are default; single measurement only if HRG_USE_MEASUREMENTS is disabled by administrator.", next: [S06]}
+      - {id: S06, name: Configure target outcomes, type: userTask, lane: HR_SPEC, page: 77, notes: "Requires HRG_ENABLE_OUTCOMES=Yes, HRG_ENABLE_GOAL_DRILLDOWN_VIEW=Yes, migration to Enhanced Talent Profiles, and both RESPONSIVE profile options set to Y.", next: [S07]}
+      - {id: S07, name: Decide who can access the library goal, type: userTask, lane: HR_SPEC, page: 76, notes: "By default all roles have access; options include HR specialists only, or including managers and workers.", next: [E01]}
+      - {id: E01, name: Library goal created, type: endEvent, lane: HR_SPEC, page: 76}
+  - id: GOL-GOL-03
+    name: How You Edit Library Goals in Goal Management
+    page: 77
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which mode is preferred; both are supported paths from a single choice. The inline path leads to a general edit step, while the drill-down path explicitly enables visibility of Measurements, Tasks, and Target Outcomes."
+    steps:
+      - {id: S00, name: "Start: How You Edit Library Goals in Goal Management", type: startEvent, lane: HR_SPEC, page: 77, next: [S01]}
+      - {id: S01, name: Select editing mode for library goal, type: exclusiveGateway, lane: HR_SPEC, page: 77, next: [{to: S02, label: Drill-down mode}, {to: S04, label: Inline mode}]}
+      - {id: S02, name: Click the library goal name to open drill-down editor, type: userTask, lane: HR_SPEC, page: 77, notes: "In this mode you can see and edit Measurements, Tasks, and Target Outcomes.", next: [E01]}
+      - {id: S04, name: Select Edit from the Actions menu, type: userTask, lane: HR_SPEC, page: 77, next: [E02]}
+      - {id: E01, name: Goal edited in drill-down mode, type: endEvent, lane: HR_SPEC, page: 77}
+      - {id: E02, name: Goal edited in inline mode, type: endEvent, lane: HR_SPEC, page: 77}
+  - id: GOL-GOL-04
+    name: Considerations for Restricting Library Goals
+    page: 77
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-SPA
+  name: Scheduled Processes for Assigning Goals
+  chapter: 24
+  page: 79
+  doc: using_goals
+  processes:
+  - id: GOL-SPA-01
+    name: Overview of Performance Goals Scheduled Processes
+    page: 79
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: GOL-SPA-02
+    name: Manage Performance Goals Scheduled Processes
+    page: 80
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Manage Performance Goals Scheduled Processes", type: startEvent, lane: HR_SPEC, page: 80, next: [S01]}
+      - {id: S01, name: Open the schedule process page, type: userTask, lane: HR_SPEC, page: 80, next: [S02]}
+      - {id: S02, name: Select the process name, type: userTask, lane: HR_SPEC, page: 81, next: [S03]}
+      - {id: S03, name: Choose execution timing, type: exclusiveGateway, lane: HR_SPEC, page: 81, next: [{to: S04, label: "As soon as possible (default)"}, {to: S05, label: Using a schedule}]}
+      - {id: S04, name: Submit for immediate run, type: userTask, lane: HR_SPEC, page: 81, notes: The process runs immediately if no schedule is selected., next: [S06]}
+      - {id: S05, name: Configure scheduled or recurring run, type: userTask, lane: HR_SPEC, page: 81, notes: "Navigate to Advanced > Scheduled tab; set a specific date/time or a recurring frequency.", next: [S06]}
+      - {id: S06, name: "System assigns goals, plans, and sets", type: serviceTask, lane: SYS_HCM, page: 81, app_service: Enterprise Scheduler Service, notes: "After completion, the system applies all included requests to selected workers.", next: [E01]}
+      - {id: E01, name: Goal assignment complete, type: endEvent, lane: SYS_HCM, page: 82}
+- id: GOL-EPA
+  name: Eligibility Profiles for Assigning Goals
+  chapter: 25
+  page: 83
+  doc: using_goals
+  processes:
+  - id: GOL-EPA-01
+    name: How You Use Eligibility Profiles when Assigning Performance Goals
+    page: 83
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific profiles to create; it only lists examples (France, Marketing Manager, Product Manager). The eligibility logic is a system rule based on the 'required' flag: all required must pass + at least one non-required if any exist. Eligibility at the goal plan set level supersedes the individual goal plan level."
+    steps:
+      - {id: S01, name: Determine which entity to configure with eligibility profiles, type: startEvent, lane: HR_SPEC, page: 83, next: [S02]}
+      - {id: S02, name: "Which entity to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 83, next: [{to: S03, label: Goal plan set}, {to: S04, label: Goal plan}, {to: S05, label: Mass assignment request}, {to: S06, label: Mass share request}]}
+      - {id: S03, name: Configure eligibility profiles for the goal plan set, type: userTask, lane: HR_SPEC, page: 84, notes: Eligibility at this level supersedes any profiles added at the individual goal plan level., next: [E01]}
+      - {id: S04, name: Configure eligibility profiles for the goal plan, type: userTask, lane: HR_SPEC, page: 84, next: [E01]}
+      - {id: S05, name: Configure eligibility profiles for the mass assignment request, type: userTask, lane: HR_SPEC, page: 84, next: [E01]}
+      - {id: S06, name: Configure eligibility profiles for the mass share request, type: userTask, lane: HR_SPEC, page: 84, next: [E01]}
+      - {id: E01, name: Eligibility profiles configured for assignment, type: endEvent, lane: HR_SPEC, page: 84}
+  - id: GOL-EPA-02
+    name: FAQs for Eligibility Profiles for Assigning Goals
+    page: 84
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-GOI
+  name: Goal Integrations
+  chapter: 26
+  page: 87
+  doc: using_goals
+  processes:
+  - id: GOL-GOI-01
+    name: How Goal Management Works with Profiles
+    page: 87
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into configuration of profile content sections (pages 87-89) and operational flow for adding target outcomes to goals (page 89). The system automatically updates talent profiles upon goal completion."
+    steps:
+      - {id: S00, name: "Start: How Goal Management Works with Profiles", type: startEvent, lane: HR_APP_ADMIN, page: 88, next: [S01]}
+      - {id: S01, name: Configure profile content section with GOAL subscriber code, type: userTask, lane: HR_APP_ADMIN, page: 88, notes: Establishes the relationship between goal target outcomes and talent profile content., next: [S02]}
+      - {id: S02, name: Enable HRG_ENABLE_OUTCOMES option, type: userTask, lane: HR_APP_ADMIN, page: 88, next: [S03]}
+      - {id: S03, name: Select valid content template for target outcomes, type: userTask, lane: HR_APP_ADMIN, page: 89, notes: "Only Certifications, Competencies, Education, Honors, Languages, Memberships, Special Projects, and Skills are allowed.", next: [S04]}
+      - {id: S04, name: Add target outcomes to goals, type: userTask, lane: HR_SPEC, page: 89, notes: "Can be done via adding to library, adding to a plan, mass assign, or administer goals.", next: [S05]}
+      - {id: S05, name: Determine if approvals are enabled, type: exclusiveGateway, lane: SYS_HCM, page: 90, next: [{to: S06, label: Approvals enabled}, {to: S07, label: Approvals bypassed}]}
+      - {id: S06, name: Manager sets rating before completion, type: userTask, lane: HR_MGR, page: 90, notes: Required when approvals are enabled so the rating is included in the profile update., next: [S08]}
+      - {id: S07, name: Employee sets rating on completion, type: userTask, lane: EMPLOYEE, page: 90, notes: Allowed when approvals are bypassed., next: [S08]}
+      - {id: S08, name: System updates talent profile with outcomes and ratings, type: serviceTask, lane: SYS_HCM, page: 90, app_service: Profile Management Update, next: [E01]}
+      - {id: E01, name: Talent profile updated, type: endEvent, lane: SYS_HCM, page: 90}
+  - id: GOL-GOI-02
+    name: How Performance Documents Work with Performance Goals
+    page: 90
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct ways a user can add performance goals to a document, which are modeled as branches from an exclusive gateway. The 'Update Goals' action is also modeled as a specific path for syncing weights and new goals."
+    steps:
+      - {id: S01, name: Add performance goals to the document, type: startEvent, lane: EMPLOYEE, page: 91, next: [S02]}
+      - {id: S02, name: Choose how to add goals, type: exclusiveGateway, lane: EMPLOYEE, page: 91, next: [{to: S03, label: Add directly}, {to: S04, label: Import from other documents}, {to: S05, label: Via associated goal plan}, {to: S06, label: Update Goals action}]}
+      - {id: S03, name: Add individual or library goals directly, type: userTask, lane: EMPLOYEE, page: 91, notes: "Only goal plans matching the performance document configuration are available. If approvals are enabled, goals appear after approval.", next: [E01]}
+      - {id: S04, name: Import goals from other documents, type: userTask, lane: EMPLOYEE, page: 91, notes: Ratings and evaluation comments are not copied during import., next: [E01]}
+      - {id: S05, name: Use an associated goal plan, type: userTask, lane: EMPLOYEE, page: 91, notes: The application adds goals from the linked goal plan to the document based on matching review period and document type., next: [E01]}
+      - {id: S06, name: Use Update Goals action for weight sync, type: userTask, lane: EMPLOYEE, page: 92, notes: "Required to update goal weights from Goal Management; otherwise only non-weightdes appear.", next: [E01]}
+      - {id: E01, name: Goals added or updated in document, type: endEvent, lane: EMPLOYEE, page: 92}
+  - id: GOL-GOI-03
+    name: How Global Transfers Impact Performance Goals
+    page: 92
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct scenarios: manual updates by managers/employees and administrator-led global transfers. The flow combines these into a single path with an exclusive gateway for the action being performed."
+    steps:
+      - {id: S01, name: Identify goal update method, type: startEvent, lane: HR_SPEC, page: 92, next: [S02]}
+      - {id: S02, name: "Which action is being performed?", type: exclusiveGateway, lane: HR_SPEC, page: 92, next: [{to: S03, label: Manager/Employee edits}, {to: S04, label: Administrator global transfer}]}
+      - {id: S03, name: Update goals in performance document, type: userTask, lane: HR_SPEC, page: 92, notes: "Edits except weights appear immediately; use 'Update Goals' action to include weight changes. Saving/submitting copies non-weight edits to Goal Management.", next: [E01]}
+      - {id: S04, name: Select transfer options for global transfer, type: userTask, lane: HR_SPEC, page: 93, notes: Choose between moving all review periods or only current/future. Only goals on the primary assignment are moved., next: [S05]}
+      - {id: S05, name: Run Move Performance Goals and Documents process, type: serviceTask, lane: SYS_HCM, page: 93, app_service: Goal Transfer Service, notes: "Runs on the effective date of the global transfer. Pending approvals block transfers; check log for failures.", next: [E02]}
+      - {id: E01, name: Goals updated in performance document, type: endEvent, lane: HR_SPEC, page: 92}
+      - {id: E02, name: Goals transferred to new assignment, type: endEvent, lane: SYS_HCM, page: 93}
+- id: GOL-OIR
+  name: Overview of Implementing Redwood Goals Center
+  chapter: 27
+  page: 1
+  doc: redwood_goals
+  processes:
+  - id: GOL-OIR-01
+    name: Overview of Implementing Redwood Goals Center
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: GOL-POC
+  name: Profile Options to Configure
+  chapter: 28
+  page: 3
+  doc: redwood_goals
+  processes:
+  - id: GOL-POC-01
+    name: Profile Options for Redwood Goals Center
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Set Profile Option Values' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Profile Options for Redwood Goals Center", type: startEvent, lane: HR_SPEC, page: 3, next: [S01]}
+      - {id: S01, name: Navigate to Setup and Maintenance, type: userTask, lane: HR_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: Use Manage Administrator Profile Values task, type: userTask, lane: HR_SPEC, page: 3, next: [S03]}
+      - {id: S03, name: "Which profile option to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 3, next: [{to: S04, label: Decimals in Goal Weights}, {to: S05, label: Default Sort Option for Performance Goals}, {to: S06, label: Completed Goal Edit Options}, {to: S07, label: Shared goal starts with search}, {to: S08, label: Search for Performance Goals by Person ID}, {to: S09, label: Request Feedback for Goals}, {to: S10, label: Goal Level Approval}, {to: S11, label: Online Processing Threshold}, {to: S12, label: Maximum Number of Threads for a Multithreaded Goals Batch Process}, {to: S13, label: Minimum Number of Assignments for Each Thread in a Multithreaded Goals Batch Process}, {to: S14, label: Minimum Number of Assignments for the Last Thread of a Multithreaded Goals Batch Process}, {to: S15, label: Performance Optimization Level for Goals Assignment Through a Batch Process}, {to: S16, label: Development Goal Options}, {to: S17, label: Notification Options}]}
+      - {id: S04, name: Set HRG_ALLOW_DECIMALS_IN_WEIGHTS, type: userTask, lane: HR_SPEC, page: 3, notes: Allows or disallows decimal values when entering weights for performance goals., next: [E01]}
+      - {id: S05, name: Set ORA_HRG_DEFAULT_GOAL_SORT_OPTION, type: userTask, lane: HR_SPEC, page: 3, notes: "Select from Display sequence, Goal name, Goal category, Goal status, Goal weight, or Last updated date.", next: [E01]}
+      - {id: S06, name: Set HRG_COMPLETED_GOAL_EDIT_OPTIONS, type: userTask, lane: HR_SPEC, page: 3, notes: Enables or disallows editing of completed performance goals., next: [E01]}
+      - {id: S07, name: Set HRG_LOV_SEARCH_SHAREDGOALS_STARTSWITH, type: userTask, lane: HR_SPEC, page: 3, notes: Enables or disallows searching for goals that start with specified characters when sharing., next: [E01]}
+      - {id: S08, name: Set ORA_HRG_GOALS_SEARCH_BY_PERSON, type: userTask, lane: HR_SPEC, page: 3, notes: Enables or disallows searching performance goals only by person ID without considering assignments., next: [E01]}
+      - {id: S09, name: Set ORA_HRG_REQUEST_FEEDBACK_ENABLED, type: userTask, lane: HR_SPEC, page: 3, notes: Enables or disallows requesting feedback for goals., next: [E01]}
+      - {id: S10, name: Set ORA_HRG_PERF_GOAL_LVL_APPROVL, type: userTask, lane: HR_SPEC, page: 4, notes: Enables or disallows incremental changes to a performance goal plan in pending approval status., next: [E01]}
+      - {id: S11, name: Set HRG_ONLINE_PROCESS_THRESHOLD, type: userTask, lane: HR_SPEC, page: 4, notes: "Sets the maximum number of goal records that can be automatically processed (default 25).", next: [E01]}
+      - {id: S12, name: Set HRG_GP_MAX_THREADS, type: userTask, lane: HR_SPEC, page: 4, notes: "Sets the maximum number of threads for a batch process (valid values are from 2 to 8 for multithreaded and 0 or 1 for single threaded).", next: [E01]}
+      - {id: S13, name: Set HRG_GP_MINCOUNT_EACHTHREAD, type: userTask, lane: HR_SPEC, page: 4, notes: Sets the minimum number of assignments required for each thread in a multithreaded batch process., next: [E01]}
+      - {id: S14, name: Set HRG_GP_MINCOUNT_LASTTHREAD, type: userTask, lane: HR_SPEC, page: 5, notes: Sets the minimum number of assignments required for the last thread in a multithreaded batch process., next: [E01]}
+      - {id: S15, name: Set HRG_MASS_REQ_OPTIMIZATION_LEVEL, type: userTask, lane: HR_SPEC, page: 5, notes: "Sets the performance optimization level for mass assignment (values between 0 and 3).", next: [E01]}
+      - {id: S16, name: Set Development Goal Options, type: userTask, lane: HR_SPEC, page: 5, notes: "Includes ORA_HRD_COMPLETED_GOAL_EDIT_OPTIONS, ORA_HRD_DELETE_HR_ASSIGNED_GOALS, and ORA_HRD_INACTIVATE_HR_ASSIGNED_GOALS.", next: [E01]}
+      - {id: S17, name: Set Notification Options, type: userTask, lane: HR_SPEC, page: 6, notes: "Includes BIP_EMAIL_NOTIFICATION_HCM, BIP_EMAIL_NOTIFICATION_HCM_TALENT, BIP_ONLINE_NOTIFICATION_HCM, BIP_ONLINE_NOTIFICATION_HCM_TALENT (not delivered), and BIP_ONLINE_NOTIFICATION_HCM_GOALS (not delivered).", next: [E01]}
+      - {id: E01, name: Profile option configured, type: endEvent, lane: HR_SPEC, page: 6}
+  - id: GOL-POC-02
+    name: Set Profile Option Values
+    page: 6
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists five profile options to configure: BIP_EMAIL_NOTIFICATION_HCM (enabled), BIP_EMAIL_NOTIFICATION_HCM_TALENT (false), BIP_ONLINE_NOTIFICATION_HCM (true), BIP_ONLINE_NOTIFICATION_HCM_TALENT (not delivered, must create and set to True), and BIP_ONLINE_NOTIFICATION_HCM_GOALS (not delivered, must create and set to True)."
+    steps:
+      - {id: S00, name: "Start: Set Profile Option Values", type: startEvent, lane: HR_APP_ADMIN, page: 6, next: [S01]}
+      - {id: S01, name: Open Manage Administrator Profile Values in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 6, next: [S02]}
+      - {id: S02, name: Search for and select the profile option, type: userTask, lane: HR_APP_ADMIN, page: 6, next: [S03]}
+      - {id: S03, name: Select the profile level, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 6, next: [{to: S04, label: Site}, {to: S05, label: User}]}
+      - {id: S04, name: Set the profile value for Site level, type: userTask, lane: HR_APP_ADMIN, page: 6, next: [S06]}
+      - {id: S05, name: Select the user name for User level, type: userTask, lane: HR_APP_ADMIN, page: 7, next: [S06]}
+      - {id: S06, name: Enter the value in the Profile Value column, type: userTask, lane: HR_APP_ADMIN, page: 7, next: [E01]}
+      - {id: E01, name: Save and Close, type: endEvent, lane: HR_APP_ADMIN, page: 7}
+- id: GOL-LRG
+  name: Lookups for Redwood Goals Center
+  chapter: 29
+  page: 9
+  doc: redwood_goals
+  processes:
+  - id: GOL-LRG-01
+    name: Lookups for Redwood Goals Center
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists two distinct tasks under 'Managing Goal Lookups' and maps each to a specific privilege required in Setup and Maintenance."
+    steps:
+      - {id: S01, name: Identify which lookup task to configure, type: startEvent, lane: HR_SPEC, page: 9, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: HR_SPEC, page: 9, next: [{to: S03, label: Worker Goal Setting Lookups}, {to: S04, label: Manage Common Lookups}]}
+      - {id: S03, name: Configure Worker Goal Setting Lookups, type: userTask, lane: HR_SPEC, page: 9, notes: "Requires privilege FND_APP_MANAGE_SET_ENABLED_LOOKUP_PRIV (Manage Application Set-Enabled Lookup). Tip: Use HRG in the Lookup Type field.", next: [E01]}
+      - {id: S04, name: Configure Manage Common Lookups, type: userTask, lane: HR_SPEC, page: 9, notes: "Requires privilege FND_APP_MANAGE_STANDARD_LOOKUP_PRIV (Manage Application Standard Lookup). Tip: Use HRG in the Lookup Type field.", next: [E02]}
+      - {id: E01, name: Worker Goal Setting Lookups configured, type: endEvent, lane: HR_SPEC, page: 9}
+      - {id: E02, name: Manage Common Lookups configured, type: endEvent, lane: HR_SPEC, page: 9}
+- id: GOL-DFL
+  name: Descriptive Flexfields
+  chapter: 30
+  page: 11
+  doc: redwood_goals
+  processes:
+  - id: GOL-DFL-01
+    name: Descriptive Flexfields for Goals
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Identify which descriptive flexfield to define, type: startEvent, lane: APP_IMPL, page: 11, next: [S02]}
+      - {id: S02, name: "Which flexfield to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 11, next: [{to: S03, label: HRG_GOALS}, {to: S04, label: HRG_GOAL_PLANS_B}]}
+      - {id: S03, name: Define Worker Goal Descriptive Flexfields segment, type: userTask, lane: APP_IMPL, page: 11, notes: "Defines segments for worker goals and alignment details; these appear on the My Goals page.", next: [S05]}
+      - {id: S04, name: Define Goal Plan Descriptive Flexfields segment, type: userTask, lane: APP_IMPL, page: 11, notes: Defines segments for goal plan details on pages used to create and edit performance goal plans., next: [S05]}
+      - {id: S05, name: Deploy the configured flexfield, type: userTask, lane: APP_IMPL, page: 12, notes: Deployment is required to make the latest definition available to users., next: [E01]}
+      - {id: E01, name: Flexfield defined and deployed, type: endEvent, lane: APP_IMPL, page: 12}
+- id: GOL-CRP
+  name: Create Review Periods
+  chapter: 31
+  page: 13
+  doc: redwood_goals
+  processes:
+  - id: GOL-CRP-01
+    name: Create Review Periods
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Create Review Periods", type: startEvent, lane: HR_SPEC, page: 13, next: [S01]}
+      - {id: S01, name: Navigate to Review Periods task in Setup and Maintenance, type: userTask, lane: HR_SPEC, page: 13, next: [S02]}
+      - {id: S02, name: Click Create Review Period in the Search Results section, type: userTask, lane: HR_SPEC, page: 13, next: [S03]}
+      - {id: S03, name: Enter review period details, type: userTask, lane: HR_SPEC, page: 13, notes: "Fields to set: Review Period Name (unique), Description, Status (Active for use), Period Start Date, and Period End Date.", next: [S04]}
+      - {id: S04, name: Click Save and Close, type: userTask, lane: HR_SPEC, page: 13, next: [E01]}
+      - {id: E01, name: Review period created and available for use, type: endEvent, lane: SYS_HCM, page: 13}
+- id: GOL-COA
+  name: Configure Alerts
+  chapter: 32
+  page: 15
+  doc: redwood_goals
+  processes:
+  - id: GOL-COA-01
+    name: Alerts Composer Templates for Performance and Development Goals
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Alerts Composer Templates for Performance and Development Goals", type: startEvent, lane: HR_SPEC, page: 15, next: [S01]}
+      - {id: S01, name: Search and enable Performance Goals Alerts event, type: userTask, lane: HR_SPEC, page: 15, next: [S02]}
+      - {id: S02, name: Search and enable Development Goals Alerts event, type: userTask, lane: HR_SPEC, page: 15, next: [E01]}
+      - {id: E01, name: Alerts Composer templates configured, type: endEvent, lane: HR_SPEC, page: 15}
+- id: GOL-CAP
+  name: Configure Approvals
+  chapter: 33
+  page: 17
+  doc: redwood_goals
+  processes:
+  - id: GOL-CAP-01
+    name: Configure Approvals for Performance Goals
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration paths: general rule setup (pages 17-23), a specific example of adding a 'Target Outcome' condition, and the expiration policy in Functional Setup Manager. The process combines these into three branches from the start."
+    steps:
+      - {id: S01, name: Choose configuration task, type: startEvent, lane: HR_SPEC, page: 17, next: [{to: S02, label: General rule setup}, {to: S03, label: "Add a new condition (example)"}, {to: S04, label: Set expiration policies}]}
+      - {id: S02, name: Configure Approve Performance Goal rule set, type: userTask, lane: HR_SPEC, page: 17, notes: "Navigate to Tools > Transaction Console and select the Approve Performance Goal task. Ensure only one manual approval rule exists alongside the mutually exclusive autoapproval rule.", next: [S05]}
+      - {id: S03, name: Add a new condition to both rules, type: userTask, lane: HR_SPEC, page: 23, notes: "For the 'Target Outcome' example: add (!= Y) to PerformanceGoalAutoApproval and (= Y) to PerformanceGoalManualApproval. Use the inverse for each rule so they do not conflict.", next: [E01]}
+      - {id: S04, name: Configure expiration policies in FSM, type: userTask, lane: HR_SPEC, page: 22, notes: "In Setup and Maintenance: Manage Task Configurations for HCM > ApprovePerformanceGoal. Set a due date and/or an expiration policy (Duration + Exclude Saturday and Sunday).", next: [E01]}
+      - {id: S05, name: Save and submit changes, type: userTask, lane: HR_SPEC, page: 23, next: [E01]}
+      - {id: E01, name: Configuration complete, type: endEvent, lane: HR_SPEC, page: 23}
+  - id: GOL-CAP-02
+    name: Configure Approvals for Development Goals
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct configuration paths: setting basic conditions (New/Delete/Completed/Updated), adding custom payload attributes with inverse logic in both rules, and configuring expiration policies via the Functional Setup Manager. The example on pages 30-31 is a specific implementation of the 'Add a New Development Goal Condition' path."
+    steps:
+      - {id: S00, name: "Start: Configure Approvals for Development Goals", type: startEvent, lane: HR_APP_ADMIN, page: 24, next: [S01]}
+      - {id: S01, name: Navigate to Transaction Console and select Approval Rules, type: userTask, lane: HR_APP_ADMIN, page: 24, next: [S02]}
+      - {id: S02, name: Choose which approval configuration to perform, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 24, next: [{to: S03, label: "Basic Conditions (New/Delete/Completed/Updated)"}, {to: S04, label: Add New Payload Attribute Condition}, {to: S05, label: Configure Expiration Policies}]}
+      - {id: S03, name: Update basic conditions in both rules, type: userTask, lane: HR_APP_ADMIN, page: 24, notes: "For each condition (New Goal: Y; Delete Goal: Y; Completed Goal: COMPLETED; Updated Goal: Y), set the manual rule to the required value and add the inverse expression in the automatic rule. Use NOT_ prefix for false evaluations.", next: [S06]}
+      - {id: S04, name: Add custom payload attribute condition to both rules, type: userTask, lane: HR_APP_ADMIN, page: 25, notes: "Use the listed payload attributes (e.g., GOAL_TYPE_CODE, PERCENT_COMPLETE_CODE). Add the condition to both rules; the automatic rule must use the inverse of the manual rule's expression.", next: [S07]}
+      - {id: S05, name: Configure expiration policies in Functional Setup Manager, type: userTask, lane: HR_APP_ADMIN, page: 29, notes: "Navigate to Manage Task Configurations for Human Capital Management > CareerDevApproveGoal. Set due date and/or expiration policy (Duration + Exclude Saturday and Sunday).", next: [E03]}
+      - {id: S06, name: Save and submit changes, type: userTask, lane: HR_APP_ADMIN, page: 24, next: [E01]}
+      - {id: S07, name: Save and submit changes, type: userTask, lane: HR_APP_ADMIN, page: 30, next: [E02]}
+      - {id: E01, name: Basic conditions configured and submitted, type: endEvent, lane: HR_APP_ADMIN, page: 24}
+      - {id: E02, name: Custom condition or example scenario submitted, type: endEvent, lane: HR_APP_ADMIN, page: 30}
+      - {id: E03, name: Expiration policies configured and committed, type: endEvent, lane: HR_APP_ADMIN, page: 29}
+- id: GOL-ERG
+  name: Extend Redwood Goals Center Pages
+  chapter: 34
+  page: 31
+  doc: redwood_goals
+  processes:
+  - id: GOL-ERG-01
+    name: Extend Redwood Goals Center Pages
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Extend Redwood Goals Center Pages", type: startEvent, lane: APP_IMPL, page: 31, next: [S01]}
+      - {id: S01, name: Use Express mode in Visual Builder Studio to control Redwood Goals Center features, type: userTask, lane: APP_IMPL, page: 31, next: [S02]}
+      - {id: S02, name: "Which page property to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 31, next: [{to: S03, label: Show Performance Tab Goals}, {to: S04, label: Enable Exploration of Goals}, {to: S05, label: Show View Plan Details Button}, {to: S06, label: Show Print Button on Performance Tab}, {to: S07, label: Show Copy Previous Goals Button}, {to: S08, label: Show Submit button in the Edit by Approver Banner Message}, {to: S09, label: Show Submit button in the Request for Information Banner Message}, {to: S10, label: Enable Adding Comments and Attachments for Approval of Performance Goals}]}
+      - {id: S03, name: Set Show Performance Tab Goals to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view the Performance tab in the Goals Center, next: [E01]}
+      - {id: S04, name: Set Enable Exploration of Goals to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view the Explore tab in the Goals Center, next: [E01]}
+      - {id: S05, name: Set Show View Plan Details Button to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view and use the View Plan Details button to view the goal plan details, next: [E01]}
+      - {id: S06, name: Set Show Print Button on Performance Tab to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view and use the Print button to print the goals in the goal plan, next: [E01]}
+      - {id: S07, name: Set Show Copy Previous Goals Button to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: The Copy Previous Goals button is displayed, next: [E01]}
+      - {id: S08, name: Set Show Submit button in the Edit by Approver Banner Message to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: Approvers can view the Submit button in the banner message in the Edit by Approver flow, next: [E01]}
+      - {id: S09, name: Set Show Submit button in the Request for Information Banner Message to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: Approvers can view the Submit button in the banner message in the Request for Information flow, next: [E01]}
+      - {id: S10, name: Set Enable Adding Comments and Attachments to enabled, type: userTask, lane: APP_IMPL, page: 31, notes: "Employees, managers, and approvers can add comments and attachments in the approval flow", next: [E01]}
+      - {id: E01, name: Goal Center page extended with selected feature enabled, type: endEvent, lane: APP_IMPL, page: 31}
+  - id: GOL-ERG-02
+    name: Page Properties for Enabling or Disabling Performance Goal Features
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents a list of page properties that an administrator can enable or disable via Visual Builder Studio to control which performance goal features are available in Redwood Goals Center; each property is modeled as a branch from the 'Which page property to configure?' gateway with its specific effect noted."
+    steps:
+      - {id: S01, name: Start configuration of performance goal features, type: startEvent, lane: APP_IMPL, page: 31, next: [S02]}
+      - {id: S02, name: "Which page property to configure?", type: exclusiveGateway, lane: APP_IMPL, page: 31, next: [{to: S03, label: Show Performance Tab}, {to: S04, label: Enable Exploration of Goals}, {to: S05, label: Show View Plan Details Button}, {to: S06, label: Show Print Button on Performance Tab}, {to: S07, label: Show Copy Previous Goals Button}, {to: S08, label: Show Submit button in the Edit by Approver Banner Message}, {to: S09, label: Show Submit button in the Request for Information Banner Message}, {to: S10, label: Enable Allow Adding Comments and Attachments for Approval of Performance Goals}, {to: S11, label: Show Option to Allow Assignees to Edit Goal Definition}, {to: S12, label: Disable Editing of the Allow Assignees to Edit Goal Definition Option}, {to: S13, label: Show Option to Include Assigner}, {to: S14, label: Disable Editing of the Option to Include Assigner}, {to: S15, label: Show Option to Include All Reports of Selected Managers}, {to: S16, label: Disable Editing of the Option to Include All Reports of Selected Managers}, {to: S17, label: Show Organization Goals Explore Goals}, {to: S18, label: Show AI Assist Button on New Goal Page}, {to: S19, label: Show Suggested Goals Button and Panel for Performance Goals}, {to: S20, label: Show AI Suggested Goals Based on Previous Performance Documents}, {to: S21, label: Show Previous Goals in Suggested Goals Panel}, {to: S22, label: Show T asks Section for Performance Goals}, {to: S23, label: Show Attachments Section for Performance Goals}, {to: S24, label: Show Measurable Goal Switch for Performance Goals}, {to: S25, label: Show T arget Outcomes for Performance Goals}, {to: S26, label: "Control Text Formatting Options for Success Criteria, Comments, and Long Description"}, {to: S27, label: Control Text Formatting Options for Goal Progress}, {to: S28, label: Show Library Goal List of Values}, {to: S29, label: Show Aligned Goals Count}, {to: S30, label: "Show Summary of Team's Performance Goals"}, {to: S31, label: "Enable Exploration of Goals (Team)"}, {to: S32, label: Show Measurable T ask Switch for Library Goals}, {to: S33, label: "Show T asks Section (Library)"}, {to: S34, label: "Show T arget Outcomes Section (Library)"}, {to: S35, label: Show Delete All Assignees Action}, {to: S36, label: "Show Measurable Goal Switch (Goal plan detail)"}, {to: S37, label: Show Add supporting documents Section}, {to: S38, label: "Show T asks Section (Goal plan detail)"}, {to: S39, label: "Show T arget Outcomes Section (Goal plan detail)"}]}
+      - {id: S03, name: Enable Show Performance Tab Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view the Performance tab in the Goals Center, next: [E01]}
+      - {id: S04, name: Enable Exploration of Goals Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view the Explore tab in the Goals Center, next: [E01]}
+      - {id: S05, name: Enable Show View Plan Details Button Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view and use the View Plan Details button to view the goal plan details, next: [E01]}
+      - {id: S06, name: Enable Show Print Button on Performance Tab Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: Users can view and use the Print button to print the goals in the goal plan, next: [E01]}
+      - {id: S07, name: Enable Show Copy Previous Goals Button Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: The Copy Previous Goals button is displayed, next: [E01]}
+      - {id: S08, name: Enable Show Submit button in the Edit by Approver Banner Message Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: Approvers can view the Submit button in the banner message in the Edit by Approver flow, next: [E01]}
+      - {id: S09, name: Enable Show Submit button in the Request for Information Banner Message Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: Approvers can view the Submit button in the banner message in the Request for Information flow, next: [E01]}
+      - {id: S10, name: Enable Allow Adding Comments and Attachments for Approval of Performance Goals Goals overview page, type: userTask, lane: APP_IMPL, page: 31, notes: "Employees, managers, and approvers can add comments and attachments in the approval flow", next: [E01]}
+      - {id: S11, name: Enable Show Option to Allow Assignees to Edit Goal Definition Goals overview page / New Goal and goal details / Goal plan detail / Performance goal mass assignment and share detail, type: userTask, lane: APP_IMPL, page: 32, notes: Displays the checkbox to allow assignees to edit the goal definition attributes, next: [E01]}
+      - {id: S12, name: Disable Editing of the Allow Assignees to Edit Goal Definition Option Goals overview page / New Goal and goal details / Goal plan detail / Performance goal mass assignment and share detail, type: userTask, lane: APP_IMPL, page: 32, notes: "Managers can't select or deselect the checkbox to allow assignees to edit the goal definition attributes", next: [E01]}
+      - {id: S13, name: Enable Show Option to Include Assigner New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: Displays the checkbox to include the assigner in the goal assignment, next: [E01]}
+      - {id: S14, name: Disable Editing of the Option to Include Assigner New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: "Users can't select or deselect the checkbox to include themselves in the goal assignment", next: [E01]}
+      - {id: S15, name: Enable Show Option to Include All Reports of Selected Managers New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: Users can select or deselect the checkbox to include all reports of selected managers in the goal assignment, next: [E01]}
+      - {id: S16, name: Disable Editing of the Option to Include All Reports of Selected Managers New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: "Users can't select or deselect the checkbox to include all reports of selected managers in the goal assignment", next: [E01]}
+      - {id: S17, name: Enable Show Organization Goals Explore Goals, type: userTask, lane: APP_IMPL, page: 32, notes: Displays organization goals on the Explore tab, next: [E01]}
+      - {id: S18, name: Enable Show AI Assist Button on New Goal Page, type: userTask, lane: APP_IMPL, page: 32, notes: Managers and employees can use AI Assistance to generate a new goal, next: [E01]}
+      - {id: S19, name: Enable Show Suggested Goals Button and Panel for Performance Goals New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: Users can view the View Suggested Goals button and the Suggested goals panel drawer, next: [E01]}
+      - {id: S20, name: Enable Show AI Suggested Goals Based on Previous Performance Documents New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: AI suggested goals that are based on comments added by the manager in previous performance documents are displayed in the Suggested goals panel drawer, next: [E01]}
+      - {id: S21, name: Enable Show Previous Goals in Suggested Goals Panel New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: Previous goals of the employee are shown in the Suggested goals panel drawer, next: [E01]}
+      - {id: S22, name: Enable Show T asks Section for Performance Goals New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: The T asks section is shown for performance goals, next: [E01]}
+      - {id: S23, name: Enable Show Attachments Section for Performance Goals New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: The Attachments section is shown for performance goals, next: [E01]}
+      - {id: S24, name: Enable Show Measurable Goal Switch for Performance Goals New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: Users can view the switch that allows them to add measurements to the performance goal, next: [E01]}
+      - {id: S25, name: Enable Show T arget Outcomes for Performance Goals New Goal and goal details, type: userTask, lane: APP_IMPL, page: 32, notes: Displays the T arget outcomes section for performance goals, next: [E01]}
+      - {id: S26, name: "Enable Control Text Formatting Options for Success Criteria, Comments, and Long Description New Goal and goal details", type: userTask, lane: APP_IMPL, page: 32, notes: "Displays text formatting options in the menu bar of the Success Criteria, Comments, and Long Description fields", next: [E01]}
+      - {id: S27, name: Enable Control Text Formatting Options for Goal Progress New Goal and goal details, type: userTask, lane: APP_IMPL, page: 33, notes: Displays text formatting options in the menu bar of the progress note field, next: [E01]}
+      - {id: S28, name: Enable Show Library Goal List of Values New Goal and goal details / Goal plan detail / Performance goal mass assignment and share detail, type: userTask, lane: APP_IMPL, page: 33, notes: Displays the Library Goal list of values, next: [E01]}
+      - {id: S29, name: Enable Show Aligned Goals Count Team Goals Center overview page, type: userTask, lane: APP_IMPL, page: 33, notes: Managers can view the count of aligned goals in their Team Goals Center, next: [E01]}
+      - {id: S30, name: "Enable Show Summary of Team's Performance Goals Team Goals Center overview page", type: userTask, lane: APP_IMPL, page: 33, notes: "Displays the AI-generated summary of the manager's team's performance goals for the selected review period and goal plan", next: [E01]}
+      - {id: S31, name: Enable Exploration of Goals Team Goals Center overview page, type: userTask, lane: APP_IMPL, page: 33, notes: Displays the Explore Goals button on the Team Goals Center, next: [E01]}
+      - {id: S32, name: Enable Show Measurable T ask Switch for Library goals, type: userTask, lane: APP_IMPL, page: 33, notes: "Users can view the switch that allows them to add measurements to the library goal's task", next: [E01]}
+      - {id: S33, name: Enable Show T asks Section Library goal details, type: userTask, lane: APP_IMPL, page: 33, notes: Users can view the T asks section for library goals, next: [E01]}
+      - {id: S34, name: Enable Show T arget Outcomes Section Library goal details, type: userTask, lane: APP_IMPL, page: 33, notes: Users can view the T arget outcomes section for library goals, next: [E01]}
+      - {id: S35, name: Enable Show Delete All Assignees Action Goal plans overview, type: userTask, lane: APP_IMPL, page: 33, notes: Administrators can view the Delete All Assignees action that lets them delete all assignees of a goal plan, next: [E01]}
+      - {id: S36, name: Enable Show Measurable Goal Switch Goal plan detail, type: userTask, lane: APP_IMPL, page: 33, notes: Users can view the switch that allows them to add measurements to the goals included in goal plans, next: [E01]}
+      - {id: S37, name: Enable Show Add supporting documents Section Goal plan detail, type: userTask, lane: APP_IMPL, page: 33, notes: Users can view the Attachments section in goals included in goal plans, next: [E01]}
+      - {id: S38, name: Enable Show T asks Section Goal plan detail, type: userTask, lane: APP_IMPL, page: 33, notes: Users can view the T asks section in goals included in goal plans, next: [E01]}
+      - {id: S39, name: Enable Show T arget Outcomes Section Goal plan detail, type: userTask, lane: APP_IMPL, page: 33, notes: Users can view the T arget outcomes section in goals included in goal plans, next: [E01]}
+      - {id: E01, name: Configuration complete for performance goal features, type: endEvent, lane: APP_IMPL, page: 33}
+  - id: GOL-ERG-03
+    name: Page Properties for Enabling or Disabling Development Goal Features
+    page: 33
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists a large set of page properties to enable in Visual Builder Studio; these are grouped by feature area (Overview, New Goal/Goal Detail, and Shared Options) rather than modeled as individual configuration steps."
+    steps:
+      - {id: S01, name: Identify which goal features need enabling, type: startEvent, lane: APP_IMPL, page: 33, next: [S02]}
+      - {id: S02, name: Enable Overview page properties, type: userTask, lane: APP_IMPL, page: 34, notes: "Includes: Show Development Tab, Show Print Button on Development Tab, and Enable Adding Comments and Attachments for Approval of Development Goals.", next: [S03]}
+      - {id: S03, name: Enable New Goal and goal detail properties, type: userTask, lane: APP_IMPL, page: 34, notes: "Includes: Show AI Assist Button, Show Library Goal List of Values (duplicate entry), Show Suggested Goals Button and Panel for Development Goals, Show Learning Task Option for Development Goals, Show Attachments Section for Development Goals, Show Development Intents Section, Show Personal Intents Section, Show Target Outcomes for Development Goals.", next: [S04]}
+      - {id: S04, name: Configure goal assignment options, type: userTask, lane: APP_IMPL, page: 35, notes: "Includes: Show Option to Allow Assignees to Edit Goal Definition (with two variants for enabling/disabling editing), Show Option to Include Assigner, and Show Option to Include All Reports of Selected Managers.", next: [S05]}
+      - {id: S05, name: Enable shared/duplicate properties, type: userTask, lane: APP_IMPL, page: 35, notes: "Includes: Control Text Formatting Options for Success Criteria and Comments, Control Text Formatting Options for Goal Progress (duplicate), and Show Summary of Team's Development Goals.", next: [E01]}
+      - {id: E01, name: Goal features enabled in Redwood Goals Center, type: endEvent, lane: APP_IMPL, page: 36}
+- id: GOL-SGA
+  name: Secure Goal Actions
+  chapter: 35
+  page: 37
+  doc: redwood_goals
+  processes:
+  - id: GOL-SGA-01
+    name: Privileges to Secure Goal Actions
+    page: 37
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Goal actions must be limited to specific roles, type: startEvent, lane: IT_SEC_MGR, page: 37, next: [S02]}
+      - {id: S02, name: "Choose the performance goal actions to allow: align, cancel, copy, delete, extend, move or share", type: userTask, lane: IT_SEC_MGR, page: 37, next: [S03]}
+      - {id: S03, name: "Choose the development goal actions to allow: copy, delete or share", type: userTask, lane: IT_SEC_MGR, page: 38, next: [S04]}
+      - {id: S04, name: "Assign the privilege for each action to a custom role; the delivered role that has them is Human Resource Specialist", type: userTask, lane: IT_SEC_MGR, page: 38, next: [S05]}
+      - {id: S05, name: "Check the goal plan settings: cancel and delete of HR-assigned goals by managers and employees also needs those settings enabled", type: userTask, lane: HR_APP_ADMIN, page: 38, next: [E01]}
+      - {id: E01, name: Goal actions secured, type: endEvent, lane: IT_SEC_MGR, page: 38}

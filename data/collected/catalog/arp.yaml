@@ -1,0 +1,390 @@
+# Process catalog -- Analytics and Reports (ARP). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: ARP
+  name: Analytics and Reports
+  product: Oracle Fusion Cloud Applications
+  title: Creating and Administering Analytics and Reports
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/applications-common/26d/faacc/creating-and-administering-analytics-and-reports.pdf
+  source_part_no: G59631-01
+  source_file: faacc_26d_creating-and-administering-analytics-and-reports.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/applications-common/26d/faacc/index.html
+  version_note: 'Skeleton built 2026-10-20 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: ARP-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: ARP-OVE-01
+    name: About This Guide
+    page: 1
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+  - id: ARP-OVE-02
+    name: Overview of Transactional Business Intelligence
+    page: 1
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+  - id: ARP-OVE-03
+    name: More About Oracle Transactional Business Intelligence Components
+    page: 3
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.3-4 list the OTBI and Analytics Publisher components and where each is documented, with no procedure."
+  - id: ARP-OVE-04
+    name: View Analytics, Reports, and Dashboards
+    page: 4
+    node_type: report
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Analysis, report or dashboard needed in the course of work", type: startEvent, lane: EMPLOYEE, page: 4, next: [S02]}
+      - {id: S02, name: "Where will the object be found?", type: exclusiveGateway, lane: EMPLOYEE, page: 4, next: [{to: S03, label: Infolet on a home page}, {to: S04, label: Reports and Analytics panel tab in a work area}, {to: S05, label: Reports and Analytics work area}]}
+      - {id: S03, name: "Open an infolet to see the detailed analysis, then click Done", type: userTask, lane: EMPLOYEE, page: 4, notes: Page controls and the Previous and Next icons move between infolet pages, next: [E01]}
+      - {id: S04, name: "Expand the Shared Reports and Analytics folder, open an object and click View", type: userTask, lane: EMPLOYEE, page: 5, notes: "The object link shows whether it is an analysis, a report or a dashboard", next: [S06]}
+      - {id: S05, name: Search or browse the catalog and open the object, type: userTask, lane: EMPLOYEE, page: 5, notes: "Navigator > Tools > Reports and Analytics. Filter by Favorites or Recent Items, search by name, or browse folders in the breadcrumbs. If an analysis is not shown, browse the catalog and select Show Hidden Items", next: [S06]}
+      - {id: S06, name: "What type of object is it?", type: exclusiveGateway, lane: EMPLOYEE, page: 6, next: [{to: S07, label: Analysis}, {to: S08, label: Dashboard}, {to: S09, label: Report}]}
+      - {id: S07, name: "Refresh, print or export the analysis", type: userTask, lane: EMPLOYEE, page: 6, notes: "Print as Printable PDF or HTML. Export to PDF, Excel, PowerPoint, CSV or XML. CSV dates export in raw format converted to UTC", next: [E01]}
+      - {id: S08, name: Select values for the dashboard prompts and click Apply, type: userTask, lane: EMPLOYEE, page: 6, notes: Applying refines the results of every analysis in the dashboard, next: [E01]}
+      - {id: S09, name: "View the report in the format needed, or edit, check history or schedule it", type: userTask, lane: EMPLOYEE, page: 6, notes: "HTML or PDF for printing (PDF often best); RTF, Excel or PowerPoint to export. From the catalog: Edit for properties, layout and data model, Report History for past submissions, Schedule to run it", next: [E01]}
+      - {id: E01, name: "Analysis, dashboard or report viewed", type: endEvent, lane: EMPLOYEE, page: 6}
+  - id: ARP-OVE-05
+    name: How You Use the Analytics Page
+    page: 6
+    node_type: report
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    notes: "The source (p.6-7) is a short note. It names the product families that have an Analytics page by pointing to Help Center pages, so the list of families is not in this guide."
+    steps:
+      - {id: S01, name: User wants quick access to favorite analyses, type: startEvent, lane: EMPLOYEE, page: 6, next: [S02]}
+      - {id: S02, name: Mark the analytic as a favorite in the Reports and Analytics panel tab, type: userTask, lane: EMPLOYEE, page: 6, next: [S03]}
+      - {id: S03, name: "The Analytics page shows the favorite, up to five analyses", type: serviceTask, lane: SYS_OTBI, page: 6, notes: Available only for some product families, next: [E01]}
+      - {id: E01, name: Favorite analyses available on the Analytics page, type: endEvent, lane: SYS_OTBI, page: 6}
+  - id: ARP-OVE-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields,
+      page layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: ARP-SEM
+  name: Setup and Management
+  chapter: 2
+  page: 9
+  processes:
+  - id: ARP-SEM-01
+    name: Updating Bookmarks for a Vanity Domain
+    page: 9
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Organization uses a vanity domain for Oracle Fusion Cloud Applications, type: startEvent, lane: APP_IMPL, page: 9, next: [S02]}
+      - {id: S02, name: Create or update OTBI bookmarks for the five addresses on the vanity domain, type: userTask, lane: APP_IMPL, page: 9, notes: "/analytics, /xmlpserver, /mapviewer, /biacm and /bicomposer", next: [S03]}
+      - {id: S03, name: Use the bookmarks to reach analyses and reports, type: userTask, lane: EMPLOYEE, page: 9, notes: "Example: https://domain.com/analytics/saw.dll?catalog becomes https://vanitydomain.com/analytics/saw.dll?catalog", next: [E01]}
+      - {id: E01, name: OTBI reached through the vanity domain, type: endEvent, lane: EMPLOYEE, page: 9}
+  - id: ARP-SEM-02
+    name: Set Up Currency
+    page: 9
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Currency shown in analyses must be set, type: startEvent, lane: APP_IMPL, page: 9, next: [S02]}
+      - {id: S02, name: "At which level is currency set?", type: exclusiveGateway, lane: APP_IMPL, page: 9, notes: "User currency applies to the whole interface for that user; analytics currency only to that user's analyses; corporate currency is set by the administrator for the company", next: [{to: S03, label: User currency}, {to: S04, label: Analytics currency}, {to: S05, label: Default for all users}]}
+      - {id: S03, name: "Select the currency under Tools > Set Preferences > General Preferences > Regional", type: userTask, lane: EMPLOYEE, page: 10, notes: Available currencies are those set up by the application administrator, next: [E01]}
+      - {id: S04, name: "Select the currency in My Account, Preference tab", type: userTask, lane: EMPLOYEE, page: 10, notes: "Navigator > Tools > Reports and Analytics > Browse Catalog > My Profile > My Account. Options: entered currency, application currency, or user preferred currency using simple or advanced currency management", next: [E01]}
+      - {id: S05, name: Create the profile option BI_DEFAULT_CURRENCY_CONVERSION_METHOD and enable it at Site level, type: userTask, lane: APP_IMPL, page: 11, notes: "Manage Administrator Profile Values; start date the previous day so values can be defined. Only administrators create currency profiles", next: [S06]}
+      - {id: S06, name: Define the profile value at Site level, type: userTask, lane: APP_IMPL, page: 12, notes: "Values: <application> Currency, User Preferred Currency 1 (simple, best run-time performance) or User Preferred Currency 2 (advanced, more precise rate but slower reports). Individual users can still override in My Account (p.11)", next: [E01]}
+      - {id: E01, name: Currency display configured, type: endEvent, lane: APP_IMPL, page: 12, notes: "Amounts of zero in analyses usually mean the exchange rates are not set up correctly (p.14)"}
+  - id: ARP-SEM-03
+    name: Map to Work Areas
+    page: 14
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Reports and analytics need to appear in a work area's Reports and Analytics panel tab", type: startEvent, lane: APP_IMPL, page: 14, next: [S02]}
+      - {id: S02, name: "Map objects for the work area you are in, or for any work area?", type: exclusiveGateway, lane: APP_IMPL, page: 14, next: [{to: S03, label: Current work area}, {to: S06, label: Any work area}]}
+      - {id: S03, name: Expand the panel tab and click the Edit Settings icon, type: userTask, lane: APP_IMPL, page: 14, next: [S04]}
+      - {id: S04, name: "Click Select and Add, choose the object in the catalog and click OK", type: userTask, lane: APP_IMPL, page: 14, notes: "To remove a mapping, select the object and click Remove", next: [S05]}
+      - {id: S05, name: Click Save, type: userTask, lane: APP_IMPL, page: 14, notes: Mapping changes apply to all users who have access to the work area, next: [E01]}
+      - {id: S06, name: Open the Map Reports to Work Areas task and select the application and work area, type: userTask, lane: APP_IMPL, page: 14, next: [S07]}
+      - {id: S07, name: "Search, then Select and Add the object from the catalog and save", type: userTask, lane: APP_IMPL, page: 14, notes: "Synchronize removes mappings to objects no longer in the catalog, for all work areas, not only this one. Users see only objects they have access to; grant the Reports and Analytics Region Administration Duty to someone who has access (p.15)", next: [E01]}
+      - {id: E01, name: Reports and analytics mapped to the work area, type: endEvent, lane: APP_IMPL, page: 15}
+  - id: ARP-SEM-04
+    name: Set Up Reports as Scheduled Processes
+    page: 15
+    node_type: report
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Users must run an Analytics Publisher report as a scheduled process, type: startEvent, lane: APP_IMPL, page: 15, notes: Only job definitions based on Analytics Publisher reports can be created this way, next: [S02]}
+      - {id: S02, name: Open Manage Enterprise Scheduler Job Definitions and Job Sets and create a job definition, type: userTask, lane: APP_IMPL, page: 16, notes: "Setup and Maintenance, Application Extensions functional area. Display Name, Name (alphanumeric, no spaces), Job Application Name (CrmEss, FscmEss or EarHcmEss by offering), Job Type BIPJobType, default output format, Report ID path ending .xdo. Do not use a user name containing spaces", next: [S03]}
+      - {id: S03, name: "Does the report take parameters?", type: exclusiveGateway, lane: APP_IMPL, page: 17, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: Define the parameters in the same order as the data model, type: userTask, lane: APP_IMPL, page: 17, notes: "Data type, page element (text box, choice list up to 10 values, list of values), read-only, required, default, tooltip, hidden. Date format must be yyyy-MM-dd for BIPJobType. Do not define lists of values in the data model", next: [S05]}
+      - {id: S05, name: Save the job definition, type: userTask, lane: APP_IMPL, page: 17, notes: "A privilege named RUN_<job name> is created automatically", next: [S06]}
+      - {id: S06, name: Assign the Run privilege to roles in the Security Console, type: userTask, lane: IT_SEC_MGR, page: 17, next: [S07]}
+      - {id: S07, name: "Should users also submit it from Reports and Analytics?", type: exclusiveGateway, lane: APP_IMPL, page: 19, next: [{to: S08, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S08, name: Edit the report in the catalog and enter the job package and job definition name in Properties, type: userTask, lane: APP_IMPL, page: 19, notes: "Package path /oracle/apps/ess/<product family>/<product>/<business area>/Jobs; use the job definition name, not the display name", next: [E01]}
+      - {id: E01, name: Report available as a scheduled process, type: endEvent, lane: APP_IMPL, page: 19}
+  - id: ARP-SEM-05
+    name: Configure Deep Links
+    page: 20
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Analysis needs to link to a record in a transactional page, type: startEvent, lane: APP_IMPL, page: 20, next: [S02]}
+      - {id: S02, name: Register the BI Server as a third-party application, type: userTask, lane: APP_IMPL, page: 20, notes: "Manage Third Party Applications: application name AnalyticsApp, full BI Server URL, partner name Analytics Server", next: [S03]}
+      - {id: S03, name: Create or edit the analysis with a subject area that includes the object ID, type: userTask, lane: APP_IMPL, page: 20, notes: Browse Catalog in the Reports and Analytics work area, next: [S04]}
+      - {id: S04, name: Add an Action Link on the attribute column that navigates to a web page, type: userTask, lane: APP_IMPL, page: 20, notes: "Column Properties > Interaction > Action Links. The URL is the deeplink address with parameters for object type, object key, action, returnApp and report name; shared and personal analyses use different URLs", next: [S05]}
+      - {id: S05, name: Define the mandatory parameters, type: userTask, lane: APP_IMPL, page: 21, notes: "Object Type, the column value as the key, Action (edit), returnApp (AnalyticsApp), Logged in User (session variable USER) and Report Name", next: [S06]}
+      - {id: S06, name: Set the link to open in a new window and save, type: userTask, lane: APP_IMPL, page: 22, notes: "If a return application name is given, a Return icon appears in the transactional page. A blank page means no access to the object or a wrong URL", next: [E01]}
+      - {id: E01, name: Deep link working from the analysis, type: endEvent, lane: APP_IMPL, page: 22}
+  - id: ARP-SEM-06
+    name: Manage Permissions
+    page: 22
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Predefined catalog folders for unused offerings should not be shown, type: startEvent, lane: IT_SEC_MGR, page: 22, next: [S02]}
+      - {id: S02, name: Open the Security Console and review the Custom BI Web cat Reporting Duty and its duty roles, type: userTask, lane: IT_SEC_MGR, page: 23, notes: All authenticated users have this duty role. Administrators with IT Security Manager privileges can hide predefined folders by creating custom roles based on it, next: [S03]}
+      - {id: S03, name: Create a custom role, type: userTask, lane: IT_SEC_MGR, page: 23, next: [S04]}
+      - {id: S04, name: "Hide all folders or keep some offerings?", type: exclusiveGateway, lane: IT_SEC_MGR, page: 23, next: [{to: S05, label: Hide all}, {to: S06, label: Keep some offerings}]}
+      - {id: S05, name: Leave the role hierarchy empty, type: userTask, lane: IT_SEC_MGR, page: 23, notes: "Only /Shared/Custom folders remain visible, for example for external partners with no reporting access", next: [S07]}
+      - {id: S06, name: Add the duty roles for the offerings to keep, type: userTask, lane: IT_SEC_MGR, page: 23, notes: "Reporting roles by folder are in the BI Reporting Roles table (p.23-30). By default Financial job roles see Financials content but HCM job roles do not see the predefined HCM catalog; grant the Human Capital Management Folder Reporting Duty to allow it", next: [S07]}
+      - {id: S07, name: Run the Import User and Role Application Security Data process, type: userTask, lane: IT_SEC_MGR, page: 23, next: [S08]}
+      - {id: S08, name: "In the catalog Administration page, select Reload Files and Metadata to refresh the BI cache", type: userTask, lane: IT_SEC_MGR, page: 23, next: [E01]}
+      - {id: E01, name: Catalog folders limited to the intended offerings, type: endEvent, lane: IT_SEC_MGR, page: 23}
+- id: ARP-FLE
+  name: Flexfields
+  chapter: 3
+  page: 31
+  processes:
+  - id: ARP-FLE-01
+    name: Overview of Flexfield Use in Analyses
+    page: 31
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+  - id: ARP-FLE-02
+    name: Configure Key Flexfields for Transactional Business Intelligence
+    page: 31
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Key flexfield segments are needed in analyses, type: startEvent, lane: APP_IMPL, page: 31, next: [S02]}
+      - {id: S02, name: "Open Manage Key Flexfields, find the structure instance and select BI Enabled for each segment instance", type: userTask, lane: APP_IMPL, page: 31, next: [S03]}
+      - {id: S03, name: Populate the BI Object Name for each segment label to be mapped, type: userTask, lane: APP_IMPL, page: 32, notes: "Manage Segment Labels. Do not change the qualified labels FA_COST_CTR (Dim - Cost Center), GL_BALANCING (Dim - Balancing Segment) or GL_ACCOUNT (Dim - Natural Account Segment). For other segments, add a new label with a BI object name such as Dim - GL Segment1 to Dim - GL Segment10 (p.33)", next: [S04]}
+      - {id: S04, name: "Is it the Accounting key flexfield (chart of accounts)?", type: exclusiveGateway, lane: APP_IMPL, page: 33, next: [{to: S05, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S05, name: Assign unique segment labels to the chart of accounts segments, type: userTask, lane: APP_IMPL, page: 35, notes: "Manage Charts of Accounts; enable the structure and segments, then select labels. Assign the newly created label to the segment in the chart of accounts before deploying (p.32)", next: [S06]}
+      - {id: S06, name: Flatten the account hierarchy tree columns, type: userTask, lane: APP_IMPL, page: 35, notes: "Required for OTBI hierarchy analyses to be correct. Manage Trees and Tree Versions, tree structure GL_ACCT_FLEX; activate a draft version, optionally audit, then Column Flattening online or scheduled (p.35-36)", next: [S07]}
+      - {id: S07, name: Enable each chart of accounts segment instance for Business Intelligence, type: userTask, lane: APP_IMPL, page: 36, notes: "Each segment instance is selected individually, repeated for every chart of accounts", next: [S08]}
+      - {id: S08, name: Deploy the flexfield and monitor the deployment status to 100 percent, type: userTask, lane: APP_IMPL, page: 36, notes: "Statuses: Edited, Patched, Deployed to Sandbox, Deployed, Error. Verify the check mark in the Deployment Status column", next: [E01]}
+      - {id: E01, name: "Key flexfield deployed; import changes into BI at ARP-FLE-05", type: endEvent, lane: APP_IMPL, page: 37}
+  - id: ARP-FLE-03
+    name: Configure Descriptive Flexfields for Transactional Business Intelligence
+    page: 37
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    notes: "Built from p.37-38. The source gives only the BI Enabled step and the deployment options; deployment itself and the import into BI are covered at ARP-FLE-02 and ARP-FLE-05."
+    steps:
+      - {id: S01, name: Descriptive flexfield attributes are needed in analyses, type: startEvent, lane: APP_IMPL, page: 37, next: [S02]}
+      - {id: S02, name: Open Manage Descriptive Flexfields and find the flexfield, type: userTask, lane: APP_IMPL, page: 38, next: [S03]}
+      - {id: S03, name: "Is the BI Enabled option available?", type: exclusiveGateway, lane: APP_IMPL, page: 38, next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Select BI Enabled, set the deployment options and save", type: userTask, lane: APP_IMPL, page: 38, notes: Global and context segments can then be enabled for BI and segment labels selected, next: [E01]}
+      - {id: E01, name: Descriptive flexfield BI-enabled, type: endEvent, lane: APP_IMPL, page: 38}
+      - {id: E02, name: Not supported for Business Intelligence, type: endEvent, lane: APP_IMPL, page: 38, notes: If the option is unavailable the flexfield is a non-supported entity}
+  - id: ARP-FLE-04
+    name: Configure Extensible Flexfields for Transactional Business Intelligence
+    page: 38
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Extensible flexfield attributes are needed in analyses, type: startEvent, lane: APP_IMPL, page: 38, next: [S02]}
+      - {id: S02, name: "Open Manage Extensible Flexfields, edit the flexfield, category, context and segment", type: userTask, lane: APP_IMPL, page: 39, next: [S03]}
+      - {id: S03, name: Select BI Enabled on the segment and save, type: userTask, lane: APP_IMPL, page: 39, notes: A flexfield is BI-enabled if at least one segment in a context is, next: [S04]}
+      - {id: S04, name: Deploy the flexfield and run the BI Extender Essbase scheduled process, type: userTask, lane: APP_IMPL, page: 38, next: [S05]}
+      - {id: S05, name: "Do analyses show NULL attributes for secured contexts?", type: exclusiveGateway, lane: APP_IMPL, page: 39, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S06, name: Set profile option FND_EFF_DEPLOYMENT_CONFIG to APPLY_NEW_BI_PREDICATE at Site level, type: userTask, lane: APP_IMPL, page: 39, notes: "Then make a small change in an EFF context under a leaf-level category, such as a segment sequence change, and redeploy the Item EFF. BI Extension need not be run. Run the analyses to verify (p.39-40)", next: [E01]}
+      - {id: E01, name: Extensible flexfield BI-enabled and available in analyses, type: endEvent, lane: APP_IMPL, page: 40}
+  - id: ARP-FLE-05
+    name: Import Changes to Flexfields Automatically
+    page: 40
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Flexfield changes must reach Transactional Business Intelligence, type: startEvent, lane: APP_IMPL, page: 40, next: [S02]}
+      - {id: S02, name: Verify that all flexfields are in Deployed status and back up OTBI, type: userTask, lane: APP_IMPL, page: 41, notes: "Do this before a quarterly update. The process disconnects all users from the server, so do not run it during maintenance or system updates", next: [S03]}
+      - {id: S03, name: Run Import Oracle Fusion Data Extensions for Transactional Business Intelligence, type: userTask, lane: APP_IMPL, page: 41, notes: "Scheduled Processes; can be submitted for a specific offering such as ERP, HCM or CRM. Imports key, descriptive and extensible flexfield changes together", next: [S04]}
+      - {id: S04, name: "What is the process status?", type: exclusiveGateway, lane: SYS_OTBI, page: 42, next: [{to: S05, label: COMPLETED or COMPLETED_NO_EXTENSION_NEEDED}, {to: S06, label: COMPLETED with PROCESS_ERRORS}, {to: S07, label: FAILED}]}
+      - {id: S05, name: "Validate that custom fields are mapped and visible in subject areas, dashboards and analyses", type: userTask, lane: APP_IMPL, page: 41, notes: "After the quarterly update, run the import in the updated environment to confirm readiness. Successful import lets you query by Balancing Segment and Cost Center, use descriptive flexfield attributes and query the General Ledger - Balances Real Time subject area (p.42)", next: [E01]}
+      - {id: S06, name: Review the warnings that need manual intervention, type: userTask, lane: APP_IMPL, page: 42, next: [E01]}
+      - {id: S07, name: Resolve the error conditions and rerun, type: userTask, lane: APP_IMPL, page: 42, next: [S03]}
+      - {id: E01, name: Flexfield changes imported, type: endEvent, lane: APP_IMPL, page: 42, notes: "Import only the flexfields required: BI-enabling unneeded extensible flexfield attributes grows the repository and slows performance (p.41)"}
+  - id: ARP-FLE-06
+    name: Disable Flexfields as BI-Enabled
+    page: 42
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A flexfield is no longer wanted in analyses, type: startEvent, lane: APP_IMPL, page: 42, notes: "A disabled flexfield cannot be deployed, and errors from disabling can be hard to troubleshoot", next: [S02]}
+      - {id: S02, name: "Which type of flexfield?", type: exclusiveGateway, lane: APP_IMPL, page: 43, next: [{to: S03, label: Key}, {to: S04, label: Descriptive}, {to: S05, label: Extensible}]}
+      - {id: S03, name: "Manage Key Flexfields > Manage Structure Instances: edit the segment instance, clear BI Enabled and save", type: userTask, lane: APP_IMPL, page: 43, next: [E01]}
+      - {id: S04, name: "Manage Descriptive Flexfields: clear BI Enabled on the flexfield and save", type: userTask, lane: APP_IMPL, page: 43, next: [E01]}
+      - {id: S05, name: "Manage Extensible Flexfields: edit the category, context and segment, clear BI Enabled and save", type: userTask, lane: APP_IMPL, page: 44, next: [E01]}
+      - {id: E01, name: Flexfield no longer BI-enabled, type: endEvent, lane: APP_IMPL, page: 44}
+  - id: ARP-FLE-07
+    name: Repository and Session Variables for Business Intelligence
+    page: 44
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.44-45 are a table of repository and session variables (CURRENT_DAY, CURRENT_MONTH, USER and others)."
+- id: ARP-ARD
+  name: Analyses, Reports, and Dashboards Modification
+  chapter: 4
+  page: 47
+  processes:
+  - id: ARP-ARD-01
+    name: Analyses and Dashboards
+    page: 47
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: New or changed analysis needed, type: startEvent, lane: APP_IMPL, page: 47, next: [S02]}
+      - {id: S02, name: Start the wizard from the Reports and Analytics work area or panel tab, type: userTask, lane: APP_IMPL, page: 49, notes: "Create and select Analysis, pick a subject area and continue; or select an analysis and choose Edit. Custom subject areas can be created for custom objects in product families that use Application Composer (p.48)", next: [S03]}
+      - {id: S03, name: Select the columns and set their options, type: userTask, lane: APP_IMPL, page: 49, notes: "Columns are facts (numbers), attributes or hierarchies. A graph needs at least one fact column. Interaction options: Default or Drill, Navigate to Transaction (needs a defined path), None; Hidden keeps values available behind the scenes", next: [S04]}
+      - {id: S04, name: Select views and set the table and graph layouts, type: userTask, lane: APP_IMPL, page: 50, notes: "Layout options include Prompt For, Section By, Excluded, and for graphs Vary Color By and Group By", next: [S05]}
+      - {id: S05, name: "Apply filters, sorts and highlights", type: userTask, lane: APP_IMPL, page: 49, notes: Highlights apply only to fact columns, next: [S06]}
+      - {id: S06, name: "Name the analysis, choose a catalog folder and submit", type: userTask, lane: APP_IMPL, page: 49, notes: "Save modified analyses in the Custom folder (ARP-ARD-03)", next: [E01]}
+      - {id: E01, name: Analysis saved in the catalog, type: endEvent, lane: APP_IMPL, page: 49}
+  - id: ARP-ARD-02
+    name: Reports
+    page: 51
+    node_type: report
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Predefined report needs a different layout or data, type: startEvent, lane: APP_IMPL, page: 51, next: [S02]}
+      - {id: S02, name: Open the BI catalog and find the report and its data model, type: userTask, lane: APP_IMPL, page: 52, notes: "Browse Catalog in the Reports and Analytics work area, or sign in at /analytics/saw.dll or /xmlpserver. The data model is usually in a Data Models subfolder next to the report", next: [S03]}
+      - {id: S03, name: "Can you use the Customize option?", type: exclusiveGateway, lane: APP_IMPL, page: 52, notes: "Customize appears only for predefined reports, not data models, and only through the /xmlpserver URL", next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: Select Customize from the More menu, type: userTask, lane: APP_IMPL, page: 52, notes: "Copies the report into Shared Folders > Custom, linked to the original so users who open or schedule the original get the copy", next: [S06]}
+      - {id: S05, name: Copy the predefined report into the Custom folder, type: userTask, lane: APP_IMPL, page: 52, next: [S06]}
+      - {id: S06, name: Copy the data model into the Custom folder and edit the copy, type: userTask, lane: APP_IMPL, page: 52, notes: Do not edit predefined data models. A new data model cannot be based on the transactional tables, next: [S07]}
+      - {id: S07, name: Edit the layout and test, type: userTask, lane: APP_IMPL, page: 52, notes: "Changes appear in Fusion Applications after a refresh every 24 hours. To see them sooner set BIP_CLIENT_REFRESH_TIME (global, per family or per product) at Site level to 15 minutes or more; it resets to 1440 after 8 hours (p.52-54)", next: [E01]}
+      - {id: E01, name: Custom report available, type: endEvent, lane: APP_IMPL, page: 54}
+  - id: ARP-ARD-03
+    name: Where to Save Analytics and Reports
+    page: 54
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+    notes: "RETYPED 2026-10-20 from process to reference: p.54-55 give guidance on where to save objects (the Custom folder, My Folders, upgrade behaviour). The only procedure, creating a folder with New > Folder in the catalog, is three clicks and is not modelled."
+  - id: ARP-ARD-04
+    name: What happens to modified analytics and reports when a release update is applied?
+    page: 55
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+- id: ARP-INF
+  name: Infolets
+  chapter: 5
+  page: 57
+  processes:
+  - id: ARP-INF-01
+    name: Overview of Infolets
+    page: 57
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton
+  - id: ARP-INF-02
+    name: Personalize Infolets
+    page: 58
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: User wants to adjust the infolets on their page, type: startEvent, lane: EMPLOYEE, page: 58, next: [S02]}
+      - {id: S02, name: "What change is needed?", type: exclusiveGateway, lane: EMPLOYEE, page: 58, next: [{to: S03, label: Title or views}, {to: S04, label: Order}, {to: S05, label: Hide or show}]}
+      - {id: S03, name: "Actions icon > Edit Title and Views, edit and save", type: userTask, lane: EMPLOYEE, page: 58, next: [E01]}
+      - {id: S04, name: "Infolet Repository icon > Reorder Infolets, move with the arrows and apply", type: userTask, lane: EMPLOYEE, page: 58, notes: Hold Ctrl to select several infolets, next: [E01]}
+      - {id: S05, name: "Hide with the Actions icon or deselect in the Infolet Repository; reselect there to show again", type: userTask, lane: EMPLOYEE, page: 58, next: [E01]}
+      - {id: E01, name: Infolet page personalized, type: endEvent, lane: EMPLOYEE, page: 58}
+  - id: ARP-INF-03
+    name: Configure Infolets
+    page: 58
+    node_type: process
+    primary_role: APP_IMPL
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Infolet needed for a group of users, type: startEvent, lane: APP_IMPL, page: 59, next: [S02]}
+      - {id: S02, name: Activate a sandbox that has the Page Composer tool, type: userTask, lane: APP_IMPL, page: 59, notes: "To change a layer other than Site, such as Job Role, use a separate sandbox with that context layer", next: [S03]}
+      - {id: S03, name: "Open the infolet page, choose Edit Pages and create the infolet", type: userTask, lane: APP_IMPL, page: 59, notes: "Infolet Repository icon > Create Infolet. Set the title, front view dimensions, back view and expanded view; the front and back views must have the same size and the expanded view must be larger. Some product-specific pages do not allow creating infolets. If infolet pages are missing from the home page, enable them on the Home Configuration tab of the Structure work area", next: [S04]}
+      - {id: S04, name: "Add content to the front, back or expanded view", type: userTask, lane: APP_IMPL, page: 60, notes: "A performance tile (an analysis, not an Analytics Publisher report) or a task flow. A BI dashboard cannot be added", next: [S05]}
+      - {id: S05, name: Link a detailed report, type: userTask, lane: APP_IMPL, page: 60, notes: "Actions icon > Link Detailed Report. Users then click anywhere in the infolet to drill down; the detailed report does not replace the infolet content", next: [S06]}
+      - {id: S06, name: "Preview the views and the drill-down, then publish the sandbox", type: userTask, lane: APP_IMPL, page: 60, next: [E01]}
+      - {id: E01, name: Infolet available to users, type: endEvent, lane: APP_IMPL, page: 60, notes: "Editing and deleting use the same sandbox steps (p.60-61). A deleted infolet cannot easily be retrieved; contact My Oracle Support. Visibility can be Yes, No or an EL expression (p.61)"}
+  - id: ARP-INF-04
+    name: FAQs for Infolets
+    page: 66
+    node_type: reference
+    primary_role: APP_IMPL
+    relevance: standard
+    status: skeleton

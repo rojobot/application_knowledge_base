@@ -1,0 +1,1182 @@
+# Process catalog -- Backlog Management (BLM). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: BLM
+  name: Backlog Management
+  product: Oracle Fusion Cloud SCM
+  title: Using Backlog Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faubm/using-backlog-management.pdf
+  source_part_no: G59768-01
+  source_file: faubm_26d_using-backlog-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faubm/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/blm_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: BLM-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: BLM-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: BLM-INT
+  name: Introduction
+  chapter: 1
+  page: 1
+  processes:
+  - id: BLM-INT-01
+    name: Why You Use Backlog Management
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-INT-02
+    name: Overview of Backlog Management Processes
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-INT-03
+    name: Integration with Other Cloud Services
+    page: 2
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes three independent operational paths (planning, reviewing, releasing) with no stated order; each is modeled as a branch from an exclusive gateway. The integration table for Order Management, GOP, and Supply Planning is omitted per the skip rule for reference tables."
+    steps:
+      - {id: S01, name: Start backlog management process, type: startEvent, lane: DEMAND_PLANNER, page: 2, next: [S02]}
+      - {id: S02, name: "Which backlog management task?", type: exclusiveGateway, lane: DEMAND_PLANNER, page: 2, next: [{to: S03, label: Plan the backlog}, {to: S04, label: Review results}, {to: S05, label: Release results}]}
+      - {id: S03, name: Run plan action in Backlog Analysis UI or scheduled process, type: userTask, lane: DEMAND_PLANNER, page: 2, notes: "Use a demand priority rule; can filter by item, category, organization, or group of organizations.", next: [E01]}
+      - {id: S04, name: Review results in Backlog Analysis UI or Backlog Analytics UI, type: userTask, lane: DEMAND_PLANNER, page: 2, notes: "Analysis UI tabulates per order; Analytics UI shows graphs and infotiles.", next: [E01]}
+      - {id: S05, name: Run release action in Backlog Analysis UI or scheduled process, type: userTask, lane: DEMAND_PLANNER, page: 2, notes: "Can specify a subset of organizations for release; results stay as simulations until released.", next: [E01]}
+      - {id: E01, name: Backlog management task complete, type: endEvent, lane: DEMAND_PLANNER, page: 2}
+  - id: BLM-INT-04
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: BLM-PLS
+  name: Planning Setups
+  chapter: 2
+  page: 5
+  processes:
+  - id: BLM-PLS-01
+    name: How the Backlog Management Work Area Is Enabled
+    page: 5
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-PLS-02
+    name: Data Preparation and Planning Configuration
+    page: 6
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section lists nine setup steps before planning; step 6 is expanded into its own configuration flow as it contains a specific list of options with different outcomes for the Planning Horizon setting."
+    steps:
+      - {id: S00, name: "Start: Data Preparation and Planning Configuration", type: startEvent, lane: ORDER_MGMT_SPEC, page: 6, next: [S01]}
+      - {id: S01, name: Verify sales orders are scheduled and collected, type: userTask, lane: ORDER_MGMT_SPEC, page: 6, next: [S02]}
+      - {id: S02, name: Collect planning data using collection tasks, type: userTask, lane: ORDER_MGMT_SPEC, page: 6, notes: "Depending on the enterprise setup: Oracle Fusion Order Management source collects scheduled sales orders and predefined attributes; external systems can also include unscheduled and user-defined attributes.", next: [S03]}
+      - {id: S03, name: Ensure supply sourcing is set up, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 6, notes: "Review sourcing rules, bills of distribution, and assignment sets. If using Global Order Promising, the same assignment set definitions must be used in Backlog Management.", next: [S04]}
+      - {id: S04, name: Define drop-ship validation organization, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 6, notes: Use the Maintain Network Supply Model task to define the organization and time zones for transit times., next: [S05]}
+      - {id: S05, name: Define demand priority rules, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 6, notes: "Create one or more rules that prioritize orders based on attribute rankings; multiple rules can be alternated to test planning results.", next: [S06]}
+      - {id: S06, name: "Which backlog planning option to configure?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 6, next: [{to: S07, label: Planning Horizon in Days}, {to: S08, label: Other planning options}]}
+      - {id: S07, name: Set Planning Horizon value, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 6, notes: Default max is 366 days. Values between 367 and 731 require a profile option/value from the administrator., next: [S09]}
+      - {id: S08, name: Configure other backlog planning options, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 6, next: [S09]}
+      - {id: S09, name: Ensure all items are assigned to a backlog planning rule, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 6, notes: "Define rules for supply availability (infinite, lead time, or by type) at item, organization, category, or combination level; GOM users already have assignments.", next: [S10]}
+      - {id: S10, name: Define supply allocation rules, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 6, notes: Configure the hierarchy in Backlog Planning Options UI and define rules for item-organization levels in Supply Allocation Rules UI., next: [S11]}
+      - {id: S11, name: Verify planners and planning calendars are set up or collected, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 7, notes: Data from Supply Planning or Global Order Promising is respected during backlog planning., next: [E01]}
+      - {id: E01, name: Planning setup complete, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 7}
+  - id: BLM-PLS-03
+    name: Access Tasks as Quick Actions on a Home Page
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes two distinct paths: one for using quick actions on the home page (which includes a configuration step for work area preferences) and another that is an informational list of system behaviors regarding navigation and permissions. The latter is modeled as a single information-only task."
+    steps:
+      - {id: S01, name: Start at the home page, type: startEvent, lane: SCM_OPS, page: 7, next: [S02]}
+      - {id: S02, name: Choose an action path, type: exclusiveGateway, lane: SCM_OPS, page: 7, next: [{to: S03, label: Use a quick action}, {to: S04, label: Review system behaviors}]}
+      - {id: S03, name: Click Show More to see all available quick actions, type: userTask, lane: SCM_OPS, page: 7, next: [S05]}
+      - {id: S05, name: "Configure work area-specific preferences (optional)", type: userTask, lane: SCM_OPS, page: 7, notes: "Used to change the default page layout without launching the work area; useful for switching from a content-heavy layout to one that opens quicker.", next: [E01]}
+      - {id: S04, name: Review quick action system behaviors, type: userTask, lane: SCM_OPS, page: 7, notes: "Includes: privilege-based visibility; work area access required for 'manage preferences' actions; UI opens in the current page (no new tabs); return to home only after closing a task initiated from there.", next: [E02]}
+      - {id: E01, name: "End: Quick action used or configured", type: endEvent, lane: SCM_OPS, page: 7}
+      - {id: E02, name: "End: System behaviors reviewed", type: endEvent, lane: SCM_OPS, page: 7}
+  - id: BLM-PLS-04
+    name: Backlog Planning Options
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section includes a list of configuration options in Manage Backlog Planning Options; these are modeled as branches from an exclusive gateway with each option's definition in the step notes."
+    steps:
+      - {id: S01, name: Start backlog planning setup, type: startEvent, lane: SCM_OPS, page: 7, next: [S02]}
+      - {id: S02, name: "Which option to configure?", type: exclusiveGateway, lane: SCM_OPS, page: 7, next: [{to: S03, label: Planning Horizon in Days}, {to: S04, label: Horizon Start Date}, {to: S05, label: Assignment Set Name}, {to: S06, label: Demand Priority Rule}, {to: S07, label: Past-Due Supply and Demand Considered in Days}, {to: S08, label: Demand Fulfillment Lead Time in Days}, {to: S09, label: Supply Plans}, {to: S10, label: Allocation Attributes}]}
+      - {id: S03, name: Set Planning Horizon in Days, type: userTask, lane: SCM_OPS, page: 7, notes: "Duration from horizon start date. Default max is 366 days; values over 366 require a profile option and value.", next: [E01]}
+      - {id: S04, name: Set Horizon Start Date, type: userTask, lane: SCM_OPS, page: 8, notes: Date from which the planning horizon is calculated. Default is present day., next: [E01]}
+      - {id: S05, name: Set Assignment Set Name, type: userTask, lane: SCM_OPS, page: 8, notes: "Name of the assignment set for sourcing rules and bills of distribution. If GOP is used, use the order promising assignment set.", next: [E01]}
+      - {id: S06, name: Set Demand Priority Rule, type: userTask, lane: SCM_OPS, page: 8, notes: Rule used to prioritize orders for fulfillment. The specified rule is the default unless another is chosen before plan run actions., next: [E01]}
+      - {id: S07, name: Set Past-Due Supply and Demand Considered in Days, type: userTask, lane: SCM_OPS, page: 8, notes: Duration backward from horizon start date for valid past-due demand/supply. Can be overridden at the backlog planning rule level., next: [E01]}
+      - {id: S08, name: Set Demand Fulfillment Lead Time in Days, type: userTask, lane: SCM_OPS, page: 8, notes: Days from order creation until expected fulfillment. Used to calculate the fulfillment lead time date., next: [E01]}
+      - {id: S09, name: Select Supply Plans, type: userTask, lane: SCM_OPS, page: 8, notes: "Existing supply plans in Oracle Supply Planning to source data from. If none selected, the system uses available collection process data.", next: [E01]}
+      - {id: S10, name: Set Allocation Attributes, type: userTask, lane: SCM_OPS, page: 8, notes: Parent-child hierarchy of up to three attribute levels for supply allocation. Options are defined in the Planning Attributes UI., next: [E01]}
+      - {id: E01, name: Backlog planning options configured, type: endEvent, lane: SCM_OPS, page: 8}
+- id: BLM-PLP
+  name: Planning Processes
+  chapter: 3
+  page: 9
+  processes:
+  - id: BLM-PLP-01
+    name: Key Actions on Orders
+    page: 9
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The 'Run Plans' section starting on page 11 is excluded per instructions. The process ends at 'Mark for Release'."
+    steps:
+      - {id: S00, name: "Start: Key Actions on Orders", type: startEvent, lane: ORDER_MGMT_SPEC, page: 9, next: [S01]}
+      - {id: S01, name: Navigate to Backlog Management work area, type: userTask, lane: ORDER_MGMT_SPEC, page: 9, next: [S02]}
+      - {id: S02, name: Search for orders using criteria, type: userTask, lane: ORDER_MGMT_SPEC, page: 9, notes: "Includes all order attributes; use Add Fields for hidden fields. Can create conditions via Manage Conditions or save searches with Save.", next: [S03]}
+      - {id: S03, name: Manage columns and layout, type: userTask, lane: ORDER_MGMT_SPEC, page: 9, notes: "Use Layout menu to manage/search saved layouts; View > Manage Columns for new; Save Table Layout to save; Reset Layout via drop-down.", next: [S04]}
+      - {id: S04, name: Export search results if needed, type: userTask, lane: ORDER_MGMT_SPEC, page: 9, notes: "Options in Actions menu: Export All (lines with headers), Export All plus Set Lines (with set management attributes), or Export Selected.", next: [S05]}
+      - {id: S05, name: Run plan via Run Plan or Refresh and Plan, type: userTask, lane: ORDER_MGMT_SPEC, page: 10, next: [S06]}
+      - {id: S06, name: Review planning results and analytics, type: userTask, lane: ORDER_MGMT_SPEC, page: 10, notes: "Compare Planned vs Scheduled/Requested; use Manage Set for set lines; open Backlog Analytics or Allocation Workbench via page-level Open.", next: [S07]}
+      - {id: S07, name: Apply attribute data simulations, type: userTask, lane: ORDER_MGMT_SPEC, page: 10, notes: "Options: Enforce Current Commit to No; Pull-in Enabled to No; Lock Planning Results (via action or Locked column); Override Planning Result (action or Manually Overridden column); Remove from Set; override supply allocation.", next: [S08]}
+      - {id: S08, name: Save planning results to repository, type: userTask, lane: ORDER_MGMT_SPEC, page: 11, next: [S09]}
+      - {id: S09, name: Mark selected rows for release, type: userTask, lane: ORDER_MGMT_SPEC, page: 11, next: [E01]}
+      - {id: E01, name: Ready for release to order management system, type: endEvent, lane: ORDER_MGMT_SPEC, page: 11}
+  - id: BLM-PLP-02
+    name: Run Plans
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The process ends at page 16; 'Review Planning Results' is a separate procedure starting on page 17 and is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Run Plans", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 11, next: [S01]}
+      - {id: S01, name: Select demand priority rule and plan action, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 11, next: [S02]}
+      - {id: S02, name: Calculate priority values and redistribute supply, type: serviceTask, lane: SYS_FIN, page: 11, app_service: Demand Priority Calculation, next: [S03]}
+      - {id: S03, name: Determine Planned values from allocated supply, type: serviceTask, lane: SYS_FIN, page: 11, app_service: Planned Value Determination, next: [S04]}
+      - {id: S04, name: Choose plan run method, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 12, next: [{to: S05, label: Run Plan}, {to: S06, label: Refresh and Plan}, {to: S07, label: Start Backlog Planning scheduled process}]}
+      - {id: S05, name: Run plan on filtered backlog, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 12, notes: "Uses search filters to view orders; reallocates supply already pegged to those orders.", next: [E01]}
+      - {id: S06, name: Refresh and plan with latest supply, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 12, notes: Retains enough supply to honor scheduled dates on orders outside the search results., next: [E01]}
+      - {id: S07, name: Configure and run scheduled plan, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 12, notes: "Set demand priority rule (default if omitted), filters for org/category/item/customer, and optional replay data set generation.", next: [E01]}
+      - {id: E01, name: Plan run complete, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 12}
+  - id: BLM-PLP-03
+    name: Review Planning Results
+    page: 17
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section 'How You Troubleshoot Problems in Planning and Analytics' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Review Planning Results", type: startEvent, lane: EMPLOYEE, page: 17, next: [S01]}
+      - {id: S01, name: Open Backlog Analysis table, type: userTask, lane: EMPLOYEE, page: 17, next: [S02]}
+      - {id: S02, name: Review individual order and set results, type: userTask, lane: EMPLOYEE, page: 17, notes: "Compare Planned vs Scheduled/Requested dates; review attributes like planned organization and shipping method; check calculated priority. For sets use Manage Set to view constituent lines.", next: [S03]}
+      - {id: S03, name: Save planning results, type: userTask, lane: EMPLOYEE, page: 18, notes: "Saving only persists results to the backlog repository for display in future sessions; it does not deliver them to Order Management.", next: [S04]}
+      - {id: S04, name: Select Full pane and open Backlog Analysis, type: userTask, lane: EMPLOYEE, page: 18, next: [S05]}
+      - {id: S05, name: Search for the order to review, type: userTask, lane: EMPLOYEE, page: 18, next: [S06]}
+      - {id: S06, name: Analyze order line in tree-table mode, type: userTask, lane: EMPLOYEE, page: 18, notes: Use Show Table icon to expand model and option class lines for CTO orders., next: [S07]}
+      - {id: S07, name: Review availability and constraint fields, type: userTask, lane: EMPLOYEE, page: 18, notes: "Check Item Availability Date, Planned Date Without Item, Improvement Potential Without Item in Days, and Constraint Rank.", next: [S08]}
+      - {id: S08, name: View graphical constraint representation, type: userTask, lane: EMPLOYEE, page: 19, next: [S09]}
+      - {id: S09, name: Review shipment or arrival set details, type: userTask, lane: EMPLOYEE, page: 19, notes: "Use normal table mode; identify sets by Set Name.", next: [S10]}
+      - {id: S10, name: Remove or add order line to set, type: userTask, lane: EMPLOYEE, page: 20, notes: "Use Manage Set action; actions on one line apply to all lines in the set.", next: [S11]}
+      - {id: S11, name: Navigate to Allocation Workbench from Backlog Analysis, type: userTask, lane: EMPLOYEE, page: 26, next: [S12]}
+      - {id: S12, name: Save navigation as an allocation scenario, type: userTask, lane: EMPLOYEE, page: 26, next: [E01]}
+      - {id: E01, name: Allocation scenario saved and ready for review, type: endEvent, lane: EMPLOYEE, page: 26}
+  - id: BLM-PLP-04
+    name: How You Troubleshoot Problems in Planning and Analytics
+    page: 27
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section contains two distinct troubleshooting areas: individual order lines/sets and backlog analytics. Each is modeled as a branch from a 'Which issue?' gateway. The first branch covers the 10 issues listed on pages 27-28; the second branch covers the 4 issues on page 29."
+    steps:
+      - {id: S01, name: Identify the planning issue, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 27, next: [S02]}
+      - {id: S02, name: "Which issue?", type: exclusiveGateway, lane: SYS_FIN, page: 27, next: [{to: S03, label: Individual Order Lines or Sets}, {to: S14, label: Backlog Analytics}]}
+      - {id: S03, name: Resolve issue for individual order lines/sets, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 27, notes: "Covers: missing Backlog Analysis table (use Open action); Refresh and Plan failure (use Run Plan or wait for current process to end in Scheduled Processes UI); no planned dates (check Error Text column); late planning (collect planning data); past-due demands not planned (adjust Past-Due Supply and Demand Considered In Days on Manage Backlog Planning Options page); high-priority demands not improving (set Enforce Current Commit to No for low-priority); some demands after scheduled date (set Enforce Current Commit to Yes); set visibility issues (use Manage Set action); missing item availability date (only needed when delayed); no sales order due to missing allocation attributes (define in Order Management or via upload); negative available supply at node (manually adjust via UI/REST and rerun plan); 'Some set lines can't be planned' error (select Manage Set, resolve specific line error, run quick simulation)", next: [E01]}
+      - {id: S14, name: Resolve issue for backlog analytics, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 29, notes: "Covers: no Scheduled data (verify/collect planning data in Plan Inputs); no Planned data (schedule Start Backlog Planning process without organization parameters); no significant difference between On Time and Lead Time tiles (review Default Demand Fulfillment Lead Time Date on Manage Backlog Planning Options page or via REST)", next: [E02]}
+      - {id: E01, name: Issue resolved for individual lines/sets, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 28}
+      - {id: E02, name: Issue resolved for backlog analytics, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 37}
+  - id: BLM-PLP-05
+    name: Release Planning Results
+    page: 29
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state which release method to choose; both are modeled as parallel options from a single gateway. The 'Schedule New Process' path includes the four listed steps (search, parameter definition, submit). System updates for OM/GOP/Supply Planning and external CSV generation are represented by a service task after either branch."
+    steps:
+      - {id: S01, name: Planning results ready to release, type: startEvent, lane: B2B_ADMIN, page: 29, next: [S02]}
+      - {id: S02, name: Choose release method, type: exclusiveGateway, lane: B2B_ADMIN, page: 29, next: [{to: S03, label: From Backlog Analysis page}, {to: S04, label: From Scheduled Processes page}]}
+      - {id: S03, name: Register results in backlog repository, type: userTask, lane: B2B_ADMIN, page: 29, notes: Use the Save Planning Results action., next: [S05]}
+      - {id: S05, name: Mark lines eligible for release, type: userTask, lane: B2B_ADMIN, page: 29, notes: Select the orders and use Mark for Release. Use Unmark for Release to undo., next: [S06]}
+      - {id: S06, name: Execute release action, type: userTask, lane: B2B_ADMIN, page: 29, notes: "Use the table-level Actions menu and select Release Planning Results (select/highlight lines for partial release).", next: [S10]}
+      - {id: S04, name: Schedule new process, type: userTask, lane: B2B_ADMIN, page: 29, notes: Click Schedule New Process action., next: [S08]}
+      - {id: S08, name: Find and configure Release Backlog Planning Results job, type: userTask, lane: B2B_ADMIN, page: 29, notes: "Search for the job, define parameter values in Process Options dialog box.", next: [S09]}
+      - {id: S09, name: Submit process run, type: userTask, lane: B2B_ADMIN, page: 29, next: [S10]}
+      - {id: S10, name: Update OM/GOP and generate CSV if applicable, type: serviceTask, lane: SYS_FIN, page: 29, app_service: Release Backlog Planning Results, next: [E01]}
+      - {id: E01, name: Results released to order management system, type: endEvent, lane: SYS_FIN, page: 29}
+  - id: BLM-PLP-06
+    name: Split Order Lines Based on Date or Ship-from Organization
+    page: 30
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state which specific backlog planning rule to select in step S03; it only refers to 'the' rule set for splitting order lines."
+    steps:
+      - {id: S00, name: "Start: Split Order Lines Based on Date or Ship-from Organization", type: startEvent, lane: ORDER_MGMT_SPEC, page: 30, next: [S01]}
+      - {id: S01, name: Verify Allow Splits setting, type: userTask, lane: ORDER_MGMT_SPEC, page: 30, notes: Ensure the Allow Splits column is set to Yes on the Backlog Analysis page. This must be done in Oracle Fusion Cloud Order Management or via the sales order FBDI file., next: [S02]}
+      - {id: S02, name: Configure minimum quantity for splitting, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 30, notes: "In the Manage Backlog Planning Rules task: set backlog planning mode to Supply chain availability search; select Split order when supply becomes available; enter a value in Minimum Quantity for Splitting.", next: [S03]}
+      - {id: S03, name: Choose split method, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 31, next: [{to: S04, label: Split by date}, {to: S05, label: Split by organization}]}
+      - {id: S04, name: Run backlog plan with date split, type: serviceTask, lane: SYS_BPM, page: 31, app_service: Backlog Planning Engine, notes: "The first fulfillment is released when available units equal or exceed the minimum quantity; subsequent fulfillments occur as remaining supply becomes available.", next: [E01]}
+      - {id: S05, name: Clear Requested Ship from Organization for lines to split, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 32, notes: Required before running the backlog plan when splitting by organization., next: [S06]}
+      - {id: S06, name: Run backlog plan with organization split, type: serviceTask, lane: SYS_BPM, page: 32, app_service: Backlog Planning Engine, notes: "Split supported only when full supply is available across two or more organizations; up to 10 different ship-from organizations can be used.", next: [E02]}
+      - {id: E01, name: Order lines split by date, type: endEvent, lane: SYS_BPM, page: 32}
+      - {id: E02, name: Order lines split by organization, type: endEvent, lane: SYS_BPM, page: 32}
+- id: BLM-SCA
+  name: Simulate Changes to Attribute Values
+  chapter: 4
+  page: 33
+  processes:
+  - id: BLM-SCA-01
+    name: When to Override Demand Priority
+    page: 33
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes a configuration choice: setting Override Priority to override the standard demand priority rule without changing the sequence; it also mentions that other orders' calculated priorities remain unchanged and warns that redistributing supply may worsen results for lower-priority orders."
+    steps:
+      - {id: S01, name: Determine if a critical order needs override, type: startEvent, lane: DEMAND_PLANNER, page: 33, next: [S02]}
+      - {id: S02, name: "Which override approach to use?", type: exclusiveGateway, lane: DEMAND_PLANNER, page: 33, next: [{to: S03, label: Use Override Priority}, {to: S04, label: Keep standard priority}]}
+      - {id: S03, name: "Set an Override Priority value (e.g., 1)", type: userTask, lane: DEMAND_PLANNER, page: 33, notes: "Overrides the standard demand priority rule for that specific order; other orders keep their original calculated priorities.", next: [S05]}
+      - {id: S04, name: Use standard demand priority rules, type: userTask, lane: DEMAND_PLANNER, page: 33, notes: Orders are prioritized based on the normal demand priority rule and calculated in multiples of 10., next: [E01]}
+      - {id: S05, name: Run backlog plan with override applied, type: serviceTask, lane: SYS_FIN, page: 33, app_service: Backlog Planning Engine, notes: "The system applies the override and redistributes supply; a note warns that results for low-priority orders could worsen due to redistribution.", next: [E01]}
+      - {id: E01, name: Planning complete, type: endEvent, lane: DEMAND_PLANNER, page: 33}
+  - id: BLM-SCA-02
+    name: When to Decommit Orders or Prevent Order Fulfillment
+    page: 33
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes two distinct backlog planning attributes used to control supply allocation: Enforce Current Commit (which can lock or release a demand's supply) and Pull-in Enabled (which determines whether a demand can be improved beyond its scheduled date). The process is modeled as the configuration of these two independent options."
+    steps:
+      - {id: S00, name: "Start: When to Decommit Orders or Prevent Order Fulfillment", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 33, next: [S01]}
+      - {id: S01, name: "Which backlog planning attribute to configure?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 33, next: [{to: S02, label: Enforce Current Commit}, {to: S04, label: Pull-in Enabled}]}
+      - {id: S02, name: Set Enforce Current Commit value, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 33, notes: "If set to Yes: the scheduled date is retained as the planned date and supply is not reallocated. If set to No: supply can be reallocated to other orders, which may increase this order's planned delay.", next: [E01]}
+      - {id: S04, name: Set Pull-in Enabled value, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 34, notes: "If set to No: the scheduled date is retained as the planned date and the order cannot be improved. If left as Yes: the order can be improved up until its requested date.", next: [E02]}
+      - {id: E01, name: Enforce Current Commit configured, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 34}
+      - {id: E02, name: Pull-in Enabled configured, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 34}
+  - id: BLM-SCA-03
+    name: Example of How Decommitting Orders Impacts Planning Results
+    page: 34
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-SCA-04
+    name: Example of How Preventing An Order's Improvement Impacts Planning Results
+    page: 35
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-SCA-05
+    name: When to Lock or Override Planning Results
+    page: 38
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S00, name: "Start: When to Lock or Override Planning Results", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 38, next: [S01]}
+      - {id: S01, name: Evaluate planned values after plan run, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, next: [{to: S02, label: Satisfactory}, {to: S03, label: Unsatisfactory}]}
+      - {id: S02, name: Lock Planning Results, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: Freeze the Planned values so they are retained when the plan is rerun., next: [E01]}
+      - {id: S03, name: Override Planning Result, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: Manually specify Planned values for the line., next: [E02]}
+      - {id: E01, name: Planned values locked, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 38}
+      - {id: E02, name: Planned values overridden, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 38}
+  - id: BLM-SCA-06
+    name: How You Review Sets and Resolve Item Constraints
+    page: 38
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section 'When to Manually Override Supply Allocation Results' is excluded as it describes a different task (adding measures and refreshing/planning) rather than the review and resolution of set constraints. The note about Oracle Fusion Cloud Order Management lines being unremovable is included in S04."
+    steps:
+      - {id: S00, name: "Start: How You Review Sets and Resolve Item Constraints", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 38, next: [S01]}
+      - {id: S01, name: Select order and click Manage Set, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, next: [S02]}
+      - {id: S02, name: Compare Planned Date and Item Availability Date, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: The planned date for a set depends on the latest item availability date., next: [S03]}
+      - {id: S03, name: Click View Constraints button, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: Provides a graphical depiction of constraining items., next: [S04]}
+      - {id: S04, name: Review Constraint Rank values, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: Identifies which items are more constraining., next: [S05]}
+      - {id: S05, name: Review Planned Date Without Item values, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: "Shows the set's planned date if certain constraining items are removed.", next: [S06]}
+      - {id: S06, name: Review Improvement Potential Without Item in Days, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: Shows how much the planned date improves if certain constraining items are removed., next: [S07]}
+      - {id: S07, name: Remove a constraining item from the set, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: "Use Remove from Set action. Note: lines sourced from Oracle Fusion Cloud Order Management cannot be removed.", next: [S08]}
+      - {id: S08, name: Add a previously removed item back to the set, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 39, notes: Use Add Back to Set action., next: [E01]}
+      - {id: E01, name: Set reviewed and constraints resolved, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 39}
+  - id: BLM-SCA-07
+    name: Example of How You Resolve Item Constraints Within A Set
+    page: 39
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-SCA-08
+    name: When to Manually Override Supply Allocation Results
+    page: 39
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state what a 'satisfactory' result looks like; it only mentions saving after results are satisfactory."
+    steps:
+      - {id: S00, name: "Start: When to Manually Override Supply Allocation Results", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 39, next: [S01]}
+      - {id: S01, name: Identify inequitable allocation across nodes at the same level, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 39, next: [S02]}
+      - {id: S02, name: Add the Manual Allocation measure to your allocation scenario, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 39, next: [S03]}
+      - {id: S03, name: Enter a value in the target date column for the measure row, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 39, next: [S04]}
+      - {id: S04, name: Run Refresh and Plan, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 39, next: [S05]}
+      - {id: S05, name: Save planning results if satisfactory, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 39, next: [E01]}
+      - {id: E01, name: Planning results saved or rerun if not satisfactory, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 39}
+  - id: BLM-SCA-09
+    name: Example of How Equitable Manual Allocation Impacts Planning Results
+    page: 40
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+- id: BLM-DPR
+  name: Demand Priority Rules
+  chapter: 5
+  page: 41
+  processes:
+  - id: BLM-DPR-01
+    name: Overview of Demand Priority Rules
+    page: 41
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-DPR-02
+    name: Define a Demand Priority Rule
+    page: 41
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S00, name: "Start: Define a Demand Priority Rule", type: startEvent, lane: DEMAND_PLANNER, page: 41, next: [S01]}
+      - {id: S01, name: Navigate to Backlog Management work area, type: userTask, lane: DEMAND_PLANNER, page: 41, next: [S02]}
+      - {id: S02, name: Open Tasks panel and select Manage Demand Priority Rules link, type: userTask, lane: DEMAND_PLANNER, page: 41, next: [S03]}
+      - {id: S03, name: Select action on Manage Demand Priority Rules page, type: exclusiveGateway, lane: DEMAND_PLANNER, page: 41, next: [{to: S04, label: Create}, {to: S05, label: Duplicate}, {to: S06, label: Edit}]}
+      - {id: S04, name: Provide name and optional description for new rule, type: userTask, lane: DEMAND_PLANNER, page: 41, next: [S07]}
+      - {id: S05, name: Duplicate existing rule and update name if needed, type: userTask, lane: DEMAND_PLANNER, page: 41, notes: "When duplicating a rule (e.g., Rule XY_Z), the duplicate's name defaults to Copy of Rule XY_Z but can be changed.", next: [S07]}
+      - {id: S06, name: Edit existing demand priority rule, type: userTask, lane: DEMAND_PLANNER, page: 41, next: [S07]}
+      - {id: S07, name: Add demand priority attributes and set sort order, type: userTask, lane: DEMAND_PLANNER, page: 41, notes: "In the Attribute column select a demand priority attribute (multiple allowed). In Sort Order specify the prioritization order.", next: [S08]}
+      - {id: S08, name: Review and adjust attribute ranking, type: userTask, lane: DEMAND_PLANNER, page: 41, notes: Click an attribute row and use Move buttons to reorder the list., next: [E01]}
+      - {id: E01, name: Demand priority rule saved, type: endEvent, lane: DEMAND_PLANNER, page: 41}
+  - id: BLM-DPR-03
+    name: How User-Defined Demand Priority Attributes Are Added
+    page: 41
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-DPR-04
+    name: How Demand Priority Is Calculated Using Demand Priority Rules
+    page: 42
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+- id: BLM-BPR
+  name: Backlog Planning Rules
+  chapter: 6
+  page: 45
+  processes:
+  - id: BLM-BPR-01
+    name: Overview of Backlog Planning Rules
+    page: 45
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-BPR-02
+    name: Backlog Planning Modes
+    page: 45
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes two distinct configuration tasks: selecting a planning mode and assigning rules to entities (item, category, organization). The granularity of the assignment bases determines which rule is used when multiple are applicable. A note in the guide mentions that backlog planning rules share data with ATP rules in Oracle Global Order Promising."
+    steps:
+      - {id: S01, name: Define a backlog planning mode, type: startEvent, lane: SCM_APP_ADMIN, page: 45, next: [S02]}
+      - {id: S02, name: "Which backlog planning mode to configure?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 45, next: [{to: S03, label: Supply Chain Availability Search}, {to: S04, label: Lead Time Based}, {to: S05, label: Infinite Availability Based}]}
+      - {id: S03, name: Configure Supply Chain Availability Search mode, type: userTask, lane: SCM_APP_ADMIN, page: 46, notes: "Used for high-value or highly constrained items. Requires specifying whether to search components/resources, supply/demand types, infinite availability fence lead time, and past-due demand/supply time fences.", next: [S06]}
+      - {id: S04, name: Configure Lead Time Based mode, type: userTask, lane: SCM_APP_ADMIN, page: 46, notes: "Used for made-to-order items. Select one lead time attribute: Total, Cumulative manufacturing, Cumulative total, or User-defined.", next: [S06]}
+      - {id: S05, name: Configure Infinite Availability Based mode, type: userTask, lane: SCM_APP_ADMIN, page: 46, notes: "Used for easily available or low-value items. Bypasses supply consideration; planned date is the requested date (Shipment/Arrival) unless transit lead times are violated.", next: [S06]}
+      - {id: S06, name: Assign backlog planning rule to entity, type: userTask, lane: SCM_APP_ADMIN, page: 45, notes: "Associate the rule with an item, category, organization, or a specific item from an organization. The override sequence is: Item and Organization > Item > Category > Organization.", next: [E01]}
+      - {id: E01, name: Backlog planning rule defined and assigned, type: endEvent, lane: SCM_APP_ADMIN, page: 47}
+  - id: BLM-BPR-03
+    name: Backlog Planning Rule Precedence
+    page: 47
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes a system override sequence based on assignment granularity rather than a user procedure; this is modeled as a configuration flow where each branch represents one of the four possible backlog planning rule assignments."
+    steps:
+      - {id: S00, name: "Start: Backlog Planning Rule Precedence", type: startEvent, lane: SCM_APP_ADMIN, page: 47, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 47, next: [{to: S02, label: Item and Organization}, {to: S03, label: Item}, {to: S04, label: Category}, {to: S05, label: Organization}]}
+      - {id: S02, name: Set Item and Organization rule, type: userTask, lane: SCM_APP_ADMIN, page: 47, notes: "Most specific assignment; overrides all other applicable rules.", next: [E01]}
+      - {id: S03, name: Set Item rule, type: userTask, lane: SCM_APP_ADMIN, page: 47, notes: Overrides Category and Organization rules., next: [E01]}
+      - {id: S04, name: Set Category rule, type: userTask, lane: SCM_APP_ADMIN, page: 47, notes: Overrides Organization rules., next: [E01]}
+      - {id: S05, name: Set Organization rule, type: userTask, lane: SCM_APP_ADMIN, page: 47, notes: "Least specific assignment; used only if no more specific rule exists.", next: [E01]}
+      - {id: E01, name: Rule applied based on granularity, type: endEvent, lane: SYS_FIN, page: 47}
+  - id: BLM-BPR-04
+    name: How Supply is Considered in the Infinite Availability Based Mode
+    page: 47
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-BPR-05
+    name: How Supply Is Considered in the Lead Time Based Mode
+    page: 48
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-BPR-06
+    name: How Supply Is Considered in the Supply Chain Availability Search Mode
+    page: 49
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-BPR-07
+    name: Supply Chain Availability Search Options
+    page: 50
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide recommends defining an infinite availability time fence to avoid memory issues; if omitted, a one-year horizon is used by default."
+    steps:
+      - {id: S01, name: Start backlog planning rule configuration, type: startEvent, lane: SCM_APP_ADMIN, page: 50, next: [S02]}
+      - {id: S02, name: Configure Search Components and Resources, type: userTask, lane: SCM_APP_ADMIN, page: 50, notes: "Select the checkbox to allow the process to consider making the item using components/resources when not available at a requested location; respects calendars, lead times, and capacities.", next: [S03]}
+      - {id: S03, name: Configure Truncate Order Fulfillment Quantity to Nearest Integer, type: userTask, lane: SCM_APP_ADMIN, page: 50, notes: "Select the checkbox so split quantities are integer values of ordered UOM; prevents splitting into decimal values due to fractional component availability or UOM conversion.", next: [S04]}
+      - {id: S04, name: Configure Infinite Availability Time Fence, type: userTask, lane: SCM_APP_ADMIN, page: 51, notes: "Select one of four lead time types: Total lead time, Cumulative manufacturing lead time, Cumulative total lead time, or User-defined lead time.", next: [S05]}
+      - {id: S05, name: Configure Past-Due Demand Considered, type: userTask, lane: SCM_APP_ADMIN, page: 51, notes: "Specify the number of days of past-due demand to include; if omitted, all demands before horizon start are ignored.", next: [S06]}
+      - {id: S06, name: Configure Past-Due Supply Considered, type: userTask, lane: SCM_APP_ADMIN, page: 51, notes: "Specify the number of days of past-due supply to include; if omitted, all supplies before horizon start are ignored.", next: [E01]}
+      - {id: E01, name: Backlog planning rule configuration complete, type: endEvent, lane: SCM_APP_ADMIN, page: 52}
+- id: BLM-SAR
+  name: Supply Allocation Rules
+  chapter: 7
+  page: 53
+  processes:
+  - id: BLM-SAR-01
+    name: Overview of Supply Allocation Rules
+    page: 53
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-SAR-02
+    name: Define a Supply Allocation Rule
+    page: 53
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state which user role performs these actions; they are modeled as SCM_OPS based on the module context."
+    steps:
+      - {id: S00, name: "Start: Define a Supply Allocation Rule", type: startEvent, lane: SCM_OPS, page: 53, next: [S01]}
+      - {id: S01, name: Open Manage Supply Allocation Rules task, type: userTask, lane: SCM_OPS, page: 53, next: [S02]}
+      - {id: S02, name: Select Create from Actions menu, type: userTask, lane: SCM_OPS, page: 53, next: [S03]}
+      - {id: S03, name: Enter rule name and select Specification Type, type: userTask, lane: SCM_OPS, page: 53, notes: "Specification Type can be Number or Percentage. If Number is selected, the allocation may also be defined via REST service using the Specified Allocation attribute.", next: [S04]}
+      - {id: S04, name: Define allocation target windows, type: userTask, lane: SCM_OPS, page: 54, notes: Add each window with a start and end date., next: [S05]}
+      - {id: S05, name: Define allocation targets for each window, type: userTask, lane: SCM_OPS, page: 54, notes: "For each target: add a node, set percentage and rank (0 or null is highest). Set stealing protection. Rank and stealing values must be the same across all time buckets.", next: [S06]}
+      - {id: S06, name: Define date range for shipping history, type: userTask, lane: SCM_OPS, page: 54, next: [S07]}
+      - {id: S07, name: Define the allocation assignment, type: userTask, lane: SCM_OPS, page: 54, notes: "Select basis (Item, Organization, Category, or combination) and specify the corresponding values.", next: [S08]}
+      - {id: S08, name: Save rule, type: userTask, lane: SCM_OPS, page: 54, next: [E01]}
+      - {id: E01, name: Rule saved successfully, type: endEvent, lane: SCM_OPS, page: 54}
+  - id: BLM-SAR-03
+    name: How Node Allocation Is Used
+    page: 55
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+- id: BLM-SRB
+  name: Sourcing Rules, Bills of Distribution, and Assignment Sets
+  chapter: 8
+  page: 57
+  processes:
+  - id: BLM-SRB-01
+    name: Sourcing Rules and Bills of Distribution in Backlog Management
+    page: 57
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state which system is used to create or maintain these objects; they are assumed to be within the Backlog Management work area as described in the guide."
+    steps:
+      - {id: S00, name: "Start: Sourcing Rules and Bills of Distribution in Backlog Management", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 58, next: [S01]}
+      - {id: S01, name: Determine sourcing strategy and assignment set needs, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 58, notes: "Envision the assignment set first; decide which global/local rules or bills of distribution are needed while minimizing maintenance.", next: [S02]}
+      - {id: S02, name: Choose a sourcing rule type for each source, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 57, next: [{to: S03, label: Buy from}, {to: S04, label: Make at}, {to: S05, label: Transfer from}]}
+      - {id: S03, name: Configure Buy from source, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 57, notes: Specify the supplier and supplier site., next: [S06]}
+      - {id: S04, name: Configure Make at source, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 57, notes: Specify the manufacturing organization., next: [S06]}
+      - {id: S05, name: Configure Transfer from source, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 57, notes: Specify the organization from which items will be transferred., next: [S06]}
+      - {id: S06, name: Define sourcing rule details, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 58, notes: "Set global/local rules, effectivity dates (multiple non-overlapping ranges), source ranks (lowest first), quantity specifications (from, less-than, or both), and allocation percentages (must sum to 100%).", next: [S07]}
+      - {id: S07, name: Create a bill of distribution instead of multiple local rules, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 58, notes: Optional choice for scenarios with material flowing through three or more organizations., next: [E01]}
+      - {id: E01, name: Sourcing rules and bills of distribution defined, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 59}
+  - id: BLM-SRB-02
+    name: How Assignment Set Hierarchy Determines Which Sourcing Rule Is Used in Backlog Management
+    page: 60
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-SRB-03
+    name: How Assignment Sets, Sourcing Rules, and Bills of Distribution Work Together in Backlog Management
+    page: 62
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide describes three independent management activities: creating a new assignment set, editing an existing one (via page or worksheet), and using the spreadsheet editor for bulk changes. The process branches at S03 to each path."
+    steps:
+      - {id: S01, name: Start backlog management setup, type: startEvent, lane: SCM_OPS, page: 62, next: [S02]}
+      - {id: S02, name: Choose management action, type: exclusiveGateway, lane: SCM_OPS, page: 62, next: [{to: S03, label: Create new set}, {to: S04, label: Edit existing set}, {to: S05, label: Use spreadsheet editor}]}
+      - {id: S03, name: Create new assignment set, type: userTask, lane: SCM_OPS, page: 62, notes: "Use the Manage Assignment Sets task in Global Order Promising. A catalog must be specified; otherwise MSC_SRC_ASSIGNMENT_CATALOG is used.", next: [E01]}
+      - {id: S04, name: Edit existing assignment set, type: userTask, lane: SCM_OPS, page: 63, notes: Can be done on the Edit Assignment Set page or by selecting edit in worksheet while on Manage Assignment Sets., next: [E02]}
+      - {id: S05, name: Edit via spreadsheet, type: userTask, lane: SCM_OPS, page: 63, notes: Requires selecting an assignment set first. Use the Edit in Spreadsheet button on the Manage Assignments Sets page., next: [E03]}
+      - {id: E01, name: New set created, type: endEvent, lane: SCM_OPS, page: 62}
+      - {id: E02, name: Existing set updated, type: endEvent, lane: SCM_OPS, page: 63}
+      - {id: E03, name: Spreadsheet edits complete, type: endEvent, lane: SCM_OPS, page: 63}
+  - id: BLM-SRB-04
+    name: Specify Catalogs for Assignment Sets
+    page: 63
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The process ends at the last supported step before the 'How You Edit a Backlog Planning Assignment Set Within a Spreadsheet' heading; that section is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Specify Catalogs for Assignment Sets", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 63, next: [S01]}
+      - {id: S01, name: Open Manage Assignment Sets in Global Order Promising, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, next: [S02]}
+      - {id: S02, name: Decide which catalog to use for the assignment set, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 63, next: [{to: S03, label: Specific catalog}, {to: S04, label: Use default profile option}]}
+      - {id: S03, name: Select the specific catalog for the assignment set, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, notes: The chosen catalog determines which categories are used in the assignment set and links sourcing assignments to those categories., next: [E01]}
+      - {id: S04, name: Use Catalog for Sourcing Assignments profile option, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, notes: "If no catalog is specified, the system uses the MSC_SRC_ASSIGNMENT_CATALOG profile option.", next: [E01]}
+      - {id: E01, name: Assignment set created with catalog specified, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 63}
+  - id: BLM-SRB-05
+    name: How You Edit a Backlog Planning Assignment Set Within a Spreadsheet
+    page: 63
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section includes a definition of catalogs and their structures (flat, one level, or hierarchical), which is not part of the editing procedure; that information is omitted from the flow."
+    steps:
+      - {id: S00, name: "Start: How You Edit a Backlog Planning Assignment Set Within a Spreadsheet", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 63, next: [S01]}
+      - {id: S01, name: Navigate to Manage Assignment Sets in Order Promising, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, next: [S02]}
+      - {id: S02, name: Select an assignment set to manage, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, notes: Required before the Edit in Spreadsheet option becomes available, next: [S03]}
+      - {id: S03, name: Choose how to edit the assignment set, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 63, next: [{to: S04, label: Edit Assignment Set page}, {to: S05, label: Edit in worksheet}]}
+      - {id: S04, name: Use the Edit Assignment Set page to make changes, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, notes: Used for editing existing sourcing assignments or making changes at the assignment level and attributes, next: [E01]}
+      - {id: S05, name: Use the Edit in Spreadsheet button, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, notes: "Opens a worksheet to add, edit, or delete sourcing rule or bill of distribution assignments for the selected set", next: [E01]}
+      - {id: E01, name: Assignment set updated, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 63}
+- id: BLM-SNM
+  name: Supply Network Model
+  chapter: 9
+  page: 65
+  processes:
+  - id: BLM-SNM-01
+    name: How You Maintain Your Network Supply Model for Backlog Management
+    page: 65
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section concludes at the end of page 65; the 'Past Due Sales Order Days Parameter' heading and subsequent text are excluded as they belong to a different process."
+    steps:
+      - {id: S00, name: "Start: How You Maintain Your Network Supply Model for Backlog Management", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 65, next: [S01]}
+      - {id: S01, name: Navigate to Maintain Supply Network Model, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 65, next: [S02]}
+      - {id: S02, name: Review Organization tab data, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 65, notes: Includes reviewing organizations and associated time zones for all source systems., next: [S03]}
+      - {id: S03, name: Configure drop ship validation organization, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 65, notes: "Select one organization per source system as the drop ship validation organization; a calendar may also be assigned.", next: [S04]}
+      - {id: S04, name: Review Customer and Supplier tabs, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 65, notes: "Assign time zones to customer sites and supplier sites; if missing, they default to the associated organization's zone.", next: [S05]}
+      - {id: S05, name: Review Carrier and Interlocation Shipping Locations tabs, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 65, notes: "Review collected data on carriers, shipping methods, and transit times.", next: [E01]}
+      - {id: E01, name: Network Supply Model reviewed, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 65}
+  - id: BLM-SNM-02
+    name: Past Due Sales Order Days Parameter
+    page: 65
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state a required value for Past Due Sales Order Days; it provides two examples (30 days and an unset/default scenario) to illustrate how the parameter affects collection. The calculation of 62 days in the 'Important Thing' section is presented as a specific example for a June-to-July planning window, not as a general rule."
+    steps:
+      - {id: S00, name: "Start: Past Due Sales Order Days Parameter", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 65, next: [S01]}
+      - {id: S01, name: Navigate to Maintain Supply Network Model, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 65, next: [S02]}
+      - {id: S02, name: Set the Past Due Sales Order Days parameter, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 65, notes: Located in the Organization tab of the Maintain Supply Network task. Determines how many days back from the collection run date open and shipped orders are collected., next: [E01]}
+      - {id: E01, name: Parameter configured, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 65}
+  - id: BLM-SNM-03
+    name: Associate Calendars with Supplier Sites
+    page: 66
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The process stops at the end of the 'Associate Calendars with Supplier Sites' section; the following heading marks a different process and is excluded."
+    steps:
+      - {id: S00, name: "Start: Associate Calendars with Supplier Sites", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 66, next: [S01]}
+      - {id: S01, name: Navigate to Maintain Supply Network Model page, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 66, next: [S02]}
+      - {id: S02, name: Select a calendar from the list of collected calendars in the Supplier Site Calendar column, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 66, notes: This field can only be edited if the supplier row contains a supplier site., next: [S03]}
+      - {id: S03, name: Use selected calendar when ASL calendar is blank, type: serviceTask, lane: SYS_FIN, page: 66, app_service: Supply Planning Engine, notes: "The planning process uses the calendar from Maintain Supply Network Model if the approved supplier list calendar for the site-item is blank; otherwise it uses that.", next: [E01]}
+      - {id: E01, name: End of association process, type: endEvent, lane: SYS_FIN, page: 66}
+  - id: BLM-SNM-04
+    name: How You Define the Approved Supplier List for Supply Chain Planning
+    page: 66
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section contains three distinct configuration paths: setting a supplier site calendar, choosing which source to use for ASL data (Flat File vs Procurement), and selecting which additional attributes to define via CSV. The 'Past Due' paragraph is an operational warning about parameter values rather than a setup procedure."
+    steps:
+      - {id: S00, name: "Start: How You Define the Approved Supplier List for Supply Chain Planning", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 66, next: [S01]}
+      - {id: S01, name: Associate supplier site calendar, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 66, next: [S02]}
+      - {id: S02, name: Select ASL data source, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 67, next: [{to: S03, label: Flat File}, {to: S04, label: Oracle Procurement}]}
+      - {id: S03, name: Load ASL from flat file, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 67, notes: "Use the Approved Supplier List CSV template (ScpApprovedSupplierListImportTemplate.xlsm).", next: [S05]}
+      - {id: S04, name: Define ASL in Oracle Procurement, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 67, notes: "Attributes include Supplier, Supplier site, Minimum order quantity, and Fixed lot multiple.", next: [S05]}
+      - {id: S05, name: Define additional attributes via CSV, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 67, notes: "Attributes include Item-supplier lead time, Supplier capacity calendar, and Daily supplier capacity.", next: [E01]}
+      - {id: E01, name: ASL defined for supply planning, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 67}
+  - id: BLM-SNM-05
+    name: Promise Sales Orders in Your Drop Ship Flow
+    page: 67
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The first section of the guide describes how to load and define Approved Supplier Lists (ASL) from CSV or Oracle Procurement; this is a prerequisite setup for supply planning rather than part of the drop ship flow procedure. The second section, 'Promise Sales Orders in Your Drop Ship Flow', contains the three steps modeled here."
+    steps:
+      - {id: S00, name: "Start: Promise Sales Orders in Your Drop Ship Flow", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 67, next: [S01]}
+      - {id: S01, name: Create global sourcing rule, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 67, next: [S02]}
+      - {id: S02, name: Create assignment to sourcing rule, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 67, next: [S03]}
+      - {id: S03, name: Display Drop Ship Validation Organization attribute, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 67, notes: "In the Search Results area of Maintain Supply Network Model: click View > Columns and display the Drop Ship Validation Organization attribute.", next: [S04]}
+      - {id: S04, name: Create validation organization for drop shipment, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 67, next: [E01]}
+      - {id: E01, name: Drop ship flow configured, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 67}
+  - id: BLM-SNM-06
+    name: Set Up a Drop Shipment Validation Organization
+    page: 68
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide specifies that only one organization can be enabled per source system as the drop shipment validation organization and warns against using a standard inventory organization with transactions; if the item master has transactions, a new organization must be created instead."
+    steps:
+      - {id: S00, name: "Start: Set Up a Drop Shipment Validation Organization", type: startEvent, lane: SCM_APP_ADMIN, page: 68, next: [S01]}
+      - {id: S01, name: Define an item organization in Product Information Management, type: userTask, lane: SCM_APP_ADMIN, page: 68, next: [S02]}
+      - {id: S02, name: Enable the new item organization for collection from Oracle Fusion, type: userTask, lane: SCM_APP_ADMIN, page: 69, next: [S03]}
+      - {id: S03, name: Run collections to collect organization entities, type: serviceTask, lane: SYS_IT, page: 69, app_service: Organization Collection, next: [S04]}
+      - {id: S04, name: Navigate to Supply Chain Planning and open Maintain Supply Network Model, type: userTask, lane: SCM_APP_ADMIN, page: 69, next: [S05]}
+      - {id: S05, name: Select Drop Ship Validation Organization in the Organizations region, type: userTask, lane: SCM_APP_ADMIN, page: 69, next: [E01]}
+      - {id: E01, name: Drop shipment validation organization setup complete, type: endEvent, lane: SCM_APP_ADMIN, page: 69}
+  - id: BLM-SNM-07
+    name: Use Order Shipment Cutoff Time
+    page: 69
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide specifies that cutoff times must be in 24-hour format and are applied in the local time zone of the ship-from organization; they only apply when the order is in the last leg of fulfillment (not during inter-organization transfers) and not if the original planned ship date is a different day than the current date."
+    steps:
+      - {id: S00, name: "Start: Use Order Shipment Cutoff Time", type: startEvent, lane: SCM_OPS, page: 69, next: [S01]}
+      - {id: S01, name: Open Maintain Supply Network Model task, type: userTask, lane: SCM_OPS, page: 69, next: [S02]}
+      - {id: S02, name: Select the cutoff level to configure, type: exclusiveGateway, lane: SCM_OPS, page: 69, next: [{to: S03, label: Organization}, {to: S04, label: Carrier}, {to: S05, label: Shipping combinations}]}
+      - {id: S03, name: Set cutoff at Organization level, type: userTask, lane: SCM_OPS, page: 70, notes: Search for the organization on the Organization tab and set the Order Shipment Cutoff Time., next: [S06]}
+      - {id: S04, name: Set cutoff at Carrier level, type: userTask, lane: SCM_OPS, page: 70, notes: Search for the carrier on the Carrier tab and set the Order Shipment Cutoff Time., next: [S06]}
+      - {id: S05, name: Set cutoff for shipping combinations, type: userTask, lane: SCM_OPS, page: 70, notes: "On the Interlocation Shipping Networks tab, search for the ship-from organization, shipping method, destination combination and set the Order Shipment Cutoff Time.", next: [S06]}
+      - {id: S06, name: Save changes, type: userTask, lane: SCM_OPS, page: 70, next: [E01]}
+      - {id: E01, name: Cutoff defined, type: endEvent, lane: SCM_OPS, page: 70}
+  - id: BLM-SNM-08
+    name: Use Pick-pack Lead Time
+    page: 70
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section includes two distinct configuration tasks: setting Order Shipment Cutoff Time and setting Pick-pack Lead Time, each with multiple levels (Carrier, Organization, Interlocation Shipping Networks). The guidance notes that if both are defined, the cutoff time is respected; otherwise pick-pack lead time is added to the supply available date. Values must be whole numbers for lead time and 24-hour format for cutoff."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: SCM_OPS, page: 70, next: [S02]}
+      - {id: S02, name: "Which cutoff level to configure?", type: exclusiveGateway, lane: SCM_OPS, page: 70, next: [{to: S03, label: Carrier}, {to: S04, label: Interlocation Shipping Networks}]}
+      - {id: S03, name: Set carrier cutoff time, type: userTask, lane: SCM_OPS, page: 70, notes: Search for the carrier on the Carrier tab and set Order Shipment Cutoff Time in 24-hour format., next: [S05]}
+      - {id: S04, name: Set interlocation cutoff time, type: userTask, lane: SCM_OPS, page: 71, notes: "Search for the ship-from organization, shipping method, and destination combination on the Interlocation Shipping Networks tab.", next: [S05]}
+      - {id: S05, name: Save cutoff changes, type: userTask, lane: SCM_OPS, page: 71, next: [S06]}
+      - {id: S06, name: "Which pick-pack level to configure?", type: exclusiveGateway, lane: SCM_OPS, page: 71, next: [{to: S07, label: Organization}, {to: S08, label: Carrier}, {to: S09, label: Interlocation Shipping Networks}]}
+      - {id: S07, name: Set organization pick-pack lead time, type: userTask, lane: SCM_OPS, page: 71, notes: Navigate to the Organization tab and set the whole number value., next: [S10]}
+      - {id: S08, name: Set carrier pick-pack lead time, type: userTask, lane: SCM_OPS, page: 71, notes: Navigate to the Carrier tab and set the whole number value., next: [S10]}
+      - {id: S09, name: Set interlocation pick-pack lead time, type: userTask, lane: SCM_OPS, page: 72, notes: "Navigate to the Interlocation Shipping Networks tab and set for the selected source, destination, and carrier combination.", next: [S10]}
+      - {id: S10, name: Save pick-pack changes, type: userTask, lane: SCM_OPS, page: 72, next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: SCM_OPS, page: 72}
+  - id: BLM-SNM-09
+    name: Set Up Drop Shipment Sourcing Rules
+    page: 73
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state which specific system is used for creation; a generic sourcing rule setup is modeled instead of the two options listed under 'Create Drop Shipment Sourcing Rules'. The assignment levels are restricted to item, category, customer site, region/zone, and all locations per page 73."
+    steps:
+      - {id: S00, name: "Start: Set Up Drop Shipment Sourcing Rules", type: startEvent, lane: SCM_APP_ADMIN, page: 74, next: [S01]}
+      - {id: S01, name: Define a global sourcing rule, type: userTask, lane: SCM_APP_ADMIN, page: 74, next: [S02]}
+      - {id: S02, name: Assign the global sourcing rule to an assignment level, type: userTask, lane: SCM_APP_ADMIN, page: 74, notes: "Valid levels: item, category, customer site, region/zone, and all locations. Cannot assign the rule to an organization.", next: [E01]}
+      - {id: E01, name: Drop shipment sourcing rules created, type: endEvent, lane: SCM_APP_ADMIN, page: 74}
+- id: BLM-PDC
+  name: Planning Data Collections
+  chapter: 10
+  page: 75
+  processes:
+  - id: BLM-PDC-01
+    name: Overview of Data Collections for Supply Chain Planning
+    page: 75
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+  - id: BLM-PDC-02
+    name: Global Entities
+    page: 77
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes a configuration choice (Collection Type) with three mutually exclusive options: Targeted, Net change, and Automatic selection. Each branch reflects the specific behavior described for that option."
+    steps:
+      - {id: S01, name: Select Collection Type, type: startEvent, lane: SCM_OPS, page: 78, next: [S02]}
+      - {id: S02, name: "Which collection type to use?", type: exclusiveGateway, lane: SCM_OPS, page: 78, next: [{to: S03, label: Targeted}, {to: S04, label: Net change}, {to: S05, label: Automatic selection}]}
+      - {id: S03, name: Perform a complete refresh of the data in the repository, type: userTask, lane: SCM_OPS, page: 78, notes: "Existing data for selected entities is deleted and replaced by newly collected data. Only option for Item Costs, Resource Availability, Fiscal Calendars, and all Shipment/Booking History.", next: [E01]}
+      - {id: S04, name: Collect changed or new data incrementally, type: userTask, lane: SCM_OPS, page: 78, notes: "Faster than Targeted; used after a full refresh to keep data current. Cannot select demand planning data with this type.", next: [E01]}
+      - {id: S05, name: Let the system decide the collection type per entity, type: userTask, lane: SCM_OPS, page: 78, notes: "System evaluates factors like last collected date. Manual selection or predefined templates allowed; no changes to Reference Data/Demand Planning tabs if using a template.", next: [E01]}
+      - {id: E01, name: Collection type selected, type: endEvent, lane: SCM_OPS, page: 78}
+  - id: BLM-PDC-03
+    name: Data Collection Types for Supply Chain Planning
+    page: 78
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide lists three entities (Supplier Capacity, Suppliers and Supplier Sites, Units of Measure and UOM Conversions) but does not provide a procedure for configuring them; they are treated as the scope of the collection type selection. The 'Net change' branch notes that demand planning data cannot be selected with Net Change."
+    steps:
+      - {id: S01, name: Select Collection Type, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 78, next: [S02]}
+      - {id: S02, name: "Which collection type to use?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 78, next: [{to: S03, label: Targeted}, {to: S04, label: Net change}, {to: S05, label: Automatic selection}]}
+      - {id: S03, name: Set collection type to Targeted, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 78, notes: "Used for complete refresh; deletes existing data and replaces with new. Required for Item Costs, Resource Availability, Fiscal Calendars, and all Shipment/Booking History.", next: [E01]}
+      - {id: S04, name: Set collection type to Net change, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 78, notes: "Incremental collection of changed/new data. Faster than Targeted; cannot select demand planning data in this mode.", next: [E01]}
+      - {id: S05, name: Set collection type to Automatic selection, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 78, notes: "Planning process decides per entity based on factors like last collected date. If using a predefined template, Reference Data/Demand Planning/Supply Planning tabs are locked.", next: [E01]}
+      - {id: E01, name: Collection type configured, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 79}
+  - id: BLM-PDC-04
+    name: Manage Planning Source Systems for Data Collections
+    page: 79
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The process branches based on which source system version is being configured: Oracle Fusion, External (completely external), or Others. For 'Others', the guide requires defining an organization as an item-organization in the product data model before upload."
+    steps:
+      - {id: S01, name: Identify source system version, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 79, next: [S02]}
+      - {id: S02, name: "Which source system version?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 79, next: [{to: S03, label: Oracle Fusion}, {to: S04, label: "External (completely external)"}, {to: S05, label: Others}]}
+      - {id: S03, name: Enable Oracle Fusion source system and organizations, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 79, notes: "Navigate to Manage Planning Source Systems; click Refresh Organization List; select Enable for Collections. For initial setup, collect order orchestration reference objects from the predefined Oracle Fusion source system.", next: [E01]}
+      - {id: S04, name: "Upload organizations via file-based import (External)", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 80, notes: "Use the Supply Chain Planning Organizations FBDI import template; set Status to Active for desired organizations. These are automatically enabled.", next: [E02]}
+      - {id: S05, name: "Define and upload organization (Others)", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 80, notes: "1. Define an organization as an item-organization in the product data model. 2. Upload via file-based import and associate with Others source system.", next: [E03]}
+      - {id: E01, name: Oracle Fusion configuration complete, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 79}
+      - {id: E02, name: External system configuration complete, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 80}
+      - {id: E03, name: Others system configuration complete, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 80}
+  - id: BLM-PDC-05
+    name: How the Order Orchestration and Order Promising Processes Use the Collected Planning Data
+    page: 81
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide does not state which specific entities are being collected; it only requires that at least one organization is defined and enabled before collection can begin."
+    steps:
+      - {id: S00, name: "Start: How the Order Orchestration and Order Promising Processes Use the Collected Planning Data", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 81, next: [S01]}
+      - {id: S01, name: Verify planning source system setup, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 81, notes: "Before collecting data from an Oracle source system, at least one organization must be defined and enabled on the Manage Planning Source Systems page; otherwise the collections process ends with an error.", next: [S02]}
+      - {id: S02, name: Prepare and upload data to repository, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 81, notes: "For external sources: organize with XLSM files, convert to CSV, then upload. For Oracle source systems, the system populates the repository.", next: [S03]}
+      - {id: S03, name: Run data collections for orchestration and promising, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 81, notes: Orchestration reference entities must be collected even if Supply Chain Planning work areas are not used., next: [S04]}
+      - {id: S04, name: Refresh Global Order Promising data store, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 81, notes: Must be done after every collection so the in-memory copy used by GOP processes reflects current repository data., next: [E01]}
+      - {id: E01, name: Planning data available for Orchestration and Promising, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 82}
+  - id: BLM-PDC-06
+    name: How You Enable Cross-References of Entities by Data Collections
+    page: 82
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S00, name: "Start: How You Enable Cross-References of Entities by Data Collections", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 82, next: [S01]}
+      - {id: S01, name: Navigate to Manage Planning Data Collection Processes task, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 82, next: [S02]}
+      - {id: S02, name: Select the source system from the list, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 82, next: [S03]}
+      - {id: S03, name: Enable the available entities for cross-referencing, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 82, next: [E01]}
+      - {id: E01, name: Entities enabled for cross-referencing, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 82}
+  - id: BLM-PDC-07
+    name: How Planning Processes Collect Different Work Definitions and Item Structures
+    page: 82
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section describes how planning processes use different combinations of work definitions and item structures from the manufacturing source system, which determines what information is collected and used for planning (components vs resources). The process flow models these four distinct scenarios as a choice at the start."
+    steps:
+      - {id: S01, name: Determine how work definitions and item structures are defined in the source system, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 82, next: [{to: S02, label: "Only item structure defined (no work definition)"}, {to: S03, label: "Only work definition defined (no item structure)"}, {to: S04, label: "Both defined, linked"}, {to: S05, label: "Both defined, no link to item structure"}]}
+      - {id: S02, name: Collect only item structure information, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 83, notes: "The planning process collects the item structure information but does not collect routing, operations, or item resources. Planning uses the item structure to plan components and does not plan resources.", next: [E01]}
+      - {id: S03, name: Collect work definition information for all planning data, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 83, notes: The planning process collects the work definition information to populate the item structure and routing information. It populates component information and operation sequence number in the item structure based on ad hoc components and operation assignment available in the work definition. The planning process uses the work definition information to plan both components and resources., next: [E01]}
+      - {id: S04, name: Use work definition for planning with item structure overrides, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 83, notes: "The planning process uses the components that are associated with the work definition to plan. It does not consider any components of the item structure that are not associated with the work definition. You can override the item structure component usage within the work definition. The planning process collects component attributes (such as component effectivity) from the item structure if the components are associated with the work definition. The planning process uses the work definition to plan resources.", next: [E01]}
+      - {id: S05, name: "Use work definition for all planning (no link to item structure)", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 84, notes: The planning process collects the components from the work definition and not from the item structure in Oracle Fusion Cloud Product Lifecycle Management. The process plans components based on work definition operation assignments and plans resources based on the work definition., next: [E01]}
+      - {id: E01, name: Planning data collection configured per source system combination, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 84}
+  - id: BLM-PDC-08
+    name: Enable External Data Collection for the Oracle Fusion Source System
+    page: 84
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide notes that after enabling or disabling external data collection, a targeted data collection must be run to refresh the repository; only organizations in the FBDI template are refreshed."
+    steps:
+      - {id: S00, name: "Start: Enable External Data Collection for the Oracle Fusion Source System", type: startEvent, lane: SCM_APP_ADMIN, page: 84, next: [S01]}
+      - {id: S01, name: Navigate to Manage Planning Source Systems, type: userTask, lane: SCM_APP_ADMIN, page: 84, next: [S02]}
+      - {id: S02, name: Select the Oracle Fusion row in the Version column, type: userTask, lane: SCM_APP_ADMIN, page: 84, next: [S03]}
+      - {id: S03, name: Select Data Sources from the Actions menu, type: userTask, lane: SCM_APP_ADMIN, page: 84, next: [S04]}
+      - {id: S04, name: Check Enable External Data and select functional areas, type: userTask, lane: SCM_APP_ADMIN, page: 84, notes: "Selectable functional areas include Inventory and Materials Management (On-hand Quantity/Transfer Orders), Procurement (Purchase Orders/Requisitions), Order Management (Sales Orders/Reservations), and Manufacturing (Work Order Supplies, Resource Availability, Resources, Work Definitions, Item Structures).", next: [E01]}
+      - {id: E01, name: External data collection enabled for Oracle Fusion, type: endEvent, lane: SCM_APP_ADMIN, page: 84}
+  - id: BLM-PDC-09
+    name: Set Up Catalogs and Items for Collections
+    page: 85
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide lists two distinct setup paths (UI vs FBDI) and a separate section on item configuration; these are modeled as parallel branches from the start."
+    steps:
+      - {id: S01, name: Start catalog setup for collections, type: startEvent, lane: B2B_ADMIN, page: 85, next: [S02]}
+      - {id: S02, name: Choose catalog setup method, type: exclusiveGateway, lane: B2B_ADMIN, page: 85, next: [{to: S03, label: Product Information Management}, {to: S04, label: FBDI template}]}
+      - {id: S03, name: Create default Product catalog in UI, type: userTask, lane: B2B_ADMIN, page: 85, notes: "Set Functional Area to Planning; Controlled At = Master Level; check 'Assign items to leaf level categories only'; uncheck 'Allow multiple item category assignments'. On Details tab set Default Category.", next: [S05]}
+      - {id: S04, name: Create default Product catalog via FBDI, type: userTask, lane: B2B_ADMIN, page: 86, notes: "Use ScpCatalogImportTemplate.xlsm; set Control Level = 1 and Default Indicator = Yes on Catalogs tab.", next: [S05]}
+      - {id: S05, name: Create other Product catalogs, type: userTask, lane: B2B_ADMIN, page: 86, notes: "For UI: Master Level; leaf only check ON; multiple categories OFF. For FBDI: Control Level = 1.", next: [S06]}
+      - {id: S06, name: Validate catalog structure, type: serviceTask, lane: SYS_FIN, page: 87, app_service: Catalog Validation, notes: "System ensures no ragged structures; every category has children or items (no dummy categories); only leaf assignment allowed.", next: [S07]}
+      - {id: S07, name: Set up Planning Method for items, type: userTask, lane: B2B_ADMIN, page: 89, notes: "Master level in Manage Operational Attribute Group Control; set Inventory Item = Yes; select planning method (MPS/MRP/Not Planned).", next: [S08]}
+      - {id: S08, name: Run collection and link hierarchies, type: userTask, lane: B2B_ADMIN, page: 88, notes: "Use Collect Planning Data page; after success move new hierarchies from Available to Selected on Configure Planning Analytics.", next: [E01]}
+      - {id: E01, name: Catalogs and items ready for planning, type: endEvent, lane: B2B_ADMIN, page: 89}
+  - id: BLM-PDC-10
+    name: Collect Planning Data from the Oracle Fusion Source System
+    page: 89
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The three collection methods are modeled as branches from a single gateway at S02, so every path is reachable from the start event. The monitoring step (S14) and its end event (E03) were moved into each branch after submission so they are on the main flow for all paths."
+    steps:
+      - {id: S00, name: "Start: Collect Planning Data from the Oracle Fusion Source System", type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 92, next: [S01]}
+      - {id: S01, name: Open Collect Planning Data page, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 92, next: [S02]}
+      - {id: S02, name: "Which collection type?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 92, next: [{to: S03, label: Targeted}, {to: S15, label: Net Change}, {to: S18, label: Net Change with Org Group}]}
+      - {id: S03, name: Set Parameters for Targeted collection, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 92, notes: "Select source system and set Collection Type to Targeted. Demand planning requires the 'Load Filter Names' scheduled process to run first.", next: [S04]}
+      - {id: S04, name: Configure Reference Data entities, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 92, next: [S05]}
+      - {id: S05, name: Configure Demand Planning Data, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 92, notes: "Set collection time frame (Fixed or Rolling), history measures/attributes, ETO options, and various data options.", next: [S06]}
+      - {id: S06, name: Configure Supply Planning Data, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 93, notes: "Move required entities to Selected Entities. Set date range type (Fixed or Relative) and optionally select Regenerate data.", next: [S07]}
+      - {id: S07, name: Set optional Schedule tab, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 93, next: [S08]}
+      - {id: S08, name: Submit Targeted collection, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 94, next: [S14]}
+      - {id: S14, name: Monitor collection status, type: serviceTask, lane: SYS_FIN, page: 95, app_service: Scheduled Process Monitor, next: [E01]}
+      - {id: S15, name: Set Parameters for Net Change collection, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 95, notes: Select source system and set Collection Type to Net change. Filter criteria and demand planning data cannot be changed in this mode., next: [S16]}
+      - {id: S16, name: Configure Reference and Supply entities for Net Change, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 95, next: [S17]}
+      - {id: S17, name: Set optional Schedule tab for Net Change, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 95, next: [E02]}
+      - {id: S18, name: "Enable Org Group for Net Change (if applicable)", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 95, notes: Only available when collection type is Net Change. Organization groups must already be created., next: [S19]}
+      - {id: S19, name: Submit Org Group Net Change, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 95, next: [E03]}
+      - {id: E01, name: Targeted collection submitted, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 94}
+      - {id: E02, name: Net Change collection submitted, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 95}
+      - {id: E03, name: Org Group Net Change submitted, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 95}
+  - id: BLM-PDC-11
+    name: Load Planning Data from Others and External Source Systems
+    page: 96
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The process is split into two main paths: preparation of files (which includes a multi-step creation flow) and the actual upload/execution via the 'Load Planning Data from Files' dialog. The latter section also details several configuration options for performance tuning, which are modeled as an exclusive gateway at the end."
+    steps:
+      - {id: S01, name: Start planning data collection, type: startEvent, lane: SCM_OPS, page: 96, next: [S02]}
+      - {id: S02, name: Choose preparation path, type: exclusiveGateway, lane: SCM_OPS, page: 96, next: [{to: S03, label: Prepare files}, {to: S12, label: Skip to upload}]}
+      - {id: S03, name: Extract and prepare FBDI templates, type: userTask, lane: SCM_OPS, page: 98, notes: "Use the XLSM files from the File-Based Data Import (FBDI) for SCM guide; enable macros before generation.", next: [S04]}
+      - {id: S04, name: Generate and name CSV files, type: userTask, lane: SCM_OPS, page: 98, notes: "Use the Generate CSV File button; use suggested entity names (e.g., ShipmentHistory_abc.csv).", next: [S05]}
+      - {id: S05, name: Compress files into zip, type: userTask, lane: SCM_OPS, page: 98, notes: "Zip the CSVs; multiple files can be in one zip. Do not compress the parent folder.", next: [S06]}
+      - {id: S06, name: Upload to WebCenter Content, type: userTask, lane: SCM_OPS, page: 120, notes: Use the File Import and Export page on the scm/planningDataLoader/import account., next: [S07]}
+      - {id: S07, name: Run Load Planning Data from Flat Files, type: userTask, lane: SCM_OPS, page: 123, notes: "Use the Plan Inputs tab; specify Source System, Collection Type (Targeted/Net Change), and Data File.", next: [S08]}
+      - {id: S08, name: Verify upload success, type: serviceTask, lane: SYS_FIN, page: 123, app_service: Data Import Verification, next: [S09]}
+      - {id: S09, name: Review loaded data, type: userTask, lane: SCM_OPS, page: 123, next: [S10]}
+      - {id: S10, name: Check for errors in Collected Measure Data table, type: userTask, lane: SCM_OPS, page: 123, next: [S11]}
+      - {id: S11, name: Select performance configuration, type: exclusiveGateway, lane: SCM_OPS, page: 128, next: [{to: E01, label: No change}, {to: S13, label: "Enable multithreading (all plans)"}, {to: S14, label: Enable multithread for single plan}]}
+      - {id: S13, name: Set SCP_PARAMETER_OVERRIDES to true, type: userTask, lane: SCM_OPS, page: 128, notes: "Add or update the profile option with value enableParallelDisaggMeasure=true.", next: [S15]}
+      - {id: S14, name: Set override in Plan Options, type: userTask, lane: SCM_OPS, page: 129, notes: "In the Demand tab > Select Advanced Options; enter enableParallelDisaggMeasure=true.", next: [S15]}
+      - {id: S15, name: "Set MSC_DISAGG_PERF_BATCH_SIZE (optional)", type: userTask, lane: SCM_OPS, page: 130, notes: Override the default 90-day batch size via a new profile option., next: [E02]}
+      - {id: S12, name: Skip preparation and go to upload, type: userTask, lane: SCM_OPS, page: 96, next: [S07]}
+      - {id: E01, name: "End: Standard upload complete", type: endEvent, lane: SCM_OPS, page: 131}
+      - {id: E02, name: "End: Performance options configured", type: endEvent, lane: SCM_OPS, page: 131}
+  - id: BLM-PDC-12
+    name: Collect Resources and the Resource Availability
+    page: 131
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide describes three distinct collection paths based on the source system: Oracle Manufacturing, E-Business Suite/Third-Party via FBDI import, and a configuration reference section for profile option codes. The process branches at 'Select Source System' to represent these mutually exclusive workflows."
+    steps:
+      - {id: S01, name: Start resource collection process, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 131, next: [S02]}
+      - {id: S02, name: Select source system, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 131, next: [{to: S03, label: Oracle Manufacturing}, {to: S04, label: "E-Business Suite or Third-Party (FBDI)"}, {to: S08, label: Profile Option Configuration}]}
+      - {id: S03, name: Collect via Collection Job Set, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 133, notes: "Use the Collection Job Set scheduled process. If using Scheduled Processes work area, create a collection template first.", next: [S05]}
+      - {id: S04, name: Prepare FBDI import files, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 136, notes: Use ScpResourcesImportTemplate.xlsm and optionally ScpResourceAvailabilityImportTemplate.xlsm. Upload the zipped CSV to WebCenter Content., next: [S06]}
+      - {id: S05, name: "Configure Collection Parameters (Manufacturing)", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 134, notes: "Set source system, collection type (Targeted/Automatic for availability), and select template. Set Date Range Type to Fixed or Relative.", next: [S07]}
+      - {id: S06, name: Configure Load Planning Data from Files, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 138, notes: Select source system and collection type. Select the uploaded file. Set Enable Organization Group Collection to No., next: [S07]}
+      - {id: S07, name: Schedule and Submit Job, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 134, notes: "Select As soon as possible or Use a schedule. On the Notification tab, select or create a notification.", next: [E01]}
+      - {id: S08, name: Configure Profile Option Codes, type: userTask, lane: FIN_APP_ADMIN, page: 140, notes: Set MSC_HOUR_UOM for hour-based resources and MSC_DEFAULT_UNIT_UOM for unit-based. Define conversions if using non-standard UOMs., next: [E02]}
+      - {id: E01, name: Job submitted successfully, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 135}
+      - {id: E02, name: Profile options configured, type: endEvent, lane: FIN_APP_ADMIN, page: 140}
+  - id: BLM-PDC-13
+    name: Derivation of Supply Information from Transfer Orders
+    page: 141
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide describes a system feature where transfer order supply information is derived from sales order fulfillment lines during collections rather than using original Inventory Management data. Key attributes like ship date, expected delivery/need-by date, shipping method, and source organization are pulled from the sales side. The process requires selecting 'reservations', 'sales orders', and 'transfer orders' in the Supply data step of the guided collection process; otherwise derivation is skipped. A warning is logged if a line cannot be derived."
+    steps:
+      - {id: S01, name: Start collections from Oracle Fusion source system, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 141, next: [S02]}
+      - {id: S02, name: System checks if transfer order is open or has unfulfilled quantity, type: serviceTask, lane: SYS_FIN, page: 142, app_service: Supply Information Derivation Check, next: [S03]}
+      - {id: S03, name: System derives supply information from sales order fulfillment lines, type: serviceTask, lane: SYS_FIN, page: 142, app_service: Sales Fulfillment Data Mapping, notes: "Maps ship date to scheduled ship date; expected delivery/need-by to scheduled arrival; shipping method and source organization from sales fulfillment line. Split lines are handled by creating corresponding split transfer orders.", next: [S04]}
+      - {id: S04, name: Log warning if derivation fails, type: serviceTask, lane: SYS_FIN, page: 142, app_service: Collection Warning Logger, next: [E01]}
+      - {id: E01, name: Supply information updated for collected transfer orders, type: endEvent, lane: SYS_FIN, page: 142}
+  - id: BLM-PDC-14
+    name: Collection or Loading of Historical Receipt Transactions
+    page: 147
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide describes two independent paths: collecting from Oracle Inventory Management (via a guided process) or loading from external sources (via FBDI). The collector/loader must decide which method to use. For the collection path, the guide specifies required checkboxes and how duration is set via 'Number of Days Before Today' and 'Number of Days After Today'. For the load path, it requires the ScpMeasuresImportTemplate.xlsm template and the 'Load Planning Data from Flat Files' scheduled process."
+    steps:
+      - {id: S00, name: "Start: Collection or Loading of Historical Receipt Transactions", type: startEvent, lane: B2B_ADMIN, page: 147, next: [S01]}
+      - {id: S01, name: Choose collection method, type: exclusiveGateway, lane: B2B_ADMIN, page: 147, next: [{to: S02, label: Oracle Inventory Management}, {to: S03, label: External Sources}]}
+      - {id: S02, name: Collect from Oracle Inventory Management, type: userTask, lane: B2B_ADMIN, page: 147, notes: "In the Demand data step of the guided process: select 'Collect receipts history for organizations' and/or 'Collect receipts history for subinventories'. Duration is set via Number of Days Before Today / After Today fields.", next: [E01]}
+      - {id: S03, name: Load from external sources, type: userTask, lane: B2B_ADMIN, page: 148, notes: "Use the ScpMeasuresImportTemplate.xlsm template and run the 'Load Planning Data from Flat Files' scheduled process.", next: [E02]}
+      - {id: E01, name: Data collected via guided process, type: endEvent, lane: B2B_ADMIN, page: 148}
+      - {id: E02, name: Data loaded via FBDI, type: endEvent, lane: B2B_ADMIN, page: 148}
+  - id: BLM-PDC-15
+    name: Collections for Oracle Replenishment Planning
+    page: 149
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The second table on page 158 is a reference list of business objects and does not describe a procedure; it is excluded from the flow."
+    steps:
+      - {id: S00, name: "Start: Collections for Oracle Replenishment Planning", type: startEvent, lane: B2B_ADMIN, page: 149, next: [S01]}
+      - {id: S01, name: Identify planning level, type: userTask, lane: B2B_ADMIN, page: 149, notes: Determine if collections are at the organization level or for subinventories marked for subinventory-level planning on the Maintain Supply Network Model page., next: [S02]}
+      - {id: S02, name: Select receipt history checkbox, type: userTask, lane: B2B_ADMIN, page: 149, notes: In the Demand data step of the guided process for collecting planning data., next: [S03]}
+      - {id: S03, name: Collect historical receipt transactions, type: serviceTask, lane: SYS_FIN, page: 149, app_service: Inventory Management, notes: "System collects the following transaction types: Receipt into Stores (Account, Account Alias, Inventory, Movement Request, Purchase Order), Subinventory Transfer (Movement Request, Transfer Order, Intraorganization), Direct Organization Transfer, and Intransit Receipt (Inventory, Transfer Order).", next: [E01]}
+      - {id: E01, name: Planning data collected, type: endEvent, lane: SYS_FIN, page: 149}
+  - id: BLM-PDC-16
+    name: Collection of Consumption Data for Oracle Replenishment Planning
+    page: 150
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The first table of business objects is a reference list and is not modeled as a procedure; the configuration flow below models the three distinct collection methods described on pages 151-152."
+    steps:
+      - {id: S01, name: Determine how to collect consumption data, type: startEvent, lane: SCM_APP_ADMIN, page: 151, next: [{to: S02, label: "Organization level (Transfer orders)"}, {to: S03, label: "Organization level (All)"}, {to: S04, label: "Subinventory level (Transfer orders)"}, {to: S05, label: "Subinventory level (All)"}, {to: S06, label: External source via FBDI}]}
+      - {id: S02, name: Set Organization collection to Transfer orders, type: userTask, lane: SCM_APP_ADMIN, page: 151, notes: "Under Parameters tab > History Data Options > Demand Planning Data tab: set Organization - Consumption Inventory Transactions to Include to 'Transfer orders'. Collect historical transfer orders at the organization level.", next: [E01]}
+      - {id: S03, name: Set Organization collection to All, type: userTask, lane: SCM_APP_ADMIN, page: 151, notes: "Under Parameters tab > History Data Options > Demand Planning Data tab: set Organization - Consumption Inventory Transactions to Include to 'All'. All historical transactions are collected except those listed in the table on page 151 (Issue from stores/Purchase Order; Issue from stores/Sales Order; Issue from stores/Transfer Order Return).", next: [E02]}
+      - {id: S04, name: Set Subinventory collection to Transfer orders, type: userTask, lane: SCM_APP_ADMIN, page: 151, notes: "Under Parameters tab > History Data Options > Demand Planning Data tab: set Subinventory - Consumption Inventory Transactions to Include to 'Transfer orders'. Collect both historical transfer orders and historical movement requests at the subinventory level.", next: [E03]}
+      - {id: S05, name: Set Subinventory collection to All, type: userTask, lane: SCM_APP_ADMIN, page: 152, notes: "Under Parameters tab > History Data Options > Demand Planning Data tab: set Subinventory - Consumption Inventory Transactions to Include to 'All'. All item transactions are collected at the subinventory level except those listed in the tables on pages 151 and 152 (e.g., Issue from stores/Purchase Order; Staging transfer).", next: [E04]}
+      - {id: S06, name: Upload via FBDI template, type: userTask, lane: SCM_APP_ADMIN, page: 152, notes: "Use the file-based data import (FBDI) template named Supply Chain Planning Measures (ScpMeasuresImportTemplate.xlsm). Enter #ignore under Customer Level Name and Demand Class Level Name columns if not specifying those levels; do not enter values in level member name columns.", next: [E05]}
+      - {id: E01, name: "Organization (Transfer orders) configured", type: endEvent, lane: SCM_APP_ADMIN, page: 151}
+      - {id: E02, name: "Organization (All) configured", type: endEvent, lane: SCM_APP_ADMIN, page: 151}
+      - {id: E03, name: "Subinventory (Transfer orders) configured", type: endEvent, lane: SCM_APP_ADMIN, page: 151}
+      - {id: E04, name: "Subinventory (All) configured", type: endEvent, lane: SCM_APP_ADMIN, page: 152}
+      - {id: E05, name: FBDI upload configured, type: endEvent, lane: SCM_APP_ADMIN, page: 152}
+  - id: BLM-PDC-17
+    name: ERP Integrations REST Service
+    page: 152
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section 'Verify Collection Processes' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: ERP Integrations REST Service", type: startEvent, lane: B2B_ADMIN, page: 152, next: [S01]}
+      - {id: S01, name: Choose data import method, type: exclusiveGateway, lane: B2B_ADMIN, page: 152, next: [{to: S02, label: Use FBDI template}, {to: S03, label: Use ERP Integrations REST service}]}
+      - {id: S02, name: Prepare and import via FBDI, type: userTask, lane: B2B_ADMIN, page: 152, notes: "Use the Supply Chain Planning Measures (ScpMeasuresImportTemplate.xlsm) template; enter #ignore under Customer Level Name and Demand Class Level Name if not specifying those levels.", next: [E01]}
+      - {id: S03, name: Configure importBulkData parameters, type: userTask, lane: B2B_ADMIN, page: 154, notes: "Set JobName to /oracle/apps/ess/scm/advancedPlanning/collection/configuration; Parameter List must be a comma-separated list of values for Parameters 1 through 9 (see pages 153-155).", next: [S04]}
+      - {id: S04, name: Prepare and include parameter file, type: userTask, lane: B2B_ADMIN, page: 155, notes: "Include the special parameters file Supply Chain Planning ERP Integration Service Parameters (generated from ScpErpIntegrationServiceParamsImportTemplate.xlsm) in the zip file.", next: [S05]}
+      - {id: S05, name: Execute uploadFileToUCM operation, type: userTask, lane: B2B_ADMIN, page: 156, notes: "Set DocumentAccount to \"scm$/planningDataLoader$/import$\". The response provides the DocumentId.", next: [S06]}
+      - {id: S06, name: Execute submitEssJobRequest operation, type: userTask, lane: B2B_ADMIN, page: 156, notes: "Use JobPackageName: oracle/apps/ess/scm/advancedPlanning/collection/configuration; JobDefName: CSVController; DocumentId from previous step; ESSParameters as a comma-separated list (e.g., EX8,2,UOM.zip,#NULL,...).", next: [E01]}
+      - {id: E01, name: Data import completed via REST service, type: endEvent, lane: B2B_ADMIN, page: 156}
+  - id: BLM-PDC-18
+    name: Verify Collection Processes
+    page: 156
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The guide lists two distinct paths for reviewing data based on which entities are being verified: Plan Inputs layout (for supply/demand) or Maintain Supply Network Model (for network entities). The verification of the Load Planning Data from Files process is a prerequisite check before review."
+    steps:
+      - {id: S00, name: "Start: Verify Collection Processes", type: startEvent, lane: SCM_OPS, page: 156, next: [S01]}
+      - {id: S01, name: Verify the Load Planning Data from Files Process, type: userTask, lane: SCM_OPS, page: 156, notes: "Search Scheduled Processes by process ID and monitor for completion. If warnings exist, view log; if errors exist, resolve and re-upload with Net Change.", next: [S02]}
+      - {id: S02, name: "Which layout to use for review?", type: exclusiveGateway, lane: SCM_OPS, page: 157, next: [{to: S03, label: Plan Inputs page layout}, {to: S04, label: Maintain Supply Network Model page}]}
+      - {id: S03, name: Review data using the Plan Inputs page layout, type: userTask, lane: SCM_OPS, page: 157, notes: "Navigate to Plan Inputs > Open (Full Pane). Search by table name and criteria in the Search Results table.", next: [E01]}
+      - {id: S04, name: Review data using the Maintain Supply Network Model page, type: userTask, lane: SCM_OPS, page: 158, notes: "Navigate to Plan Inputs > Maintain Supply Network Model. Enter criteria and search in the Search Results table.", next: [E02]}
+      - {id: E01, name: "Review complete (Plan Inputs)", type: endEvent, lane: SCM_OPS, page: 158}
+      - {id: E02, name: "Review complete (Maintain Supply Network Model)", type: endEvent, lane: SCM_OPS, page: 158}
+  - id: BLM-PDC-19
+    name: Purge Data
+    page: 158
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    steps:
+      - {id: S01, name: Planning data collected from source systems must be reviewed and purged to free space and improve performance, type: startEvent, lane: SCM_OPS, page: 158, next: [S02]}
+      - {id: S02, name: "Review the data on the Maintain Supply Network Model page: in the Navigator click Plan Inputs, open the task, enter criteria, click Search and review the Search Results table", type: userTask, lane: SCM_OPS, page: 158, next: [S03]}
+      - {id: S03, name: Open Scheduled Processes and submit the Purge Data Repository process, type: userTask, lane: SCM_OPS, page: 158, next: [S04]}
+      - {id: S04, name: Set the Source System and Purge Global Entities parameters, type: userTask, lane: SCM_OPS, page: 158, next: [S05]}
+      - {id: S05, name: Set the parameters on the Demand Planning Data tab and the other tabs for the kinds of collected data to delete, type: userTask, lane: SCM_OPS, page: 159, next: [S06]}
+      - {id: S06, name: Submit the process, type: userTask, lane: SCM_OPS, page: 160, next: [S07]}
+      - {id: S07, name: Delete the collected data from the planning data repository tables, type: serviceTask, lane: SYS_IT, page: 160, next: [E01]}
+      - {id: E01, name: Collected planning data purged, type: endEvent, lane: SCM_OPS, page: 161}
+  - id: BLM-PDC-20
+    name: View and Refresh Collected Measure Data
+    page: 161
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Backlog management supports sales-order fulfillment. Confirm with the first question.
+    notes: "The section contains two distinct procedures: 'View and Refresh Collected Measure Data' (steps 1–5) and 'Run the Orchestrate Refresh Measures Processes Scheduled Process' (steps 1–5). They are modeled as parallel branches from a single start event. The latter includes several configuration choices for 'Refresh Measure Data Incrementally', which is represented by an exclusive gateway."
+    steps:
+      - {id: S01, name: Start view or run refresh process, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 161, next: [{to: S02, label: View and Refresh Collected Measure Data}, {to: S08, label: Run the Orchestrate Refresh Measures Processes Scheduled Process}]}
+      - {id: S02, name: Open Collected Measure Data table, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 161, next: [S03]}
+      - {id: S03, name: Specify search criteria and search, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 161, next: [S04]}
+      - {id: S04, name: Analyze returned records, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 161, next: [S05]}
+      - {id: S05, name: Optionally export to Excel, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 162, next: [E01]}
+      - {id: E01, name: View/Refresh completed, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 162}
+      - {id: S08, name: Select Schedule New Process and Orchestrate Refresh Measures Processes, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 166, next: [S09]}
+      - {id: S09, name: Select Plan and Measure Catalog, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 166, next: [S10]}
+      - {id: S10, name: Select Refresh Measure Data Incrementally option, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 166, next: [{to: S11, label: "For existing members only (default)"}, {to: S12, label: "For existing, new, or removed members"}]}
+      - {id: S11, name: Set to For existing members only, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 166, next: [S13]}
+      - {id: S12, name: "Set to For existing, new, or removed members", type: userTask, lane: SUPPLY_CHAIN_MGR, page: 166, next: [S13]}
+      - {id: S13, name: Select Schedule tab and Submit, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 167, next: [E02]}
+      - {id: E02, name: Scheduled process submitted, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 167}

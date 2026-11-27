@@ -1,0 +1,30 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: ${ERP_DB_PASSWORD:?set ERP_DB_PASSWORD}
+      POSTGRES_DB: erp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp"]
+      interval: 5s
+      retries: 10
+  app:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ERP_DATABASE_URL: postgresql+psycopg://erp:${ERP_DB_PASSWORD}@db:5432/erp
+      ERP_SECRET_KEY: ${ERP_SECRET_KEY:?set ERP_SECRET_KEY}
+      # Plain-HTTP testing needs ERP_COOKIE_SECURE=false; production needs a TLS reverse proxy in front.
+      ERP_COOKIE_SECURE: ${ERP_COOKIE_SECURE:-true}
+    ports:
+      # Bound to localhost; a TLS reverse proxy should publish it externally.
+      - "127.0.0.1:8000:8000"
+volumes:
+  pgdata:

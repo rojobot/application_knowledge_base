@@ -1,0 +1,897 @@
+# Process catalog -- Pricing (PRI). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: PRI
+  name: Pricing
+  product: Oracle Fusion Cloud SCM
+  title: Administering Pricing
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faupr/administering-pricing.pdf
+  source_part_no: G59722-01
+  source_file: faupr_26d_administering-pricing.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faupr/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: PRI-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: PRI-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: PRI-HEL
+  name: Hello
+  chapter: 1
+  page: 1
+  processes:
+  - id: PRI-HEL-01
+    name: What's New in Administering Pricing
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: PRI-HEL-02
+    name: Overview of Oracle Pricing
+    page: 8
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: PRI-HEL-03
+    name: How Profiles, Segments, and Strategies Work Together
+    page: 23
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at step 7 on page 27; everything from 'How Pricing Prices Sales Orders' is a different process and excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: How Profiles, Segments, and Strategies Work Together", type: startEvent, lane: SYS_IT, page: 24, next: [S01]}
+      - {id: S01, name: Receive sales order from Oracle Application, type: serviceTask, lane: SYS_IT, page: 24, app_service: Order Management Integration, next: [S02]}
+      - {id: S02, name: Run pricing algorithm at runtime, type: serviceTask, lane: SYS_FIN, page: 24, app_service: Pricing Algorithm, notes: "The algorithm uses service mapping, pricing profile, pricing segment, pricing strategy assignment, and pricing strategy to calculate list price, discounts, and taxes.", next: [S03]}
+      - {id: S03, name: Map customer buying behavior to profile, type: userTask, lane: FIN_APP_ADMIN, page: 25, notes: Uses pricing profiles set up by the administrator to link attributes describing buying behavior to each customer., next: [S04]}
+      - {id: S04, name: Match profile attributes to pricing segment, type: serviceTask, lane: SYS_FIN, page: 25, app_service: Segment Matching, notes: "Pricing compares each attribute of the pricing profile to each pricing segment until a match is found; segments group customers with similar characteristics.", next: [S05]}
+      - {id: S05, name: Assign pricing strategy to customer, type: userTask, lane: FIN_APP_ADMIN, page: 26, notes: "Uses the pricing strategy assignment; different strategies can be used for the same segment or different segments (e.g., Commercial vs Corporate).", next: [S06]}
+      - {id: S06, name: Calculate price using pricing lists, type: serviceTask, lane: SYS_FIN, page: 26, app_service: Pricing List Calculation, notes: "Uses Price (list price), Discount (adjustments), Cost (cost plus when required), Currency Conversion (rate/conversion), and Shipping Charge lists.", next: [S07]}
+      - {id: S07, name: Add item to sales order and send priced total, type: userTask, lane: ORDER_MGMT_SPEC, page: 27, notes: "The user adds an item; Pricing calculates the sales order total including each pricing charge and charge component, then sends it to Order Management.", next: [E01]}
+      - {id: E01, name: Priced sales order sent to Order Management, type: endEvent, lane: SYS_FIN, page: 27}
+  - id: PRI-HEL-04
+    name: How Pricing Prices Sales Orders
+    page: 28
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process models the system's internal pricing flow as described in steps 1–10 of the 'How Pricing Prices Sales Orders' section (pages 29–31). The manual discount example on pages 40–42 is a user-driven override and not part of the core automated pricing algorithm, so it is excluded. The system uses server time zone for date-based calculations."
+    steps:
+      - {id: S01, name: Receive order line request, type: startEvent, lane: SYS_FIN, page: 29, next: [S02]}
+      - {id: S02, name: Identify pricing strategy, type: serviceTask, lane: SYS_FIN, page: 30, app_service: Pricing Strategy Resolution, notes: "Uses profiles, segments, and strategies to determine which strategy applies to the item.", next: [S03]}
+      - {id: S03, name: Get base list price, type: serviceTask, lane: SYS_FIN, page: 30, app_service: Price List Lookup, notes: References the price list linked to the identified pricing strategy., next: [S04]}
+      - {id: S04, name: Apply adjustments, type: serviceTask, lane: SYS_FIN, page: 30, app_service: Adjustment Application, notes: "Applies tier or attribute adjustments (e.g., via pricing matrix).", next: [S05]}
+      - {id: S05, name: Calculate list price, type: serviceTask, lane: SYS_FIN, page: 30, app_service: List Price Calculation, next: [S06]}
+      - {id: S06, name: Apply discounts, type: serviceTask, lane: SYS_FIN, page: 30, app_service: Discount Application, notes: "Uses discount list (flat rate, percent, or matrix) on the base list price.", next: [S07]}
+      - {id: S07, name: Calculate net price, type: serviceTask, lane: SYS_FIN, page: 31, app_service: Net Price Calculation, next: [S08]}
+      - {id: S08, name: Calculate sales tax, type: serviceTask, lane: SYS_FIN, page: 31, app_service: Oracle Tax Integration, notes: Calls Oracle Tax and creates charge components for taxes., next: [S09]}
+      - {id: S09, name: Calculate profit margin, type: serviceTask, lane: SYS_FIN, page: 31, app_service: Cost List Margin Calculation, notes: "Uses cost lists (item cost, commission, labor) to determine margin.", next: [S10]}
+      - {id: S10, name: Communicate results to Order Management, type: serviceTask, lane: SYS_FIN, page: 31, app_service: Order Management Sync, notes: "Sends base list price, adjustments, discounts, net price, and charge components back to Order Management.", next: [E01]}
+      - {id: E01, name: Pricing complete, type: endEvent, lane: SYS_FIN, page: 31}
+  - id: PRI-HEL-05
+    name: How Pricing Calculates the Order Line
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state a sequence of actions to perform; it describes how the system calculates charges based on configuration (strategy, segment, rules). The process below represents the system's internal calculation flow for an order line."
+    steps:
+      - {id: S00, name: "Start: How Pricing Calculates the Order Line", type: startEvent, lane: ORDER_MGMT_SPEC, page: 44, next: [S01]}
+      - {id: S01, name: User searches for item on order line, type: userTask, lane: ORDER_MGMT_SPEC, page: 44, next: [S02]}
+      - {id: S02, name: Identify applicable pricing components, type: serviceTask, lane: SYS_FIN, page: 45, app_service: Pricing Engine, notes: "System identifies strategy, segment, and rules for the item.", next: [S03]}
+      - {id: S03, name: Calculate price point from base list, type: serviceTask, lane: SYS_FIN, page: 46, app_service: Pricing Engine, notes: "Uses the Corporate Segment Price List (or other configured source) to establish the base price point.", next: [S04]}
+      - {id: S04, name: Apply adjustments and markups, type: serviceTask, lane: SYS_FIN, page: 46, app_service: Pricing Engine, notes: "Adds/subtracts discount or markup as configured; if none are added, price list adjustment is omitted from the breakdown.", next: [S05]}
+      - {id: S05, name: Calculate extended amount for multi-unit quantity, type: serviceTask, lane: SYS_FIN, page: 46, app_service: Pricing Engine, notes: "If quantity > 1, Unit Price shows price per unit and Amount shows extended amount for the charge.", next: [E01]}
+      - {id: E01, name: Charge breakdown displayed on order line, type: endEvent, lane: SYS_FIN, page: 46}
+  - id: PRI-HEL-06
+    name: Roadmap to Manage Oracle Pricing
+    page: 46
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The roadmap is divided into three main areas: Setup, Administration (profiles/segments/strategies), and Advanced Configuration (algorithms/mappings/matrices). The 'Quick Start' section lists alternative paths for specific functional needs. All steps are optional per the guide."
+    steps:
+      - {id: S00, name: "Start: Roadmap to Manage Oracle Pricing", type: startEvent, lane: FIN_APP_ADMIN, page: 46, next: [S01]}
+      - {id: S01, name: Sign into Oracle Applications with administrator privileges, type: userTask, lane: FIN_APP_ADMIN, page: 46, next: [S02]}
+      - {id: S02, name: Set up core pricing components, type: userTask, lane: FIN_APP_ADMIN, page: 46, notes: "Includes: Manage Pricing Charge Definitions, Manage Price Elements, Manage Pricing Bases, Manage Pricing Parameters, and Manage Rounding Rules.", next: [S03]}
+      - {id: S03, name: Set up user interfaces, type: userTask, lane: FIN_APP_ADMIN, page: 46, notes: "Includes: Manage Pricing Totals, Results Presentations, Messages, Message Tokens, Lookups, and Descriptive Flexfields.", next: [S04]}
+      - {id: S04, name: "Administer profiles, segments, strategies, and lists", type: userTask, lane: FIN_APP_ADMIN, page: 47, notes: "Includes: Profiles, Segments, Strategies (empty), Price/Cost/Discount/Shipping/Currency Conversion Lists, re-adding objects to Strategy, and Assigning Pricing Strategies.", next: [S05]}
+      - {id: S05, name: "Administer algorithms, service mappings, and matrixes", type: userTask, lane: FIN_APP_ADMIN, page: 47, notes: "Includes: Matrix Types, Map Operations to Algorithms, Pricing Algorithms, Service Mappings, and Matrix Classes.", next: [S06]}
+      - {id: S06, name: Test setup in an Oracle Application, type: userTask, lane: FIN_APP_ADMIN, page: 47, notes: Use a system like Oracle Order Management to verify pricing works correctly., next: [S07]}
+      - {id: S07, name: "Choose quick start path (optional)", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 48, next: [{to: S08, label: Modify how Order Management displays pricing details}, {to: S12, label: Modify Pricing Logic}]}
+      - {id: S08, name: Configure display options for order lines, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "Includes: Modify Prices on Order Lines, Modify Pricing Algorithm Variables, Manage Pricing Totals, and Manage Pricing Results Presentations.", next: [S09]}
+      - {id: S09, name: Configure rounding rules, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "Set how Pricing rounds values it calculates (e.g., to .97 or .99).", next: [S10]}
+      - {id: S10, name: Configure pricing rules, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: Use tier pricing or a pricing matrix to adjust the price that a pricing rule calculates., next: [E01]}
+      - {id: S12, name: Configure advanced logic, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "Includes: Modify Pricing Algorithms (e.g., tax order), Manage Service Mappings (conditional logic like regional discounts), and Managing Matrix Classes.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 49}
+  - id: PRI-HEL-07
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: PRI-PSS
+  name: Profiles, Segments, and Strategies
+  chapter: 2
+  page: 51
+  processes:
+  - id: PRI-PSS-01
+    name: Profiles and Segments
+    page: 51
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists four distinct customer profiles (Computer Service and Rentals, Professional Computing Solutions, Computer Associates International, Computers Direct to U) with specific attributes; the process requires creating a profile for each. The pricing matrix setup includes three segments (Corporate, International, Domestic) plus a recommended default segment with empty conditions and low precedence."
+    steps:
+      - {id: S00, name: "Start: Profiles and Segments", type: startEvent, lane: B2B_ADMIN, page: 51, next: [S01]}
+      - {id: S01, name: Determine customer characteristics, type: userTask, lane: B2B_ADMIN, page: 51, notes: "Identify the attributes for each of the four customers listed in the example (Revenue Potential, Size, Cost to Serve, Value Rating, Customer Rating).", next: [S02]}
+      - {id: S02, name: Sign into Oracle Pricing with administrator privileges, type: userTask, lane: B2B_ADMIN, page: 51, next: [S03]}
+      - {id: S03, name: Navigate to Manage Customer Pricing Profiles, type: userTask, lane: B2B_ADMIN, page: 52, notes: "Path: Home > Order Management > Pricing Administration > Manage Customer Pricing Profiles.", next: [S04]}
+      - {id: S04, name: Create and save four customer pricing profiles, type: userTask, lane: B2B_ADMIN, page: 52, notes: "For each of the four customers: click Actions > Create, enter values from step 1, and save. Only one profile per customer per time period is allowed.", next: [S05]}
+      - {id: S05, name: Navigate to Manage Pricing Segments, type: userTask, lane: B2B_ADMIN, page: 53, notes: "Path: Home > Order Management > Pricing Administration > Manage Pricing Segments.", next: [S06]}
+      - {id: S06, name: Create the pricing segment matrix, type: userTask, lane: B2B_ADMIN, page: 53, notes: "If a matrix already exists, delete it first. Only one matrix is allowed per deployment.", next: [S07]}
+      - {id: S07, name: Define the pricing segment matrix conditions, type: userTask, lane: B2B_ADMIN, page: 53, notes: "Check each condition required for the matrix; leave rows empty where no condition is needed.", next: [S08]}
+      - {id: S08, name: Add three segment rows to the matrix, type: userTask, lane: B2B_ADMIN, page: 53, notes: "Add Corporate (precedence 1), International (precedence 2), and Domestic. Each row uses values from the table in step 5 of the guide.", next: [S09]}
+      - {id: S09, name: Add a default pricing segment, type: userTask, lane: B2B_ADMIN, page: 54, notes: Leave condition columns empty and set precedence to a value lower than any other segment., next: [E01]}
+      - {id: E01, name: Profiles and Segments configured, type: endEvent, lane: B2B_ADMIN, page: 54}
+  - id: PRI-PSS-02
+    name: Strategies
+    page: 55
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Rules' starting on page 61 is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Strategies", type: startEvent, lane: FIN_APP_ADMIN, page: 56, next: [S01]}
+      - {id: S01, name: Navigate to Manage Pricing Strategy, type: userTask, lane: FIN_APP_ADMIN, page: 56, next: [S02]}
+      - {id: S02, name: Create the pricing strategy, type: userTask, lane: FIN_APP_ADMIN, page: 56, notes: "Set Name to 'Corporate Pricing Strategy', Business Unit to 'Computer Service and Rentals Operations', Default Currency to 'USD', Objective to 'Profit Maximization'. Leave Default GL Conversion Type and Allow Price List Override empty.", next: [S03]}
+      - {id: S03, name: Configure currency override options, type: userTask, lane: FIN_APP_ADMIN, page: 57, notes: "Set Allow Currency Override to Yes if USD is the default and conversion to GBP or EUR is required. If not needed, leave empty.", next: [S04]}
+      - {id: S04, name: Add reference lists to strategy, type: userTask, lane: FIN_APP_ADMIN, page: 57, notes: "Lists must be created first. Add Price List for Computer Service and Rentals, Cost List for Standard Desktop, Discount List for Standard Desktop, Shipping Charge List for Standard Desktop, and Currency Conversion List for Standard Desktop.", next: [S05]}
+      - {id: S05, name: Verify each added list, type: userTask, lane: FIN_APP_ADMIN, page: 58, notes: "For each added list: navigate to the list page and verify the Name matches. Multiple lists can be added with different precedence values.", next: [S06]}
+      - {id: S06, name: Approve the pricing strategy, type: userTask, lane: FIN_APP_ADMIN, page: 58, notes: Required so the strategy can be used in other parts of Pricing Administration., next: [S07]}
+      - {id: S07, name: Navigate to Manage Pricing Strategy Assignments, type: userTask, lane: FIN_APP_ADMIN, page: 59, next: [S08]}
+      - {id: S08, name: Check for existing assignments, type: userTask, lane: FIN_APP_ADMIN, page: 59, notes: "If a predefined assignment meets the requirement, no new row is needed.", next: [S09]}
+      - {id: S09, name: Add new assignment row, type: userTask, lane: FIN_APP_ADMIN, page: 59, notes: "Set Assignment Level to Header, Pricing Context to Sales, Transaction Type to Sales Orders, and Start Date to today.", next: [S10]}
+      - {id: S10, name: Create assignment matrix, type: userTask, lane: FIN_APP_ADMIN, page: 59, next: [S11]}
+      - {id: S11, name: Add matrix row for Corporate Strategy, type: userTask, lane: FIN_APP_ADMIN, page: 59, notes: "Set Channel Method to Inside Sales, Pricing Segment to Corporate Segment, Transaction Type to Sales Order, and Pricing Strategy to Corporate Strategy.", next: [E01]}
+      - {id: E01, name: Strategy assigned, type: endEvent, lane: FIN_APP_ADMIN, page: 60}
+- id: PRI-LIS
+  name: Lists
+  chapter: 3
+  page: 61
+  processes:
+  - id: PRI-LIS-01
+    name: Rules
+    page: 61
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains multiple independent tasks (create/edit rule, duplicate list, examine old rules) and a reference table of attributes; these are modeled as an exclusive gateway for the primary configuration paths. The 'Prices' subsection is excluded per instructions."
+    steps:
+      - {id: S01, name: Start pricing rule setup, type: startEvent, lane: FIN_APP_ADMIN, page: 61, next: [S02]}
+      - {id: S02, name: "Which task to perform?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 61, next: [{to: S03, label: Create/Edit Rule}, {to: S09, label: Duplicate List}, {to: S10, label: Examine Old Rules}]}
+      - {id: S03, name: ": Which rule type to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 61, next: [{to: S04, label: Base/List Price}, {to: S05, label: Cost Adjustment}, {to: S06, label: Discount Rule}, {to: S07, label: Shipping Charge}, {to: S08, label: Currency Conversion}]}
+      - {id: S04, name: Set base price and manual adjustment, type: userTask, lane: FIN_APP_ADMIN, page: 61, notes: "Example: set to $500 USD for a cell phone with manual override allowed.", next: [S11]}
+      - {id: S05, name: Add cost of goods sold increase, type: userTask, lane: FIN_APP_ADMIN, page: 61, notes: "Example: add a 5% increase to the invoice price.", next: [S11]}
+      - {id: S06, name: Set discount based on purchase volume, type: userTask, lane: FIN_APP_ADMIN, page: 62, notes: "Tier pricing: e.g., 10% for 2-3 items, 15% for 4+ computers.", next: [S11]}
+      - {id: S07, name: Define shipping rates by delivery type, type: userTask, lane: FIN_APP_ADMIN, page: 61, notes: "Example: $50 for Standard and $100 for Express on a Desktop Computer.", next: [S11]}
+      - {id: S08, name: Set base price and conversion rate, type: userTask, lane: FIN_APP_ADMIN, page: 61, notes: "Example: $400 USD base with a 1.38 conversion rate to CAD.", next: [S11]}
+      - {id: S11, name: Set required attributes and approve, type: userTask, lane: FIN_APP_ADMIN, page: 62, notes: "Configure Business Unit, Item, UOM, Line Type (Buy/Return), Start/End dates; click Approve to add to pricing strategy.", next: [E01]}
+      - {id: S09, name: Duplicate an existing list, type: userTask, lane: FIN_APP_ADMIN, page: 62, notes: "Use the Duplicate icon; select whether to copy discount lines. Warning: changing currency may break charge references.", next: [E01]}
+      - {id: S10, name: Search for expired or old rules, type: userTask, lane: FIN_APP_ADMIN, page: 63, notes: "Use Advanced Search and filter by Rule End Date (e.g., before a specific date).", next: [E01]}
+      - {id: E01, name: Rule configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 64}
+  - id: PRI-LIS-02
+    name: Prices
+    page: 64
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Costs' starting on page 72 is excluded per instructions. The process modeled follows the creation and maintenance of a price list as described in the 'Try It' procedure."
+    steps:
+      - {id: S00, name: "Start: Prices", type: startEvent, lane: ORDER_MGMT_SPEC, page: 67, next: [S01]}
+      - {id: S01, name: Navigate to Price Lists, type: userTask, lane: ORDER_MGMT_SPEC, page: 67, next: [S02]}
+      - {id: S02, name: Create Price List, type: userTask, lane: ORDER_MGMT_SPEC, page: 67, notes: "Set Name: Price List for Computer Service and Rentals; Business Unit: Vision Operations; Currency: USD; Start Date: Any day before today; Default Charge Sale Price as specified in the example.", next: [S03]}
+      - {id: S03, name: Add items to price list, type: userTask, lane: ORDER_MGMT_SPEC, page: 67, notes: "Use keywords/filters if needed; can add one or more items at once.", next: [S04]}
+      - {id: S04, name: Calculate and modify charges, type: userTask, lane: ORDER_MGMT_SPEC, page: 67, notes: "Select the added line(s), click Calculate Prices, then adjust Sale Price or add recurring/activation fees as needed.", next: [S05]}
+      - {id: S05, name: Add price list to Corporate Pricing Strategy, type: userTask, lane: ORDER_MGMT_SPEC, page: 67, notes: "Only done the first time a new price list is created; subsequent changes are added automatically.", next: [E01]}
+      - {id: E01, name: Price list active in strategy, type: endEvent, lane: ORDER_MGMT_SPEC, page: 67}
+  - id: PRI-LIS-03
+    name: Costs
+    page: 72
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several setup prerequisites (Redwood profile option, Costing Enabled attribute on items, primary catalog assignment) and a note about the 250-record mass action limit; these are not modeled as steps but are part of the required environment."
+    steps:
+      - {id: S00, name: "Start: Costs", type: startEvent, lane: B2B_ADMIN, page: 73, next: [S01]}
+      - {id: S01, name: Navigate to Manage Cost Lists - New, type: userTask, lane: B2B_ADMIN, page: 73, next: [S02]}
+      - {id: S02, name: Create Cost List, type: userTask, lane: B2B_ADMIN, page: 73, next: [S03]}
+      - {id: S03, name: Add Items to the list, type: userTask, lane: B2B_ADMIN, page: 73, next: [S04]}
+      - {id: S04, name: Choose how to add many items, type: exclusiveGateway, lane: B2B_ADMIN, page: 73, next: [{to: S05, label: Filter and select}, {to: S06, label: Use Calculate Costs dialog}]}
+      - {id: S05, name: Filter by category or UOM and select items, type: userTask, lane: B2B_ADMIN, page: 73, next: [S06]}
+      - {id: S06, name: Use Calculate Costs dialog to specify costing method, type: userTask, lane: B2B_ADMIN, page: 73, next: [S07]}
+      - {id: S07, name: Optionally enter costs manually, type: userTask, lane: B2B_ADMIN, page: 74, next: [S08]}
+      - {id: S08, name: Review or update cost details on the Items tab, type: userTask, lane: B2B_ADMIN, page: 74, next: [S09]}
+      - {id: S09, name: "Set cost across all items (All Items)", type: userTask, lane: B2B_ADMIN, page: 74, next: [S10]}
+      - {id: S10, name: Specify access set and descriptive flexfields in Additional Information, type: userTask, lane: B2B_ADMIN, page: 74, next: [S11]}
+      - {id: S11, name: Activate the cost list, type: userTask, lane: B2B_ADMIN, page: 74, next: [E01]}
+      - {id: E01, name: Cost list active, type: endEvent, lane: B2B_ADMIN, page: 74}
+  - id: PRI-LIS-04
+    name: Discounts
+    page: 76
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Create a discount list' is modeled as a configuration flow with branches for each of the three setup paths described: simple rule, matrix rules (including tiered and quantity-based), and eligibility filters. The 'AI Assist' feature is omitted from the process steps."
+    steps:
+      - {id: S01, name: Create discount list, type: startEvent, lane: FIN_APP_ADMIN, page: 76, next: [S02]}
+      - {id: S02, name: "Which discount setup to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 76, next: [{to: S03, label: Simple Rule}, {to: S04, label: "Matrix Rules (Tiered/Quantity)"}, {to: S05, label: Eligibility Filters}]}
+      - {id: S03, name: Set up a simple discount rule, type: userTask, lane: FIN_APP_ADMIN, page: 80, notes: "Configure Name (e.g., Discount), Benefit Type (Simple Discount Amount), Value (100), Price Type (One Time), and applicable Item.", next: [S06]}
+      - {id: S04, name: Set up matrix rules for tiers or quantity, type: userTask, lane: FIN_APP_ADMIN, page: 84, notes: "Configure the Matrix Class with MinQuantity/MaxQuantity comparisons against Line.LineQuantity and define tiered adjustments (e.g., 5% for quantity <= 5; 10% for >= 20).", next: [S06]}
+      - {id: S05, name: Set up eligibility filters, type: userTask, lane: FIN_APP_ADMIN, page: 94, notes: "Define groups with OR logic and subgroups/exclusions for AND/NOT conditions on Customer, Order Line, or Item attributes.", next: [S06]}
+      - {id: S06, name: Activate the discount list, type: userTask, lane: FIN_APP_ADMIN, page: 87, next: [E01]}
+      - {id: E01, name: Discount list active, type: endEvent, lane: FIN_APP_ADMIN, page: 87}
+  - id: PRI-LIS-05
+    name: Shipping Charges
+    page: 98
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct setup activities: creating a shipping charge list, adding matrix discounts (minimum/maximum quantity), and configuring refundable freight via a custom pricing charge definition. The process ends after the 'Add Shipping Charge List' section; the later sections on refunds are separate configuration topics."
+    steps:
+      - {id: S00, name: "Start: Shipping Charges", type: startEvent, lane: ORDER_MGMT_SPEC, page: 98, next: [S01]}
+      - {id: S01, name: Navigate to Manage Shipping Charge Lists, type: userTask, lane: ORDER_MGMT_SPEC, page: 98, next: [S02]}
+      - {id: S02, name: Create the shipping charge list, type: userTask, lane: ORDER_MGMT_SPEC, page: 98, notes: "Set Name to 'Shipping Charge List for Standard Desktop' and other required attributes.", next: [S03]}
+      - {id: S03, name: "Add the first shipping charge (Standard)", type: userTask, lane: ORDER_MGMT_SPEC, page: 98, notes: "Set Shipping Method to 'Standard Delivery', Pricing Charge Definition to Freight, Name to AS54888, Calculation Method to Price, and leave Allow Manual Adjustment unchecked.", next: [S04]}
+      - {id: S04, name: "Add the second shipping charge (Express)", type: userTask, lane: ORDER_MGMT_SPEC, page: 99, notes: "Repeat steps with Shipping Method 'Express Delivery' and Base Price 100.", next: [S05]}
+      - {id: S05, name: Add matrix pricing for discounts, type: userTask, lane: ORDER_MGMT_SPEC, page: 99, notes: "Apply a 10% discount for quantities 5-10 and a 25% discount for quantities over 10.", next: [S06]}
+      - {id: S06, name: Add an access set to the matrix, type: userTask, lane: ORDER_MGMT_SPEC, page: 100, next: [S07]}
+      - {id: S07, name: Approve the pricing matrix, type: userTask, lane: ORDER_MGMT_SPEC, page: 100, next: [S08]}
+      - {id: S08, name: Add the list to Corporate Pricing Strategy, type: userTask, lane: ORDER_MGMT_SPEC, page: 100, next: [E01]}
+      - {id: E01, name: Shipping Charge List added, type: endEvent, lane: ORDER_MGMT_SPEC, page: 100}
+  - id: PRI-LIS-06
+    name: Currencies
+    page: 102
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Adjustments' starting on page 114 is excluded per instructions. The process covers four distinct setup paths: removing the default matrix class, creating a conversion list with fixed/GL rates, enabling multiple currencies via two strategies and a shared segment, and using separate price lists for different items in different currencies."
+    steps:
+      - {id: S00, name: "Start: Currencies", type: startEvent, lane: SYS_PO, page: 105, next: [S01]}
+      - {id: S01, name: Remove default matrix class if non-USD base, type: userTask, lane: SYS_PO, page: 105, notes: "Required when the pricing strategy currency is not USD; remove the default value from the Currency Conversion matrix class.", next: [S02]}
+      - {id: S02, name: Create a currency conversion list, type: userTask, lane: SYS_PO, page: 106, notes: "Set Name (e.g., Standard Desktop), From/To Currencies, Conversion Type (Fixed or GL Sourced), and Adjustment details.", next: [S03]}
+      - {id: S03, name: Add conversion list to pricing strategy, type: userTask, lane: SYS_PO, page: 106, notes: Assign the created conversion list and activate via an access set., next: [S04]}
+      - {id: S04, name: "Which setup path to follow?", type: exclusiveGateway, lane: SYS_PO, page: 107, next: [{to: S05, label: Manage More Than One Currency}, {to: S06, label: Use Different Currencies for the Same Customer}]}
+      - {id: S05, name: Create two pricing strategies with override enabled, type: userTask, lane: SYS_PO, page: 108, notes: "One for USD and one for Yen; both must have 'Allow Currency Override' checked.", next: [S07]}
+      - {id: S06, name: Create two segment price lists in different currencies, type: userTask, lane: SYS_PO, page: 110, notes: "One list for USD and one for RMB; each with its own base prices.", next: [S07]}
+      - {id: S07, name: Assign strategies to a common segment, type: userTask, lane: SYS_PO, page: 109, notes: Add both the USD and Yen strategies under one pricing segment for shared use., next: [S08]}
+      - {id: S08, name: Create a multi-currency strategy with override list, type: userTask, lane: SYS_PO, page: 113, notes: "Enable both 'Allow Price List Override' and 'Allow Currency Override'; add RMB to the Allowed Override Currencies tab.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: SYS_PO, page: 114}
+  - id: PRI-LIS-07
+    name: Adjustments
+    page: 114
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is divided into several independent configuration tasks with no stated order: Adjust Price for Pricing Rules (Tier/Matrix), Allow Users to Adjust, and Adjust Price According to Item's Category. Each branch represents one of these distinct setup paths."
+    steps:
+      - {id: S00, name: "Start: Adjustments", type: startEvent, lane: FIN_APP_ADMIN, page: 114, next: [S01]}
+      - {id: S01, name: "Which adjustment task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 114, next: [{to: S02, label: Tier or Matrix}, {to: S03, label: Allow Manual Adjustment}, {to: S04, label: Category-based}]}
+      - {id: S02, name: Configure Tier or Matrix adjustment, type: userTask, lane: FIN_APP_ADMIN, page: 115, notes: "Tier: adjust by quantity/value (e.g. discounts per unit). Matrix: adjust via attribute values (e.g. customer-specific discount). Supported on price list, cost list, currency conversion, and shipping charge lists.", next: [E01]}
+      - {id: S03, name: Enable manual adjustment for item, type: userTask, lane: FIN_APP_ADMIN, page: 128, notes: "Set 'Allow Manual Adjustment' to checked on the Sale Price row in the Corporate Segment Price List.", next: [E02]}
+      - {id: S04, name: Configure category-based adjustment, type: userTask, lane: FIN_APP_ADMIN, page: 133, notes: "Includes creating a Gifts catalog with Flowers/Candy categories; setting up Matrix Classes (Category In / Category Ex); and adding an attribute-based discount rule to the discount list.", next: [E03]}
+      - {id: E01, name: Tier/Matrix setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 125}
+      - {id: E02, name: Manual adjustment enabled, type: endEvent, lane: FIN_APP_ADMIN, page: 135}
+      - {id: E03, name: Category-based rule active, type: endEvent, lane: FIN_APP_ADMIN, page: 142}
+- id: PRI-CER
+  name: Charges, Elements, and Rounding
+  chapter: 4
+  page: 139
+  processes:
+  - id: PRI-CER-01
+    name: Charges and Elements
+    page: 139
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends using predefined definitions where possible to reduce maintenance; new definitions are only modeled when a custom requirement is stated in the guide."
+    steps:
+      - {id: S01, name: Manage Pricing Charge Definitions, type: startEvent, lane: FIN_APP_ADMIN, page: 139, next: [S02]}
+      - {id: S02, name: Search for existing definitions, type: userTask, lane: FIN_APP_ADMIN, page: 139, notes: "Set Active to Yes and click Search; use a predefined definition if available.", next: [S03]}
+      - {id: S03, name: Create new pricing charge definition, type: userTask, lane: FIN_APP_ADMIN, page: 140, notes: "Set Code (uppercase, no spaces/prefix), Name, Applies To, Price Type, Charge Type, Charge Subtype, UOM Class, Tax Charge Type, Refundable, Setup Enabled, Active, and Calculate Margin.", next: [S04]}
+      - {id: S04, name: Manage Pricing Elements, type: userTask, lane: FIN_APP_ADMIN, page: 141, notes: "Search for existing elements (Active=Yes); use a predefined element if available; otherwise create new with unique Element Code and required attributes.", next: [S05]}
+      - {id: S05, name: Manage Pricing Bases, type: userTask, lane: FIN_APP_ADMIN, page: 143, notes: "Search for existing bases (Active=Yes); use a predefined basis if available; otherwise create new with required fields and add the three specified charge criteria rows.", next: [E01]}
+      - {id: E01, name: Pricing setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 145}
+  - id: PRI-CER-02
+    name: Rounding
+    page: 145
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Prices on order lines must be rounded to the right precision, type: startEvent, lane: FIN_APP_ADMIN, page: 145, next: [S02]}
+      - {id: S02, name: "With the Manage Currencies task set the Precision (decimal places) and, where more is needed, the higher Extended Precision for the currency", type: userTask, lane: FIN_APP_ADMIN, page: 146, next: [S03]}
+      - {id: S03, name: "With Manage Rounding Rules use Actions > Add Row to define the rounding rule and its precision, then save and close", type: userTask, lane: FIN_APP_ADMIN, page: 147, next: [S04]}
+      - {id: S04, name: "With Manage Rounding Rule Assignments use Actions > Add Row to assign the currency to the rounding rule, then save and close", type: userTask, lane: FIN_APP_ADMIN, page: 148, next: [S05]}
+      - {id: S05, name: "In the Pricing Administration work area open the price list, add or edit the charge and set the currency precision under Additional Information", type: userTask, lane: FIN_APP_ADMIN, page: 148, next: [E01]}
+      - {id: E01, name: Rounding and precision configured, type: endEvent, lane: FIN_APP_ADMIN, page: 157}
+- id: PRI-USI
+  name: User Interfaces
+  chapter: 5
+  page: 157
+  processes:
+  - id: PRI-USI-01
+    name: Totals, Order Lines, Lookups, Flexfields
+    page: 157
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is divided into four independent configuration tasks (Totals, Algorithms, Lookups, Flexfields) with no stated order; each branch of the 'Which task?' gateway leads to its own end event. The 'Pricing Guidelines' subsection was excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Totals, Order Lines, Lookups, Flexfields", type: startEvent, lane: FIN_APP_ADMIN, page: 157, next: [S01]}
+      - {id: S01, name: Choose a configuration task, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 157, next: [{to: S02, label: Modify Pricing Totals Setup}, {to: S03, label: Modify the Calculate Sales Order Totals algorithm}, {to: S04, label: Add a new value to the Pricing Strategy Objectives lookup}, {to: S05, label: Add a new segment to Pricing Strategy Header DFF}]}
+      - {id: S02, name: Modify Pricing Totals Setup, type: userTask, lane: FIN_APP_ADMIN, page: 160, notes: "Navigate to Manage Pricing Totals; set Transaction Enabled to Yes and search. Change 'Pay Now' to 'Your Total Price'.", next: [E02]}
+      - {id: S03, name: Modify the Calculate Sales Order Totals algorithm, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Create a new version of the algorithm. Move 'Total Credit' up in the sequence and update annotation codes for TOTAL_COST (3.8.0) and TOTAL_MARGIN (4.9.0). Publish after saving.", next: [E03]}
+      - {id: S04, name: Add a new value to the Pricing Strategy Objectives lookup, type: userTask, lane: FIN_APP_ADMIN, page: 178, notes: "In Manage Pricing Lookups, add LOSS_LEADER with meaning 'Loss leader' and set display sequence to 1 (ahead of the three existing values).", next: [E04]}
+      - {id: S05, name: Add a new segment to Pricing Strategy Header DFF, type: userTask, lane: FIN_APP_ADMIN, page: 180, notes: "In Manage Pricing Descriptive Flexfields, create the LOSS_LEADER segment with character type and a description prompt. Deploy the flexfield after saving.", next: [E05]}
+      - {id: E02, name: "End: Pricing Totals Setup", type: endEvent, lane: FIN_APP_ADMIN, page: 160}
+      - {id: E03, name: "End: Pricing Algorithm Modification", type: endEvent, lane: FIN_APP_ADMIN, page: 165}
+      - {id: E04, name: "End: Pricing Lookup Update", type: endEvent, lane: FIN_APP_ADMIN, page: 178}
+      - {id: E05, name: "End: Descriptive Flexfield Addition", type: endEvent, lane: FIN_APP_ADMIN, page: 180}
+  - id: PRI-USI-02
+    name: Pricing Guidelines
+    page: 181
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct setup paths: one for a 'Your Price' warning/error and another that requires modifying the matrix class to enforce an error on discounts over 10%. The process combines these into a single configuration flow with branches for each guideline type. Testing steps are omitted as they verify the setup rather than configure it."
+    steps:
+      - {id: S00, name: "Start: Pricing Guidelines", type: startEvent, lane: FIN_APP_ADMIN, page: 183, next: [S01]}
+      - {id: S01, name: Select which pricing guideline to configure, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 183, next: [{to: S02, label: "Your Price (Warning/Error)"}, {to: S04, label: Manual Adjustment Discount Error}]}
+      - {id: S02, name: Add the control for Your Price, type: userTask, lane: FIN_APP_ADMIN, page: 185, notes: "Create a guideline with two components: 'Your Price' (>= List Price) and 'Manual Adjustment' (<= List Price). Set violation types to Warning for both.", next: [S03]}
+      - {id: S03, name: Add the control for Manual Adjustment, type: userTask, lane: FIN_APP_ADMIN, page: 185, notes: "Create a guideline with two components: 'Manual Adjustment' (<= List Price) and 'Your Price' (>= List Price). Set violation types to Warning for both.", next: [E01]}
+      - {id: S04, name: Modify the matrix class and create a discount error guideline, type: userTask, lane: FIN_APP_ADMIN, page: 192, notes: "Add CustomerID to the Matrix Class. Create a guideline with 'Manual Adjustment' (<= List Price) and set violation type to Error for discounts over 10%.", next: [E02]}
+      - {id: E01, name: "Guideline added: Your Price", type: endEvent, lane: FIN_APP_ADMIN, page: 187}
+      - {id: E02, name: "Guideline added: Discount Error", type: endEvent, lane: FIN_APP_ADMIN, page: 194}
+  - id: PRI-USI-03
+    name: Messages
+    page: 195
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents three independent setup tasks (Identify predefined tokens, Create a pricing message, and Manage pricing message tokens) with no stated order; they are modeled as parallel branches from an exclusive gateway. The 'Create the pricing message' branch includes the option to use a predefined message or add a new row."
+    steps:
+      - {id: S01, name: Start setup of pricing messages, type: startEvent, lane: FIN_APP_ADMIN, page: 195, next: [S02]}
+      - {id: S02, name: "Which setup task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 195, next: [{to: S03, label: Identify predefined tokens}, {to: S04, label: Create a pricing message}, {to: S05, label: Manage pricing message tokens}]}
+      - {id: S03, name: Identify predefined tokens, type: userTask, lane: FIN_APP_ADMIN, page: 196, notes: "Navigate to Manage Pricing Message Token Attribute Definitions; set entity to Price List Items and search. Refresh token attributes and note names like PRICE_LIST_NAME and ITEM_NAME.", next: [E02]}
+      - {id: S04, name: Create a pricing message, type: userTask, lane: FIN_APP_ADMIN, page: 196, next: [S06]}
+      - {id: S05, name: Manage pricing message tokens, type: userTask, lane: FIN_APP_ADMIN, page: 197, notes: "Navigate to Manage Pricing Message Token Attribute Definitions; set Active to Yes and search. Use existing or create new with required package/module values.", next: [E03]}
+      - {id: S06, name: "Use predefined message?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 196, next: [{to: S07, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S07, name: Use predefined message, type: userTask, lane: FIN_APP_ADMIN, page: 196, notes: Select an existing pricing message that meets requirements., next: [S09]}
+      - {id: S08, name: Add new pricing message row, type: userTask, lane: FIN_APP_ADMIN, page: 196, notes: "Actions > Add Row; set Name (all caps/underscore), Description, and Message Text with curly bracket tokens.", next: [S09]}
+      - {id: S09, name: Save pricing message, type: userTask, lane: FIN_APP_ADMIN, page: 197, next: [E04]}
+      - {id: E02, name: Tokens identified, type: endEvent, lane: FIN_APP_ADMIN, page: 196}
+      - {id: E03, name: Tokens managed, type: endEvent, lane: FIN_APP_ADMIN, page: 199}
+      - {id: E04, name: Pricing message saved, type: endEvent, lane: FIN_APP_ADMIN, page: 197}
+- id: PRI-ADM
+  name: Administer
+  chapter: 6
+  page: 201
+  processes:
+  - id: PRI-ADM-01
+    name: Various Set Ups
+    page: 201
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Times, Dates, and Values' is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Various Set Ups", type: startEvent, lane: B2B_ADMIN, page: 205, next: [S01]}
+      - {id: S01, name: Select the technology for managing pricing data, type: userTask, lane: B2B_ADMIN, page: 205, notes: "Options: Pricing Import Spreadsheet with File-Based Data Import (high volume), REST API (system integration), or Pricing Administration work area (manual management).", next: [S02]}
+      - {id: S02, name: Create administrator accounts and assign privileges, type: userTask, lane: B2B_ADMIN, page: 208, notes: "Run 'Import User and Role Application Security Data' first. Create two users (e.g., Diane Cho, Yu Li) and assign the ORA_QP_PRICING_ADMINISTRATOR_JOB role.", next: [S03]}
+      - {id: S03, name: Authorize data access for users via Excel template, type: userTask, lane: B2B_ADMIN, page: 210, notes: "Use the 'Authorize Data Access for Users' template in Microsoft Excel; use 'Invoke Action' to select security context values instead of manual entry.", next: [S04]}
+      - {id: S04, name: Run Retrieve Latest LDAP Changes process, type: serviceTask, lane: B2B_ADMIN, page: 210, app_service: LDAP Sync Service, next: [S05]}
+      - {id: S05, name: Add administrator to business unit, type: userTask, lane: B2B_ADMIN, page: 211, notes: "Use 'Manage Data Access Set Data Access for Users' and assign the user to the Vision Operations business unit.", next: [S06]}
+      - {id: S06, name: Create a custom job role for view-only access, type: userTask, lane: B2B_ADMIN, page: 212, notes: "Copy the Pricing Administrator role and remove all privileges except Manage Pricing Administration Work Area, Manage Pricing Rules, and View Pricing Algorithms.", next: [S07]}
+      - {id: S07, name: Verify implementation project inclusions, type: userTask, lane: B2B_ADMIN, page: 213, notes: "In Manage Implementation Projects, ensure both Order Management and Pricing are checked.", next: [S08]}
+      - {id: S08, name: Configure pricing parameters, type: userTask, lane: B2B_ADMIN, page: 214, notes: "Set Algorithm Exception Details (e.g., Full), Default Price Periodicity UOM Class (e.g., Time), and define Primary Catalog and Item Validation Organization.", next: [S09]}
+      - {id: S09, name: Enable Redwood landing page profile options, type: userTask, lane: B2B_ADMIN, page: 215, notes: "In Manage Administrator Profile Values, enable the four 'Redwood Page for...' options.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: B2B_ADMIN, page: 215}
+  - id: PRI-ADM-02
+    name: Times, Dates, and Values
+    page: 216
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Pricing Matrixes' is excluded as it belongs to a different process per instructions."
+    steps:
+      - {id: S00, name: "Start: Times, Dates, and Values", type: startEvent, lane: FIN_APP_ADMIN, page: 216, next: [S01]}
+      - {id: S01, name: Set the Time Zone for Pricing Administration, type: userTask, lane: FIN_APP_ADMIN, page: 216, notes: "Navigate to Home > Set Preferences > Regional and set Time Zone (e.g., UTC-8:00). This determines the display zone for time attributes in Pricing Administration; conversion to server time occurs on save.", next: [S02]}
+      - {id: S02, name: Set Up Units of Measure for Pricing, type: userTask, lane: FIN_APP_ADMIN, page: 216, notes: "Add a separate line in the Price List Line tab for each UOM sold (e.g., one for 'Each', one for 'Box of 5') and use Create Charge to define calculation; Pricing does not automatically expand multi-unit quantities.", next: [S03]}
+      - {id: S03, name: "Manage Pricing's Effectivity Dates", type: userTask, lane: FIN_APP_ADMIN, page: 216, notes: "Ensure start/end dates on the pricing entity (Price List, Strategy, etc.) align with intended usage; mismatched dates cause 'no matching price list' or 'charge not in range' errors during repricing.", next: [S04]}
+      - {id: S04, name: Verify date alignment for each entity type, type: userTask, lane: FIN_APP_ADMIN, page: 216, notes: "Validate specific attributes: Pricing Strategy (Manager page), Pricing Strategy Assignment (Assignment page), Pricing Profile (Profile page), Matrix rows with Date Effectivity enabled (Matrix Types page), and various lists (Price/Cost/Discount/Currency) against the relevant header or line date attribute.", next: [S05]}
+      - {id: S05, name: Add your own lookup to charge types, type: userTask, lane: FIN_APP_ADMIN, page: 224, notes: Use Manage Pricing Lookups to add custom codes to ORA_QP_CHARGE_TYPES or ORA_QP_CHARGE_SUBTYPES before defining a charge on the Manage Pricing Charge Definitions page., next: [S06]}
+      - {id: S06, name: Create the charge type and charge subtype, type: userTask, lane: FIN_APP_ADMIN, page: 225, notes: "On Manage Pricing Lookups: create a new code for ORA_QP_CHARGE_TYPES (e.g., CONSULTATION) and another for ORA_QP_CHARGE_SUBTYPES (e.g., SURCHARGE), setting Start Date to today or earlier.", next: [S07]}
+      - {id: S07, name: Create your charge definition, type: userTask, lane: FIN_APP_ADMIN, page: 226, notes: "On Manage Pricing Charge Definitions: add a new row with Code CONSULTATION and select the previously created Charge Type (Consultation) and Charge Subtype (Surcharge).", next: [S08]}
+      - {id: S08, name: Use empty values as filters for segment selection, type: userTask, lane: FIN_APP_ADMIN, page: 227, notes: "When multiple segments exist with similar precedence, disable 'Null Is Wildcard' on the Customer Rating field in Manage Matrix Classes (Pricing Segment) so only rows with a non-empty rating are considered.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 227}
+  - id: PRI-ADM-03
+    name: Pricing Matrixes
+    page: 228
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific matrix class to use unless a custom one is required; it recommends using predefined classes when possible."
+    steps:
+      - {id: S00, name: "Start: Pricing Matrixes", type: startEvent, lane: FIN_APP_ADMIN, page: 241, next: [S01]}
+      - {id: S01, name: Navigate to Manage Matrix Classes, type: userTask, lane: FIN_APP_ADMIN, page: 241, next: [S02]}
+      - {id: S02, name: Select the matrix class to modify, type: userTask, lane: FIN_APP_ADMIN, page: 241, notes: "Use a predefined class (e.g., Pricing Segment) or create/select a custom one if needed.", next: [S03]}
+      - {id: S03, name: Add condition rows to the matrix, type: userTask, lane: FIN_APP_ADMIN, page: 253, notes: "For each row: set Name (e.g., Geography ID), Comparison (=), Compare to Attribute (e.g., Line.FulfillmentGeographyId). Leave Required/Allow Null/Null is Wildcard empty.", next: [S04]}
+      - {id: S04, name: Configure the domain for each condition row, type: userTask, lane: FIN_APP_ADMIN, page: 254, notes: "Click Edit Domain; set Domain Type (e.g., Custom), Data Type (e.g., Text), and Default Value (e.g., West). Add multiple rows with distinct values if needed.", next: [S05]}
+      - {id: S05, name: Save the matrix class, type: userTask, lane: FIN_APP_ADMIN, page: 255, next: [S06]}
+      - {id: S06, name: Map the matrix class to a matrix type, type: userTask, lane: FIN_APP_ADMIN, page: 256, notes: "Use Manage Pricing Matrix Types; use predefined types when possible or create one with a unique code and name.", next: [S07]}
+      - {id: S07, name: Set the matrix as active, type: userTask, lane: FIN_APP_ADMIN, page: 257, notes: Check Active to make it available at runtime., next: [S08]}
+      - {id: S08, name: "Modify the pricing algorithm (if applicable)", type: userTask, lane: FIN_APP_ADMIN, page: 263, notes: "Required only if adding a new result column or using an extensible flexfield; update the Evaluate Pricing Matrices step with the correct data set.", next: [S09]}
+      - {id: S09, name: Test the matrix setup, type: userTask, lane: FIN_APP_ADMIN, page: 255, notes: "Create a price list with test items and add the matrix via More Actions > Add Matrix Pricing.", next: [E01]}
+      - {id: E01, name: Matrix configured, type: endEvent, lane: FIN_APP_ADMIN, page: 255}
+  - id: PRI-ADM-04
+    name: Covered Items
+    page: 267
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes how to set up pricing rules that link a coverage item (e.g., warranty) to a covered item (e.g., laptop). It details two calculation methods: one-time charge (multiplied by quantity) and recurring charge (adjusted for UOM alignment when the duration UOM is Time, then multiplied by quantity and duration). The process includes creating a pricing basis, adding the coverage item to a price list, linking it to covered items via the Manage Covered Item icon, and defining one or more charges with specific calculation methods."
+    steps:
+      - {id: S00, name: "Start: Covered Items", type: startEvent, lane: FIN_APP_ADMIN, page: 269, next: [S01]}
+      - {id: S01, name: Create a pricing basis for the covered item, type: userTask, lane: FIN_APP_ADMIN, page: 269, notes: "Navigate to Manage Pricing Bases and create a new basis (e.g., Coverage Basis with List Price as the price element). This determines which charge/price element is used for percent calculations.", next: [S02]}
+      - {id: S02, name: Add the coverage item to the price list, type: userTask, lane: FIN_APP_ADMIN, page: 270, notes: "Search for the target price list and add a new coverage item (e.g., WR11531) with UOM, Service Period, and Service Duration set.", next: [S03]}
+      - {id: S03, name: Link the coverage item to covered items, type: userTask, lane: FIN_APP_ADMIN, page: 271, notes: Click the Manage Covered Item icon in the Associated Items column and add rows for each linked covered item., next: [S04]}
+      - {id: S04, name: Create a charge for the coverage rule, type: userTask, lane: FIN_APP_ADMIN, page: 271, notes: "Click Create Charge and set values including Calculation Method (One-time or Covered Item Price Percent), Coverage Basis, Calculation Amount, Start Date, and End Date.", next: [E01]}
+      - {id: E01, name: Coverage pricing rule created, type: endEvent, lane: FIN_APP_ADMIN, page: 271}
+  - id: PRI-ADM-05
+    name: Configured Items
+    page: 271
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct ways to manage configured item pricing: via Pricing Administration (standard setup), Redwood (mass action/override management), and REST API (programmatic retrieval). The process branches at the first decision point. Steps for the manual procedure on pages 273-275 are consolidated into a single user task with detailed notes."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: CHANNEL_OPS_ADMIN, page: 271, next: [S02]}
+      - {id: S02, name: "Which method to use?", type: exclusiveGateway, lane: CHANNEL_OPS_ADMIN, page: 271, next: [{to: S03, label: Pricing Administration}, {to: S04, label: Redwood}, {to: S05, label: REST API}]}
+      - {id: S03, name: Set up pricing in Pricing Administration, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 273, notes: "Navigate to Home > Order Management > Pricing Administration > Price Lists. Open Corporate Segment Price List and add a row for item zCZ_AT6751010. Create charges for the parent model (Base Price 100) and each option class (e.g., Screen Option Class with Base Prices 300/400). Save and close.", next: [E01]}
+      - {id: S04, name: Manage via Redwood, type: userTask, lane: CHANNEL_OPS_ADMIN, page: 278, notes: "Opt in to 'Do More Pricing Setups for Configured Item's Components'. Go to Home > Order Management > Pricing Administration > Price Lists. Search for the price list and click the structure icon under Standard Items > Model and Components. Use filters on Applicable Price, Overridden, or Item Type.", next: [E02]}
+      - {id: S05, name: Get details via REST API, type: userTask, lane: IT_APP_ADMIN, page: 277, notes: "Use the priceSalesTransaction endpoint with a payload including RootLineId for the parent model and ComponentPath (e.g., 'PTO54222> OP44136') to retrieve charge details for the parent and children.", next: [E03]}
+      - {id: E01, name: "End: Pricing Administration setup complete", type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 275}
+      - {id: E02, name: "End: Redwood management complete", type: endEvent, lane: CHANNEL_OPS_ADMIN, page: 278}
+      - {id: E03, name: "End: REST API retrieval complete", type: endEvent, lane: IT_APP_ADMIN, page: 278}
+  - id: PRI-ADM-06
+    name: Migrate Through Updates
+    page: 279
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into two main paths based on whether extended algorithms are used and need reconciliation. The 'Promote All' action automatically applies new features from the latest update to all pricing algorithms (p.279). Version 0 is the baseline; versions >=1 require reconciliation before promotion. Deactivating old versions prevents confusion across updates."
+    steps:
+      - {id: S01, name: Determine if extended algorithms need reconciliation, type: startEvent, lane: B2B_ADMIN, page: 279, next: [S02]}
+      - {id: S02, name: "Are extended algorithms used and modified in previous updates?", type: exclusiveGateway, lane: B2B_ADMIN, page: 279, next: [{to: S03, label: "Yes"}, {to: S14, label: "No"}]}
+      - {id: S03, name: Reconcile extended algorithms in test environment, type: userTask, lane: B2B_ADMIN, page: 281, notes: "Includes identifying, reconciling (e.g. updating matrix class and order by), creating a new version from baseline v0, adding reconciliation notes to the description, and deactivating old versions.", next: [S04]}
+      - {id: S04, name: Promote all pricing algorithms in test environment, type: userTask, lane: B2B_ADMIN, page: 283, next: [S05]}
+      - {id: S05, name: "Test extended algorithms in transaction flows (test)", type: userTask, lane: B2B_ADMIN, page: 283, next: [S06]}
+      - {id: S06, name: Migrate extended algorithm to production environment, type: userTask, lane: B2B_ADMIN, page: 284, next: [S07]}
+      - {id: S07, name: Promote and test in production environment, type: userTask, lane: B2B_ADMIN, page: 284, next: [E01]}
+      - {id: S14, name: "Promote all pricing algorithms (no reconciliation)", type: userTask, lane: B2B_ADMIN, page: 279, next: [E02]}
+      - {id: E01, name: "Migration complete (reconciled)", type: endEvent, lane: B2B_ADMIN, page: 284}
+      - {id: E02, name: "Migration complete (standard)", type: endEvent, lane: B2B_ADMIN, page: 279}
+  - id: PRI-ADM-07
+    name: Performance and Troubleshooting
+    page: 285
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is primarily a troubleshooting reference with multiple independent scenarios rather than a single linear procedure; each scenario is modeled as an alternative branch from the 'Identify issue' gateway."
+    steps:
+      - {id: S01, name: Identify pricing issue, type: startEvent, lane: B2B_ADMIN, page: 285, next: [S02]}
+      - {id: S02, name: "Which issue is occurring?", type: exclusiveGateway, lane: B2B_ADMIN, page: 285, next: [{to: S03, label: No matching price list}, {to: S04, label: Empty charge breakdown}, {to: S05, label: Incorrect default currency}, {to: S06, label: Expired pricing setup}]}
+      - {id: S03, name: Add Common access set to price list, type: userTask, lane: B2B_ADMIN, page: 291, notes: "Go to Pricing Administration > Price Lists; open the specific list and add the Common access set.", next: [E03]}
+      - {id: S04, name: Create cost charge for item, type: userTask, lane: B2B_ADMIN, page: 291, notes: "In Pricing Administration on the Cost List page, click Create Cost Charge and save.", next: [E04]}
+      - {id: S05, name: Set Default Currency on pricing strategy, type: userTask, lane: B2B_ADMIN, page: 301, notes: "Go to Pricing Administration > Manage Pricing Strategies and set the correct Default Currency attribute.", next: [E05]}
+      - {id: S06, name: Update expired end dates, type: userTask, lane: B2B_ADMIN, page: 304, notes: "Check End Date for Price List, Return Price List, Cost List, Discount List, Shipping Charge List, Pricing Rule, Pricing Guideline, Pricing Profile, Pricing Segment, Pricing Strategy, Pricing Strategy Assignment, Currency Conversion List, and Pricing Algorithm.", next: [E06]}
+      - {id: E03, name: "Issue resolved: Missing access set", type: endEvent, lane: B2B_ADMIN, page: 291}
+      - {id: E04, name: "Issue resolved: Missing cost charge", type: endEvent, lane: B2B_ADMIN, page: 291}
+      - {id: E05, name: "Issue resolved: Default currency set", type: endEvent, lane: B2B_ADMIN, page: 301}
+      - {id: E06, name: "Issue resolved: Expiration dates updated", type: endEvent, lane: B2B_ADMIN, page: 304}
+- id: PRI-IME
+  name: Import and Export
+  chapter: 7
+  page: 301
+  processes:
+  - id: PRI-IME-01
+    name: Import Price Lists
+    page: 301
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into three main phases as described in the 'Summary of the Steps': Prepare, Create (the import file), and Upload/Import via scheduled processes."
+    steps:
+      - {id: S00, name: "Start: Import Price Lists", type: startEvent, lane: B2B_ADMIN, page: 301, next: [S01]}
+      - {id: S01, name: Prepare price list, type: userTask, lane: B2B_ADMIN, page: 301, next: [S02]}
+      - {id: S02, name: Create the import file, type: userTask, lane: B2B_ADMIN, page: 303, notes: "Includes downloading the template (p.303), removing example data, and pasting line data into the required tabs.", next: [S03]}
+      - {id: S03, name: Generate CSV from template, type: userTask, lane: B2B_ADMIN, page: 304, notes: Run the Generate CSV macro in Excel to create a zip file containing separate files for each table., next: [S04]}
+      - {id: S04, name: Upload price list via scheduled process, type: userTask, lane: B2B_ADMIN, page: 305, notes: "Schedule 'Load Interface File for Import' with the generated zip file.", next: [S05]}
+      - {id: S05, name: Verify upload success, type: serviceTask, lane: SYS_FIN, page: 305, app_service: Scheduled Process Execution, next: [S06]}
+      - {id: S06, name: Run Import Price Lists Batch process, type: userTask, lane: B2B_ADMIN, page: 306, notes: "Use the Process ID from the upload step and set required parameters (Price List Name, Commit Point).", next: [S07]}
+      - {id: S07, name: Verify imported price list, type: userTask, lane: B2B_ADMIN, page: 306, notes: Confirm the status is Succeeded in the scheduled process results., next: [S08]}
+      - {id: S08, name: Verify data in Pricing Administration, type: userTask, lane: B2B_ADMIN, page: 306, next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: B2B_ADMIN, page: 306}
+  - id: PRI-IME-02
+    name: Import Discount Lists
+    page: 321
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The flow follows the multi-step import procedure on pages 321–360; troubleshooting guidance is omitted from the flow but remains in the source."
+    steps:
+      - {id: S00, name: "Start: Import Discount Lists", type: startEvent, lane: B2B_ADMIN, page: 340, next: [S01]}
+      - {id: S01, name: Prepare discount list data, type: userTask, lane: B2B_ADMIN, page: 340, notes: "Download the DiscountListImportTemplate.xlsm from File-Based Data Import (FBDI) for Oracle SCM; do not use ManageDiscountLists.xlsx.", next: [S02]}
+      - {id: S02, name: " Populate discount list headers", type: userTask, lane: B2B_ADMIN, page: 341, notes: "Fill the QP_DISCOUNT_LISTS_INT worksheet with Batch Name, Operation Code (CREATE/UPDATE/NO-OP), Source Discount List ID, Name, Description, Business Unit ID, Business Unit Name, Currency Code, Start Date, and Status Code.", next: [S03]}
+      - {id: S03, name: " Populate access sets", type: userTask, lane: B2B_ADMIN, page: 342, notes: "Fill the QP_DISCOUNT_LIST_SETS_INT worksheet; use OPERATION_CODE CREATE for new lists and a valid SET_ID/SET_CODE (e.g., COMMON).", next: [S04]}
+      - {id: S04, name: " Populate discount list items", type: userTask, lane: B2B_ADMIN, page: 342, notes: "Fill the QP_DISCOUNT_LIST_ITEMS_INT worksheet with Item Level, Name, Pricing UOM/Code, and Line Type.", next: [S05]}
+      - {id: S05, name: " Populate discount list rules", type: userTask, lane: B2B_ADMIN, page: 343, notes: "Fill the QP_PRICING_TERMS_INT worksheet; use CREATE for new rules and set Rule Name, Type, Start Date, Price/Charge types, and Adjustment details.", next: [S06]}
+      - {id: S06, name: " Populate matrix dimensions", type: userTask, lane: B2B_ADMIN, page: 353, notes: "Fill the QP_MATRIX_DIMENSIONS_INT worksheet; use CREATE for each dimension and map to the corresponding rule column.", next: [S07]}
+      - {id: S07, name: " Populate matrix rules", type: userTask, lane: B2B_ADMIN, page: 354, notes: "Fill the QP_MATRIX_RULES_INT worksheet; use CREATE for each rule and map value strings to the dimensions defined in S06.", next: [S08]}
+      - {id: S08, name: Generate CSV file, type: userTask, lane: B2B_ADMIN, page: 345, notes: Click the Instructions and CSV Generation tab in the template and save as DiscountListInterface.zip., next: [S09]}
+      - {id: S09, name: Upload zip file to Oracle, type: userTask, lane: B2B_ADMIN, page: 345, notes: Go to Scheduled Processes and run the Load Interface File for Import process with the uploaded .zip file., next: [S10]}
+      - {id: S10, name: Run Import Discount Lists job, type: userTask, lane: B2B_ADMIN, page: 346, notes: Schedule the Import Discount Lists process using the same Batch Name entered in the template., next: [S11]}
+      - {id: S11, name: Monitor job status, type: serviceTask, lane: SYS_FIN, page: 346, app_service: Oracle Scheduled Processes, notes: "The system runs the parent and two child processes; refresh until all statuses are Succeeded.", next: [S12]}
+      - {id: S12, name: Verify imported data, type: userTask, lane: B2B_ADMIN, page: 359, notes: "Check the Pricing Administration work area for correct header values, items, and rules.", next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: B2B_ADMIN, page: 360}
+  - id: PRI-IME-03
+    name: Import Cost Lists
+    page: 361
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific system is used to run the scheduled process; a generic SYS_FIN lane is used for those steps."
+    steps:
+      - {id: S00, name: "Start: Import Cost Lists", type: startEvent, lane: SYS_FIN, page: 362, next: [S01]}
+      - {id: S01, name: Verify required privileges, type: userTask, lane: SYS_FIN, page: 362, notes: "Ensure the user has both Import Cost Lists (QP_COST_LIST_IMPORT_PRIV) and Import Approved Cost Lists (QP_COST_LIST_APPROVED_IMPORT_PRIV).", next: [S02]}
+      - {id: S02, name: Download the CostListsImportTemplate.xls file, type: userTask, lane: SYS_FIN, page: 362, next: [S03]}
+      - {id: S03, name: "Add cost lists, items, and charges to the template", type: userTask, lane: SYS_FIN, page: 362, next: [S04]}
+      - {id: S04, name: Run the Import Cost Lists scheduled process, type: serviceTask, lane: SYS_FIN, page: 361, app_service: Import Cost Lists, notes: "If only fixing a duplication error by deleting data in Pricing Administration, the guide suggests running only this process instead of Load Interface File for Import.", next: [S05]}
+      - {id: S05, name: Check scheduled process log for errors, type: userTask, lane: SYS_FIN, page: 361, notes: View both the log and .txt files by clicking more in the link next to Attachment of the log area., next: [S06]}
+      - {id: S06, name: Resolve error if present, type: userTask, lane: SYS_FIN, page: 361, notes: "If error 1002 (duplicate name): change the name in the template or delete the existing entity. If error 1001: ensure an access set is specified on the QP_DISCOUNT_LIST_SETS_INT sheet.", next: [S07]}
+      - {id: S07, name: Re-run import if necessary after fixes, type: userTask, lane: SYS_FIN, page: 361, notes: "If a duplicate was removed or the name changed in the template, re-upload and run the scheduled process again.", next: [S08]}
+      - {id: S08, name: Delete interface records after success, type: userTask, lane: SYS_FIN, page: 362, notes: "Remove cost list headers, access sets, items, and charges from the interface tables once the scheduled process has finished.", next: [E01]}
+      - {id: E01, name: Import complete, type: endEvent, lane: SYS_FIN, page: 362}
+  - id: PRI-IME-04
+    name: Export
+    page: 362
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes both an import procedure and an export procedure; since they are independent tasks with no stated order, they are modeled as parallel branches from a 'Which task?' gateway."
+    steps:
+      - {id: S01, name: Start Export process, type: startEvent, lane: B2B_ADMIN, page: 362, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: B2B_ADMIN, page: 362, next: [{to: S03, label: Update a Large Number of Cost Lists}, {to: S08, label: Export Price Lists}]}
+      - {id: S03, name: Use FBDI to update cost lists, type: userTask, lane: B2B_ADMIN, page: 362, notes: "Includes downloading CostListsImportTemplate.xls and adding headers, access sets, items, and charges; a single action can end date old charges before creating new ones.", next: [S04]}
+      - {id: S04, name: View and fix validation errors during import, type: userTask, lane: B2B_ADMIN, page: 362, next: [S05]}
+      - {id: S05, name: Delete interface records after scheduled process, type: userTask, lane: B2B_ADMIN, page: 362, next: [E01]}
+      - {id: S08, name: Run the Export Price Lists scheduled process, type: userTask, lane: B2B_ADMIN, page: 363, notes: "Set the Price List Name parameter (e.g., Corporate Segment Price List) and optional filters for Type and Status.", next: [S07]}
+      - {id: S07, name: Monitor until status is Succeeded, type: serviceTask, lane: SYS_PO, page: 363, app_service: Scheduled Process Execution, next: [S09]}
+      - {id: S09, name: Download and unzip the zip file from Attachments, type: userTask, lane: B2B_ADMIN, page: 363, notes: "The zip contains multiple CSV files (e.g., PriceListsInterface.csv) which can be used to populate an FBDI worksheet.", next: [E01]}
+      - {id: E01, name: Export or Update complete, type: endEvent, lane: B2B_ADMIN, page: 364}
+  - id: PRI-IME-05
+    name: Remote
+    page: 364
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two distinct workflows based on the guide: a configuration flow for setting up the ADFI environment and a procedural flow for using the workbook to manage pricing data (search, modify, upload). The 'Get Price Details from Cost Accounting' section was excluded as per instructions."
+    steps:
+      - {id: S00, name: "Start: Remote", type: startEvent, lane: IT_APP_ADMIN, page: 373, next: [S01]}
+      - {id: S01, name: Install ADF Desktop Integration, type: userTask, lane: IT_APP_ADMIN, page: 373, notes: "Includes the multi-step installation procedure from pages 373–374: run installer, accept Developer Options, verify in Control Panel, and install via Excel's Microsoft Office Customization Installer.", next: [S02]}
+      - {id: S02, name: "Configure Item Class profile option (optional)", type: userTask, lane: FIN_APP_ADMIN, page: 375, notes: Only required if the item class attribute is needed in the spreadsheet. Set QP_ITEM_SEARCH_ENABLED_ADFDI to Y at Site and User levels., next: [S03]}
+      - {id: S03, name: Download workbook from Pricing Administration, type: userTask, lane: FIN_APP_ADMIN, page: 373, notes: "Navigate to the appropriate work area (Price Lists, Discount Lists, or Customer Pricing Profiles) and use Actions > Download Spreadsheet.", next: [S04]}
+      - {id: S04, name: Connect workbook to server, type: userTask, lane: FIN_APP_ADMIN, page: 374, notes: Open the downloaded file in Excel and use the Login dialog with administrative credentials., next: [S05]}
+      - {id: S05, name: Search for pricing data, type: userTask, lane: FIN_APP_ADMIN, page: 376, notes: "Use the Search button in the ribbon. The guide provides a specific example of searching by Price List (Corporate Segment), Business Unit (Vision Operations), and Item prefix.", next: [S06]}
+      - {id: S06, name: Modify data in Excel worksheet, type: userTask, lane: FIN_APP_ADMIN, page: 377, notes: "Update fields like End Date. The guide warns against deleting/reordering columns or using Ctrl+S; use the ribbon's Clear All Data instead.", next: [S07]}
+      - {id: S07, name: Upload changes to Oracle server, type: userTask, lane: FIN_APP_ADMIN, page: 377, notes: Click Create or Update in the ribbon. The system automatically determines whether to create a new record or update an existing one., next: [S08]}
+      - {id: S08, name: Verify upload results, type: userTask, lane: FIN_APP_ADMIN, page: 378, notes: Check the Status column in Excel and verify the updated values on the Pricing Administration web page., next: [S09]}
+      - {id: S09, name: Clear all data and close session, type: userTask, lane: FIN_APP_ADMIN, page: 378, notes: Click Clear All Data in Excel before closing the workbook., next: [E01]}
+      - {id: E01, name: Workbook session ended, type: endEvent, lane: FIN_APP_ADMIN, page: 378}
+- id: PRI-INT
+  name: Integrate
+  chapter: 8
+  page: 385
+  processes:
+  - id: PRI-INT-01
+    name: Get Price Details from Cost Accounting
+    page: 385
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide mentions that a sales order must be created first, but that is an external Order Management action and not part of this setup process; the flow starts with creating the service mapping as step 2 in the guide. The system uses Oracle Integration Cloud Service for the SOAP calls."
+    steps:
+      - {id: S00, name: "Start: Get Price Details from Cost Accounting", type: startEvent, lane: FIN_APP_ADMIN, page: 386, next: [S01]}
+      - {id: S01, name: Create a service mapping, type: userTask, lane: FIN_APP_ADMIN, page: 386, next: [S02]}
+      - {id: S02, name: Create a pricing algorithm, type: userTask, lane: FIN_APP_ADMIN, page: 386, next: [S03]}
+      - {id: S03, name: Set up Oracle Integration Cloud Service, type: userTask, lane: FIN_APP_ADMIN, page: 386, notes: Includes configuring the Manage Connector Details page with URL and credentials for the external web service endpoint., next: [S04]}
+      - {id: S04, name: Receive SOAP reply from web service, type: serviceTask, lane: SYS_FIN, page: 387, app_service: Oracle Integration Cloud Service, next: [S05]}
+      - {id: S05, name: Forward details to pricing algorithm, type: serviceTask, lane: SYS_FIN, page: 387, app_service: Oracle Integration Cloud Service, next: [S06]}
+      - {id: S06, name: Calculate price and send to Order Management, type: userTask, lane: FIN_APP_ADMIN, page: 387, notes: The algorithm uses the received details with Oracle Pricing rules before sending results back to Order Management., next: [E01]}
+      - {id: E01, name: Integration complete, type: endEvent, lane: SYS_FIN, page: 387}
+  - id: PRI-INT-02
+    name: Get Cost Details from Oracle Costing
+    page: 387
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into three main setup phases: testing and creating the WSDL/connectors, importing the integration via Integration Cloud Service (ICS), and configuring the service mappings in Oracle Pricing. The final section 'Update the PriceSalesTransaction Service' adds a custom entity to the Header for FulfillOrgId."
+    steps:
+      - {id: S00, name: "Start: Get Cost Details from Oracle Costing", type: startEvent, lane: IT_APP_ADMIN, page: 389, next: [S01]}
+      - {id: S01, name: Test the Costing Service, type: userTask, lane: IT_APP_ADMIN, page: 389, notes: "Create an input test payload (sample provided on p.387), send to the costing service using the WSDL URL, and verify that ItemCost is correct and ErrorFlag is false for all items.", next: [S02]}
+      - {id: S02, name: Create WSDL file, type: userTask, lane: IT_APP_ADMIN, page: 390, notes: Save the provided XML as ItemCostService.wsdl to a local computer., next: [S03]}
+      - {id: S03, name: Create Source Connector in ICS, type: userTask, lane: IT_APP_ADMIN, page: 392, notes: "In Integration Cloud Service: Create a SOAP connection named 'Connect to Cost Source' (ID: CONNECT_TO_COST_SOURCE) using the saved WSDL and TLSv1.1.", next: [S04]}
+      - {id: S04, name: Create Target Connector in ICS, type: userTask, lane: IT_APP_ADMIN, page: 393, notes: "In Integration Cloud Service: Create a SOAP connection named 'Connect to Cost Target' (ID: CONNECT_TO_COST_TARGET) using the live WSDL URL and Username/Password authentication.", next: [S05]}
+      - {id: S05, name: Import Integration from .iar file, type: userTask, lane: IT_APP_ADMIN, page: 394, notes: "Download the Files That Support Pricing Examples attachment (KB171412), extract INTEG_FUSIO_PRICI_WITH_EXTER_SYS_01.00.0000.iar and import it into Integration Cloud Service.", next: [S06]}
+      - {id: S06, name: Activate the Integration, type: userTask, lane: IT_APP_ADMIN, page: 398, notes: "Set Primary Tracking Field to ItemID (100% status), then activate with Enable Tracing and Include Payload checked.", next: [S07]}
+      - {id: S07, name: Configure Connector in Oracle Applications, type: userTask, lane: SYS_PO, page: 401, notes: "In Setup and Maintenance: Create connection 'QP_FUSON_COSTING_ICS_SRVC' with the ICS endpoint URL.", next: [S08]}
+      - {id: S08, name: Add custom entities to Service Mapping, type: userTask, lane: FIN_APP_ADMIN, page: 403, notes: "In Pricing Administration: Add CostParams_Custom (InvOrgID_Custom, ItemID_Custom), Value_Custom (CurrencyCode_Custom, ErrorFlag_Custom, InvOrgID_Custom, ItemCost_Custom, ItemID_Custom, UOMCode_Custom), and Result_Custom.", next: [S09]}
+      - {id: S09, name: Map Order attributes to Service Mapping, type: userTask, lane: FIN_APP_ADMIN, page: 405, notes: "Add FulfillOrgId_Custom mapping for OrderCatalogLine, OrderHeader, and OrderLine sources.", next: [S10]}
+      - {id: S10, name: Add RetrieveItemCost_Custom to Services, type: userTask, lane: FIN_APP_ADMIN, page: 407, notes: "Add service with alias 'retrieveItemCost' and namespace from the WSDL. Configure three-level hierarchy for Value_Custom.", next: [S11]}
+      - {id: S11, name: Update PriceSalesTransaction entity, type: userTask, lane: FIN_APP_ADMIN, page: 409, notes: "Query for Service 'PriceSalesTransaction' and Entity 'Header', then add FulfillOrgId_Custom with both Read and Write checked.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 410}
+  - id: PRI-INT-03
+    name: Do Cost Plus Pricing with Oracle Costing
+    page: 410
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into three parallel paths after a choice of which algorithm to configure, ensuring every step is reachable from S01."
+    steps:
+      - {id: S00, name: "Start: Do Cost Plus Pricing with Oracle Costing", type: startEvent, lane: B2B_ADMIN, page: 410, next: [S01]}
+      - {id: S01, name: Choose which algorithm to configure, type: exclusiveGateway, lane: B2B_ADMIN, page: 410, next: [{to: S02, label: Create a new custom algorithm}, {to: S07, label: Modify an existing predefined algorithm}, {to: S10, label: Configure alternative setup for Oracle-integrated systems}]}
+      - {id: S02, name: Import the GetPricefromExternalApplicationCustom zip file, type: userTask, lane: B2B_ADMIN, page: 410, notes: "Requires downloading from KB171412 and importing via Tasks > Manage Algorithms.", next: [S03]}
+      - {id: S03, name: "Edit the imported algorithm's three steps", type: userTask, lane: B2B_ADMIN, page: 411, notes: "Includes Create Costing Input (remove InventoryOrganizationId if using ShipFromPartyId), Invoke Costing Service, and Process Costing Output.", next: [S04]}
+      - {id: S04, name: Update the test case with sample XML code, type: userTask, lane: B2B_ADMIN, page: 413, notes: "Replace existing content in the PriceRequest variable's Value column.", next: [S05]}
+      - {id: S05, name: Run and verify the test, type: userTask, lane: B2B_ADMIN, page: 413, next: [S06]}
+      - {id: S06, name: Publish the new algorithm, type: userTask, lane: B2B_ADMIN, page: 416, next: [E01]}
+      - {id: S07, name: Create a new version of the algorithm, type: userTask, lane: B2B_ADMIN, page: 415, next: [S08]}
+      - {id: S08, name: Modify the If Cost Plus Pricing condition, type: userTask, lane: B2B_ADMIN, page: 415, next: [S09]}
+      - {id: S09, name: Add the If External Costing Plus Pricing step and subalgorithm, type: userTask, lane: B2B_ADMIN, page: 416, next: [E02]}
+      - {id: S10, name: Configure alternative setup for Oracle-integrated systems, type: userTask, lane: B2B_ADMIN, page: 417, notes: "Create new version of cost algorithm; disable oracle list steps; add iteration over ChargeCandidate entries.", next: [E03]}
+      - {id: E01, name: New custom algorithm published, type: endEvent, lane: B2B_ADMIN, page: 416}
+      - {id: E02, name: Modified predefined algorithm published, type: endEvent, lane: B2B_ADMIN, page: 416}
+      - {id: E03, name: Oracle-integrated systems setup complete, type: endEvent, lane: B2B_ADMIN, page: 417}
+  - id: PRI-INT-04
+    name: Manage Price Lists That Have Rate Plans
+    page: 417
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists four distinct ways to apply usage charges: simple, via a rate table condition, with an attribute adjustment, or with a tiered adjustment (the latter requiring the REST API). The process also includes setup steps for privileges and feature opt-ins."
+    steps:
+      - {id: S00, name: "Start: Manage Price Lists That Have Rate Plans", type: startEvent, lane: IT_APP_ADMIN, page: 418, next: [S01]}
+      - {id: S01, name: Verify required privileges, type: userTask, lane: IT_APP_ADMIN, page: 418, notes: "Ensure the user has: QP_MANAGE_PRICE_LISTS, QP_MANAGE_IN_PROGRESS_PRICE_LISTS, QP_VIEW_PRICE_LISTS, and QP_APPROVE_PRICE_LISTS", next: [S02]}
+      - {id: S02, name: Enable required features, type: userTask, lane: IT_APP_ADMIN, page: 418, notes: "In Setup and Maintenance > Sales offering > Change Feature Opt In: Enable 'Rate Usage with Events' and 'Integrate Order Management with Subscription Management to Process Subscriptions'", next: [S03]}
+      - {id: S03, name: Create the usage charge, type: userTask, lane: IT_APP_ADMIN, page: 419, notes: "In Manage Pricing Charge Definitions: Code=CALL_CHARGE, Name=Call Charge, Applies To Price=Usage, Price Type=Usage (required), Charge Type=Call, Charge Subtype=Price, Usage UOM Class=Time", next: [S04]}
+      - {id: S04, name: Create the rate plan and assign usage charges, type: userTask, lane: IT_APP_ADMIN, page: 420, notes: "Navigate to Home > Order Management > Pricing Administration > Price Lists. Open Corporate Segment Price List, find item My Subscription, click Manage Rate Plans and Create Rate Plan.", next: [S05]}
+      - {id: S05, name: Choose how to apply usage charges, type: exclusiveGateway, lane: IT_APP_ADMIN, page: 422, next: [{to: S06, label: simple usage charge}, {to: S07, label: rate table condition}, {to: S08, label: attribute adjustment}, {to: S09, label: "tiered adjustment (REST API)"}]}
+      - {id: S06, name: Apply simple usage charge, type: userTask, lane: IT_APP_ADMIN, page: 422, next: [E01]}
+      - {id: S07, name: Apply via rate table condition, type: userTask, lane: IT_APP_ADMIN, page: 422, next: [E01]}
+      - {id: S08, name: Apply via attribute adjustment, type: userTask, lane: IT_APP_ADMIN, page: 422, next: [E01]}
+      - {id: S09, name: "Apply via tiered adjustment (REST API)", type: userTask, lane: IT_APP_ADMIN, page: 422, notes: Tiered adjustments must be applied using the Rate Plans REST API., next: [E01]}
+      - {id: E01, name: Rate plan configured, type: endEvent, lane: IT_APP_ADMIN, page: 423}
+  - id: PRI-INT-05
+    name: Use Financial Orchestration and Oracle Pricing to Price Internal Transfers
+    page: 423
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration options in the 'Modify predefined objects' section (Pricing algorithm, Matrix class, and Service mapping), but these are described as reference definitions rather than a procedural setup path for this specific flow. The process is modeled following the four numbered steps: Assign Strategy, Create Price List, Set Up Financial Flow, and Test."
+    steps:
+      - {id: S00, name: "Start: Use Financial Orchestration and Oracle Pricing to Price Internal Transfers", type: startEvent, lane: FIN_APP_ADMIN, page: 426, next: [S01]}
+      - {id: S01, name: Assign the Pricing Strategy, type: userTask, lane: FIN_APP_ADMIN, page: 426, next: [S02]}
+      - {id: S02, name: Create the Price List, type: userTask, lane: FIN_APP_ADMIN, page: 427, next: [S03]}
+      - {id: S03, name: Set Up the Financial Flow, type: userTask, lane: FIN_APP_ADMIN, page: 429, next: [S04]}
+      - {id: S04, name: Test Your Set Up, type: userTask, lane: ORDER_MGMT_SPEC, page: 431, next: [E01]}
+      - {id: E01, name: Setup verified via Order Management check, type: endEvent, lane: ORDER_MGMT_SPEC, page: 431}
+- id: PRI-SMP
+  name: Service Mappings and Pricing Algorithms
+  chapter: 9
+  page: 433
+  processes:
+  - id: PRI-SMP-01
+    name: Mappings
+    page: 433
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Create a Sandbox So You Can Edit Service Mappings' is excluded from this process flow as it describes an administrative setup task rather than the core business logic of mapping."
+    steps:
+      - {id: S01, name: Start service mapping configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 433, next: [S02]}
+      - {id: S02, name: Add the attribute that will contain your data, type: userTask, lane: FIN_APP_ADMIN, page: 463, notes: "Navigate to Entities on the Edit Service Mappings page and add a new row for Line with Attribute: FreightOnBoardCode_Custom, Type: String, Allow Null checked.", next: [S03]}
+      - {id: S03, name: Add your attribute to the service, type: userTask, lane: FIN_APP_ADMIN, page: 465, notes: "On the PriceRequestLine row in the Entities tab, add a new row for Line with Attribute: FreightOnBoardCode_Custom; set Read checked and Write unchecked.", next: [S04]}
+      - {id: S04, name: Add your attribute to the source, type: userTask, lane: FIN_APP_ADMIN, page: 466, notes: "On the OrderLine row in the Entities tab, go to Attribute Mappings and add a new row mapping FreightOnBoardCode_Custom to View Object Attribute: FreightTermCode.", next: [E01]}
+      - {id: E01, name: Service mapping updated, type: endEvent, lane: FIN_APP_ADMIN, page: 467}
+  - id: PRI-SMP-02
+    name: Algorithms
+    page: 466
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a configuration step (Attribute Mappings) and several procedural examples of how algorithms are used in practice; only the explicit setup steps are modeled as a process. Drafted from truncated source text."
+    steps:
+      - {id: S00, name: "Start: Algorithms", type: startEvent, lane: B2B_ADMIN, page: 466, next: [S01]}
+      - {id: S01, name: Navigate to Line Details area, type: userTask, lane: B2B_ADMIN, page: 466, next: [S02]}
+      - {id: S02, name: Go to Attribute Mappings tab, type: userTask, lane: B2B_ADMIN, page: 466, next: [S03]}
+      - {id: S03, name: Add new attribute row, type: userTask, lane: B2B_ADMIN, page: 466, notes: "Click Actions > Add Row and set the values for FreightOnBoardCode_Custom (View Object Attribute) and FreightTermCode.", next: [S04]}
+      - {id: S04, name: Save changes, type: userTask, lane: B2B_ADMIN, page: 466, next: [E01]}
+      - {id: E01, name: Attribute mappings saved, type: endEvent, lane: B2B_ADMIN, page: 466}
+- id: PRI-CAS
+  name: Use Cases
+  chapter: 10
+  page: 595
+  processes:
+  - id: PRI-CAS-01
+    name: Overview of Pricing Use Cases
+    page: 595
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: PRI-CAS-02
+    name: Strategies
+    page: 595
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section contains three independent setup paths: 'Assign Pricing Strategy According to Order Type', 'Assign Pricing Strategy According to Precedence', and 'Assign Pricing Strategy According to Customer'. Each is modeled as a branch from the start event. The 'Create Discounts That Accumulate or Cascade' subsection is excluded per the instruction to stop at page 618."
+    steps:
+      - {id: S01, name: Select setup approach, type: startEvent, lane: FIN_APP_ADMIN, page: 595, next: [{to: S02, label: By Order Type}, {to: S13, label: By Precedence}, {to: S24, label: By Customer}]}
+      - {id: S02, name: Set up Order Types, type: userTask, lane: FIN_APP_ADMIN, page: 596, next: [S03]}
+      - {id: S03, name: Modify Service Mapping, type: userTask, lane: FIN_APP_ADMIN, page: 596, next: [S04]}
+      - {id: S04, name: Modify Matrix Class, type: userTask, lane: FIN_APP_ADMIN, page: 597, next: [S05]}
+      - {id: S05, name: Assign Pricing Strategy, type: userTask, lane: FIN_APP_ADMIN, page: 600, next: [E02]}
+      - {id: S13, name: "Modify Matrix Class (Precedence)", type: userTask, lane: FIN_APP_ADMIN, page: 602, next: [S14]}
+      - {id: S14, name: Create Assignment Matrix, type: userTask, lane: FIN_APP_ADMIN, page: 603, next: [S15]}
+      - {id: S15, name: Modify Pricing Algorithm, type: userTask, lane: FIN_APP_ADMIN, page: 604, next: [E03]}
+      - {id: S24, name: Get Customer Numbers, type: userTask, lane: FIN_APP_ADMIN, page: 615, next: [S25]}
+      - {id: S25, name: "Modify Matrix Class (Customer)", type: userTask, lane: FIN_APP_ADMIN, page: 616, next: [S26]}
+      - {id: S26, name: "Modify Strategy Assignment (Customer)", type: userTask, lane: FIN_APP_ADMIN, page: 617, next: [E04]}
+      - {id: E02, name: "End: Order Type Setup", type: endEvent, lane: FIN_APP_ADMIN, page: 601}
+      - {id: E03, name: "End: Precedence Setup", type: endEvent, lane: FIN_APP_ADMIN, page: 605}
+      - {id: E04, name: "End: Customer Setup", type: endEvent, lane: FIN_APP_ADMIN, page: 618}
+  - id: PRI-CAS-03
+    name: Lists
+    page: 618
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents a multi-step setup divided into several sub-sections: creating price elements and bases, modifying service mappings (three variants), updating pricing algorithms (two versions with specific code changes), setting up lookups and matrix classes, creating multiple customer-specific price lists/discount rules, and finally deploying descriptive flexfields for profiles. The test section uses a sample XML payload to verify the end result. Drafted from truncated source text."
+    steps:
+      - {id: S00, name: "Start: Lists", type: startEvent, lane: FIN_APP_ADMIN, page: 625, next: [S01]}
+      - {id: S01, name: Create Price Element and Pricing Basis, type: userTask, lane: FIN_APP_ADMIN, page: 625, next: [S02]}
+      - {id: S02, name: Select Service Mapping variant for discount type, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 631, next: [{to: S03, label: Simple Discount}, {to: S04, label: Discount per Attribute}, {to: S05, label: Tier Adjustments}]}
+      - {id: S03, name: Add TermName_Custom to TermQueue entity, type: userTask, lane: FIN_APP_ADMIN, page: 627, next: [S06]}
+      - {id: S04, name: Add TermName_Custom to MatrixQueue entity, type: userTask, lane: FIN_APP_ADMIN, page: 629, next: [S06]}
+      - {id: S05, name: Add TierQueue entity and required attributes, type: userTask, lane: FIN_APP_ADMIN, page: 631, next: [S06]}
+      - {id: S06, name: "Modify Pricing Algorithm: Apply Discounts", type: userTask, lane: FIN_APP_ADMIN, page: 632, notes: "Uncomment the line 'if (TermQuery.Name!=null) ts.Name = TermQuery.Name' in the Write Pricing Term Rules step.", next: [S07]}
+      - {id: S07, name: "Modify Pricing Algorithm: Apply Pricing Terms", type: userTask, lane: FIN_APP_ADMIN, page: 634, notes: "Add the 'Check Create Running Net Price' composite step with a subalgorithm and required variable assignments.", next: [S08]}
+      - {id: S08, name: Update Delete Running Net Price step, type: userTask, lane: FIN_APP_ADMIN, page: 632, notes: Add the deletion logic for the running net price charge component., next: [S09]}
+      - {id: S09, name: Update Process Other Adjustment Types step, type: userTask, lane: FIN_APP_ADMIN, page: 632, notes: "Add 'mq.TermName=TermSetup.Name' after the currency assignment in the discount matrix setup code.", next: [S10]}
+      - {id: S10, name: Create and configure Pricing Lookups, type: userTask, lane: FIN_APP_ADMIN, page: 656, next: [S11]}
+      - {id: S11, name: Create Matrix Classes with custom attributes, type: userTask, lane: FIN_APP_ADMIN, page: 658, next: [S12]}
+      - {id: S12, name: Create customer-specific Price Lists and Discount Lists, type: userTask, lane: FIN_APP_ADMIN, page: 663, next: [S13]}
+      - {id: S13, name: Create Descriptive Flexfields for Pricing Profiles, type: userTask, lane: FIN_APP_ADMIN, page: 672, next: [S14]}
+      - {id: S14, name: Create Pricing Strategies and Profiles, type: userTask, lane: FIN_APP_ADMIN, page: 674, next: [S15]}
+      - {id: S15, name: Modify Get Sales Pricing Strategy algorithm, type: userTask, lane: FIN_APP_ADMIN, page: 677, next: [S16]}
+      - {id: S16, name: ", Deploy and validate with test payload", type: userTask, lane: FIN_APP_ADMIN, page: 687, next: [E01]}
+      - {id: E01, name: Setup complete and verified, type: endEvent, lane: FIN_APP_ADMIN, page: 689}
+  - id: PRI-CAS-04
+    name: Extensibles
+    page: 688
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Adjustments' starting on page 715 is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Extensibles", type: startEvent, lane: FIN_APP_ADMIN, page: 691, next: [S01]}
+      - {id: S01, name: Create the value set, type: userTask, lane: FIN_APP_ADMIN, page: 691, notes: "Set up a core value set with code SALES_ORDER_CHANNEL and validation type Table; include lookup ORA_QP_CHANNEL_METHODS.", next: [S02]}
+      - {id: S02, name: Define the extensible flexfield, type: userTask, lane: FIN_APP_ADMIN, page: 693, notes: "Create a context 'Pricing Header Information' (code PricingHeaderInformation) and a segment 'SalesChannel' linked to the SALES_ORDER_CHANNEL value set.", next: [S03]}
+      - {id: S03, name: Associate context with category, type: userTask, lane: FIN_APP_ADMIN, page: 694, notes: Assign the Pricing Header Information context to the Additional Header Information category., next: [S04]}
+      - {id: S04, name: Specify where to display the extensible flexfield, type: userTask, lane: FIN_APP_ADMIN, page: 695, notes: "Create a page 'Pricing Header Information' (code PricingHeaderInformation) and link it to the Additional Header Information category.", next: [S05]}
+      - {id: S05, name: Deploy flexfield, type: userTask, lane: FIN_APP_ADMIN, page: 695, next: [S06]}
+      - {id: S06, name: Administer the service mapping, type: userTask, lane: FIN_APP_ADMIN, page: 697, notes: "Add entity PricingHdrEff_Custom with attributes HeaderId_Custom and SalesChannel_Custom; set source to OrderHeader.", next: [S07]}
+      - {id: S07, name: Modify the matrix class, type: userTask, lane: FIN_APP_ADMIN, page: 700, notes: "Update 'Sales Pricing Strategy Assignment' to compare Channel Method against PricingHdrEff_Custom.SalesChannel_Custom.", next: [S08]}
+      - {id: S08, name: Modify the pricing algorithm, type: userTask, lane: FIN_APP_ADMIN, page: 701, notes: "Create a new version of 'Get Sales Pricing Strategy' and add a data set for PricingHdrEff_Custom.", next: [S09]}
+      - {id: S09, name: Create the pricing strategy, type: userTask, lane: FIN_APP_ADMIN, page: 702, notes: "Create 'Corporate Pricing Strategy Sales Channel' and add a header-level assignment with precedence 100.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 703}
+  - id: PRI-CAS-05
+    name: Adjustments
+    page: 715
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents two distinct setup paths: one based on a predefined attribute (FOB) with a discount matrix, and another that adds a new lookup code (FOB_LA) after running SQL to retrieve the numeric FOB_Point_Code. The process combines these into a single flow where the administrator chooses which scenario to configure."
+    steps:
+      - {id: S01, name: Start adjustment setup, type: startEvent, lane: B2B_ADMIN, page: 715, next: [S02]}
+      - {id: S02, name: "Which adjustment scenario to configure?", type: exclusiveGateway, lane: B2B_ADMIN, page: 715, next: [{to: S03, label: "Scenario A: Adjust by predefined attribute"}, {to: S04, label: "Scenario B: Add new lookup code"}]}
+      - {id: S03, name: Set up the FOB lookup, type: userTask, lane: B2B_ADMIN, page: 715, notes: "Add 'Preferred Depot' to the existing FOB lookup type.", next: [S05]}
+      - {id: S04, name: Modify the existing FOB lookup, type: userTask, lane: B2B_ADMIN, page: 723, notes: "Add 'FOB_LA' with meaning 'Port of Los Angeles'.", next: [S06]}
+      - {id: S05, name: Set up the service mapping, type: userTask, lane: B2B_ADMIN, page: 716, notes: Map FOBCode to OrderHeader and OrderLine., next: [S07]}
+      - {id: S06, name: Propagate lookup via Data Collection, type: userTask, lane: B2B_ADMIN, page: 724, notes: Run the Collect Planning Data task and wait one hour., next: [S08]}
+      - {id: S07, name: Create the pricing basis, type: userTask, lane: B2B_ADMIN, page: 719, notes: "Set Name to 'Adjustment Basis for Base List Price'.", next: [S08]}
+      - {id: S08, name: "Create the unique lookup (Scenario B only)", type: userTask, lane: B2B_ADMIN, page: 719, notes: Run SQL to get FOB_Point_Code and create a new lookup with that value., next: [S09]}
+      - {id: S09, name: Modify the price list matrix, type: userTask, lane: B2B_ADMIN, page: 720, notes: Add a Discount Amount of 100 against the Adjustment Basis., next: [S10]}
+      - {id: S10, name: Verify with test order, type: userTask, lane: B2B_ADMIN, page: 721, notes: "Create a sales order and verify the total is reduced by $100 when FOB is set.", next: [E01]}
+      - {id: E01, name: Setup complete, type: endEvent, lane: B2B_ADMIN, page: 728}

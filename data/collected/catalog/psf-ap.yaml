@@ -1,0 +1,453 @@
+# Process catalog -- Oracle PeopleSoft Payables (PSF-AP). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its Payables processes map to the
+# replacement processes in Oracle Payables and Payments (I2P, data/collected/catalog/i2p.yaml).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, PeopleSoft Payables, Update Image
+# 9.2.056), not from the business's configuration: no current-state document has been supplied. Every process is
+# l4-draft with relevance review until the business confirms it.
+# Supplier maintenance is not modelled here: PeopleBooks documents it in Source to Settle Common Information, not in
+# Payables. Withholding, drafts, federal payments, procurement cards and prepayments are not modelled.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-AP
+  name: PeopleSoft Payables (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Payables (legacy)
+  title: Supplier invoice to voucher, payment and closed Payables period in PeopleSoft Payables
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 9.2.056"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, PeopleSoft Payables
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (PeopleSoft Payables, Update Image
+    9.2.056). The business's PeopleSoft image, voucher origins and control groups, match rules, approval method
+    (Virtual Approver or Approval Framework), whether Commitment Control budget checking is used, pay cycles, payment
+    methods, bank file transmission and positive pay banks are not confirmed. Supplier maintenance (Source to Settle
+    Common Information), withholding, drafts, federal payments, procurement cards and prepayments are not modelled.
+    Unreviewed.
+
+refs:
+  ap_voucher_life_cycle:
+    title: "PeopleSoft Payables: Voucher Life Cycle"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/voucher-life-cycle.html
+  ap_online_voucher:
+    title: "PeopleSoft Payables: Entering Invoice Information for Online Vouchers (Invoice Information page, The Action Field)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/entering-invoice-information-online-vouchers.html
+  ap_quick_invoice:
+    title: "PeopleSoft Payables: Quick Invoice Overview"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/quick-invoice-overview.html
+  ap_quick_invoice_entry:
+    title: "PeopleSoft Payables: Entering and Updating Quick Invoices"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/entering-updating-quick-invoices.html
+  ap_voucher_build_flow:
+    title: "PeopleSoft Payables: Voucher Build Process Flow"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/voucher-build-process-flow.html
+  ap_voucher_build_run:
+    title: "PeopleSoft Payables: Running the Voucher Build Process and Reviewing Messages"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/running-voucher-build-process-reviewing-messages.html
+  ap_matching_flow:
+    title: "PeopleSoft Payables: Matching Process Flow"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/matching-process-flow.html
+  ap_matching_run:
+    title: "PeopleSoft Payables: Initiating the Matching Application Engine Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/initiating-matching-application-engine-process.html
+  ap_match_workbench:
+    title: "PeopleSoft Payables: Managing Matches and Match Exceptions (Match Workbench)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/managing-matches-match-exceptions.html
+  ap_voucher_approval:
+    title: "PeopleSoft Payables: Approving Vouchers"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/approving-vouchers.html
+  ap_budget_check:
+    title: "PeopleSoft Payables: Budget-Checking in Batch Mode"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/budget-checking-batch-mode.html
+  ap_budget_exceptions:
+    title: "PeopleSoft Payables: Handling Budget-Checking Exceptions"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/handling-budget-checking-exceptions.html
+  ap_posting:
+    title: "PeopleSoft Payables: Understanding the Voucher Posting and Payment Posting Processes"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/understanding-voucher-posting-payment-posting-processes.html
+  ap_voucher_post_run:
+    title: "PeopleSoft Payables: Running the Voucher Posting Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/running-voucher-posting-process.html
+  ap_payment_flow:
+    title: "PeopleSoft Payables: Payment Process Flow"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/payment-process-flow.html
+  ap_pay_cycle_manager:
+    title: "PeopleSoft Payables: Understanding Pay Cycle Manager"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/understanding-pay-cycle-manager.html
+  ap_pay_cycle_run:
+    title: "PeopleSoft Payables: Running and Managing Pay Cycles"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/running-managing-pay-cycles.html
+  ap_pay_cycle_exceptions:
+    title: "PeopleSoft Payables: Handling Pay Cycle Exceptions and Alerts"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/handling-pay-cycle-exceptions-alerts.html
+  ap_pay_cycle_approval:
+    title: "PeopleSoft Payables: Approving the Pay Cycle"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/approving-pay-cycle.html
+  ap_positive_pay:
+    title: "PeopleSoft Payables: Producing Manual Positive Payment Files (Positive Payment File Processing)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/producing-manual-positive-payment-files.html
+  ap_manual_payments:
+    title: "PeopleSoft Payables: Manual Payments"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/manual-payments.html
+  ap_payment_cancellation:
+    title: "PeopleSoft Payables: Payment Cancellation"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/payment-cancellation.html
+  ap_cancel_payment:
+    title: "PeopleSoft Payables: Canceling Individual Payments"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/canceling-individual-payments.html
+  ap_escheat:
+    title: "PeopleSoft Payables: Payment Escheatment"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/payment-escheatment.html
+  ap_payment_posting:
+    title: "PeopleSoft Payables: Running the Payment Posting Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/running-payment-posting-process.html
+  ap_accruals:
+    title: "PeopleSoft Payables: Period End Accrual Processing Page"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/period-end-accrual-processing-page.html
+  ap_reconciliation:
+    title: "PeopleSoft Payables: Understanding Open Liability and Reconciliation Reporting"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/understanding-open-liability-reconciliation-reporting.html
+  ap_reconciliation_reports:
+    title: "PeopleSoft Payables: Creating Reconciliation Reports"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-payables/creating-reconciliation-reports.html
+  af_open_periods:
+    title: "PeopleSoft Application Fundamentals: Open Periods"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/application-fundamentals/open-periods.html
+  replacement:
+    title: I2P, Oracle Payables and Payments (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/i2p.yaml
+
+areas:
+- id: PSF-AP-VCH
+  name: Vouchers
+  chapter: 1
+  processes:
+  - id: PSF-AP-VCH-01
+    name: "Enter a voucher online in the Voucher component"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Voucher styles in use, error handling (reject or recycle) and whether on-demand processing is enabled are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [I2P-INV-01, I2P-INV-08]
+    notes: >-
+      Accounts payable enters a supplier invoice as a voucher in the Voucher component (VCHR_EXPRESS): header,
+      invoice lines, distribution lines, nonmerchandise charges and payment terms, with purchase order and receiver
+      association for purchase order vouchers. On save PeopleSoft validates the voucher against the control
+      hierarchy; vouchers that fail edits set to Recycle can be saved but not posted or paid. The voucher can then
+      be processed on demand from the Action field or in batch. In the replacement the invoice is entered in
+      Payables and validated, which places holds instead of recycling. Unreviewed.
+    steps:
+      - {id: S01, name: "A supplier invoice is received for entry", type: startEvent, lane: AP_SPEC, ref: ap_online_voucher,
+         maps_to: [I2P-INV-01/S00], next: [S02]}
+      - {id: S02, name: "Add a voucher: enter business unit, supplier, invoice number, invoice date and amount on the add/search page", type: userTask, lane: AP_SPEC, ref: ap_online_voucher,
+         maps_to: [I2P-INV-01/S01], next: [S03]}
+      - {id: S03, name: "PeopleSoft checks for duplicate invoices and warns before the Invoice Information page opens", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_online_voucher,
+         maps_to: [], notes: "No equivalent step in the mapped replacement flows; Oracle checks duplicate invoice numbers when the invoice is saved.", next: [S04]}
+      - {id: S04, name: "Enter invoice lines, distribution lines (ChartFields), freight, miscellaneous, sales and use tax charges and payment terms on the Invoice Information page (VCHR_EXPRESS1)", type: userTask, lane: AP_SPEC, ref: ap_online_voucher,
+         maps_to: [I2P-INV-01/S02, I2P-INV-01/S03, I2P-INV-01/S04, I2P-INV-01/S05], next: [S05]}
+      - {id: S05, name: "For a purchase order voucher, associate the purchase order and receiver lines with the voucher lines (Associate Receiver pages)", type: userTask, lane: AP_SPEC, ref: ap_online_voucher,
+         maps_to: [I2P-INV-01/S07, I2P-INV-01/S08], next: [S06]}
+      - {id: S06, name: "Save the voucher: PeopleSoft validates it against the control hierarchy defaults", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_voucher_life_cycle,
+         maps_to: [I2P-INV-08/S02], next: [S07]}
+      - {id: S07, name: "Voucher passes the edits?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ap_voucher_life_cycle,
+         maps_to: [I2P-INV-08/S04], next: [{to: S08, label: "No"}, {to: S09, label: "Yes"}]}
+      - {id: S08, name: "Correct the errors: some edits block the save; a voucher in Recycle status saves but cannot be posted or paid until corrected", type: userTask, lane: AP_SPEC, ref: ap_voucher_life_cycle,
+         maps_to: [I2P-INV-08/S06], notes: "Oracle places a hold instead of a Recycle status.", next: [S06]}
+      - {id: S09, name: "Process the voucher now from the Action field?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_online_voucher,
+         maps_to: [], notes: "No equivalent: Oracle has no on-demand process groups; validation and accounting are invoice actions.", next: [{to: S10, label: "Yes"}, {to: E01, label: "No, batch"}]}
+      - {id: S10, name: "Select an on-demand process group (Budget Checking, Matching, Document Tolerance, Voucher Post, Journal Generate) in the Action field and click Run", type: userTask, lane: AP_SPEC, ref: ap_online_voucher,
+         maps_to: [I2P-INV-08/S02], next: [E01]}
+      - {id: E01, name: "Voucher saved and postable: to PSF-AP-MAT-01 matching and PSF-AP-VCH-03 approval and posting", type: endEvent, lane: AP_SPEC, ref: ap_voucher_life_cycle,
+         maps_to: [I2P-INV-08/E01]}
+
+  - id: PSF-AP-VCH-02
+    name: "Enter quick invoices and build vouchers with Voucher Build"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which voucher sources are used (quick invoice, spreadsheet, EDI, XML, other PeopleSoft applications) is not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [I2P-INV-02, I2P-INV-01, I2P-INV-08]
+    notes: >-
+      Accounts payable keys minimal invoice data in Quick Invoice Entry (VCHR_QUICK_PNL), or invoice data from
+      other sources is loaded to the voucher staging tables. The Voucher Build Application Engine process
+      (AP_VCHRBLD) builds the vouchers in two subprocesses, pre-edit and voucher edit, using the control hierarchy
+      defaults. Pre-edit errors and recycled vouchers are reviewed on the Build Errors page, corrected and rebuilt.
+      In the replacement invoices are imported through the open interface and import errors are corrected and
+      resubmitted. How each source reaches the staging tables today is not recorded. Unreviewed.
+    steps:
+      - {id: S01, name: "Invoices arrive in volume, or invoice data arrives from another source for vouchering", type: startEvent, lane: AP_SPEC, ref: ap_voucher_build_flow,
+         maps_to: [I2P-INV-02/S00], next: [S02]}
+      - {id: S02, name: "Keyed or staged?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_voucher_build_flow,
+         maps_to: [I2P-INV-02/S01], next: [{to: S03, label: "Keyed quick invoice"}, {to: S04, label: "Staged from another source"}]}
+      - {id: S03, name: "Enter the invoice in Quick Invoice Entry (VCHR_QUICK_PNL) on the simple or complete worksheet with session defaults; on the complete worksheet copy purchase order or receiver lines", type: userTask, lane: AP_SPEC, ref: ap_quick_invoice,
+         maps_to: [I2P-INV-01/S01, I2P-INV-01/S07], next: [S05]}
+      - {id: S04, name: "Invoice data is loaded to the voucher staging tables", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_voucher_build_flow,
+         maps_to: [I2P-INV-02/S03], notes: "Sources and load methods are not confirmed.", next: [S05]}
+      - {id: S05, name: "Run Voucher Build (AP_VCHRBLD) from the Voucher Build page (VCHR_BATCH_RQST), or on demand from the saved quick invoice", type: userTask, lane: AP_SPEC, ref: ap_voucher_build_run,
+         maps_to: [I2P-INV-02/S04], next: [S06]}
+      - {id: S06, name: "Pre-edit builds skeleton vouchers, checks the header and the purchase order and receiver association; voucher edit completes the vouchers with control hierarchy defaults", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_voucher_build_flow,
+         maps_to: [I2P-INV-08/S02], next: [S07]}
+      - {id: S07, name: "Monitor the run on the Process Messages page (VCHR_EDIT_REQUEST3)", type: userTask, lane: AP_SPEC, ref: ap_voucher_build_run,
+         maps_to: [I2P-INV-02/S05], next: [S08]}
+      - {id: S08, name: "Pre-edit errors or recycled vouchers?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_voucher_build_run,
+         maps_to: [I2P-INV-08/S04], next: [{to: S09, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S09, name: "Review the Build Errors page (VCHR_EDIT_REQUEST4) and correct the voucher in Quick Invoice Entry update mode or the Voucher component", type: userTask, lane: AP_SPEC, ref: ap_voucher_build_run,
+         maps_to: [I2P-INV-02/S06], next: [S10]}
+      - {id: S10, name: "Rerun Voucher Build selecting Errors/Staged Vouchers or Recycled Vouchers", type: userTask, lane: AP_SPEC, ref: ap_voucher_build_run,
+         maps_to: [I2P-INV-02/S07], next: [S06]}
+      - {id: E01, name: "Vouchers built: to PSF-AP-MAT-01 matching and PSF-AP-VCH-03 approval and posting", type: endEvent, lane: AP_SPEC, ref: ap_voucher_build_flow,
+         maps_to: [I2P-INV-02/E01, I2P-INV-08/E01]}
+
+  - id: PSF-AP-VCH-03
+    name: "Approve, budget-check and post vouchers"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Approval method (Voucher Approval component, Virtual Approver or Approval Framework), whether Commitment Control is used and whether unapproved vouchers may post are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [I2P-INV-14, I2P-INV-08, I2P-INV-15]
+    notes: >-
+      A voucher cannot be paid until it is approved. Approval is either direct in the Voucher Approval component
+      (single approver) or by workflow through Virtual Approver or the Approval Framework. Where Commitment Control
+      is used, the Budget Processor (FS_BP) must pass the voucher before it can post or pay. Voucher Posting
+      (AP_PSTVCHR) creates the accounting entries for Journal Generator. The business unit can allow posting before
+      approval. In the replacement invoice approval runs in the approval workflow, budget checks are part of
+      validation and Create Accounting creates the accounting. Unreviewed.
+    steps:
+      - {id: S01, name: "A saved voucher has approval status Pending", type: startEvent, lane: AP_SPEC, ref: ap_voucher_life_cycle,
+         maps_to: [I2P-INV-14/S01], next: [S02]}
+      - {id: S02, name: "Approval by workflow?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_voucher_approval,
+         maps_to: [I2P-INV-14/S04], next: [{to: S03, label: "Yes, workflow"}, {to: S04, label: "No, single approver"}]}
+      - {id: S03, name: "Voucher Approval Workflow (VCHR_APRV_WF) or the Approval Framework routes the voucher to the approver's worklist", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_voucher_approval,
+         maps_to: [I2P-INV-14/S03], next: [S04]}
+      - {id: S04, name: "Review the voucher, its lines, charges and attachments and approve, deny or hold it (Voucher Approval page, Approval Framework - Vouchers page or Voucher Mass Approvals)", type: userTask, lane: INV_APPROVER, ref: ap_voucher_approval,
+         maps_to: [I2P-INV-14/S05], next: [S05]}
+      - {id: S05, name: "Approved?", type: exclusiveGateway, lane: INV_APPROVER, ref: ap_voucher_life_cycle,
+         maps_to: [I2P-INV-14/S06], next: [{to: E02, label: "Denied"}, {to: S06, label: "Approved"}]}
+      - {id: S06, name: "Run the Budget Processor (FS_BP) from the Budget Check page (AP_KK_CHECK_REQ) for the voucher and its nonprorated charges (Commitment Control only)", type: userTask, lane: AP_SPEC, ref: ap_budget_check,
+         maps_to: [I2P-INV-08/S02], next: [S07]}
+      - {id: S07, name: "Budget check valid?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ap_budget_check,
+         maps_to: [I2P-INV-08/S04], next: [{to: S08, label: "Error"}, {to: S09, label: "Valid or not used"}]}
+      - {id: S08, name: "Handle the budget-checking exceptions and budget-check again", type: userTask, lane: AP_SUPV, ref: ap_budget_exceptions,
+         maps_to: [I2P-INV-08/S06, I2P-INV-08/S08], notes: "PeopleBooks gives the exception pages, not the resolution steps.", next: [S06]}
+      - {id: S09, name: "Define a Voucher Posting Request (PST_VCHR_RQST) by business unit, origin, control group or voucher", type: userTask, lane: AP_SPEC, ref: ap_voucher_post_run,
+         maps_to: [I2P-INV-15/S02, I2P-INV-15/S03], next: [S10]}
+      - {id: S10, name: "Voucher Posting (AP_PSTVCHR) creates the liability and expense accounting entries; vouchers in closed periods are not posted", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_posting,
+         maps_to: [I2P-INV-15/S03], next: [S11]}
+      - {id: S11, name: "Review the results on the Voucher Accounting Entries page", type: userTask, lane: AP_SPEC, ref: ap_posting,
+         maps_to: [I2P-INV-15/S04], next: [E01]}
+      - {id: E01, name: "Voucher approved and posted: payable in PSF-AP-PAY-01, journals in PSF-AP-CLS-01", type: endEvent, lane: AP_SPEC, ref: ap_posting,
+         maps_to: [I2P-INV-14/E01, I2P-INV-15/E01]}
+      - {id: E02, name: "Voucher denied: it cannot be paid", type: endEvent, lane: INV_APPROVER, ref: ap_voucher_life_cycle,
+         maps_to: [I2P-INV-14/S08], notes: "PeopleBooks does not describe what follows a denial."}
+
+- id: PSF-AP-MAT
+  name: Matching
+  chapter: 2
+  processes:
+  - id: PSF-AP-MAT-01
+    name: "Match vouchers to purchase orders and receipts and resolve match exceptions"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Match rules, tolerances, who may override exceptions and whether debit memos are created are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [I2P-INV-08, I2P-INV-21]
+    notes: >-
+      The Matching Application Engine process (AP_MATCH) compares purchase order vouchers with purchase orders and
+      receivers using the match rules. Vouchers that pass are Matched and payable; failures are logged as exceptions
+      that users with authority review on the Match Workbench and correct, override, set to Credit Note or Match
+      Dispute, or resolve with a debit memo adjustment voucher. In the replacement validation places matching holds,
+      which are released through the holds resolution workflow. Unreviewed.
+    steps:
+      - {id: S01, name: "Purchase order vouchers have match status To Be Matched", type: startEvent, lane: AP_SPEC, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/S01], next: [S02]}
+      - {id: S02, name: "Run Matching (AP_MATCH) from the Match Request page, the voucher Action field or the Match Workbench", type: userTask, lane: AP_SPEC, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/S02], next: [S03]}
+      - {id: S03, name: "Matching applies the match rules to the voucher, purchase order and receiver lines and logs each rule exception", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_matching_run,
+         maps_to: [I2P-INV-08/S02], next: [S04]}
+      - {id: S04, name: "Match exceptions?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/S04], next: [{to: E01, label: "No"}, {to: S05, label: "Yes"}]}
+      - {id: S05, name: "Workflow notifies the user on the route set on the match rule", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/S07], next: [S06]}
+      - {id: S06, name: "Review the exceptions on the Match Exception Workbench Details page (AP_MTCH_WB_EXCPTN)", type: userTask, lane: AP_SPEC, ref: ap_match_workbench,
+         maps_to: [I2P-INV-21/S07, I2P-INV-21/S09], next: [S07]}
+      - {id: S07, name: "Action on the exception?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/S05], next: [{to: S08, label: "Correct"}, {to: S09, label: "Override"}, {to: S10, label: "Debit memo"}, {to: E02, label: "Match Dispute"}]}
+      - {id: S08, name: "Correct the voucher, purchase order or receiver and rerun Matching", type: userTask, lane: AP_SPEC, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/S06], next: [S02]}
+      - {id: S09, name: "Override the match exception (or set Credit Note); overridden vouchers are paid in the next pay cycle", type: userTask, lane: AP_SUPV, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/S08], notes: "PeopleBooks requires override authority on the user preferences; AP_SUPV is the nearest role.", next: [E01]}
+      - {id: S10, name: "Matching creates a debit memo adjustment voucher to resolve the exception", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_matching_flow,
+         maps_to: [], notes: "No equivalent in the mapped hold flows; in Oracle a debit memo is a separate invoice (I2P-INV-25, not mapped).", next: [E01]}
+      - {id: E01, name: "Voucher matched: available for payment", type: endEvent, lane: AP_SPEC, ref: ap_matching_flow,
+         maps_to: [I2P-INV-08/E01]}
+      - {id: E02, name: "Match Dispute: voucher unpayable until corrected or deleted", type: endEvent, lane: AP_SPEC, ref: ap_matching_flow,
+         maps_to: [], notes: "No dispute status in the mapped replacement flows; the hold simply stays on the invoice."}
+
+- id: PSF-AP-PAY
+  name: Payments
+  chapter: 3
+  processes:
+  - id: PSF-AP-PAY-01
+    name: "Run a pay cycle in Pay Cycle Manager: selection, creation, approval and payment output"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Pay cycles, payment methods, whether user approval is required, positive pay banks and file transmission (Financial Gateway or other) are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [I2P-PAY-01]
+    notes: >-
+      A pay cycle (Payment Selection Criteria, PYCYCL_DEFN) selects scheduled payments for approved vouchers by pay
+      through date, pay group, business unit, bank account and payment method. In Pay Cycle Manager the user runs
+      Payment Selection, reviews exceptions and alerts, runs Payment Creation, views the trial register, approves
+      the pay cycle where required and runs the output processes (cheques, advices, EFT and ACH files, positive
+      payment files). In the replacement a payment process request selects installments, builds and approves
+      proposed payments and creates payment and positive pay files. Unreviewed.
+    steps:
+      - {id: S01, name: "A pay cycle is due (Payment Selection Criteria, PYCYCL_DEFN, run manually or scheduled)", type: startEvent, lane: AP_SPEC, ref: ap_payment_flow,
+         maps_to: [I2P-PAY-01/S01], next: [S02]}
+      - {id: S02, name: "Update the pay through and payment dates and run Payment Selection from Pay Cycle Manager", type: userTask, lane: AP_SPEC, ref: ap_pay_cycle_run,
+         maps_to: [I2P-PAY-01/S02], next: [S03]}
+      - {id: S03, name: "Pay Cycle (AP_APY2015) selects scheduled payments by bank account, payment method, pay group and business unit", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_payment_flow,
+         maps_to: [I2P-PAY-01/S03], next: [S04]}
+      - {id: S04, name: "Review the selected vouchers and the exceptions and alerts (Pay Cycle Errors, Lost Discount Alert, withholding and bank replacement exceptions); hold payments where needed", type: userTask, lane: AP_SPEC, ref: ap_pay_cycle_exceptions,
+         maps_to: [I2P-PAY-01/S05, I2P-PAY-01/S08], next: [S05]}
+      - {id: S05, name: "Run Payment Creation", type: userTask, lane: AP_SPEC, ref: ap_pay_cycle_run,
+         maps_to: [I2P-PAY-01/S06], next: [S06]}
+      - {id: S06, name: "View the Trial Register", type: userTask, lane: AP_SPEC, ref: ap_pay_cycle_run,
+         maps_to: [I2P-PAY-01/S09], next: [S07]}
+      - {id: S07, name: "User approval required?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_pay_cycle_approval,
+         maps_to: [I2P-PAY-01/S09], next: [{to: S08, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S08, name: "Approve or reject the pay cycle on the Pay Cycle Approval page (PYCYCL_APPROVAL)", type: userTask, lane: AP_MGR, ref: ap_pay_cycle_approval,
+         maps_to: [I2P-PAY-01/S09], next: [S09]}
+      - {id: S09, name: "Pay cycle approved?", type: exclusiveGateway, lane: AP_MGR, ref: ap_pay_cycle_approval,
+         maps_to: [I2P-PAY-01/S09], next: [{to: S02, label: "Rejected: reset the pay cycle"}, {to: S10, label: "Approved"}]}
+      - {id: S10, name: "Run the output processes: print cheques and advices, create EFT and ACH files and wire reports", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_pay_cycle_manager,
+         maps_to: [I2P-PAY-01/S10], next: [S11]}
+      - {id: S11, name: "Format Positive Payment and Produce Positive Payment File for bank accounts that require positive pay", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_positive_pay,
+         maps_to: [I2P-PAY-01/S10], next: [S12]}
+      - {id: S12, name: "Send the payment and positive payment files to the bank", type: userTask, lane: AP_SPEC, ref: ap_pay_cycle_manager,
+         maps_to: [I2P-PAY-01/S11], notes: "How files reach the bank today (Financial Gateway or other) is not recorded.", next: [E01]}
+      - {id: E01, name: "Pay cycle Complete: payments issued, to Payment Posting in PSF-AP-CLS-01", type: endEvent, lane: BANK, ref: ap_pay_cycle_run,
+         maps_to: [I2P-PAY-01/E01]}
+
+  - id: PSF-AP-PAY-02
+    name: "Record manual payments and cancel or escheat payments"
+    node_type: process
+    primary_role: AP_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which manual payment method is used and whether escheatment is used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [I2P-PAY-07, I2P-PAY-03]
+    notes: >-
+      A payment made outside the pay cycle is recorded either on a new voucher with payment action Record or on a
+      manual payment worksheet applied to existing vouchers. An issued payment is cancelled on Cancel Payment
+      (PYMNT_CANCEL) or Mass Payment Cancellation as a stop payment or void, reopening the vouchers for reissue or
+      closing the liability. A stale-dated cheque can be escheated. In the replacement manual payments are created
+      in Payments and payments are stopped or voided there; escheatment has no mapped step. Unreviewed.
+    steps:
+      - {id: S01, name: "A payment was made outside the pay cycle, or an issued payment must be cancelled", type: startEvent, lane: AP_SPEC, ref: ap_manual_payments,
+         maps_to: [I2P-PAY-07/S01, I2P-PAY-03/S01], next: [S02]}
+      - {id: S02, name: "Which case?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_payment_cancellation,
+         maps_to: [I2P-PAY-03/S02], next: [{to: S03, label: "Manual payment, new voucher"}, {to: S04, label: "Manual payment, existing vouchers"}, {to: S05, label: "Stop or void"}, {to: S09, label: "Stale-dated cheque"}]}
+      - {id: S03, name: "Enter the voucher and select payment action Record on the Payments page; no cheque is generated", type: userTask, lane: AP_SPEC, ref: ap_manual_payments,
+         maps_to: [I2P-PAY-07/S03], next: [E01]}
+      - {id: S04, name: "Create a manual payment worksheet and apply the supplier's vouchers to it (Manual Payment Creation)", type: userTask, lane: AP_SPEC, ref: ap_manual_payments,
+         maps_to: [I2P-PAY-07/S05, I2P-PAY-07/S06, I2P-PAY-07/S07], next: [E01]}
+      - {id: S05, name: "Cancel the payment as Stop Payment or Void on Cancel Payment (PYMNT_CANCEL), or a range on Mass Payment Cancellation (AP_PMT_MASS_CNL)", type: userTask, lane: AP_SPEC, ref: ap_payment_cancellation,
+         maps_to: [I2P-PAY-03/S04, I2P-PAY-03/S06], next: [S06]}
+      - {id: S06, name: "Reissue or close the liability?", type: exclusiveGateway, lane: AP_SPEC, ref: ap_cancel_payment,
+         maps_to: [I2P-PAY-03/S08], next: [{to: S07, label: "Re-open vouchers for reissue"}, {to: S08, label: "Do Not Reissue/Close Liability"}]}
+      - {id: S07, name: "PeopleSoft backs out the payment and reopens the vouchers for payment at the same or a recalculated amount", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_payment_cancellation,
+         maps_to: [I2P-PAY-03/E03], next: [E02]}
+      - {id: S08, name: "Close the voucher liabilities; for purchase order vouchers unmatch the vouchers or, with Commitment Control, restore encumbrances", type: userTask, lane: AP_SPEC, ref: ap_cancel_payment,
+         maps_to: [I2P-PAY-03/E01], next: [E02]}
+      - {id: S09, name: "Escheat the stale-dated cheque on Payment Escheatment (PYMNT_ESCHEATED) with an escheatment date", type: userTask, lane: AP_SPEC, ref: ap_escheat,
+         maps_to: [], notes: "No equivalent in the mapped replacement void flow; how unclaimed cheques are handled after go-live is not recorded.", next: [E02]}
+      - {id: E01, name: "Manual payment recorded: posted, reissued, closed and voided like pay cycle payments", type: endEvent, lane: AP_SPEC, ref: ap_manual_payments,
+         maps_to: [I2P-PAY-07/E01]}
+      - {id: E02, name: "Cancellation or escheatment recorded: to Payment Posting (and Voucher Posting for closed liabilities) in PSF-AP-CLS-01", type: endEvent, lane: AP_SPEC, ref: ap_payment_cancellation,
+         maps_to: [I2P-PAY-03/E01]}
+
+- id: PSF-AP-CLS
+  name: Period close
+  chapter: 4
+  processes:
+  - id: PSF-AP-CLS-01
+    name: "Post payments, accrue, reconcile Payables to the general ledger and close the period"
+    node_type: process
+    primary_role: AP_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether period-end accruals are used, the close calendar and whether Payables has its own open period range are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [I2P-BAL-06, I2P-BAL-12, I2P-BAL-07]
+    notes: >-
+      At period end accounts payable runs Payment Posting (AP_PSTPYMNT) and Voucher Posting, optionally creates
+      period-end accruals with reversals in the next period, and Journal Generator (FS_JGEN) creates the general
+      ledger journals. The open liability and AP/GL reconciliation reports are run and differences corrected. The
+      Payables open period is updated (Application Fundamentals); when General Ledger closes a period every
+      application of its business unit closes. In the replacement Payables accounting is transferred to the ledger,
+      the Payables to Ledger Reconciliation report is reviewed and the Payables period is closed. Unreviewed.
+    steps:
+      - {id: S01, name: "Period end is due", type: startEvent, lane: AP_MGR, ref: af_open_periods,
+         maps_to: [I2P-BAL-06/S00], next: [S02]}
+      - {id: S02, name: "Run Payment Posting (AP_PSTPYMNT) from the Payment Posting Request page (PST_PYMNT_RQST)", type: userTask, lane: AP_SPEC, ref: ap_payment_posting,
+         maps_to: [I2P-BAL-06/S01], next: [S03]}
+      - {id: S03, name: "Run Voucher Posting for vouchers not yet posted", type: userTask, lane: AP_SPEC, ref: ap_voucher_post_run,
+         maps_to: [I2P-BAL-06/S01], next: [S04]}
+      - {id: S04, name: "Create period-end accruals on the Period End Accrual Processing page (PE_ACCRL_RQST); reversal entries are created in the next period", type: userTask, lane: AP_SPEC, ref: ap_accruals,
+         maps_to: [], notes: "No period-end accrual step in the mapped Oracle close flows; whether the business uses accruals is not confirmed.", next: [S05]}
+      - {id: S05, name: "Journal Generator (FS_JGEN) creates general ledger journals from the Payables accounting entries", type: serviceTask, lane: SYS_PEOPLESOFT, ref: ap_posting,
+         maps_to: [I2P-BAL-06/S03], next: [S06]}
+      - {id: S06, name: "Run Payables Open Liability (APY1406) and Supplier Liability Aging (APY1408)", type: userTask, lane: AP_SPEC, ref: ap_reconciliation,
+         maps_to: [I2P-BAL-06/S06], next: [S07]}
+      - {id: S07, name: "Run the Payables Open Liability Reconciliation (APY1400, APY1405) and AP/GL Account and Journal Reconciliation reports (APY1410, APY1420)", type: userTask, lane: AP_SPEC, ref: ap_reconciliation_reports,
+         maps_to: [I2P-BAL-12/S03, I2P-BAL-12/S13], next: [S08]}
+      - {id: S08, name: "Unbalanced liabilities between Payables and the general ledger?", type: exclusiveGateway, lane: AP_MGR, ref: ap_reconciliation,
+         maps_to: [I2P-BAL-12/S13], next: [{to: S09, label: "Yes"}, {to: S10, label: "No"}]}
+      - {id: S09, name: "Correct the differences and run the reconciliation reports again", type: userTask, lane: AP_SPEC, ref: ap_reconciliation,
+         maps_to: [I2P-BAL-12/S14], next: [S07]}
+      - {id: S10, name: "Close the Payables open period for the business unit (Open Period Update); when General Ledger closes its period the applications of the business unit close too", type: userTask, lane: AP_MGR, ref: af_open_periods,
+         maps_to: [I2P-BAL-06/S05, I2P-BAL-07/S05], next: [E01]}
+      - {id: E01, name: "Payables period closed and reconciled", type: endEvent, lane: AP_MGR, ref: af_open_periods,
+         maps_to: [I2P-BAL-06/E01, I2P-BAL-07/E01]}

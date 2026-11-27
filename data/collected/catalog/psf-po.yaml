@@ -1,0 +1,446 @@
+# Process catalog -- Oracle PeopleSoft Purchasing (PSF-PO). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its purchasing processes map to the
+# replacement processes in Oracle Procurement (PRO) and Oracle Receiving (RCG).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 9.2.056; one return-to-vendor
+# page from the 9.2 PeopleBooks release 53 set), not from the business's configuration: no current-state document has
+# been supplied. Every process is l4-draft with relevance review until the business confirms it.
+# Purchasing maps directly to Oracle Fusion Procurement and Receiving, not to the interim processes used for NetSuite.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-PO
+  name: PeopleSoft Purchasing (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Purchasing (legacy)
+  title: Requisition to purchase order, receipt, return and close in PeopleSoft Purchasing
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 9.2.056"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, Purchasing and Source-to-Settle Common Information
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (Purchasing and Source-to-Settle
+    Common Information, Update Image 9.2.056). The business's PeopleSoft image, purchasing business units, approval
+    set-up (Approval Framework or PeopleTools workflow), commitment control, dispatch methods, receiving and
+    inspection options, change templates and contract process options are not confirmed. Not modelled: receipt
+    corrections, PO reopening, PO cancellation, RFQs, vendor rebates, procurement cards, Supplier Contract Management
+    authoring and the batch re-approval rules for change orders (the fetched pages do not describe them). Unreviewed.
+
+refs:
+  po_business_process:
+    title: "PeopleSoft Purchasing: Understanding the Purchase Order Business Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/understanding-purchase-order-business-process.html
+  po_sourcing_manual:
+    title: "PeopleSoft Purchasing: Manually Selecting Requisitions for Sourcing"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/manually-selecting-requisitions-sourcing.html
+  po_calc:
+    title: "PeopleSoft Purchasing: Running the PO Calculations Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/running-po-calculations-process.html
+  po_create_process:
+    title: "PeopleSoft Purchasing: Creating Purchase Orders Using the Create Purchase Orders Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/creating-purchase-orders-using-create-purchase-orders-process.html
+  po_create:
+    title: "PeopleSoft Purchasing: Creating Purchase Order Headers (Maintain Purchase Order - Purchase Order page)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/creating-purchase-order-headers.html
+  po_approval:
+    title: "PeopleSoft Purchasing: Understanding Purchase Order Approvals"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/understanding-purchase-order-approvals.html
+  po_approval_af:
+    title: "PeopleSoft Purchasing: Approving Purchase Orders Using the Approval Framework"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/approving-purchase-orders-approval-framework.html
+  po_dispatch:
+    title: "PeopleSoft Purchasing: Dispatching Purchase Orders"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/dispatching-purchase-orders.html
+  po_change:
+    title: "PeopleSoft Purchasing: Understanding the Purchase Order Change Order Business Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/understanding-purchase-order-change-order-business-process.html
+  po_change_online:
+    title: "PeopleSoft Purchasing: Generating Purchase Order Change Orders Online"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/generating-purchase-order-change-orders-online.html
+  po_close:
+    title: "PeopleSoft Purchasing: Closing Purchase Orders (Close Purchase Orders page)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/closing-purchase-orders.html
+  po_close_status:
+    title: "PeopleSoft Purchasing: Purchase Order Closure (Complete Status)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/purchase-order-closure-complete-status.html
+  rcv_process:
+    title: "PeopleSoft Purchasing: Understanding the Receiving Business Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/understanding-receiving-business-process.html
+  rcv_manage:
+    title: "PeopleSoft Purchasing: Managing Receipts (Maintain Receipts - Receiving, Select Purchase Order)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/managing-receipts.html
+  rcv_push:
+    title: "PeopleSoft Purchasing: Processing Receipts (Receiver Interface Push, Process Receipts page)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/processing-receipts.html
+  rtv_process:
+    title: "PeopleSoft Purchasing: Understanding the RTV Business Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-purchasing/understanding-rtv-business-process.html
+  rtv_detail:
+    title: "PeopleSoft Purchasing: Understanding the RTV Business Process (detailed version: return actions, dispatch, reconciliation)"
+    release: "9.2 PeopleBooks release 53"
+    url: https://docs.oracle.com/cd/G24469_01/fscm92pbr53/eng/fscm/spog/UnderstandingtheRTVBusinessProcess-9f3e8e.html
+  cnt_contracts:
+    title: "PeopleSoft Source-to-Settle Common Information: Understanding Voucher and Order Contracts"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-source-to-settle-common-information/understanding-voucher-order-contracts.html
+  cnt_entry:
+    title: "PeopleSoft Source-to-Settle Common Information: Creating Procurement Contracts (Contract Entry - Contract page)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-source-to-settle-common-information/creating-procurement-contracts.html
+  cnt_blanket_entry:
+    title: "PeopleSoft Source-to-Settle Common Information: Contract Page (blanket order entry)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-source-to-settle-common-information/contract-page-2.html
+  cnt_blanket:
+    title: "PeopleSoft Source-to-Settle Common Information: Understanding Blanket Orders"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-source-to-settle-common-information/understanding-blanket-orders.html
+  cnt_releases:
+    title: "PeopleSoft Source-to-Settle Common Information: Generating First Releases to a Blanket Order"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-source-to-settle-common-information/generating-first-releases-blanket-order.html
+  replacement:
+    title: PRO and RCG, Oracle Procurement and Oracle Receiving (the replacement processes; receiving and returns are in data/collected/catalog/rcg.yaml)
+    release: not-applicable
+    url: data/collected/catalog/pro.yaml
+
+areas:
+- id: PSF-PO-SRC
+  name: Sourcing
+  chapter: 1
+  processes:
+  - id: PSF-PO-SRC-01
+    name: "Source approved requisitions to purchase orders: requisition selection, AutoSelect, PO Calculations and Create Purchase Orders"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Sourcing methods, AutoSourcing items, Build POs as Approved and whether inventory demand is sourced are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-REQ-18, PRO-PO-14, PRO-PO-02]
+    notes: >-
+      The buyer selects approved requisition lines on Requisition Selection - Sourcing, or AutoSelect picks the lines
+      flagged for AutoSourcing; PO Calculations selects the supplier by the sourcing method and prices the staged
+      lines; the buyer resolves errors in the Sourcing Workbench; Create Purchase Orders builds the orders. In the
+      replacement the buyer works the requisition lines in Process Requisitions and the document builder; Oracle has
+      no staged supplier calculation and takes the supplier from the requisition, agreement or buyer. Sourcing to
+      inventory demand (Build Inventory Demand, PO_REQINVS) is not mapped. Unreviewed.
+    steps:
+      - {id: S01, name: "Requisition lines are approved and ready for sourcing", type: startEvent, lane: BUYER, ref: po_sourcing_manual,
+         maps_to: [PRO-REQ-18/S01, PRO-PO-14/S01], next: [S02]}
+      - {id: S02, name: "Source the lines manually or in batch?", type: exclusiveGateway, lane: BUYER, ref: po_sourcing_manual,
+         maps_to: [PRO-PO-02/S02], next: [{to: S03, label: "Manually"}, {to: S05, label: "Batch (AutoSelect)"}]}
+      - {id: S03, name: "Select requisition lines on Requisition Selection - Sourcing (PO_REQ_SOURCE) and source them to a purchase order or to inventory demand", type: userTask, lane: BUYER, ref: po_sourcing_manual,
+         maps_to: [PRO-REQ-18/S02, PRO-REQ-18/S03, PRO-PO-14/S03, PRO-PO-14/S04, PRO-PO-14/S05], notes: "Sourcing to inventory demand has no equivalent in the mapped replacement steps.", next: [S04]}
+      - {id: S04, name: "Optionally override the supplier (Override Selected Requisition Supplier, PO_REQ_SUPPLIER) or select Define PO to stage the lines as entered", type: userTask, lane: BUYER, ref: po_sourcing_manual,
+         maps_to: [PRO-PO-14/S06], next: [S06]}
+      - {id: S05, name: "AutoSelect Requisitions (Auto Requisition Selection page, RUN_PO_REQSORC) selects the lines whose items are flagged for AutoSourcing", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_sourcing_manual,
+         maps_to: [], notes: "No batch selection in the mapped replacement steps; in Oracle the buyer works the lines in Process Requisitions, and lines are auto-sourced to agreements on submission (PRO-REQ-07, outside this process).", next: [S06]}
+      - {id: S06, name: "PO Calculations (PO_POCALC) selects the supplier by the sourcing method (Basic, Flexible, Schedule Split, Cumulative Split), prices the staged lines and applies contract prices", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_calc,
+         maps_to: [PRO-PO-14/S06], notes: "Oracle has no supplier-selection calculation; the buyer enters or confirms the supplier and site in the sourcing details.", next: [S07]}
+      - {id: S07, name: "Sourcing errors on the staged rows?", type: exclusiveGateway, lane: BUYER, ref: po_calc,
+         maps_to: [], notes: "No staged sourcing errors in the replacement; problems surface when the document is created.", next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Review the staged rows in the Sourcing Workbench, correct the supplier or data, and rerun PO Calculations", type: userTask, lane: BUYER, ref: po_calc,
+         maps_to: [PRO-PO-14/S06], next: [S06]}
+      - {id: S09, name: "Approve the recommended supplier in the Sourcing Workbench where Pre-Approve Supplier is not selected", type: userTask, lane: BUYER, ref: po_calc,
+         maps_to: [], notes: "Retired: Oracle has no recommended-supplier approval.", next: [S10]}
+      - {id: S10, name: "Create Purchase Orders (PO_POCREATE) builds the orders from the Ready staged rows, assigning PO IDs and line, schedule and distribution numbers and contract release information", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_create_process,
+         maps_to: [PRO-REQ-18/S06, PRO-PO-14/S07], next: [S11]}
+      - {id: S11, name: "Build POs as Approved selected?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: po_calc,
+         maps_to: [], notes: "No such option in the replacement; Oracle orders follow approval rules (PRO-PO-14 S32 auto-approves where a backing requisition exists).", next: [{to: S12, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S12, name: "The purchase order is created Approved where the auto-approval criteria are met, otherwise Pending Approval and into the approval workflow", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_calc,
+         maps_to: [PRO-PO-14/S32], next: [E01]}
+      - {id: E01, name: "Purchase orders created: to PSF-PO-ORD-01 approval and dispatch", type: endEvent, lane: BUYER, ref: po_create_process,
+         maps_to: [PRO-REQ-18/E01, PRO-PO-14/E01]}
+      - {id: E02, name: "Purchase orders created Open for the buyer to complete (PSF-PO-ORD-01)", type: endEvent, lane: BUYER, ref: po_calc,
+         maps_to: [PRO-PO-02/E01]}
+
+- id: PSF-PO-ORD
+  name: Purchase orders
+  chapter: 2
+  processes:
+  - id: PSF-PO-ORD-01
+    name: "Create, budget check, approve and dispatch a purchase order"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether commitment control, the Approval Framework and which dispatch methods are used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-PO-02, PRO-PO-03, PRO-PO-04, PRO-PO-15]
+    notes: >-
+      The buyer enters the purchase order on Maintain Purchase Order, budget checks it where commitment control is on,
+      and submits it to approval (Approval Framework at header or line level, or PeopleTools workflow at header level).
+      Approved orders are dispatched by PO Dispatch/Print by print, fax, email, EDX or phone. In the replacement funds
+      are checked during approval, and supplier acknowledgment and electronic signature (PRO-PO-04 S04 to S07) are
+      new. Hold and pushback by approvers have no direct equivalent. Express Purchase Order and PO reservations are not
+      modelled. Unreviewed.
+    steps:
+      - {id: S01, name: "Goods or services must be ordered from a supplier, or a sourced purchase order must be completed", type: startEvent, lane: BUYER, ref: po_business_process,
+         maps_to: [PRO-PO-02/S01], next: [S02]}
+      - {id: S02, name: "Enter the header on Maintain Purchase Order - Purchase Order (PO_LINE): supplier, buyer, PO date, priority and dispatch method", type: userTask, lane: BUYER, ref: po_create,
+         maps_to: [PRO-PO-02/S04], next: [S03]}
+      - {id: S03, name: "Add lines (item search, catalog or purchasing kit), schedules (PO_SCHEDULE) with ship-to and due dates, and ChartField distributions (PO Defaults, SpeedChart)", type: userTask, lane: BUYER, ref: po_create,
+         maps_to: [PRO-PO-02/S05, PRO-PO-02/S06], next: [S04]}
+      - {id: S04, name: "Run Budget Check (Commitment Control Budget Processor, FS_BP) where commitment control is on", type: userTask, lane: BUYER, ref: po_create,
+         maps_to: [PRO-PO-03/S03], notes: "In Oracle funds are checked and reserved during approval rather than by the buyer before it.", next: [S05]}
+      - {id: S05, name: "Budget status Valid?", type: exclusiveGateway, lane: BUYER, ref: po_create,
+         maps_to: [PRO-PO-03/S03], next: [{to: S06, label: "No (Error)"}, {to: S07, label: "Yes"}]}
+      - {id: S06, name: "Review the exceptions on Purchase Order Exceptions (KK_XCP_HDR_PO1); an authorised user overrides them or the buyer corrects the order", type: userTask, lane: BUYER, ref: po_create,
+         maps_to: [PRO-PO-03/S07], next: [S04]}
+      - {id: S07, name: "Submit the order to approval with Approve PO, or Approve on the Buyer's Workbench (PO_RC_WB)", type: userTask, lane: BUYER, ref: po_approval_af,
+         maps_to: [PRO-PO-02/S07, PRO-PO-03/S01], next: [S08]}
+      - {id: S08, name: "The approval workflow routes the order, at header or line level, to its approvers", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_approval,
+         maps_to: [PRO-PO-03/S02], next: [S09]}
+      - {id: S09, name: "Approve, deny, hold or push back on Approve Purchase Orders (PO_MASS_APPR) or Purchase Order Approval (PO_APPROVAL), adding ad hoc approvers or reviewers where authorised", type: userTask, lane: APPROVER, ref: po_approval_af,
+         maps_to: [PRO-PO-03/S04], notes: "Hold and pushback have no direct equivalent; Oracle approvers can ask for more information.", next: [S10]}
+      - {id: S10, name: "Approved?", type: exclusiveGateway, lane: APPROVER, ref: po_approval_af,
+         maps_to: [PRO-PO-03/S05], next: [{to: E02, label: "Denied"}, {to: S11, label: "Approved"}]}
+      - {id: S11, name: "The PO status becomes Approved; with Dispatch selected on PO Header Details and no hold, it is a candidate for dispatch", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_approval,
+         maps_to: [PRO-PO-03/S06], next: [S12]}
+      - {id: S12, name: "Run PO Dispatch/Print from the Dispatch POs page (RUN_DISP_POPO005), or dispatch from the order or the Buyer's Workbench", type: userTask, lane: BUYER, ref: po_dispatch,
+         maps_to: [PRO-PO-04/S02, PRO-PO-15/S08], next: [S13]}
+      - {id: S13, name: "The order is sent by print, fax, email (PO_PO_EMAIL), EDX or phone and its status becomes Dispatched", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_dispatch,
+         maps_to: [PRO-PO-04/S03, PRO-PO-15/S09], notes: "Test Dispatch prints without setting the Dispatched status and is not modelled.", next: [E01]}
+      - {id: E01, name: "Purchase order dispatched to the supplier", type: endEvent, lane: BUYER, ref: po_dispatch,
+         maps_to: [PRO-PO-04/E01, PRO-PO-15/E01]}
+      - {id: E02, name: "Purchase order denied; the approval workflow stops", type: endEvent, lane: APPROVER, ref: po_approval_af,
+         maps_to: [PRO-PO-03/E01]}
+
+  - id: PSF-PO-ORD-02
+    name: "Change a purchase order: online change orders and batch change requests"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Change templates, change map, change request sources and re-approval rules are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-PO-05, PRO-PO-09, PRO-PO-04]
+    notes: >-
+      Changes to a dispatched purchase order are recorded as change orders: online on the purchase order pages, or in
+      batch from change requests (supplier acknowledgements by EDX or eSupplier Connection, requisition changes from
+      eProcurement and other sources) that the Change Purchase Order process applies once approved. The change
+      order batch number is incremented and the change order is dispatched to the supplier. Changes to an order not
+      yet dispatched are not tracked. In the replacement every change to an approved order is a change order that
+      goes to approval and becomes a new revision. Whether a change needs re-approval or a new budget check is not
+      described on the fetched pages and is not modelled. Unreviewed.
+    steps:
+      - {id: S01, name: "A purchase order needs to change", type: startEvent, lane: BUYER, ref: po_change,
+         maps_to: [PRO-PO-05/S01, PRO-PO-09/S01], next: [S02]}
+      - {id: S02, name: "Where does the change come from?", type: exclusiveGateway, lane: BUYER, ref: po_change,
+         maps_to: [PRO-PO-05/S02], next: [{to: S03, label: "Buyer online"}, {to: S06, label: "Change requests (supplier, eProcurement, other sources)"}]}
+      - {id: S03, name: "Has the purchase order been dispatched?", type: exclusiveGateway, lane: BUYER, ref: po_change,
+         maps_to: [], notes: "No equivalent in the replacement: Oracle creates a change order for any approved order, dispatched or not.", next: [{to: S04, label: "No"}, {to: S05, label: "Yes"}]}
+      - {id: S04, name: "Update the order on the purchase order pages; no change order is recorded and the change order batch number is not incremented", type: userTask, lane: BUYER, ref: po_change,
+         maps_to: [PRO-PO-05/S03], next: [E02]}
+      - {id: S05, name: "On Maintain Purchase Order - Purchase Order click Change Order (header), Create Line Change or Create Schedule Change; adding a line or changing a single-schedule quantity creates the change order automatically", type: userTask, lane: BUYER, ref: po_change_online,
+         maps_to: [PRO-PO-05/S03, PRO-PO-09/S11, PRO-PO-09/S13, PRO-PO-09/S16, PRO-PO-09/S23], next: [S09]}
+      - {id: S06, name: "Change Load (PO_CHNGLOAD) compares the staged supplier changes with the order using the Change Map template and creates change requests (CHNG_RQST); requisition changes from eProcurement arrive as change requests too", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_change,
+         maps_to: [PRO-PO-04/S06], notes: "Oracle takes supplier changes through acknowledgment or supplier change orders in the Supplier Portal; requester changes become requester change orders (PRO-PO-05 S04).", next: [S07]}
+      - {id: S07, name: "Review and approve the change requests on Approve Change Requests", type: userTask, lane: BUYER, ref: po_change,
+         maps_to: [PRO-PO-05/S04], next: [S08]}
+      - {id: S08, name: "Change Purchase Order (PO_POCHNG) creates change orders from the approved requests, writes the change history (PO_CHNG_HDR, PO_CHNG_LINE, PO_CHNG_SHIP) and updates the order", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_change,
+         maps_to: [PRO-PO-05/S06], notes: "Errors on changes from eProcurement are reported to the requester by the PO Edit process; not modelled as a branch.", next: [S09]}
+      - {id: S09, name: "The change order batch number on the header is incremented and the fields on the change template are tracked in change order history", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_change,
+         maps_to: [PRO-PO-05/S06, PRO-PO-09/S37], next: [S10]}
+      - {id: S10, name: "Dispatch the change order to the supplier as for a regular purchase order (PO Dispatch/Print)", type: userTask, lane: BUYER, ref: po_change_online,
+         maps_to: [PRO-PO-05/S07, PRO-PO-04/S02], next: [E01]}
+      - {id: E01, name: "Change order dispatched to the supplier", type: endEvent, lane: BUYER, ref: po_change_online,
+         maps_to: [PRO-PO-05/E01, PRO-PO-09/E01]}
+      - {id: E02, name: "Purchase order updated before dispatch", type: endEvent, lane: BUYER, ref: po_change,
+         maps_to: [PRO-PO-05/E01]}
+
+  - id: PSF-PO-ORD-03
+    name: "Close purchase orders: Close Purchase Orders process"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Close Days, the run option and how often the process runs are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-PO-06]
+    notes: >-
+      The Close Purchase Orders process closes dispatched orders whose matched status is Matched or Not Required and
+      that meet the receiving and last-activity criteria, setting them to Complete and stamping the accounting date
+      (used for budget checking under commitment control). In the replacement orders close for receiving and
+      invoicing by tolerance and are finally closed by the buyer or automatically. Encumbrance liquidation detail and
+      reopening purchase orders are not described on the fetched pages and are not modelled. Unreviewed.
+    steps:
+      - {id: S01, name: "Dispatched purchase orders have been received, vouchered and matched as required", type: startEvent, lane: BUYER, ref: po_business_process,
+         maps_to: [PRO-PO-06/S01], next: [S02]}
+      - {id: S02, name: "Optionally preview the orders that would close from the Buyer's Workbench", type: userTask, lane: BUYER, ref: po_close,
+         maps_to: [PRO-PO-06/S02, PRO-PO-06/S07], next: [S03]}
+      - {id: S03, name: "On Close Purchase Orders (RUN_PORECON) choose the PO Post Run Option (1 Bus Unit, 1 Document, All BUs), ChartField criteria and the accounting date", type: userTask, lane: BUYER, ref: po_close,
+         maps_to: [PRO-PO-06/S03, PRO-PO-06/S06], next: [S04]}
+      - {id: S04, name: "The Close Purchase Orders process selects dispatched orders whose matched status is Matched or Not Required", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_close_status,
+         maps_to: [PRO-PO-06/S06], next: [S05]}
+      - {id: S05, name: "Is receiving required on the order?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: po_close_status,
+         maps_to: [], notes: "Oracle closes by receipt and invoice close tolerances instead of these two rule sets.", next: [{to: S06, label: "Yes"}, {to: S07, label: "No or optional"}]}
+      - {id: S06, name: "Check that all lines are fully received and the last activity date is at least Close Days ago", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_close_status,
+         maps_to: [PRO-PO-06/S06], next: [S08]}
+      - {id: S07, name: "Check that the shipment due date has passed and the last activity date is at least Close Days ago", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_close_status,
+         maps_to: [PRO-PO-06/S06], next: [S08]}
+      - {id: S08, name: "Close criteria met?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: po_close_status,
+         maps_to: [], notes: "No separate criteria test in the replacement flow.", next: [{to: S09, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S09, name: "Set the order to Complete and stamp it with the accounting date; under commitment control the date is used for budget checking", type: serviceTask, lane: SYS_PEOPLESOFT, ref: po_close,
+         maps_to: [PRO-PO-06/S06], next: [S10]}
+      - {id: S10, name: "Review the Close Purchase Order report (POPO008) and tell the contract specialist where an order has an authored contract document", type: userTask, lane: BUYER, ref: po_close,
+         maps_to: [], notes: "No close report in the replacement flow.", next: [E01]}
+      - {id: E01, name: "Purchase orders closed (Complete)", type: endEvent, lane: BUYER, ref: po_close_status,
+         maps_to: [PRO-PO-06/E01]}
+      - {id: E02, name: "Order stays open until it meets the criteria", type: endEvent, lane: SYS_PEOPLESOFT, ref: po_close_status,
+         maps_to: [], notes: "The replacement flow does not model orders that stay open."}
+
+- id: PSF-PO-RCV
+  name: Receiving and returns
+  chapter: 3
+  processes:
+  - id: PSF-PO-RCV-01
+    name: "Receive goods against purchase orders and push receipts to inventory and assets"
+    node_type: process
+    primary_role: INVENTORY_USER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Who receives, whether inspection is separate, and whether receipts feed PeopleSoft Inventory, Asset Management or Manufacturing are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [RCG-EXP-13, RCG-EXP-01]
+    notes: >-
+      Receivers record receipts on Maintain Receipts - Receiving, with or without a purchase order, or load them in
+      batch with Receive Load; inspection can be a separate step; the Receiver Interface Push stages the receipt for
+      inventory putaway, asset load and manufacturing; Close Receipts closes interfaced and matched receipts. In the
+      replacement receipts are created from expected shipment lines and put away by routing; there is no push or
+      receipt close. Receipt corrections (RCG-COR-01) are not modelled because the fetched pages do not describe them.
+      Rejections at receipt have no equivalent in the mapped steps. Unreviewed.
+    steps:
+      - {id: S01, name: "Goods or services arrive against a purchase order, or without one", type: startEvent, lane: INVENTORY_USER, ref: rcv_process,
+         maps_to: [RCG-EXP-01/S01, RCG-EXP-13/S01], next: [S02]}
+      - {id: S02, name: "Receive online or load in batch?", type: exclusiveGateway, lane: INVENTORY_USER, ref: rcv_process,
+         maps_to: [], notes: "No batch receipt load in the mapped replacement steps.", next: [{to: S03, label: "Online"}, {to: S04, label: "Batch"}]}
+      - {id: S03, name: "On Add/Update Receipts open Maintain Receipts - Receiving (RECV_WPO); for a PO receipt retrieve the open schedules on Select Purchase Order (PO_PICK_ORDERS) with a Receipt Qty Option", type: userTask, lane: INVENTORY_USER, ref: rcv_manage,
+         maps_to: [RCG-EXP-01/S02, RCG-EXP-13/S08, RCG-EXP-13/S09], next: [S05]}
+      - {id: S04, name: "Receive Load (PO_RECVLOAD) from the Receiver Load page creates receipts from EDC, ASR EIP or eSupplier Connection ASN batches", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rcv_process,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; Oracle receives against ASNs from Expected Shipment Lines.", next: [S07]}
+      - {id: S05, name: "Enter Receipt Qty and UOM; record any rejected quantity with Reject Action (credit or replacement), reason and supplier RMA", type: userTask, lane: INVENTORY_USER, ref: rcv_manage,
+         maps_to: [RCG-EXP-01/S03, RCG-EXP-13/S10], notes: "Rejection at receipt has no equivalent in the mapped steps; in Oracle rejected goods are returned (RCG-RET-01).", next: [S06]}
+      - {id: S06, name: "Enter header details (carrier, bill of lading, packing slip), putaway (RECV_WPO_PUTAWAY), asset (RECV_WPO_AM) and serial or lot information, and save the receipt", type: userTask, lane: INVENTORY_USER, ref: rcv_manage,
+         maps_to: [RCG-EXP-01/S04, RCG-EXP-01/S05, RCG-EXP-01/S06, RCG-EXP-13/S11, RCG-EXP-13/S14, RCG-EXP-13/S17, RCG-EXP-13/S18], next: [S07]}
+      - {id: S07, name: "Separate inspection required?", type: exclusiveGateway, lane: INVENTORY_USER, ref: rcv_process,
+         maps_to: [], notes: "Inspection routing is not in the mapped replacement flows.", next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Inspect on Inspection (RECV_INSPECT) with putaway overrides on Inspection & Putaway Information, creating a return to vendor from the inspection area where needed", type: userTask, lane: INVENTORY_USER, ref: rcv_process,
+         maps_to: [], notes: "No inspection step in the mapped replacement flows.", next: [S09]}
+      - {id: S09, name: "Receiver Interface Push (PO_RECVPUSH), on save with Interface Receipt or from Process Receipts (RUN_PO_RECEIPT), stages putaway for Inventory, asset lines for Asset Management (INTFC_PRE_AM) and manufacturing; the receipt moves from Received to Moved", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rcv_push,
+         maps_to: [RCG-EXP-01/S07], notes: "Oracle puts away by receipt routing; asset lines to Fixed Assets are not in the mapped flows.", next: [S10]}
+      - {id: S10, name: "Close Short runs for the lines marked Close Short when Run Close Short is selected", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rcv_manage,
+         maps_to: [], notes: "No equivalent in the mapped receiving steps; Oracle closes schedules for receiving by tolerance on the order.", next: [S11]}
+      - {id: S11, name: "Close Receipts (PO_RECV_COM) closes receipts that are interfaced and matched where required", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rcv_process,
+         maps_to: [], notes: "Retired: Oracle receipts are not closed by a separate process.", next: [E01]}
+      - {id: E01, name: "Receipt moved to inventory, assets or manufacturing and closed", type: endEvent, lane: INVENTORY_USER, ref: rcv_process,
+         maps_to: [RCG-EXP-01/E01, RCG-EXP-13/E01]}
+
+  - id: PSF-PO-RCV-02
+    name: "Return goods to the supplier (RTV) and reconcile the adjustment voucher"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Return actions used, inventory disposition, debit memo settings and the RTV Adjustment Option are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [RCG-RET-01, RCG-RET-06]
+    notes: >-
+      A return to vendor (RTV) is created on Return to Vendor against the source order and receipt, with a return
+      action of credit, exchange or replacement; inventory ships or destroys the stock; the RTV is dispatched,
+      reconciled by RTV Reconciliation and the adjustment voucher is built in Payables. In the replacement the return
+      is entered in Receiving Returns, reopens the order where needed and can create a debit memo; exchange returns
+      and a separate RTV dispatch and reconciliation have no equivalent. Unreviewed.
+    steps:
+      - {id: S01, name: "Received goods must go back to the supplier", type: startEvent, lane: BUYER, ref: rtv_process,
+         maps_to: [RCG-RET-01/S01, RCG-RET-06/S01], next: [S02]}
+      - {id: S02, name: "Determine the source purchase order and receipt, where there is one, to associate with the return", type: userTask, lane: BUYER, ref: rtv_process,
+         maps_to: [RCG-RET-01/S02, RCG-RET-06/S07, RCG-RET-06/S08], next: [S03]}
+      - {id: S03, name: "Create the RTV on Return to Vendor with the supplier and the supplier's RMA number; adjustment defaults come from Return To Vendor Defaults", type: userTask, lane: BUYER, ref: rtv_detail,
+         maps_to: [RCG-RET-06/S04, RCG-RET-06/S05, RCG-RET-01/S03], next: [S04]}
+      - {id: S04, name: "Return action?", type: exclusiveGateway, lane: BUYER, ref: rtv_detail,
+         maps_to: [RCG-RET-06/S24], next: [{to: S05, label: "Credit"}, {to: S06, label: "Exchange"}, {to: S07, label: "Replacement"}]}
+      - {id: S05, name: "Credit: return without replacement; the RTV can create a debit memo", type: userTask, lane: BUYER, ref: rtv_detail,
+         maps_to: [RCG-RET-06/S24], next: [S08]}
+      - {id: S06, name: "Exchange: return the item and order a different item on a new PO or PO line; the return stays open until matched", type: userTask, lane: BUYER, ref: rtv_detail,
+         maps_to: [], notes: "No exchange return in Oracle; the buyer raises a new order (PRO-PO-02), outside this process.", next: [S08]}
+      - {id: S07, name: "Replacement: the supplier ships the same item against the original order (needs RTV Reopen PO on Purchasing Definition - Business Unit Options)", type: userTask, lane: BUYER, ref: rtv_detail,
+         maps_to: [RCG-RET-01/S06], next: [S08]}
+      - {id: S08, name: "Save the RTV: an RTV ID is assigned and, with RTV Adjust Source, the receipt's net received quantity is reduced", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rtv_detail,
+         maps_to: [RCG-RET-06/S11, RCG-RET-01/S06], next: [S09]}
+      - {id: S09, name: "For inventory items, issue the stock with Express Issue (ship) or Inventory Adjustment (destroy), or use express, fulfillment or manual streamline processing", type: userTask, lane: INVENTORY_USER, ref: rtv_detail,
+         maps_to: [RCG-RET-01/S06], next: [S10]}
+      - {id: S10, name: "Ship the return; RTV Dispatch/Print sends it to the supplier with the packing list and the RTV becomes Shipped", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rtv_detail,
+         maps_to: [], notes: "No separate return dispatch document in the mapped replacement steps.", next: [S11]}
+      - {id: S11, name: "RTV Reconciliation (PO_RTVRECON) closes the RTV, prepares it for Payables and updates contract amounts and quantities", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rtv_process,
+         maps_to: [], notes: "Retired: Oracle returns need no reconciliation run before Payables.", next: [S12]}
+      - {id: S12, name: "Voucher Build (AP_VCHRBLD) creates or stages the adjustment voucher by the RTV Adjustment Option; a debit memo is created where the supplier is set up for one", type: serviceTask, lane: SYS_PEOPLESOFT, ref: rtv_process,
+         maps_to: [RCG-RET-01/S09], next: [E01]}
+      - {id: E01, name: "Return closed and adjustment voucher created in Payables", type: endEvent, lane: AP_SPEC, ref: rtv_process,
+         maps_to: [RCG-RET-01/E01, RCG-RET-06/E01]}
+
+- id: PSF-PO-CNT
+  name: Procurement contracts
+  chapter: 4
+  processes:
+  - id: PSF-PO-CNT-01
+    name: "Set up a procurement contract or blanket order and generate releases"
+    node_type: process
+    primary_role: BUYER
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Contract process options used, contract approval access and whether Supplier Contract Management is installed are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRO-AGR-02, PRO-AGR-03, PRO-AGR-04, PRO-PO-02]
+    notes: >-
+      The buyer adds a procurement contract with a contract process option (Purchase Order, Release to Single PO
+      Only, General Contract, Prepaid Voucher, Recurring PO Voucher), approves it by setting its status to Approved,
+      optionally dispatches it, and creates releases: scheduled releases staged on Create Releases, or demand matched
+      to the contract, both run through Purchase Order Contracts, PO Calculations and Create Purchase Orders. In the
+      replacement the agreement (blanket or contract) is approved by workflow and orders reference it when created;
+      there are no scheduled releases or single-PO releases. Voucher contracts (Prepaid Voucher, Recurring PO
+      Voucher) and contract amendments are not modelled. Unreviewed.
+    steps:
+      - {id: S01, name: "Prices and terms for repeat purchases are agreed with a supplier", type: startEvent, lane: BUYER, ref: cnt_contracts,
+         maps_to: [PRO-AGR-02/S01], next: [S02]}
+      - {id: S02, name: "Add the contract on Procurement Contracts > Add/Update Contracts, choosing the contract style and contract process option", type: userTask, lane: BUYER, ref: cnt_entry,
+         maps_to: [PRO-AGR-02/S02, PRO-AGR-02/S03, PRO-AGR-02/S04], next: [S03]}
+      - {id: S03, name: "Enter the supplier, begin and expire dates, currency, maximum amount, and the lines with PO line pricing and maximum quantities and amounts", type: userTask, lane: BUYER, ref: cnt_blanket_entry,
+         maps_to: [PRO-AGR-02/S03, PRO-AGR-02/S07], next: [S04]}
+      - {id: S04, name: "Set the status to Approved and save (users with Approve Contracts access); where version control is used the draft becomes the current version", type: userTask, lane: BUYER, ref: cnt_entry,
+         maps_to: [PRO-AGR-02/S08, PRO-AGR-03/S03, PRO-AGR-03/S05], notes: "Oracle routes agreements to approvers by workflow rather than by the buyer setting the status.", next: [S05]}
+      - {id: S05, name: "Optionally dispatch the contract (Dispatch button or Supplier Contract Dispatch/Print) by email, fax, phone or print", type: userTask, lane: BUYER, ref: cnt_entry,
+         maps_to: [PRO-AGR-04/S02, PRO-AGR-04/S03], next: [S06]}
+      - {id: S06, name: "How are releases created?", type: exclusiveGateway, lane: BUYER, ref: cnt_blanket,
+         maps_to: [PRO-PO-02/S02], next: [{to: S07, label: "Scheduled releases"}, {to: S08, label: "From requisitions and other demand"}]}
+      - {id: S07, name: "On Create Releases (CNTRCT_SCHEDULE) calculate the release dates, stage the releases and review them on Review Staged Releases (CNTRCT_RLS_LINE)", type: userTask, lane: BUYER, ref: cnt_releases,
+         maps_to: [], notes: "Retired: Oracle has no scheduled releases; orders reference the agreement when they are created.", next: [S09]}
+      - {id: S08, name: "Staged demand (requisitions, par replenishment, planning requests) is assigned to the contract where business unit, supplier, location, currency and UOM match", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cnt_blanket,
+         maps_to: [PRO-PO-02/S03], next: [S09]}
+      - {id: S09, name: "Run Purchase Order Contracts (PO_POCNTRCT), PO Calculations and Create Purchase Orders, or Automatic Purchasing Sourcing to run them in order", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cnt_releases,
+         maps_to: [PRO-PO-02/S03], next: [S10]}
+      - {id: S10, name: "Release to Single PO Only?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: cnt_blanket,
+         maps_to: [], notes: "No single-PO release option in Oracle.", next: [{to: S11, label: "Yes"}, {to: S12, label: "No"}]}
+      - {id: S11, name: "Add the release as lines and schedules on the one purchase order; on a dispatched order the change is tracked as a change order", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cnt_blanket,
+         maps_to: [], notes: "No equivalent; each Oracle order against an agreement is its own document.", next: [S13]}
+      - {id: S12, name: "Create a new purchase order for the release", type: serviceTask, lane: SYS_PEOPLESOFT, ref: cnt_blanket,
+         maps_to: [PRO-PO-02/S07], next: [S13]}
+      - {id: S13, name: "Dispatch the release with PO Dispatch/Print; the report shows the release number and the contract's open amount and remaining quantities", type: userTask, lane: BUYER, ref: cnt_releases,
+         maps_to: [], notes: "No equivalent in the mapped replacement steps; order dispatch is PSF-PO-ORD-01, replaced by PRO-PO-04.", next: [E01]}
+      - {id: E01, name: "Release on order; receiving, matching and payment follow as for other purchase orders", type: endEvent, lane: BUYER, ref: cnt_blanket,
+         maps_to: [PRO-PO-02/E01]}

@@ -1,0 +1,400 @@
+# Process catalog -- Project Performance Reporting (PPR). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: PPR
+  name: Project Performance Reporting
+  product: Oracle Fusion Cloud Project Management
+  title: Using Project Performance Reporting
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/project-management/26d/oapjs/using-project-performance-reporting.pdf
+  source_part_no: G59701-01
+  source_file: oapjs_26d_using-project-performance-reporting.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/project-management/26d/oapjs/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: PPR-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: PPR-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: PPR-PPR
+  name: Project Performance Reporting
+  chapter: 1
+  page: 1
+  processes:
+  - id: PPR-PPR-01
+    name: Tolerance Percentage
+    page: 1
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "The worked examples on this page (PTD Actual Invoice Amount, PTD Actual Spent Labor Effort Percentage, and PTD Actual Margin Percentage) show how a percentage change becomes Up or Down and Favorable or Unfavorable. They are not separate steps. The percentage-change formula is named but not printed on this page."
+    steps:
+      - {id: S01, name: A KPI is being created, type: startEvent, lane: PROJ_MANAGER, page: 1, next: [S02]}
+      - {id: S02, name: Enter the tolerance percentage on the KPI, type: userTask, lane: PROJ_MANAGER, page: 1, next: [S03]}
+      - {id: S03, name: Calculate the trend indicator from the tolerance percentage, type: serviceTask, lane: SYS_PROJ, page: 1, app_service: Project Performance Reporting, notes: Compares the percentage increase or decrease in the KPI value with the tolerance percentage in the KPI definition., next: [E01]}
+      - {id: E01, name: The KPI trend indicator is set, type: endEvent, lane: PROJ_MANAGER, page: 1}
+  - id: PPR-PPR-02
+    name: Financial Plan Types Included in Summarization
+    page: 1
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "Approved Revenue Budget, Approved Cost Budget, Primary Revenue Forecast, and Primary Cost Forecast are included by default. A budget or forecast plan type may carry both cost and revenue in one version. A plan type can be included before it is used on a project."
+    steps:
+      - {id: S01, name: Project performance summarization needs another financial plan type, type: startEvent, lane: PROJ_MANAGER, page: 2, next: [S02]}
+      - {id: S02, name: Include an additional financial plan type, type: userTask, lane: PROJ_MANAGER, page: 2, notes: Up to four financial plan types can be included beyond the defaults., next: [S03]}
+      - {id: S03, name: "Has project performance data already been summarized?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 2, next: [{to: S04, label: Not yet summarized}, {to: S05, label: Already summarized}]}
+      - {id: S04, name: Replace the financial plan type if needed, type: userTask, lane: PROJ_MANAGER, page: 2, next: [E01]}
+      - {id: S05, name: Disable the financial plan type to exclude it, type: userTask, lane: PROJ_MANAGER, page: 2, notes: "After summarization, the plan type cannot be replaced. Disabling it excludes it from further summarization.", next: [E02]}
+      - {id: E01, name: The financial plan type can still be replaced, type: endEvent, lane: PROJ_MANAGER, page: 2}
+      - {id: E02, name: The financial plan type is disabled for further summarization, type: endEvent, lane: PROJ_MANAGER, page: 2}
+  - id: PPR-PPR-03
+    name: Performance Trend Indicators
+    page: 2
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "Trend values are Up favorable, Up unfavorable, Down favorable, Down unfavorable, and Unchanged. Currency-based KPI threshold examples on this page are not a separate process."
+    steps:
+      - {id: S01, name: KPI trend indicators are shown on the watchlist, type: startEvent, lane: PROJ_MANAGER, page: 2, next: [S02]}
+      - {id: S02, name: "Do you change the trend sort order?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 2, next: [{to: S03, label: Manage Trend Indicators}, {to: E01, label: Leave the default sort order}]}
+      - {id: S03, name: Change the trend indicator sort order, type: userTask, lane: PROJ_APP_ADMIN, page: 2, notes: "Setup and Maintenance, Manage Trend Indicators. This sort order lists the KPIs in the KPI Watchlist on the Project Performance Dashboard.", next: [E02]}
+      - {id: E01, name: The default trend order remains, type: endEvent, lane: PROJ_MANAGER, page: 2}
+      - {id: E02, name: The KPI watchlist uses the new trend order, type: endEvent, lane: PROJ_MANAGER, page: 2}
+  - id: PPR-PPR-04
+    name: Example of KPI Thresholds with Different Currencies
+    page: 2
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPR-05
+    name: FAQs for Project Performance Reporting
+    page: 3
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPR-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: PPR-UPP
+  name: Update Project Performance Data and Generate KPIs
+  chapter: 2
+  page: 5
+  processes:
+  - id: PPR-UPP-01
+    name: Project Performance Data Summarization
+    page: 5
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "Do not also run Distribute Project Resource and Task Effort by Day, Update Project Contract Performance Data, Generate KPI Values, Update Award Project Performance Data, or Update Project Plan Data while this process is running; they run as part of it. Set Calculate KPI Values to No to skip KPI generation. Include Closed Projects is No unless you choose Yes. Leave the range parameters blank when the process should cover every eligible project. After a production-to-test refresh, regenerate the Projects Essbase cube with Maintain Project Performance Data Without Producing Report and Recreate Cube with Existing Summary Data set to Yes."
+    steps:
+      - {id: S01, name: Project performance data needs to be summarized, type: startEvent, lane: PROJ_MANAGER, page: 6, next: [S02]}
+      - {id: S02, name: "Which summarization method applies?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 7, next: [{to: S05, label: Incremental}, {to: S03, label: Delete and resummarize}, {to: S04, label: Resource breakdown structure}]}
+      - {id: S03, name: Enable Maintain Project Performance Data, type: userTask, lane: PROJ_APP_ADMIN, page: 7, notes: Setup and Maintenance. Set Enable Maintain Project Performance Data to Yes. Delete and resummarize is disabled until then., next: [S05]}
+      - {id: S04, name: Specify the resource breakdown structure header, type: userTask, lane: PROJ_MANAGER, page: 7, next: [S05]}
+      - {id: S05, name: "Who runs Update Project Performance Data?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 8, next: [{to: S06, label: Project application administrator}, {to: S07, label: Project manager}, {to: S08, label: Project administrator}]}
+      - {id: S06, name: Schedule Update Project Performance Data, type: userTask, lane: PROJ_APP_ADMIN, page: 8, notes: "Scheduled Processes, Schedule New Process.", next: [S09]}
+      - {id: S07, name: Submit Update Project Performance Data, type: userTask, lane: PROJ_MANAGER, page: 8, notes: From the Project Performance Dashboard or the Project Management work area., next: [S09]}
+      - {id: S08, name: Submit Update Project Performance Data, type: userTask, lane: PROJ_ADMIN, page: 8, notes: From the Project Performance Dashboard or the Project Financial Management work area., next: [S09]}
+      - {id: S09, name: Summarize performance data and generate KPI values, type: serviceTask, lane: SYS_PROJ, page: 5, app_service: Project Performance Reporting, notes: "Summarizes actual costs, commitments, contract revenue, invoices, budgets, control budgets, allocations, forecasts, and awards in project, project ledger, and transaction currency. Updates the financial project plan and the Oracle Essbase cubes.", next: [S10]}
+      - {id: S10, name: Track the process on Scheduled Processes, type: userTask, lane: PROJ_MANAGER, page: 8, next: [E01]}
+      - {id: E01, name: Project performance data is summarized, type: endEvent, lane: PROJ_MANAGER, page: 8}
+  - id: PPR-UPP-02
+    name: KPI Components
+    page: 8
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "A KPI is a performance measure, status indicator, threshold, trend indicator, and tolerance percentage. Statuses associated during definition are Critical, Severe, At risk, On track, and Ahead. Time dimensions are EAC, ITD, Prior Period, PTD, QTD, and YTD. The Generate KPI Values parameter list continues after this section and is not repeated here."
+    steps:
+      - {id: S01, name: KPI values need to be generated, type: startEvent, lane: PROJ_MANAGER, page: 10, next: [S02]}
+      - {id: S02, name: "How are the KPI values generated?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 10, next: [{to: S03, label: Update Project Performance Data}, {to: S04, label: Generate KPI Values}]}
+      - {id: S03, name: Run Update Project Performance Data, type: userTask, lane: PROJ_MANAGER, page: 10, next: [S05]}
+      - {id: S04, name: Submit Generate KPI Values for the period, type: userTask, lane: PROJ_MANAGER, page: 10, notes: Scheduled Processes. Enter the KPI period determination date for the period you want., next: [S05]}
+      - {id: S05, name: Compare each KPI value with its thresholds, type: serviceTask, lane: SYS_PROJ, page: 8, app_service: Project Performance Reporting, notes: The status indicator of the matching threshold is assigned. A value outside the defined thresholds uses the closest threshold., next: [E01]}
+      - {id: E01, name: KPI values and status indicators are generated, type: endEvent, lane: PROJ_MANAGER, page: 10}
+  - id: PPR-UPP-03
+    name: How KPI Values Are Generated
+    page: 10
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-UPP-04
+    name: How KPI Trends Are Calculated
+    page: 12
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-UPP-05
+    name: Examples of KPI Value Calculations
+    page: 15
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: worked examples of KPI period values, no process steps. Confirm at review."
+    steps:
+      - {id: S01, name: Start KPI generation process, type: startEvent, lane: FIN_APP_ADMIN, page: 15, next: [S02]}
+      - {id: S02, name: Enter KPI period determination date, type: userTask, lane: FIN_APP_ADMIN, page: 15, notes: The system uses this date to determine the accounting calendar and project accounting calendar periods for calculation., next: [S03]}
+      - {id: S03, name: Calculate KPI values, type: serviceTask, lane: SYS_FIN, page: 17, app_service: KPI Period Determination, notes: "System determines current period, prior period, and prior quarter based on the entered date across both calendars.", next: [S04]}
+      - {id: S04, name: "Review KPI values, statuses, and trends", type: userTask, lane: FIN_APP_ADMIN, page: 15, notes: "Includes review of trend indicators (Up/Down) and status flags based on tolerance thresholds as shown in the examples.", next: [E01]}
+      - {id: E01, name: KPI values generated, type: endEvent, lane: SYS_FIN, page: 18}
+  - id: PPR-UPP-06
+    name: Import Project Key Performance Indicators
+    page: 18
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "Download the Project Key Performance Indicators Interface workbook from the File-Based Data Import for Project Management guide. The same workbook can disable KPI assignments. The Import Project Key Performance Indicators Report lists what was attached and the errors. The guide's job-role table on the following page is outside this section."
+    steps:
+      - {id: S01, name: KPIs need to be attached to a project or project template, type: startEvent, lane: PROJ_MANAGER, page: 18, next: [S02]}
+      - {id: S02, name: Prepare the Project Key Performance Indicators Interface workbook, type: userTask, lane: PROJ_MANAGER, page: 19, next: [S03]}
+      - {id: S03, name: Generate the CSV file, type: userTask, lane: PROJ_MANAGER, page: 19, next: [S04]}
+      - {id: S04, name: Load the file for import, type: userTask, lane: PROJ_MANAGER, page: 19, notes: "Scheduled Processes, Schedule New Process, Load Interface File for Import, Import Process Import Project Key Performance Indicators, upload the file, and Submit.", next: [S05]}
+      - {id: S05, name: Generate the import report, type: serviceTask, lane: SYS_PROJ, page: 19, app_service: Project Management, notes: "Import Project Key Performance Indicators: Generate Report runs automatically.", next: [S06]}
+      - {id: S06, name: "Did every row import?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 19, next: [{to: E01, label: All rows imported}, {to: S07, label: Rows were not attached}]}
+      - {id: S07, name: Correct the errors in the output report and generate the CSV again, type: userTask, lane: PROJ_MANAGER, page: 19, next: [S04]}
+      - {id: E01, name: The KPIs are attached, type: endEvent, lane: PROJ_MANAGER, page: 19}
+  - id: PPR-UPP-07
+    name: FAQs for Update Project Performance Data and Generate KPIs
+    page: 19
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+- id: PPR-PPA
+  name: Project Performance Analysis
+  chapter: 3
+  page: 23
+  processes:
+  - id: PPR-PPA-01
+    name: Considerations for Analyzing Project Performance Using the Project Management Dashboard
+    page: 23
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-02
+    name: Draw Insight on Project Health and Progress
+    page: 26
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "Progress formulas are not steps. Target percent complete is expected hours divided by planned effort. Actual percent complete is actual hours divided by current effort, rolled up to the project. Projects with the largest variance appear first. A project with no planned effort shows zero percent complete until progress is entered."
+    steps:
+      - {id: S01, name: A project needs a health or progress review, type: startEvent, lane: PROJ_MANAGER, page: 26, next: [S02]}
+      - {id: S02, name: "Which infolet are you using?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 26, next: [{to: S03, label: Health}, {to: S08, label: Progress}]}
+      - {id: S03, name: Open the Health infolet for a critical project, type: userTask, lane: PROJ_MANAGER, page: 26, notes: "Project Management Dashboard, Expand on the Health infolet, Actions, View KPI Watchlist. You can also click the project name.", next: [S04]}
+      - {id: S04, name: Open View Costs for the critical KPI, type: userTask, lane: PROJ_MANAGER, page: 26, notes: "Hover the charts for values and generation dates. For ITD Actual Nonbillable Cost (%), Actions, View Costs.", next: [S05]}
+      - {id: S05, name: Set the unbilled transaction to billable, type: userTask, lane: PROJ_MANAGER, page: 26, notes: "Manage Project Costs. Select the transaction, Set to Billable, Done.", next: [E01]}
+      - {id: S08, name: Open the exceptions for a project that is behind schedule, type: userTask, lane: PROJ_MANAGER, page: 26, notes: Progress infolet. Projects behind schedule appear first. Click the Exceptions number., next: [S09]}
+      - {id: S09, name: Preview the total impact, type: userTask, lane: PROJ_MANAGER, page: 26, notes: "Manage Task Exceptions, Preview Total Impact. Compare the current and proposed task values.", next: [S10]}
+      - {id: S10, name: "Do you accept the proposed task values?", type: exclusiveGateway, lane: PROJ_MANAGER, page: 27, next: [{to: S11, label: Accept All}, {to: S12, label: Decline the changes}]}
+      - {id: S11, name: Accept all and update the project plan, type: userTask, lane: PROJ_MANAGER, page: 26, notes: "Accept All, then Done.", next: [E02]}
+      - {id: S12, name: Decline the changes or discuss them with the project team, type: userTask, lane: PROJ_MANAGER, page: 27, next: [E03]}
+      - {id: E01, name: The cost transaction is billable, type: endEvent, lane: PROJ_MANAGER, page: 26}
+      - {id: E02, name: The project plan uses the proposed values, type: endEvent, lane: PROJ_MANAGER, page: 27}
+      - {id: E03, name: The proposed task values were not accepted, type: endEvent, lane: PROJ_MANAGER, page: 27}
+  - id: PPR-PPA-03
+    name: How Project Progress is Calculated
+    page: 27
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-04
+    name: How Performance Status For Tasks And Resources Is Calculated
+    page: 29
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-05
+    name: FAQs for Project Performance Analysis
+    page: 31
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-06
+    name: FAQs for Project Comparison Graphs
+    page: 32
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-07
+    name: FAQs for KPI Watchlist
+    page: 33
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-08
+    name: FAQs for KPI Historical Trending
+    page: 34
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-09
+    name: FAQs for Project Financial Performance
+    page: 35
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PPA-10
+    name: FAQs for Task and Resource Level Analysis
+    page: 36
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+- id: PPR-PRP
+  name: Project Programs
+  chapter: 4
+  page: 37
+  processes:
+  - id: PPR-PRP-01
+    name: Program Overview
+    page: 37
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: overview of Program Management capabilities, no process steps. Confirm at review."
+  - id: PPR-PRP-02
+    name: Key Terms Used in Program Management
+    page: 38
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: glossary of program terms, no process steps. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: Key Terms Used in Program Management", type: startEvent, lane: PROGRAM_MANAGER, page: 38, next: [S01]}
+      - {id: S01, name: Program, type: userTask, lane: PROGRAM_MANAGER, page: 38, notes: A collection of related projects and programs., next: [S02]}
+      - {id: S02, name: Program Manager, type: userTask, lane: PROGRAM_MANAGER, page: 38, notes: "Coordinates and oversees multiple programs/projects; tracks progress; communicates health to stakeholders. Uses Programs UI for CRUD on programs and creating action plans.", next: [S03]}
+      - {id: S03, name: Program Stakeholder, type: userTask, lane: PROGRAM_STAKEHOLDER, page: 38, notes: "Interested in the program with ability to impact success. Views published reports; shares insights/guidance via comments.", next: [S04]}
+      - {id: S04, name: Program Members, type: userTask, lane: PROGRAM_MANAGER, page: 38, notes: "Stakeholders and other program managers who contribute to a program; may offer guidance on management/tracking.", next: [S05]}
+      - {id: S05, name: Program Calendar, type: userTask, lane: PROJ_ADMIN, page: 39, notes: "Defines periods for program analysis; typically same as financial project accounting calendar. Project Application Administrator maps the two if different.", next: [S06]}
+      - {id: S06, name: Watchlist, type: userTask, lane: PROGRAM_MANAGER, page: 39, notes: Add programs and projects of interest during analysis., next: [S07]}
+      - {id: S07, name: Program Currency, type: userTask, lane: PROGRAM_MANAGER, page: 39, notes: "Currency for program analysis; set by Program Managers in Headlines/Analysis tabs and stakeholder reports. Administrators enable currencies and ensure conversion rates exist.", next: [S08]}
+      - {id: S08, name: Program Analysis, type: userTask, lane: PROGRAM_MANAGER, page: 39, notes: "View detailed performance (cost, effort, budget, forecast, etc.) on the Program Analysis tab; manage watchlist/notes/action plans.", next: [S09]}
+      - {id: S09, name: Program Performance Measures, type: userTask, lane: PROGRAM_MANAGER, page: 39, notes: "Approximately 145 measures enabled; 15 default. Program managers specify which to see in Headlines tab and identify progress/financial measures on Analysis page.", next: [S10]}
+      - {id: S10, name: Action Plans, type: userTask, lane: PROGRAM_MANAGER, page: 39, notes: "Track situations (risk mitigation, error correction, rollout). Project managers/team members view on Issues pages. Notifications sent for new assignments.", next: [S11]}
+      - {id: S11, name: Action Items, type: userTask, lane: PROGRAM_MANAGER, page: 40, notes: "Specific tasks in an action plan; each assigned to an owner.", next: [S12]}
+      - {id: S12, name: Program Communications, type: userTask, lane: PROGRAM_MANAGER, page: 40, notes: "Configure/create/publish reports; stakeholders view via Program Stakeholders work area.", next: [S13]}
+      - {id: S13, name: Program Communications Reports and Template, type: userTask, lane: PROGRAM_MANAGER, page: 40, notes: "Create program templates with metrics/text blocks; can be saved as reusable content groups or used in the template.", next: [E01]}
+      - {id: E01, name: End of Key Terms section, type: endEvent, lane: PROGRAM_MANAGER, page: 40}
+  - id: PPR-PRP-03
+    name: How is the Program Headlines page organized?
+    page: 40
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PRP-04
+    name: Considerations for Managing Programs
+    page: 41
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PRP-05
+    name: How Project Calendars Are Mapped to Program Calendars
+    page: 42
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PRP-06
+    name: How do performance measures help me analyze programs?
+    page: 43
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PRP-07
+    name: How can I manage programs using the Oracle Visual Builder Plugin for Microsoft Excel?
+    page: 44
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PRP-08
+    name: How can I manage action plans and action items?
+    page: 48
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton
+  - id: PPR-PRP-09
+    name: Program Communications
+    page: 50
+    node_type: process
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: l4-draft
+    notes: "A published report cannot be deleted. Publish only after reviewing the content, free-form text, and the program health value. Publishing creates a working version. Editing report contents is done on the template, not on the report properties. Dragging a project or program, and renaming measures with Manage Performance Measures, are frequently asked questions on the last page and are not this procedure."
+    steps:
+      - {id: S01, name: Stakeholders need a program communication, type: startEvent, lane: PROGRAM_MANAGER, page: 50, next: [S02]}
+      - {id: S02, name: "What are you creating?", type: exclusiveGateway, lane: PROGRAM_MANAGER, page: 50, next: [{to: S03, label: Create Report}, {to: S08, label: Create Template}]}
+      - {id: S03, name: Enter the report details, type: userTask, lane: PROGRAM_MANAGER, page: 50, notes: "Programs, Communications, Create Report. Select the program, name, description, currency if it differs from the program default, reporting period, first due date, and frequency. Select Publish automatically on the due date if later issues should publish themselves.", next: [S04]}
+      - {id: S04, name: Create the report and choose a template, type: userTask, lane: PROGRAM_MANAGER, page: 51, notes: "Click Create Report, then search by template name or owner.", next: [S05]}
+      - {id: S05, name: "How do you start the template?", type: exclusiveGateway, lane: PROGRAM_MANAGER, page: 51, next: [{to: S06, label: Start from Scratch}, {to: S06, label: Use Existing}, {to: S06, label: Modify Existing}]}
+      - {id: S06, name: Refresh the report, type: userTask, lane: PROGRAM_MANAGER, page: 51, notes: Refresh Report runs Update Program Performance Data. Data also refreshes when that process collects performance for the program or its projects., next: [S07]}
+      - {id: S07, name: Publish the report, type: userTask, lane: PROGRAM_MANAGER, page: 51, next: [S12]}
+      - {id: S08, name: Create the template, type: userTask, lane: PROGRAM_MANAGER, page: 51, notes: "Programs, Communications, Actions, Create Template. Enter the name and optional description. For a custom publisher file, enter the full path ending in .xdo.", next: [S09]}
+      - {id: S09, name: Add content and publish the layout, type: userTask, lane: PROGRAM_MANAGER, page: 52, notes: "Add Groups, Metrics, Text, or Others. Use a component handle to edit, move, duplicate, or remove it. Click Publish Layout. To add an autogenerated summary, include Program Executive Update and click Generate in the report.", next: [E02]}
+      - {id: S12, name: Download the report and add comments, type: userTask, lane: PROGRAM_STAKEHOLDER, page: 51, notes: Stakeholders and program managers who can access the program use the Headlines page., next: [E01]}
+      - {id: E01, name: The program communication is published, type: endEvent, lane: PROGRAM_MANAGER, page: 51}
+      - {id: E02, name: The report template layout is published, type: endEvent, lane: PROGRAM_MANAGER, page: 52}
+  - id: PPR-PRP-10
+    name: FAQs for Project Programs
+    page: 53
+    node_type: reference
+    primary_role: PROJ_MANAGER
+    relevance: standard
+    status: skeleton

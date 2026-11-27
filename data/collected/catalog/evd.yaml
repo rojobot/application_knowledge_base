@@ -1,0 +1,123 @@
+# Process catalog for the REX project. Not an Oracle guide.
+# Source is docs/REX_Design_Spec.md. Steps stop where that spec stops.
+
+guide:
+  id: EVD
+  name: Release evidence
+  product: REX
+  title: REX design spec
+  target_release: "1"
+  source_release: "1"
+  source_doc: docs/REX_Overview.md  # published overview; the steps follow the internal docs/REX_Design_Spec.md (not published)
+  source_part_no: not-recorded
+  source_file: ""
+  target_index: ""
+  version_note: >-
+    Internal catalog for the REX application. The vendor release number is 1,
+    the design spec dated 2026-10-08. There is no Oracle guide and no printed page.
+
+refs:
+  design:
+    title: REX overview
+    release: "2026-11-05"
+    url: docs/REX_Overview.md
+
+areas:
+  - id: EVD-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: EVD-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: EVD-REL
+    name: Release evidence
+    chapter: 1
+    processes:
+      - id: EVD-REL-01
+        name: Record a process on a release
+        node_type: process
+        primary_role: DISCOVERY_ANALYST
+        relevance: review
+        relevance_note: "REX product process from the design spec. Not reviewed in a workshop."
+        status: l4-draft
+        doc: design
+        notes: >-
+          Program scope (in_scope) and release membership are different decisions.
+          No scope number is assigned by this catalog entry. REX does not install software.
+        steps:
+          - id: S01
+            name: A vendor or project source is the basis for the process
+            type: startEvent
+            lane: DISCOVERY_ANALYST
+            ref: design
+            notes: "Design spec section 4.5. A process claim cites a source. Silence in the source stays a gap."
+            next: [S02]
+          - id: S02
+            name: Record the process under its application, pillar, module, and area, with the source citation
+            type: userTask
+            lane: DISCOVERY_ANALYST
+            ref: design
+            notes: "Design spec section 4.1."
+            next: [S03]
+          - id: S03
+            name: Set whether the process is in the program
+            type: userTask
+            lane: SCOPE_OWNER
+            ref: design
+            notes: "Design spec section 4.2. in_scope does not put the process on a release."
+            next: [S04]
+          - id: S04
+            name: Assign the next scope number for this application, pillar, module, and vendor release
+            type: serviceTask
+            lane: REX
+            ref: design
+            notes: "Design spec section 4.3. The number starts at 1 and is not chosen by hand."
+            app_service: Assign scope number
+            next: [S05]
+          - id: S05
+            name: Place the process on the scope line
+            type: userTask
+            lane: DISCOVERY_ANALYST
+            ref: design
+            notes: "The scope line is {application}-{pillar}-{module}-{vendor release}-{scope number}. This catalog's first line would be REX-BPR-EVD-1-1."
+            next: [S06]
+          - id: S06
+            name: Is this scope line on the application's production version?
+            type: exclusiveGateway
+            lane: DISCOVERY_ANALYST
+            ref: design
+            notes: "Design spec section 4.3. One production version per application."
+            next:
+              - {to: S07, label: "Yes"}
+              - {to: S08, label: "No"}
+          - id: S07
+            name: Record the scope line as in production
+            type: userTask
+            lane: DISCOVERY_ANALYST
+            ref: design
+            notes: "This scope number and any lower number for the same module and vendor release stay in production."
+            next: [E01]
+          - id: S08
+            name: Record the scope line as a future release
+            type: userTask
+            lane: DISCOVERY_ANALYST
+            ref: design
+            notes: "A higher scope number, or a line that is only on another release, is future. REX does not install the software."
+            next: [E02]
+          - id: E01
+            name: Process is in production
+            type: endEvent
+            lane: DISCOVERY_ANALYST
+            ref: design
+            next: []
+          - id: E02
+            name: Process is on a future release
+            type: endEvent
+            lane: DISCOVERY_ANALYST
+            ref: design
+            notes: "The design spec does not state a further outcome."
+            next: []

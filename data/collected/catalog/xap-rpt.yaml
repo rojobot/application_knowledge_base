@@ -1,0 +1,805 @@
+# Process catalog -- cross-application flows, reporting and master data in Microsoft Fabric (XAP-RPT).
+# Proposed 2026-11-07 from docs/Fabric_Scope_Proposal.md. Medallion layers (Bronze, Silver, Gold), a master data hub (MDS),
+# and Microsoft Purview as the control plane. Integration rule (owner, 2026-11-07): a connection with Oracle at one end uses
+# Oracle Integration Cloud (OIC); every other connection to a Microsoft product uses Azure Integration Services (AIS).
+# Not a vendor guide: steps are design proposals unless a note cites a catalog row. Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-RPT
+  name: Reporting and master data in Microsoft Fabric
+  product: Cross-application (Oracle Fusion Cloud, Octave EAM, UKG, Dynamics 365, POSSE, Microsoft Fabric and Microsoft Purview)
+  title: Medallion reporting platform and MDM hub in Microsoft Fabric, controlled by Microsoft Purview
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/Fabric_Scope_Proposal.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: docs/Fabric_Scope_Proposal.md
+  version_note: >-
+    Proposal, 2026-11-07. Unconfirmed, as numbered in the open questions of docs/Fabric_Scope_Proposal.md: Fabric
+    capacity and tenant (1), data freshness (2), feed mechanisms (3), sensitive data and the Purview label taxonomy (4),
+    Location MDM inputs (6), report owners (7), MDM subscribers, stewards and outbound mechanism (8; stewards and
+    subscribers are maintained in Purview). Layer rules:
+    only Bronze receives from applications; only MDS sends certified master data to them; only Silver reads Bronze;
+    reports use certified Gold models only; Purview governs and moves no data. Unreviewed.
+
+refs:
+  proposal:
+    title: "Microsoft Fabric reporting platform, MDM hub and Purview control (proposal)"
+    release: not-applicable
+    url: docs/Fabric_Scope_Proposal.md
+  bicc:
+    title: "Creating a Business Intelligence Cloud Extract"
+    release: 26D
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/biacc/creating-a-business-intelligence-cloud-extract.pdf
+  learn_medallion:
+    title: "Implement medallion lakehouse architecture in Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture
+  learn_directlake:
+    title: "Direct Lake overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  learn_dataverse_link:
+    title: "Link your Dataverse environment to Microsoft Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-view-in-fabric
+  learn_purview_fabric:
+    title: "Use Microsoft Purview to govern Microsoft Fabric"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric
+  learn_purview:
+    title: "Microsoft Purview documentation"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/purview
+  eam_scope:
+    title: "Octave EAM catalog ATN-EAM"
+    release: "12.4"
+    url: data/collected/catalog/atn-eam.yaml
+  ukg_scope:
+    title: "UKG scope proposal (decision A5)"
+    release: not-applicable
+    url: docs/UKG_Scope_Proposal.md
+  posse_scope:
+    title: "POSSE PLS scope proposal"
+    release: not-applicable
+    url: docs/POSSE_Scope_Proposal.md
+  d365_scope:
+    title: "Dynamics 365 scope proposal"
+    release: not-applicable
+    url: docs/D365_Scope_Proposal.md
+  xap_ukg:
+    title: "UKG and Oracle HCM integration (proposal)"
+    release: not-applicable
+    url: docs/XAP_UKG_and_Service_Requests.md
+
+areas:
+- id: XAP-RPT-BRZ
+  name: "Bronze: landing raw source data"
+  chapter: 1
+  processes:
+  - id: XAP-RPT-BRZ-01
+    name: "Land Oracle Fusion Cloud extracts in Bronze"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Candidate mechanism (undecided): BICC extract to object storage, picked up by a Fabric pipeline (guide biacc_26d, FAR material far-bicc).
+      Oracle is at one end of this connection, so the transport is Oracle Integration Cloud (OIC). Example content: GL balances and journals,
+      AP and AR invoices, purchase orders, assets, workers, payroll costing. Proposed frequency: daily, incremental. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled feed run starts", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Proposed frequency: daily, incremental (question 2).", next: [S02]}
+      - {id: S02, name: "Extract the new and changed records in the source", type: serviceTask, lane: SYS_GL, ref: bicc, notes: "Candidate mechanism: BICC extract to object storage, orchestrated by OIC, and a Fabric pipeline picks up the extract from object storage (guide biacc_26d, FAR material far-bicc). Undecided (question 3).", next: [S03]}
+      - {id: S03, name: "Land the batch in the source's Bronze lakehouse as delivered, append-only, with load timestamp and batch ID", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S04]}
+      - {id: S04, name: "Do the row counts match the source control total?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S05, label: "No or failed"}]}
+      - {id: S05, name: "Mark the run failed and alert the data engineer", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S06]}
+      - {id: S06, name: "Find the cause and rerun the feed", type: userTask, lane: DATA_ENG, ref: proposal, next: [S02]}
+      - {id: E01, name: "The batch is in Bronze and available to the Silver jobs", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-BRZ-02
+    name: "Land Octave EAM data in Bronze"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Candidate mechanism (undecided): database or REST extract by a Fabric pipeline. The connection is between Octave EAM and a Microsoft product,
+      with no Oracle at either end, so the transport is Azure Integration Services (AIS). Example content: work orders, assets, maintenance history,
+      labour and material cost, service requests. Proposed frequency: daily. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled feed run starts", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Proposed frequency: daily (question 2).", next: [S02]}
+      - {id: S02, name: "Extract the new and changed records in the source", type: serviceTask, lane: SYS_EAM, ref: eam_scope, notes: "Transport: AIS. Candidate mechanism: Database or REST extract by a Fabric pipeline. Undecided (question 3).", next: [S03]}
+      - {id: S03, name: "Land the batch in the source's Bronze lakehouse as delivered, append-only, with load timestamp and batch ID", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S04]}
+      - {id: S04, name: "Do the row counts match the source control total?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S05, label: "No or failed"}]}
+      - {id: S05, name: "Mark the run failed and alert the data engineer", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S06]}
+      - {id: S06, name: "Find the cause and rerun the feed", type: userTask, lane: DATA_ENG, ref: proposal, next: [S02]}
+      - {id: E01, name: "The batch is in Bronze and available to the Silver jobs", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-BRZ-03
+    name: "Land UKG time and labour data in Bronze"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Candidate mechanism (undecided): UKG reporting or export files by a Fabric pipeline. The connection is between UKG and a Microsoft product,
+      with no Oracle at either end, so the transport is Azure Integration Services (AIS). UKG publishes no administrator guide. Example content:
+      approved timecards, schedules, absences, labour cost allocations. Proposed frequency: each pay period, plus daily for schedules. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled feed run starts", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Proposed frequency: each pay period, daily for schedules (question 2).", next: [S02]}
+      - {id: S02, name: "Extract the new and changed records in the source", type: serviceTask, lane: SYS_UKG, ref: ukg_scope, notes: "Transport: AIS. Candidate mechanism: UKG reporting or export files by a Fabric pipeline. Undecided (question 3).", next: [S03]}
+      - {id: S03, name: "Land the batch in the source's Bronze lakehouse as delivered, append-only, with load timestamp and batch ID", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S04]}
+      - {id: S04, name: "Do the row counts match the source control total?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S05, label: "No or failed"}]}
+      - {id: S05, name: "Mark the run failed and alert the data engineer", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S06]}
+      - {id: S06, name: "Find the cause and rerun the feed", type: userTask, lane: DATA_ENG, ref: proposal, next: [S02]}
+      - {id: E01, name: "The batch is in Bronze and available to the Silver jobs", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-BRZ-04
+    name: "Land Dynamics 365 data in Bronze through the Fabric link"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Candidate mechanism (undecided): link to Microsoft Fabric from Dataverse (learn_dataverse_link). This is a direct link between two Microsoft
+      products, so no integration service sits between them. Example content: cases, accounts, opportunities, Commerce store transactions and
+      statements. Proposed frequency: near real time, as provided by the link. Unreviewed.
+    steps:
+      - {id: S01, name: "The link refreshes on its own schedule", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Proposed frequency: near real time, as the link provides (question 2).", next: [S02]}
+      - {id: S02, name: "Expose the new and changed Dataverse tables to Fabric", type: serviceTask, lane: SYS_D365, ref: learn_dataverse_link, notes: "Mechanism: the direct Dataverse link to Fabric (learn_dataverse_link). Which tables are linked is open (question 3).", next: [S03]}
+      - {id: S03, name: "Land the batch in the source's Bronze lakehouse as delivered, append-only, with load timestamp and batch ID", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S04]}
+      - {id: S04, name: "Do the row counts match the source control total?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S05, label: "No or failed"}]}
+      - {id: S05, name: "Mark the run failed and alert the data engineer", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S06]}
+      - {id: S06, name: "Find the cause and rerun the feed", type: userTask, lane: DATA_ENG, ref: proposal, next: [S02]}
+      - {id: E01, name: "The batch is in Bronze and available to the Silver jobs", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-BRZ-05
+    name: "Land POSSE data in Bronze"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Candidate mechanism (undecided): database extract or scheduled file export by a Fabric pipeline. The connection is between POSSE and a Microsoft
+      product, with no Oracle at either end, so the transport is Azure Integration Services (AIS). Example content: permits, licences, inspections,
+      bylaw cases, fees. Proposed frequency: daily. Unreviewed.
+    steps:
+      - {id: S01, name: "The scheduled feed run starts", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Proposed frequency: daily (question 2).", next: [S02]}
+      - {id: S02, name: "Extract the new and changed records in the source", type: serviceTask, lane: SYS_POSSE, ref: posse_scope, notes: "Transport: AIS. Candidate mechanism: Database extract or scheduled file export by a Fabric pipeline. Undecided (question 3).", next: [S03]}
+      - {id: S03, name: "Land the batch in the source's Bronze lakehouse as delivered, append-only, with load timestamp and batch ID", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S04]}
+      - {id: S04, name: "Do the row counts match the source control total?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S05, label: "No or failed"}]}
+      - {id: S05, name: "Mark the run failed and alert the data engineer", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S06]}
+      - {id: S06, name: "Find the cause and rerun the feed", type: userTask, lane: DATA_ENG, ref: proposal, next: [S02]}
+      - {id: E01, name: "The batch is in Bronze and available to the Silver jobs", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+- id: XAP-RPT-SLV
+  name: "Silver: cleansed and conformed data"
+  chapter: 2
+  processes:
+  - id: XAP-RPT-SLV-01
+    name: "Cleanse, deduplicate and type Bronze batches"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Only Silver reads Bronze. Removes duplicates, types the columns and standardises dates and codes before the data is conformed. Unreviewed.
+    steps:
+      - {id: S01, name: "A new Bronze batch is available", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Remove duplicates on the source key", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S03]}
+      - {id: S03, name: "Cast types, standardise dates and codes", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S04]}
+      - {id: S04, name: "Write to the Silver lakehouse", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [E01]}
+      - {id: E01, name: "The cleansed batch is in Silver", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-SLV-02
+    name: "Maintain the golden records for the shared dimensions"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Shared dimensions: GL account, cost centre, employee, asset, customer and Location. Authoring systems: Oracle (GL account, cost centre, employee), Octave EAM (asset), Dynamics 365 (customer); Location is authored in Fabric (XAP-RPT-SLV-06). Unreviewed.
+    steps:
+      - {id: S01, name: "Silver data refreshed", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Update GL account, cost centre and employee from Oracle, asset from Octave EAM, customer from Dynamics 365", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S03]}
+      - {id: S03, name: "Take Location from XAP-RPT-SLV-06", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [E01]}
+      - {id: E01, name: "Golden records current; changes are picked up by XAP-RPT-MDS", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-SLV-03
+    name: "Map source codes to the shared dimensions"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Cross-reference of each source system code to the shared dimension key. Unmapped codes go to a worklist for the data steward. Unreviewed.
+    steps:
+      - {id: S01, name: "Records with source codes arrive", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Look up the cross-reference", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S03]}
+      - {id: S03, name: "Is every code mapped?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S04, name: "Add the codes to the mapping worklist", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S05]}
+      - {id: S05, name: "Supply the mapping", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S02]}
+      - {id: E01, name: "Every code is mapped to a shared dimension", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-SLV-04
+    name: "Keep history for changing dimensions"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Type 2 history: the current row is closed with an end date and a new row is inserted. Unreviewed.
+    steps:
+      - {id: S01, name: "A dimension change is detected", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Close the current row (end date)", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S03]}
+      - {id: S03, name: "Insert the new row (type 2)", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [E01]}
+      - {id: E01, name: "The dimension keeps its history", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-SLV-05
+    name: "Run data-quality rules and quarantine failures"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Failed rows are quarantined and corrected in the source system, never in Fabric. Scorecards are in XAP-RPT-GOV-05. Unreviewed.
+    steps:
+      - {id: S01, name: "Silver load finished", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Run the rules", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Scorecards in XAP-RPT-GOV-05.", next: [S03]}
+      - {id: S03, name: "Did any row fail?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "No"}, {to: S04, label: "Yes"}]}
+      - {id: S04, name: "Quarantine the rows", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S05]}
+      - {id: S05, name: "Have the source data owner correct them in the source system, never in Fabric", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [E02]}
+      - {id: E01, name: "No row failed", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "Corrections arrive with the next Bronze batch", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-SLV-06
+    name: "Maintain the Location master (MDM)"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Fabric authors the golden Location record. A single shared Location table, used by every Gold model and report, and shared with applications through XAP-RPT-MDS-06. Inputs are open question 6: contributing applications, attributes, match and survivorship rules, and the data steward (question 6). Candidate inputs, to confirm: Octave EAM locations (sites, buildings, functional locations), POSSE addresses and parcels, Oracle locations (HCM work locations, ship-to and bill-to, asset locations) and Dynamics 365 store and service locations. Unreviewed.
+    steps:
+      - {id: S01, name: "Candidate locations arrive from the inputs (open question 6; candidates in notes)", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Match each candidate to existing Location records", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S03]}
+      - {id: S03, name: "New record or conflict?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: S05, label: "No"}, {to: S04, label: "Yes"}]}
+      - {id: S04, name: "Review and decide", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S05]}
+      - {id: S05, name: "Publish the golden record to the shared Location table", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S06]}
+      - {id: S06, name: "Update the source-code cross-references (XAP-RPT-SLV-03)", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [E01]}
+      - {id: E01, name: "The Location golden record is current", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+- id: XAP-RPT-MDS
+  name: "Sharing master data between applications (MDM hub)"
+  chapter: 3
+  processes:
+  - id: XAP-RPT-MDS-01
+    name: "Share GL accounts with subscribing applications"
+    node_type: process
+    primary_role: DATA_STEWARD
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Domain: GL account. Authoring system: Oracle. Subscribers and the data steward are maintained in Microsoft Purview (owner assumption, 2026-11-08); the names are open question 8. Outbound mechanism (API, files or a shortcut into the subscriber) is open question 8. Unreviewed. Outbound platform: OIC for Oracle subscribers, AIS for all other subscribers.
+    steps:
+      - {id: S01, name: "A golden GL account record changes in Silver", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Golden record from XAP-RPT-SLV-02, cross-references from XAP-RPT-SLV-03. Authored in Oracle.", next: [S02]}
+      - {id: S02, name: "Certify the record and its cross-references", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S03]}
+      - {id: S03, name: "Is any application subscribed to this domain?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, notes: "Checks the subscriptions maintained in Microsoft Purview; which applications subscribe is open question 8.", next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Publish the change to each subscriber's outbound feed", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Mechanism is open question 8; platform OIC for Oracle subscribers, AIS for others.", next: [S05]}
+      - {id: S05, name: "Did every subscriber accept the record?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Resolve the rejected record with the subscriber and republish", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S04]}
+      - {id: E01, name: "Subscribers hold the current golden record", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "No subscriber; the golden record stays available in Fabric", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-MDS-02
+    name: "Share cost centres with subscribing applications"
+    node_type: process
+    primary_role: DATA_STEWARD
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Domain: Cost centre. Authoring system: Oracle. Subscribers and the data steward are maintained in Microsoft Purview (owner assumption, 2026-11-08); the names are open question 8. Outbound mechanism (API, files or a shortcut into the subscriber) is open question 8. Unreviewed. Outbound platform: OIC for Oracle subscribers, AIS for all other subscribers.
+    steps:
+      - {id: S01, name: "A golden Cost centre record changes in Silver", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Golden record from XAP-RPT-SLV-02, cross-references from XAP-RPT-SLV-03. Authored in Oracle.", next: [S02]}
+      - {id: S02, name: "Certify the record and its cross-references", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S03]}
+      - {id: S03, name: "Is any application subscribed to this domain?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, notes: "Checks the subscriptions maintained in Microsoft Purview; which applications subscribe is open question 8.", next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Publish the change to each subscriber's outbound feed", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Mechanism is open question 8; platform OIC for Oracle subscribers, AIS for others.", next: [S05]}
+      - {id: S05, name: "Did every subscriber accept the record?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Resolve the rejected record with the subscriber and republish", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S04]}
+      - {id: E01, name: "Subscribers hold the current golden record", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "No subscriber; the golden record stays available in Fabric", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-MDS-03
+    name: "Share employees with subscribing applications"
+    node_type: process
+    primary_role: DATA_STEWARD
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Domain: Employee. Authoring system: Oracle. Subscribers and the data steward are maintained in Microsoft Purview (owner assumption, 2026-11-08); the names are open question 8. Outbound mechanism (API, files or a shortcut into the subscriber) is open question 8. Unreviewed. UKG is not a subscriber: UKG keeps receiving workers directly from Oracle through OIC (XAP-UKG-WRK-01, owner decision 2026-11-07). MDS-03 serves other subscribers only. Outbound platform: OIC for Oracle subscribers, AIS for all other subscribers.
+    steps:
+      - {id: S01, name: "A golden Employee record changes in Silver", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Golden record from XAP-RPT-SLV-02, cross-references from XAP-RPT-SLV-03. Authored in Oracle.", next: [S02]}
+      - {id: S02, name: "Certify the record and its cross-references", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S03]}
+      - {id: S03, name: "Is any application subscribed to this domain?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, notes: "Checks the subscriptions maintained in Microsoft Purview; which applications subscribe is open question 8. UKG excluded (XAP-UKG-WRK-01).", next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Publish the change to each subscriber's outbound feed", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Mechanism is open question 8; platform OIC for Oracle subscribers, AIS for others.", next: [S05]}
+      - {id: S05, name: "Did every subscriber accept the record?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Resolve the rejected record with the subscriber and republish", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S04]}
+      - {id: E01, name: "Subscribers hold the current golden record", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "No subscriber; the golden record stays available in Fabric", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-MDS-04
+    name: "Share assets with subscribing applications"
+    node_type: process
+    primary_role: DATA_STEWARD
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Domain: Asset. Authoring system: Octave EAM. Subscribers and the data steward are maintained in Microsoft Purview (owner assumption, 2026-11-08); the names are open question 8. Outbound mechanism (API, files or a shortcut into the subscriber) is open question 8. Unreviewed. Outbound platform: OIC for Oracle subscribers, AIS for all other subscribers.
+    steps:
+      - {id: S01, name: "A golden Asset record changes in Silver", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Golden record from XAP-RPT-SLV-02, cross-references from XAP-RPT-SLV-03. Authored in Octave EAM.", next: [S02]}
+      - {id: S02, name: "Certify the record and its cross-references", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S03]}
+      - {id: S03, name: "Is any application subscribed to this domain?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, notes: "Checks the subscriptions maintained in Microsoft Purview; which applications subscribe is open question 8.", next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Publish the change to each subscriber's outbound feed", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Mechanism is open question 8; platform OIC for Oracle subscribers, AIS for others.", next: [S05]}
+      - {id: S05, name: "Did every subscriber accept the record?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Resolve the rejected record with the subscriber and republish", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S04]}
+      - {id: E01, name: "Subscribers hold the current golden record", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "No subscriber; the golden record stays available in Fabric", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-MDS-05
+    name: "Share customers with subscribing applications"
+    node_type: process
+    primary_role: DATA_STEWARD
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Domain: Customer. Authoring system: Dynamics 365. Subscribers and the data steward are maintained in Microsoft Purview (owner assumption, 2026-11-08); the names are open question 8. Outbound mechanism (API, files or a shortcut into the subscriber) is open question 8. Unreviewed. Outbound platform: OIC for Oracle subscribers, AIS for all other subscribers.
+    steps:
+      - {id: S01, name: "A golden Customer record changes in Silver", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Golden record from XAP-RPT-SLV-02, cross-references from XAP-RPT-SLV-03. Authored in Dynamics 365.", next: [S02]}
+      - {id: S02, name: "Certify the record and its cross-references", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S03]}
+      - {id: S03, name: "Is any application subscribed to this domain?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, notes: "Checks the subscriptions maintained in Microsoft Purview; which applications subscribe is open question 8.", next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Publish the change to each subscriber's outbound feed", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Mechanism is open question 8; platform OIC for Oracle subscribers, AIS for others.", next: [S05]}
+      - {id: S05, name: "Did every subscriber accept the record?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Resolve the rejected record with the subscriber and republish", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S04]}
+      - {id: E01, name: "Subscribers hold the current golden record", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "No subscriber; the golden record stays available in Fabric", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-MDS-06
+    name: "Share locations with subscribing applications"
+    node_type: process
+    primary_role: DATA_STEWARD
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Domain: Location. Authoring system: Fabric. Subscribers and the data steward are maintained in Microsoft Purview (owner assumption, 2026-11-08); the names are open question 8. Outbound mechanism (API, files or a shortcut into the subscriber) is open question 8. Unreviewed. Outbound platform: OIC for Oracle subscribers, AIS for all other subscribers.
+    steps:
+      - {id: S01, name: "A golden Location record changes in Silver", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Golden record from XAP-RPT-SLV-06, cross-references from XAP-RPT-SLV-03. Authored in Fabric.", next: [S02]}
+      - {id: S02, name: "Certify the record and its cross-references", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S03]}
+      - {id: S03, name: "Is any application subscribed to this domain?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, notes: "Checks the subscriptions maintained in Microsoft Purview; which applications subscribe is open question 8.", next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Publish the change to each subscriber's outbound feed", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Mechanism is open question 8; platform OIC for Oracle subscribers, AIS for others.", next: [S05]}
+      - {id: S05, name: "Did every subscriber accept the record?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Resolve the rejected record with the subscriber and republish", type: userTask, lane: DATA_STEWARD, ref: proposal, next: [S04]}
+      - {id: E01, name: "Subscribers hold the current golden record", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "No subscriber; the golden record stays available in Fabric", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+- id: XAP-RPT-GLD
+  name: "Gold: business-ready models"
+  chapter: 4
+  processes:
+  - id: XAP-RPT-GLD-01
+    name: "Build and certify the Finance model"
+    node_type: process
+    primary_role: BI_DEV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Subject: Finance (GL actuals and budget, AP, AR, cash). Build the star schema from Silver, publish the Direct Lake semantic model, apply row-level security by department or cost centre, have the report owner validate it against the source control totals, and certify it. Unreviewed.
+    steps:
+      - {id: S01, name: "Silver is refreshed for the subject's tables", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Build the star schema (facts and shared dimensions) from Silver", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S03]}
+      - {id: S03, name: "Publish the Direct Lake semantic model", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Sensitivity labels are inherited from XAP-RPT-GOV-02.", next: [S04]}
+      - {id: S04, name: "Apply row-level security by department or cost centre", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Do the model totals match the source control totals?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S06, name: "Certify the semantic model", type: userTask, lane: BI_DEV, ref: proposal, next: [E01]}
+      - {id: E01, name: "The certified Gold model is available to reports", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-GLD-02
+    name: "Build and certify the Assets and Maintenance model"
+    node_type: process
+    primary_role: BI_DEV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Subject: Assets and Maintenance (work orders, asset cost, backlog). Build the star schema from Silver, publish the Direct Lake semantic model, apply row-level security by department or cost centre, have the report owner validate it against the source control totals, and certify it. Unreviewed.
+    steps:
+      - {id: S01, name: "Silver is refreshed for the subject's tables", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Build the star schema (facts and shared dimensions) from Silver", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S03]}
+      - {id: S03, name: "Publish the Direct Lake semantic model", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Sensitivity labels are inherited from XAP-RPT-GOV-02.", next: [S04]}
+      - {id: S04, name: "Apply row-level security by department or cost centre", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Do the model totals match the source control totals?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S06, name: "Certify the semantic model", type: userTask, lane: BI_DEV, ref: proposal, next: [E01]}
+      - {id: E01, name: "The certified Gold model is available to reports", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-GLD-03
+    name: "Build and certify the Workforce model"
+    node_type: process
+    primary_role: BI_DEV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Subject: Workforce (headcount, positions, labour hours and cost). Build the star schema from Silver, publish the Direct Lake semantic model, apply row-level security by department or cost centre, have the report owner validate it against the source control totals, and certify it. Unreviewed.
+    steps:
+      - {id: S01, name: "Silver is refreshed for the subject's tables", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Build the star schema (facts and shared dimensions) from Silver", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S03]}
+      - {id: S03, name: "Publish the Direct Lake semantic model", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Sensitivity labels are inherited from XAP-RPT-GOV-02.", next: [S04]}
+      - {id: S04, name: "Apply row-level security by department or cost centre", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Do the model totals match the source control totals?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S06, name: "Certify the semantic model", type: userTask, lane: BI_DEV, ref: proposal, next: [E01]}
+      - {id: E01, name: "The certified Gold model is available to reports", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-GLD-04
+    name: "Build and certify the Permits and Licensing model"
+    node_type: process
+    primary_role: BI_DEV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Subject: Permits and Licensing (applications, decisions, fees, inspections). Build the star schema from Silver, publish the Direct Lake semantic model, apply row-level security by department or cost centre, have the report owner validate it against the source control totals, and certify it. Unreviewed.
+    steps:
+      - {id: S01, name: "Silver is refreshed for the subject's tables", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Build the star schema (facts and shared dimensions) from Silver", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S03]}
+      - {id: S03, name: "Publish the Direct Lake semantic model", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Sensitivity labels are inherited from XAP-RPT-GOV-02.", next: [S04]}
+      - {id: S04, name: "Apply row-level security by department or cost centre", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Do the model totals match the source control totals?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S06, name: "Certify the semantic model", type: userTask, lane: BI_DEV, ref: proposal, next: [E01]}
+      - {id: E01, name: "The certified Gold model is available to reports", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-GLD-05
+    name: "Build and certify the Customer and Commerce model"
+    node_type: process
+    primary_role: BI_DEV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Subject: Customer and Commerce (cases, SLAs, sales, store reconciliation). Build the star schema from Silver, publish the Direct Lake semantic model, apply row-level security by department or cost centre, have the report owner validate it against the source control totals, and certify it. Unreviewed.
+    steps:
+      - {id: S01, name: "Silver is refreshed for the subject's tables", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Build the star schema (facts and shared dimensions) from Silver", type: serviceTask, lane: SYS_FABRIC, ref: learn_medallion, next: [S03]}
+      - {id: S03, name: "Publish the Direct Lake semantic model", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Sensitivity labels are inherited from XAP-RPT-GOV-02.", next: [S04]}
+      - {id: S04, name: "Apply row-level security by department or cost centre", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Do the model totals match the source control totals?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S06, name: "Certify the semantic model", type: userTask, lane: BI_DEV, ref: proposal, next: [E01]}
+      - {id: E01, name: "The certified Gold model is available to reports", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+- id: XAP-RPT-OPS
+  name: "Platform operations"
+  chapter: 5
+  processes:
+  - id: XAP-RPT-OPS-01
+    name: "Set up workspaces and promote content through deployment pipelines"
+    node_type: process
+    primary_role: FABRIC_ADMIN
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Workspaces per layer and per environment (Dev, Test, Prod), with content promoted through deployment pipelines. Unreviewed.
+    steps:
+      - {id: S01, name: "A new layer or environment needs a workspace", type: startEvent, lane: FABRIC_ADMIN, ref: proposal, next: [S02]}
+      - {id: S02, name: "Create the workspaces per layer and per Dev, Test and Prod", type: userTask, lane: FABRIC_ADMIN, ref: proposal, next: [S03]}
+      - {id: S03, name: "Assign capacity", type: userTask, lane: FABRIC_ADMIN, ref: proposal, next: [S04]}
+      - {id: S04, name: "Configure the deployment pipeline", type: userTask, lane: FABRIC_ADMIN, ref: proposal, next: [S05]}
+      - {id: S05, name: "Content accepted in Test?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S06, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S06, name: "Promote the content to Prod", type: userTask, lane: FABRIC_ADMIN, ref: proposal, next: [E01]}
+      - {id: E01, name: "The content is live in Prod", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-OPS-02
+    name: "Orchestrate the nightly refresh"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Order: Bronze, then Silver, then Gold, then semantic model refresh. Runs the Bronze feeds XAP-RPT-BRZ-01 to -05, publishes master-data changes through XAP-RPT-MDS-01 to -06 and builds the Gold models XAP-RPT-GLD-01 to -05. Unreviewed.
+    steps:
+      - {id: S01, name: "The nightly schedule starts", type: startEvent, lane: SYS_FABRIC, ref: proposal, notes: "Timer start.", next: [S02]}
+      - {id: S02, name: "Run the Bronze feeds", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "XAP-RPT-BRZ-01 to XAP-RPT-BRZ-05.", next: [S03]}
+      - {id: S03, name: "Run the Silver jobs", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S04]}
+      - {id: S04, name: "Publish master-data changes", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "XAP-RPT-MDS-01 to XAP-RPT-MDS-06.", next: [S05]}
+      - {id: S05, name: "Build Gold", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "XAP-RPT-GLD-01 to XAP-RPT-GLD-05.", next: [S06]}
+      - {id: S06, name: "Refresh the semantic models", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [E01]}
+      - {id: E01, name: "The nightly refresh is complete", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+  - id: XAP-RPT-OPS-03
+    name: "Monitor refreshes and handle failures"
+    node_type: process
+    primary_role: DATA_ENG
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Reports keep showing the last good data, with a stale-data banner. Unreviewed.
+    steps:
+      - {id: S01, name: "A refresh has finished", type: startEvent, lane: SYS_FABRIC, ref: proposal, next: [S02]}
+      - {id: S02, name: "Did any step fail?", type: exclusiveGateway, lane: SYS_FABRIC, ref: proposal, next: [{to: E01, label: "No"}, {to: S03, label: "Yes"}]}
+      - {id: S03, name: "Keep the last good data and show a stale-data banner", type: serviceTask, lane: SYS_FABRIC, ref: proposal, next: [S04]}
+      - {id: S04, name: "Find the cause and rerun", type: userTask, lane: DATA_ENG, ref: proposal, next: [E02]}
+      - {id: E01, name: "All refreshes succeeded", type: endEvent, lane: SYS_FABRIC, ref: proposal}
+      - {id: E02, name: "The refresh is rerun", type: endEvent, lane: DATA_ENG, ref: proposal}
+  - id: XAP-RPT-OPS-04
+    name: "Request and approve access"
+    node_type: process
+    primary_role: FABRIC_ADMIN
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Access to a workspace, app or row-level-security role. Approval runs in Purview through XAP-RPT-GOV-04. Unreviewed.
+    steps:
+      - {id: S01, name: "A user requests a workspace, app or RLS role", type: startEvent, lane: FABRIC_ADMIN, ref: proposal, notes: "Approval runs in Purview: XAP-RPT-GOV-04.", next: [S02]}
+      - {id: S02, name: "Approved?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S03, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S03, name: "Grant the access", type: userTask, lane: FABRIC_ADMIN, ref: proposal, next: [E01]}
+      - {id: E01, name: "The user has access", type: endEvent, lane: FABRIC_ADMIN, ref: proposal}
+      - {id: E02, name: "The request is declined", type: endEvent, lane: FABRIC_ADMIN, ref: proposal}
+  - id: XAP-RPT-OPS-05
+    name: "Request a new report or a report change"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      The report owner raises the request, the BI developer builds it in Dev, the report owner accepts it in Test, then it is promoted to Prod through XAP-RPT-OPS-01. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner raises the request", type: startEvent, lane: REPORT_OWNER, ref: proposal, next: [S02]}
+      - {id: S02, name: "Build the report or change in Dev", type: userTask, lane: BI_DEV, ref: proposal, next: [S03]}
+      - {id: S03, name: "Accepted in Test?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Promote to Prod", type: userTask, lane: BI_DEV, ref: proposal, notes: "See XAP-RPT-OPS-01.", next: [E01]}
+      - {id: E01, name: "The report or change is live in Prod", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+- id: XAP-RPT-GOV
+  name: "Governance and control with Microsoft Purview"
+  chapter: 6
+  processes:
+  - id: XAP-RPT-GOV-01
+    name: "Register and scan Fabric in the Purview Unified Catalog"
+    node_type: process
+    primary_role: DATA_GOV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Register and scan the Fabric workspaces in the Purview Unified Catalog, and keep lineage from source to report. Unreviewed.
+    steps:
+      - {id: S01, name: "A workspace is created or changed", type: startEvent, lane: FABRIC_ADMIN, ref: learn_purview_fabric, next: [S02]}
+      - {id: S02, name: "Register the Fabric tenant in Purview", type: userTask, lane: FABRIC_ADMIN, ref: learn_purview_fabric, next: [S03]}
+      - {id: S03, name: "Scan the workspaces and record lineage from source to report", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview_fabric, next: [S04]}
+      - {id: S04, name: "Assign data owners and glossary terms", type: userTask, lane: DATA_GOV, ref: proposal, next: [E01]}
+      - {id: E01, name: "The workspaces are catalogued with owners and lineage", type: endEvent, lane: DATA_GOV, ref: proposal}
+  - id: XAP-RPT-GOV-02
+    name: "Classify data and apply sensitivity labels"
+    node_type: process
+    primary_role: DATA_GOV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Classify payroll, HR and permit-applicant personal data. Labels flow to Gold models and reports. Answers the sensitive-data part of open question 4. Unreviewed.
+    steps:
+      - {id: S01, name: "New or changed tables are scanned", type: startEvent, lane: SYS_PURVIEW, ref: learn_purview_fabric, next: [S02]}
+      - {id: S02, name: "Classify the columns (payroll, HR and permit-applicant personal data)", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview_fabric, next: [S03]}
+      - {id: S03, name: "Sensitive data found?", type: exclusiveGateway, lane: SYS_PURVIEW, ref: learn_purview_fabric, next: [{to: E01, label: "No"}, {to: S04, label: "Yes"}]}
+      - {id: S04, name: "Apply the sensitivity label", type: userTask, lane: DATA_GOV, ref: learn_purview_fabric, next: [S05]}
+      - {id: S05, name: "Pass the label down to the Gold models and reports", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview_fabric, next: [E02]}
+      - {id: E01, name: "No sensitive data; no label needed", type: endEvent, lane: SYS_PURVIEW, ref: learn_purview_fabric}
+      - {id: E02, name: "The labels are applied down to Gold and reports", type: endEvent, lane: SYS_PURVIEW, ref: learn_purview_fabric}
+  - id: XAP-RPT-GOV-03
+    name: "Enforce data loss prevention on labelled data"
+    node_type: process
+    primary_role: DATA_GOV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Apply data loss prevention policies to labelled data and handle the alerts. Unreviewed.
+    steps:
+      - {id: S01, name: "A DLP policy matches an action", type: startEvent, lane: SYS_PURVIEW, ref: learn_purview, next: [S02]}
+      - {id: S02, name: "Block or warn, as the policy says", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview, next: [S03]}
+      - {id: S03, name: "Review the alert", type: userTask, lane: DATA_GOV, ref: learn_purview, next: [S04]}
+      - {id: S04, name: "Breach?", type: exclusiveGateway, lane: DATA_GOV, ref: learn_purview, next: [{to: E01, label: "No"}, {to: S05, label: "Yes"}]}
+      - {id: S05, name: "Record the incident and the action", type: userTask, lane: DATA_GOV, ref: learn_purview, next: [E02]}
+      - {id: E01, name: "The alert is closed; no breach", type: endEvent, lane: DATA_GOV, ref: learn_purview}
+      - {id: E02, name: "The incident and action are recorded", type: endEvent, lane: DATA_GOV, ref: learn_purview}
+  - id: XAP-RPT-GOV-04
+    name: "Govern access to data products and master-data domains"
+    node_type: process
+    primary_role: DATA_GOV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Approve requests for data products and master-data domains in Purview. XAP-RPT-OPS-04 routes through this flow. Unreviewed.
+    steps:
+      - {id: S01, name: "A user requests access in Purview", type: startEvent, lane: SYS_PURVIEW, ref: learn_purview, next: [S02]}
+      - {id: S02, name: "Route the request to the data owner", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview, next: [S03]}
+      - {id: S03, name: "Approved?", type: exclusiveGateway, lane: REPORT_OWNER, ref: learn_purview, notes: "The data owner decides; for a master-data domain the data steward (DATA_STEWARD) decides.", next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: "Apply the access policy", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview, next: [E01]}
+      - {id: E01, name: "The user has access", type: endEvent, lane: SYS_PURVIEW, ref: learn_purview}
+      - {id: E02, name: "The request is declined", type: endEvent, lane: SYS_PURVIEW, ref: learn_purview}
+  - id: XAP-RPT-GOV-05
+    name: "Monitor data quality with Purview scorecards"
+    node_type: process
+    primary_role: DATA_GOV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Monitor data quality for the golden records and the Gold models with Purview data-quality scorecards. Breaches go to the domain's data steward. Unreviewed.
+    steps:
+      - {id: S01, name: "Scheduled quality scan", type: startEvent, lane: SYS_PURVIEW, ref: learn_purview, next: [S02]}
+      - {id: S02, name: "Score the golden records and Gold models", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview, next: [S03]}
+      - {id: S03, name: "Below threshold?", type: exclusiveGateway, lane: SYS_PURVIEW, ref: learn_purview, next: [{to: E01, label: "No"}, {to: S04, label: "Yes"}]}
+      - {id: S04, name: "Act on the breach", type: userTask, lane: DATA_STEWARD, ref: proposal, notes: "See XAP-RPT-SLV-05.", next: [E02]}
+      - {id: E01, name: "Quality is within threshold", type: endEvent, lane: SYS_PURVIEW, ref: learn_purview}
+      - {id: E02, name: "The steward has acted on the breach", type: endEvent, lane: DATA_STEWARD, ref: proposal}
+  - id: XAP-RPT-GOV-06
+    name: "Review audit logs and compliance each quarter"
+    node_type: process
+    primary_role: DATA_GOV
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Review audit logs and compliance each quarter: owner, findings and actions. Unreviewed.
+    steps:
+      - {id: S01, name: "Quarter end", type: startEvent, lane: SYS_PURVIEW, ref: learn_purview, next: [S02]}
+      - {id: S02, name: "Produce the audit and access reports", type: serviceTask, lane: SYS_PURVIEW, ref: learn_purview, next: [S03]}
+      - {id: S03, name: "Review the reports with the owners", type: userTask, lane: DATA_GOV, ref: proposal, next: [S04]}
+      - {id: S04, name: "Record findings and actions", type: userTask, lane: DATA_GOV, ref: proposal, next: [E01]}
+      - {id: E01, name: "The quarterly review is recorded", type: endEvent, lane: DATA_GOV, ref: proposal}
+- id: XAP-RPT-EXM
+  name: "Example reports, dashboards and analytics"
+  chapter: 7
+  processes:
+  - id: XAP-RPT-EXM-01
+    name: "Budget vs actual by department"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Department heads, Finance. Bronze sources (through Silver and Gold): Oracle, Octave EAM, UKG. Measures: budget, actual, commitments, variance and variance % by cost centre and period. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: budget, actual, commitments, variance and variance % by cost centre and period. Audience: Department heads, Finance. Bronze sources: Oracle, Octave EAM, UKG.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-01, XAP-RPT-GLD-02, XAP-RPT-GLD-03. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against the Oracle trial balance.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-02
+    name: "Asset maintenance cost and backlog"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Asset managers. Bronze sources (through Silver and Gold): Octave EAM, Oracle. Measures: maintenance cost by asset class, open work orders by age. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: maintenance cost by asset class, open work orders by age. Audience: Asset managers. Bronze sources: Octave EAM, Oracle.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-02, XAP-RPT-GLD-01. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against Octave EAM work-order totals.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-03
+    name: "Labour cost and overtime"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Managers, Payroll, HR. Bronze sources (through Silver and Gold): UKG, Oracle. Measures: hours and cost by pay code, overtime % by department. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: hours and cost by pay code, overtime % by department. Audience: Managers, Payroll, HR. Bronze sources: UKG, Oracle.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-03, XAP-RPT-GLD-01. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against UKG approved hours and Oracle payroll costing.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-04
+    name: "Permit turnaround and fee revenue"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Planning and permitting leads. Bronze sources (through Silver and Gold): POSSE, Oracle. Measures: days from application to decision, fees invoiced and collected. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: days from application to decision, fees invoiced and collected. Audience: Planning and permitting leads. Bronze sources: POSSE, Oracle.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-04, XAP-RPT-GLD-01. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against POSSE permit counts and Oracle receivables.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-05
+    name: "Service case SLA and resulting work orders"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Customer service, Operations. Bronze sources (through Silver and Gold): Dynamics 365, Octave EAM. Measures: cases within SLA %, cases that created work orders, time to close. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: cases within SLA %, cases that created work orders, time to close. Audience: Customer service, Operations. Bronze sources: Dynamics 365, Octave EAM.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-05, XAP-RPT-GLD-02. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against Dynamics 365 case counts.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-06
+    name: "Commerce sales and store reconciliation"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Commerce, Finance. Bronze sources (through Silver and Gold): Dynamics 365, Oracle. Measures: sales by store and day, statement variances. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: sales by store and day, statement variances. Audience: Commerce, Finance. Bronze sources: Dynamics 365, Oracle.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-05, XAP-RPT-GLD-01. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against Dynamics 365 statements and the Oracle GL.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-07
+    name: "Procurement spend analytics"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Procurement. Bronze sources (through Silver and Gold): Oracle. Measures: spend by supplier and category, contract coverage %. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: spend by supplier and category, contract coverage %. Audience: Procurement. Bronze sources: Oracle.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-01. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against Oracle purchasing totals.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-08
+    name: "Headcount, vacancies and turnover"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: HR, executives. Bronze sources (through Silver and Gold): Oracle. Measures: headcount, vacancies, turnover %. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: headcount, vacancies, turnover %. Audience: HR, executives. Bronze sources: Oracle.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-03. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against Oracle HCM headcount.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}
+  - id: XAP-RPT-EXM-09
+    name: "Accounts payable aging and cash position"
+    node_type: process
+    primary_role: REPORT_OWNER
+    relevance: review
+    relevance_note: "Proposal (2026-11-07). Design only; not documented behaviour of either product unless a step note cites an article, book or catalog row."
+    status: l4-draft
+    notes: >-
+      Audience: Finance, Treasury. Bronze sources (through Silver and Gold): Oracle. Measures: AP by aging bucket, cash balance by bank account. Reads certified Gold models only. Unreviewed.
+    steps:
+      - {id: S01, name: "The report owner states the measures, filters and audience", type: startEvent, lane: REPORT_OWNER, ref: proposal, notes: "Measures: AP by aging bucket, cash balance by bank account. Audience: Finance, Treasury. Bronze sources: Oracle.", next: [S02]}
+      - {id: S02, name: "Build the report on the certified Gold models", type: userTask, lane: BI_DEV, ref: learn_directlake, notes: "Gold models: XAP-RPT-GLD-01. Gold only (layer rule).", next: [S03]}
+      - {id: S03, name: "Do the figures match the source?", type: exclusiveGateway, lane: REPORT_OWNER, ref: proposal, notes: "Validate against the Oracle AP aging report and bank balances.", next: [{to: S04, label: "Yes"}, {to: S02, label: "No"}]}
+      - {id: S04, name: "Publish the report in a Power BI app with row-level security and its sensitivity label", type: userTask, lane: BI_DEV, ref: proposal, next: [S05]}
+      - {id: S05, name: "Refresh with the nightly schedule", type: serviceTask, lane: SYS_FABRIC, ref: proposal, notes: "Schedule: XAP-RPT-OPS-02.", next: [E01]}
+      - {id: E01, name: "The audience uses the published report", type: endEvent, lane: REPORT_OWNER, ref: proposal}

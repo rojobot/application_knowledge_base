@@ -1,0 +1,385 @@
+# Process catalog -- Oracle PeopleSoft Billing (PSF-BI). LEGACY.
+# Added 2026-11-13: PeopleSoft FSCM 9.2 is being replaced by Oracle Fusion Cloud. Its billing processes map to the
+# replacement processes in Oracle Fusion Cloud Receivables billing (C2C).
+# Drafted from Oracle's public PeopleSoft FSCM 9.2 PeopleBooks (online help, Update Image 56, PeopleSoft Billing),
+# not from the business's configuration: no current-state document has been supplied. Every process is l4-draft with
+# relevance review until the business confirms it.
+# Not modelled: installment bills (PeopleBooks overview only), consolidated invoices, credit card bills, contract
+# liability and unbilled revenue accrual, interunit billing and AP vouchers (BIGNAP01), VAT and India GST detail,
+# commitment control budget checking, and the integrations with Contracts, Project Costing, Grants and CRM.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PSF-BI
+  name: PeopleSoft Billing (legacy)
+  product: Oracle PeopleSoft FSCM 9.2 Billing (legacy)
+  title: Bill entry and interface to finalized invoice, adjustment, recurring bill and load to Receivables and General Ledger in PeopleSoft Billing
+  target_release: unrecorded
+  source_release: "PeopleSoft FSCM 9.2 online help, Update Image 56"
+  source_doc: PeopleSoft FSCM 9.2 PeopleBooks, PeopleSoft Billing
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-13 from the public PeopleSoft FSCM 9.2 PeopleBooks (PeopleSoft Billing, Update Image 56).
+    The business's PeopleSoft image, billing business units, bill sources feeding the Billing Interface, invoice
+    approval set-up, invoice forms and delivery (paper, e-mail, EDI), invoicing jobs and GL level options are not
+    confirmed. Installment bills, consolidated invoices, credit cards, contract liability, unbilled revenue accrual,
+    interunit billing and commitment control are not modelled. Unreviewed.
+
+refs:
+  bi_online_entry:
+    title: "PeopleSoft Billing: Understanding Online Bill Entry"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-online-bill-entry.html
+  bi_bill_header:
+    title: "PeopleSoft Billing: Entering Bill Header Information"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/entering-bill-header-information.html
+  bi_invoice_approvals:
+    title: "PeopleSoft Billing: Invoice Approvals"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/invoice-approvals.html
+  bi_interface:
+    title: "PeopleSoft Billing: Understanding the Billing Interface Process (BIIF0001)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-billing-interface-process-biif0001.html
+  bi_external:
+    title: "PeopleSoft Billing: Receiving Billing Activity from External Sources"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/receiving-billing-activity-from-external-sources.html
+  bi_invoicing_overview:
+    title: "PeopleSoft Billing: Overview of Invoice Processing"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/overview-invoice-processing.html
+  bi_preprocessing:
+    title: "PeopleSoft Billing: Preprocessing Steps (Billing Interface, VAT defaults, Finalization BIIVC000)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/preprocessing-steps.html
+  bi_print:
+    title: "PeopleSoft Billing: Print Processing Steps"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/print-processing-steps.html
+  bi_email:
+    title: "PeopleSoft Billing: Email Processes (Paperless Invoices)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/email-processes-paperless-invoices.html
+  bi_jobs:
+    title: "PeopleSoft Billing: Understanding the Delivered Invoicing Jobs"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-delivered-invoicing-jobs.html
+  bi_single_action:
+    title: "PeopleSoft Billing: Running Single-Action Jobs for Regular and Consolidated Invoices"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/running-single-action-jobs-regular-consolidated-invoices.html
+  bi_post_invoicing:
+    title: "PeopleSoft Billing: Post-Invoicing Processing Steps"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/post-invoicing-processing-steps.html
+  bi_ar_gl_integration:
+    title: "PeopleSoft Billing: Understanding PeopleSoft Receivables, General Ledger, and Accounts Payable Integration"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-peoplesoft-receivables-general-ledger-accounts-payable-integration.html
+  bi_preload:
+    title: "PeopleSoft Billing: Running the Pre-Load Process (BIPRELD)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/running-pre-load-process-bipreld.html
+  bi_load_ar:
+    title: "PeopleSoft Billing: Running the Load AR Pending Items Process (BILDAR01)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/running-load-ar-pending-items-process-bildar01.html
+  bi_load_gl:
+    title: "PeopleSoft Billing: Billing Load GL Accounting Entries Process"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/billing-load-gl-accounting-entries-process.html
+  bi_adjust:
+    title: "PeopleSoft Billing: Understanding Bill Adjustment"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-bill-adjustment.html
+  bi_adjust_entire:
+    title: "PeopleSoft Billing: Adjusting Entire Bills"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/adjusting-entire-bills.html
+  bi_adjust_interface:
+    title: "PeopleSoft Billing: Understanding Adjustment Processing Through the Billing Interface"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-adjustment-processing-through-billing-interface.html
+  bi_recurring:
+    title: "PeopleSoft Billing: Understanding Recurring Bill Generation"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-recurring-bill-generation.html
+  bi_generate_recurring:
+    title: "PeopleSoft Billing: Generating Recurring Bills"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/generating-recurring-bills.html
+  bi_installment:
+    title: "PeopleSoft Billing: Understanding the Installment Bills Process (overview only, not modelled)"
+    release: "9.2 Update Image 56"
+    url: https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.056/peoplesoft-billing/understanding-installment-bills-process.html
+  replacement:
+    title: C2C, Oracle Fusion Cloud Receivables billing (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/c2c.yaml
+
+areas:
+- id: PSF-BI-ENT
+  name: Bill creation
+  chapter: 1
+  processes:
+  - id: PSF-BI-ENT-01
+    name: "Create bills from the Billing Interface (BIIF0001)"
+    node_type: process
+    primary_role: BILL_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which systems feed the Billing Interface (Order Management, Contracts, Project Costing or an external system) and the bill-by identifiers are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-03]
+    notes: >-
+      Most bills come from the Billing Interface: source systems populate the interface staging tables and the
+      Billing Interface process (BIIF0001) validates the activity, applies defaults, adds it to an existing or new bill
+      by the bill-by identifier and converts it to bills. Activity in error (status ERR) is corrected in Correct
+      Interface Errors and the process is run again. Bills created by the interface have approval status Not
+      Required. In the replacement source systems load AutoInvoice interface tables (or an FBDI file) and Import
+      AutoInvoice validates, groups and creates the transactions. Unreviewed.
+    steps:
+      - {id: S01, name: "Billing activity from a source system (for example Order Management, Contracts, Project Costing or an external system) is ready to bill", type: startEvent, lane: FIN_INTEG, ref: bi_interface,
+         maps_to: [C2C-BIL-03/S01], next: [S02]}
+      - {id: S02, name: "The source populates the Billing Interface staging tables (INTFC_BI, INTFC_BI2, INTFC_BI_AEDS, INTFC_BI_NOTE, INTFC_BI_HDR, INTFC_BI_TAX, INTFC_BI_EXSD); load status NEW", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_external,
+         maps_to: [C2C-BIL-03/S03, C2C-BIL-03/S04, C2C-BIL-03/S05], next: [S03]}
+      - {id: S03, name: "Run the Billing Interface process (BIIF0001), alone or as part of an invoicing job", type: userTask, lane: BILL_SPEC, ref: bi_preprocessing,
+         maps_to: [C2C-BIL-03/S06], next: [S04]}
+      - {id: S04, name: "BIIF0001 validates the activity against Billing rules and applies defaults: customer, bill source, bill type, business unit, interunit control and partial VAT defaults", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_interface,
+         maps_to: [C2C-BIL-03/S07], next: [S05]}
+      - {id: S05, name: "Load errors (status ERR)?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: bi_interface,
+         maps_to: [C2C-BIL-03/S10], next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: "Find the activity in error and correct it on the Applicable Interface Errors page (Correct Interface Errors), then rerun the interface", type: userTask, lane: BILL_SPEC, ref: bi_interface,
+         maps_to: [C2C-BIL-03/S11, C2C-BIL-03/S12, C2C-BIL-03/S13], next: [S03]}
+      - {id: S07, name: "BIIF0001 adds the activity to an existing bill or creates a new bill by the bill-by identifier, converts it to the bill structure and processes adjustments", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_interface,
+         maps_to: [C2C-BIL-03/S08, C2C-BIL-03/S09], next: [S08]}
+      - {id: S08, name: "Completed activity gets status DON and moves to the archive tables; the bills get approval status Not Required", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-03/S17], notes: "Nearest replacement step: imported transactions are complete unless the source is under completion control.", next: [S09]}
+      - {id: S09, name: "Review the interfaced bills online in Standard or Express Billing before they are invoiced", type: userTask, lane: BILL_SPEC, ref: bi_online_entry,
+         maps_to: [], notes: "No review of imported transactions before invoicing in the mapped steps; imported transactions are already complete.", next: [E01]}
+      - {id: E01, name: "Bills created and ready for invoicing: to PSF-BI-INV-01", type: endEvent, lane: BILL_SPEC, ref: bi_interface,
+         maps_to: [C2C-BIL-03/E01]}
+
+  - id: PSF-BI-ENT-02
+    name: "Enter bills online in Standard or Express Billing and approve them"
+    node_type: process
+    primary_role: BILL_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. How much is billed online, and whether invoice approval is enabled for the billing business units, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-01, C2C-BIL-02]
+    notes: >-
+      Online bill entry (Standard or Express Billing) is used for miscellaneous and low-volume billing. The bill
+      header applies to the whole invoice and line values override it. When invoice approval is enabled for the
+      business unit, a bill in RDY status is submitted through the Approval Framework; changing an approved or pending
+      bill cancels the approval. Finalization picks up only RDY bills whose approval status is Not Required or
+      Approved. In the replacement the invoice is created with Create Transaction and, for controlled transaction
+      sources, completed only after review or approval. Unreviewed.
+    steps:
+      - {id: S01, name: "A miscellaneous or low-volume bill is needed", type: startEvent, lane: BILL_SPEC, ref: bi_online_entry,
+         maps_to: [C2C-BIL-01/S01], next: [S02]}
+      - {id: S02, name: "Add a new bill in Standard Billing or Express Billing", type: userTask, lane: BILL_SPEC, ref: bi_online_entry,
+         maps_to: [C2C-BIL-01/S02], next: [S03]}
+      - {id: S03, name: "Enter the bill header (Standard Billing - Header - Info 1 and Info 2, BI_HDR and BI_HDR2): customer, addresses, dates, payment terms, entry type and reason, currency and VAT defaults", type: userTask, lane: BILL_SPEC, ref: bi_bill_header,
+         maps_to: [C2C-BIL-01/S02, C2C-BIL-01/S03, C2C-BIL-01/S04], next: [S04]}
+      - {id: S04, name: "Enter the bill lines; line values override the header", type: userTask, lane: BILL_SPEC, ref: bi_online_entry,
+         maps_to: [C2C-BIL-01/S05, C2C-BIL-01/S07], next: [S05]}
+      - {id: S05, name: "Optionally calculate taxes from the Calculate Taxes icon or the Summary page", type: userTask, lane: BILL_SPEC, ref: bi_bill_header,
+         maps_to: [C2C-BIL-01/S08], next: [S06]}
+      - {id: S06, name: "Set the bill status to RDY (ready) and save", type: userTask, lane: BILL_SPEC, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-01/S11, C2C-BIL-02/S02], next: [S07]}
+      - {id: S07, name: "Invoice approval enabled for the billing business unit?", type: exclusiveGateway, lane: BILL_SPEC, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-02/S03], next: [{to: S08, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S08, name: "Submit the bill for approval from the Approvals link; approval status Pending", type: userTask, lane: BILL_SPEC, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-02/S10], next: [S09]}
+      - {id: S09, name: "The approver approves or denies the invoice through the Approval Framework", type: userTask, lane: AR_APPROVER, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-02/S11], notes: "The delivered sample routes credit invoices by amount; the business's criteria are not confirmed.", next: [S10]}
+      - {id: S10, name: "Approved?", type: exclusiveGateway, lane: AR_APPROVER, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-02/S12], next: [{to: E01, label: "Approved"}, {to: S11, label: "Denied"}]}
+      - {id: S11, name: "Correct the bill; the approval status resets to Initial and the bill must be submitted again", type: userTask, lane: BILL_SPEC, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-02/S15, C2C-BIL-02/S16], next: [S06]}
+      - {id: E01, name: "Bill RDY with approval Not Required or Approved: to PSF-BI-INV-01 finalization", type: endEvent, lane: BILL_SPEC, ref: bi_invoice_approvals,
+         maps_to: [C2C-BIL-01/E01, C2C-BIL-02/E01]}
+
+- id: PSF-BI-INV
+  name: Invoicing
+  chapter: 2
+  processes:
+  - id: PSF-BI-INV-01
+    name: "Finalize, print and deliver invoices: pro forma, finalization, print, e-mail and EDI"
+    node_type: process
+    primary_role: BILL_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Which invoicing jobs are scheduled, the invoice forms (SQR or BI Publisher) and the delivery media are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-01, C2C-BIL-04]
+    notes: >-
+      Invoicing runs as jobs that combine the preprocessing, print and post-processing steps. Process VAT Defaults
+      (BIPVAT00) runs first where VAT applies. The Finalization process (BIIVC000) can run in pro forma mode any number
+      of times; in finalization mode, once per bill, it calculates taxes and the due date, sets the invoice date and
+      changes the status from RDY to INV, after which the bill cannot change. Invoice Extract (BI_IVCEXT) feeds the
+      SQR or BI Publisher print processes; invoices can also be e-mailed (notification or PDF attachment) or sent by
+      EDI. In the replacement completing the transaction sets its balance and schedule, and Print Receivables
+      Transactions, e-mail delivery and XML delivery present the bill. Unreviewed.
+    steps:
+      - {id: S01, name: "Bills in RDY status are ready to invoice", type: startEvent, lane: BILL_SPEC, ref: bi_invoicing_overview,
+         maps_to: [C2C-BIL-04/S01], next: [S02]}
+      - {id: S02, name: "Process VAT Defaults (BIPVAT00) sets VAT defaults for bills subject to VAT", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_preprocessing,
+         maps_to: [C2C-BIL-01/S08], next: [S03]}
+      - {id: S03, name: "Preview the invoices first?", type: exclusiveGateway, lane: BILL_SPEC, ref: bi_preprocessing,
+         maps_to: [], notes: "No pro forma run in the replacement.", next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: "Run Finalization (BIIVC000) in pro forma mode and review the pro forma invoices", type: userTask, lane: BILL_SPEC, ref: bi_preprocessing,
+         maps_to: [], notes: "Retired: the replacement has no pro forma invoice in the mapped steps.", next: [S05]}
+      - {id: S05, name: "Run finalization, alone or in an invoicing job such as Finalize and Print (BIJOB01) or Single Action Invoice (BIJOB03)", type: userTask, lane: BILL_SPEC, ref: bi_jobs,
+         maps_to: [C2C-BIL-01/S11], next: [S06]}
+      - {id: S06, name: "BIIVC000 calculates line taxes and the due date, sets the invoice date, changes the status from RDY to INV and creates EDI requests", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_preprocessing,
+         maps_to: [C2C-BIL-01/S08, C2C-BIL-01/S14], next: [S07]}
+      - {id: S07, name: "Finalization errors?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: bi_preprocessing,
+         maps_to: [C2C-BIL-01/S12], next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Review the errors in Review Invoice Errors and the message log, correct the bill and run finalization again", type: userTask, lane: BILL_SPEC, ref: bi_preprocessing,
+         maps_to: [C2C-BIL-01/S13], next: [S05]}
+      - {id: S09, name: "Invoice Extract (BI_IVCEXT) copies the finalized bill data to the extract tables", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_print,
+         maps_to: [C2C-BIL-04/S04], next: [S10]}
+      - {id: S10, name: "Invoice media?", type: exclusiveGateway, lane: SYS_PEOPLESOFT, ref: bi_email,
+         maps_to: [C2C-BIL-04/S02, C2C-BIL-04/S05], next: [{to: S11, label: "Paper"}, {to: S12, label: "Email"}, {to: S13, label: "EDI"}]}
+      - {id: S11, name: "Print the invoices with the SQR or BI Publisher print process for the invoice form, and complete the physical printing", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_print,
+         maps_to: [C2C-BIL-04/S06], next: [E01]}
+      - {id: S12, name: "E-mail the invoice: Email Notification (BIIVCEMAIL) with an eBill Payment link, or the PDF as an attachment (BI_XMLPBURST); review the Email Invoice Log", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_email,
+         maps_to: [C2C-BIL-04/S07], next: [E01]}
+      - {id: S13, name: "Transmit the EDI invoices from the EDI requests created at finalization", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_invoicing_overview,
+         maps_to: [C2C-BIL-04/S09], notes: "The EDI transmittal set-up is not described on the pages used.", next: [E01]}
+      - {id: E01, name: "Invoices delivered: load to Receivables and General Ledger in PSF-BI-ACC-01", type: endEvent, lane: BILL_SPEC, ref: bi_invoicing_overview,
+         maps_to: [C2C-BIL-04/E01]}
+
+- id: PSF-BI-ADJ
+  name: Bill adjustments
+  chapter: 3
+  processes:
+  - id: PSF-BI-ADJ-01
+    name: "Credit and rebill invoices with Adjust Bills or through the Billing Interface"
+    node_type: process
+    primary_role: BILL_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether adjustments are made in Billing or in the source systems, and the adjustment reason codes, are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-05]
+    notes: >-
+      Invoiced bills are corrected with Adjust Bills: credit the entire bill, or credit and rebill it, or adjust
+      selected lines, always with an adjustment reason. A full credit gets status RDY and a rebill copy status NEW.
+      Bills from a source system can instead be adjusted there and sent through the Billing Interface with
+      INVOICE_TO_ADJ and an adjustment type (CRALL, RBALL, CRLIN, RBLIN, NTLIN). Credits and rebills are finalized and
+      loaded like other bills; in Receivables the original and the full credit are closed against each other. In the
+      replacement a transaction is credited (full or lines) and duplicated for a rebill, or the Credit Memo Rebill
+      process runs from a dispute. Unreviewed.
+    steps:
+      - {id: S01, name: "An invoiced bill needs correcting", type: startEvent, lane: BILL_SPEC, ref: bi_adjust,
+         maps_to: [C2C-BIL-05/S01], next: [S02]}
+      - {id: S02, name: "Adjust in the source system that sent the bill?", type: exclusiveGateway, lane: BILL_SPEC, ref: bi_adjust,
+         maps_to: [], notes: "No equivalent gateway in the mapped steps.", next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: "The source sends the adjustment through the Billing Interface with INVOICE_TO_ADJ and ADJ_TRANS_TYPE (CRALL, RBALL, CRLIN, RBLIN or NTLIN)", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_adjust_interface,
+         maps_to: [], notes: "In the replacement credit memos from feeder systems come through AutoInvoice (C2C-BIL-03), not mapped in this process.", next: [S09]}
+      - {id: S04, name: "Adjust the entire bill or selected lines?", type: exclusiveGateway, lane: BILL_SPEC, ref: bi_adjust,
+         maps_to: [C2C-BIL-05/S11], next: [{to: S05, label: "Entire bill"}, {to: S06, label: "Selected lines"}]}
+      - {id: S05, name: "On Adjust Entire Bill (BI_ADJ_BILL) validate the bill, select Credit Entire Bill or Credit & Rebill and enter the adjustment reason", type: userTask, lane: BILL_SPEC, ref: bi_adjust_entire,
+         maps_to: [C2C-BIL-05/S12], next: [S07]}
+      - {id: S06, name: "On Adjust Selected Bill Lines credit or rebill lines, add lines, or change discounts or surcharges, with an adjustment reason", type: userTask, lane: BILL_SPEC, ref: bi_adjust,
+         maps_to: [C2C-BIL-05/S12], next: [S07]}
+      - {id: S07, name: "Rebill needed?", type: exclusiveGateway, lane: BILL_SPEC, ref: bi_adjust_entire,
+         maps_to: [C2C-BIL-05/S13], next: [{to: S08, label: "Yes"}, {to: S09, label: "No"}]}
+      - {id: S08, name: "Correct the rebill copy (status NEW) in bill entry and set it to RDY", type: userTask, lane: BILL_SPEC, ref: bi_adjust_entire,
+         maps_to: [C2C-BIL-05/S14], next: [S09]}
+      - {id: S09, name: "Finalize and invoice the credit (status RDY) and any rebill as usual; combination edits and financial sanctions screening run again", type: userTask, lane: BILL_SPEC, ref: bi_adjust,
+         maps_to: [C2C-BIL-05/S17], notes: "Finalization is PSF-BI-INV-01; in the replacement the credit memo is completed and balances updated (C2C-BIL-05 S17).", next: [S10]}
+      - {id: S10, name: "In Receivables, close the original bill and the full credit against each other using the Document ID cross-reference", type: userTask, lane: AR_SPEC, ref: bi_adjust_entire,
+         maps_to: [C2C-BIL-05/S12], notes: "In the replacement the credit memo is applied to the invoice when it is created.", next: [E01]}
+      - {id: E01, name: "Bill credited and, where needed, rebilled", type: endEvent, lane: BILL_SPEC, ref: bi_adjust,
+         maps_to: [C2C-BIL-05/E01]}
+
+- id: PSF-BI-REC
+  name: Recurring bills
+  chapter: 4
+  processes:
+  - id: PSF-BI-REC-01
+    name: "Generate recurring bills from templates and schedules"
+    node_type: process
+    primary_role: BILL_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. Whether recurring bills are used (for example for rent or utilities) and their schedules are not confirmed. Installment bills are not modelled. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-06]
+    notes: >-
+      A recurring bill template is a bill with Frequency Recurring, linked through its bill cycle to a recurring bill
+      schedule. Generate Recurring Bills (BIRECUR) creates RDY bills for schedule rows whose generate date has
+      arrived; cancelling the template stops further bills. The template can use constant pricing or the current
+      effective-dated price. In the replacement a recurring bill plan generates invoice lines into AutoInvoice.
+      Installment bills are described in PeopleBooks only as an overview and are not modelled. Unreviewed.
+    steps:
+      - {id: S01, name: "Charges recur on a schedule (for example rent or utilities)", type: startEvent, lane: BILL_SPEC, ref: bi_recurring,
+         maps_to: [C2C-BIL-06/S01], next: [S02]}
+      - {id: S02, name: "Define the recurring bill schedule (Recurring Bill Schedule page) and link it to a bill cycle (Bill Cycle page)", type: userTask, lane: BILL_SPEC, ref: bi_recurring,
+         maps_to: [C2C-BIL-06/S02], next: [S03]}
+      - {id: S03, name: "Create the recurring bill template: a bill whose billing cycle has a recurring schedule, Frequency Recurring, and the pricing option (constant or effective-dated price)", type: userTask, lane: BILL_SPEC, ref: bi_recurring,
+         maps_to: [C2C-BIL-06/S02], next: [S04]}
+      - {id: S04, name: "Generate the recurring bill schedule for the template and set the template status to RDY", type: userTask, lane: BILL_SPEC, ref: bi_generate_recurring,
+         maps_to: [C2C-BIL-06/S02], next: [S05]}
+      - {id: S05, name: "Run Generate Recurring Bills (BIRECUR) for all, a bill cycle, an invoice range or a customer", type: userTask, lane: BILL_SPEC, ref: bi_generate_recurring,
+         maps_to: [C2C-BIL-06/S03], next: [S06]}
+      - {id: S06, name: "BIRECUR creates RDY bills for schedule rows with a generate date on or before today and flags them as generated", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_generate_recurring,
+         maps_to: [C2C-BIL-06/S03, C2C-BIL-06/S04], next: [S07]}
+      - {id: S07, name: "Charges changed or ended?", type: exclusiveGateway, lane: BILL_SPEC, ref: bi_generate_recurring,
+         maps_to: [C2C-BIL-06/S10], next: [{to: S08, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S08, name: "Change the template, or set its status to Cancel so that no more recurring bills are generated", type: userTask, lane: BILL_SPEC, ref: bi_generate_recurring,
+         maps_to: [C2C-BIL-06/S11], next: [E01]}
+      - {id: E01, name: "Recurring bills ready to invoice: to PSF-BI-INV-01", type: endEvent, lane: BILL_SPEC, ref: bi_generate_recurring,
+         maps_to: [C2C-BIL-06/E01]}
+
+- id: PSF-BI-ACC
+  name: Load to Receivables and General Ledger
+  chapter: 5
+  processes:
+  - id: PSF-BI-ACC-01
+    name: "Load invoices to Receivables and the general ledger: Currency Conversion, Pre-Load, Load AR and Load GL"
+    node_type: process
+    primary_role: BILL_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-13 from PeopleSoft FSCM 9.2 PeopleBooks; not this business's configuration. The GL level option (Billing or Receivables creates the GL entries), the posting action passed to Receivables and whether single-action jobs are used are not confirmed. Unreviewed."
+    status: l4-draft
+    replaced_by: [C2C-BIL-08, C2C-BIL-01]
+    notes: >-
+      After finalization, Currency Conversion (BICURCNV) and Pre-Load (BIPRELD) prepare base amounts and accounting
+      entries; Load AR Pending Items (BILDAR01) writes pending item groups for Receivables, where Receivables Update
+      posts them (PSF-AR-PND-01), and Load GL Accounting Entries (BILDGL01) stages the entries for Journal Generator.
+      Single Action Invoice (BIJOB03) runs finalization, print and these loads in one job. Generate AP Vouchers
+      (BIGNAP01) for interunit bills and commitment control (FS_BP) are not modelled. In the replacement the invoice
+      is itself the open receivable and Create Accounting creates its accounting. Unreviewed.
+    steps:
+      - {id: S01, name: "Invoices are finalized", type: startEvent, lane: BILL_SPEC, ref: bi_post_invoicing,
+         maps_to: [C2C-BIL-08/S01], next: [S02]}
+      - {id: S02, name: "Load with a single-action job?", type: exclusiveGateway, lane: BILL_SPEC, ref: bi_single_action,
+         maps_to: [], notes: "No equivalent choice in the replacement; accounting is a separate scheduled process.", next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: "Run Single Action Invoice (BIJOB03, or BIJOB04 for consolidated invoices) with the posting action for Receivables: Do Not Post or Batch Standard", type: userTask, lane: BILL_SPEC, ref: bi_single_action,
+         maps_to: [C2C-BIL-08/S02, C2C-BIL-08/S03], next: [S05]}
+      - {id: S04, name: "Run the post-invoicing processes in order, individually or as a job (BIJOB05 load AR, BIJOB06 load GL)", type: userTask, lane: BILL_SPEC, ref: bi_ar_gl_integration,
+         maps_to: [C2C-BIL-08/S02, C2C-BIL-08/S03], next: [S05]}
+      - {id: S05, name: "Currency Conversion (BICURCNV) calculates the base currency amounts", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_ar_gl_integration,
+         maps_to: [C2C-BIL-01/S04], notes: "In the replacement the conversion rate is set on the transaction; there is no separate run.", next: [S06]}
+      - {id: S06, name: "Pre-Load (BIPRELD) prepares the accounting entries: ChartField inheritance, interunit and intraunit balancing, combination edits, VAT and tax entries", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_preload,
+         maps_to: [C2C-BIL-08/S05], notes: "Not required when the GL level is AR Creates GL Accounting Entries or No GL Accounting Entries.", next: [S07]}
+      - {id: S07, name: "Load AR Pending Items (BILDAR01) groups the invoices by currency and writes pending item groups for Receivables", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_load_ar,
+         maps_to: [C2C-BIL-01/S14], notes: "Receivables Update then posts the groups (PSF-AR-PND-01).", next: [S08]}
+      - {id: S08, name: "Load GL Accounting Entries (BILDGL01) moves the accounting entries to BI_ACCT_ENTRY for Journal Generator", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_load_gl,
+         maps_to: [C2C-BIL-08/S05], next: [S09]}
+      - {id: S09, name: "Review the AR pending items created (AR Pending Items inquiry, AR Pending Item Report)", type: userTask, lane: BILL_SPEC, ref: bi_load_ar,
+         maps_to: [C2C-BIL-08/S06, C2C-BIL-08/S07], next: [S10]}
+      - {id: S10, name: "Journal Generator creates general ledger journals from the Billing accounting entries using the Billing Journal Generator template", type: serviceTask, lane: SYS_PEOPLESOFT, ref: bi_ar_gl_integration,
+         maps_to: [C2C-BIL-08/S05], next: [E01]}
+      - {id: E01, name: "Invoices in Receivables as pending items and their accounting on its way to the general ledger", type: endEvent, lane: BILL_SPEC, ref: bi_post_invoicing,
+         maps_to: [C2C-BIL-08/E01, C2C-BIL-01/E01]}

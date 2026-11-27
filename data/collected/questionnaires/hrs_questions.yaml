@@ -1,0 +1,597 @@
+# Single source for the Human Resources (core HR) assessment questionnaire.
+# render_questionnaire.py produces:
+#   *_business.md  -- questions only, for the business
+#   *_analyst.md   -- questions + catalog links + analyst notes (read by rexflow --questionnaire)
+# IDs are FROZEN: every question carries its id. Never renumber or reuse an id once answers may exist.
+# New questions: add without an id and the renderer assigns the next free number (then write it in).
+# Retired questions: delete them; their answers move to the Archive sheet and the id is not reused.
+#
+# BUILT FROM EVIDENCE, NOT AHEAD OF IT. Every question traces to a GHR catalog process modelled in
+# waves 1-6, and the analyst notes name the Oracle behaviour that makes the question worth asking.
+# Prefix HRS is deliberately distinct from the catalog prefix GHR so question IDs can never be
+# mistaken for catalog IDs (the APY / I2P-PAY lesson).
+#
+# NOT YET SHOWN TO THE BUSINESS, so wording is still free to change. Once it has been shown, keep
+# the IDs and wording and only append or flag.
+#
+# PREFILL: none. No current-state HR document has been provided. The legacy system is PeopleSoft,
+# not the interim NetSuite, so prefill must come from PeopleSoft extracts and would be stored as
+# prefill/peoplesoft_prefill_HRS.yaml. Nothing is prefilled here.
+
+prefix: HRS
+title: Human Resources (Core HR) Assessment
+version: v1
+business_intro: >-
+  This questionnaire helps us understand how Human Resources works today, so we can compare it with
+  how Oracle Fusion Cloud HR works. Please answer in your own words; approximate numbers are fine.
+  If a question doesn't apply to your area, say so; that answer is just as useful.
+
+sections:
+  - name: Organization and Enterprise Structure
+    questions:
+      - id: HRS-01
+        text: "Which separate employing entities does the business have (for example the business itself, a library board, a police services board, a hydro corporation)? For each, is it a separate legal employer for payroll and T4 purposes?"
+        catalog: [GHR-EMP-09, GHR-LCY-11]
+        note: >-
+          Confirms hr_legal_employers. Several legal employers were confirmed at scoping but not
+          enumerated. Drives list filtering (GHR-EMP-09) and determines whether GHR-LCY-11 is ever used.
+        confirms_facts: [hr_legal_employers]
+      - id: HRS-02
+        text: "How is the business organized above the department level - service areas, commissions, portfolios? What is that level called in everyday use?"
+        catalog: [GHR-ORG-02]
+        note: >-
+          Oracle's division is defined as a profit centre with ROI goals (p.25), which does not transfer
+          to a municipality. We need the business's own definition before modelling divisions.
+      - id: HRS-03
+        text: "Roughly how many departments are there, and how often does the department structure change (for example after a budget or a reorganization)?"
+        catalog: [GHR-ORG-03, GHR-ORG-06]
+        note: >-
+          Volume and churn. HCM trees hold only ONE ACTIVE VERSION (p.42), so a reorganization is a new
+          tree version, not an edit.
+      - id: HRS-04
+        text: "Does each department map to exactly one cost centre, or do some departments carry several (for example different programs or funds)?"
+        catalog: [GHR-ORG-04]
+        note: >-
+          Oracle tracks department financial performance through one or more cost centres (p.28). This
+          is a GL seam; settle it with Finance against {{fact:coa_structure}}, not in an HR workshop.
+      - id: HRS-05
+        text: "Are any departments shared between two or more of the employing entities named in HRS-01?"
+        catalog: [GHR-ORG-03]
+        note: >-
+          Oracle supports this through the Legal Employers That Share This Department flexfield (p.39).
+          Worth knowing before department data is loaded.
+      - id: HRS-06
+        text: "How many physical work locations are there (yards, depots, arenas, libraries, fire halls, community centres)? Do any of them observe different holidays or closure days from City Hall?"
+        catalog: [GHR-ORG-07, GHR-WFR-09]
+        note: >-
+          Location volume, and the calendar-event question. Selecting a geographic hierarchy node brings
+          that node's calendar events to bear on worker availability (p.54), which feeds schedule
+          resolution at GHR-WFR-09.
+      - id: HRS-07
+        text: "When someone needs to find a department or location in the system, how do they do it today, and what do they most often search by?"
+        catalog: [GHR-ORG-10]
+        note: Search configuration and minimum search characters; low risk, asked for completeness.
+
+  - name: Unions and Collective Agreements
+    questions:
+      - id: HRS-08
+        text: "Which unions and associations represent business staff, and which bargaining units sit under each? Please list every collective agreement currently in force."
+        catalog: [GHR-ORG-08]
+        note: >-
+          Confirms hr_bargaining_units. Oracle's cardinality is strict: a bargaining unit belongs to
+          exactly ONE union, and an agreement to one union and one bargaining unit (p.55-56).
+        confirms_facts: [hr_bargaining_units]
+      - id: HRS-09
+        text: "Is anyone covered by more than one collective agreement at the same time? If so, in what circumstances?"
+        catalog: [GHR-ORG-08, GHR-EMP-12]
+        note: >-
+          THE CARDINALITY TEST. A position or assignment carries exactly one agreement (p.56), so a
+          genuine dual coverage needs separate assignments. Eligible jobs (GHR-EMP-12) is the lighter
+          alternative where the second role is just a rated job.
+      - id: HRS-10
+        text: "How is seniority defined in each collective agreement - continuous service, cumulative service including prior periods, or accumulated hours? Does it differ between agreements?"
+        catalog: [GHR-SEN-01, GHR-SEN-03]
+        note: >-
+          Confirms hr_seniority_basis. Already confirmed at scoping to VARY by bargaining unit, which
+          forces V3 seniority dates. This question captures the detail per unit.
+        confirms_facts: [hr_seniority_basis]
+      - id: HRS-11
+        text: "When someone leaves and is later rehired, does their earlier service count towards seniority? Are there bridging rules, and do they differ by agreement?"
+        catalog: [GHR-SEN-02, GHR-SEN-03]
+        note: >-
+          The cumulative versus noncumulative decision, and the one most likely to be grieved if wrong.
+          Oracle's own example follows a resignation and rehire (p.284).
+      - id: HRS-12
+        text: "Who may adjust someone's seniority date, and what approval or record do they keep when they do?"
+        catalog: [GHR-SEN-02]
+        note: >-
+          CONTROL GAP: Oracle states there is NO approval configuration for the Manage Seniority Dates
+          process (p.278), and seniority is not audited when the calculation process updates it (p.291).
+          The compensating control is restricting the task and using the adjustment comment.
+      - id: HRS-13
+        text: "At what points in the year must seniority lists be accurate (for example job postings, vacation selection, layoff or recall rounds)? How much notice is there before each?"
+        catalog: [GHR-SEN-04]
+        note: >-
+          Drives the schedule for the Calculate Seniority Dates process. Nothing runs it automatically,
+          and future-dated relationships are not calculated at all (p.291).
+
+  - name: Jobs, Positions and the Establishment
+    questions:
+      - id: HRS-14
+        text: "Does the business work to an approved establishment or complement (an agreed number of positions or full-time equivalents)? Who approves a change to it, and how is it tracked today?"
+        catalog: [GHR-JOB-04, GHR-JOB-07, GHR-JOB-08]
+        note: >-
+          Confirms hr_fte_enforcement. Oracle CAN enforce this: Position Incumbents validation blocks an
+          assignment against a position with no vacant FTE or headcount when Overlap Allowed is No. This
+          question establishes who owns the ceiling and who may breach it.
+        confirms_facts: [hr_fte_enforcement]
+      - id: HRS-15
+        text: "Should it be impossible to hire someone into a position that is already full, or should the system warn and let a manager proceed? Does the answer differ between permanent establishment posts and casual or seasonal roles?"
+        catalog: [GHR-JOB-08]
+        note: >-
+          Sets Overlap Allowed per position. No means hard block, Yes means warning only. Likely
+          different answers for establishment posts and seasonal pools.
+      - id: HRS-16
+        text: "Roughly how many distinct jobs and how many positions would the business have? How often are new ones created in a year?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-JOB-02, GHR-JOB-04, GHR-JOB-09, HDL-LWS-01]
+        note: >-
+          Volume for conversion. NOTE: the workforce structures spreadsheet covers jobs, locations and
+          departments only (p.112). Positions need HCM Data Loader.
+      - id: HRS-17
+        text: "Who approves the creation of a new position or a change to an existing one? Does that authority follow the position structure, or the requester's own management chain?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-JOB-07, HAP-WNA-16, HAP-WNA-20]
+        note: >-
+          Oracle can route position approvals to the incumbents of the PARENT POSITION rather than the
+          initiator's hierarchy (p.102), which suits establishment authority that follows the structure.
+      - id: HRS-18
+        text: "When a position's details change (department, grade, job, manager), should the people in that position have their records updated automatically, or should each change be made deliberately per person?"
+        catalog: [GHR-JOB-05]
+        note: >-
+          Confirms hr_position_sync_override. Choosing No override gives stronger establishment control
+          but blocks correcting a position-synchronized manager, which in turn blocks cancelling that
+          work relationship (p.147).
+          26C: synchronization can now also push blank position values and the position name to
+          assignments, and position-sync assignment rows can be deleted (profile option
+          ORA_PER_EMPL_ALLOW_DELETE_POS_SYNC_ROW, or HCM Data Loader). That softens the correction trap
+          above. Ask who may delete such rows.
+        confirms_facts: [hr_position_sync_override]
+      - id: HRS-19
+        text: "Is there a position reporting structure (position A reports to position B) that is maintained separately from who reports to whom as people?"
+        catalog: [GHR-JOB-06, GHR-EMP-07]
+        note: >-
+          Decides whether the line manager is driven by the position hierarchy. WATCH: reparenting a
+          position auto-reassigns its direct reports to the new parent's incumbent, walking up to the
+          grandparent if the parent is vacant (p.95).
+          26C: profile option ORA_PER_INACTIVATE_POS_W_CHILD can turn the warning on inactivating a
+          position with active child positions into an error. The answer here decides which setting the
+          City wants.
+      - id: HRS-20
+        text: "What numbering or coding do jobs and positions use today? Is the code meaningful (does it encode department, grade or classification)?"
+        catalog: [GHR-JOB-03]
+        note: >-
+          Code generation is manual, automatic before submission, or automatic on final save (p.70), and
+          a generated code cannot be changed afterwards. Must be decided before any job is created.
+      - id: HRS-21
+        text: "Do job and position titles need to be published in French as well as English?"
+        catalog: [GHR-JOB-11]
+        note: >-
+          Oracle's own worked example translates a job name into Canadian French (p.114), so this is
+          plainly supported. The question is whether the business has the obligation.
+      - id: HRS-22
+        text: "How do you currently look up a job or position, and what do you need to see in the results?"
+        catalog: [GHR-JOB-10]
+        note: Search view configuration. Low risk.
+
+  - name: Grades and Pay Structure
+    questions:
+      - id: HRS-23
+        text: "How is pay structured in each collective agreement - grades with steps, grades with a range, or flat rates? How does someone move from one step to the next?"
+        catalog: [GHR-GRD-01]
+        note: >-
+          Confirms hr_grade_ladder_type. Only a PROGRESSION grade ladder supports step progression and
+          can populate the salary record from grade or step rates; a plain ladder cannot.
+        confirms_facts: [hr_grade_ladder_type]
+      - id: HRS-24
+        text: "Is step progression automatic on service, or does it need a manager action or a performance outcome?"
+        catalog: [GHR-GRD-01, GHR-EMP-06]
+        note: >-
+          Decides whether progression can be driven by the grade step progression process or needs a
+          transaction each time.
+      - id: HRS-25
+        text: "Are non-union staff paid on the same grade structure, a separate one, or individually negotiated salaries?"
+        catalog: [GHR-GRD-01]
+        note: Scopes how much of the pay structure is grade-driven. Also a Track C CMP input.
+
+  - name: Hiring and Onboarding
+    questions:
+      - id: HRS-26
+        text: "Walk us through hiring a permanent employee today, from the approved vacancy to their first day. Who does each step?"
+        catalog: [GHR-LCY-03, GHR-LCY-02]
+        note: Baseline against Oracle's Hire an Employee guided process (p.211-215).
+      - id: HRS-27
+        text: "Is there a point between the offer being accepted and the start date where the person exists in the HR system but is not yet an employee? Who creates that record and who converts it?"
+        catalog: [GHR-LCY-04]
+        note: >-
+          The pending worker pattern, and the handoff point from Recruiting in Track D. Oracle offers a
+          Quick Convert that skips BOTH review and approval (p.216) - see HRS-28.
+      - id: HRS-28
+        text: "Should anyone be able to turn a pending hire into an employee without a review or an approval step?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-LCY-04, HAP-WNA-06]
+        note: >-
+          CONTROL QUESTION. Oracle's Quick Convert is available to HR specialists from the Actions menu
+          and bypasses both the hire-detail review and the approval process.
+      - id: HRS-29
+        text: "How many people are rehired in a year, and for which groups (seasonal, recreation, students, casual pools)? Is rehiring handled differently from a first hire?"
+        catalog: [GHR-LCY-05, GHR-LCY-07]
+        note: >-
+          High volume expected. Oracle routes rehire through the same Hire an Employee quick action and
+          relies on person matching to find the existing record (p.210).
+      - id: HRS-30
+        text: "What information do you use to tell whether a new hire already exists in the system - for example name, date of birth, Social Insurance Number (SIN)?"
+        catalog: [GHR-LCY-07, GHR-PER-03]
+        note: >-
+          Confirms hr_duplicate_check. Oracle matches on one of nine enterprise settings, so the answer
+          decides which setting the business uses. See HRS-79 for the SIN-capture condition that decides
+          whether any of the settings that use it can work.
+        confirms_facts: [hr_duplicate_check]
+      - id: HRS-79
+        text: "Is the SIN always collected at the point of hire? If not, which groups are hired without one?"
+        catalog: [GHR-LCY-07, GHR-PER-03]
+        note: >-
+          Split from HRS-30. CRITICAL: under the national-identifier setting a NULL identifier
+          finds no duplicates at all (p.221). If SIN is not captured at hire, duplicate prevention
+          silently does nothing. Likely gap groups: seasonal, student and casual hires.
+      - id: HRS-31
+        text: "Besides employees, who else needs a record in the HR system - council members, board and committee appointees, volunteers, students, contractors? Should they appear in the staff directory or the organization chart?"
+        catalog: [GHR-LCY-06, GHR-EMP-02, GHR-WFR-01]
+        note: >-
+          Confirms hr_worker_types. Nonworkers cannot be department or cost centre managers, do not
+          appear on the position hierarchy and are not counted as position incumbents (p.143).
+        confirms_facts: [hr_worker_types]
+      - id: HRS-32
+        text: "Can one person hold two roles at once (for example a part-time employee who also volunteers, or someone working in two departments)? How is that handled today?"
+        catalog: [GHR-EMP-02, GHR-LCY-06]
+        note: >-
+          Oracle allows concurrent relationships EXCEPT two of the same type with the same legal
+          employer, which must be sequential (p.218).
+      - id: HRS-33
+        text: "Does someone regularly work two different rated jobs (for example lifeguard and instructor) and get paid a different rate for each? How is the rate difference handled today?"
+        catalog: [GHR-EMP-12]
+        note: >-
+          Eligible jobs. BUT adding one creates no element entry and no time card entry; with the Manual
+          relief type the rate must be referenced in a PAYROLL FAST FORMULA (p.197). Track B work.
+      - id: HRS-34
+        text: "Are fixed-term, seasonal, student or grant-funded appointments tracked with a contract end date? What happens today when that date passes?"
+        catalog: [GHR-LCY-12]
+        note: >-
+          IMPORTANT: Oracle states contract details are "for information only; they have no effect on
+          processing" (p.252). An end date will not end anything. Expiry control is a gap candidate.
+          26C: the Update Employment Data process can end assignments and terminate work relationships
+          from PROJECTED dates, not from the contract date. Ask which date the business keeps for these
+          appointments and who reviews the exceptions (records with pending approvals are skipped).
+      - id: HRS-35
+        text: "When a new worker needs system access, who decides which applications and roles they get, and how long does it take today?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-USR-01, GHR-USR-02, ISC-PRR-01]
+        note: >-
+          Role mappings are the whole access design. Oracle also deprovisions automatically when an
+          assignment stops matching a mapping (p.10).
+
+  - name: Employment Changes
+    questions:
+      - id: HRS-36
+        text: "Walk us through a promotion today. Does it usually involve moving into a different position, or changing the current one?"
+        catalog: [GHR-LCY-08]
+        note: >-
+          Decides between Promote and Promote and Change Position. Oracle now puts the position change
+          and the promotion through ONE approval (p.229).
+      - id: HRS-37
+        text: "Walk us through a transfer between departments. Does the worker keep their job and grade, and who approves it?"
+        catalog: [GHR-LCY-09]
+        note: >-
+          Local transfer. NOTE: Oracle determines automatically from the changed data whether a transfer
+          is local or global (p.229); global transfer is out of scope by Business decision.
+      - id: HRS-38
+        text: "Do workers ever move between the separate employing entities named in HRS-01? If so, how often, and is it treated as a transfer or as a new hire?"
+        catalog: [GHR-LCY-11, GHR-LCY-10, GHR-EMP-09]
+        note: >-
+          Tests the global transfer decision. In Oracle, crossing the legal employer IS a global
+          transfer regardless of geography. A No here confirms the scoping decision holds; a Yes reopens
+          GHR-LCY-10, which is currently out of scope and unmodelled.
+      - id: HRS-39
+        text: "Have there been reorganizations where a whole department moved at once? How were those processed?"
+        catalog: [GHR-WFR-08, GHR-WFR-07]
+        note: >-
+          Mass transfer within one legal employer. Watch the future-dated changes parameter: Oracle's
+          example excludes those assignments and reports errors (p.339), silently leaving people behind.
+      - id: HRS-40
+        text: "When an annual collective-agreement increase applies, how are the changes made today - one by one, or in bulk?"
+        catalog: [GHR-WFR-07]
+        note: >-
+          Mass assignment change. PREREQUISITE: the spreadsheet route needs ADF Desktop Integration
+          installed and Excel VBA trust enabled (p.338) - a managed-desktop request with lead time.
+      - id: HRS-41
+        text: "Can a worker request a change to their own assignment (for example a change in hours)? Who approves it?"
+        catalog: [GHR-EMP-06, GHR-EMP-04]
+        note: >-
+          Scope of self-service assignment changes. See HRS-80 for the pay consequence, which is the
+          named risk for this flow.
+      - id: HRS-80
+        text: "When a worker's hours change, what happens to their pay today, and who makes the change to their salary record?"
+        catalog: [GHR-EMP-06, GHR-EMP-04]
+        note: >-
+          Split from HRS-41. NAMED RISK: Oracle does NOT automatically update salary when a self-service
+          request changes an attribute that affects it, such as hours, FTE, grade or location (p.160).
+          Someone must create the salary change manually at the same effective date.
+      - id: HRS-42
+        text: "Do any workers report to more than one manager - a line manager plus a project or functional manager?"
+        catalog: [GHR-EMP-08]
+        note: >-
+          Matrix managers. Adding one grants that manager view-and-track access to the worker's
+          assignment, so it is a security decision as well as an org-chart one.
+      - id: HRS-43
+        text: "How are a manager's direct reports moved when that manager leaves or changes role? Is it done before or after the change takes effect?"
+        catalog: [GHR-LCY-13, GHR-EMP-07]
+        note: >-
+          Oracle reassigns only LINE reports inside a termination or resignation; other report types must
+          be moved beforehand. The task also does NOT provision manager roles (p.258).
+      - id: HRS-44
+        text: "When someone becomes a manager for the first time, how do they get the access they need to manage their team?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-USR-02, GHR-LCY-13, ISC-PRR-01]
+        note: >-
+          Follows directly from the gap above: manager roles come from role provisioning rules, not from
+          the Direct Reports task. Easy to miss in every reorganization.
+      - id: HRS-45
+        text: "How often does an employment start date turn out to be wrong, and how is it corrected today?"
+        catalog: [GHR-EMP-11, GHR-EMP-03]
+        note: >-
+          The correction toolkit, heavily used after go-live and after conversion. Changing an effective
+          date RESETS changes entered so far unless ORA_PER_EMP_RETAIN_CHANGES is enabled (p.191).
+      - id: HRS-46
+        text: "What happens today when someone is recorded as hired but never actually starts (a no-show)?"
+        catalog: [GHR-EMP-03]
+        note: >-
+          Cancel work relationship. Narrow window: once an assignment is in a PAYROLL RUN it can be
+          terminated but never cancelled, and any manager relationship blocks cancellation (p.146).
+      - id: HRS-47
+        text: "If a change is waiting for approval and the person who needs to approve it is away, what happens?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-USR-03, GHR-WFR-04, GHR-TRB-01, HAP-WNA-26]
+        note: >-
+          A pending transaction LOCKS the employment record. Oracle's unlock terminates the pending
+          transaction rather than completing it, so the original change is lost (p.357).
+      - id: HRS-48
+        text: "Who should be able to cancel someone else's pending change to unblock a record? (Cancelling discards the change; it is not applied.)"
+        catalog: [GHR-TRB-01]
+        note: CONTROL QUESTION, following from HRS-47. The change is discarded, not applied.
+
+  - name: Departures
+    questions:
+      - id: HRS-49
+        text: "Walk us through a resignation today, from the worker's notice to their last day. Who records it?"
+        catalog: [GHR-LCY-14]
+        note: >-
+          Oracle defaults the resignation date to the notification date plus the notice period on the
+          assignment (p.263), which should be tested against each agreement.
+      - id: HRS-50
+        text: "Walk us through an employer-initiated termination - layoff, end of contract, retirement, dismissal. Who approves each kind?"
+        catalog: [GHR-LCY-15]
+        note: >-
+          Confirms hr_termination_version indirectly. The V2/V3 choice changes the UI, the security model
+          and single-assignment behaviour (p.266).
+        confirms_facts: [hr_termination_version]
+      - id: HRS-51
+        text: "When someone leaves, how quickly must their system access be removed? Does that differ for a dismissal?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-LCY-15, GHR-USR-02, ISC-MAU-01]
+        note: >-
+          Oracle allows immediate revocation or next-day, set through the ReviewUserAccess attribute via
+          HDL or HSDL; with no value passed the account simply becomes inactive after termination (p.264).
+      - id: HRS-52
+        text: "What is paid out on termination (vacation, banked time, severance), and who calculates it?"
+        catalog: [GHR-LCY-15]
+        note: >-
+          Oracle requires post-termination earnings to be associated with a NONRECURRING element (p.266).
+          A Track B dependency and a live municipal case.
+      - id: HRS-53
+        text: "How often is a termination reversed - entered in error, rescinded, or overturned at grievance or arbitration? What has to be put back?"
+        catalog: [GHR-LCY-16]
+        note: >-
+          Oracle restores statuses, reprovisions previous roles and restores the user account, and names
+          Refresh Manager Hierarchy as the remedy if the person does not reappear (p.357).
+      - id: HRS-54
+        text: "If someone holds two roles and leaves only one of them, how is that handled today?"
+        catalog: [GHR-LCY-15, GHR-EMP-02]
+        note: >-
+          Ending one assignment is not the same as terminating the work relationship, and where several
+          relationships all end, the PRIMARY one must be terminated LAST (p.264).
+
+  - name: Onboarding and Offboarding Checklists
+    questions:
+      - id: HRS-81
+        text: "Besides the HR record itself, what does a new hire need to get done in their first days and weeks (for example forms, equipment, building access, training)? Who is responsible for each item, and how is it tracked today?"
+        catalog: [GHR-JRN-01, GHR-JRN-02]
+        note: >-
+          Produces the task list for the onboarding journey. Oracle's mechanism is a journey template
+          with tasks, a performer and owner for each, and due dates (GHR-JRN-01). Use the Onboarding
+          category: Enterprise Onboarding is no longer recommended once Journeys is on (p.7 of the
+          Journeys guide). Oracle suggests no more than 20 tasks in one journey (p.65).
+      - id: HRS-82
+        text: "Do new hires receive any forms or tasks before their first day? If so, how do they receive them today, for example if they do not yet have a City email address?"
+        catalog: [GHR-JRN-02]
+        note: >-
+          PREBOARDING. An external candidate cannot see any journey until they become a pending worker
+          (p.16), and a pending worker has no corporate email, so journey emails reach the home address only
+          if ORA_PER_CHECKLIST_NOTIFY_HOME_EMAIL is Y. Those emails are not actionable: the worker has to
+          sign in to complete a task (p.175).
+      - id: HRS-83
+        text: "When someone leaves, what has to be done besides the HR record (for example returning equipment, removing access, final documents, an exit interview)? Who is responsible for each item?"
+        catalog: [GHR-JRN-03]
+        note: >-
+          Oracle gives offboarding little detail, so this question supplies the task list and the owners
+          (GHR-JRN-03). Oracle only maps the Termination and Resignation actions to the Off boarding
+          category (p.15 of the Journeys guide).
+      - id: HRS-86
+        text: "Does the departing person need to take part in any of these items after their last day? If so, until when does their access have to stay in place?"
+        catalog: [GHR-JRN-03, GHR-LCY-15]
+        note: >-
+          Split from HRS-83. TEST RISK: after termination the user account goes inactive unless access is
+          kept (GHR-LCY-15, see HRS-51), so a task assigned to the departing worker may not be actionable
+          after the last day. Journey email to a person with only terminated work relationships goes to the
+          home email and is not actionable (p.175).
+      - id: HRS-85
+        text: "How long must a completed onboarding or offboarding checklist be kept as a record, and who needs to be able to see it afterward?"
+        catalog: [GHR-JRN-05, GHR-JRN-01]
+        note: >-
+          Journeys archive after 12 months and purge after 12 months by default, set per template (p.184).
+          Document records, questionnaires and attachments are NOT purged with the journey (p.183), so their
+          retention is a separate decision at GHR-DOC-03. Pair with HRS-58 and the hr_records_retention fact.
+
+  - name: Personal Information and Privacy
+    questions:
+      - id: HRS-55
+        text: "What personal information can a worker update themselves today, and what must go through HR?"
+        catalog: [GHR-PER-06, GHR-PER-01]
+        note: Scope of self-service, with a direct workload consequence for HR.
+      - id: HRS-56
+        text: "How are emergency contacts and dependants recorded, and who can see them?"
+        catalog: [GHR-PER-07]
+        note: >-
+          A contact gets their OWN permanent person record automatically (p.225). Editing a contact's
+          personal information needs PER_CONTACT_PERSON_PII_MANAGEMENT_DUTY.
+      - id: HRS-57
+        text: "How are disability disclosures and accommodation requests recorded today, and who may see them?"
+        catalog: [GHR-PER-08]
+        note: >-
+          AODA and the duty to accommodate. Oracle holds equipment requirements, accommodation requests
+          and attachments; categories are predefined per country and extendable.
+      - id: HRS-58
+        text: "Is there a records retention schedule for HR records? How long must each kind of document be kept, and what happens at the end of that period?"
+        catalog: [GHR-DOC-03, GHR-PER-05]
+        note: >-
+          Confirms hr_records_retention. THE HARD TRUTH: person records are never terminated and almost
+          nothing can be deleted, so retention is met by archive and purge PER DOCUMENT TYPE, not by
+          deleting people.
+        confirms_facts: [hr_records_retention]
+      - id: HRS-59
+        text: "What documents are held on an employee's file today (certificates, licences, police checks, medical notes, discipline)? Which of them have an expiry date that someone has to watch?"
+        catalog: [GHR-DOC-01, GHR-DOC-05]
+        note: >-
+          Document types drive security, approval and retention, so this question produces the document
+          type list. Expiry metadata is what makes licence currency reportable.
+      - id: HRS-60
+        text: "How do you respond today to a freedom-of-information request or a union request for someone's file?"
+        catalog: [GHR-DOC-02]
+        note: >-
+          Mass download is the route, but Oracle requires either a document type or a person - never all
+          of both (p.299).
+      - id: HRS-61
+        text: "Do you need to know who has looked at a sensitive HR record, not just who changed it? Who would review that?"
+        catalog: [GHR-DOC-04]
+        note: >-
+          Sensitive Data Access Audit covers the Document Records and Mass Download pages. Needs an owner
+          and a review cadence or the log is written and never read.
+      - id: HRS-62
+        text: "Does the business need addresses validated against Canada Post format? How clean are the addresses in the system you are migrating from?"
+        catalog: [GHR-PER-04]
+        note: >-
+          CONVERSION FINDING: validation runs only for UI entry. Addresses loaded by HDL or REST are NOT
+          validated (p.135), so the Validate Geographies process belongs in the conversion plan.
+      - id: HRS-63
+        text: "Are there people whose records must be restricted from general HR view (for example senior officials, or staff with safety concerns)?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [GHR-PER-09, GHR-AOR-01, ISC-PSP-01]
+        note: >-
+          Feeds the security profile design. Related: sharing data access is ALL OR NOTHING in Oracle,
+          with no attribute-level choice (p.131).
+      - id: HRS-64
+        text: "Does anyone ever need temporary access to another person's record, for example a receiving manager during a transfer? How is that granted and taken away today?"
+        catalog: [GHR-PER-09]
+        note: >-
+          CRITICAL CONTROL: Oracle's bulk revoke cannot remove a share with a BLANK expiration date - it
+          will never be revoked (p.132). Treat a blank expiry as a policy breach.
+      - id: HRS-65
+        text: "Do managers or HR need to compare two people's records side by side (for example for a competition or a pay review)?"
+        catalog: [GHR-PER-10]
+        note: Comparison feature; low risk, asked for coverage.
+      - id: HRS-66
+        text: "Does the business use preferred or chosen names that differ from legal names? Where must the legal name still be used?"
+        catalog: [GHR-PER-01]
+        note: >-
+          A live policy question in the Ontario public sector. Oracle distinguishes global and local
+          names (p.123).
+
+  - name: Security, Responsibility and Access
+    questions:
+      - id: HRS-67
+        text: "Is HR delivered centrally, or does each service area have its own HR representative? Which employees does each representative look after?"
+        catalog: [GHR-AOR-01, GHR-AOR-04]
+        note: >-
+          IMPORTANT: assigning an area of responsibility does NOT by itself control which records someone
+          can see (p.199). A matching security profile must be built, or the AOR is only a label.
+      - id: HRS-68
+        text: "When an HR representative changes role or leaves, how is their coverage reassigned today?"
+        catalog: [GHR-AOR-02, GHR-AOR-03]
+        note: >-
+          Autoprovisioning keeps responsibilities aligned to assignments and end-dates them on transfer
+          or termination. The Bypass Preview setting decides whether bulk access changes get reviewed.
+      - id: HRS-69
+        text: "Should employees be able to see who their HR representative is?"
+        catalog: [GHR-AOR-01]
+        note: The Include in work contacts option (p.199).
+
+  - name: Reporting, Search and Planning
+    questions:
+      - id: HRS-70
+        text: "What do managers and HR most often need to look up about a worker, and where do they go for it today?"
+        catalog: [GHR-WFR-01, GHR-EMP-10]
+        note: Directory and person spotlight, plus the worker's own employment information view.
+      - id: HRS-71
+        text: "Is an organization chart published, and who maintains it? Should vacant positions appear on it?"
+        catalog: [GHR-WFR-02]
+        note: Vacancy display interacts directly with the position model.
+      - id: HRS-72
+        text: "Do managers need to search staff by skill, licence, certification or language (for example to find a qualified operator)? Who should be able to see those details?"
+        catalog: [GHR-WFR-03]
+        note: >-
+          PRIVACY DECISION: Oracle indexes restricted information such as competencies, licences and
+          education, and includes it in results when the searcher is a LINE MANAGER (p.316).
+      - id: HRS-73
+        text: "Would the business use a staff directory with profiles and photos, or is a simple lookup enough?"
+        catalog: [GHR-WFR-05, GHR-WFR-06]
+        note: >-
+          Connections overlaps Directory; Oracle itself documents when to use which (p.325). Pick one
+          rather than deploying both. Activity Centers affect adoption and training, not data.
+      - id: HRS-74
+        text: "Who plans reorganizations and budget-season staffing changes, and what tool do they use today?"
+        catalog: [GHR-WDA-01]
+        note: >-
+          Workforce Modeling is a sandbox based on the manager or position hierarchy. Models can drift
+          from live data, so treat them as short-lived.
+      - id: HRS-75
+        text: "What HR reports are produced regularly, for whom, and how often (headcount, full-time equivalents, vacancy, turnover, seniority lists)?"
+        catalog: [GHR-WDA-02, GHR-WFR-04]
+        note: >-
+          Builds the report inventory. OTBI-based. Pair with the FTE and headcount definitions, which
+          Oracle calculates from working hours, headcount and standard hours.
+      - id: HRS-76
+        text: "How is an individual's working schedule recorded today - a standard week, a rotating shift pattern, or something else? Does it vary by agreement?"
+        catalog: [GHR-WFR-09]
+        note: >-
+          Core HR holds only the basic work schedule; shift and overtime rules belong to Time and Labor
+          in Track F. Oracle resolves published schedule, then employment work week, then primary
+          work schedule.
+      - id: HRS-77
+        text: "How many people work for the business in total, split by permanent full-time, permanent part-time, casual and seasonal? What is the busiest hiring month?"
+        catalog: [GHR-LCY-03, GHR-EMP-04, GHR-WDA-02]
+        note: Volumes for sizing, conversion and the seasonal rehire peak.
+      - id: HRS-78
+        text: "Is there anything about how HR works at the business that you think an outside system would get wrong?"
+        catalog: [GHR-LCY-02, GHR-EMP-02]
+        note: >-
+          Deliberate open question at the end. In the AR and AP workshops the equivalent question
+          surfaced more gaps than several targeted ones.

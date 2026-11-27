@@ -1,0 +1,284 @@
+# Process catalog -- Supply Chain Financial Orchestration (FOS). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: FOS
+  name: Supply Chain Financial Orchestration
+  product: Oracle Fusion Cloud SCM
+  title: Using Supply Chain Financial Orchestration
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauso/using-supply-chain-financial-orchestration.pdf
+  source_part_no: G59765-01
+  source_file: fauso_26d_using-supply-chain-financial-orchestration.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauso/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: FOS-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: FOS-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: FOS-INT
+  name: Introduction
+  chapter: 1
+  page: 1
+  processes:
+  - id: FOS-INT-01
+    name: Overview of Supply Chain Financial Orchestration
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FOS-INT-02
+    name: Global Procurement
+    page: 2
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source describes how the application identifies the flow when a purchase order is created; no administrator procedure is given here."
+    steps:
+      - {id: S01, name: Purchase order created directly or from a requisition, type: startEvent, lane: SYS_PO, page: 3, next: [S02]}
+      - {id: S02, name: "Check whether a financial orchestration flow exists for the receiving business unit, using qualifiers such as purchasing category or supplier site", type: serviceTask, lane: SYS_PO, page: 3, next: [S03]}
+      - {id: S03, name: "Does an applicable financial orchestration flow exist?", type: exclusiveGateway, lane: SYS_PO, page: 3, next: [{to: S04, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S04, name: Create the purchase order with the sold-to legal entity specified in the flow, type: serviceTask, lane: SYS_PO, page: 3, notes: The sold-to business unit owns the supplier liability and may route through financial intermediaries., next: [S05]}
+      - {id: S05, name: View the flow and the purchasing trade organization on the schedule of the purchase order line, type: userTask, lane: PROC_APP_ADMIN, page: 3, next: [E01]}
+      - {id: E01, name: Global procurement purchase order created with its orchestration flow, type: endEvent, lane: SYS_PO, page: 3}
+      - {id: E02, name: Purchase order created without a financial orchestration flow, type: endEvent, lane: SYS_PO, page: 3}
+  - id: FOS-INT-03
+    name: How can I identify the financial orchestration flow for global procurement?
+    page: 3
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FOS-INT-04
+    name: Consigned Inventory in Global Procurement
+    page: 3
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Global procurement purchase order created for supplier consigned inventory, type: startEvent, lane: SYS_PO, page: 3, next: [S02]}
+      - {id: S02, name: Ignore the purchase order receipt transaction for the orchestration flow, type: serviceTask, lane: SYS_PO, page: 3, notes: "The same flow, defined with the procurement business process type, serves consigned and regular global procurement.", next: [S03]}
+      - {id: S03, name: Generate the Transfer to Owned transaction in Inventory when consigned goods are consumed, type: serviceTask, lane: SYS_PO, page: 3, next: [S04]}
+      - {id: S04, name: Generate financial orchestration tasks at the time of consumption, type: serviceTask, lane: SYS_FIN, page: 3, next: [S05]}
+      - {id: S05, name: "Are the goods transferred back to consigned?", type: exclusiveGateway, lane: SYS_PO, page: 3, next: [{to: S06, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S06, name: Generate reverse financial orchestration tasks, type: serviceTask, lane: SYS_FIN, page: 3, next: [E01]}
+      - {id: E01, name: Consigned global procurement orchestrated at consumption, type: endEvent, lane: SYS_FIN, page: 3}
+  - id: FOS-INT-05
+    name: Consigned Inventory in Internal Transfers
+    page: 3
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Supplier consigned inventory transferred between inventory organizations without an ownership change, type: startEvent, lane: SYS_PO, page: 3, next: [S02]}
+      - {id: S02, name: "Is the transfer to owned transaction generated in an organization other than the receiver organization?", type: exclusiveGateway, lane: SYS_PO, page: 3, next: [{to: S03, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S03, name: Check whether a financial orchestration flow exists between the profit center business units of the receiving and consuming organizations, type: serviceTask, lane: SYS_PO, page: 3, next: [S04]}
+      - {id: S04, name: "Does an internal transfer flow exist?", type: exclusiveGateway, lane: SYS_PO, page: 3, next: [{to: S05, label: "Yes"}, {to: E02, label: "No"}]}
+      - {id: S05, name: Generate financial orchestration tasks for the internal transfer at the time of consumption, type: serviceTask, lane: SYS_FIN, page: 3, notes: "If the inventory belongs to a global procurement purchase order, the global procurement and internal transfer tasks are both triggered at consumption and the shipment and receipt transactions are ignored (page 4).", next: [E01]}
+      - {id: E01, name: Internal transfer of consigned inventory orchestrated, type: endEvent, lane: SYS_FIN, page: 4}
+      - {id: E02, name: No internal transfer orchestration tasks generated, type: endEvent, lane: SYS_PO, page: 3}
+  - id: FOS-INT-06
+    name: Global Shipments
+    page: 4
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Sales order line created for a customer, type: startEvent, lane: SYS_PO, page: 4, next: [S02]}
+      - {id: S02, name: "Is a selling profit center entered on the order line?", type: exclusiveGateway, lane: SYS_PO, page: 4, next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: Use the profit center business unit on the order line as the selling business unit, type: serviceTask, lane: SYS_PO, page: 4, next: [S05]}
+      - {id: S04, name: Use the business unit on the order header as the selling business unit, type: serviceTask, lane: SYS_PO, page: 4, next: [S05]}
+      - {id: S05, name: Route the sale through one or more financial intermediaries in the orchestration flow, type: serviceTask, lane: SYS_FIN, page: 4, notes: The selling business unit legally owns the sale and differs from the plant or warehouse that ships the goods., next: [E01]}
+      - {id: E01, name: Global shipment orchestrated, type: endEvent, lane: SYS_FIN, page: 4}
+  - id: FOS-INT-07
+    name: Global Drop Shipments
+    page: 4
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Customer places an order for a drop shipped product, type: startEvent, lane: SYS_PO, page: 4, next: [S02]}
+      - {id: S02, name: Identify the requisition organization from the relationship configured on the Manage Drop Ship Financial Flow page, type: serviceTask, lane: SYS_PO, page: 4, notes: Rules can be based on attributes such as item category., next: [S03]}
+      - {id: S03, name: Seller issues a purchase order for the item with instructions for the supplier to ship directly to the customer, type: serviceTask, lane: SYS_PO, page: 4, next: [S04]}
+      - {id: S04, name: "Route the orchestration flow of the drop shipment through one or more business units, within or across legal entities", type: serviceTask, lane: SYS_FIN, page: 4, next: [E01]}
+      - {id: E01, name: Global drop shipment orchestrated, type: endEvent, lane: SYS_FIN, page: 4}
+  - id: FOS-INT-08
+    name: How can I identify the requisition organizations for drop shipment?
+    page: 4
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FOS-INT-09
+    name: Global Nonshippable Sales
+    page: 5
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Nonshippable (bill-only) sales to be orchestrated", type: startEvent, lane: PROC_APP_ADMIN, page: 5, next: [S02]}
+      - {id: S02, name: Define the transfer pricing rules, type: userTask, lane: PROC_APP_ADMIN, page: 5, next: [S03]}
+      - {id: S03, name: Create documentation and accounting rules with Trade Distributions deselected and Inter Company Invoices enabled, type: userTask, lane: PROC_APP_ADMIN, page: 5, next: [S04]}
+      - {id: S04, name: "Create the financial orchestration flow, specify the charge account for the intercompany payables invoice on the Buy and Sell Terms tab, and specify the financial route", type: userTask, lane: PROC_APP_ADMIN, page: 5, notes: No buying or selling trade organization is specified because none is relevant., next: [S05]}
+      - {id: S05, name: Treat the order as fulfilled when the sales order line is closed, type: serviceTask, lane: SYS_PO, page: 5, next: [S06]}
+      - {id: S06, name: "Generate intercompany invoices only, with no cost accounting entries", type: serviceTask, lane: SYS_FIN, page: 5, next: [E01]}
+      - {id: E01, name: Nonshippable sale orchestrated, type: endEvent, lane: SYS_FIN, page: 5}
+  - id: FOS-INT-10
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: FOS-FOP
+  name: Financial Orchestration Process
+  chapter: 2
+  page: 7
+  processes:
+  - id: FOS-FOP-01
+    name: Financial Orchestration Events
+    page: 7
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source is a table of ownership change events per business process; it is modelled as the decision it supports."
+    steps:
+      - {id: S01, name: Ownership of goods changes from one profit center business unit to another, type: startEvent, lane: SYS_PO, page: 7, next: [S02]}
+      - {id: S02, name: "Which business process and flow direction applies?", type: exclusiveGateway, lane: SYS_PO, page: 7, next: [{to: S03, label: Forward flow}, {to: S04, label: Return flow}]}
+      - {id: S03, name: "Raise the forward ownership change event for the process (PO Receipt, Transfer to Owned, Interorganization Shipment or Receipt, Transfer Order Shipment or Receipt, Sales Order Shipment, ASN from Supplier or Supplier Invoice match, Order Fulfillment Line Close)", type: serviceTask, lane: SYS_PO, page: 7, next: [E01]}
+      - {id: S04, name: "Raise the return ownership change event for the process (PO Return, Transfer to Consigned, Return Transfer Order Shipment or Receipt, Return Material Authorization Receipt)", type: serviceTask, lane: SYS_PO, page: 7, notes: "Internal organization transfer, drop shipment and nonshippable processes have no return event.", next: [E01]}
+      - {id: E01, name: Financial orchestration tasks generated for the ownership change, type: endEvent, lane: SYS_FIN, page: 7}
+  - id: FOS-FOP-02
+    name: Financial Orchestration Tasks
+    page: 8
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Ownership change documented in the financial orchestration flow, type: startEvent, lane: SYS_FIN, page: 8, next: [S02]}
+      - {id: S02, name: "Generate trade events in Cost Management to accrue intercompany liability, value in-transit inventory and account intercompany cost of goods sold", type: serviceTask, lane: SYS_FIN, page: 8, next: [S03]}
+      - {id: S03, name: "Are intercompany invoices configured in the documentation and accounting rules?", type: exclusiveGateway, lane: SYS_FIN, page: 8, notes: "Optional for all transactions except nonshippable sales, where they are required.", next: [{to: S04, label: "Yes"}, {to: E02, label: "No, trade events account for intercompany receivables and payables"}]}
+      - {id: S04, name: Run Import AutoInvoice with Transaction Source ORA_Supply Chain Financial Orchestration to create the intercompany receivables invoice, type: serviceTask, lane: SYS_FIN, page: 8, next: [S05]}
+      - {id: S05, name: "Update Intercompany Receivables Invoice Import Details is triggered automatically, or run manually with the Import AutoInvoice Process ID, to refresh the orchestration tasks", type: serviceTask, lane: SYS_FIN, page: 8, next: [S06]}
+      - {id: S06, name: Run Import Payables Invoices with Source Supply Chain Financial Flow Orchestration to create the intercompany payables invoice, type: serviceTask, lane: SYS_FIN, page: 8, next: [E01]}
+      - {id: E01, name: Intercompany invoices generated, type: endEvent, lane: SYS_FIN, page: 8}
+      - {id: E02, name: Orchestration documented through trade events only, type: endEvent, lane: SYS_FIN, page: 8}
+  - id: FOS-FOP-03
+    name: Financial Orchestration Category
+    page: 9
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Financial orchestration categories needed for qualifiers, type: startEvent, lane: PROC_APP_ADMIN, page: 9, next: [S02]}
+      - {id: S02, name: "In Setup and Maintenance, select the Manufacturing and Supply Chain Materials Management offering, functional area Catalogs, task Manage Functional Area Catalogs", type: userTask, lane: PROC_APP_ADMIN, page: 9, next: [S03]}
+      - {id: S03, name: Associate a product catalog with the Supply Chain Financial Orchestration functional area, type: userTask, lane: PROC_APP_ADMIN, page: 9, next: [S04]}
+      - {id: S04, name: Select the financial orchestration category when creating a financial orchestration qualifier, type: userTask, lane: PROC_APP_ADMIN, page: 9, notes: "In an intercompany sales order, the category can be set up for the sales order item.", next: [E01]}
+      - {id: E01, name: Financial orchestration category available for qualifiers, type: endEvent, lane: PROC_APP_ADMIN, page: 9}
+- id: FOS-MFO
+  name: Monitor Financial Orchestration
+  chapter: 3
+  page: 11
+  processes:
+  - id: FOS-MFO-01
+    name: Event Types in Supply Chain Financial Orchestration Flows
+    page: 11
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source lists the event types by process in tables; the flow shows how an event is raised, not each event type."
+    steps:
+      - {id: S01, name: Supply chain event occurs in Logistics or Accounts Payable, type: startEvent, lane: SYS_PO, page: 11, next: [S02]}
+      - {id: S02, name: "Which process raised the event?", type: exclusiveGateway, lane: SYS_PO, page: 11, next: [{to: S03, label: Procurement}, {to: S04, label: Shipment}, {to: S05, label: Internal transfer}, {to: S06, label: Drop ship}, {to: S07, label: Nonshippable sales}]}
+      - {id: S03, name: "Raise PO Receipt or Transfer to Owned (forward), or Return to Supplier or Transfer to Consigned (return)", type: serviceTask, lane: SYS_PO, page: 11, next: [E01]}
+      - {id: S04, name: "Raise Sales Order Shipment (forward) or Return Material Authorization Delivery (return)", type: serviceTask, lane: SYS_PO, page: 11, next: [E01]}
+      - {id: S05, name: "Raise Interorganization Shipment or Receipt (forward), or their returns and Return for Scrap (return)", type: serviceTask, lane: SYS_PO, page: 12, next: [E01]}
+      - {id: S06, name: "Raise Interorganization Shipment, ASN from Supplier or Accounts Payable Invoice Match (forward), or ASN Cancellation (return)", type: serviceTask, lane: SYS_PO, page: 12, next: [E01]}
+      - {id: S07, name: Raise Sales Order Fulfillment Line Close once the last orchestration task for the line is complete, type: serviceTask, lane: SYS_PO, page: 13, next: [E01]}
+      - {id: E01, name: Event available to trigger financial orchestration tasks, type: endEvent, lane: SYS_FIN, page: 13}
+  - id: FOS-MFO-02
+    name: Event Statuses in Supply Chain Financial Orchestration
+    page: 13
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Orchestration status needs to be checked, type: startEvent, lane: PROC_APP_ADMIN, page: 13, next: [S02]}
+      - {id: S02, name: View the orchestration status or search events by status, type: userTask, lane: PROC_APP_ADMIN, page: 13, next: [S03]}
+      - {id: S03, name: "Which status does the event have?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 13, next: [{to: E01, label: Not Used}, {to: E02, label: Not Started}, {to: E03, label: In Progress}, {to: E04, label: Completed}]}
+      - {id: E01, name: Event not used for orchestration of the financial flow, type: endEvent, lane: PROC_APP_ADMIN, page: 13}
+      - {id: E02, name: Task execution not started for the event, type: endEvent, lane: PROC_APP_ADMIN, page: 13}
+      - {id: E03, name: One or more tasks for costing distributions or invoice generation have started, type: endEvent, lane: PROC_APP_ADMIN, page: 13}
+      - {id: E04, name: "All costing, accounting and intercompany invoice tasks for the event are completed", type: endEvent, lane: PROC_APP_ADMIN, page: 13}
+  - id: FOS-MFO-03
+    name: Business Units in Supply Chain Financial Orchestration
+    page: 13
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source defines the business unit roles; it gives no procedure, so the flow stops at identifying the units that apply."
+    steps:
+      - {id: S01, name: Orchestration flow involves business units, type: startEvent, lane: PROC_APP_ADMIN, page: 13, next: [S02]}
+      - {id: S02, name: "Identify the buying business unit, a profit center unit acting as buyer in the buy and sell relationship", type: userTask, lane: PROC_APP_ADMIN, page: 13, next: [S03]}
+      - {id: S03, name: Identify the selling and shipping business units for shipment flows and internal transfers, type: userTask, lane: PROC_APP_ADMIN, page: 13, next: [S04]}
+      - {id: S04, name: Identify the receiving business unit for procurement flows and internal transfers, type: userTask, lane: PROC_APP_ADMIN, page: 13, next: [E01]}
+      - {id: E01, name: Business units identified for the flow, type: endEvent, lane: PROC_APP_ADMIN, page: 13}
+  - id: FOS-MFO-04
+    name: What's a Transaction Number?
+    page: 14
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: FOS-MFO-05
+    name: Manage Event Exceptions
+    page: 14
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Events met an error during execution of the financial flow, type: startEvent, lane: SYS_FIN, page: 14, next: [S02]}
+      - {id: S02, name: Open the Monitor Financial Orchestration Execution page, type: userTask, lane: PROC_APP_ADMIN, page: 14, next: [S03]}
+      - {id: S03, name: "Which reprocessing action is needed?", type: exclusiveGateway, lane: PROC_APP_ADMIN, page: 14, next: [{to: S04, label: Selected events}, {to: S05, label: All events in the results}, {to: S06, label: Return flow events}]}
+      - {id: S04, name: Submit Selected to reprocess the events with errors, type: userTask, lane: PROC_APP_ADMIN, page: 14, next: [E01]}
+      - {id: S05, name: Submit All to reprocess every event with an exception, type: userTask, lane: PROC_APP_ADMIN, page: 14, next: [E01]}
+      - {id: S06, name: Submit Unreferenced to submit referenced return events as unreferenced events, type: userTask, lane: PROC_APP_ADMIN, page: 14, next: [E01]}
+      - {id: E01, name: Events resubmitted, type: endEvent, lane: PROC_APP_ADMIN, page: 14, notes: Submit Selected and Submit All can also be scheduled with the Submit Financial Orchestration Events process.}

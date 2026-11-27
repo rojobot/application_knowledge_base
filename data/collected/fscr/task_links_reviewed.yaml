@@ -1,0 +1,745 @@
+# Setup task links set by hand (BACKLOG OCP-04). These win over the matcher in local/viewer/fscr_tasks.py.
+#
+# tasks:
+#   <Oracle task code>:            for example PER_MANAGE_DEPARTMENT; applies to every occurrence of the task
+#     links: [L3, L3/step, ...]    the Hub processes or steps the task configures; [] when it configures no Hub process
+#     note: why                    who reviewed it and why, in a few words
+#
+# After an edit, run: python local/viewer/fscr_tasks.py --project <FSCR project folder>
+tasks:
+  # Finance setup that HCM tasks lists use; the Hub models it in CFG and PCS, so these are not common setup (2026-11-17).
+  GL_MANAGE_CHART_OF_ACCOUNTS_VALUE_SETS:
+    links: [CFG-ENT-02/S09]
+    note: Chart of accounts value set; Claude review against cfg.yaml step names
+  GL_MANAGE_CHART_OF_ACCOUNTS_VALUE_SET_VALUES:
+    links: [CFG-ENT-02/S10]
+    note: Values of the chart of accounts value set; Claude review
+  FND_MANAGE_CURRENCIES:
+    links: [CFG-ENT-06]
+    note: Currencies are part of accounting calendars, currencies and rates; Claude review
+  GL_MANAGE_REPORTING_CURRENCIES:
+    links: [PCS-SET-02/S02]
+    note: Reporting currencies are named in the costing prerequisites (ledger setup); Claude review
+  XLA_MANAGE_SUBLEDGER_ACCOUNTING_PROFILE_OPTIONS:
+    links: [PCS-SET-02/S03]
+    note: Subledger Accounting options for payroll; Claude review
+  ORA_PAY_PAYROLL_COSTING_VALUE_SETS:
+    links: [PCS-SET-04/S03]
+    note: Create the payroll costing value sets; Claude review
+  PAY_MANAGE_KEY_FLEXFIELD_FOR_COST_ALLOCATION:
+    links: [PCS-SET-04/S02, PCS-SET-04/S04]
+    note: Plan and define the Cost Allocation Key Flexfield; Claude review
+  # The proposed and unlinked tasks of draft-impl-project-2026-11-14, reviewed against the catalog YAML in four groups
+  # (payroll and HR; benefits and absence; learning and recruiting; HCM tool, compensation, security, performance and
+  # talent), 2026-11-17. Uncertain calls are named in the notes.
+  ASXS_MANAGE_DUTIES:
+    links:
+    - ISC-CEJ-08
+    - ISC-RPR-19
+    - ISC-IHS-06
+    note: copy, edit and define duty roles in the Security Console; Claude review 2026-11-17
+  ASXS_MANAGE_JOB_ROLES:
+    links:
+    - ISC-CEJ-04
+    - ISC-CEJ-05
+    - ISC-CEJ-07
+    - ISC-RPR-16
+    - ISC-RPR-18
+    note: copy, edit or create job and abstract roles in the Security Console; Claude review 2026-11-17
+  BEN_MANAGE_BENEFIT_GROUPS:
+    links:
+    - BEN-BIO-03/S04
+    - BEN-EPB-10/S01
+    note: steps that define benefit groups; assignment and eligibility steps dropped; Claude review 2026-11-17
+  BEN_MANAGE_BENEFIT_RATES:
+    links:
+    - BEN-RCC-09/S03
+    - BEN-BIO-03/S25
+    - BEN-RCC-24
+    - BEN-VRP-02/S02
+    note: Manage Benefit Rates task for standard and variable rates, including workbook; dropped eligibility-profile and element candidates; Claude review 2026-11-17
+  BEN_MANAGE_BENEFIT_SERVICE_AREA:
+    links:
+    - BEN-BIO-03/S16
+    - BEN-EPB-11/S06
+    - BEN-IWL-04/S02
+    note: define benefit service areas, on the page or in the integrated workbook; Claude review 2026-11-17
+  BEN_MANAGE_LEGAL_ENTITY_INFORMATION:
+    links:
+    - BEN-BIO-03/S09
+    - BEN-BRL-05/S03
+    - BEN-BRL-04/S02
+    note: Configure Default Benefits Relationships task steps; Claude review 2026-11-17
+  BEN_MANAGE_REGULATIONS:
+    links:
+    - BEN-BIO-03/S03
+    - BEN-BRL-03/S03
+    - BEN-IWL-02/S03
+    note: record regulations on the page or in the integrated workbook; dropped lookup steps; Claude review 2026-11-17
+  CE_MANAGE_BANKS:
+    links:
+    - PYC-PPE-02/S05
+    - PYC-RUN-10/S02
+    note: steps that create banks and branches on Manage Banks; other payment-method steps dropped; Claude review 2026-11-17
+  CE_MANAGE_BANK_ACCOUNTS:
+    links:
+    - PYC-RUN-10/S02
+    note: financial institution and payment source bank account set up for direct deposit; employee account entry and report masking dropped; Claude review 2026-11-17
+  CMP_MANAGE_COMPENSATION_PLANS:
+    links:
+    - CMP-SMT-04/S03
+    - CMP-WCP-01
+    - CMP-WCC-07/S02
+    - CMP-WCP-02/S03
+    - CMP-WCP-02/S04
+    note: create and configure workforce compensation plans; Claude review 2026-11-17
+  CMP_MANAGE_INDIVIDUAL_COMPENSATION_PLANS:
+    links:
+    - CMP-SMT-02/S06
+    - CMP-ICP-02/S02
+    note: create individual compensation plans and their options; Claude review 2026-11-17
+  CMP_MANAGE_SALARY_BASIS:
+    links:
+    - CMP-SMT-01/S07
+    - CMP-BPO-03/S02
+    - CMP-ERD-08/S02
+    note: steps that create a salary basis; Claude review 2026-11-17
+  CMS_MANAGE_COMPENSATION_ITEMS:
+    links:
+    - CMP-SMT-05/S02
+    - CMP-TOC-01/S02
+    - CMP-TOC-02/S04
+    note: Manage Compensation Items for total compensation statements; Claude review 2026-11-17
+  CMS_MANAGE_GLOBAL_OPTIONS:
+    links:
+    - CMP-SMT-05/S05
+    note: total compensation statement global settings; CMP-GCS is the workforce compensation global settings task, dropped; Claude review 2026-11-17
+  CMS_MANAGE_STATEMENT_DEFINITIONS:
+    links:
+    - CMP-SMT-05/S04
+    - CMP-TCS-01
+    - CMP-TOC-06
+    - CMP-TOC-07/S03
+    note: create and configure total compensation statement definitions; Claude review 2026-11-17
+  CUSTOM_ACCESS_GROUPS:
+    links:
+    - LRN-CRL-03
+    - LRN-AUA-01/S05
+    - LRN-AUA-01/S06
+    - LRN-OLA-02/S05
+    note: create global or local access groups and dynamic access group overrides; questionnaire candidates dropped; Claude review 2026-11-17
+  CUSTOM_ALERT_INITIATOR:
+    links: []
+    note: transaction console option to alert the initiator on error is not modeled; HAP-WNA-17/S09 is the BPM on-error notify setting; Claude review 2026-11-17
+  CUSTOM_ARCHIVE_TRANSACTIONS:
+    links:
+    - HAP-WNA-13/S02
+    - HAP-WNA-13/S03
+    note: configure approval transactions for archiving and set archive periods; Claude review 2026-11-17
+  CUSTOM_AREAS_OF_RESPONSIBILITY_TEMPLATES:
+    links:
+    - GHR-AOR-03/S02
+    note: create the areas of responsibility template; Claude review 2026-11-17
+  CUSTOM_CATEGORIES:
+    links:
+    - LRN-CAD-02
+    note: category communities organize the catalog; browse steps dropped (learner self-service); Claude review 2026-11-17
+  CUSTOM_CONFIGURE_BACKGROUND_PROCESSING:
+    links:
+    - LRN-BLP-01
+    note: Background Processing in Oracle Learning (L3 with no steps yet); Claude review 2026-11-17
+  CUSTOM_CONFIGURE_EXTERNAL_PROVIDERS:
+    links:
+    - LRN-ECP-01
+    - LRN-VCP-01
+    note: external content and virtual classroom provider configuration; Claude review 2026-11-17
+  CUSTOM_CONFIGURE_LEARNING_DEFAULTS:
+    links:
+    - LRN-SED-01
+    - LRN-SED-02/S08
+    - LRN-SED-03
+    - LRN-SED-04
+    - LRN-SED-05
+    - LRN-SED-06/S02
+    note: Setup Defaults area (evaluation, catalog access and enrollment, certificate, learner and attendance defaults); Claude review 2026-11-17
+  CUSTOM_CONFIGURE_RULES:
+    links:
+    - HAP-WNA-20/S08
+    - HAP-WNA-07/S09
+    - HAP-WNA-16/S03
+    note: create or configure HCM approval rules for a task; Claude review 2026-11-17
+  CUSTOM_CONFIGURE_TASK:
+    links:
+    - HAP-WNA-02/S07
+    - HAP-WNA-03
+    - HAP-WNA-14/S03
+    - HAP-WNA-17
+    note: configure workflow task settings and approval configuration options; Claude review 2026-11-17
+  CUSTOM_CONTENT_ITEM:
+    links:
+    - TPR-PEP-04/S05
+    - TPR-UTP-01/S07
+    note: Content Item HDL object refreshed and loaded with talent profile data; Claude review 2026-11-17
+  CUSTOM_CONTENT_ITEM_RATING_DESCRIPTION_TRANSLATION:
+    links:
+    - TPR-UTP-01/S07
+    note: translation data loaded with HCM Data Loader for talent profile content; Claude review 2026-11-17
+  CUSTOM_CONTENT_ITEM_RELATIONSHIP:
+    links:
+    - TPR-UTP-01/S07
+    note: content item relationship data loaded with HCM Data Loader; Claude review 2026-11-17
+  CUSTOM_CONTENT_ITEM_TRANSLATION:
+    links:
+    - TPR-UTP-01/S07
+    note: content item translations loaded with HCM Data Loader; Claude review 2026-11-17
+  CUSTOM_COURSES:
+    links:
+    - LRN-INL-04
+    - LRN-COA-01
+    - LRN-OFA-01
+    - LRN-OFA-03
+    note: course definition and creation, with ILT and self-paced offerings managed from the course; Claude review 2026-11-17
+  CUSTOM_ENABLE_AND_DEPLOY_HRT_PROFILE_ITEMS_CONTEXT:
+    links:
+    - TPR-OTC-10/S03
+    - TPR-PEP-04/S06
+    note: enable and deploy the content section context of HRT_PROFILE_ITEMS; Claude review 2026-11-17
+  CUSTOM_EVENTS:
+    links: []
+    note: no Hub process models learning events as catalog items; candidates were alert event triggers; Claude review 2026-11-17
+  CUSTOM_EVENT_ACTION:
+    links: []
+    note: payroll event and retroactivity configuration not modelled; BEN candidates are benefits life events, wrong; Claude review 2026-11-17
+  CUSTOM_LEARNING_ASSIGNMENT_PROFILES:
+    links: []
+    note: no Hub process models learning assignment profiles; Claude review 2026-11-17
+  CUSTOM_LEARNING_PATHS:
+    links: []
+    note: no Hub process named learning paths; specializations (LRN-SPA-01) and journeys (LRN-LCC-06) are different items; Claude review 2026-11-17
+  CUSTOM_MANAGE_CLASSROOMS:
+    links:
+    - LRN-ILT-01
+    - LRN-CLL-01
+    note: ILT resources and the locations used for classroom resources; virtual classroom provider candidates dropped; Claude review 2026-11-17
+  CUSTOM_MANAGE_INSTRUCTORS:
+    links:
+    - LRN-ILT-01
+    note: instructor-led training resources; candidates only set an instructor on an offering or send alerts; Claude review 2026-11-17
+  CUSTOM_MANAGE_LEARNING_AUDIENCE_CRITERIA:
+    links:
+    - LRN-ARI-01
+    - LRN-AUA-01/S07
+    note: analysis report criteria that identify learners for access groups, assignments and initiatives; Claude review 2026-11-17
+  CUSTOM_MANAGE_RECOMMENDATION_PROFILES:
+    links:
+    - LRN-LRA-01
+    note: Learning Recommendation Administration (L3 with no steps yet); REC-OPM-09 was a wrong match; Claude review 2026-11-17
+  CUSTOM_MANAGE_TRAINING_SUPPLIERS:
+    links: []
+    note: no Hub step sets up training suppliers; LRN-DEL-01 (deep links) was a wrong match; Claude review 2026-11-17
+  CUSTOM_MANAGE_USER_GROUPS:
+    links: []
+    note: no Hub process models learning user groups; ISC-IDD-04 is identity domain user management; Claude review 2026-11-17
+  CUSTOM_OFFICIAL_COMMUNITIES:
+    links:
+    - LRN-CAD-03/S02
+    - LRN-CAD-02/S03
+    note: configure and create an official community; Claude review 2026-11-17
+  CUSTOM_PERSONAL_PAYMENT_METHOD_PREFERENCES:
+    links: []
+    note: page preference setup not modelled; nearest is PYC-PPE-02/S03 (Cash Management bank/branch profile option), a different setting; Claude review 2026-11-17
+  CUSTOM_POSITION_BUDGETS:
+    links: []
+    note: Oracle Position Budgeting feature is not modelled; GHR-JOB-08 notes say it differs from FTE/headcount budget details; Claude review 2026-11-17
+  CUSTOM_REVIEW_JOB_PROFILE_AND_POSITION_PROFILE_SYNC_LOG:
+    links:
+    - TPR-MPT-06/S08
+    note: review job to position profile sync results and logs; Claude review 2026-11-17
+  CUSTOM_SYNC_POSITION_PROFILE:
+    links:
+    - TPR-MPT-06/S01
+    - TPR-MPT-06/S04
+    note: configure and run job to position profile synchronization; Claude review 2026-11-17
+  CUSTOM_TALENT_MODEL_PROFILE_EXTRA_INFORMATION_TRANSLATION:
+    links:
+    - TPR-UTP-01/S04
+    - TPR-UTP-01/S07
+    note: additional model profile information selected on the profile type and loaded with HCM Data Loader; Claude review 2026-11-17
+  CUSTOM_TALENT_PROFILE_SYNC_LOGS:
+    links:
+    - TPR-OTC-10/S07
+    note: logs of the Sync Talent Profile Data process; log review not modeled as its own step; Claude review 2026-11-17
+  CUSTOM_TALENT_PROFILE_TRANSLATION:
+    links:
+    - TPR-UTP-01/S07
+    note: talent profile translations loaded with HCM Data Loader; Claude review 2026-11-17
+  CUSTOM_TOPICS:
+    links:
+    - LRN-CAD-02
+    note: topic communities; Claude review 2026-11-17
+  CUSTOM_VALIDATE_ATTRIBUTE_CATEGORY:
+    links:
+    - TPR-OTC-10
+    note: clean up and reactivate profile item attribute category data; Claude review 2026-11-17
+  FND_MANAGE_TERRITORIES:
+    links: []
+    note: common application setup (territory codes and names); candidates matched on territory/geography wording; Claude review 2026-11-17
+  FND_MANAGE_TIMEZONES:
+    links: []
+    note: common application setup; candidates only mention an optional time zone field; Claude review 2026-11-17
+  FND_MANAGE_TREES_AND_TREE_VERSIONS:
+    links:
+    - GHR-ORG-06/S06
+    note: generic tree task; HCM trees are built as tree versions with root and child nodes; Claude review 2026-11-17
+  GL_MANAGE_PRIMARY_LEDGERS:
+    links:
+    - CFG-ENT-07/S03
+    - PCS-SET-02/S02
+    note: create primary ledger in Financials, a payroll costing prerequisite; Claude review 2026-11-17
+  GL_SPECIFY_LEDGER_OPTIONS:
+    links:
+    - CFG-ENT-07/S04
+    - PCS-SET-02/S02
+    note: ledger options step in Financials; payroll prerequisite note names the ledger options; Claude review 2026-11-17
+  HRR_CONFIGURE_TALENT_REVIEW_DASHBOARD_OPTIONS:
+    links:
+    - TSR-TRT-05/S01
+    - TSR-TRT-06/S01
+    - TSR-TRT-07/S02
+    - TSR-TRI-01/S03
+    - TSR-TRE-04/S02
+    - TSR-INT-02/S06
+    note: steps that open the Configure Talent Review Dashboard Options task; Claude review 2026-11-17
+  HRT_MANAGE_EDUCATIONAL_ESTABLISHMENTS:
+    links:
+    - TPR-PEP-04/S04
+    note: educational establishments are kept in the Establishment item catalog template; Claude review 2026-11-17
+  HRT_MANAGE_INSTANCE_QUALIFIERS:
+    links: []
+    note: instance qualifier sets for profile content are not modeled in any Hub process; Claude review 2026-11-17
+  HRT_MANAGE_PROFILE_CONTENT_ITEMS:
+    links:
+    - TPR-PEP-04/S04
+    - TPR-PRM-02/E01
+    note: content items are the profile content library, now kept as item catalogs; recruiting content library candidates dropped (different object); Claude review 2026-11-17
+  HRT_MANAGE_PROFILE_TYPES:
+    links:
+    - TPR-TAP-01/S05
+    - TPR-TAP-01/S06
+    - TPR-MPT-01/S02
+    - TPR-PEP-01/S01
+    - TPR-PRM-02/E02
+    note: Profile Types task for person and model profile types; BEN and ISC candidates dropped; Claude review 2026-11-17
+  HRT_MANAGE_TALENT_NOTIFICATIONS:
+    links:
+    - TPR-OTC-01/S03
+    - TPR-OTC-02/S03
+    note: Talent Notifications task, Profile Management tab notification check boxes; Claude review 2026-11-17
+  HZ_MANAGE_GEOGRAPHIES:
+    links:
+    - REC-CAS-43/S02
+    - REC-CAS-44/S02
+    - TMB-OVE-01/S02
+    note: steps that add alternate location names in Manage Geographies, plus the TMB prerequisite step naming it; geography hierarchy steps dropped (separate task); Claude review 2026-11-17
+  ORA_ANC_MANAGE_ABSENCE_CATEGORIES:
+    links:
+    - ABS-ATR-01/S03
+    - ABS-AMI-02/S07
+    - ABS-AMI-04/S04
+    - ABS-AMI-01/S07
+    note: steps that create absence categories; dropped workbook step; Claude review 2026-11-17
+  ORA_ANC_MANAGE_ABSENCE_CERTIFICATIONS:
+    links:
+    - ABS-ABC-05
+    - ABS-ABC-01/S01
+    - ABS-ABC-04
+    - ABS-AMI-04/S08
+    note: create and configure absence certification requirements and their event actions; dropped spreadsheet loader step; Claude review 2026-11-17
+  ORA_ANC_MANAGE_ABSENCE_PLANS:
+    links:
+    - ABS-AAP-01
+    - ABS-QAP-01
+    - ABS-AAP-14/S02
+    - ABS-AMI-02/S05
+    - ABS-ATR-01/S05
+    - BEN-BPC-01/S01
+    note: absence plan creation by plan type, plus enabling benefits integration on the plan for selling time off; dropped eligibility and close-enrollment candidates; Claude review 2026-11-17
+  ORA_ANC_MANAGE_ABSENCE_REASONS:
+    links:
+    - ABS-AMI-01/S05
+    - ABS-AMI-02/S04
+    - ABS-AMI-04/S07
+    note: steps that create absence reasons; dropped type association and spreadsheet loader steps; Claude review 2026-11-17
+  ORA_ANC_MANAGE_ABSENCE_TYPES:
+    links:
+    - ABS-ATR-01/S02
+    - ABS-AMI-02/S06
+    - ABS-AMI-04/S03
+    - ABS-ATR-05/S02
+    - ABS-ATR-15/S04
+    note: steps that create absence types; benefits eligibility-profile candidate was wrong; Claude review 2026-11-17
+  ORA_ASE_MANAGE_SECURITY_PREFERENCES:
+    links:
+    - ISC-SEA-02/S01
+    - ISC-SEA-03/S01
+    - ISC-SEA-07/S01
+    - ISC-SAS-02/S01
+    - ISC-SAS-04/S01
+    note: user-name format, password policy and role preferences set in Manage Applications Security Preferences; Claude review 2026-11-17
+  ORA_BEN_IMPORT_PLAN_DESIGN:
+    links:
+    - BEN-BCE-02
+    - BEN-BIO-03/S33
+    - BEN-BCE-05/S06
+    note: benefit plan import process and import steps; dropped export step; Claude review 2026-11-17
+  ORA_CE_MANAGE_PAYMENT_INSTRUMENTS:
+    links: []
+    note: Cash Management payee payment instrument maintenance; no Hub step models it (employee bank entry in PYC-PPE-02/S06 is a transaction, not this setup); Claude review 2026-11-17
+  ORA_CMP_MANAGE_SALARY_RANGE_DIFFERENTIALS:
+    links:
+    - CMP-SMT-01/S04
+    - CMP-SRD-02/S02
+    - CMP-SRD-03/S04
+    note: create salary range differentials, general and zone-based; Claude review 2026-11-17
+  ORA_CMP_MAP_THIRD_PARTY_COMPENSATION_PLANS:
+    links:
+    - CMP-SMT-02/S09
+    note: individual compensation setup step to map third-party plans; Claude review 2026-11-17
+  ORA_COMPENSATION_ZONES:
+    links:
+    - CMP-SMT-01/S04
+    - CMP-SRD-03/S02
+    - CMP-SRD-03/S03
+    note: create compensation zone types and zones for zone-based range differentials; Claude review 2026-11-17
+  ORA_CONFIGURE_SENIORITY_DATES:
+    links:
+    - GHR-SEN-01/S02
+    - GHR-SEN-01/S04
+    note: GHR-SEN-01 is the Configure Seniority Dates setup (V3 migration and rule definition); adjustment and calculation candidates dropped; Claude review 2026-11-17
+  ORA_COSTING_OF_LOCATIONS:
+    links:
+    - PCS-SET-05/S04
+    note: Costing of Locations named in the cost account step; Claude review 2026-11-17
+  ORA_HRR_MANAGE_POTENTIAL_ASSESSMENT:
+    links:
+    - TSR-POA-05/S01
+    - TSR-POA-01/S05
+    - TSR-INT-02/S09
+    note: configure the potential assessment questionnaire through the Potential Assessment task; Claude review 2026-11-17
+  ORA_HTS_MANAGE_SHIFTS:
+    links: []
+    note: Workforce Scheduling enterprise shifts not modelled; TMB-WOR-06/S03 and TLB-TSC-02/S04 cover HR work shifts, a different object; Claude review 2026-11-17
+  ORA_HTS_WORK_PATTERN_TEMPLATES:
+    links: []
+    note: Workforce Scheduling work pattern templates not modelled; TMB-WOR-06/S04 covers HR work patterns for work schedules, a different object; Claude review 2026-11-17
+  ORA_HWM_MANAGE_GROUPS:
+    links:
+    - TLB-HGE-01
+    - TLB-HGE-02
+    - TLB-HGE-03
+    - TLB-SMT-01/S08
+    - TLB-TIC-01/S07
+    note: HCM group creation in Time and Labor; extract candidate only uses HCM Group as a parameter; Claude review 2026-11-17
+  ORA_HWM_MANAGE_TIME_C0NSUMER_SETS:
+    links:
+    - TLB-TCV-01
+    - TLB-SMT-02/S05
+    - TLB-TCV-04/S01
+    note: Time Consumer Sets task in Time and Labor; Claude review 2026-11-17
+  ORA_HWM_MANAGE_TIME_CATEGORIES:
+    links:
+    - TLB-ETT-01
+    - TLB-SMT-02/S04
+    - TLB-SMT-01/S06
+    note: Time Categories task in Time and Labor; Claude review 2026-11-17
+  ORA_HXT_MANAGE_LAYOUT_SETS:
+    links:
+    - TLB-LAS-03
+    - TLB-SMT-01/S07
+    - TLB-TLI-06/S04
+    note: Time Layout Sets task; Claude review 2026-11-17
+  ORA_HXT_MANAGE_TIMECARD_FIELDS:
+    links:
+    - TLB-OTE-07
+    - TLB-SMT-01/S05
+    - TLB-TLI-06/S03
+    note: Time Entry Layout Components task (time card fields); Claude review 2026-11-17
+  ORA_HXT_TIME_PROFILES:
+    links:
+    - TLB-SMT-01/S09
+    - TLB-DPT-01/S05
+    - TLB-TPA-01
+    note: worker time entry and processing profile creation and group assignment; Claude review 2026-11-17
+  ORA_IRC_APPLY_FLOW_CONFIGURATION:
+    links:
+    - REC-JAF-02
+    - REC-JAF-03
+    - REC-JAF-06
+    - REC-JAF-17
+    - REC-JAF-22
+    - REC-DSR-02/S04
+    note: job application flow configuration processes; REC-DSR-02 alone was too narrow; Claude review 2026-11-17
+  ORA_IRC_CANDIDATE_POOL_PROCESS_CONFIGURATION:
+    links:
+    - REC-CAP-01/S02
+    note: configure the default candidate pool phases and states; Claude review 2026-11-17
+  ORA_IRC_CANDIDATE_SELECTION_PROCESS_CONFIGURATION:
+    links:
+    - REC-CSP-06
+    - REC-CSP-04
+    - REC-CSP-05
+    - REC-CSP-07
+    - REC-CSP-10
+    - REC-CSP-11
+    note: create the process, rename phases and states, actions, quick move and automation; Claude review 2026-11-17
+  ORA_IRC_CAND_SRCH_SEC_PROFILES:
+    links:
+    - REC-CCJ-14/S04
+    - REC-SER-08/S05
+    note: candidate security profile assigned through a data role and limits candidate search; Claude review 2026-11-17
+  ORA_IRC_COMPUTED_FIELDS_CONFIGURATION:
+    links:
+    - REC-CCJ-15/S07
+    - REC-CSP-05/S05
+    note: map the fast formula to the computed field segment, and the Configure Computed Fields action; Claude review 2026-11-17
+  ORA_IRC_CONFIGURE_CAREER_SITE:
+    links:
+    - REC-CAS-02
+    - REC-CAS-04
+    - REC-CAS-07
+    - REC-CAS-08
+    - REC-CAS-09
+    - REC-CAS-31
+    note: Career Sites Configuration covers site creation, theme, splash, search results and job details pages, and cookie consent; many other REC-CAS processes also use it; Claude review 2026-11-17
+  ORA_IRC_CONFIGURE_RECRUITING_INTERACTION_CATEGORIES:
+    links: []
+    note: no Hub step defines interaction categories; REC-NOI-04 only records interactions; Claude review 2026-11-17
+  ORA_IRC_DOI_MANAGEMENT:
+    links:
+    - REC-CAS-68
+    note: Enable Double Opt In configuration; Claude review 2026-11-17
+  ORA_IRC_MANAGE_ENTERPRISE_RECRUITING_AND_CANDIDATE_EXPERIENCE_INFORMATION:
+    links:
+    - REC-CAS-44/S06
+    - REC-CAS-64/S04
+    - REC-JAF-24/S04
+    - REC-JAF-27/S01
+    - REC-PQQ-07/S04
+    - REC-CDA-02/S02
+    note: shared settings page; sample of steps that change a setting there (about 30 Hub processes navigate to it); Claude review 2026-11-17
+  ORA_IRC_MANAGE_JOB_REQUISITION_SECURITY_PROFILE:
+    links:
+    - REC-SER-03/S04
+    - REC-SER-03/S05
+    - REC-SER-04/S05
+    note: configure job requisition security profiles (view and update); export candidates dropped; Claude review 2026-11-17
+  ORA_IRC_MANAGE_LABELS:
+    links:
+    - REC-CCJ-14/S05
+    note: candidate labels are created on the Candidate Labels page; REC-CSP-22 only uses existing labels in a selection process; Claude review 2026-11-17
+  ORA_IRC_MANAGE_NOTIFICATION_LIBRARY:
+    links: []
+    note: Hub models recruiting notifications through the Recruiting Content Library and Alerts Composer, not a separate notification library; Claude review 2026-11-17
+  ORA_IRC_MP_SITE_GIG_CONFIGURATION:
+    links:
+    - REC-OPM-10/S03
+    note: create gig configurations linked to eligibility profiles; Claude review 2026-11-17
+  ORA_IRC_REC_CAMP_MEDIA_ASSETS:
+    links:
+    - REC-REC-03/S04
+    note: upload and activate a media asset in the campaign media library; Claude review 2026-11-17
+  ORA_IRC_WHATSAPP_TEMPLATE_LIB:
+    links:
+    - REC-CME-01/S03
+    - REC-CAM-01/S07
+    note: step notes name the WhatsApp Notification Template Library task, plus the two-way WhatsApp setup; Claude review 2026-11-17
+  ORA_MANAGE_PROFILE_ITEM_CATALOG:
+    links:
+    - TPR-PEP-04/S04
+    - TPR-RAM-08/S02
+    - TPR-RAM-08/S03
+    note: create item catalogs from templates and add items; Claude review 2026-11-17
+  ORA_PAY_ELEMENT_SECURITY_PROFILE:
+    links:
+    - ISC-HDR-02/S01
+    note: element security profile is an HCM security profile type; no element-specific profile step, generic HCM security profile step only; PCS-SET-08 dropped (person costing); Claude review 2026-11-17
+  ORA_PAY_MANAGE_PAYROLL_PRODUCT_USAGES:
+    links:
+    - CMP-PEC-03/S02
+    - BEN-RCC-02/S01
+    - REC-JAF-20/S01
+    note: steps that explicitly use Features by Country or Territory (extension selection, address styles); Claude review 2026-11-17
+  ORA_PAY_MANAGE_RATE_DEFINITIONS:
+    links:
+    - ABS-RDA-01/S01
+    - ABS-RDA-03
+    - ABS-RDA-04
+    - ABS-AAP-14/S01
+    - ABS-AMI-01/S03
+    - CMP-SBI-05/S02
+    note: rate definitions for absence payments and salary components; Claude review 2026-11-17
+  ORA_PER_CONFIGURE_PUBLIC_WORKER_ACCESS:
+    links: []
+    note: public worker access for Oracle Search is not modeled; public person security profiles are a different setup; Claude review 2026-11-17
+  PAY_CONFIGURE_LEGISLATIONS_FOR_HUMAN_RESOURCES:
+    links:
+    - BEN-RCC-02/S02
+    - CMP-PEC-03/S04
+    note: both steps are the Configure Legislations for Human Resources task for countries without a predefined extension; Claude review 2026-11-17
+  PAY_CONFIGURE_PAYROLL_LEGISLATION:
+    links: []
+    note: country-specific payroll legislation for countries without a predefined payroll extension; not modelled (Canadian extension is predefined); Claude review 2026-11-17
+  PAY_MANAGE_BALANCE_EXCEPTIONS:
+    links:
+    - PYC-CAL-03/S02
+    - PYC-RPT-11/S02
+    note: steps that create the balance exception with the Balance Exceptions task; Claude review 2026-11-17
+  PAY_MANAGE_DEDUCTION_RANGES:
+    links:
+    - ABS-ABE-02/S02
+    - ABS-ABE-02/S03
+    - ABS-ABE-02/S04
+    - TLB-TIL-01/S05
+    note: steps that use or create calculation value definitions; Claude review 2026-11-17
+  PAY_MANAGE_DEPARTMENT_COSTING:
+    links:
+    - PCS-SET-05/S04
+    - PCS-SET-05/S07
+    - PCS-ALC-02/S02
+    note: Costing of Departments cost, suspense/default accounts and split allocation; Claude review 2026-11-17
+  PAY_MANAGE_ELEMENTS:
+    links:
+    - ABS-EAM-01/S01
+    - ABS-EAM-02
+    - BEN-RCC-02/S03
+    - ABS-AMI-03/S07
+    note: absence element definition and benefits element definition steps; dropped rate-definition and element-entry candidates; Claude review 2026-11-17
+  PAY_MANAGE_JOB_COSTING:
+    links:
+    - PCS-SET-05/S04
+    - PCS-ALC-02/S02
+    note: Costing of Jobs cost accounts and split allocation (Oracle example uses a job); Claude review 2026-11-17
+  PAY_MANAGE_ORGANIZATION_PAYMENT_METHODS:
+    links:
+    - PYC-RUN-10/S03
+    - PYC-RUN-09/S03
+    - PYC-RUN-09/S05
+    note: steps that create or confirm organization payment methods; global transfer copy step dropped; Claude review 2026-11-17
+  PAY_MANAGE_PAYMENT_SOURCE_COSTING:
+    links:
+    - PCS-SET-05/S06
+    note: Costing of Payment Sources liability, cash and cash clearing accounts; Claude review 2026-11-17
+  PAY_MANAGE_PAYROLL_COSTING:
+    links:
+    - PCS-SET-05/S04
+    - PCS-SET-05/S07
+    note: Costing of Payrolls holds cost accounts and the suspense and default accounts; Claude review 2026-11-17
+  PAY_MANAGE_PAYROLL_DEDUCTIONS:
+    links: []
+    note: calculation information (component and card definitions) setup not modelled; PYC models card entry only; Claude review 2026-11-17
+  PAY_MANAGE_PAYROLL_FLOW_PATTERNS:
+    links:
+    - PYC-RUN-07/S02
+    - HEX-FLP-06
+    - HEX-FLP-07/S04
+    - HEX-FLP-08/S02
+    note: steps that create, copy or edit payroll flow patterns; Claude review 2026-11-17
+  PAY_MANAGE_POSITION_COSTING:
+    links:
+    - PCS-SET-05/S04
+    - PCS-ALC-02/S02
+    note: Costing of Positions named in the cost account and allocation steps; Claude review 2026-11-17
+  PAY_MANAGE_USER-DEFINED_TABLES:
+    links: []
+    note: payroll technical tool; no Hub step creates user-defined tables; data loader candidate is wrong; Claude review 2026-11-17
+  PER_HCM_LDAP_USER_ACCOUNT_OPTIONS:
+    links:
+    - ISC-AUM-02/S03
+    - ISC-PRA-02
+    - TMB-PER-20/S03
+    - TMB-PER-20/S04
+    note: user account creation, role provisioning, maintenance and terminated-worker options; Claude review 2026-11-17
+  PER_MANAGE_ACTIONS_AND_REASONS:
+    links:
+    - TMB-OVE-01/S06
+    - CMP-SMT-01/S05
+    - CMP-FPD-03/S05
+    - TMB-JOP-25/S04
+    note: steps that set up or extend actions (Configure Actions); dropped absence donation and certification-event action candidates (different meaning of action); Claude review 2026-11-17
+  PER_MANAGE_ACTION_REASONS:
+    links:
+    - TMB-OVE-01/S07
+    - TMB-JOP-25/S02
+    - CMP-SMT-01/S05
+    - CMP-FPD-03/S05
+    note: steps that create or extend action reasons; dropped transaction-entry and position-sync candidates; Claude review 2026-11-17
+  PER_MANAGE_ASSIGNMENT_STATUS:
+    links:
+    - TMB-OVE-01/S07
+    note: only explicit setup step listing Assignment Statuses; eligibility-profile candidates only use status as a criterion; Claude review 2026-11-17
+  PER_MANAGE_CALENDAR_EVENT:
+    links:
+    - TMB-WOR-04/S06
+    - TMB-WOR-06/S02
+    note: steps that create calendar events in Manage Calendar Events; dropped open-ended absence candidate; Claude review 2026-11-17
+  PER_MANAGE_CHECKLIST_TEMPLATE:
+    links:
+    - BEN-RUE-08/S02
+    - BEN-RUE-06/S02
+    - BEN-RUE-07/S01
+    - BEN-RUE-09/S01
+    - GHR-JRN-01/S05
+    note: steps that create checklist templates (benefits guided journeys, journeys); dropped Transaction Design Studio linking steps; Claude review 2026-11-17
+  PER_MANAGE_COUNTRY_SECURITY_PROFILE:
+    links:
+    - REC-SER-03/S03
+    note: configure the country security profile used in recruiting roles; Claude review 2026-11-17
+  PER_MANAGE_ENTERPRISE_HCM_INFORMATION:
+    links:
+    - TMB-WSC-01/S02
+    - TMB-OVE-01/S03
+    - TMB-PER-01/S02
+    - GHR-JOB-03/S03
+    - TMB-JOP-07/S07
+    note: steps performed on the Manage Enterprise HCM Information page (enterprise options, number generation, code generation, default evaluation); dropped position-sync and deletion side uses; Claude review
+      2026-11-17
+  PER_MANAGE_EXTRACT_DEFINITION:
+    links:
+    - HEX-WHE-08/S02
+    note: create the extract definition; HEX-WHE-18 (OTBI reporting on definitions) dropped; Claude review 2026-11-17
+  PER_MANAGE_JOB_FAMILY:
+    links:
+    - GHR-JOB-02/S06
+    note: job family is assigned when a job is created; families must exist first. ISC talent pool profile candidates dropped (security only); Claude review 2026-11-17
+  PER_MANAGE_LEGAL_REPORTING_UNIT_HCM_INFORMATION:
+    links: []
+    note: legal reporting unit HCM information is not modelled; TMB-LEB-08 creates the unit itself, not its HCM settings; Claude review 2026-11-17
+  PER_MANAGE_PERSON_AND_ASSIGNMENT_SECURITY_PROFILE:
+    links:
+    - ISC-PSP-02/S02
+    - ISC-PSP-03/S02
+    - ISC-HDR-04/S02
+    note: Manage Person Security Profile steps; ERP-chapter public person and audit candidates dropped; Claude review 2026-11-17
+  PER_MANAGE_POSITION_SECURITY_PROFILE:
+    links:
+    - ISC-OOS-05/S07
+    - ISC-OOS-06/S01
+    note: create position security profiles; Claude review 2026-11-17
+  PER_USER_AND_ROLES_SYNCHRONIZE_DETAILS:
+    links:
+    - ISC-CIU-03/S02
+    - ISC-IMU-13/S03
+    - ISC-IUS-08/S04
+    note: steps that run the Run User and Roles Synchronization Process task; Claude review 2026-11-17
+  SUPPLEMENTAL_PAYROLL_COMPONENTS:
+    links: []
+    note: no Hub process models this task; PCS-SET-02 matched only on the words payroll components; Claude review 2026-11-17
+  XLE_MANAGE_LEGAL_ENTITY:
+    links:
+    - TMB-LEB-08/S02
+    - TMB-DDW-02/S07
+    note: steps that create the legal entity in Manage Legal Entity; other candidates dropped; Claude review 2026-11-17
+  XLE_MANAGE_LEGAL_REPORTING_UNIT_REGISTRATIONS:
+    links:
+    - TMB-LEB-08/S08
+    note: legal reporting unit created with its registration information; TMB-LEB-07 (jurisdictions) dropped; Claude review 2026-11-17

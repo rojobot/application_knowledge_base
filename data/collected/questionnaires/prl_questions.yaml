@@ -1,0 +1,528 @@
+# Single source for the Payroll assessment questionnaire (Track B: Payroll for Canada PYC and Global Payroll Costing PCS).
+# render_questionnaire.py produces *_business.md (questions only) and *_analyst.md (questions + catalog links + notes,
+# read by rexflow --questionnaire). IDs are FROZEN once issued: never renumber or reuse an id.
+#
+# BUILT FROM EVIDENCE: every question traces to a PYC or PCS catalog process built in Sprints 0-7, and the analyst notes
+# name the Oracle behaviour that makes the question worth asking. Prefix PRL is distinct from the catalog prefixes
+# PYC and PCS so IDs can never be mistaken for process IDs.
+#
+# NOT YET SHOWN TO THE BUSINESS (2026-10-04), so wording is still free to change. Once shown, keep ids and wording.
+# Every in-scope payroll process has at least one question. The Global Transfers rows (out of scope, GHR-LCY-10) are
+# covered by one confirmation question (PRL-10).
+#
+# PREFILL: none. The business's current payroll system and provider are not documented (fact pr_legacy_payroll), so
+# prefill must come from legacy payroll extracts, as prefill/legacy_payroll_prefill_PRL.yaml, once supplied.
+
+prefix: PRL
+title: Payroll Assessment
+version: v1
+business_intro: >-
+  This questionnaire helps us understand how payroll works today, so we can compare it with how Oracle Fusion Cloud
+  Payroll for Canada and Payroll Costing work. Please answer in your own words; approximate numbers are fine. If a
+  question doesn't apply to your area, say so; that answer is just as useful. Most questions are for Payroll;
+  the last section on costing and accounting is mainly for Finance.
+
+sections:
+  - name: Payroll Organization and Legal Setup
+    questions:
+      - id: PRL-01
+        text: "Which separate employers pay staff through payroll and file their own T4s (for example the business itself, a library board, a police services board)? Does each have its own payroll?"
+        catalog: [PYC-PPE-01, PYC-CAL-15]
+        note: >-
+          Confirms pr_payroll_statutory_units against hr_legal_employers. A payroll relationship is per statutory unit and
+          balances never span units (PYC p.17), so this decides how a person who moves between employers accumulates CPP and EI.
+        confirms_facts: [pr_payroll_statutory_units, hr_legal_employers]
+      - id: PRL-02
+        text: "How many CRA payroll accounts (business numbers) does the business use to remit and report payroll deductions? Which employees belong to which?"
+        catalog: [PYC-CAL-15, PYC-CAL-06]
+        note: >-
+          Each CRA account becomes a tax reporting unit; an employee cannot be paid until the tax card is associated with
+          one, and only one unit per assignment (PYC p.101-107). Several units mean the Apply Zero Total Claim Amount
+          setting matters for anyone paid in more than one.
+        confirms_facts: [pr_tax_reporting_units]
+      - id: PRL-03
+        text: "What pay frequencies does the business use (for example bi-weekly for some groups, semi-monthly for others)? For each, what are the pay period dates, the pay date, and how many days after the period ends are people paid?"
+        catalog: [PYC-RUN-02, PYC-RUN-03]
+        note: >-
+          A gap between period end and pay date is a hold back. It decides whether shift premiums and bonuses (date paid)
+          fall in the same period as regular pay (date earned) for the Record of Employment (PYC p.138-139).
+        confirms_facts: [pr_pay_frequencies]
+      - id: PRL-04
+        text: "Which groups of people are paid through payroll, and which are not? Please include union and non-union staff, part-time, casual and seasonal staff, students, council members, board appointees, retirees receiving pay, and anyone paid for volunteering."
+        catalog: [PYC-PPE-01, PYC-RUN-04]
+        note: >-
+          Employees, paid non-workers and retirees are Standard (in payroll runs); contingent workers and unpaid
+          non-workers are Element Entry Only and never in a run (PYC p.17-18). Payroll relationship groups can then pick
+          the people for each run (PYC p.174).
+      - id: PRL-05
+        text: "What system does payroll run on today, and who operates it (business staff or a provider)? Which systems send it information such as time, salary changes and new hires?"
+        catalog: [PYC-LDR-02, PYC-LDR-03]
+        note: >-
+          Confirms pr_legacy_payroll. The business's HR system is PeopleSoft; the payroll system and provider are not
+          documented. Decides the conversion route and whether a parallel run is needed.
+        confirms_facts: [pr_legacy_payroll]
+      - id: PRL-06
+        text: "Does the business have any employees who work or live outside Ontario, outside Canada, or in Quebec? Roughly how many and where?"
+        catalog: [PYC-GEO-02, PYC-CAL-06, PYC-CAL-15]
+        note: >-
+          Province of employment drives the tax. US and other-country staff use the codes US and ZZ with an override for
+          workers' compensation, provincial medical and vacation (PYC p.93). Quebec items (QPP, QPIP, provincial tax)
+          were left out of the flows on the assumption of none; a yes reopens them.
+      - id: PRL-07
+        text: "Where does the business get address data today, and do any employees use a post office box instead of a street address?"
+        catalog: [PYC-GEO-01]
+        note: >-
+          GBG Loqate is Oracle's licensed vendor but any vendor with a 2-character province code works. Geocodes feed the
+          tax calculation, and PO box addresses need postal codes added by hand (PYC p.11-14). Quarterly refresh needs an owner.
+      - id: PRL-08
+        text: "Who checks tax rates, CPP and EI limits and the basic personal amounts today, and how do they find out when CRA changes them?"
+        catalog: [PYC-GEO-02]
+        note: >-
+          Oracle delivers and updates these values; payroll reviews them with Calculate Value Definitions (PYC p.15). Asks who
+          owns that review and who handles a payroll that suddenly under-withholds (tax card, TRU, wage basis checks).
+      - id: PRL-09
+        text: "Are there screens or fields in the payroll or costing pages that your team would like hidden or simplified, for example to reduce errors?"
+        catalog: [PYC-OVW-04, PCS-INT-02]
+        note: >-
+          Review rows. Page layout and field visibility are configured in the HCM Experience Design Studio. Low priority,
+          asked so no need is missed.
+      - id: PRL-10
+        text: "Do employees ever move between the business and its boards or other separate employers, and does anyone work for two of them at once? How often, and what happens to their pay records when they do?"
+        catalog_note: 'Global Transfers (Payroll and Core HR) were ruled out of scope on 4 October 2026; this question now confirms that no worker moves between the business''s employers in a way that needs them.'
+        catalog: [PYC-GTR-02, PYC-GTR-03, PYC-GTR-05, PYC-GTR-07, PYC-GTR-08, PYC-GTR-09, PYC-GTR-10, PYC-GTR-11, PYC-GTR-12]
+        note: >-
+          Confirmation question for the Global Transfers rows, which are out of scope by the business's decision at GHR-LCY-10.
+          A yes with real volume would reopen them (Sprint 8 of the Track B plan). They cover payroll details, element entries,
+          payment methods, calculation cards, future-dated changes, mass legal employer change, tax reporting unit moves and balances.
+
+  - name: Payments and Payment Methods
+    questions:
+      - id: PRL-11
+        text: "How are employees paid today: direct deposit, cheque, or both? What share of each? Can an employee split their pay between accounts?"
+        catalog: [PYC-PPE-02]
+        note: >-
+          Split payments use a percentage or fixed amount per method, with the cheque method last so it takes the remainder
+          (PYC p.189, 22-25). Exactly one default payment method must be in effect at all times.
+      - id: PRL-12
+        text: "Should employees be able to type in their own bank and branch details, or must they choose from a list that the business loads? Who is allowed to create bank accounts for employees, and who changes bank details when an employee asks?"
+        catalog: [PYC-PPE-02]
+        note: >-
+          The profile option Use Existing Banks and Branches (default No, free text) is a control decision for the business
+          (PYC p.22). Linked to fraud controls over changes to payee bank details.
+      - id: PRL-13
+        text: "Which bank does payroll use for direct deposit, in what file format, and how does the file get to the bank today (upload, secure file transfer, provider)? Who holds the bank's originator and return details?"
+        catalog: [PYC-RUN-10]
+        note: >-
+          Confirms pr_banking. Oracle produces a CPA Standard 005 file; the guide does not say how the file reaches the
+          bank apart from an optional custom SFTP delivery (PYC p.212-216). Needs originator ID, destination data centre
+          code and return institution from the bank.
+        confirms_facts: [pr_banking]
+      - id: PRL-14
+        text: "How many cheques does payroll print each cycle, on what stock, and from how many bank accounts? Who signs or authorizes them?"
+        catalog: [PYC-RUN-08, PYC-RPT-09]
+        note: >-
+          Each bank account with a different cheque template needs its own report category and run. A cheque stub holds
+          at most 17 detail lines. Cheque advice prints with the cheque (PYC p.208-210, 273).
+      - id: PRL-15
+        text: "How often do payments fail or need to be reissued (a closed account, a lost cheque, a stale-dated cheque)? Who handles it and how is the replacement paid?"
+        catalog: [PYC-RUN-08, PYC-RUN-10]
+        note: >-
+          After payment, Oracle voids and reissues or reverses; it cannot roll back. A bank corrections file loads through
+          a bank reprocessing group (PYC p.174, 196-200). Shows how much of the void and reissue flow is used.
+      - id: PRL-16
+        text: "When does the business pay someone outside the regular run (a new hire entered after cutoff, a final pay on termination, a correction, a separate bonus cheque)? Roughly how many a year, and who approves them?"
+        catalog: [PYC-RUN-06, PYC-RUN-07]
+        note: >-
+          Each is a QuickPay case (PYC p.179). A final pay and a new hire after cutoff are paid through QuickPay Payments
+          and an external payment. A tailored QuickPay flow may be worth building if the volume is high.
+      - id: PRL-17
+        text: "How are late or corrected time cards handled today? Who decides a late card is paid early, and how soon?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [PYC-RUN-05, TLB-TIM-05]
+        note: >-
+          Expedited processing pays prior-period time card adjustments between regular runs; a Time and Labor manager marks
+          the card and employees cannot mark their own (PYC p.175-177). Depends on the Time and Labor design (Track F).
+      - id: PRL-18
+        text: "Who are the main organizations the business pays out of payroll deductions (pension plan, unions, benefit carriers, courts and agencies)? How often does each get paid, and does each want one payment or one per employee?"
+        catalog: [PYC-RUN-09]
+        note: >-
+          A third party is created once, with a payment method per payee; the rollup consolidates payments, and payees that
+          need individual cheques are excluded from it (PYC p.202-211). Union dues payees are Bargaining Associations.
+
+  - name: Pay, Deductions and Taxes
+    questions:
+      - id: PRL-19
+        text: "How is each employee's regular pay worked out and entered: from a grade and step, an hourly rate, or an annual salary? Where does payroll get the figure from today?"
+        catalog: [PYC-PPE-03, PYC-CAL-01]
+        note: >-
+          Salary is entered through the salary basis, not on the payroll entries page (view-only there); salary bases and
+          payrolls must exist before hiring (PYC p.58). Links to GHR-GRD-01 and GHR-LCY-03.
+      - id: PRL-20
+        text: "Please list the kinds of earnings the business pays beyond regular pay (overtime at different rates, shift premiums, standby, call-in, statutory holiday pay, acting pay, bonuses, allowances, retiring allowances, vacation payouts). Who decides when a new type is needed or an old one changes?"
+        catalog: [PYC-CAL-01, PYC-CAL-17, PYC-CAL-16]
+        note: >-
+          Each earning becomes an element with a primary and secondary classification (each secondary class carries a
+          T4, T4A or RL reporting type) and an employment level (PYC p.63-67). Elements already used are limited in what
+          can be changed (PYC p.59-63), so the list and a change owner are needed early.
+      - id: PRL-21
+        text: "Please list every deduction taken from pay (pension, union dues, benefits, garnishments, charities, loans, parking). Which are a fixed amount and which a percentage of pay?"
+        catalog: [PYC-CAL-01, PYC-CAL-17]
+        note: >-
+          A percentage deduction creates an Eligible Compensation balance that needs a balance feed with an early effective
+          date (PYC p.72-73). Union dues are classified as pretax or voluntary, not involuntary.
+      - id: PRL-22
+        text: "Which benefits are taxable to employees (group life, vehicle use, health plan premiums, gifts)? Do any carry GST, HST or provincial sales tax, for example insured benefits?"
+        catalog: [PYC-CAL-17, PYC-CAL-08, PYC-CAL-14]
+        note: >-
+          Taxable benefits are a primary classification with their own wage basis rules. Sales tax applies only to taxable
+          benefits, employer liabilities and voluntary deductions flagged for it (PYC p.103-106); a no makes PYC-CAL-14
+          unnecessary.
+      - id: PRL-23
+        text: "Are there earnings or deductions that are treated differently from the standard rules for tax, CPP, EI, Employer Health Tax, workers' compensation or vacation (for example a taxable allowance that is not insurable)?"
+        catalog: [PYC-CAL-08]
+        note: >-
+          Wage basis rules decide which classes are subject to each. Predefined rules cannot be changed, only date-effective
+          rules added; a new secondary classification needs its own (PYC p.120-126).
+      - id: PRL-24
+        text: "How do employees tell payroll about their tax credits (TD1 forms) today, on paper or online? Who keys them in, and how are year-start changes handled?"
+        catalog: [PYC-CAL-06]
+        note: >-
+          Total Claim Amount is left blank for the basic personal amount; an override persists across years, so a stale
+          override is a classic under- or over-deduction (PYC p.99). Affects whether employees update their own cards.
+      - id: PRL-25
+        text: "Do any employees have special tax or contribution treatment: exempt from CPP or EI, still working after starting to collect CPP, or having extra tax withheld at their own request?"
+        catalog: [PYC-CAL-06]
+        note: >-
+          CPP Exempt cannot be combined with a CPP Election Date; election and revocation dates are enterable only between
+          65 and 70 (PYC p.100-101). Several of these are tax card values employees themselves declare.
+      - id: PRL-26
+        text: "Does the business employ any First Nations people who work on a reserve and may be exempt from income tax under the Indian Act, in whole or in part?"
+        catalog: [PYC-CAL-13]
+        note: >-
+          Review row (Oracle calls it Indian Exempt Status). A no removes PYC-CAL-13. A yes needs a separate exempt earnings
+          element and its own year-end balance feeds (PYC p.97-98). Wording changed from Oracle's term in review.
+      - id: PRL-27
+        text: "Which groups of people or earnings do payroll staff select for a run today (for example only terminated employees, or only one union)? How do they build those lists?"
+        catalog: [PYC-RUN-04]
+        note: >-
+          Object groups: element groups, payroll relationship groups (static or dynamic by formula), work relationship groups
+          and the bank reprocessing group (PYC p.173-174). Dynamic groups need a fast formula.
+      - id: PRL-28
+        text: "Are there deductions that are taken only some pay periods (for example a monthly deduction on a bi-weekly payroll), and any earnings that should not be processed more than once in a period?"
+        catalog: [PYC-RUN-02, PYC-RUN-03]
+        note: >-
+          Skip and frequency rules on the element decide when a recurring element runs (PYC p.166). Also asks whether
+          several payments in one period are common, which decides the period-to-date tax aggregation choice (PYC p.172).
+
+      - id: PRL-72
+        text: "Do any employees hold more than one job with the business at the same time, or get paid by more than one of the employers named in PRL-01? Roughly how many?"
+        catalog: [PYC-PPE-01, PYC-CAL-06]
+        note: >-
+          A second assignment under a different tax reporting unit needs a new association on the tax card and gives the employee two
+          payslips (PYC p.107-108). Several jobs in one statutory unit share one payroll relationship and one set of balances.
+  - name: Pension, Compliance and Statutory Reporting
+    questions:
+      - id: PRL-29
+        text: "Which pension plans do staff belong to (OMERS and others)? For each, what are the contribution rules and rates, who administers it, and how and when is it paid over?"
+        catalog: [PYC-CAL-17, PYC-CAL-08, PYC-RUN-09]
+        note: >-
+          Confirms pr_pension_plans. The Canada payroll guide does not mention OMERS; source silent. Configure as pretax
+          deduction elements with an employer expense using distributed costing (PCS-SET-07).
+        confirms_facts: [pr_pension_plans]
+      - id: PRL-30
+        text: "Is the business covered by workers' compensation (WSIB), and if so under how many accounts and classification units? Do different departments or jobs pay different rates?"
+        catalog: [PYC-CAL-11]
+        note: >-
+          Confirms pr_wsib_accounts. One default account per province and one default classification unit per account; overrides
+          by assignment, job, location or department (PYC p.149-153). The guide gives no Ontario board, rates or maximum.
+        confirms_facts: [pr_wsib_accounts]
+      - id: PRL-31
+        text: "Does the business pay Employer Health Tax, and is it fully or partly exempt from it? Who calculates and files it today, and how often?"
+        catalog: [PYC-CAL-10]
+        note: >-
+          Confirms pr_eht_position. The Provincial Medical Report supports exemption tiers; calculating in the payroll run needs
+          no exemption and a single rate (PYC p.143-144). Rates, threshold and filing dates are source-silent.
+        confirms_facts: [pr_eht_position]
+      - id: PRL-32
+        text: "Are any groups excluded from Employer Health Tax or workers' compensation (for example council members, volunteers, board appointees)?"
+        catalog: [PYC-CAL-10, PYC-CAL-11]
+        note: >-
+          Exempt checkboxes sit on the assignment at hire or on the Payroll Relationships page (PYC p.146, 153). The earnings
+          go to the Exempt balances and are shown separately.
+      - id: PRL-33
+        text: "Roughly how many Records of Employment does the business issue a year, and when are they busiest (end of the summer season, layoffs)? Who prepares them, and are they sent to Service Canada online?"
+        catalog: [PYC-CAL-09, PYC-CAL-20, PYC-RPT-13]
+        note: >-
+          Volume and peaks decide whether to batch archives by payroll relationship group (all must share the same final pay
+          period end date). Amendments need the serial number imported from ROE Web. The filing deadline is source-silent.
+      - id: PRL-34
+        text: "What reasons for issuing a Record of Employment does the business use, and which leaves (maternity, sick, other) should produce one?"
+        catalog: [PYC-CAL-18, PYC-CAL-19]
+        note: >-
+          Termination actions and absence classes map to ROE reasons at the statutory unit (PYC p.130-131). A paid leave must
+          not create an event, because there is no interruption of earnings (p.139).
+      - id: PRL-73
+        text: "Who is the business's contact for Records of Employment (name and phone number), and should the record show the person's job title or position title as their occupation?"
+        catalog: [PYC-CAL-18]
+        note: >-
+          The contact name and phone are mandatory for the ROE interface file and print in Block 16; the occupation is the job name
+          unless the statutory unit is set to position name (PYC p.130).
+      - id: PRL-35
+        text: "Which earnings are counted for Employment Insurance by the date they are earned (regular pay, overtime) and which by the date they are paid (bonuses, shift premiums)? Do any earnings carry insurable hours?"
+        catalog: [PYC-CAL-18]
+        note: >-
+          Each insurable element is set to Date Earned or Date Paid and whether it has insurable hours; with a hold back the two
+          land in different periods (PYC p.138-139). Wrong choices show up as ROE amounts that do not match.
+      - id: PRL-36
+        text: "How does the business's vacation entitlement work: by length of service and bargaining unit, a calendar or anniversary vacation year, banked or paid out? How is the amount owed tracked today, and who reconciles it?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [PYC-CAL-12, PYC-CAL-23, ABS-AAP-01, ABS-AAP-02]
+        note: >-
+          Confirms pr_vacation_policy. The vacation liability is the statutory minimum tracked in payroll, separate from the
+          absence accrual balance; rates are by plan, optional province and length of service (PYC p.153-160). Collective
+          agreements usually exceed the minimum, so the rate table is the business's own.
+        confirms_facts: [pr_vacation_policy]
+      - id: PRL-37
+        text: "What is paid out when someone leaves or goes on leave, and how are advances or overpaid vacation recovered?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [PYC-CAL-21, PYC-CAL-22, ABS-AAP-06]
+        note: >-
+          Vacation payout and absences reduce the liability across terms; advances make the balance negative and recovery needs
+          a new payout element with Allow Negative Payout (PYC p.160-163).
+      - id: PRL-74
+        text: "Do part-time or casual staff get their vacation pay on every cheque? Does the business count earlier service (from before a break, or from another employer) when working out vacation entitlement?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [PYC-CAL-12, ABS-AAP-02]
+        note: >-
+          A recurring payout element pays the liability accrued in each period; a Vacation Service Date on the calculation card overrides
+          the hire or rehire date for length of service (PYC p.157-158).
+      - id: PRL-38
+        text: "How many court orders, support orders and tax levies are deducted from pay at any time? Who sets the amount that must be left to the employee, and are there cases where more than one order applies to the same person?"
+        catalog: [PYC-CAL-07]
+        note: >-
+          Protected pay rules (amount, percentage, exemption, maximums) are set per deduction on the involuntary deduction card;
+          the highest protected pay of the same type applies to all, and processing order matters (PYC p.118-120). The guide gives
+          no Ontario limits.
+      - id: PRL-39
+        text: "How does the business prepare T4 and T4A slips and file them today (itself, a provider, CRA's electronic filing)? Which earnings and benefits go in which boxes, and how are amended slips handled?"
+        catalog: [PYC-RPT-05, PYC-CAL-17]
+        note: >-
+          Source gap. The guide describes only the end-of-year archive (T4, T4A, RL-1 and RL-2 data), not the interface files or
+          slips. Oracle's year-end guide is on My Oracle Support (Canada Information Center 2102586.2). Secondary classes carry a
+          reporting type but the guide gives no box mapping.
+      - id: PRL-40
+        text: "How does the business remit CPP, EI and income tax to CRA today: how often (monthly, accelerated), by what method, and who prepares and approves the amount?"
+        catalog: [PYC-RPT-06, PYC-RPT-12]
+        note: >-
+          Source gap. The Statutory Deduction Register supports remittances by showing employee and employer amounts by PSU and
+          TRU, but the guide does not cover CRA remittance rules or deadlines.
+      - id: PRL-41
+        text: "Does the business take part in the Report on Hirings with Service Canada? Under one account or one per business unit?"
+        catalog: [PYC-RPT-12]
+        note: >-
+          Taking part needs a valid employer account number or TRU registration number designated as the ROH information provider
+          (PYC p.290). A no leaves the report unused.
+      - id: PRL-42
+        text: "Is the business covered by the Employment Equity Act and required to file the annual return? If so, who files it today and how?"
+        catalog: [PYC-RPT-15]
+        note: >-
+          Review row. The Act's reporting applies to covered employers and is due 1 June. A no means no build or balance feeds are
+          needed; a yes needs six balance feeds from the Results elements (PYC p.291-296).
+      - id: PRL-43
+        text: "When someone leaves, who tells payroll and how soon? When is their last pay issued, and how are severance or vacation payouts handled?"
+        catalog: [PYC-PPE-04]
+        note: >-
+          Termination sets the last standard earnings and process dates by itself. Severance and vacation payouts run through
+          element entries; post-termination earnings must use a nonrecurring element (PYC p.25-27, 170).
+      - id: PRL-75
+        text: "After someone leaves, how long does the business keep them open in payroll for late items (a bonus, a vacation payout, a correction), and who decides when their payroll record is closed?"
+        catalog: [PYC-PPE-04, PYC-PPE-01]
+        note: >-
+          The Final Close Date is not set by termination and keeps the person in payroll processing until set; after it no payroll
+          action is possible. An Autocomplete Rule can default it (PYC p.19-21, 26). Oracle's practice is a date after tax year end.
+  - name: Processing, Retroactive Pay and Reports
+    questions:
+      - id: PRL-44
+        text: "Please walk us through a payroll cycle from time and changes arriving to payment: the steps, the cutoffs, who checks and approves at each point, and who watches for problems while it runs."
+        catalog: [PYC-RUN-11, PYC-RUN-02]
+        note: >-
+          Maps to the Payroll Cycle flow with manual verification tasks as stop points, and to the dashboard that shows errors,
+          warnings and flows in progress (PYC p.217-218). Owner and notification setup follows from the answer.
+      - id: PRL-45
+        text: "Which reports does payroll review before approving a run and before payments? Which ones could not be done without?"
+        catalog: [PYC-RPT-01, PYC-RPT-06]
+        note: >-
+          Oracle's verification set: Payroll Activity, Element Results Register, Gross-to-Net, Deduction, Statutory Deduction and
+          Payroll Register reports (PYC p.230-247). Compare against the business's own set to find gaps.
+      - id: PRL-46
+        text: "When a collective agreement is settled after the effective date, how are the backdated increases handled today: how many pay periods back, one lump sum or recalculated pay, and how many people are affected? How often does this happen?"
+        catalog: [PYC-RPT-10, PYC-RUN-03, PCS-COR-02]
+        note: >-
+          Confirms pr_retro_approach. Retro pay recalculates every run from the earliest event date because calculations are
+          cumulative (PYC p.282-284). How retro amounts are paid out for increases backdated many periods is the open point and
+          needs a pod test; retro elements also need costing setups (PCS p.85).
+        confirms_facts: [pr_retro_approach]
+      - id: PRL-47
+        text: "When a payroll run has an error, how is it corrected today (fixed and rerun, removed for one person and paid separately, reversed after payment)? How often does that happen?"
+        catalog: [PYC-RES-01]
+        note: >-
+          Oracle offers Mark for Retry and Retry, Roll Back (no audit trail) and Reversal (audit trail, after payment) and removing
+          one person to pay by QuickPay (PYC p.226-228). Tells which of these the business's practice resembles.
+      - id: PRL-48
+        text: "How are overpayments recovered from employees today, and how often do payroll balances (year-to-date amounts, limits) need to be corrected by hand?"
+        catalog: [PYC-RUN-08, PYC-CAL-04]
+        note: >-
+          Reversal with Include in Pay reduces the next payment; Exclude leaves it. Balance adjustments need eligibility links,
+          province and TRU contexts and a before and after record; the guide's text and examples disagree on the payment setting
+          (PYC p.81-88, 196-197).
+      - id: PRL-49
+        text: "What checks does payroll make before certifying a run to catch overpayments or underpayments, for example comparing net pay to the last period? What size of change is worth a look?"
+        catalog: [PYC-CAL-03, PYC-RPT-11]
+        note: >-
+          Balance exceptions compare against the previous period, an average of earlier months, or a formula; severity 1 is highest
+          (PYC p.74-81, 285-289). Gives the thresholds to configure.
+      - id: PRL-50
+        text: "Who is allowed to see employees' bank account numbers and Social Insurance Numbers (SINs) in payroll reports and payslips today? Are copies of reports ever sent outside Payroll, for example to payees?"
+        catalog: [PYC-RPT-07, PYC-RPT-03]
+        note: >-
+          Account numbers can be masked or encrypted in the payslip, Payment Register and Third-Party Payment Register, and the same
+          report can be run masked or full. The SIN column shows only in a copied flow, hidden, masked or full (PYC p.260-261, 313-315).
+      - id: PRL-51
+        text: "How do employees receive their payslips today (paper, online, both)? In what languages? How often are reprints needed, and for whom?"
+        catalog: [PYC-RPT-09]
+        note: >-
+          Online, paper or both; payslips in another language need an installed language, bursting and translated text for
+          user-defined items (PYC p.275-280). Reprints serve leave, terminated and legal requests.
+      - id: PRL-52
+        text: "How long does the business keep payroll records, and what is its rule for archiving them?"
+        catalog: [PYC-RPT-05]
+        note: >-
+          The periodic archive feeds payslips and registers; the end-of-year archive locks once T4 or similar files run (PYC p.317-322).
+          Retention by-law links to the HR records retention fact hr_records_retention.
+      - id: PRL-53
+        text: "What problems does payroll find in HR data today (missing SINs or addresses, duplicate addresses, expiring temporary SINs, missing work locations)? Who fixes them and how soon?"
+        catalog: [PYC-RPT-10]
+        note: >-
+          The Payroll Data Validation Report lists exactly these before payroll is calculated (PYC p.280-281). The answer shows
+          whether it should be a standard step before every run.
+      - id: PRL-54
+        text: "What payment and costing reports does Finance need from payroll after each run, and in what form (Excel for a general ledger provider, PDF, files)?"
+        catalog: [PYC-RPT-08]
+        note: >-
+          The Payment Register, Third-Party Payment Register and Payroll Costing Report; Summary costing gives account numbers with net
+          debits and credits (PYC p.262-269). Delivery options and report categories allow several formats.
+      - id: PRL-55
+        text: "Does the business ever want a supplemental run (a bonus or correction run) kept separate from the regular run for payment, reports or costing? Which groups?"
+        catalog: [PYC-RUN-03, PYC-RUN-04]
+        note: >-
+          Consolidation groups segregate or combine runs for post-run steps; there are none predefined and each must be assigned to a
+          payroll (PYC p.170-171).
+      - id: PRL-56
+        text: "What payroll history and balances must move to Oracle when the business converts (year-to-date earnings and deductions, vacation balances, CPP and EI amounts, garnishment balances)? From which files?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [PYC-LDR-02, PYC-LDR-03, PYC-CAL-04, HDL-IAB-02, HDL-LPL-08]
+        note: >-
+          Balances load through initial balance loads and are corrected by balance adjustments; the transformation formulas convert
+          legacy files to HCM Data Loader format (PYC p.323-340). Needs the legacy file layouts (backlog HCM-06).
+      - id: PRL-57
+        text: "Who at the business has the skills to write and maintain data load files and formulas (an integration specialist or a provider)? How do routine files such as new hires and changes reach payroll?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [PYC-LDR-02, HDL-IHD-01]
+        note: >-
+          Transformation formulas are fast formulas of type HCM Data Loader and need the Integration Specialist role; automation uses
+          the Flow Actions web service (PYC p.326-329).
+
+  - name: Payroll Costing and Accounting (mainly Finance)
+    questions:
+      - id: PRL-58
+        text: "How are payroll costs coded in the general ledger today (which segments make up the account)? Finance: does the business's new chart of accounts change that, and has it been confirmed?"
+        catalog: [PCS-SET-04, PCS-SET-02]
+        note: >-
+          Confirms pr_cost_structure against {{fact:coa_structure}}. The cost allocation key flexfield cannot be changed once created
+          and has one segment for each Accounting flexfield segment (PCS p.26). This is Finance's decision, still Draft.
+        confirms_facts: [pr_cost_structure, coa_structure]
+      - id: PRL-59
+        text: "At which level is each part of the account decided today: by department, by job, by position, by location, by earning type, or by person? Which part do payroll staff ever override?"
+        catalog: [PCS-SET-05, PCS-SET-06]
+        note: >-
+          The hierarchy runs from element entry up to payroll with the lowest level winning (PCS p.42-46). The answer sets the segment
+          labels (department, element eligibility, payroll).
+      - id: PRL-60
+        text: "Are any departments' costs split between two or more cost centres or funds? What are the percentages, and how often do they change?"
+        catalog: [PCS-ALC-01, PCS-ALC-02]
+        note: >-
+          Allocation gives percentages at department, job, position or person level; a shortfall goes to the default account (PCS
+          p.65-67). Frequent changes make department-level allocation costly to maintain.
+      - id: PRL-61
+        text: "How are employer costs (pension, Employer Health Tax, workers' compensation, CPP, EI, vacation) booked today: to the same accounts as the employee's pay, to a separate expense, or spread over departments?"
+        catalog: [PCS-SET-07]
+        note: >-
+          Distributed costing spreads an employer liability over a group of earnings elements in proportion to each element's share
+          (PCS p.46-52). Decide the parameter on whether distribution group members' eligibility is used when segments are set.
+      - id: PRL-62
+        text: "Are there employees paid from several cost centres, grants or projects at once, or temporarily charged to another area? How many, and for how long?"
+        catalog: [PCS-SET-08]
+        note: >-
+          Person costing splits one person's cost and can override a single element; it needs maintenance and overrides everything
+          except element-entry costing and priority accounts (PCS p.52-54). Also asks about labour distribution to projects (PCS p.24-25).
+      - id: PRL-63
+        text: "On what date is payroll cost recorded in the ledger today (the pay date, the date the work was done, or the period end)?"
+        catalog: [PCS-DST-01, PCS-SET-02]
+        note: >-
+          The Accounting Date for Transfer to General Ledger defaults to the process date; the alternatives are date earned and
+          date paid (PCS p.19). Finance decision.
+      - id: PRL-76
+        text: "When a pay period runs past month end, how does the business estimate the payroll cost for the month today, and who prepares it?"
+        catalog: [PCS-DST-04]
+        note: >-
+          Partial period accruals estimate the part of a period inside the month from a previous period's costs and reverse it when the
+          actual run is costed (PCS p.75-78). Finance decision.
+      - id: PRL-64
+        text: "Does the business reserve (encumber) payroll against budgets before payroll runs? If so, how is that done today and how are the reservations released?"
+        catalog_note: 'Links checked against the guides 6 October 2026; existing GHR, PYC and PCS links kept, newer catalogs (HAP, ISC, HDL, ABS, TLB, FPS) added where they hold the specific section.'
+        catalog: [PCS-SET-02, FPS-BUC-01]
+        note: >-
+          Oracle can estimate future payroll costs and reserve them, then liquidate the estimate when actual payroll is accounted
+          (PCS p.15-18). Links to the budgetary control policy in the Finance work.
+      - id: PRL-65
+        text: "When a payroll cost cannot be coded correctly, where does it go today (a suspense account) and who clears it? Which accounts would serve as the suspense and default accounts?"
+        catalog: [PCS-SET-05, PCS-COR-01, PCS-COR-04]
+        note: >-
+          Best practice is a suspense and a default account at the payroll level; a required segment with no value and no suspense
+          account stops that person being costed (PCS p.39, 83-87).
+      - id: PRL-66
+        text: "Which combinations of account parts must never be used together today (for example a fund with a department it does not belong to)? Are those rules enforced in the ledger now?"
+        catalog: [PCS-SET-04]
+        note: >-
+          Costing cross-validation rules stop invalid combinations before they reach the subledger. Oracle advises setting them in
+          payroll before the first run, mirroring the Financials rules (PCS p.32-34, 105).
+      - id: PRL-67
+        text: "How are payroll payments recorded in the books today, and are payroll cheques and deposits reconciled to the bank statement? Who does it, how often, and what difference is tolerated?"
+        catalog: [PCS-PAY-01, PCS-PAY-02]
+        note: >-
+          Costing of payments uses only the payment source accounts; reconciled payments need a cash clearing account and a second
+          costing run when they clear (PCS p.91-95). The reconciliation itself is Cash Management (C2C-CSH-02, C2C-CSH-04).
+      - id: PRL-68
+        text: "Who reviews the payroll journal entries before they are posted, and how often are they posted (every run, daily, monthly)? Should Finance sign off a payroll's costing before it posts?"
+        catalog: [PCS-ACC-01, PCS-ACC-02, PCS-ACC-03]
+        note: >-
+          Draft entries can be regenerated; final entries cannot be rolled back (PCS p.97-100). A manual verification task for the
+          Financial Director in the payroll flow is the control Oracle describes (PCS p.6).
+      - id: PRL-69
+        text: "Should employee names appear in the payroll journal lines and drill-downs that Finance sees, or stay hidden?"
+        catalog: [PCS-ACC-03]
+        note: >-
+          Person details are hidden by default in subledger and general ledger entries (parameter ORA_PAY_XLA_HIDE_PERSON_DETAIL).
+          Changing it is a privacy decision for the business (PCS p.102, 105).
+      - id: PRL-70
+        text: "When a payroll cost is found to be wrong after posting, or a backdated pay increase changes the cost of earlier periods, how is the correction made in the ledger today and who approves it?"
+        catalog: [PCS-COR-02, PCS-COR-03, PCS-DST-05]
+        note: >-
+          After final accounting use a cost adjustment or retroactive costing for run costs and direct ledger entries for payment costs;
+          a premature final posting can be reversed (PCS p.72-73, 83-89, 98).
+      - id: PRL-71
+        text: "What payroll costing information does Finance need to see in reports, and who reviews it each period?"
+        catalog: [PCS-DST-02]
+        note: >-
+          Summary and detail costing results, and why results can differ for people in the same position (PCS p.79-82). Defines who
+          receives the Payroll Costing Report.

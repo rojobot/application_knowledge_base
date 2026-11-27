@@ -1,0 +1,679 @@
+# Process catalog -- Oracle Fusion configuration (CFG). Same schema as catalog/c2c.yaml; see README.
+# CONFIGURATION processes (setup done once, or when policy changes, by an implementer or administrator), kept apart from the
+# transactional catalogs (C2C, I2P, ...). Sources are Oracle's 26C IMPLEMENTING guides, not the "Using" guides.
+# Scope signed off 2026-10-04: priority areas only (chart of accounts and enterprise structure, tax, approvals, supplier
+# master, customer master). Everything else in these guides stays in scope and is added when the business asks:
+#   faigl: period close (p.516), allocations and periodic entries (p.550), budgets (p.656), financial reporting (p.664),
+#          archive and purge (p.688), General Ledger options (p.402), workforce structures (p.632)
+#   faipp: disbursements (p.184), payment system connectivity (p.214), payments security (p.238), bank account rules by
+#          country (p.258), cash management and banking configuration (p.314), business events (p.418)
+#   oapro: the rest of Procurement, Self Service, Sourcing and Contracts configuration, common applications setup
+# L4 decision (owner, 2026-10-12): build level 4 for every process where the guide text is on disk.
+# This replaces the 2026-10-04 decision that this catalog stops at L3. Reference rows, and any process
+# whose source file is missing, stay without steps. Questions and facts still carry the business answers.
+# Source gaps: the Receivables implementation guide (customer master) and Implementing Common Features for Financials
+# (faicf) were not found, so CFG-CUS has one reference row and no processes yet.
+# Shared chapters: payment terms appear in both faipp and oapro (CFG-SUP-06 cites both); the invoice approval chapter of
+# I2P is transactional and stays in I2P-INV-14.
+
+guide:
+  id: CFG
+  name: Configuration
+  product: Oracle Fusion Cloud Financials and Procurement
+  title: Implementing Enterprise Structures and General Ledger
+  target_release: 26C
+  source_release: 26C
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26c/faigl/implementing-enterprise-structures-and-general-ledger.pdf
+  source_part_no: G56247-01
+  source_file: faigl_26c_implementing-enterprise-structures-and-general-ledger.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26c/faigl/index.html
+  version_note: >-
+    Multi-book catalog. The guide above (faigl, 704 pages, G56247-01, 26C) is the primary source for CFG-ENT. The other
+    areas cite 26C PDFs named in refs: Implementing Tax (faitx), Implementing Procurement (oapro) and Implementing
+    Payables Invoice to Pay (faipp). Downloaded 2026-10-04 into source/oracle_pdf/. Pages below are PRINTED pages read
+    from each PDF outline (PDF page minus 8). They are provisional until the Flows stage reads the text, and the
+    outline does not give page ranges, so confirm each start page when the process is first read.
+
+refs:
+  tax_impl: {title: "Implementing Tax (352pp)", release: 26C, part_no: G56248-01, guide: "Implementing Tax", file: faitx_26c_implementing-tax.pdf, url: "https://docs.oracle.com/en/cloud/saas/financials/26c/faitx/implementing-tax.pdf"}
+  pro_impl: {title: "Implementing Procurement (1048pp)", release: 26C, part_no: G56359-01, guide: "Implementing Procurement", file: oapro_26c_implementing-procurement.pdf, url: "https://docs.oracle.com/en/cloud/saas/procurement/26c/oapro/implementing-procurement.pdf"}
+  pay_impl: {title: "Implementing Payables Invoice to Pay (432pp)", release: 26C, part_no: G56255-01, guide: "Implementing Payables Invoice to Pay", file: faipp_26c_implementing-payables-invoice-to-pay.pdf, url: "https://docs.oracle.com/en/cloud/saas/financials/26c/faipp/implementing-payables-invoice-to-pay.pdf"}
+  c2c_using: {title: "Using Receivables Credit to Cash (648pp)", release: 26C, part_no: G56256-02, guide: "Using Receivables Credit to Cash", file: faofc_26c_credit-to-cash.pdf, url: "https://docs.oracle.com/en/cloud/saas/financials/26c/faofc/using-receivables-credit-to-cash.pdf"}
+
+areas:
+  - id: CFG-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: CFG-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: CFG-ENT
+    name: Chart of Accounts and Enterprise Structure
+    chapter: 1
+    page: 2
+    processes:
+      - id: CFG-ENT-01
+        name: Model the Enterprise and Legal Entities
+        page: 2
+        node_type: process
+        primary_role: APP_IMPL
+        relevance: standard
+        notes: "Enterprise structures overview and business process model (p.2-7); reference data sharing and sets (p.24-38); define the enterprise and locations (p.38); geographies (p.46); legal entities, registrations and reporting units (p.48-62). The interim system is one entity with five business units (shared fact business_units)."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start enterprise structure setup, type: startEvent, lane: FIN_APP_ADMIN, page: 2, next: [S02]}
+          - {id: S02, name: Choose Setup Method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 37, next: [{to: S03, label: Guided}, {to: S04, label: Manual}]}
+          - {id: S03, name: Use Enterprise Structures Configurator, type: userTask, lane: FIN_APP_ADMIN, page: 37, notes: "Guided interview to create divisions, legal entities, business units, and reference data sets.", next: [S05]}
+          - {id: S04, name: Create Legal Jurisdictions, type: userTask, lane: FIN_APP_ADMIN, page: 41, notes: "Enter name, territory, legislative category (Income tax/Transaction Tax), and registration codes.", next: [S06]}
+          - {id: S05, name: Review and Load Configuration, type: userTask, lane: FIN_APP_ADMIN, page: 39, notes: "View results of the interview process before loading; a loaded configuration creates divisions, legal entities, business units, etc.", next: [E01]}
+          - {id: S06, name: Create Legal Addresses, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "Setup for legal entities and reporting units; includes country, postal code, geography, and time zone.", next: [S07]}
+          - {id: S07, name: Create Legal Authorities, type: userTask, lane: FIN_APP_ADMIN, page: 42, notes: "Enter name, tax authority type (Reporting), and address; a site number is automatically assigned.", next: [E01]}
+          - {id: E01, name: Enterprise structure setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 43}
+      - id: CFG-ENT-02
+        name: Define Chart of Accounts Structures and Value Sets
+        page: 82
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        notes: "Chart of accounts (p.82), value sets (p.106), structures and instances (p.112), flexfield deployment (p.120). Interim coding is Account (5 digits), DeptID (6) or ProjectID (10), business unit and optional product code (shared fact coa_structure)."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Define Chart of Accounts Structures and Value Sets", type: startEvent, lane: FIN_APP_ADMIN, page: 113, next: [S01]}
+          - {id: S01, name: Navigate to Manage Chart of Accounts Structures, type: userTask, lane: FIN_APP_ADMIN, page: 113, next: [S02]}
+          - {id: S02, name: Create the COA structure, type: userTask, lane: FIN_APP_ADMIN, page: 113, notes: "Enter unique code INFUSION_AM_COA_STRUCTURE and name InFusion America COA Structure; set delimiter.", next: [S03]}
+          - {id: S03, name: Define segments in the structure, type: userTask, lane: FIN_APP_ADMIN, page: 114, notes: "Each segment requires code, name, description, sequence, prompt, short prompt, display width, column name, and default value set.", next: [S04]}
+          - {id: S04, name: Assign required segment labels, type: userTask, lane: FIN_APP_ADMIN, page: 114, notes: "Two mandatory labels: primary balancing and natural account.", next: [S05]}
+          - {id: S05, name: Navigate to Manage Chart of Accounts Structure Instances, type: userTask, lane: FIN_APP_ADMIN, page: 114, next: [S06]}
+          - {id: S06, name: Create the COA instance, type: userTask, lane: FIN_APP_ADMIN, page: 114, notes: "Use code INFUSION_AM_COA_INSTANCE; enable dynamic combination creation.", next: [S07]}
+          - {id: S07, name: Configure instance segments, type: userTask, lane: FIN_APP_ADMIN, page: 114, notes: "Set Required and Displayed for all; set BI enabled only on segments with labels.", next: [S08]}
+          - {id: S08, name: Populate BI Object Names for segment labels, type: userTask, lane: FIN_APP_ADMIN, page: 110, notes: "Map labels to Dim - Cost Center, Dim - Balancing Segment, Dim - Natural Account Segment; use Dim - GL SegmentX for others.", next: [S09]}
+          - {id: S09, name: Create the COA value set, type: userTask, lane: FIN_APP_ADMIN, page: 107, notes: "Use module General Ledger; validation type Independent; data type Character.", next: [S10]}
+          - {id: S10, name: Add values to the value set, type: userTask, lane: FIN_APP_ADMIN, page: 106, notes: "Set enabled/disabled and dates; for natural account segments set Account Type (Asset, Liability, etc.).", next: [S11]}
+          - {id: S11, name: Deploy the flexfield, type: userTask, lane: FIN_APP_ADMIN, page: 125, next: [E01]}
+          - {id: E01, name: COA Structure and Value Sets Configured, type: endEvent, lane: FIN_APP_ADMIN, page: 125}
+      - id: CFG-ENT-03
+        name: Set Up General Ledger Security
+        page: 125
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        notes: "Data access sets and segment value security over the chart of accounts (p.125-192); the longest part of the financial structures chapter."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Set Up General Ledger Security", type: startEvent, lane: FIN_APP_ADMIN, page: 129, next: [S01]}
+          - {id: S01, name: Select business functions that enforce segment value security, type: userTask, lane: FIN_APP_ADMIN, page: 129, next: [S02]}
+          - {id: S02, name: Enable security for a value set, type: userTask, lane: FIN_APP_ADMIN, page: 130, next: [S03]}
+          - {id: S03, name: Deploy the accounting flexfield and publish account hierarchies, type: userTask, lane: FIN_APP_ADMIN, page: 132, next: [S04]}
+          - {id: S04, name: Prepare the Manage Segment Value Security Rules spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 132, next: [S05]}
+          - {id: S05, name: Open the Manage Segment Value Security Rules spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 132, next: [S06]}
+          - {id: S06, name: Create rules in the spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 133, next: [S07]}
+          - {id: S07, name: Upload the Rules worksheet, type: userTask, lane: FIN_APP_ADMIN, page: 134, next: [S08]}
+          - {id: S08, name: Create rule assignments in the spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 137, next: [S09]}
+          - {id: S09, name: Upload the Rule Assignments worksheet, type: userTask, lane: FIN_APP_ADMIN, page: 134, next: [E01]}
+          - {id: E01, name: General Ledger security configured, type: endEvent, lane: FIN_APP_ADMIN, page: 154}
+      - id: CFG-ENT-04
+        name: Define Cross-Validation Rules
+        page: 192
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        notes: "Cross-validation rules and combination sets (p.192-228), related value sets (p.228). Controls which account combinations are valid."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Choose setup method, type: startEvent, lane: FIN_APP_ADMIN, page: 192, next: [{to: S02, label: Manual UI entry}, {to: S03, label: "FBDI import (Rules)"}, {to: S04, label: "FBDI import (Combinations)"}, {to: S05, label: Related Value Sets}]}
+          - {id: S02, name: Create/edit via Manage Cross-Validations, type: userTask, lane: FIN_APP_ADMIN, page: 193, notes: "Use the Rules tab on the Manage Cross-Validations page. For edits to error messages, use the Manage Messages for General Ledger task.", next: [E01]}
+          - {id: S03, name: Prepare and upload FBDI rule file, type: userTask, lane: FIN_APP_ADMIN, page: 197, notes: Download the template from the Manage Cross-Validation Rules task. Fill out the GL_CROSS_VALIDATION_RULES_INT tab and upload via the Upload action., next: [E02]}
+          - {id: S04, name: Prepare and upload FBDI combination file, type: userTask, lane: FIN_APP_ADMIN, page: 217, notes: Use the GL_CV_COMBINATIONS_INT tab in the template. Upload via the Combination Sets tab using Increment or Replace mode., next: [E03]}
+          - {id: S05, name: Define related value set relationship, type: userTask, lane: FIN_APP_ADMIN, page: 228, notes: Use the Manage Chart of Accounts Value Sets task. Map values between two Independent type sets and redeploy the CoA structure., next: [E04]}
+          - {id: E01, name: Rules defined via UI, type: endEvent, lane: FIN_APP_ADMIN, page: 237}
+          - {id: E02, name: Rules imported via FBDI, type: endEvent, lane: FIN_APP_ADMIN, page: 237}
+          - {id: E03, name: Combinations imported via FBDI, type: endEvent, lane: FIN_APP_ADMIN, page: 237}
+          - {id: E04, name: Related value sets defined, type: endEvent, lane: FIN_APP_ADMIN, page: 237}
+      - id: CFG-ENT-05
+        name: Manage Account Hierarchies and Combinations
+        page: 234
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        notes: "Account hierarchies (p.234) and account combinations (p.262). Feeds reporting and security."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 235, next: [S02]}
+          - {id: S02, name: Decide how many hierarchies are needed, type: userTask, lane: FIN_APP_ADMIN, page: 235, notes: "One hierarchy can serve reporting, allocations, cross-validation rules, revaluations, chart of accounts mapping and data access sets, unless a child must roll up to several parents. A hierarchy published to Essbase cannot roll a single child up to multiple parents.", next: [S03]}
+          - {id: S03, name: "Load the hierarchy by file import?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 235, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+          - {id: S04, name: Prepare and upload the Import Segment Values and Hierarchies file-based data import template, type: userTask, lane: FIN_APP_ADMIN, page: 235, notes: "Do not change the column order, format or data type of the template, and hide unused columns rather than deleting them.", next: [S06]}
+          - {id: S05, name: Create the tree and its tree version, type: userTask, lane: FIN_APP_ADMIN, page: 257, notes: A tree is created from its tree structure and must contain a version. Parameter values set on the tree override those on the tree structure., next: [S06]}
+          - {id: S06, name: "Create, modify or delete tree nodes on the Tree Version Specify Nodes page", type: userTask, lane: FIN_APP_ADMIN, page: 261, notes: "Node types are Single, Range and Referenced Tree.", next: [S08]}
+          - {id: S07, name: Run the tree version audit and set the version active, type: userTask, lane: FIN_APP_ADMIN, page: 257, notes: "An audit runs automatically when a version is set to active. A version edited while active returns to Draft until saved, unless the keep-active option is selected. Page 248 orders the work as flatten, audit, then set the version active.", next: [S09]}
+          - {id: S08, name: Submit row and column flattening for the tree version, type: userTask, lane: FIN_APP_ADMIN, page: 249, notes: "Needed for a new tree or version and after any change that alters the flattened data. If a new child value is missing, resubmit in Force Flattening mode.", next: [S07]}
+          - {id: S09, name: "Used for cross-validation rules, revaluations or chart of accounts mapping?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 248, next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+          - {id: S10, name: Associate the hierarchy with the chart of accounts segment instance and redeploy the accounting flexfield, type: userTask, lane: FIN_APP_ADMIN, page: 248, notes: Only one hierarchy can be associated with a chart of accounts instance per segment. Do not publish hierarchies with duplicate segment values to Essbase., next: [S11]}
+          - {id: S11, name: Publish the account hierarchy in the Publish Account Hierarchies task, type: userTask, lane: FIN_APP_ADMIN, page: 248, notes: "Setup and Maintenance, offering Financials, functional area Financial Reporting Structures. Search for the hierarchy, expand its versions and click Publish. Then run the Publish Account Hierarchies, Maintain GL Value Sets and Maintain Chart of Account Hierarchies processes before using the hierarchy.", next: [E01]}
+          - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 249}
+      - id: CFG-ENT-06
+        name: "Define Accounting Calendars, Currencies and Rates"
+        page: 272
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        notes: "Accounting calendars (p.272), currencies (p.277), conversion rate types (p.278), daily rates (p.282), historical rates (p.287). Interim calendar has 13 periods."
+        status: l4-draft
+        steps:
+          - {id: S01, name: "Start accounting calendar, currency, and rate setup", type: startEvent, lane: FIN_APP_ADMIN, page: 272, next: [S02]}
+          - {id: S02, name: "Which area to configure?", type: exclusiveGateway, lane: SYS_FIN, page: 272, next: [{to: S03, label: Accounting Calendar}, {to: S04, label: Currency}, {to: S05, label: Conversion Rate Type}]}
+          - {id: S03, name: Configure accounting calendar options, type: userTask, lane: FIN_APP_ADMIN, page: 272, notes: "Set Period Frequency (monthly/quarterly/yearly or Other), Adjusting Period Frequency (None or other with count), and Period Name Format (User-Defined Prefix, separator, format). If frequency is Other, period names are generated as Period numberYY.", next: [E01]}
+          - {id: S04, name: Define currency and Euro derivation, type: userTask, lane: FIN_APP_ADMIN, page: 276, notes: "Enter code (cannot change after enablement), date range, and symbol. For EMU currencies, set Derivation Type (Euro or Euro derived), Derivation Factor (fixed conversion rate), and Derivation Effective Date.", next: [E02]}
+          - {id: S05, name: Configure conversion rate types, type: userTask, lane: FIN_APP_ADMIN, page: 278, notes: "Use predefined Spot, Corporate, User, or Fixed. Set default for most frequent type. Options include Enforce Inverse Relationships, select Pivot/Contra currencies, Enable Cross Rates with optional override, and maintain cross-rate rules.", next: [E03]}
+          - {id: E01, name: Accounting calendar configured, type: endEvent, lane: SYS_FIN, page: 274}
+          - {id: E02, name: Currency defined, type: endEvent, lane: SYS_FIN, page: 285}
+          - {id: E03, name: Conversion rate types configured, type: endEvent, lane: SYS_FIN, page: 279}
+      - id: CFG-ENT-07
+        name: Configure Ledgers
+        page: 290
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        notes: "Primary, secondary and reporting ledgers: options, legal entity and balancing segment assignment, accounting configuration review and submission, first period, opening balances (p.290-353)."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 290, next: [S02]}
+          - {id: S02, name: "Which ledger task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 315, next: [{to: S03, label: Create Primary Ledger}, {to: S04, label: Set Ledger Options}, {to: S05, label: Enable Replication}]}
+          - {id: S03, name: Create a primary ledger, type: userTask, lane: FIN_APP_ADMIN, page: 297, notes: "Set Name, Chart of Accounts, Accounting Calendar, Currency, and Accounting Method. Cannot change CoA, calendar, or currency after save.", next: [E01]}
+          - {id: S04, name: Configure ledger options, type: userTask, lane: FIN_APP_ADMIN, page: 298, notes: "Includes General Information (default name/desc), Accounting Calendar (first open period, future enterable periods), Subledger Accounting (Journal Language), Period Close (retained earnings and CTA accounts), and Journal Processing (suspense, rounding, balancing threshold).", next: [E01]}
+          - {id: S05, name: Enable replication by primary balancing segment values, type: userTask, lane: FIN_APP_ADMIN, page: 306, notes: "Navigate to Complete Primary Ledger to Secondary Ledger Mapping; enable Replicate journals by primary balancing segment values in the Map Primary to Secondary Ledger page.", next: [E01]}
+          - {id: E01, name: Ledger configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 327}
+      - id: CFG-ENT-08
+        name: Configure Intercompany
+        page: 358
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: review
+        relevance_note: >-
+          The interim design is a single legal entity with five business units. Confirm whether the business needs intercompany
+          transactions before this is built; it stays in scope until the business says otherwise.
+        notes: "Intercompany system options, organizations, transaction types and balancing rules (p.358-402)."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Configure Intercompany", type: startEvent, lane: FIN_APP_ADMIN, page: 358, next: [S01]}
+          - {id: S01, name: Set Intercompany System Options, type: userTask, lane: FIN_APP_ADMIN, page: 358, notes: "Configure the following: Conversion Rate Type (for foreign currency), Allow Receiver to Reject Transaction (Yes/No), Intercompany Calendar and Period Type (select from GL calendars; Period Type is fixed), Default Transaction Type, and Summarize Distributions for Receivables Invoicing (Yes/No).", next: [S02]}
+          - {id: S02, name: Manage Intercompany Transaction Types, type: userTask, lane: FIN_APP_ADMIN, page: 359, notes: "Use the Manage Intercompany Transaction Types task. Set Code (e.g. WCLOAN_INV), Name, Description, Invoicing (Enable/Disable), and Multitier (Enable). Note: only change type when all transactions are New or Complete.", next: [S03]}
+          - {id: S03, name: Configure Credit Memo Processing for Negative Intercompany Transactions, type: userTask, lane: FIN_APP_ADMIN, page: 361, notes: "Navigate to Setup and Maintenance > Financials > Customer Billing > Manage AutoInvoice Grouping Rules. Open GLOBAL_INTERCOMPANY rule. Add Credit Memo in Transaction Classes; add two rows for INTERFACE_LINE_ATTRIBUTE1 and INTERFACE_LINE_ATTRIBUTE2 in Optional Group By.", next: [S04]}
+          - {id: S04, name: Configure Credit Memo Processing for Intercompany Reversals, type: userTask, lane: FIN_APP_ADMIN, page: 362, notes: "Use Manage Intercompany Receivables Assignments to set default credit memo behavior (Standard or On-Account) for each intercompany transaction type.", next: [S05]}
+          - {id: S05, name: Define Intercompany Organizations and Associations, type: userTask, lane: FIN_APP_ADMIN, page: 391, notes: "Use Manage Intercompany Organizations to define organizations, assign them to a legal entity, set short codes, associate with balancing segment values (one per organization), and optionally assign Receivables/Payables business units.", next: [S06]}
+          - {id: S06, name: Assign Customer and Supplier to Legal Entities, type: userTask, lane: FIN_APP_ADMIN, page: 394, notes: "For each legal entity: assign a unique customer account (Type Internal with active bill-to site) for the receiving side and a unique supplier with an active primary pay site for the initiating side.", next: [E01]}
+          - {id: E01, name: Intercompany Setup Complete, type: endEvent, lane: FIN_APP_ADMIN, page: 400}
+      - id: CFG-ENT-09
+        name: Define Business Units
+        page: 618
+        node_type: process
+        primary_role: APP_IMPL
+        relevance: standard
+        notes: "Business units and their reference data set assignments (p.618-632). Ties to shared fact business_units."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Choose business unit creation method, type: startEvent, lane: FIN_APP_ADMIN, page: 620, next: [{to: S02, label: Automatically at a defined level}, {to: S03, label: Manually on Manage Business Units page}, {to: S04, label: Copy existing configuration}]}
+          - {id: S02, name: Select business unit level and required units, type: userTask, lane: FIN_APP_ADMIN, page: 621, notes: "Options include Country, Division, Business function, Legal entity, or combinations thereof. Selecting a multi-component level displays a table where units are selected via checkboxes.", next: [E01]}
+          - {id: S03, name: Create business unit manually, type: userTask, lane: FIN_APP_ADMIN, page: 623, notes: No reference data sets are created automatically in this path., next: [E01]}
+          - {id: S04, name: Create copy configuration request, type: userTask, lane: FIN_APP_ADMIN, page: 624, notes: Select Copy Business Unit Configuration for Financials and name the request., next: [S05]}
+          - {id: S05, name: Edit staged configuration, type: userTask, lane: FIN_APP_ADMIN, page: 624, notes: Override specific account segment values or accept source values., next: [S06]}
+          - {id: S06, name: Import staged configuration, type: userTask, lane: FIN_APP_ADMIN, page: 624, next: [E01]}
+          - {id: E01, name: Business unit created, type: endEvent, lane: FIN_APP_ADMIN, page: 629}
+      - {id: CFG-ENT-10, name: Rapid Implementation of Financial Structures, page: 62, node_type: reference, primary_role: APP_IMPL, relevance: standard,
+         notes: "Reference row: the workbook-based rapid implementation path for the chart of accounts, calendar, ledger and legal entity setup (p.62-82). Choose between this and manual setup (CFG-ENT-01 to CFG-ENT-07) at design time."}
+
+  - id: CFG-TAX
+    name: Tax
+    chapter: 2
+    page: 8
+    doc: tax_impl
+    processes:
+      - id: CFG-TAX-01
+        name: Define Taxes with Rapid Implementation
+        page: 8
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Spreadsheet-based setup of tax regimes, taxes, rates, recovery and registrations (p.8-26). Overview of the Define Tax Configuration task list is on p.0-8."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start tax configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 8, next: [S02]}
+          - {id: S02, name: Choose setup method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 9, next: [{to: S03, label: Rapid Setup Spreadsheets}, {to: S12, label: Standard Configuration}]}
+          - {id: S03, name: Prepare and upload tax regime via spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 14, notes: "Use the Manage Tax Regimes spreadsheet; download template from the Rapid Setup Spreadsheets list on the Manage Tax Regimes page.", next: [S04]}
+          - {id: S04, name: Upload regime subscriptions via spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 15, notes: "Use the Regime Subscriptions spreadsheet; ensure tax regime exists before upload.", next: [S05]}
+          - {id: S05, name: Run jurisdiction and rates upload program, type: userTask, lane: FIN_APP_ADMIN, page: 16, notes: "For SaaS use Import Tax Configuration Content job; for non-SaaS use Run Jurisdiction and Rates Upload Program.", next: [S06]}
+          - {id: S06, name: Manage taxes via spreadsheet or workbook, type: userTask, lane: FIN_APP_ADMIN, page: 18, notes: "Use the Tax Configuration Workbook to upload common tax setups; use individual taxes spreadsheet for specific regime/collection.", next: [S07]}
+          - {id: S07, name: Manage tax rates and recovery rates via workbook or spreadsheets, type: userTask, lane: FIN_APP_ADMIN, page: 19, notes: "Use Tax Configuration Workbook for common setup; use individual Tax Rates/Recovery Rates sheets for specific setups.", next: [S08]}
+          - {id: S08, name: Manage tax rules via Implementation Workbook or spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: "Use Tax Implementation Workbook for organization-specific setups; use individual Tax Rules sheet.", next: [S09]}
+          - {id: S09, name: Manage tax registrations via Implementation Workbook, type: userTask, lane: FIN_APP_ADMIN, page: 31, next: [S10]}
+          - {id: S10, name: Manage tax exemptions via Implementation Workbook, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [S11]}
+          - {id: S11, name: Manage simulator transactions, type: userTask, lane: FIN_APP_ADMIN, page: 32, next: [E01]}
+          - {id: S12, name: Create tax regime in UI, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [S13]}
+          - {id: S13, name: Define transaction taxes in UI, type: userTask, lane: FIN_APP_ADMIN, page: 38, next: [S14]}
+          - {id: S14, name: Assign tax accounts in UI, type: userTask, lane: FIN_APP_ADMIN, page: 39, next: [S15]}
+          - {id: S15, name: Create default direct tax rules in UI, type: userTask, lane: FIN_APP_ADMIN, page: 40, next: [S16]}
+          - {id: S16, name: Create default indirect tax rules in UI, type: userTask, lane: FIN_APP_ADMIN, page: 40, next: [E02]}
+          - {id: E01, name: Rapid setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 35}
+          - {id: E02, name: UI setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 41}
+      - id: CFG-TAX-02
+        name: "Define Tax Regimes, Taxes, Statuses, Rates and Recovery"
+        page: 50
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Regimes with controls, defaults and configuration options (p.50), tax account (p.76), taxes (p.77), rates (p.96), recovery (p.104), exceptions (p.114). Canadian HST and GST content to confirm (shared fact hst_registrations)."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Define Tax Regimes, Taxes, Statuses, Rates and Recovery", type: startEvent, lane: FIN_APP_ADMIN, page: 50, next: [S01]}
+          - {id: S01, name: Select withholding tax options for business unit or legal entity, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S02]}
+          - {id: S02, name: Set Determine applicable Withholding regimes as the regime determination set, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S03]}
+          - {id: S03, name: Define Tax Configuration Setup for Withholding Tax, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [S04]}
+          - {id: S04, name: Define Payables Setup for Withholding Tax, type: userTask, lane: FIN_APP_ADMIN, page: 50, next: [E01]}
+          - {id: E01, name: Withholding tax setup complete, type: endEvent, lane: FIN_APP_ADMIN, page: 50}
+      - id: CFG-TAX-03
+        name: Manage Party Tax Profiles and Registrations
+        page: 116
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "First-party and third-party tax profiles (p.116), tax registrations (p.122), reporting configuration (p.126)."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start, type: startEvent, lane: TAX_ADMIN, page: 123, next: [S02]}
+          - {id: S02, name: "Which party needs a tax profile?", type: exclusiveGateway, lane: TAX_ADMIN, page: 123, next: [{to: S03, label: Legal entity or legal reporting unit}, {to: S04, label: "Customer, supplier or site"}]}
+          - {id: S03, name: Review the party tax profile created with the legal entity or legal reporting unit, type: userTask, lane: TAX_ADMIN, page: 123, notes: "A legal entity profile is created automatically with the legal entity, and a legal reporting unit profile with the unit. A profile can also be created on the Create Legal Entity Tax Profile or Create Legal Reporting Unit Tax Profile page. Edit it to add the relevant tax information.", next: [S05]}
+          - {id: S04, name: Review or create the third-party tax profile, type: userTask, lane: TAX_ADMIN, page: 123, notes: A third-party profile is generated when a customer or supplier is created with tax configuration. It can also be created on the Create Third-Party Tax Profile or Create Third-Party Site Tax Profile page., next: [S05]}
+          - {id: S05, name: Choose the level of the tax registration, type: userTask, lane: TAX_ADMIN, page: 124, notes: "The level is tax regime, tax or tax jurisdiction. When a party has several registrations for the same regime, determination considers jurisdiction first, then tax, then tax regime.", next: [S06]}
+          - {id: S06, name: Create the tax registration on the Manage Tax Registrations page, type: userTask, lane: TAX_ADMIN, page: 124, notes: Set up a separate registration for each distinct registration requirement of a first party. A registration can be implicit or have a status of not registered. Invoice control attributes such as self-assessment and tax inclusiveness set here override the party tax profile at transaction time., next: [S07]}
+          - {id: S07, name: Define a default tax registration or a Determine Tax Registration tax rule for each tax, type: userTask, lane: TAX_ADMIN, page: 124, next: [S08]}
+          - {id: S08, name: "VAT reporting needed for the legal reporting unit?", type: exclusiveGateway, lane: TAX_ADMIN, page: 128, next: [{to: S09, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S09, name: "Set up the tax reporting entity with the tax calendar, threshold amount and reporting sequence", type: userTask, lane: TAX_ADMIN, page: 129, notes: "Create one tax reporting entity for every unique combination of tax calendar, tax regime and tax registration number. Prerequisites include legal reporting units, first-party tax profiles and registrations, the tax regime with Use tax reporting configuration enabled, tax reporting codes, and document sequences.", next: [S10]}
+          - {id: S10, name: Define tax registers and assign a document sequence name to each, type: userTask, lane: TAX_ADMIN, page: 129, next: [E01]}
+          - {id: E01, name: End, type: endEvent, lane: TAX_ADMIN, page: 130}
+      - id: CFG-TAX-04
+        name: Manage Tax Exemptions
+        page: 130
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Customer and product exemptions (p.130-135). Exemption certificates are asked about in C2C-TAX-Q3."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Manage Tax Exemptions", type: startEvent, lane: FIN_APP_ADMIN, page: 133, next: [S01]}
+          - {id: S01, name: Enable tax exemption options at all levels, type: userTask, lane: FIN_APP_ADMIN, page: 133, notes: "Set Tax Exemption Override Control profile option; set Allow tax exemptions at regime, tax, and tax status levels; set Allow exemptions in the configuration owner tax option for each event class.", next: [S02]}
+          - {id: S02, name: Create a tax exemption record, type: userTask, lane: FIN_APP_ADMIN, page: 133, notes: "Define the nature of the exemption (customer/site and item), configuration owner, regime, tax, status, rate, and jurisdiction. Set the Exemption Rate Type to Discount or surcharge (percentage as a modifier) or Special rate (percentage replaces original).", next: [S03]}
+          - {id: S03, name: Maintain tax exemption status, type: userTask, lane: FIN_APP_ADMIN, page: 133, notes: "Update the record each time the status changes (Primary applies to all; Manual/Unapproved require certificate and reason match; Discontinued/Rejected are not considered).", next: [E01]}
+          - {id: E01, name: Tax exemption record ready for use on transaction lines, type: endEvent, lane: FIN_APP_ADMIN, page: 134}
+      - id: CFG-TAX-05
+        name: Manage Fiscal Classifications
+        page: 135
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Transaction-based (p.135), party (p.142) and product-based (p.146) fiscal classifications."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Select classification type to configure, type: startEvent, lane: FIN_APP_ADMIN, page: 135, next: [S02, S04, S07, S10, S13]}
+          - {id: S02, name: Configure exemption rate type and percentage, type: userTask, lane: FIN_APP_ADMIN, page: 135, notes: "Options: Discount (e.g. 20%), Surcharge (e.g. 110), or Special rate (e.g. 5).", next: [E01]}
+          - {id: E01, name: "End: Tax Exemptions configured", type: endEvent, lane: FIN_APP_ADMIN, page: 135}
+          - {id: S04, name: Define transaction business categories and link to fiscal classification, type: userTask, lane: FIN_APP_ADMIN, page: 136, notes: "Includes setting up the hierarchy (up to 5 levels) and linking via Associated Transaction Fiscal Classifications region.", next: [E02]}
+          - {id: E02, name: "End: Transaction-Based Fiscal Classifications configured", type: endEvent, lane: FIN_APP_ADMIN, page: 136}
+          - {id: S07, name: Define party fiscal classifications and associate with tax regime, type: userTask, lane: FIN_APP_ADMIN, page: 143, notes: "Includes creating the Trading Community Model classification levels (e.g. Level 1: Zero Rated Parties) and linking to a tax regime.", next: [E03]}
+          - {id: E03, name: "End: Party Fiscal Classifications configured", type: endEvent, lane: FIN_APP_ADMIN, page: 143}
+          - {id: S10, name: Configure Inventory catalog and product fiscal classification levels, type: userTask, lane: FIN_APP_ADMIN, page: 149, notes: "Set specific Inventory options (e.g. Items at leaf level) and define the multi-level coding structure.", next: [E04]}
+          - {id: E04, name: "End: Product Fiscal Classifications configured", type: endEvent, lane: FIN_APP_ADMIN, page: 150}
+          - {id: S13, name: "Configure intended use fiscal classifications (Inventory or Noninventory)", type: userTask, lane: FIN_APP_ADMIN, page: 157, notes: "Choose Inventory-Based (single level) or Noninventory-based (multi-level). Set country codes where applicable.", next: [E05]}
+          - {id: E05, name: "End: Intended Use Fiscal Classifications configured", type: endEvent, lane: FIN_APP_ADMIN, page: 158}
+      - id: CFG-TAX-06
+        name: "Define Tax Rules, Applicability and Place of Supply"
+        page: 158
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Tax rules (p.158), applicability and place of supply rules (p.185), calculation rules (p.191), configuration owner tax options (p.192). Real branching decision: how a tax is determined for a transaction. Candidate for an L4 flow at its Flows stage (owner decision 2026-10-04)."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start tax rule configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 158, next: [S02, S03, S04]}
+          - {id: S02, name: Configure noninventory-based intended use fiscal classifications, type: userTask, lane: FIN_APP_ADMIN, page: 158, notes: "Set Source Catalog to None; leave Sharing Control blank. Optionally link each classification code to a country code (leave blank if applicable to multiple countries).", next: [E01]}
+          - {id: S03, name: Set up inventory-based intended use fiscal classifications, type: userTask, lane: FIN_APP_ADMIN, page: 159, notes: "Create catalog named INTENDED USE; create class categories (e.g., Linked to Exempt Sales); link items; create a determination factor set and condition set referring to the intended use fiscal classification.", next: [E02]}
+          - {id: S04, name: Configure tax applicability options, type: userTask, lane: FIN_APP_ADMIN, page: 188, notes: "Choose between creating tax rules (Place of Supply or Tax Applicability), using tax zones to group geographic regions, or using Direct Tax Rate Determination for specific requirements.", next: [E03]}
+          - {id: E01, name: Noninventory classification configured, type: endEvent, lane: FIN_APP_ADMIN, page: 158}
+          - {id: E02, name: Inventory-based classification configured, type: endEvent, lane: FIN_APP_ADMIN, page: 159}
+          - {id: E03, name: Tax applicability options configured, type: endEvent, lane: FIN_APP_ADMIN, page: 188}
+      - id: CFG-TAX-07
+        name: Simulate Tax Calculation
+        page: 200
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Tax simulator transactions (p.200-218). Used to test the setup before go-live."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Choose simulation method, type: startEvent, lane: FIN_APP_ADMIN, page: 203, next: [S02, S04]}
+          - {id: S02, name: Create a new simulated transaction, type: userTask, lane: FIN_APP_ADMIN, page: 203, notes: "Use when testing specific attributes or when no real transaction data is available (e.g., for a new tax regime).", next: [S03]}
+          - {id: S03, name: Enter transaction details and save, type: userTask, lane: FIN_APP_ADMIN, page: 207, notes: "Manually enter required fields (Document Event Class, Date, Legal Entity, etc.) on the Create Simulator Transaction page.", next: [E01]}
+          - {id: S04, name: Copy a subledger transaction, type: userTask, lane: FIN_APP_ADMIN, page: 203, notes: "Use to examine an existing transaction, test variations of attributes, or evaluate major configuration changes.", next: [S05]}
+          - {id: S05, name: Select the source and copy transaction, type: userTask, lane: FIN_APP_ADMIN, page: 206, notes: "Choose Payables, Purchasing, Receivables or Tax Simulator as the source in Manage Simulator Transactions.", next: [S06]}
+          - {id: S06, name: Update and review copied attributes, type: userTask, lane: FIN_APP_ADMIN, page: 203, notes: "The system copies header/line tax attributes; the user can then update or delete lines as needed for testing.", next: [E01]}
+          - {id: E01, name: View tax output, type: endEvent, lane: FIN_APP_ADMIN, page: 207}
+      - id: CFG-TAX-08
+        name: Define Withholding Tax
+        page: 40
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Withholding tax configuration (p.40-50). Payables-side setup (codes, rate types, classifications, certificates) is in Implementing Payables Invoice to Pay p.172-180 (refs.pay_impl). Canadian withholding to confirm (non-resident payments)."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Define Withholding Tax", type: startEvent, lane: FIN_APP_ADMIN, page: 40, next: [S01]}
+          - {id: S01, name: Set default jurisdiction, type: userTask, lane: FIN_APP_ADMIN, page: 40, notes: "Geography Name: AB; Set as default jurisdiction: Select; Default Start Date: 1/1/01", next: [S02]}
+          - {id: S02, name: Create default tax status, type: userTask, lane: FIN_APP_ADMIN, page: 40, notes: "Tax Status Code: CA GST STD; Set as default tax status: Select; Default Start Date: 1/1/01", next: [S03]}
+          - {id: S03, name: Create default tax recovery rate, type: userTask, lane: FIN_APP_ADMIN, page: 40, notes: "Tax Recovery Rate Code: CA GST STD REC RATE; Recovery Type: STANDARD; Rate Percentage: 100; Effective Start Date: 1/1/01; Set as Default Rate: Select; Default Start Date: 1/1/01", next: [S04]}
+          - {id: S04, name: Create default tax rate, type: userTask, lane: FIN_APP_ADMIN, page: 41, notes: "Tax Status Code: CA GST STD; Tax Rate Code: CA GST STD RATE; Tax Rate Type: Percentage; Rate Percentage: 5; Set as Default Rate: Select; Default Start Date: 1/1/01", next: [S05]}
+          - {id: S05, name: Enable tax for simulation and production, type: userTask, lane: FIN_APP_ADMIN, page: 41, notes: "First select 'Enable tax for simulation' to verify with Tax Simulator; after verification select 'Enable tax for transactions'", next: [E01]}
+          - {id: E01, name: Withholding tax configured and enabled, type: endEvent, lane: FIN_APP_ADMIN, page: 41}
+      - id: CFG-TAX-09
+        name: Configure Advanced Tax Elements
+        page: 220
+        node_type: process
+        primary_role: TAX_ADMIN
+        relevance: standard
+        notes: "Tax geographies (p.220), zones (p.225), statuses (p.227), formulas (p.228), transaction fiscal classifications (p.233), determining factor sets and condition sets (p.236), reporting types (p.247)."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Select configuration task, type: startEvent, lane: FIN_APP_ADMIN, page: 248, next: [S02, S03, S04, S05]}
+          - {id: S02, name: Create tax reporting type for box allocation, type: userTask, lane: FIN_APP_ADMIN, page: 259, notes: "Set purpose to Tax box allocation; define codes with Amount Sign (+/-) and Box Type (e.g., Recoverable taxable amount)", next: [E01]}
+          - {id: S03, name: Define tax determining factor set for box allocation, type: userTask, lane: FIN_APP_ADMIN, page: 259, notes: "Set usage to Tax box allocation rule; associate factors like Geography (Ship from/to) and Derived (Tax Rate)", next: [E02]}
+          - {id: S04, name: Define tax condition set for box allocation, type: userTask, lane: FIN_APP_ADMIN, page: 260, notes: "Map the determining factor set to specific values (e.g., Ship-to Country = Italy)", next: [E03]}
+          - {id: S05, name: Create tax box allocation rules, type: userTask, lane: FIN_APP_ADMIN, page: 261, notes: "Define the association between determining factors and reporting boxes; set report periodicity (Periodic/Annual)", next: [S06]}
+          - {id: S06, name: Run tax allocation process, type: serviceTask, lane: SYS_FIN, page: 255, app_service: Tax Allocation Engine, notes: "Executes after Tax Reporting Selection Process; assigns box numbers to transaction lines based on rules", next: [S07]}
+          - {id: S07, name: Generate tax reports, type: serviceTask, lane: SYS_FIN, page: 255, app_service: Tax Reporting Engine, notes: "Produces Tax Allocations Listing, Exceptions, and Box Return Preparation reports", next: [E04]}
+          - {id: E01, name: Reporting type created, type: endEvent, lane: FIN_APP_ADMIN, page: 259}
+          - {id: E02, name: Determining factor set defined, type: endEvent, lane: FIN_APP_ADMIN, page: 259}
+          - {id: E03, name: Condition set defined, type: endEvent, lane: FIN_APP_ADMIN, page: 260}
+          - {id: E04, name: Reports generated, type: endEvent, lane: SYS_FIN, page: 255}
+      - {id: CFG-TAX-10, name: External Tax Partner Integrations, page: 264, node_type: reference, primary_role: TAX_ADMIN, relevance: standard,
+         notes: "Reference row (p.264-270): third-party tax engines such as Vertex or Avalara. Whether the business uses one is asked in C2C-TAX-Q1."}
+      - {id: CFG-TAX-11, name: Tax Registration Number Validation Logic, page: 290, node_type: reference, primary_role: TAX_ADMIN, relevance: standard,
+         notes: "Reference row (p.290-338): validation rules by country. Look up the Canadian business number and GST/HST account formats."}
+
+  - id: CFG-APR
+    name: Approvals
+    chapter: 3
+    page: 232
+    doc: pro_impl
+    processes:
+      - id: CFG-APR-01
+        name: Set Up Approval Rule Foundations
+        page: 232
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Employee supervisor hierarchy (p.232), approval rules management (p.233), aspects of rules, user-defined attributes (p.238), assignments and routing (p.241). Real branching decision: how a document routes to approvers. Candidate for an L4 flow at its Flows stage (owner decision 2026-10-04). The business's approval matrix is a current-state document."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start Approval Rule Foundation Setup, type: startEvent, lane: FIN_APP_ADMIN, page: 232, next: [{to: S02, label: Expiration and Escalation Policy}, {to: S03, label: Notification Settings}, {to: S04, label: Rule Sets and Rules}, {to: S05, label: "Advanced Mode (Optional)"}, {to: S06, label: Prohibit Self-Approval}]}
+          - {id: S02, name: Configure Expiration and Escalation Policy, type: userTask, lane: FIN_APP_ADMIN, page: 232, notes: "Set expiration (auto-reject), escalation (route to manager via LDAP), and renewal (extend period). Define maximum escalation levels.", next: [E01]}
+          - {id: S03, name: Configure Notification Settings, type: userTask, lane: FIN_APP_ADMIN, page: 232, notes: "Enable 'Make notification actionable' for email actions and 'Send task attachments with email notifications'.", next: [E01]}
+          - {id: S04, name: Configure Rule Sets and Rules, type: userTask, lane: FIN_APP_ADMIN, page: 243, notes: "Define If (conditions) and Then (actions). Actions can use list builders: Approval Group, Job Level, Position, Resource, or Supervisory.", next: [E01]}
+          - {id: S05, name: "Configure Advanced Mode (Optional)", type: userTask, lane: FIN_APP_ADMIN, page: 255, notes: "Use for rules with hierarchical attributes or collections. Define patterns and match types (Each, At least one, None, Aggregate).", next: [E01]}
+          - {id: S06, name: Configure Prohibit Self-Approval, type: userTask, lane: FIN_APP_ADMIN, page: 256, notes: "In the Configuration tab, select 'Prohibit self-approval by users named in these payload attributes' and add relevant attributes.", next: [E01]}
+          - {id: E01, name: Foundation Setup Complete, type: endEvent, lane: FIN_APP_ADMIN, page: 263}
+      - id: CFG-APR-02
+        name: Configure Requisition and Purchasing Document Approvals
+        page: 275
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Approval setup for requisitions, purchase orders and agreements (p.275-334). Candidate for an L4 flow (approval routing). Procurement By-law 20-205 sets the authority levels (policy register POL-PRC-03)."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start configuration of requisition and purchasing document approvals, type: startEvent, lane: FIN_APP_ADMIN, page: 275, next: [S02, S03, S04]}
+          - {id: S02, name: Create a standard approval rule, type: userTask, lane: FIN_APP_ADMIN, page: 315, notes: "Use the Manage Requisition Approvals or Manage Purchasing Document Approvals tasks. Define conditions (e.g., amount ranges) and set action type to Approval Required with appropriate routing.", next: [E01]}
+          - {id: S03, name: Configure mapping sets for multi-attribute rules, type: userTask, lane: FIN_APP_ADMIN, page: 285, notes: "Create REQ/PO APPROVAL MAPPING SET X and DATA SET X. Map up to 5 attributes (e.g., category, deliver-to location, amount). Use SEQUENCE for ordered routing.", next: [E02]}
+          - {id: S04, name: "Configure special case rules (funds override / outside processing)", type: userTask, lane: FIN_APP_ADMIN, page: 281, notes: "Enable/disable delivered funds override rules or create custom ones with specific attributes like 'Includes Outside Processing Items' and 'Funds Override Approver'.", next: [E03]}
+          - {id: E01, name: Standard rule configured, type: endEvent, lane: FIN_APP_ADMIN, page: 325}
+          - {id: E02, name: Mapping sets configured, type: endEvent, lane: FIN_APP_ADMIN, page: 318}
+          - {id: E03, name: Special case rules configured, type: endEvent, lane: FIN_APP_ADMIN, page: 291}
+      - id: CFG-APR-03
+        name: Configure Supplier Approvals
+        page: 334
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Approval of supplier registrations, profile changes and bank account changes (p.334-366). Interim vendor bank-change workflow exists in NetSuite."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start Supplier Approval Configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 334, next: [S02]}
+          - {id: S02, name: Configure Supplier Registration and Profile Change Request, type: userTask, lane: FIN_APP_ADMIN, page: 335, notes: "Set the two registration flows (Spend Authorized vs Prospective), default business relationships per source, required supplier identifier options, and bank account attachment requirements for both internal and supplier-initiated requests.", next: [S03]}
+          - {id: S03, name: Configure Supplier Profile Change Approval rules, type: userTask, lane: FIN_APP_ADMIN, page: 346, notes: "Manage the two stages with seeded participants (Parallel First Responder Wins is enabled by default). Configure routing groups for Supplier Administrators and Supplier Managers.", next: [S04]}
+          - {id: S04, name: Configure Internal Supplier Profile Change Approval rules, type: userTask, lane: FIN_APP_ADMIN, page: 352, notes: "Requires 'Approve Internal Changes on Supplier Profile' feature. Setup a single stage with three seeded participants and define required routing rules for internal changes.", next: [S05]}
+          - {id: S05, name: Configure Item Replacement notifications, type: userTask, lane: FIN_APP_ADMIN, page: 365, notes: Use Manage Task Configurations for Procurement to set business rules for the ItemReplacementReplenishAttrUpdateFYI task using attributes like Org Sourcing Type and Replacement Method., next: [S06]}
+          - {id: S06, name: Set FYI Notifications Expiration Period, type: userTask, lane: FIN_APP_ADMIN, page: 367, notes: "In Manage Applications Core Administrator Profile Values set the FND_NOTIFICATION_EXP_PERIOD (default 7 days) to control when FYI tasks are eligible for automatic dismissal.", next: [S07]}
+          - {id: S07, name: Set Welcome Dashboard Worklist Timeout Interval, type: userTask, lane: FIN_APP_ADMIN, page: 369, notes: In Manage Application Toolkit Administrator Profile Values set the ATK_HOME_PAGE_WORKLIST_TIMEOUT interval to manage dashboard performance., next: [S08]}
+          - {id: S08, name: Enable Electronic Signature for Procurement Documents, type: userTask, lane: FIN_APP_ADMIN, page: 370, notes: Requires Docusign license and account setup. Enable the feature in the Offerings area under Procurement Contracts., next: [E01]}
+          - {id: E01, name: Supplier Approval Configuration Complete, type: endEvent, lane: FIN_APP_ADMIN, page: 371}
+      - id: CFG-APR-04
+        name: Configure Sourcing Approvals
+        page: 267
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Oracle Sourcing approvals setup and notification configuration (p.267-275)."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start Sourcing Approvals Configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 267, next: [S02]}
+          - {id: S02, name: "Which area to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 267, next: [{to: S03, label: Attributes}, {to: S04, label: Notifications}]}
+          - {id: S03, name: Configure line and header attributes, type: userTask, lane: FIN_APP_ADMIN, page: 267, notes: "Includes negotiation currency/type/owner details; line-level fields (item, price, UOM); award approval header and awarded supplier attributes.", next: [E01]}
+          - {id: S04, name: Configure Sourcing Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 271, notes: "Includes Response submitted confirmation (enabled by default for RFI/RFQ), and external notifications via Oracle Analytics Publisher.", next: [E02]}
+          - {id: E01, name: Attributes configured, type: endEvent, lane: FIN_APP_ADMIN, page: 273}
+          - {id: E02, name: Notifications configured, type: endEvent, lane: FIN_APP_ADMIN, page: 272}
+      - id: CFG-APR-05
+        name: Configure Invoice and Payment Approval
+        page: 180
+        doc: pay_impl
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "How invoices are approved (p.180-182) and how payment approval is set up (p.203). Candidate for an L4 flow (approval routing). Basware does invoice approval today and Oracle replaces it (I2P-INV-14). Rules can be built with a spreadsheet; see the I2P catalog refs."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start setup of ISO payment process profile, type: startEvent, lane: FIN_APP_ADMIN, page: 186, next: [S02]}
+          - {id: S02, name: Enter profile name and code, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "Name: ISO_PPP_XXX; Code: ISO_Code_XXX (replace XXX with appropriate number)", next: [S03]}
+          - {id: S03, name: Set from date and payment file format, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "From Date: today's date; Payment File Format: ISO20022 Common Global Implementation Format", next: [S04]}
+          - {id: S04, name: Set processing type and confirmation point, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "Processing Type: Electronic; Payment Confirmation Point: When the payment file is transmitted", next: [S05]}
+          - {id: S05, name: Configure usage rules for all entities, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "Set Payment Methods, Disbursement Bank Accounts, Business Units, and Currencies to All", next: [S06]}
+          - {id: S06, name: Configure payment system and transmission, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "Payment System: ISO20022 Payment System; Check 'Automatically transmit payment file after formatting'; For Settings_CGI use ISO_UCM_Upload; For Settings_SEPA enter today's date in To Date", next: [S07]}
+          - {id: S07, name: Set document grouping rules, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "On Payment tab: select Due date, Settlement priority, and Delivery channel in Document Grouping Rules", next: [S08]}
+          - {id: S08, name: Set payment file grouping rules, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "On Payment File tab: select Payment Date, Disbursement Bank Account, Service Level and Delivery Channel in Transaction Grouping Rules; Override selection for service level and delivery channel per the override section", next: [S09]}
+          - {id: S09, name: Configure reporting options, type: userTask, lane: FIN_APP_ADMIN, page: 186, notes: "Payment File Register: Payment File Register Format with Document Detail; Automatically submit when payments are confirmed; Separate Remittance Advice: Separate Remittance Advice Format; Delivery Method: E-Mail", next: [S10]}
+          - {id: S10, name: Save and close profile, type: userTask, lane: FIN_APP_ADMIN, page: 186, next: [E01]}
+          - {id: E01, name: ISO payment process profile created, type: endEvent, lane: FIN_APP_ADMIN, page: 186}
+      - id: CFG-APR-06
+        name: "Define Task Life Cycle, Due Dates and Electronic Signature"
+        page: 264
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Due date and expiration policies for workflow tasks (p.264), task life cycle setup (p.369), electronic signature (p.373). Delegation and escalation rules are asked about in I2P-CTL-Q4."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Select a workflow task to configure, type: startEvent, lane: FIN_APP_ADMIN, page: 264, next: [{to: S02, label: Manage Supplier Negotiation Approvals}, {to: S03, label: Manage Supplier Negotiation Award Approvals}]}
+          - {id: S02, name: Configure negotiation approval flow, type: userTask, lane: FIN_APP_ADMIN, page: 264, notes: "Seed participants: Preapproval (FYI), Preapproval (Parallel) Consensus, Preapproval (Parallel) First Responder Wins, Preapproval Serial; Header Approval (FYI), Header Approval (Parallel) Consensus, Header Approval (Parallel) First Responder Wins, Header Approval (Serial), Header Approval 2 (Serial), Header Approval 3 (Serial); Postapproval (Parallel) Consensus, Postapproval (Parallel) First Responder Wins, Postapproval (Serial).", next: [S04]}
+          - {id: S03, name: Configure award negotiation approval flow, type: userTask, lane: FIN_APP_ADMIN, page: 264, notes: "Seed participants: Preapproval (FYI), Preapproval (Parallel) Consensus, Preapproval (Parallel) First Responder Wins, Preapproval Serial; Header Approval (FYI), Header Approval (Parallel) Consensus, Header Approval (Parallel) First Responder Wins, Header Approval (Serial), Header Approval 2 (Serial), Header Approval 3 (Serial); Postapproval (Parallel) Consensus, Postapproval (Parallel) First Responder Wins, Postapproval (Serial).", next: [S04]}
+          - {id: S04, name: Choose task lifecycle and escalation/renewal options, type: userTask, lane: FIN_APP_ADMIN, page: 264, notes: "Select Escalate or Renew if needed; otherwise leave Expire only. Set Maximum Escalation Levels (e.g., 2) for chain routing with 30-weekday windows per level. Set Maximum Renewals (e.g., 2) to grant additional 30-day periods after expiration.", next: [E01]}
+          - {id: E01, name: Task lifecycle and approvals configured, type: endEvent, lane: FIN_APP_ADMIN, page: 264}
+      - id: CFG-APR-07
+        name: Configure Workflow and Email Notifications
+        page: 396
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Workflow notifications (p.396), configurable email notifications (p.405), configure workflow notifications (p.432). Mobile approvals are asked about in C2C-INT-Q2."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start Workflow and Email Configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 396, next: [S02]}
+          - {id: S02, name: "Which configuration task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 396, next: [{to: S03, label: Workflow and Email}, {to: S04, label: Reminders}, {to: S05, label: Aggregation}, {to: S06, label: Remove Prefix}, {to: S07, label: Show Approve/Reject Options}, {to: S08, label: Header and Branding}, {to: S09, label: From Field and Test Email}, {to: S10, label: Report Layouts}, {to: S11, label: Purchase Order Emails}, {to: S12, label: Negotiation Invitation}, {to: S13, label: Supplier Registration}, {to: S14, label: User Action Controls}]}
+          - {id: S03, name: Configure Workflow and Email Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 396, notes: "Includes setting Additional Assignees via Expression Builder (T ask > payload), removing notification scenarios, and committing changes.", next: [E01]}
+          - {id: S04, name: Set Up Reminders, type: userTask, lane: FIN_APP_ADMIN, page: 396, notes: "Enable Reminder checkbox; select Repeat count and Initiating Action (After Assignment or Before Expiration); define frequency.", next: [E02]}
+          - {id: S05, name: Aggregate Tasks to Minimize Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 397, notes: "Set Task Aggregation in the Configuration subtab: None, Once per task, or Once per stage.", next: [E03]}
+          - {id: S06, name: Remove Prefix from Subject Lines and Titles, type: userTask, lane: FIN_APP_ADMIN, page: 398, notes: Select Exclude Notification Prefix for specific scenarios in the Notifications subtab., next: [E04]}
+          - {id: S07, name: Show Approve and Reject Options in Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 398, notes: "Set Signature Policy to No Signature Required; set Approval Pre-conditions for Approve/Reject lists to Optional.", next: [E05]}
+          - {id: S08, name: Add Header Content and Branding, type: userTask, lane: FIN_APP_ADMIN, page: 399, notes: "Edit Notification Message in the header column; enter text for company name or HTML/URL for logo.", next: [E06]}
+          - {id: S09, name: Set Up From Field and Test Email, type: userTask, lane: FIN_APP_ADMIN, page: 400, notes: "Configure sender name/email in the From field; set a temporary email address for testing via Administration tab.", next: [E07]}
+          - {id: S10, name: Setup and Customize Report Layouts, type: userTask, lane: FIN_APP_ADMIN, page: 405, notes: "Use the customize option to create a copy of predefined reports; edit layout in Word using Template Builder.", next: [E08]}
+          - {id: S11, name: Configure Purchase Order Emails, type: userTask, lane: FIN_APP_ADMIN, page: 415, notes: "Add Note to Supplier attribute; export XML; edit layout in Word with Sample XML; upload as a new layout.", next: [E09]}
+          - {id: S12, name: Negotiation Invitation, type: userTask, lane: FIN_APP_ADMIN, page: 419, notes: "Add BUYERCOMPANY attribute; export XML; edit layout in Word with Sample XML; upload as a new layout.", next: [E10]}
+          - {id: S13, name: Supplier Registration, type: userTask, lane: FIN_APP_ADMIN, page: 422, notes: "Add CORPORATE WEBSITE attribute; export XML; edit layout in Word with Sample XML; upload as a new layout.", next: [E11]}
+          - {id: S14, name: User Action Controls, type: userTask, lane: FIN_APP_ADMIN, page: 427, notes: "Set Perform update outcome from task form; set Approve/Reject lists to Required/Optional; select Signature Policy.", next: [E12]}
+          - {id: E01, name: "End: Workflow and Email Configuration", type: endEvent, lane: FIN_APP_ADMIN, page: 396}
+          - {id: E02, name: "End: Reminders Set Up", type: endEvent, lane: FIN_APP_ADMIN, page: 396}
+          - {id: E03, name: "End: Task Aggregation Configured", type: endEvent, lane: FIN_APP_ADMIN, page: 397}
+          - {id: E04, name: "End: Prefix Removed", type: endEvent, lane: FIN_APP_ADMIN, page: 398}
+          - {id: E05, name: "End: Approve/Reject Options Shown", type: endEvent, lane: FIN_APP_ADMIN, page: 398}
+          - {id: E06, name: "End: Header and Branding Added", type: endEvent, lane: FIN_APP_ADMIN, page: 399}
+          - {id: E07, name: "End: From Field and Test Email Set Up", type: endEvent, lane: FIN_APP_ADMIN, page: 400}
+          - {id: E08, name: "End: Report Layouts Customized", type: endEvent, lane: FIN_APP_ADMIN, page: 405}
+          - {id: E09, name: "End: Purchase Order Emails Configured", type: endEvent, lane: FIN_APP_ADMIN, page: 415}
+          - {id: E10, name: "End: Negotiation Invitation Configured", type: endEvent, lane: FIN_APP_ADMIN, page: 421}
+          - {id: E11, name: "End: Supplier Registration Configured", type: endEvent, lane: FIN_APP_ADMIN, page: 424}
+          - {id: E12, name: "End: User Action Controls Defined", type: endEvent, lane: FIN_APP_ADMIN, page: 427}
+      - {id: CFG-APR-08, name: Monitor and Troubleshoot Approvals, page: 374, node_type: reference, primary_role: PROC_APP_ADMIN, relevance: standard,
+         notes: "Reference row (p.374-396): Transaction Console and business cases for diagnosing stuck approvals."}
+
+  - id: CFG-SUP
+    name: Supplier Master
+    chapter: 4
+    page: 626
+    doc: pro_impl
+    processes:
+      - id: CFG-SUP-01
+        name: Define Supplier Configuration
+        page: 626
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Supplier options, classifications, numbering and sites (p.626-639). Vendor numbering is asked about in I2P-SUP-Q5. The interim vendor master is in NetSuite, refreshed weekly into Octave."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start supplier configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 626, next: [S02]}
+          - {id: S02, name: Select registration flow, type: userTask, lane: FIN_APP_ADMIN, page: 627, notes: "Choose between 'Spend Authorized' (full profile) or 'Prospective Supplier' (minimal info).", next: [S03]}
+          - {id: S03, name: Set required fields, type: userTask, lane: FIN_APP_ADMIN, page: 627, notes: "Mark attributes as 'Enabled' (optional) or 'Required'.", next: [S04]}
+          - {id: S04, name: Map default business relationship, type: userTask, lane: FIN_APP_ADMIN, page: 627, notes: "Assign one of three sources: Internal Sourcing Invitation, Internal Supplier Request, or External request.", next: [S05]}
+          - {id: S05, name: Configure required identifier, type: userTask, lane: FIN_APP_ADMIN, page: 627, notes: "Enable requirement for D-U-N-S Number, Taxpayer ID, or Tax Registration Number.", next: [S06]}
+          - {id: S06, name: Configure required attachments, type: userTask, lane: FIN_APP_ADMIN, page: 628, notes: "Enforce uploads for company details (prospective/spend), bank accounts (both), or both.", next: [S07]}
+          - {id: S07, name: Set post-approval options, type: userTask, lane: FIN_APP_ADMIN, page: 628, notes: "Deselect 'Autocreate site assignments' to require manual creation after approval.", next: [S08]}
+          - {id: S08, name: Configure registration URLs, type: userTask, lane: FIN_APP_ADMIN, page: 631, notes: Set distinct URLs for prospective and spend authorized business relationships., next: [S09]}
+          - {id: S09, name: Configure profile change approvals, type: userTask, lane: FIN_APP_ADMIN, page: 628, notes: "Set approval requirements for Organization Details, Contacts, Contact User Account, Addresses, Business Classifications, Bank Accounts, Payment Methods, Products and Services, Tax Identifiers, and Site Details.", next: [S10]}
+          - {id: S10, name: Enable internal change approvals, type: userTask, lane: FIN_APP_ADMIN, page: 630, notes: "Opt-in for bank accounts, organization details and income tax, or addresses; set approval rules in Manage Internal Supplier Profile Change Approvals.", next: [S11]}
+          - {id: S11, name: Enable supplier matching, type: userTask, lane: FIN_APP_ADMIN, page: 632, notes: "Configure Party Relationships for Supplier Match; Manage Data Quality Server Configurations (Batch Basic Match); Manage Enterprise Data Quality Matching Configurations.", next: [S12]}
+          - {id: S12, name: Set matching sensitivity, type: userTask, lane: FIN_APP_ADMIN, page: 633, notes: "Use Account Duplicate Identification: Cluster Key Level = Exhaustive; Score Threshold = 50.0.", next: [S13]}
+          - {id: S13, name: Define address configuration, type: userTask, lane: FIN_APP_ADMIN, page: 634, notes: Manage Geographies and Manage Address Formats to define country-specific formats., next: [E01]}
+          - {id: E01, name: Supplier configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 635}
+      - id: CFG-SUP-02
+        name: Personalize Supplier Registration
+        page: 724
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Supplier registration form and fields (p.724-728). Self-service registration is asked about in I2P-SUP-Q18."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Select configuration task, type: startEvent, lane: FIN_APP_ADMIN, page: 724, next: [S02, S03, S04, S05, S06, S07, S08]}
+          - {id: S02, name: Define purchasing line types, type: userTask, lane: FIN_APP_ADMIN, page: 725, notes: "Create or modify quantity-based (Goods), fixed price-based (Fixed Price Services), and rate-based (Rate Based Services) line types.", next: [E01]}
+          - {id: S03, name: Define document style for outside processing, type: userTask, lane: FIN_APP_ADMIN, page: 726, notes: "Create a new style with Status=Active, Purchase Base=(Goods/Services/Both), Outside Processing Enabled=Yes. Options for Line Types (All/Specified) and special sections for BUA/CPA.", next: [E02]}
+          - {id: S04, name: Configure negotiation details in Page Composer, type: userTask, lane: FIN_APP_ADMIN, page: 728, notes: "Create a sandbox, use Page Composer on the Structure tab to set Show Component for Negotiation.", next: [E03]}
+          - {id: S05, name: Enable credit line types and negative amounts, type: userTask, lane: FIN_APP_ADMIN, page: 728, notes: "Use a line type with Credit setting enabled; create a new document style and enable the Credit Line Types Enabled setting.", next: [E04]}
+          - {id: S06, name: Enable retainage on document styles, type: userTask, lane: FIN_APP_ADMIN, page: 729, notes: "Create or update a user-defined style and set Retainage Enabled to Yes (not available for seeded styles).", next: [E05]}
+          - {id: S07, name: Enable progress payments and work confirmation, type: userTask, lane: FIN_APP_ADMIN, page: 730, notes: "Create a new document style; set Progress Payments Enabled to Yes. For work confirmation on non-complex orders, create a new style and enable that setting.", next: [E06]}
+          - {id: S08, name: Configure special handling types, type: userTask, lane: FIN_APP_ADMIN, page: 741, notes: "Set Name, Description, Code, Header/Line Contexts. Options: Requires Buyer Review (overrides auto-submit), Negotiated, Automatically Create Receipt, and Enabled.", next: [E07]}
+          - {id: E01, name: End - Line Types, type: endEvent, lane: FIN_APP_ADMIN, page: 725}
+          - {id: E02, name: End - Outside Processing Style, type: endEvent, lane: FIN_APP_ADMIN, page: 726}
+          - {id: E03, name: End - Page Composer Configuration, type: endEvent, lane: FIN_APP_ADMIN, page: 728}
+          - {id: E04, name: End - Credit/Negative Amount Setup, type: endEvent, lane: FIN_APP_ADMIN, page: 728}
+          - {id: E05, name: End - Retainage Configuration, type: endEvent, lane: FIN_APP_ADMIN, page: 729}
+          - {id: E06, name: End - Progress/Work Confirmation Setup, type: endEvent, lane: FIN_APP_ADMIN, page: 730}
+          - {id: E07, name: End - Special Handling Configuration, type: endEvent, lane: FIN_APP_ADMIN, page: 741}
+      - id: CFG-SUP-03
+        name: Configure the Supplier Portal
+        page: 886
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Supplier portal registration, profile and invoicing options (p.886-918). Shared with I2P-INV-10 on the transactional side."
+        status: l4-draft
+        steps:
+          - {id: S01, name: Start Supplier Portal Configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 886, next: [S02]}
+          - {id: S02, name: "Which configuration task?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 886, next: [{to: S03, label: User Category}, {to: S04, label: Supplier Registration}, {to: S05, label: Business Classification Notifications}]}
+          - {id: S03, name: Create SUPPLIER_USER category in Security Console, type: userTask, lane: FIN_APP_ADMIN, page: 895, notes: "Navigate to Security Console > User Categories. Create a new category named exactly SUPPLIER_USER with the username generation rule set (e.g., Email). Optionally configure notification templates under the Notifications tab.", next: [E01]}
+          - {id: S04, name: Configure Supplier Registration and Profile Change Requests, type: userTask, lane: FIN_APP_ADMIN, page: 893, notes: "Set registration flow types (Spend Authorized vs Prospective), required fields, and approval requirements for profile attributes. Configure the 'Require Attachments' option to enforce document uploads during change requests.", next: [E02]}
+          - {id: S05, name: Configure Supplier Business Classification Notifications, type: userTask, lane: FIN_APP_ADMIN, page: 912, notes: "In the Configure Supplier Notifications task, set 'Notify Prior to Expiration' and 'Reminder Frequency'. Schedule the Supplier Business Classifications Notification process (recommended daily) so system sends automated alerts.", next: [E03]}
+          - {id: E01, name: User Category Configured, type: endEvent, lane: FIN_APP_ADMIN, page: 895}
+          - {id: E02, name: Registration and Profile Configured, type: endEvent, lane: FIN_APP_ADMIN, page: 893}
+          - {id: E03, name: Classification Notifications Configured, type: endEvent, lane: FIN_APP_ADMIN, page: 912}
+      - id: CFG-SUP-04
+        name: Configure Supplier Qualification
+        page: 936
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Qualification models, questionnaires, assessments and initiatives (p.936-962). Insurance, WSIB and licensing checks are asked about in I2P-SUP-Q19."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Configure Supplier Qualification", type: startEvent, lane: FIN_APP_ADMIN, page: 946, next: [S01]}
+          - {id: S01, name: Define the qualification area header values, type: userTask, lane: FIN_APP_ADMIN, page: 946, notes: "Set name, business unit access, expiration notification; if using scored questions, set automatic acceptance and evaluation; configure sharing attributes (Summary, Supplier response, Internal response, Note).", next: [S02]}
+          - {id: S02, name: Open the Questions and Outcomes page, type: userTask, lane: FIN_APP_ADMIN, page: 946, next: [S03]}
+          - {id: S03, name: Search for and add appropriate questions, type: userTask, lane: FIN_APP_ADMIN, page: 947, notes: "Can add active or draft questions; if a question uses scoring, enter its weight (total must equal 100).", next: [S04]}
+          - {id: S04, name: Define all possible outcomes, type: userTask, lane: FIN_APP_ADMIN, page: 947, next: [S05]}
+          - {id: S05, name: Define additional classification values, type: userTask, lane: FIN_APP_ADMIN, page: 947, next: [S06]}
+          - {id: S06, name: Activate the qualification area, type: userTask, lane: FIN_APP_ADMIN, page: 947, next: [E01]}
+          - {id: E01, name: Qualification area active, type: endEvent, lane: FIN_APP_ADMIN, page: 947}
+      - id: CFG-SUP-05
+        name: Set Up Supplier Bank Accounts and Validation
+        page: 241
+        doc: pay_impl
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Set up a supplier's bank account (p.241), bank account validation service (p.244), updating bank, branch and account numbers (p.245). Independent verification of bank changes is asked about in I2P-SUP-Q21."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Set Up Supplier Bank Accounts and Validation", type: startEvent, lane: FIN_APP_ADMIN, page: 241, next: [S01]}
+          - {id: S01, name: Set system security options, type: userTask, lane: FIN_APP_ADMIN, page: 241, notes: "Apply Quick Defaults; select: Automatically create wallet file and master encryption key, Encrypt credit card data, Encrypt bank account data.", next: [S02]}
+          - {id: S02, name: Find existing supplier, type: userTask, lane: AP_SPEC, page: 243, next: [S03]}
+          - {id: S03, name: Select bank account setup level, type: exclusiveGateway, lane: AP_SPEC, page: 243, next: [{to: S04, label: Supplier Level}, {to: S05, label: Address Level}, {to: S06, label: Site Level}]}
+          - {id: S04, name: Navigate to Supplier Payments tab, type: userTask, lane: AP_SPEC, page: 243, next: [S07]}
+          - {id: S05, name: Navigate to Address Payments tab, type: userTask, lane: AP_SPEC, page: 243, next: [S07]}
+          - {id: S06, name: Navigate to Sites Payments tab, type: userTask, lane: AP_SPEC, page: 243, next: [S07]}
+          - {id: S07, name: Create bank account and enter details, type: userTask, lane: AP_SPEC, page: 243, notes: "Enter Account Number, Bank (search/select), Branch (auto-populate if same country; required for international), IBAN (European only), Currency (empty = multicurrency). Optional: Additional Information fields.", next: [S08]}
+          - {id: S08, name: Add joint owners and intermediary accounts, type: userTask, lane: AP_SPEC, page: 245, notes: "Optional: Add multiple owner rows (one primary); specify intermediary bank account for cross-border restrictions.", next: [S09]}
+          - {id: S09, name: Run automated import process, type: serviceTask, lane: SYS_PAY, page: 250, app_service: Import Supplier Bank Accounts, notes: "Includes steps: Generate CSV from template; Upload ZIP to fin/payables/import; Run Load Interface File for Import; Run Import Supplier Bank Accounts.", next: [E01]}
+          - {id: E01, name: Bank account verified, type: endEvent, lane: SYS_PAY, page: 246}
+      - id: CFG-SUP-06
+        name: Define Payment Terms
+        page: 701
+        node_type: process
+        primary_role: PROC_APP_ADMIN
+        relevance: standard
+        notes: "Payment terms for Procurement (oapro p.701-704). Payables side, with reference data sharing and a days-based example, is in Implementing Payables Invoice to Pay p.76-83 (refs.pay_impl). Standard terms are shared fact standard_payment_terms."
+        status: l4-draft
+        steps:
+          - {id: S00, name: "Start: Define Payment Terms", type: startEvent, lane: FIN_APP_ADMIN, page: 701, next: [S01]}
+          - {id: S01, name: Enter first discount terms, type: userTask, lane: FIN_APP_ADMIN, page: 701, notes: "In the Discount region under First Discount: enter term discount (e.g., 10) and days (e.g., 30).", next: [S02]}
+          - {id: S02, name: Enter second discount terms, type: userTask, lane: FIN_APP_ADMIN, page: 701, notes: "In the Discount region under Second Discount: enter term discount (e.g., 5) and days (e.g., 60).", next: [S03]}
+          - {id: S03, name: Add a new assignment row, type: userTask, lane: FIN_APP_ADMIN, page: 701, notes: In the Set Assignments table click Add to create a new row., next: [S04]}
+          - {id: S04, name: Enter Set Code, type: userTask, lane: FIN_APP_ADMIN, page: 701, notes: "Example: COMMON.", next: [S05]}
+          - {id: S05, name: Save and close, type: userTask, lane: FIN_APP_ADMIN, page: 701, next: [E01]}
+          - {id: E01, name: Payment terms defined, type: endEvent, lane: FIN_APP_ADMIN, page: 701}
+
+  - id: CFG-CUS
+    name: Customer Master
+    chapter: 5
+    page: 593
+    doc: c2c_using
+    processes:
+      - {id: CFG-CUS-01, name: Customer Master Setup (source to be located), page: 593, node_type: reference, primary_role: APP_IMPL, relevance: standard,
+         notes: "Placeholder reference row. The Receivables implementation guide (customer, account, site and profile class setup) was not found, so no configuration processes are defined yet. The nearest source in hand is Using Receivables Credit to Cash, Manage Customer Data (p.593-594, C2C-COL-01), which covers collections customer data only. Add CFG-CUS processes when the implementation guide is sourced. Questions already exist: C2C-CUS-Q1 to Q4."}

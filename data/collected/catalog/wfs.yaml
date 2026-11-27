@@ -1,0 +1,367 @@
+# Process catalog -- Workforce Scheduling (WFS). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: WFS
+  name: Workforce Scheduling
+  product: Oracle Fusion Cloud Human Resources
+  title: Implementing and Administering Workforce Scheduling
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/human-resources/faiws/implementing-and-administering-workforce-scheduling.pdf
+  source_part_no: G34728-01
+  source_file: faiws_implementing-and-administering-workforce-scheduling.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/human-resources/faiws/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: WFS-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: WFS-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: WFS-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: WFS-OVE-01
+    name: Overview of Workforce Scheduling
+    page: 1
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WFS-OVE-02
+    name: Workforce Scheduling Setup and Maintenance Tasks
+    page: 3
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Workforce Scheduling Setup and Maintenance Tasks, type: startEvent, lane: HR_SPEC, page: 3, next: [S02]}
+      - {id: S02, name: Find tasks in Setup and Maintenance work area, type: userTask, lane: HR_SPEC, page: 3, notes: "Click Search on the Tasks panel tab. On the Search page, search for and select the task.", next: [S03]}
+      - {id: S03, name: Manage Extended Lookup Codes, type: userTask, lane: HR_SPEC, page: 4, notes: "Optionally configure the shift type list of values used to group shifts with similar attributes. Add codes such as PRECEPTOR, TRAINEE, MEETING, and LIGHT_DUTY.", next: [S04]}
+      - {id: S04, name: Manage Common Lookups, type: userTask, lane: HR_SPEC, page: 4, notes: "Optionally configure the shift category list of values (e.g., DAY, EVENING, NIGHT, 24H_ONCALL) to let schedule managers filter shifts. Optionally configure the Reason list for shift change requests (e.g., Approved absence, Childcare, Medical emergency). Be very careful not to delete any shift types that have been used.", next: [S05]}
+      - {id: S05, name: Configure Key Lookups for Workforce Scheduling, type: userTask, lane: HR_SPEC, page: 4, notes: Optionally review and edit self-scheduling alert notifications to keep workers and schedule managers informed. Also review and edit schedule generation alerts about generated schedules and finalize schedule reminders., next: [S06]}
+      - {id: S06, name: Configure Atomic Bypass Approvals for Approve Shift Drop Transaction Rules, type: userTask, lane: HR_SPEC, page: 4, notes: "By default, approval is enabled for only regular drop shift requests. On-call shift drop shift requests don't require approval.", next: [S07]}
+      - {id: S07, name: "Align Approval Workflows for Drop, Cover, and Swap Shift Requests with Organizational Policies", type: userTask, lane: HR_SPEC, page: 4, notes: Optionally configure expiration and escalation policies for the DropShiftApproval task and OfferShiftApproval task on the Deadlines tab., next: [S08]}
+      - {id: S08, name: Configure Expiration Policy for Swap Shift Approvals, type: userTask, lane: HR_SPEC, page: 4, notes: "Define the Due Date and Expiration Policies for Workflow Tasks Shifts. Define work duration, start time, and optionally include a total unpaid break duration to calculate the total shift duration.", next: [S09]}
+      - {id: S09, name: Define Work Pattern Types, type: userTask, lane: HR_SPEC, page: 5, notes: "Define work periods using duration, start and end times, flexible days, and flexible days and times. Use these types to create work pattern templates and work patterns.", next: [S10]}
+      - {id: S10, name: Create Work Pattern Templates, type: userTask, lane: HR_SPEC, page: 5, notes: "Optionally identify the shifts framework for groups of workers during a specific cycle. Create work pattern templates where shifts can have specific start and end times or durations for specific days, or be flexible. This framework is used to decide the workers' default contractual schedules.", next: [S11]}
+      - {id: S11, name: Create Work Patterns, type: userTask, lane: HR_SPEC, page: 5, notes: "Identify the shifts framework for a worker during a specific cycle. Create work pattern templates where shifts can have specific start and end times or durations for specific days, or be flexible. This framework is used to decide the worker's default contractual schedules.", next: [S12]}
+      - {id: S12, name: Schedule Workforce Scheduling Alerts Process, type: userTask, lane: HR_SPEC, page: 5, notes: Schedule the Process Workforce Scheduling Alerts process to run regularly to send relevant notifications to schedulers and workers., next: [S13]}
+      - {id: S13, name: Configure Notifications for Work Patterns, type: userTask, lane: HR_SPEC, page: 5, notes: "Set up work and manager notifications about new, updated, and deleted work patterns.", next: [S14]}
+      - {id: S14, name: Define Schedule Generation Profiles, type: userTask, lane: HR_SPEC, page: 5, notes: Define schedule generation profiles that identify the staffing departments and policies governing specific scheduling processes. Schedule managers use their profiles to generate workforce schedules for their workers according to their work patterns., next: [S15]}
+      - {id: S15, name: Assign Areas of Responsibility, type: userTask, lane: HR_SPEC, page: 5, notes: Use the Schedule Manager responsibility type and Approval usage to set up relevant areas of responsibility for each scheduler in a schedule generation profile. Ensure the scope includes departments and locations in their schedule generation profiles., next: [S16]}
+      - {id: S16, name: Import Workload Requirement Data, type: userTask, lane: HR_SPEC, page: 5, notes: Import workload requirement data that provides the demand requirement for Workforce Scheduling. You can import data over any date range and times within Workload Management for Workforce Scheduling., next: [S17]}
+      - {id: S17, name: Establish Daily Workload Requirement, type: userTask, lane: HR_SPEC, page: 6, notes: Use the imported data to establish a daily workload requirement to use as a goal for scheduling activities., next: [E01]}
+      - {id: E01, name: Workforce Scheduling Setup and Maintenance Tasks Complete, type: endEvent, lane: HR_SPEC, page: 6}
+  - id: WFS-OVE-03
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: WFS-ECL
+  name: Extended and Common Lookups
+  chapter: 2
+  page: 7
+  processes:
+  - id: WFS-ECL-01
+    name: Configure Key Lookups for Workforce Scheduling
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Configure Key Lookups for Workforce Scheduling, type: startEvent, lane: HR_SPEC, page: 7, next: [S02]}
+      - {id: S02, name: Open Manage Common Lookups task, type: userTask, lane: HR_SPEC, page: 7, notes: Search for and click the Manage Common Lookups task in the Setup and Maintenance work area., next: [S03]}
+      - {id: S03, name: Select relevant lookup type, type: exclusiveGateway, lane: HR_SPEC, page: 7, notes: "Search for and select the relevant lookup type from the following options:", next: [{to: S04, label: ORA_PER_SCHEDULING_GROUP}, {to: S05, label: ORA_HWM_PREMIUM_SHIFT_CODE}, {to: S06, label: ORA_HTS_ENT_SHIFTS_CATEGORY}, {to: S07, label: ORA_HTS_SHIFT_CHANGE_REASON}]}
+      - {id: S04, name: Add lookup codes for ORA_PER_SCHEDULING_GROUP, type: userTask, lane: HR_SPEC, page: 7, notes: "ORA_PER_SCHEDULING_GROUP: Categorize jobs with the skills needed for a specific workforce scheduling shift.", next: [S08]}
+      - {id: S05, name: Add lookup codes for ORA_HWM_PREMIUM_SHIFT_CODE, type: userTask, lane: HR_SPEC, page: 7, notes: "ORA_HWM_PREMIUM_SHIFT_CODE: Further qualify premium shift types for workforce scheduling.", next: [S08]}
+      - {id: S06, name: Add lookup codes for ORA_HTS_ENT_SHIFTS_CATEGORY, type: userTask, lane: HR_SPEC, page: 7, notes: "ORA_HTS_ENT_SHIFTS_CATEGORY: Let schedulers more easily filter the shifts library for relevant shift, such as Day, Evening, Night, or 24h On-call shifts.", next: [S08]}
+      - {id: S07, name: Add lookup codes for ORA_HTS_SHIFT_CHANGE_REASON, type: userTask, lane: HR_SPEC, page: 7, notes: "ORA_HTS_SHIFT_CHANGE_REASON: Add reasons for cover and drop shift requests, such as Approved absence, Childcare, or Medical emergency.", next: [S08]}
+      - {id: S08, name: Add 1 lookup code for each shift category or change reason, type: userTask, lane: HR_SPEC, page: 7, notes: "The Meaning value is what people see in the drop-down lists and as read-only values, so provide concise, meaningful values. Use descriptions to add fuller explanations for the meanings that implementors and application administrators can review when managing the lookup.", next: [S09]}
+      - {id: S09, name: Save changes, type: userTask, lane: HR_SPEC, page: 7, notes: Save your changes., next: [E01]}
+      - {id: E01, name: Key Lookups configured for Workforce Scheduling, type: endEvent, lane: HR_SPEC, page: 7, notes: The guide does not state what happens after configuring the key lookups.}
+  - id: WFS-ECL-02
+    name: Add Shift Types for Workforce Scheduling
+    page: 7
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Add Shift Types for Workforce Scheduling", type: startEvent, lane: HR_SPEC, page: 7, next: [S01]}
+      - {id: S01, name: Configure Common Lookups for Workforce Scheduling, type: userTask, lane: HR_SPEC, page: 7, notes: "Search and click Manage Common Lookups. Select the relevant lookup type (ORA_PER_SCHEDULING_GROUP, ORA_HWM_PREMIUM_SHIFT_CODE, ORA_HTS_ENT_SHIFTS_CATEGORY, or ORA_HTS_SHIFT_CHANGE_REASON). Add 1 lookup code for each shift category or change reason. Provide concise Meaning values and descriptions.", next: [S02]}
+      - {id: S02, name: Save Common Lookup Changes, type: userTask, lane: HR_SPEC, page: 7, notes: Save the changes to the common lookups., next: [S03]}
+      - {id: S03, name: Configure Extended Lookup Codes for Workforce Scheduling, type: userTask, lane: HR_SPEC, page: 7, notes: "Search and click Manage Extended Lookup Codes. Select the Workforce Schedule Shift Types lookup type. Add codes or edit extended names for delivered codes (e.g., PRECEPTOR, TRAINEE, MEETING, LIGHT_DUTY). Ensure context value is Workforce Schedule Shift Type Properties.", next: [S04]}
+      - {id: S04, name: Review and Add Information for Delivered Shift Types, type: userTask, lane: HR_SPEC, page: 7, notes: Review additional information for delivered shift types. Add it for any newly added shift types., next: [S05]}
+      - {id: S05, name: Set Productivity Percentages for Work Shift Types, type: userTask, lane: HR_SPEC, page: 8, notes: "By default, Percentage of productivity value is 100. Make example changes as needed (e.g., Preceptor: 80, Trainee: 20, Light duty: 50).", next: [S06]}
+      - {id: S06, name: Save Extended Lookup Code Changes, type: userTask, lane: HR_SPEC, page: 8, notes: Save the changes to the extended lookup codes., next: [E01]}
+      - {id: E01, name: Shift Types Configured for Workforce Scheduling, type: endEvent, lane: HR_SPEC, page: 8, notes: Shift types are defined and managed. HCM integration specialists can import workload with shift types. Schedulers can generate schedules based on shift type.}
+- id: WFS-APC
+  name: Approval Configurations
+  chapter: 3
+  page: 9
+  processes:
+  - id: WFS-APC-01
+    name: Align Approval Workflows for Drop, Cover, and Swap Shift Requests with Organizational Policies
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Align Approval Workflows with Organizational Policies, type: startEvent, lane: HR_SPEC, page: 9, next: [S02]}
+      - {id: S02, name: Review available payload attributes for rules, type: userTask, lane: HR_SPEC, page: 9, notes: "Available attributes include: Allow Overtime, Department, Incentive Amount, Job, Job Family, Location, Position, Premium Shift, Scheduling Group, Shift Category, Shift Type, Line Manager Hierarchy, WFM System Administrator, Schedule Managers.", next: [S03]}
+      - {id: S03, name: "Access Tools > Transaction Console", type: userTask, lane: HR_SPEC, page: 9, notes: "Use this task to review, configure, and test the rules for Align Approve Shift Cover, Approve Shift Drop, Approve Shift Swap, and Approve Shift Request processes.", next: [S04]}
+      - {id: S04, name: Navigate to Setup and Maintenance work area, type: userTask, lane: HR_SPEC, page: 9, notes: Search for and select the Manage Task Configurations for Human Capital Management task., next: [S05]}
+      - {id: S05, name: Open SwapShiftApprovalTask in BPM Worklist, type: userTask, lane: HR_SPEC, page: 9, notes: "On the Task Configuration tab, search for and select SwapShiftApprovalTask.", next: [S06]}
+      - {id: S06, name: Edit SwapShiftApprovalTask configuration, type: userTask, lane: HR_SPEC, page: 9, notes: Click the Edit task icon on the Tasks to be configured toolbar., next: [S07]}
+      - {id: S07, name: Set due date in Deadlines subtab, type: userTask, lane: HR_SPEC, page: 9, notes: "On the Deadlines subtab, set a due date if needed.", next: [S08]}
+      - {id: S08, name: Set expiration policy, type: userTask, lane: HR_SPEC, page: 9, notes: "Set the expiration policy to ensure swap shift approvals are completed within a certain period. By default, managers with area of responsibility for the department associated with the requested shift swap get the approval notifications.", next: [E01]}
+      - {id: E01, name: "Expiration policy configured: to GHR-APC-03 Configure Approval Rules", type: endEvent, lane: SYS_HCM, page: 9}
+  - id: WFS-APC-02
+    name: Configure an Expiration Policy for Swap Shift Approvals
+    page: 9
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Configure an Expiration Policy for Swap Shift Approvals, type: startEvent, lane: HR_SPEC, page: 9, next: [S02]}
+      - {id: S02, name: Navigate to Manage Task Configurations for Human Capital Management task, type: userTask, lane: HR_SPEC, page: 9, notes: "In the Setup and Maintenance work area, search for and select the Manage Task Configurations for Human Capital Management task.", next: [S03]}
+      - {id: S03, name: Select SwapShiftApprovalTask in BPM Worklist, type: userTask, lane: HR_SPEC, page: 9, notes: "On the Task Configuration tab, search for and select SwapShiftApprovalTask.", next: [S04]}
+      - {id: S04, name: Edit task configuration, type: userTask, lane: HR_SPEC, page: 9, notes: Click the Edit task icon on the Tasks to be configured toolbar., next: [S05]}
+      - {id: S05, name: Set due date in Deadlines subtab, type: userTask, lane: HR_SPEC, page: 9, notes: "On the Deadlines subtab, set a due date if needed.", next: [S06]}
+      - {id: S06, name: Set expiration policy, type: userTask, lane: HR_SPEC, page: 9, notes: Expand the Expiration Settings section. Select Task Level. Enter a duration. Leave Expire only option selected. Optionally select Exclude Saturday and Sunday checkbox., next: [S07]}
+      - {id: S07, name: Commit task configuration, type: userTask, lane: HR_SPEC, page: 10, notes: Click the Commit task icon on the Tasks to be configured toolbar., next: [E01]}
+      - {id: E01, name: Expiration policy configured for Swap Shift Approvals, type: endEvent, lane: HR_SPEC, page: 10}
+- id: WFS-NOA
+  name: Notifications and Alerts
+  chapter: 4
+  page: 11
+  processes:
+  - id: WFS-NOA-01
+    name: Notify Workers and Managers About New, Updated, and Deleted Work Patterns
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Configure Workforce Scheduling Alerts, type: startEvent, lane: HR_SPEC, page: 11, next: [S02]}
+      - {id: S02, name: Configure Alert Templates for Work Patterns, type: userTask, lane: HR_SPEC, page: 11, notes: "Workforce scheduling provides three alerts that you can configure using the Alerts Composer tool. By default, they notify a worker when they've a new, update, or deleted work pattern. You can change them to also notify the worker's manager.", next: [S03]}
+      - {id: S03, name: Configure Process Workforce Scheduling Alerts, type: userTask, lane: HR_SPEC, page: 11, notes: "Schedule the Process Workforce Scheduling Alerts process to run at appropriate intervals for the hospital schedules, such as daily or weekly. Use the Tools > Scheduled Processes task and the Process Workforce Scheduling Alerts process.", next: [S04]}
+      - {id: S04, name: Configure Alert Notifications for Workforce Scheduling, type: userTask, lane: HR_SPEC, page: 11, notes: "These notifications keep workers and schedule managers informed about the generated schedules, upcoming publish schedule dates, and the self-scheduling process. You can review and edit these delivered alerts using Tools > Alerts Composer.", next: [S05]}
+      - {id: S05, name: Configure Alert Templates for Workforce Scheduling, type: userTask, lane: HR_SPEC, page: 11, notes: "Sent by Process Workforce Scheduling Alerts\nSchedule the Process Workforce Scheduling Alerts process to run at appropriate intervals for the hospital schedules, such as daily or weekly. Use the Tools > Scheduled Processes task and the Process Workforce Scheduling Alerts process.\nName Code Description\nPublished Schedule with Open Shifts Alert for Worker HTS_SCH_PUBLISH_NO_FLOAT_WKR Notify workers that their schedules were published and there are open shifts they can claim.\nHTS Workforce Schedule Unpublished for Scheduler ORA-HTS011 Notification to Schedule manager that their schedule is unpublished.\nSelf-Scheduling Period Opening Soon HTS_SS_SCHEDULED_TO_OPEN Notify workers that the self-scheduling period is opening soon.\nSelf-Scheduling Period Closing HTS_SS_SCHEDULED_TO_CLOSE Notify workers that the self-scheduling period is closing soon.", next: [E01]}
+      - {id: E01, name: Workforce Scheduling Alerts configured, type: endEvent, lane: HR_SPEC, page: 11}
+  - id: WFS-NOA-02
+    name: Alert Notifications for Workforce Scheduling
+    page: 11
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Configure Alert Notifications for Workforce Scheduling, type: startEvent, lane: HR_SPEC, page: 11, next: [S02]}
+      - {id: S02, name: Schedule the Process Workforce Scheduling Alerts process, type: userTask, lane: HR_SPEC, page: 11, notes: "Use Tools > Scheduled Processes task and the Process Workforce Scheduling Alerts process. Schedule at appropriate intervals for hospital schedules, such as daily or weekly.", next: [S03]}
+      - {id: S03, name: Configure Alert Templates, type: userTask, lane: HR_SPEC, page: 11, notes: "Use the Alerts Composer tool. Configure three default alerts to notify workers about new, updated, or deleted work patterns. Change them to also notify the worker's manager if needed.", next: [S04]}
+      - {id: S04, name: Review and edit delivered alerts, type: userTask, lane: HR_SPEC, page: 12, notes: "Use Tools > Alerts Composer to review and edit delivered alerts about generated schedules, upcoming publish schedule dates, and the self-scheduling process.", next: [S05]}
+      - {id: S05, name: Configure alerts sent by Process Workforce Scheduling Alerts, type: userTask, lane: HR_SPEC, page: 12, notes: "Configure the following alerts: HTS_SCH_PUBLISH_NO_FLOAT_WKR (Notify workers that their schedules were published and there are open shifts they can claim), ORA-HTS011 (Notification to Schedule manager that their schedule is unpublished), HTS_SS_SCHEDULED_TO_OPEN (Notify workers that the self-scheduling period is opening soon), HTS_SS_SCHEDULED_TO_CLOSE (Notify workers that the self-scheduling period is closing soon).", next: [S06]}
+      - {id: S06, name: Configure alerts sent as part of an action, type: userTask, lane: HR_SPEC, page: 12, notes: "Configure the following alerts: HTS Work Pattern Created (ORA-HTS003) for Create action; HTS Work Pattern Deleted (ORA-HTS005) for Delete action; HTS Work Pattern Updated (ORA-HTS004) for Update action; HTS Workload Consolidation During Active Schedule Period (ORA-HTS006) for Update action; HTS Schedule Generation Failure Notice (ORA-HTS012) for Generate schedule process; HTS Schedule to Finalize Before Publish (HTS_FINALIZE_SCHEDULE) for Generate schedule process; HTS Schedule Publication (ORA-HTS001) for Publish schedule process; HTS Workforce Shift Assigned to Worker (HTS_SHIFT_ASSIGNED_TO_WORKER) for Assign Shift action; HTS Workforce Shift Updated for Assigned Worker (HTS_SHIFT_UPDATED_WORKER) for Edit Shift action; HTS Workforce Shift Unassigned to Worker (HTS_SHIFT_UNASSIGNED_WORKER) for Unassign Shift action; HTS Workforce Shift Deleted for Worker (HTS_SHIFT_DELETED_WORKER) for Delete Shift action; New Open Shift Alert to Workers (HTS_ADD_SHIFT_WKR) for Add action; HTS Schedule Me Opportunity Filled (HTS_SCHEDULE_ME_OPPORTUNITY_FILLED) for Accept action.", next: [E01]}
+      - {id: E01, name: "Alert Notifications configured: to GHR-NOA-02 Manage Workforce Scheduling", type: endEvent, lane: SYS_HCM, page: 15}
+- id: WFS-SWP
+  name: Shifts, Work Pattern Types, Work Patterns, and Notifications
+  chapter: 5
+  page: 15
+  processes:
+  - id: WFS-SWP-01
+    name: Shifts in Workforce Scheduling
+    page: 15
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Shifts in Workforce Scheduling", type: startEvent, lane: HR_SPEC, page: 15, next: [S01]}
+      - {id: S01, name: "Create shifts using My Client Groups > Workforce Scheduling > Shifts quick action or Setup and Maintenance Workforce Deployment Workforce Scheduling Enterprise Shifts task", type: userTask, lane: HR_SPEC, page: 15, notes: "A shift includes a name, work duration, start time, and total break duration. The work and break durations decide the total duration. Be sure to enter times and durations in 15-minute intervals (e.g., 15, 30, 45). You can configure shifts to allow overtime so workers may exceed FTE without validation warnings when accepting open shifts or requests. Include an incentive amount to encourage certain shifts, and include a category such as Day, Evening, or Night to help find appropriate shifts.", next: [S02]}
+      - {id: S02, name: Configure shift settings for work patterns and scheduling profiles, type: userTask, lane: HR_SPEC, page: 15, notes: "Shifts are used to create work patterns, identify operating shifts for schedule generation profiles, and manage workforce schedules. Reports including shift start times, end times, and work durations show values in minutes because that's how they're stored. Only applicable pages include calculations to convert stored minutes over 59 into hours and minutes.", next: [S03]}
+      - {id: S03, name: "Create work pattern types using Setup and Maintenance > Workforce Deployment > Workforce Scheduling > Work Pattern Type task", type: userTask, lane: HR_SPEC, page: 16, notes: "Work pattern types identify the shift period type to use in work patterns. Types include Duration (defines work period using duration), Start and end times (defines work period using start and end times), Flexible days (defines work period using start and end times with flexible working days over a multiweek cycle), and Flexible days and times (defines work period using duration with flexible working days over a multiweek cycle). Breaks can occur at fixed time, any time during specified range, or any time during shift. They can be paid or unpaid. Ensure break durations are in 15-minute intervals.", next: [S04]}
+      - {id: S04, name: "Create work pattern templates using My Client Groups > Workforce Scheduling > Work Pattern Templates quick action or Setup and Maintenance > Workforce Deployment > Workforce Scheduling > Work Pattern Templates task", type: userTask, lane: HR_SPEC, page: 16, notes: "Work pattern templates identify the shifts framework for groups of workers during a specific cycle. Shifts can have specific start and end times or durations for specific days, or be flexible. Use work pattern templates to create work patterns for individual users or assign them to workers who meet specific criteria.", next: [E01]}
+      - {id: E01, name: "Shifts, Work Pattern Types, and Templates configured for workforce scheduling", type: endEvent, lane: HR_SPEC, page: 16}
+  - id: WFS-SWP-02
+    name: Work Pattern Types in Workforce Scheduling
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Identify shift period type for work patterns, type: startEvent, lane: HR_SPEC, page: 16, next: [S02]}
+      - {id: S02, name: Navigate to Work Pattern Type task, type: userTask, lane: HR_SPEC, page: 16, notes: "Use Setup and Maintenance > Workforce Deployment > Workforce Scheduling > Work Pattern Type task.", next: [S03]}
+      - {id: S03, name: Select work pattern type, type: exclusiveGateway, lane: HR_SPEC, page: 16, next: [{to: S04, label: Duration}, {to: S05, label: Start and end times}, {to: S06, label: Flexible days}, {to: S07, label: Flexible days and times}]}
+      - {id: S04, name: Configure duration work pattern type, type: userTask, lane: HR_SPEC, page: 16, notes: "Define the work period using a duration, such as 8 hours on fixed workdays. Typical use: Hourly administrative and support workers where the duration and days are required, but the time is flexible.", next: [S08]}
+      - {id: S05, name: Configure start and end times work pattern type, type: userTask, lane: HR_SPEC, page: 16, notes: "Define the work period using start and end times, such as 8:00 am and 5:00 pm on fixed workdays. Typical use: Workers in fixed department roles that don't correspond to patient volume variability, such as management roles.", next: [S08]}
+      - {id: S06, name: Configure flexible days work pattern type, type: userTask, lane: HR_SPEC, page: 16, notes: "Define the work period using start and end times, such as 8:00 am and 5:00 pm and support flexible working days over a multiweek cycle. Typical use: Workers using only self-scheduling periods or open shifts.", next: [S08]}
+      - {id: S07, name: Configure flexible days and times work pattern type, type: userTask, lane: HR_SPEC, page: 16, notes: "Define the work period using a duration, such as a maximum daily duration of 8 hours, and support flexible working days over a multiweek cycle. Typical use: Workers using only self-scheduling periods or open shifts.", next: [S08]}
+      - {id: S08, name: Verify break configuration and duration intervals, type: userTask, lane: HR_SPEC, page: 16, notes: "Work pattern types identify the type and nature of any included breaks (fixed time, specified range, or during shift; paid or unpaid). Ensure break durations are in 15-minute intervals (e.g., 15, 30, 45, or 60 minutes).", next: [E01]}
+      - {id: E01, name: "Work pattern type configured: to GHR-SWP-02 Create and Maintain Work Patterns", type: endEvent, lane: SYS_HCM, page: 16}
+  - id: WFS-SWP-03
+    name: Work Pattern Templates in Workforce Scheduling
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Work Pattern Templates in Workforce Scheduling", type: startEvent, lane: HR_SPEC, page: 16, next: [S01]}
+      - {id: S01, name: Define work pattern types for shifts, type: userTask, lane: HR_SPEC, page: 16, notes: "Navigate to Setup and Maintenance > Workforce Deployment > Workforce Scheduling > Work Pattern Type task. Choose from: Duration (for hourly administrative/support workers), Start and end times (for fixed department roles like management), Flexible days (for self-scheduling/open shifts), or Flexible days and times (for flexible duration over multiweek cycles). Ensure break durations are in 15-minute intervals.", next: [S02]}
+      - {id: S02, name: Create work pattern templates for worker groups, type: userTask, lane: HR_SPEC, page: 16, notes: "Navigate to My Client Groups > Workforce Scheduling > Work Pattern Templates quick action or Setup and Maintenance > Workforce Deployment > Workforce Scheduling > Work Pattern Templates task. Define shifts with specific start/end times, durations, or flexibility for specific days.", next: [S03]}
+      - {id: S03, name: Assign templates using assignment rules, type: userTask, lane: HR_SPEC, page: 17, notes: "Configure a cycle for work pattern templates that use duration or start and end times. Consider the schedule period when setting the template cycle (e.g., a 3-week or 6-week cycle within a 6-week schedule period). Assign templates to workers who meet specific criteria.", next: [S04]}
+      - {id: S04, name: Schedule Process Events process, type: userTask, lane: HR_SPEC, page: 17, notes: "Schedule the Process Events process to generate configured assignments if it isn't already scheduled.", next: [S05]}
+      - {id: S05, name: Generate workforce schedule and confirm assignees, type: userTask, lane: HR_SPEC, page: 17, notes: "Assigned work pattern templates don't show on worker Work Patterns pages. Generate the workforce schedule that should include the assignees and confirm they're included appropriately.", next: [E01]}
+      - {id: E01, name: Work pattern templates assigned and schedule generated, type: endEvent, lane: HR_SPEC, page: 17}
+  - id: WFS-SWP-04
+    name: Work Patterns in Workforce Scheduling
+    page: 17
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Schedule generation needed for work patterns, type: startEvent, lane: HR_SPEC, page: 17, next: [S02]}
+      - {id: S02, name: Assign work pattern templates using assignment rules, type: userTask, lane: HR_SPEC, page: 17, notes: "You need to schedule the Process Events process to generate the configured assignments if it isn't already scheduled. Consider the schedule period when setting the template cycle for multiweek templates.", next: [S03]}
+      - {id: S03, name: Generate workforce schedule to confirm assignees, type: userTask, lane: HR_SPEC, page: 18, notes: "Assigned work pattern templates don't show on worker Work Patterns pages. After assigning a template, you need to generate the workforce schedule that should include the assignees and confirm they're included appropriately.", next: [S04]}
+      - {id: S04, name: Create a work pattern for worker assignment, type: userTask, lane: HR_SPEC, page: 18, notes: "Use the My Client Groups > Workforce Scheduling > Work Patterns quick action. Search for and select a specific work assignment to see existing inactive and active work patterns. You can add other work patterns here or load them using HCM Data Loader.", next: [S05]}
+      - {id: S05, name: Configure shifts for the work pattern, type: userTask, lane: HR_SPEC, page: 18, notes: "The fields depend on the selected work pattern type. For nonflexible patterns, validate that weekly hours total to the standard working hours defined for the worker assignment (e.g., FTE of 40 hours). For flexible patterns, days/times are when the person needs to be available; they don't need to schedule them to work on all specified days.", next: [S06]}
+      - {id: S06, name: Define schedule generation profiles for workforce scheduling, type: userTask, lane: HR_SPEC, page: 19, notes: "As a schedule administrator, define profiles that identify staffing departments and policies governing specific scheduling processes. You can also set scheduling rules to make sure schedules comply with policies and regulations. Create a separate profile for each unique combination of settings: Schedule plan, Operating shifts, Schedulers and staffing departments, Included or excluded jobs and positions, Scheduling rules, Shift time deviation rules.", next: [S07]}
+      - {id: S07, name: Enter basic details for the schedule generation profile, type: userTask, lane: HR_SPEC, page: 19, notes: "Enter name, identifying code, active start and end dates, and a description. For the active start date, pick the date for the first day of the work week and the start of the first cycle (e.g., Monday and the first full week in 2025). This date populates the read-only Start Date and First Day of Week fields.", next: [S08]}
+      - {id: S08, name: Define schedule periods for the profile, type: userTask, lane: HR_SPEC, page: 19, notes: "Define how many weeks are in the schedule cycle, the day start time for staffing departments, and which 2 consecutive days to consider as the weekend.", next: [S09]}
+      - {id: S09, name: Define schedule generation windows for the profile, type: userTask, lane: HR_SPEC, page: 19, notes: Define the schedule generation window and the optional self-scheduling window contained within it. Schedule managers start working on their schedules when the schedule generation window opens., next: [S10]}
+      - {id: S10, name: Save draft and create active profile, type: userTask, lane: HR_SPEC, page: 19, notes: "You can save a draft of the schedule generation profile and finish it over time. When ready, create the profile so schedulers can use it as soon as it becomes active.", next: [S11]}
+      - {id: S11, name: Manage schedule generation profiles, type: userTask, lane: HR_SPEC, page: 19, notes: "You can create more profiles by duplicating an existing profile. You can edit and delete profiles as long as no schedule was generated using it. As soon as a profile is used to generate schedules, you can't change or delete existing staffing departments but you can add more staffing departments.", next: [E01]}
+      - {id: E01, name: "Schedule generation profiles configured: to GHR-SWP-04 Schedule Generation and Management", type: endEvent, lane: SYS_HCM, page: 19}
+- id: WFS-SGM
+  name: Schedule Generation and Management
+  chapter: 6
+  page: 19
+  processes:
+  - id: WFS-SGM-01
+    name: Schedule Generation Profiles for Workforce Scheduling
+    page: 19
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Schedule administrator needs to define schedule generation profiles, type: startEvent, lane: HR_SPEC, page: 19, next: [S02]}
+      - {id: S02, name: Access Schedule Generation Profiles task, type: userTask, lane: HR_SPEC, page: 19, notes: "Navigate to My Client Groups > Workforce Scheduling or use the Setup and Maintenance work area. The task is in the Workforce Deployment offering, Workforce Scheduling functional area.", next: [S03]}
+      - {id: S03, name: Create or duplicate a schedule generation profile, type: userTask, lane: HR_SPEC, page: 19, notes: You can create more profiles by duplicating an existing profile. You can save a draft and finish it over time. You can edit or delete profiles as long as no schedule was generated using them., next: [S04]}
+      - {id: S04, name: Enter basic details for the profile, type: userTask, lane: HR_SPEC, page: 19, notes: "Enter name, identifying code, active start and end dates, and description. For active start date, pick the first day of the work week and start of the first cycle (e.g., Monday, first full week in 2025). This populates read-only Start Date and First Day of Week fields.", next: [S05]}
+      - {id: S05, name: Define schedule periods, type: userTask, lane: HR_SPEC, page: 19, notes: "Define how many weeks are in the schedule cycle, day start time for staffing departments, and which 2 consecutive days to consider as the weekend.", next: [S06]}
+      - {id: S06, name: Define scheduling windows, type: userTask, lane: HR_SPEC, page: 20, notes: Specify how many days before the schedule period starts to open and close each window. Schedule generation window opens/closes relative to start date. Self-scheduling window opens/closes relative to start date and must be inside the schedule generation window., next: [S07]}
+      - {id: S07, name: Add coverage panel intervals, type: userTask, lane: HR_SPEC, page: 21, notes: Add day intervals for the coverage variance panel. Specify whether to send reminder notifications to schedulers to finish schedules., next: [S08]}
+      - {id: S08, name: "Add operating shifts, schedulers, and staffing departments", type: userTask, lane: HR_SPEC, page: 22, notes: Add shifts for open shifts and worker schedules. Add schedule managers who will use the profile. Specify whether schedulers can schedule floating resources. Assign areas of responsibility using Schedule Manager responsibility type and Approval usage to ensure relevant self-service notifications., next: [S09]}
+      - {id: S09, name: Configure jobs and positions inclusion/exclusion, type: userTask, lane: HR_SPEC, page: 22, notes: "Optionally identify specific jobs and positions to include or exclude. You can only include or exclude all, not some and others. If none added, profile generates schedules for all jobs and positions.", next: [S10]}
+      - {id: S10, name: Configure scheduling rules, type: userTask, lane: HR_SPEC, page: 22, notes: "Enable and set maximum consecutive days workers can work, maximum number of weekends workers can work in a schedule period, and minimum rest period between ending shift of 1 day and starting shift of the next day.", next: [S11]}
+      - {id: S11, name: Configure shift time deviation rules, type: userTask, lane: HR_SPEC, page: 22, notes: "Specify grace period, start early and late periods, end early and late periods for time and labor schedule deviation calculations and validations.", next: [S12]}
+      - {id: S12, name: Activate profile for use by schedulers, type: userTask, lane: HR_SPEC, page: 19, notes: "Create the profile so that schedulers can use it as soon as it becomes active. Once a schedule is generated using the profile, you cannot change or delete existing staffing departments, but you can add more.", next: [E01]}
+      - {id: E01, name: "Schedule generation profile active: schedulers can use it to generate workforce schedules", type: endEvent, lane: HR_SPEC, page: 23, notes: "Schedules are generated using the profile for specified staffing departments. The process checks scheduling rules, workers' work patterns, and overlapping shifts."}
+  - id: WFS-SGM-02
+    name: Workload Management for Workforce Scheduling
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Schedule manager wants to generate workforce schedules, type: startEvent, lane: SCHEDULE_MGR, page: 23, next: [S02]}
+      - {id: S02, name: Open Workforce Schedules page, type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Use My Client Groups > Workforce Schedules quick action", next: [S03]}
+      - {id: S03, name: Open Generate schedule drawer, type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Click the Generate Schedule button. Select appropriate schedule generation profile, staffing departments, scheduling period, and schedules.", next: [S04]}
+      - {id: S04, name: Select Schedule Generation Option, type: exclusiveGateway, lane: SCHEDULE_MGR, page: 23, next: [{to: S05, label: Only fixed time work patterns}, {to: S06, label: Open shifts and fixed time work patterns}, {to: S07, label: Automatically assigned}]}
+      - {id: S05, name: Generate schedules for only workers with fixed days and time work patterns, type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Select the 'Only fixed time work patterns' option.", next: [S08]}
+      - {id: S06, name: "Generate schedules for workers with fixed days and time work patterns, then generate open shifts", type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Select the 'Open shifts and fixed time work patterns' option. Workers can claim these open shifts during self-scheduling period, and schedule managers can assign them.", next: [S08]}
+      - {id: S07, name: "Generate schedules that match workload for all workers given their work patterns, weekly FTE hours and configured scheduling rules", type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Select the 'Automatically assigned' option.", next: [S08]}
+      - {id: S08, name: Generate schedule process runs and checks items, type: serviceTask, lane: SYS_HCM, page: 23, app_service: Workforce Scheduling, notes: "Checks scheduling rules set in the schedule generation profile, workers' work patterns, and overlapping shifts.", next: [E01]}
+      - {id: E01, name: "Workforce schedules generated: to GHR-SGM-02 Review Workforce Schedules", type: endEvent, lane: SCHEDULE_MGR, page: 23}
+  - id: WFS-SGM-03
+    name: Generate Workforce Schedules
+    page: 23
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Schedule manager wants to generate workforce schedules, type: startEvent, lane: SCHEDULE_MGR, page: 23, next: [S02]}
+      - {id: S02, name: Open Workforce Schedules page, type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Use My Client Groups > Workforce Schedules quick action. The workforce schedules you can generate depend on the staffing departments for schedule generation profiles with you as a scheduler, and your area of responsibility.", next: [S03]}
+      - {id: S03, name: Open Generate Schedule drawer, type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Click the Generate Schedule button. Select the appropriate schedule generation profile, staffing departments, scheduling period, and schedules.", next: [S04]}
+      - {id: S04, name: Select Schedule Generation Option, type: exclusiveGateway, lane: SCHEDULE_MGR, page: 23, next: [{to: S05, label: Only fixed time work patterns}, {to: S06, label: Open shifts and fixed time work patterns}, {to: S07, label: Automatically assigned}]}
+      - {id: S05, name: Generate schedules for only workers with fixed days and time work patterns, type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Select the 'Only fixed time work patterns' option.", next: [S08]}
+      - {id: S06, name: "Generate schedules for workers with fixed days and time work patterns, then generate open shifts", type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Select the 'Open shifts and fixed time work patterns' option. Workers can claim these open shifts during the self-scheduling period, and schedule managers can assign them.", next: [S08]}
+      - {id: S07, name: "Generate schedules that match workload for all workers given their work patterns, weekly FTE hours and configured scheduling rules", type: userTask, lane: SCHEDULE_MGR, page: 23, notes: "Select the 'Automatically assigned' option.", next: [S08]}
+      - {id: S08, name: Generate schedule process runs and checks items, type: serviceTask, lane: SYS_HCM, page: 23, app_service: Workforce Scheduling, notes: "The generate schedule process checks the schedule against scheduling rules set in the schedule generation profile, workers' work patterns, overlapping shifts, approved absences, department assignments, overstaffing and understaffing coverage variances. The process also considers the previous and next schedules for the affected workers.", next: [E01]}
+      - {id: E01, name: Workforce schedule generated successfully, type: endEvent, lane: SYS_HCM, page: 24}
+  - id: WFS-SGM-04
+    name: Manage Workforce Schedules
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S00, name: "Start: Manage Workforce Schedules", type: startEvent, lane: HR_SPEC, page: 24, next: [S01]}
+      - {id: S01, name: Access workforce schedules for supported staffing departments, type: userTask, lane: HR_SPEC, page: 24, notes: "Navigate to My Client Groups > Workforce Schedules quick action. This allows viewing schedules/notes, adding open shifts, assigning shifts, publishing/unpublishing future schedules.", next: [S02]}
+      - {id: S02, name: View schedule organization and details, type: userTask, lane: HR_SPEC, page: 24, notes: "Shifts are organized by job or worker for day/week/2-week views. Hover over shifts to view critical information. Right-click a shift and select 'shift details' to open the shift details drawer.", next: [S03]}
+      - {id: S03, name: Review coverage variance details, type: userTask, lane: HR_SPEC, page: 24, notes: Open the coverage variance drawer under the schedule. Review hours/workers overstaffed or understaffed for each job by daily intervals in 1-week and 2-week timelines. Over/understaffing variance hours appear in red., next: [S04]}
+      - {id: S04, name: Review worker schedule metrics, type: userTask, lane: HR_SPEC, page: 24, notes: "Open the drawer under Worker view. View FTE, total scheduled regular hours for metrics range, on-call hours, and total scheduled hours for the whole schedule period. For floating resources, total scheduled includes all departments their scheduled for. Total scheduled excludes on-call hours, absences, paid breaks. Hours highlighted in red if they don't match worker's FTE.", next: [S05]}
+      - {id: S05, name: Validate schedule against rules and constraints, type: userTask, lane: HR_SPEC, page: 24, notes: "Use Jobs view More Actions > Validate Schedule option. Validation checks scheduling rules from the schedule generation profile, workers' work patterns, overlapping shifts, approved/pending absences, department assignments, and over/understaffing coverage variances. The process considers previous and next schedules for affected workers (e.g., rest period checks).", next: [S06]}
+      - {id: S06, name: Understand self-scheduling window limitations and access, type: userTask, lane: HR_SPEC, page: 25, notes: "Access workforce schedules depends on staffing departments for schedule generation profiles with you as a scheduler and your area of responsibility. During self-scheduling windows, limited actions: cannot publish the schedule or change worker-claimed shifts.", next: [S07]}
+      - {id: S07, name: Review shift calendar indicators and holiday/absence visibility, type: userTask, lane: HR_SPEC, page: 25, notes: "Shifts with day start times on previous or next day are marked with an asterisk (*). Public holidays (defined for locations/geographical trees), pending/approved absences, and shifts with swap/drop/cover requests show on workforce schedules. Access pending approval details from the shift details drawer.", next: [S08]}
+      - {id: S08, name: Interpret color bars on shifts, type: userTask, lane: HR_SPEC, page: 25, notes: "Color bars identify assignment sources and floating resource status: Black = Automatically staffed; Green = Floating from another department; Teal = Self-assigned; Lavender = Scheduler-assigned.", next: [E01]}
+      - {id: E01, name: "Workforce schedules managed: to GHR-SGM-04 Manage Workforce Schedules", type: endEvent, lane: HR_SPEC, page: 27}
+- id: WFS-WSS
+  name: Worker Self-Scheduling
+  chapter: 7
+  page: 27
+  processes:
+  - id: WFS-WSS-01
+    name: Overview of Workforce Self-Scheduling
+    page: 27
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: WFS-WSS-02
+    name: Overview of Availability Preferences in Workforce Scheduling
+    page: 27
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton

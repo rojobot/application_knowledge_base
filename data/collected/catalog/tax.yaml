@@ -1,0 +1,2033 @@
+# Process catalog -- Tax (TAX). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: TAX
+  name: Tax
+  product: Oracle Fusion Cloud Financials
+  title: Using Tax
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/fautx/using-tax.pdf
+  source_part_no: G59643-01
+  source_file: fautx_26d_using-tax.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/fautx/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/tax_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  impl_tax:
+    title: Implementing Tax
+    guide: Implementing Tax
+    release: 26C
+    part_no: G56248-01
+    file: faitx_26c_implementing-tax.pdf
+    url: https://docs.oracle.com/en/cloud/saas/financials/26c/faitx/implementing-tax.pdf
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: TAX-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: TAX-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: TAX-TRT
+  name: Transaction Taxes
+  chapter: 1
+  page: 1
+  processes:
+  - id: TAX-TRT-01
+    name: Calculate Transaction Taxes
+    page: 1
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as a sequence of system steps based on the 'Tax Determination Process Steps' and the summary table in pages 6–7, which lists the order in which Oracle Fusion Tax evaluates taxes. The section from page 17 onward is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Calculate Transaction Taxes", type: startEvent, lane: SYS_FIN, page: 6, next: [S01]}
+      - {id: S01, name: Determine Applicable Tax Regimes and Candidate Taxes, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Tax Determination Engine, next: [S02]}
+      - {id: S02, name: Determine Place of Supply and Tax Jurisdiction, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Tax Determination Engine, next: [S03]}
+      - {id: S03, name: Determine Tax Applicability, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Tax Determination Engine, next: [S04]}
+      - {id: S04, name: Determine Tax Registration, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Tax Determination Engine, next: [S05]}
+      - {id: S05, name: Determine Tax Status, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Tax Determination Engine, next: [S06]}
+      - {id: S06, name: Determine Tax Rate, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Tax Determination Engine, next: [S07]}
+      - {id: S07, name: Determine Taxable Basis, type: serviceTask, lane: SYS_FIN, page: 6, app_service: Tax Determination Engine, next: [S08]}
+      - {id: S08, name: Calculate Taxes, type: serviceTask, lane: SYS_FIN, page: 7, app_service: Tax Calculation Engine, next: [S09]}
+      - {id: S09, name: "Determine Recovery Rate (if applicable)", type: serviceTask, lane: SYS_FIN, page: 7, app_service: Tax Determination Engine, next: [E01]}
+      - {id: E01, name: Taxes calculated and recovery determined, type: endEvent, lane: SYS_FIN, page: 7}
+  - id: TAX-TRT-02
+    name: Calculate Taxes on Payables Transactions
+    page: 17
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Calculate Taxes on Receivables Transactions' is excluded as it belongs to a different process (page 36). The guide covers tax determination and calculation for Payables transactions, including special handling for matched purchase orders, prepayments, price corrections, self-assessment, and delivery-based taxes."
+    steps:
+      - {id: S01, name: Start tax determination process, type: startEvent, lane: SYS_FIN, page: 17, next: [S02]}
+      - {id: S02, name: Identify tax attributes and determinants, type: userTask, lane: AP_SPEC, page: 17, notes: "Determinants are on the transaction header and line; users can review and override defaulted values.", next: [S03]}
+      - {id: S03, name: Determine tax point basis, type: serviceTask, lane: SYS_FIN, page: 17, app_service: Tax Determination Engine, notes: "Basis is driven by legal requirements for the tax rate type; registration party and number are also used.", next: [S04]}
+      - {id: S04, name: Calculate taxes automatically on validation or via action, type: serviceTask, lane: SYS_FIN, page: 17, app_service: Tax Calculation Engine, next: [S05]}
+      - {id: S05, name: Handle special transaction types, type: exclusiveGateway, lane: SYS_FIN, page: 18, next: [{to: S06, label: Standard Invoice}, {to: S07, label: Matched to Purchase Order}, {to: S08, label: Prepayment/Applied Prepayment}, {to: S09, label: Price Correction}, {to: S10, label: Self-Assessed}, {to: S11, label: Delivery-Based}, {to: S12, label: Override Tolerances}, {to: S13, label: Tax Control Amounts}, {to: S14, label: Detail/Summary Alignment}]}
+      - {id: S06, name: Apply standard invoice tax rules, type: userTask, lane: AP_SPEC, page: 18, notes: Users may override attributes or enter manual lines if security settings allow., next: [E01]}
+      - {id: S07, name: Apply matched purchase order tax rules, type: serviceTask, lane: SYS_FIN, page: 18, app_service: Matched PO Taxer, notes: "Uses PO determinants; recalculates on invoice date; creates variance distributions for price/rate/conversion changes.", next: [E02]}
+      - {id: S08, name: Apply prepayment tax handling, type: serviceTask, lane: SYS_FIN, page: 19, app_service: Prepayment Tax Handler, notes: "Uses Applied Amount Handling option: Recalculated (new rate on both) or Prorated (original tax reversed and prorated).", next: [E03]}
+      - {id: S09, name: Apply price correction tax rules, type: serviceTask, lane: SYS_FIN, page: 20, app_service: Price Correction Taxer, notes: Recalculates in proportion to the original invoice taxes., next: [E04]}
+      - {id: S10, name: Apply self-assessment tax rules, type: serviceTask, lane: SYS_FIN, page: 20, app_service: Self Assessment Taxer, notes: "Creates offsetting distributions in the subledger; does not create a transaction line for the tax.", next: [E05]}
+      - {id: S11, name: Handle delivery-based taxes, type: serviceTask, lane: SYS_FIN, page: 31, app_service: Delivery Tax Handler, notes: "If enabled: Recalculated on receipt date (if not complete), or marked reportable on invoice/receipt depending on setup.", next: [E06]}
+      - {id: S12, name: Apply tax override tolerances, type: serviceTask, lane: SYS_FIN, page: 34, app_service: Tax Override Validator, notes: "Validates variance against max amount or percentage; places invoice on hold if exceeded.", next: [E07]}
+      - {id: S13, name: Apply tax control amounts, type: serviceTask, lane: SYS_FIN, page: 35, app_service: Tax Control Adjuster, notes: "Adjust line taxes in proportion to header/line control amounts; respects 'Allow recalculation of manual tax lines' option.", next: [E08]}
+      - {id: S14, name: Align detail and summary tax lines, type: serviceTask, lane: SYS_FIN, page: 36, app_service: Tax Line Aligner, notes: "Revises summary from detail changes; adjusts detail when summary is changed (unless tax-only line).", next: [E09]}
+      - {id: E01, name: Standard invoice processed, type: endEvent, lane: SYS_FIN, page: 18}
+      - {id: E02, name: Matched PO tax variance recorded, type: endEvent, lane: SYS_FIN, page: 19}
+      - {id: E03, name: Prepayment tax handled, type: endEvent, lane: SYS_FIN, page: 20}
+      - {id: E04, name: Price correction tax applied, type: endEvent, lane: SYS_FIN, page: 21}
+      - {id: E05, name: Self-assessment distributions created, type: endEvent, lane: SYS_FIN, page: 23}
+      - {id: E06, name: Delivery tax handled, type: endEvent, lane: SYS_FIN, page: 35}
+      - {id: E07, name: Override validation complete, type: endEvent, lane: SYS_FIN, page: 36}
+      - {id: E08, name: Tax control adjustment applied, type: endEvent, lane: SYS_FIN, page: 37}
+      - {id: E09, name: Detail and summary aligned, type: endEvent, lane: SYS_FIN, page: 38}
+  - id: TAX-TRT-03
+    name: Calculate Taxes on Receivables Transactions
+    page: 36
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into three paths based on transaction type: Standard Receivables, Credit Memos (with a choice of credit method), and Adjustments. The 'Calculate Taxes on Intercompany Transactions' section was excluded per instructions."
+    steps:
+      - {id: S01, name: Determine transaction type, type: startEvent, lane: SYS_AR, page: 36, next: [S02]}
+      - {id: S02, name: "What type of transaction?", type: exclusiveGateway, lane: SYS_AR, page: 36, next: [{to: S03, label: Standard Receivables}, {to: S04, label: Credit Memo}, {to: S12, label: Adjustment}]}
+      - {id: S03, name: System calculates taxes automatically, type: serviceTask, lane: SYS_AR, page: 36, app_service: Tax Determination Engine, notes: Uses transaction header/line attributes and tax configuration., next: [E01]}
+      - {id: S04, name: Select credit method for memo, type: exclusiveGateway, lane: SYS_AR, page: 36, next: [{to: S05, label: Line Only}, {to: S06, label: Line and Tax}, {to: S07, label: Tax Only}]}
+      - {id: S05, name: Enter line credit percentage or amount, type: userTask, lane: SYS_AR, page: 36, notes: "Only transaction lines are credited; tax is not credited.", next: [E02]}
+      - {id: S06, name: Enter equal credit percentage for line and tax, type: userTask, lane: SYS_AR, page: 37, notes: Line amount and tax amount are credited proportionately., next: [E02]}
+      - {id: S07, name: Enter tax credit percentage or amount, type: userTask, lane: SYS_AR, page: 38, notes: Tax is credited proportionately to each tax line., next: [E02]}
+      - {id: S12, name: Determine adjustment tax treatment, type: exclusiveGateway, lane: SYS_AR, page: 44, next: [{to: E04, label: "Recoverable (Tax Repository)"}, {to: E05, label: "Nonrecoverable (Oracle Receivables Only)"}]}
+      - {id: E01, name: Standard tax calculated, type: endEvent, lane: SYS_AR, page: 36}
+      - {id: E02, name: Credit memo tax processed, type: endEvent, lane: SYS_AR, page: 38}
+      - {id: E04, name: Recoverable adjustment recorded in tax repo, type: endEvent, lane: SYS_AR, page: 44}
+      - {id: E05, name: Nonrecoverable adjustment recorded in Receivables only, type: endEvent, lane: SYS_AR, page: 44}
+  - id: TAX-TRT-04
+    name: Calculate Taxes on Intercompany Transactions
+    page: 47
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state a single linear procedure; instead it lists several independent setup considerations and configuration options to ensure correct tax calculation on intercompany transactions."
+    steps:
+      - {id: S00, name: "Start: Calculate Taxes on Intercompany Transactions", type: startEvent, lane: FIN_APP_ADMIN, page: 48, next: [S01]}
+      - {id: S01, name: Choose which task to perform, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 48, next: [{to: S02, label: Verify tax determinants}, {to: S03, label: Configure business category rules}, {to: S04, label: Subscribe BU and legal entity}, {to: S05, label: Configure classification or rate codes}, {to: S06, label: Establish customer and supplier relationships}]}
+      - {id: S02, name: Verify tax determinants on Receivables transaction, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "If revisions are needed, the Receivables transaction must be made incomplete and determinants updated before recalculating.", next: [E01]}
+      - {id: S03, name: Configure business category rules for both sides, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "The Receivables SALES_TRANSACTION category is replaced with PURCHASE_TRANSACTION when copied to Payables; specific tax rules must be configured for both categories.", next: [E01]}
+      - {id: S04, name: Subscribe BU and legal entity to the same regime, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: Both receiver and provider must be subscribed to the applicable tax regime on the transaction date., next: [E01]}
+      - {id: S05, name: Configure tax classification or rate codes, type: userTask, lane: FIN_APP_ADMIN, page: 48, notes: "Use the same tax classification code on both sides; new rates must be defined for both Receivables and Payables. If a zero-rated rate is used with a non-zero amount, an offset tax rate must be associated.", next: [E01]}
+      - {id: S06, name: Establish customer and supplier relationships, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: Use the corresponding party tax profiles of these representative customers and suppliers to configure required setup., next: [E01]}
+      - {id: E01, name: Intercompany tax calculation configured, type: endEvent, lane: FIN_APP_ADMIN, page: 49}
+  - id: TAX-TRT-05
+    name: Account for Tax on Transactions
+    page: 49
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two main configuration paths: Tax Account Configuration (setting default accounts per tax/rate) and AutoAccounting (deriving segments from sources like Bill-to site or Transaction types). The Payables section details how the system selects debit/credit accounts based on invoice type (Unmatched, PO Matched, Receipt Matched, Prepayments), while Receivables uses a mix of fixed segment values and source tables."
+    steps:
+      - {id: S00, name: "Start: Account for Tax on Transactions", type: startEvent, lane: FIN_APP_ADMIN, page: 49, next: [S01]}
+      - {id: S01, name: Establish customer and supplier relationships, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: Use corresponding party tax profiles for intercompany transactions., next: [S02]}
+      - {id: S02, name: Choose Tax Accounts Creation Method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 49, next: [{to: S03, label: Assign new tax accounts}, {to: S04, label: Use accounts from an existing tax}]}
+      - {id: S03, name: Define new tax account details, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: "Set Tax Expense (Payables/Receivables), Tax Recoverable, Tax Liability, Interim Tax (for payment basis), and specialized accounts for Finance Charge, Nonrecoverable, or Receivable activities.", next: [S05]}
+      - {id: S04, name: Copy from source tax, type: userTask, lane: FIN_APP_ADMIN, page: 49, notes: "Specify the source tax; details are copied as read-only values.", next: [S05]}
+      - {id: S05, name: Configure AutoAccounting for Receivables, type: userTask, lane: FIN_APP_ADMIN, page: 53, notes: "Set segment values to constant or base on Bill-to site, Sales representative, Transaction types, or Taxes (if using 'Use accounts from an existing tax').", next: [S06]}
+      - {id: S06, name: Set Receivables Activity Tax Rate Code Source, type: userTask, lane: FIN_APP_ADMIN, page: 54, notes: "Choose None (no separate accounting), Activity (for Miscellaneous cash with asset/liability tax rates), or Invoice (uses invoice tax rate codes).", next: [E01]}
+      - {id: E01, name: Tax accounts configured for Payables and Receivables, type: endEvent, lane: FIN_APP_ADMIN, page: 54}
+  - id: TAX-TRT-06
+    name: FAQs for Calculate Transaction Taxes
+    page: 55
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TRT-07
+    name: Verify Transaction Tax Configuration
+    page: 57
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is divided into two main paths: verifying header/source configuration and reviewing line-level details. The 'Allow Tax Applicability' check requires both the source-derived and party-profile attributes to be set to Yes; if either is No, tax is not calculated. Regime Determination must use either STCC or TAXREGIME (not both)."
+    steps:
+      - {id: S01, name: Start verification of transaction tax configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 57, next: [S02]}
+      - {id: S02, name: Choose verification path, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 57, next: [{to: S03, label: Header and Source}, {to: S08, label: Line Level Details}]}
+      - {id: S03, name: "Verify Document Date, Event Class, and Source", type: userTask, lane: FIN_APP_ADMIN, page: 69, notes: "Ensure the date is correct for tax effectiveness; verify that the source accurately reflects whether options are from predefined event class or configuration owner tax options.", next: [S04]}
+      - {id: S04, name: Verify Regime Determination Set, type: userTask, lane: FIN_APP_ADMIN, page: 70, notes: "Confirm the attribute is set to either STCC or TAXREGIME (not both). If blank when using STCC, tax may not be calculated.", next: [S05]}
+      - {id: S05, name: Verify Evaluate Taxes status, type: userTask, lane: FIN_APP_ADMIN, page: 70, notes: "Check which tax types are enabled for transactions, simulation, or both to ensure the expected tax is included in evaluation.", next: [S06]}
+      - {id: S06, name: "Verify Allow Tax Applicability (Source)", type: userTask, lane: FIN_APP_ADMIN, page: 70, notes: Ensure the source-derived attribute is set to Yes., next: [S07]}
+      - {id: S07, name: "Verify Allow Tax Applicability (Party)", type: userTask, lane: FIN_APP_ADMIN, page: 70, notes: "Ensure the party-profile derived attribute is set to Yes; tax will not be processed if either of these is No.", next: [E01]}
+      - {id: S08, name: Review Line Level Details, type: userTask, lane: FIN_APP_ADMIN, page: 63, notes: "Verify tax regime, jurisdiction, status, rate code, and rounding details for each line.", next: [S09]}
+      - {id: S09, name: Review Rule Results and Conditions, type: userTask, lane: FIN_APP_ADMIN, page: 68, notes: "Check processed results for each rule type; drill down to Determine Tax Registration: Rule Conditions if a rule is applied but the result is unexpected.", next: [E02]}
+      - {id: E01, name: Header and Source verification complete, type: endEvent, lane: FIN_APP_ADMIN, page: 70}
+      - {id: E02, name: Line Level and Rule verification complete, type: endEvent, lane: FIN_APP_ADMIN, page: 73}
+  - id: TAX-TRT-08
+    name: FAQs for Verify Tax Configuration
+    page: 71
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TRT-09
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: TAX-WIT
+  name: Withholding Taxes
+  chapter: 2
+  page: 73
+  processes:
+  - id: TAX-WIT-01
+    name: Manage Withholding Taxes
+    page: 73
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three independent actions (Enter, Edit, Cancel) with no stated order; each is modeled as a branch from an exclusive gateway. The 'Examples of Setting Up Rate Schedules' and the 'FAQs for Withholding Taxes' are excluded per instructions."
+    steps:
+      - {id: S01, name: Start withholding tax management, type: startEvent, lane: AP_MGR, page: 73, next: [S02]}
+      - {id: S02, name: "Which withholding tax action?", type: exclusiveGateway, lane: AP_MGR, page: 73, next: [{to: S03, label: Enter manual line}, {to: S04, label: Edit existing amount}, {to: S05, label: Cancel a line}]}
+      - {id: S03, name: Enter manual withholding tax line, type: userTask, lane: AP_MGR, page: 73, notes: "Requires 'Allow entry of manual tax lines' and 'Allow Manual Withholding'. Cannot enter for a tax that already exists; amount capped at unpaid document total.", next: [E01]}
+      - {id: S04, name: Change existing withholding tax line amount, type: userTask, lane: AP_MGR, page: 73, notes: "Requires 'Allow override of calculated tax lines' and 'Allow Manual Withholding'. Only for existing lines before document validation.", next: [E02]}
+      - {id: S05, name: Cancel a withholding tax line, type: userTask, lane: AP_MGR, page: 74, notes: "Requires 'Allow override of calculated tax lines' and 'Allow Manual Withholding'. Cannot cancel after payment; special rule for re-validation if all lines are canceled.", next: [E03]}
+      - {id: E01, name: Manual line entered, type: endEvent, lane: AP_MGR, page: 73}
+      - {id: E02, name: Existing amount updated, type: endEvent, lane: AP_MGR, page: 73}
+      - {id: E03, name: Tax line canceled, type: endEvent, lane: AP_MGR, page: 74}
+  - id: TAX-WIT-02
+    name: FAQs for Withholding Taxes
+    page: 75
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-ETT
+  name: External Taxable Transactions
+  chapter: 3
+  page: 77
+  processes:
+  - id: TAX-ETT-01
+    name: Manage External Taxable Transactions
+    page: 77
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two paths based on the entry method: Taxable Transaction Spreadsheets (for lower volume, manual/rule-based entries) and Tax Entry Repository Data Upload Spreadsheet (for high volume imports). The latter includes a multi-step preparation flow before upload. Setup requirements are listed in the 'Setup for External Taxable Transactions' section."
+    steps:
+      - {id: S01, name: Choose entry method, type: startEvent, lane: TAX_ADMIN, page: 77, next: [{to: S02, label: Taxable Transaction Spreadsheets}, {to: S13, label: Tax Entry Repository Data Upload Spreadsheet}]}
+      - {id: S02, name: Prepare Taxable transaction spreadsheet, type: userTask, lane: TAX_ADMIN, page: 78, notes: Use the Create Taxable Transactions or Correct Taxable Transactions spreadsheets. Fill in Debit/Credit Account LOUs and tax attributes., next: [S03]}
+      - {id: S03, name: Generate CSV for upload, type: userTask, lane: TAX_ADMIN, page: 80, notes: Click the Generate CSV File button on the Instructions and CSV Generation tab., next: [S04]}
+      - {id: S04, name: Upload to SFTP server, type: userTask, lane: TAX_ADMIN, page: 80, notes: Transfer the generated ZIP file to the Oracle Public Cloud SFTP server., next: [S05]}
+      - {id: S05, name: Run Load Interface File for Import, type: userTask, lane: TAX_ADMIN, page: 80, notes: Navigate to Scheduled Processes and run the Import External Transactions to the Tax Repository process., next: [S06]}
+      - {id: S06, name: Validate import results, type: userTask, lane: TAX_ADMIN, page: 81, notes: "Review the log and output files. If errors exist, correct in spreadsheet and rerun.", next: [E02]}
+      - {id: S13, name: Prepare high-volume upload worksheet, type: userTask, lane: TAX_ADMIN, page: 79, notes: Complete the Transaction Headers and Transaction Lines sheets in the Tax Entry Repository Data Upload spreadsheet., next: [S14]}
+      - {id: S14, name: Generate CSV from upload worksheet, type: userTask, lane: TAX_ADMIN, page: 80, notes: Use the Instructions and CSV Generation tab to process the data., next: [S15]}
+      - {id: S15, name: "Run Load Interface File for Import (High Volume)", type: userTask, lane: TAX_ADMIN, page: 80, notes: Submit the Import External Transactions to the Tax Repository process via Scheduled Processes., next: [E03]}
+      - {id: E02, name: Low-volume import complete, type: endEvent, lane: TAX_ADMIN, page: 81}
+      - {id: E03, name: High-volume import complete, type: endEvent, lane: TAX_ADMIN, page: 80}
+  - id: TAX-ETT-02
+    name: FAQs for External Taxable Transactions
+    page: 83
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-TTR
+  name: Transaction Tax Reports
+  chapter: 4
+  page: 87
+  processes:
+  - id: TAX-TTR-01
+    name: Prepare Transaction Tax Reports
+    page: 87
+    node_type: report
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is modeled as a configuration flow because the guide lists multiple report types with specific eligibility rules and required pre-steps (e.g., Tax Reporting Selection Process for certain reports). The 'Running the Predefined Reports' section is consolidated into one step."
+    steps:
+      - {id: S01, name: Start tax report preparation, type: startEvent, lane: TAX_ADMIN, page: 87, next: [S02]}
+      - {id: S02, name: "Which tax report to run?", type: exclusiveGateway, lane: TAX_ADMIN, page: 91, next: [{to: S03, label: Tax Register}, {to: S04, label: Financial Tax Register}, {to: S05, label: Tax Reconciliation Report}, {to: S06, label: Tax Reconciliation by Taxable Account}, {to: S07, label: Tax Audit Trail}, {to: S08, label: Interim Tax Register}, {to: S09, label: Tax Allocation Exception}, {to: S10, label: Tax Box Return Preparation}, {to: S11, label: Sales Tax Report}]}
+      - {id: S03, name: Prepare Tax Register report, type: userTask, lane: TAX_ADMIN, page: 91, notes: "Includes deferred tax accounting; groups by tax register (tax/nonrecoverable); orders by transaction number, customer name, or account.", next: [S12]}
+      - {id: S04, name: Prepare Financial Tax Register report, type: userTask, lane: TAX_ADMIN, page: 93, notes: "Lists input tax, output tax, or both; all amounts in transaction entered currency.", next: [S12]}
+      - {id: S05, name: Prepare Tax Reconciliation Report, type: userTask, lane: TAX_ADMIN, page: 96, notes: "Lists taxable/tax amounts by tax account; includes flexfield filter parameter based on the account.", next: [S12]}
+      - {id: S06, name: Prepare Tax Reconciliation by Taxable Account report, type: userTask, lane: TAX_ADMIN, page: 98, notes: "Lists taxable transaction info from Payables, Receivables, and Repository; only accounted transactions listed.", next: [S12]}
+      - {id: S07, name: Prepare Tax Audit Trail report, type: userTask, lane: TAX_ADMIN, page: 98, notes: "Identifies detail tax and invoice info; two layouts available (Invoice and Tax Code).", next: [S12]}
+      - {id: S08, name: Prepare Interim Tax Register report, type: userTask, lane: TAX_ADMIN, page: 107, notes: "Identifies unpaid/partially paid transactions with tax liability on payment date; used to plan future taxes.", next: [S12]}
+      - {id: S09, name: Prepare Tax Allocation Exception report, type: userTask, lane: TAX_ADMIN, page: 91, notes: Requires running the Tax Reporting Selection Process first., next: [S12]}
+      - {id: S10, name: Prepare Tax Box Return Preparation report, type: userTask, lane: TAX_ADMIN, page: 91, notes: Requires running the Tax Reporting Selection Process first., next: [S12]}
+      - {id: S11, name: Prepare Sales Tax Report, type: userTask, lane: TAX_ADMIN, page: 103, notes: "Used only for sales tax type and accrual basis; requires jurisdiction associated with a tax rate.", next: [S12]}
+      - {id: S12, name: Run the selected report, type: userTask, lane: TAX_ADMIN, page: 90, notes: "Schedule via Scheduled Processes: Schedule New Process → Search Name → Enter Parameters/Options → Submit.", next: [E01]}
+      - {id: E01, name: Report ready for use, type: endEvent, lane: TAX_ADMIN, page: 92}
+  - id: TAX-TTR-02
+    name: FAQs for Prepare Transaction Tax Reports
+    page: 117
+    node_type: report
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "No L4 flow built: reference table. Confirm at review."
+    steps:
+      - {id: S00, name: "Start: FAQs for Prepare Transaction Tax Reports", type: startEvent, lane: TAX_ADMIN, page: 117, next: [S01]}
+      - {id: S01, name: Review tax register posting examples, type: userTask, lane: TAX_ADMIN, page: 117, notes: "Verify how invoice (positive) and cash application (negative on Interim Register) amounts are reported for 10% and 20% tax rates.", next: [S02]}
+      - {id: S02, name: Verify jurisdiction has a defined tax rate, type: userTask, lane: TAX_ADMIN, page: 117, notes: Adjustments are only reported correctly when the jurisdiction is associated with a corresponding tax rate., next: [S03]}
+      - {id: S03, name: Configure Tax Box Allocation Rules, type: userTask, lane: TAX_ADMIN, page: 118, notes: "Define periodic and annual rules; choose whether to share across legal entities or define per entity. Rule sets map tax box numbers to transaction attributes (location, type, rate, product, recovery).", next: [E01]}
+      - {id: E01, name: Tax reporting configuration complete, type: endEvent, lane: TAX_ADMIN, page: 118}
+  - id: TAX-TTR-03
+    name: Manage Tax Box Allocation Rules
+    page: 118
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide specifies that Tax Allocation Process must only run after Tax Reporting Selection Process is executed; this order is reflected in the flow. The reallocate step includes the manual check for errors before proceeding to verification."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Box Allocation Rules", type: startEvent, lane: TAX_ADMIN, page: 123, next: [S01]}
+      - {id: S01, name: Run the Tax Reporting Selection Process, type: userTask, lane: TAX_ADMIN, page: 123, next: [S02]}
+      - {id: S02, name: Run the Tax Allocation Process, type: userTask, lane: TAX_ADMIN, page: 123, next: [S03]}
+      - {id: S03, name: Run the Tax Allocation Exceptions Report and verify errors, type: userTask, lane: TAX_ADMIN, page: 123, notes: "If errors or incorrect allocations exist, rerun Tax Allocation Process with Reallocate set to Yes.", next: [S04]}
+      - {id: S04, name: Run the Tax Allocations Listing Report and verify assignments, type: userTask, lane: TAX_ADMIN, page: 123, next: [S05]}
+      - {id: S05, name: Run the Tax Final Reporting Process, type: userTask, lane: TAX_ADMIN, page: 123, next: [E01]}
+      - {id: E01, name: Tax boxes allocated and stamped as finally reported, type: endEvent, lane: SYS_FIN, page: 123}
+  - id: TAX-TTR-04
+    name: FAQs for Tax Box Allocation Rules
+    page: 123
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-FAQ
+  name: Frequently Asked Questions
+  chapter: 5
+  page: 125
+  processes:
+  - id: TAX-FAQ-01
+    name: Why isn't the link to Tax Authority Invoice enabled for the AP invoice?
+    page: 125
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-02
+    name: Why are decimal values eliminated from the total tax amount and shown as an integer?
+    page: 125
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-03
+    name: Why isn't Edit Taxes enabled for the AP invoice?
+    page: 125
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-04
+    name: Why is the Calculate Tax button missing from the Create Invoice page on the supplier portal?
+    page: 126
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-05
+    name: Why isn't the tax applied to a transaction?
+    page: 126
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-06
+    name: Why are there no values in the Product Fiscal Classification LOV while creating an AR transaction?
+    page: 126
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-07
+    name: Why is the Tax Classification Code (TCC) not displayed as a default value on the purchase order?
+    page: 126
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-08
+    name: Why isn't the tax getting applied per the Product Fiscal Classification (PFC) rules?
+    page: 127
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-09
+    name: Why is the Inclusive option disabled from detail tax lines for the AP invoice?
+    page: 127
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FAQ-10
+    name: How to create a new postal code range in a tax zone?
+    page: 128
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-OVE
+  name: Overview
+  chapter: 6
+  page: 1
+  doc: impl_tax
+  processes:
+  - id: TAX-OVE-01
+    name: Overview of Define Tax Configuration
+    page: 1
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-OVE-02
+    name: Considerations for Defining Tax Configuration for Transaction Taxes
+    page: 2
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-OVE-03
+    name: Scope Values for Define Tax Configuration Task List
+    page: 3
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide states scope values are not mandatory and can be omitted during implementation; a decision to skip setting them is supported by that note."
+    steps:
+      - {id: S00, name: "Start: Scope Values for Define Tax Configuration Task List", type: startEvent, lane: TAX_ADMIN, page: 3, next: [S01]}
+      - {id: S01, name: Determine which tax entities require scope, type: userTask, lane: TAX_ADMIN, page: 3, notes: "Identify taxes, jurisdictions, statuses, rates, recovery rates, and rules that need a defined context for the setup.", next: [S02]}
+      - {id: S02, name: Decide whether to set scope values, type: exclusiveGateway, lane: TAX_ADMIN, page: 3, next: [{to: S03, label: Set Scope}, {to: E01, label: Skip}]}
+      - {id: S03, name: Choose how to set a scope value, type: exclusiveGateway, lane: TAX_ADMIN, page: 4, next: [{to: S04, label: Select and add multiple values}, {to: S05, label: Create a new value}]}
+      - {id: S04, name: Add existing scope values, type: userTask, lane: TAX_ADMIN, page: 4, notes: Select and add multiple values from the system., next: [S06]}
+      - {id: S05, name: Create a new scope value, type: userTask, lane: TAX_ADMIN, page: 4, notes: Create a new value when the required option is not available., next: [S06]}
+      - {id: S06, name: System populates search attributes, type: serviceTask, lane: SYS_FIN, page: 4, app_service: Tax Configuration Population, notes: The selected scope value is automatically populated in the search attributes on the Manage Tax page and relevant setup pages., next: [E02]}
+      - {id: E01, name: Skip setting scope values, type: endEvent, lane: TAX_ADMIN, page: 3}
+      - {id: E02, name: Scope set successfully, type: endEvent, lane: SYS_FIN, page: 4}
+  - id: TAX-OVE-04
+    name: Foundation Tax Configuration
+    page: 4
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes a configuration model rather than a procedural setup flow; therefore, it is modeled as a configuration path through the five foundation tax components with their respective scope and task details in each step."
+    steps:
+      - {id: S01, name: Start Foundation Tax Configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 4, next: [S02]}
+      - {id: S02, name: Configure Tax Regime, type: userTask, lane: FIN_APP_ADMIN, page: 4, notes: "Scope: tax regime. Tasks include sharing content among legal entities/business units, enabling partner integration, associating fiscal classifications, defining reporting types and codes, defining features to influence setup task list, defining configuration owner options, defining application tax options, and defining party tax profiles.", next: [S03]}
+      - {id: S03, name: Configure Tax, type: userTask, lane: FIN_APP_ADMIN, page: 5, notes: "Scope: tax regime and tax. Tasks include enabling controls to influence behavior, specifying defaults commonly applicable, defining applicability tax rules, defining customer exemptions, specifying party registrations, sharing tax content, and defining integration with partners.", next: [S04]}
+      - {id: S04, name: Configure Tax Jurisdictions, type: userTask, lane: FIN_APP_ADMIN, page: 5, notes: "Scope: tax regime and tax. Tasks include defining location-based tax rates, defining customer exemptions and rate exceptions, and specifying tax rule defaults.", next: [S05]}
+      - {id: S05, name: Configure Tax Statuses, type: userTask, lane: FIN_APP_ADMIN, page: 5, notes: "Scope: tax regime and tax. Tasks include defining common rules for tax rates, driving reporting needs, allowing manual override to tax rates, and specifying tax rule defaults.", next: [S06]}
+      - {id: S06, name: Configure Tax Rates, type: userTask, lane: FIN_APP_ADMIN, page: 5, notes: "Scope: tax regime and tax. Tasks include defining tax rates by effective periods, defining customer exemptions, and defining applicability tax rules.", next: [S07]}
+      - {id: S07, name: Configure Tax Rate Exceptions, type: userTask, lane: FIN_APP_ADMIN, page: 6, notes: "Scope: tax regime and tax. Tasks include specifying tax account variations, defining tax rate exceptions, defining tax recovery rates, and defining taxable calculation formulas.", next: [E01]}
+      - {id: E01, name: Foundation Tax Configuration Complete, type: endEvent, lane: FIN_APP_ADMIN, page: 6}
+  - id: TAX-OVE-05
+    name: Tax Rule Configuration
+    page: 6
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide classifies setup into three categories: 'No tax rules required' (use defaults), 'Simple tax rule regimes' (simple set of rules with default fallbacks), and 'Complex tax regimes' (full logic for each determination step). The section also describes a specific exception scenario using determining factors and condition sets."
+    steps:
+      - {id: S01, name: Determine setup complexity, type: startEvent, lane: TAX_ADMIN, page: 6, next: [S02]}
+      - {id: S02, name: "Which setup category?", type: exclusiveGateway, lane: TAX_ADMIN, page: 6, next: [{to: S03, label: No tax rules required}, {to: S04, label: Simple tax rule regimes}, {to: S05, label: Complex tax regimes}]}
+      - {id: S03, name: Define tax rule defaults, type: userTask, lane: TAX_ADMIN, page: 6, notes: "Set default values for tax status, tax rate, and tax recovery rate. The system uses these when no specific rules apply.", next: [E01]}
+      - {id: S04, name: Create simple set of rules, type: userTask, lane: TAX_ADMIN, page: 6, notes: "Define a small set of rules (e.g., for place of supply and tax registration) and use default values for all other processes.", next: [E01]}
+      - {id: S05, name: Set up full tax determination logic, type: userTask, lane: TAX_ADMIN, page: 7, notes: "Define the complete logic for every step of the tax determination process where applicability and rates vary by origin, destination, party registration, status, service, or other factors.", next: [E01]}
+      - {id: E01, name: Tax rule configuration complete, type: endEvent, lane: TAX_ADMIN, page: 7}
+  - id: TAX-OVE-06
+    name: Example of Defining an Exception to the Tax Registration Tax Rule Default
+    page: 7
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-TCR
+  name: Tax Configuration Using Rapid Implementation
+  chapter: 7
+  page: 9
+  doc: impl_tax
+  processes:
+  - id: TAX-TCR-01
+    name: Define Taxes for Rapid Implementation
+    page: 9
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three distinct upload paths: using individual rapid setup spreadsheets (Regimes, Taxes, Rates), the Tax Configuration Workbook for common setups, and the Tax Implementation Workbook for organization-specific items. The process consolidates these into a single flow with an exclusive gateway on which workbook/method is used."
+    steps:
+      - {id: S01, name: Start tax configuration setup, type: startEvent, lane: FIN_APP_ADMIN, page: 9, next: [S02]}
+      - {id: S02, name: Select upload method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 9, next: [{to: S03, label: Rapid Setup Spreadsheets}, {to: S04, label: Tax Configuration Workbook}, {to: S05, label: Tax Implementation Workbook}]}
+      - {id: S03, name: Prepare and upload rapid setup spreadsheets, type: userTask, lane: FIN_APP_ADMIN, page: 14, notes: "Use the specific sheets for Tax Regimes, Taxes, or Rates. Prepare as CSV via macro on Instructions tab.", next: [S06]}
+      - {id: S04, name: Prepare and upload Tax Configuration Workbook, type: userTask, lane: FIN_APP_ADMIN, page: 19, notes: "Use for common setups (state/county/city). Generate CSV from workbook before uploading.", next: [S06]}
+      - {id: S05, name: Prepare and upload Tax Implementation Workbook, type: userTask, lane: FIN_APP_ADMIN, page: 23, notes: "Use for organization-specific items (subscriptions, rules). Generate CSV from workbook before uploading.", next: [S06]}
+      - {id: S06, name: Upload the prepared file, type: userTask, lane: FIN_APP_ADMIN, page: 14, next: [S07]}
+      - {id: S07, name: Monitor upload status, type: userTask, lane: FIN_APP_ADMIN, page: 14, notes: Check Monitor Upload and Download Processes tab. Status must be Succeeded., next: [S08]}
+      - {id: S08, name: Validate successful upload, type: serviceTask, lane: SYS_FIN, page: 14, app_service: Upload Status Verification, next: [E01]}
+      - {id: E01, name: Tax configuration uploaded successfully, type: endEvent, lane: SYS_FIN, page: 24}
+  - id: TAX-TCR-02
+    name: FAQs for Define Taxes for Rapid Implementation
+    page: 24
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-TAC
+  name: Tax Configuration
+  chapter: 8
+  page: 27
+  doc: impl_tax
+  processes:
+  - id: TAX-TAC-01
+    name: Define Tax Configuration
+    page: 27
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes a multi-step setup including regime, taxes, and various rule defaults (direct/indirect). The final section on Withholding Tax is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Define Tax Configuration", type: startEvent, lane: FIN_APP_ADMIN, page: 37, next: [S01]}
+      - {id: S01, name: Create tax regime, type: userTask, lane: FIN_APP_ADMIN, page: 37, next: [S02]}
+      - {id: S02, name: Create transaction tax, type: userTask, lane: FIN_APP_ADMIN, page: 38, next: [S03]}
+      - {id: S03, name: Assign tax accounts, type: userTask, lane: FIN_APP_ADMIN, page: 39, next: [S04]}
+      - {id: S04, name: Create direct tax rule defaults, type: userTask, lane: FIN_APP_ADMIN, page: 39, next: [S05]}
+      - {id: S05, name: Create indirect tax rule defaults, type: userTask, lane: FIN_APP_ADMIN, page: 40, next: [E01]}
+      - {id: E01, name: Tax configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 41}
+  - id: TAX-TAC-02
+    name: Define Withholding Tax Configuration
+    page: 41
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into two paths based on whether a tax rate schedule is used (Percentage vs. Rate Schedule). The 'Enabling the Tax' section is modeled as a sequential post-configuration step after both branches converge."
+    steps:
+      - {id: S00, name: "Start: Define Withholding Tax Configuration", type: startEvent, lane: TAX_ADMIN, page: 41, next: [S01]}
+      - {id: S01, name: Select rule type and create default tax rate, type: userTask, lane: TAX_ADMIN, page: 41, next: [S02]}
+      - {id: S02, name: Enter tax rate details, type: userTask, lane: TAX_ADMIN, page: 41, notes: "Set Tax Status Code to CA GST STD; Tax Rate Code to CA GST STD RATE; Tax Rate Type to Percentage; Rate Percentage to 5; Set as Default Rate selected; Default Start Date 1/1/01.", next: [S03]}
+      - {id: S03, name: "Which tax rate type is used?", type: exclusiveGateway, lane: SYS_FIN, page: 41, next: [{to: S04, label: Percentage}, {to: S05, label: Rate Schedule}]}
+      - {id: S04, name: Configure percentage rate, type: userTask, lane: TAX_ADMIN, page: 41, next: [S06]}
+      - {id: S05, name: Configure rate schedule, type: userTask, lane: TAX_ADMIN, page: 48, notes: Set up a rate schedule to control tax rates based on document or accumulated amounts in defined periods., next: [S06]}
+      - {id: S06, name: Enable for simulation only, type: userTask, lane: TAX_ADMIN, page: 41, next: [S07]}
+      - {id: S07, name: Enable for transactions, type: userTask, lane: TAX_ADMIN, page: 41, next: [E01]}
+      - {id: E01, name: Tax configuration complete, type: endEvent, lane: TAX_ADMIN, page: 42}
+  - id: TAX-TAC-03
+    name: FAQs for Define Withholding Tax Configuration
+    page: 49
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TAC-04
+    name: Manage Tax Regimes
+    page: 51
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state a specific order of operations; therefore, the process is modeled as three independent setup tasks from the 'How You Set Up Tax Regime' section."
+    steps:
+      - {id: S01, name: Start tax regime management, type: startEvent, lane: TAX_ADMIN, page: 51, next: [S02, S03, S04]}
+      - {id: S02, name: Designate geography for taxes in the regime, type: userTask, lane: TAX_ADMIN, page: 51, next: [E01]}
+      - {id: S03, name: Define controls and defaults for taxes, type: userTask, lane: TAX_ADMIN, page: 51, next: [E02]}
+      - {id: S04, name: Specify configuration options and service subscriptions, type: userTask, lane: TAX_ADMIN, page: 51, next: [E03]}
+      - {id: E01, name: Geography designated, type: endEvent, lane: TAX_ADMIN, page: 51}
+      - {id: E02, name: Controls and defaults defined, type: endEvent, lane: TAX_ADMIN, page: 51}
+      - {id: E03, name: Options and subscriptions specified, type: endEvent, lane: TAX_ADMIN, page: 51}
+  - id: TAX-TAC-05
+    name: Manage Controls and Defaults
+    page: 51
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process ends at page 61 as the next section is a different procedure."
+    steps:
+      - {id: S00, name: "Start: Manage Controls and Defaults", type: startEvent, lane: TAX_ADMIN, page: 51, next: [S01]}
+      - {id: S01, name: Create tax regime and set associated options, type: userTask, lane: TAX_ADMIN, page: 51, notes: "Options include: Allow multiple jurisdictions, Allow tax recovery, Allow tax exceptions, Allow tax exemptions. Options are read-only in the Associated Taxes Setup Information region and reflect selections made at the tax level.", next: [S02]}
+      - {id: S02, name: Designate geography for regime, type: userTask, lane: TAX_ADMIN, page: 52, notes: "Options: Country (specific country) or Tax zone (parts of a country/multiple countries with tax geography type and name). Can also designate as parent regime.", next: [S03]}
+      - {id: S03, name: Define controls and defaults at regime level, type: userTask, lane: TAX_ADMIN, page: 52, notes: "Set tax-level controls to enable/disable options for taxes in this regime. Defaults include: Tax Currency, Minimal Accountable Unit, Tax Precision, Tax Inclusion Method, Conversion Rate Type, Rounding Rule, Allow tax rounding override, Reporting Tax Authority, Collecting Tax Authority, Rounding Conversion (Blank, Functional Currency, Transaction Tax, Both), Use legal registration number.", next: [S04]}
+      - {id: S04, name: Configure general and compounding controls, type: userTask, lane: TAX_ADMIN, page: 53, notes: "General Controls: Allow override and entry of inclusive tax lines; Use tax reporting configuration. Compounding Level Controls: Allow cross regime compounding; Compounding Precedence.", next: [S05]}
+      - {id: S05, name: Set up configuration options and service subscriptions, type: userTask, lane: TAX_ADMIN, page: 54, notes: "Associate tax regimes with parties via configuration options (only for regimes directly linked to taxes). Service subscription references external partner offerings.", next: [S06]}
+      - {id: S06, name: Configure tax inclusion method at regime level, type: userTask, lane: TAX_ADMIN, page: 59, notes: "Set the Tax Inclusion Method on the Default and Controls tab. Field is display-only if 'Allow override and entry of inclusive tax lines' is not selected at regime level.", next: [S07]}
+      - {id: S07, name: Configure tax inclusion method at tax level, type: userTask, lane: TAX_ADMIN, page: 60, notes: "Specify the tax inclusion method on the Main Details tab. Field is display-only if 'Allow override and entry of inclusive tax lines' is not selected at tax level.", next: [S08]}
+      - {id: S08, name: Set Set Invoice Values as Tax Inclusive on registration records, type: userTask, lane: TAX_ADMIN, page: 60, notes: "Select Set Invoice Values as Tax Inclusive on Create or Edit Tax Registration page; and on General tabs of third-party tax profile, third-party site tax profile, and legal reporting unit.", next: [S09]}
+      - {id: S09, name: Configure a party tax profile or third-party site tax profile, type: userTask, lane: TAX_ADMIN, page: 60, notes: Select Set Invoice Values as Tax Inclusive on the General tab for the third party or third-party site., next: [S10]}
+      - {id: S10, name: Configure a legal reporting unit tax profile, type: userTask, lane: TAX_ADMIN, page: 60, notes: Select Set Invoice Values as Tax Inclusive on the General tab for the legal reporting unit., next: [E01]}
+      - {id: E01, name: Tax regime setup complete, type: endEvent, lane: TAX_ADMIN, page: 61}
+  - id: TAX-TAC-06
+    name: Manage Configuration Options and Service Subscriptions
+    page: 61
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a detailed configuration table (steps 4–7) and an extensive multi-step setup example (steps 1–11). The repeated pattern of setting Tax Regime Code, Configuration for Taxes and Rules, Configuration for Product Exceptions, Parent First-Party Organization, and Effective Start Date is consolidated into one step. The decision branch at S03 reflects the two fundamentally different approaches described: using Oracle Fusion Tax setup directly or leveraging external tax partner content."
+    steps:
+      - {id: S01, name: Determine approach to tax configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 62, next: [S02]}
+      - {id: S02, name: "Which approach to use?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 62, next: [{to: S03, label: Oracle Fusion Tax setup}, {to: S04, label: External tax partner content}]}
+      - {id: S03, name: Configure tax regime and party profiles with Oracle setup, type: userTask, lane: FIN_APP_ADMIN, page: 62, notes: "Includes setting Tax Inclusive fields (steps 4-6), Tax Inclusion Method (step 7), and the multi-entity configuration examples on pages 71–83.", next: [E01]}
+      - {id: S04, name: Configure tax partner content subscription, type: userTask, lane: FIN_APP_ADMIN, page: 65, notes: "Select the appropriate option (Common, Party-specific, Common with overrides, or Parent first-party) based on whether a partner is used for content, calculation, or both.", next: [E02]}
+      - {id: E01, name: Oracle setup configured, type: endEvent, lane: FIN_APP_ADMIN, page: 75}
+      - {id: E02, name: Partner content subscription configured, type: endEvent, lane: FIN_APP_ADMIN, page: 83}
+  - id: TAX-TAC-07
+    name: FAQs for Manage Tax Regimes
+    page: 75
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TAC-08
+    name: Manage Tax Account
+    page: 77
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which tax accounts are used when a business unit is assigned; it only lists the default fallback to primary ledger accounts."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Account", type: startEvent, lane: TAX_ADMIN, page: 77, next: [S01]}
+      - {id: S01, name: Determine Tax Accounts Creation Method, type: exclusiveGateway, lane: TAX_ADMIN, page: 77, next: [{to: S02, label: Assign new tax accounts}, {to: S03, label: Use accounts from an existing tax}]}
+      - {id: S02, name: Assign new tax accounts, type: userTask, lane: TAX_ADMIN, page: 77, notes: Used when Tax Accounts Creation Method is set to assign new accounts., next: [S04]}
+      - {id: S03, name: Use accounts from an existing tax, type: userTask, lane: TAX_ADMIN, page: 77, notes: "Specify the source tax; details are copied as read-only values.", next: [S04]}
+      - {id: S04, name: Configure Tax Accounts region, type: userTask, lane: TAX_ADMIN, page: 77, notes: "Set up Tax Expense (Payables or Receivables), Tax Recoverable, Tax Liability, Interim Tax (required for payment basis), Finance Charge Tax Liability, Nonrecoverable Tax Accounts, and Expense/Revenue accounts.", next: [S05]}
+      - {id: S05, name: Configure tax controls and defaults, type: userTask, lane: TAX_ADMIN, page: 78, notes: "Set Enable for simulation (simulator use), Enable for transactions (triggers integrity checks), Tax Currency (from regime), and Minimal Accountable Unit.", next: [E01]}
+      - {id: E01, name: Tax account configuration complete, type: endEvent, lane: TAX_ADMIN, page: 78}
+  - id: TAX-TAC-09
+    name: Manage Taxes
+    page: 78
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section is a large configuration reference covering multiple tax types (standard, self-assessed, offset, reporting-only) and rounding/threshold rules; the steps group these into functional setup blocks rather than individual fields. The FAQ section on page 97 is excluded per instructions."
+    steps:
+      - {id: S01, name: Start tax configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 78, next: [S02]}
+      - {id: S02, name: Configure basic tax details, type: userTask, lane: FIN_APP_ADMIN, page: 78, notes: "Set currency, regime, precision, conversion rate type, rounding rule, and compounding precedence (defaults derived from tax regime).", next: [S03]}
+      - {id: S03, name: Configure reporting and accounting controls, type: userTask, lane: FIN_APP_ADMIN, page: 79, notes: "Set reporting authority, collecting authority, applied amount handling (default Recalculated), and offset tax flag. If set as offset tax, the Controls region is disabled.", next: [S04]}
+      - {id: S04, name: Configure transaction and rounding overrides, type: userTask, lane: FIN_APP_ADMIN, page: 80, notes: "Set tax point basis, inclusion method (Standard noninclusive/inclusive/special inclusive), and override options for rounded lines.", next: [S05]}
+      - {id: S05, name: Configure registration and jurisdiction controls, type: userTask, lane: FIN_APP_ADMIN, page: 81, notes: "Set legal registration number usage, duplicate/multiple jurisdiction allowances, and mass creation of jurisdictions.", next: [S06]}
+      - {id: S06, name: Configure tax accounts and exceptions, type: userTask, lane: FIN_APP_ADMIN, page: 82, notes: "Select account creation method (Create/Use existing), set exception source, and enable/source exemptions.", next: [S07]}
+      - {id: S07, name: Configure tax recovery, type: userTask, lane: FIN_APP_ADMIN, page: 83, notes: Enable tax recovery and set the required recovery type lookup., next: [S08]}
+      - {id: S08, name: "Configure special tax types (Self-Assessed, Offset, Reporting)", type: userTask, lane: FIN_APP_ADMIN, page: 91, notes: "Setup for self-assessment (registration party/rules), offset taxes (negative rate/100% recovery), and reporting-only flags.", next: [S09]}
+      - {id: S09, name: Configure tax thresholds, type: userTask, lane: FIN_APP_ADMIN, page: 95, notes: "Define threshold types (rate/basis/amount), ranges, and evaluation order.", next: [E01]}
+      - {id: E01, name: Tax configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 97}
+  - id: TAX-TAC-10
+    name: FAQs for Manage Taxes
+    page: 97
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TAC-11
+    name: Manage Tax Rates
+    page: 97
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several configuration options at the tax rate level (Tax Rate Type, Tax Classification Code Set Assignments, Rate Periods, and various override/exception controls). These are modeled as a single setup step with each option detailed in the notes. The section on 'How to create a tax classification code manually' is excluded from the flow as it describes an independent lookup maintenance task rather than part of the tax rate configuration process."
+    steps:
+      - {id: S01, name: Start tax rate setup, type: startEvent, lane: FIN_APP_ADMIN, page: 97, next: [S02]}
+      - {id: S02, name: Configure tax rate options, type: userTask, lane: FIN_APP_ADMIN, page: 102, notes: "Set the following at the tax rate level: Tax Rate Type (Percentage or Quantity); Tax Classification Code Set Assignments; Set as Default Rate; Tax Inclusion Method (Standard noninclusive, Standard inclusive, Special inclusive); Allow override and entry of inclusive tax lines; Allow tax exceptions; Allow tax exemptions; Allow ad hoc tax rate; Adjustment for Ad Hoc Tax Amounts; Tax Point Basis", next: [E01]}
+      - {id: E01, name: Tax rates configured, type: endEvent, lane: FIN_APP_ADMIN, page: 104}
+  - id: TAX-TAC-12
+    name: Manage Tax Recovery
+    page: 105
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process includes a configuration flow for creating multiple tax recovery rates and rules, followed by the operational steps for managing distributions."
+    steps:
+      - {id: S01, name: Start Tax Recovery Setup, type: startEvent, lane: FIN_APP_ADMIN, page: 105, next: [S02]}
+      - {id: S02, name: "Which tax recovery rate to create?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 105, next: [{to: S03, label: CA HST STD FED REC RATE}, {to: S04, label: CA HST STD PROV REC RATE}, {to: S05, label: CA HST BC FED REC RATE}, {to: S06, label: CA HST BC PROV REC RATE}]}
+      - {id: S03, name: "Create federal recovery rate (STD)", type: userTask, lane: FIN_APP_ADMIN, page: 110, notes: "Regime: CA GST and HST; Tax: CA HST; Recovery Type: PREC; Percentage: 38.46", next: [S07]}
+      - {id: S04, name: "Create provincial recovery rate (STD)", type: userTask, lane: FIN_APP_ADMIN, page: 110, notes: "Regime: CA GST and HST; Tax: CA HST; Recovery Type: SREC; Percentage: 61.54", next: [S07]}
+      - {id: S05, name: "Create federal recovery rate (BC)", type: userTask, lane: FIN_APP_ADMIN, page: 111, notes: "Regime: CA GST and HST; Tax: CA HST; Recovery Type: PREC; Percentage: 41.67", next: [S08]}
+      - {id: S06, name: "Create provincial recovery rate (BC)", type: userTask, lane: FIN_APP_ADMIN, page: 111, notes: "Regime: CA GST and HST; Tax: CA HST; Recovery Type: SREC; Percentage: 58.33", next: [S07]}
+      - {id: S07, name: Create fiscal classification for resale, type: userTask, lane: FIN_APP_ADMIN, page: 111, notes: "Code: CA INTENDED USE RESALE; Name: CA Intended Use Resale", next: [S09]}
+      - {id: S08, name: Create fiscal classification for resale, type: userTask, lane: FIN_APP_ADMIN, page: 111, notes: "Code: CA INTENDED USE RESALE; Name: CA Intended Use Resale", next: [S09]}
+      - {id: S09, name: Create standard recovery rules, type: userTask, lane: FIN_APP_ADMIN, page: 112, notes: "Rule CA HST FED RECOVERY RULE (Order 100); Rule CA HST PROV RECOVERY RULE (Order 110)", next: [S10]}
+      - {id: S10, name: Create BC recovery rules, type: userTask, lane: FIN_APP_ADMIN, page: 112, notes: "Rule CA HST BC FED RECOVERY RULE (Order 50); Rule CA HST BC PROV RECOVERY RULE (Order 55)", next: [S11]}
+      - {id: S11, name: Review and update tax distributions, type: userTask, lane: AP_MGR, page: 108, notes: "View in Oracle Fusion Payables; override only if allowed by tax setup", next: [E01]}
+      - {id: E01, name: Tax recovery configured and manageable, type: endEvent, lane: FIN_APP_ADMIN, page: 114}
+  - id: TAX-TAC-13
+    name: Manage Tax Exceptions
+    page: 115
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes a multi-layered setup: exceptions can be assigned at tax regime/owner, tax status, jurisdiction, Inventory organization, or Inventory level; and for noninventory items via product fiscal classification. The 'Use Tax Exceptions from an Existing Tax' feature requires both taxes to apply to the transaction and specific compounding precedence rules (source must be lower than lower-level). Calculation is based on exception type: Discount (reduction), Surcharge (increase), or Special Rate (replacement); manual tax lines bypass all exception processing."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Exceptions", type: startEvent, lane: TAX_ADMIN, page: 115, next: [S01]}
+      - {id: S01, name: Define the base association, type: userTask, lane: TAX_ADMIN, page: 115, notes: "Assign exception to a combination of tax regime, configuration owner, and tax; optionally assign to tax status or jurisdiction.", next: [S02]}
+      - {id: S02, name: Choose the classification type, type: exclusiveGateway, lane: TAX_ADMIN, page: 115, next: [{to: S03, label: Inventory-based}, {to: S04, label: Noninventory-based}]}
+      - {id: S03, name: Configure Inventory organization exception, type: userTask, lane: TAX_ADMIN, page: 115, notes: Set at the Inventory organization or Inventory level., next: [S05]}
+      - {id: S04, name: Configure product fiscal classification exception, type: userTask, lane: TAX_ADMIN, page: 115, notes: "Requires 'Used in Item Exceptions' enabled at the regime association; select appropriate hierarchy level.", next: [S05]}
+      - {id: S05, name: Configure optional advanced features, type: userTask, lane: TAX_ADMIN, page: 116, notes: "Includes: party/regime sharing options; Use Tax Exceptions from an Existing Tax (with compounding precedence and source tax setup); and the three exception types (Discount, Surcharge, Special Rate).", next: [S06]}
+      - {id: S06, name: System evaluates tax exception at transaction time, type: serviceTask, lane: SYS_FIN, page: 116, app_service: Tax Exception Determination, notes: "Checks eligibility by entity/tax match; searches from most specific level down to fiscal classification if applicable.", next: [E01]}
+      - {id: E01, name: Tax exception applied or standard calculation used, type: endEvent, lane: SYS_FIN, page: 116}
+  - id: TAX-TAC-14
+    name: Manage Party Tax Profiles
+    page: 117
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The process is split into three main paths based on party type (First Party, Third Party, Tax Authority). For Business Units under First Parties, the user must choose between using the legal entity setup or a specific business unit setup. Bank profiles are read-only and cannot be modified via this flow; tax authorities use the Legal Authorities setup task instead."
+    steps:
+      - {id: S01, name: Select party type to configure, type: startEvent, lane: TAX_ADMIN, page: 117, next: [S02]}
+      - {id: S02, name: "Which party type?", type: exclusiveGateway, lane: SYS_FIN, page: 117, next: [{to: S03, label: First Party}, {to: S04, label: Third Party}, {to: S05, label: Tax Authority}]}
+      - {id: S03, name: Select business unit tax setup method, type: exclusiveGateway, lane: TAX_ADMIN, page: 118, next: [{to: S06, label: Use legal entity setup}, {to: S07, label: Use specific business unit setup}]}
+      - {id: S04, name: Configure third-party tax profile, type: userTask, lane: TAX_ADMIN, page: 120, notes: "Includes defaults/controls (rounding level, rounding rule, tax inclusive), registrations, exemptions (customers only), fiscal classifications, and reporting codes.", next: [E01]}
+      - {id: S05, name: Use Legal Authorities setup task, type: userTask, lane: TAX_ADMIN, page: 118, notes: Tax authorities are set up via the dedicated Legal Authorities setup task rather than a standard party profile., next: [E02]}
+      - {id: S06, name: Set legal entity tax subscription, type: userTask, lane: TAX_ADMIN, page: 122, notes: "Select 'Use legal entity tax subscription'. This locks the profile and prevents independent BU tax maintenance.", next: [E03]}
+      - {id: S07, name: Enter business unit specific tax info, type: userTask, lane: TAX_ADMIN, page: 122, notes: "Enter default information, reporting codes, configuration options, and service providers for the BU.", next: [E03]}
+      - {id: E01, name: Third-party profile complete, type: endEvent, lane: SYS_FIN, page: 121}
+      - {id: E02, name: Tax authority setup complete, type: endEvent, lane: TAX_ADMIN, page: 118}
+      - {id: E03, name: First-party profile complete, type: endEvent, lane: TAX_ADMIN, page: 122}
+  - id: TAX-TAC-15
+    name: FAQs for Manage Party Tax Profiles
+    page: 122
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TAC-16
+    name: Manage Tax Registrations
+    page: 123
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three ways a party tax profile can be created (auto via legal entity, auto via reporting unit, or manual), but the core configuration task is setting up tax registrations at different levels of detail. The process models the setup procedure and the override behavior where registration-level settings supersede profile-level values."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Registrations", type: startEvent, lane: TAX_ADMIN, page: 124, next: [S01]}
+      - {id: S01, name: Determine granularity level for each distinct requirement, type: userTask, lane: TAX_ADMIN, page: 124, notes: "Decide whether to define at the tax regime (all taxes/jurisdictions in regime), tax (where both are applicable), or tax jurisdiction level.", next: [S02]}
+      - {id: S02, name: Define default registration or rule for each tax, type: userTask, lane: TAX_ADMIN, page: 124, notes: "For every tax created, assign a default tax registration or a tax rule with type Determine Tax Registration.", next: [S03]}
+      - {id: S03, name: Enter registration details and validate number, type: userTask, lane: TAX_ADMIN, page: 125, notes: "Set the registration number; if using legal registration numbers as the tax registration number, select from that list. The system validates against country algorithms where applicable.", next: [S04]}
+      - {id: S04, name: Configure override options at registration level, type: userTask, lane: TAX_ADMIN, page: 125, notes: "Set rounding rule, self-assessment (reverse charge), and tax inclusive handling. Values here override those set at the party tax profile or tax level.", next: [S05]}
+      - {id: S05, name: Set registration status and authorities, type: userTask, lane: TAX_ADMIN, page: 126, notes: "Enter the predefined registration status (Agent, Registered, Not registered) and specify collecting/reporting tax authorities.", next: [S06]}
+      - {id: S06, name: System validates registration number, type: serviceTask, lane: SYS_FIN, page: 125, app_service: Tax Registration Validation, next: [E01]}
+      - {id: E01, name: Registration ready for tax determination and reporting, type: endEvent, lane: SYS_FIN, page: 126}
+  - id: TAX-TAC-17
+    name: Manage Tax Reporting Configuration
+    page: 127
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide lists several prerequisite tasks (legal entity setup, tax regime enablement with reporting option, GL accounting period definition) that must be completed before the configuration steps shown in the flow."
+    steps:
+      - {id: S01, name: Start Tax Reporting Configuration, type: startEvent, lane: FIN_APP_ADMIN, page: 127, next: [S02]}
+      - {id: S02, name: Set Collecting and Reporting Tax Authorities, type: userTask, lane: FIN_APP_ADMIN, page: 127, notes: "Enter names for both authorities; if left blank or not defined, the system may use defaults from the tax jurisdiction.", next: [S03]}
+      - {id: S03, name: "Which common configuration option to set?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 129, next: [{to: S04, label: Tax Calendar}, {to: S05, label: Threshold Amount}, {to: S06, label: Enable Reporting Sequence}]}
+      - {id: S04, name: Associate Tax Calendar, type: userTask, lane: FIN_APP_ADMIN, page: 129, notes: Select the calendar to be associated with the tax reporting entity., next: [S07]}
+      - {id: S05, name: Enter Threshold Amount, type: userTask, lane: FIN_APP_ADMIN, page: 129, notes: "Leave blank to report all tax transactions; otherwise enter the amount specified for the legal entity or regime.", next: [S07]}
+      - {id: S06, name: Enable Reporting Sequence, type: userTask, lane: FIN_APP_ADMIN, page: 129, notes: Select to enable report level sequence number while running the reports., next: [S07]}
+      - {id: S07, name: "Create Tax Register (Italy only)", type: userTask, lane: FIN_APP_ADMIN, page: 131, notes: "Enter register type (e.g. Purchase VAT), name, and start date; assign a document sequence name.", next: [S08]}
+      - {id: S08, name: Save and Close, type: userTask, lane: FIN_APP_ADMIN, page: 131, next: [E01]}
+      - {id: E01, name: Tax Reporting Configuration Complete, type: endEvent, lane: FIN_APP_ADMIN, page: 131}
+  - id: TAX-TAC-18
+    name: Manage Tax Exemptions
+    page: 131
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific profile option to use for 'Tax Exemption Override Control' or at which levels (regime, tax, status) the 'Allow tax exemptions' option should be enabled; these are prerequisite configuration steps mentioned in the guide but not detailed as a procedure. The section also describes how the system processes exemption types (Discount/surcharge vs Special rate), which is documented in the notes for S04."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Exemptions", type: startEvent, lane: TAX_ADMIN, page: 131, next: [S01]}
+      - {id: S01, name: Enter Common Configuration values, type: userTask, lane: TAX_ADMIN, page: 131, notes: Set Tax Calendar to Accounting and select both Enable tax registers and Enable reporting sequence., next: [S02]}
+      - {id: S02, name: Create a new Tax Register row, type: userTask, lane: TAX_ADMIN, page: 131, notes: "Navigate to the Tax Registers tab and click Create. Set Register Type to Purchase VAT, Name to Purchase VAT, Start Date to current date, and leave End Date blank.", next: [S03]}
+      - {id: S03, name: Add a new Document Sequence row, type: userTask, lane: TAX_ADMIN, page: 131, notes: Click Create in the Document Sequence table and set Name to ITAX Payables., next: [S04]}
+      - {id: S04, name: Save and close configuration, type: userTask, lane: TAX_ADMIN, page: 131, next: [E01]}
+      - {id: E01, name: Tax exemption configuration complete, type: endEvent, lane: TAX_ADMIN, page: 131}
+  - id: TAX-TAC-19
+    name: FAQs for Tax Exemptions
+    page: 135
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TAC-20
+    name: Manage Transaction-Based Fiscal Classifications
+    page: 136
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state a single unified procedure; instead it defines four distinct classification types (Transaction Business, Document, User-Defined, and the excluded Party classifications). The process is modeled as each setup path from a common start. For Transaction Business Categories, the guidance is split into two paths: using existing predefined levels or creating new child nodes under SALES_TRANSACTION."
+    steps:
+      - {id: S01, name: Select classification type to configure, type: startEvent, lane: TAX_ADMIN, page: 136, next: [{to: S02, label: Transaction Business Category}, {to: S04, label: Document Fiscal Classification}, {to: S06, label: User-Defined Fiscal Classification}]}
+      - {id: S02, name: Choose setup method for Transaction Business Category, type: exclusiveGateway, lane: TAX_ADMIN, page: 137, next: [{to: S03, label: "Use predefined level (e.g. SALES_TRANSACTION)"}, {to: S05, label: Create new child node under SALES_TRANSACTION}]}
+      - {id: S03, name: Map to predefined level and link via Associated Transaction Fiscal Classifications region, type: userTask, lane: TAX_ADMIN, page: 137, notes: "Levels include EXPENSE_REPORT, INTERCOMPANY_TRANSACTION, PAYMENT_REQUEST, PURCHASE_PREPAYMENTTRANSACTION, PURCHASE_TRANSACTION, SALES_TRANSACTION, and SALES_TXN_ADJUSTMENT. Linking to a fiscal classification allows multiple business categories to share one tax rule.", next: [E01]}
+      - {id: S04, name: Define Document Fiscal Classification with hierarchy and country, type: userTask, lane: TAX_ADMIN, page: 139, notes: "Up to five levels. Use Country field for applicable countries; blank or parent's country is used when adding a child level.", next: [E02]}
+      - {id: S05, name: Create new child node with specific details and start date, type: userTask, lane: TAX_ADMIN, page: 139, notes: "Select SALES_TRANSACTION on Manage Transaction Business Codes page → Create Child Node. Enter name/code; default start date is 1-Jan-1951 unless overridden by earliest applicable transaction or tax start date.", next: [E03]}
+      - {id: S06, name: "Define User-Defined Fiscal Classification (single level only)", type: userTask, lane: TAX_ADMIN, page: 141, notes: Only one level allowed. Use Country field for specific country or blank for multi-country use., next: [E04]}
+      - {id: E01, name: Transaction Business Category setup complete, type: endEvent, lane: TAX_ADMIN, page: 137}
+      - {id: E02, name: Document Fiscal Classification setup complete, type: endEvent, lane: TAX_ADMIN, page: 140}
+      - {id: E03, name: New Transaction Business Category node created, type: endEvent, lane: TAX_ADMIN, page: 139}
+      - {id: E04, name: User-Defined Fiscal Classification setup complete, type: endEvent, lane: TAX_ADMIN, page: 142}
+  - id: TAX-TAC-21
+    name: Manage Party Classifications
+    page: 143
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct setup paths: one for party fiscal classifications (which requires a multi-step configuration of categories, levels, and tax regime associations) and one for legal party classifications (which are predefined and require no additional setup). The process branches at the first decision point. For the fiscal path, the example on page 146 is collapsed into a single task representing steps 1–7; the specific NATO scenario details are kept in notes rather than modeled as individual process steps."
+    steps:
+      - {id: S01, name: Start party classification setup, type: startEvent, lane: TAX_ADMIN, page: 143, next: [S02]}
+      - {id: S02, name: "Which classification type to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 143, next: [{to: S03, label: Party fiscal}, {to: S04, label: Legal party}]}
+      - {id: S03, name: Configure party fiscal classifications, type: userTask, lane: TAX_ADMIN, page: 143, notes: "Includes defining categories/codes in the Trading Community Model, creating levels with specific codes and names (e.g., Level 1: Zero Rated Parties), associating tax regimes, and setting up determining factor/condition sets for tax rules.", next: [E01]}
+      - {id: S04, name: Use predefined legal classifications, type: userTask, lane: TAX_ADMIN, page: 144, notes: "No specific setup required; use the five predefined codes (LEGAL_ACTIVITY_CODE_CL through 2003 SIC) directly in tax rule setup.", next: [E02]}
+      - {id: E01, name: Fiscal classification ready, type: endEvent, lane: TAX_ADMIN, page: 146}
+      - {id: E02, name: Legal classification ready, type: endEvent, lane: TAX_ADMIN, page: 144}
+  - id: TAX-TAC-22
+    name: FAQs for Party Classifications
+    page: 147
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TAC-23
+    name: Manage Product-Based Fiscal Classifications
+    page: 147
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Each classification path (Product, Product Category, Intended Use) is modeled as a branch from the 'Which classification type?' gateway; S13 further splits Intended Use into Inventory-Based and Noninventory-Based. The Inventory catalog configuration requirements are consolidated in S04 and S14."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: TAX_ADMIN, page: 147, next: [S02]}
+      - {id: S02, name: "Which classification type?", type: exclusiveGateway, lane: TAX_ADMIN, page: 147, next: [{to: S03, label: Product}, {to: S08, label: Product Category}, {to: S13, label: Intended Use}]}
+      - {id: S03, name: Configure Inventory catalog for Product fiscal classification, type: userTask, lane: TAX_ADMIN, page: 149, notes: "Set: Do not select Enable hierarchies; Items at leaf level in Catalog Content; Allow multiple item category assignments; Enable automatic assignment of categories; None in Source Catalog; No value in Sharing Control.", next: [S04]}
+      - {id: S04, name: Create product fiscal classification and link to catalog, type: userTask, lane: TAX_ADMIN, page: 153, next: [S05]}
+      - {id: S05, name: Create determining factor set for Product fiscal classification, type: userTask, lane: TAX_ADMIN, page: 153, next: [S06]}
+      - {id: S06, name: Create condition set for Product fiscal classification, type: userTask, lane: TAX_ADMIN, page: 154, next: [S07]}
+      - {id: S07, name: Create tax status rule for Product fiscal classification, type: userTask, lane: TAX_ADMIN, page: 154, next: [E03]}
+      - {id: S08, name: Configure product category fiscal classification, type: userTask, lane: TAX_ADMIN, page: 155, next: [S09]}
+      - {id: S09, name: Create determining factor set for Product category fiscal classification, type: userTask, lane: TAX_ADMIN, page: 156, next: [S10]}
+      - {id: S10, name: Create condition set for Product category fiscal classification, type: userTask, lane: TAX_ADMIN, page: 157, next: [S11]}
+      - {id: S11, name: Create tax status rule for Product category fiscal classification, type: userTask, lane: TAX_ADMIN, page: 157, next: [E08]}
+      - {id: S13, name: Choose Intended Use classification type, type: exclusiveGateway, lane: TAX_ADMIN, page: 158, next: [{to: S14, label: Inventory-Based}, {to: S17, label: Noninventory-Based}]}
+      - {id: S14, name: "Configure Inventory catalog for Intended Use (Inventory-Based)", type: userTask, lane: TAX_ADMIN, page: 158, notes: "Set: Do not select Enable hierarchies; Items at leaf level in Catalog Content; Allow multiple item category assignments; Enable automatic assignment of categories.", next: [S15]}
+      - {id: S15, name: "Create determining factor set for Intended Use (Inventory-Based)", type: userTask, lane: TAX_ADMIN, page: 159, next: [S16]}
+      - {id: S16, name: "Create condition set for Intended Use (Inventory-Based)", type: userTask, lane: TAX_ADMIN, page: 159, next: [E13]}
+      - {id: S17, name: Configure noninventory-based Intended Use classification, type: userTask, lane: TAX_ADMIN, page: 158, next: [E13]}
+      - {id: E03, name: "End: Product fiscal classification setup complete", type: endEvent, lane: TAX_ADMIN, page: 154}
+      - {id: E08, name: "End: Product category fiscal classification setup complete", type: endEvent, lane: TAX_ADMIN, page: 157}
+      - {id: E13, name: "End: Intended use fiscal classification setup complete", type: endEvent, lane: TAX_ADMIN, page: 159}
+  - id: TAX-TAC-24
+    name: Manage Tax Rules
+    page: 159
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a scenario walk-through (pages 159–186) that is modeled as a configuration flow rather than a procedure, because the guide describes how to map legislation into Oracle Tax components. The process ends at page 186; everything from 'Manage Tax Applicability and Place of Supply Rules' onward is excluded per instructions."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 159, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 159, next: [{to: S03, label: Place of Supply}, {to: S04, label: Tax Applicability}, {to: S05, label: Direct Tax Rate Determination}, {to: S06, label: Tax Registration}, {to: S07, label: Tax Status}, {to: S08, label: Tax Rate}, {to: S09, label: Taxable Basis}, {to: S10, label: Tax Calculation}, {to: S11, label: Tax Recovery Rate Determination}, {to: S12, label: Account Based Direct Tax Rate}]}
+      - {id: S03, name: Configure Place of Supply Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Determine Place of Supply. Used to determine the location where a transaction is considered to have taken place.", next: [E01]}
+      - {id: S04, name: Configure Tax Applicability Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Determine Tax Applicability. Determines the taxes that apply to a given transaction.", next: [E01]}
+      - {id: S05, name: Configure Direct Tax Rate Determination Rules, type: userTask, lane: FIN_APP_ADMIN, page: 166, notes: "Special rule type for specific tax determination requirements; can set applicability, status, and rate in one place.", next: [E01]}
+      - {id: S06, name: Configure Tax Registration Determination Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Determine Tax Registration. Determines the party whose tax registration is used.", next: [E01]}
+      - {id: S07, name: Configure Tax Status Determination Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Determine Tax Status. Determines the tax status of each applicable tax.", next: [E01]}
+      - {id: S08, name: Configure Tax Rate Determination Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Determine Tax Rate. Determines the tax rate code and percentage or per-unit amount.", next: [E01]}
+      - {id: S09, name: Configure Taxable Basis Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Determine Taxable Basis. Determines the taxable base (amount or quantity) and compounding details.", next: [E01]}
+      - {id: S10, name: Configure Tax Calculation Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Calculate Tax Amounts. Calculates the tax amount using a formula and applies rounding.", next: [E01]}
+      - {id: S11, name: Configure Tax Recovery Rate Determination Rules, type: userTask, lane: FIN_APP_ADMIN, page: 165, notes: "Rule type: Determine Recovery Rate. Determines the recovery rate for procure-to-pay transactions.", next: [E01]}
+      - {id: S12, name: Configure Account Based Direct Tax Rate Determination Rules, type: userTask, lane: FIN_APP_ADMIN, page: 167, notes: "Rule type: Account-Based Direct Tax Rate Determination. Driven by the line account of the transaction.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 186}
+  - id: TAX-TAC-25
+    name: Manage Tax Applicability and Place of Supply Rules
+    page: 186
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes three main configuration paths: Place of Supply rules, Tax Applicability rules, and Direct Tax Rate Determination rules (which combines applicability/status/rate). The FNGST scenario on pages 189-192 is a specific implementation using both an applicability rule for the exception tax and a negative applicability rule to exclude GST when that exception applies. A decision branch at S03 routes based on which of the three configuration methods the administrator chooses."
+    steps:
+      - {id: S01, name: Start tax configuraton, type: startEvent, lane: FIN_APP_ADMIN, page: 186, next: [S02]}
+      - {id: S02, name: "Which rule type to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 186, next: [{to: S03, label: Place of Supply}, {to: S04, label: Tax Applicability}, {to: S05, label: Direct Tax Rate Determination}]}
+      - {id: S03, name: Set Place of Supply rules, type: userTask, lane: FIN_APP_ADMIN, page: 187, notes: "Map the required location type (Bill from/to, Ship from/to, etc.) to a rule. For O2C use supplier site header level address; for P2P use business unit address on associated party.", next: [E01]}
+      - {id: S04, name: Set Tax Applicability rules, type: userTask, lane: FIN_APP_ADMIN, page: 189, notes: "Define a rule with an Applicable/Not Applicable result based on conditions. If no rule applies, the system uses the default value for that tax.", next: [E02]}
+      - {id: S05, name: Set Direct Tax Rate Determination rules, type: userTask, lane: FIN_APP_ADMIN, page: 191, notes: "Use when applicability, status, and rate are all defined in one rule. If evaluation fails, the system falls back to standard tax applicability rules.", next: [E03]}
+      - {id: E01, name: Place of Supply configured, type: endEvent, lane: FIN_APP_ADMIN, page: 187}
+      - {id: E02, name: Tax Applicability rules configured, type: endEvent, lane: FIN_APP_ADMIN, page: 189}
+      - {id: E03, name: Direct Tax Rate rules configured, type: endEvent, lane: FIN_APP_ADMIN, page: 191}
+  - id: TAX-TAC-26
+    name: Manage Tax Calculation Rules
+    page: 192
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct configuration paths: enabling manual tax lines (which requires a profile option and specific fields) and enabling tax-only lines (which has a special selection procedure). The influencer components—taxable basis formula, inclusiveness requirements, tax calculation formula, and rounding requirements—are conceptual descriptions rather than a sequence of steps; they are consolidated into the first user task."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Calculation Rules", type: startEvent, lane: TAX_ADMIN, page: 192, next: [S01]}
+      - {id: S01, name: Configure tax influencer components, type: userTask, lane: TAX_ADMIN, page: 192, notes: "Includes taxable basis formula, inclusiveness requirements, tax calculation formula, and rounding requirements.", next: [S02]}
+      - {id: S02, name: "Which manual tax line path?", type: exclusiveGateway, lane: TAX_ADMIN, page: 193, next: [{to: S03, label: Enable manual lines}, {to: S04, label: Enable tax-only lines}]}
+      - {id: S03, name: Enable manual tax line options, type: userTask, lane: TAX_ADMIN, page: 193, notes: "Set Allow entry of manual tax lines for configuration owner and application event class; verify Manual Tax Line Entry profile option is enabled.", next: [E02]}
+      - {id: S04, name: Enable tax-only line options, type: userTask, lane: TAX_ADMIN, page: 193, notes: Set Allow manual tax only lines for configuration owner and application event class., next: [E03]}
+      - {id: E02, name: Manual tax line options configured, type: endEvent, lane: TAX_ADMIN, page: 193}
+      - {id: E03, name: Tax-only line option enabled, type: endEvent, lane: TAX_ADMIN, page: 193}
+  - id: TAX-TAC-27
+    name: Manage Configuration Owner Tax Options
+    page: 193
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section 'Manage Simulator Transactions' starting on page 201 is excluded as it belongs to a different process."
+    steps:
+      - {id: S00, name: "Start: Manage Configuration Owner Tax Options", type: startEvent, lane: FIN_APP_ADMIN, page: 195, next: [S01]}
+      - {id: S01, name: Select the configuration owner and application event class, type: userTask, lane: FIN_APP_ADMIN, page: 195, next: [S02]}
+      - {id: S02, name: Choose the tax option configuration path, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 195, next: [{to: S03, label: Payables Default Options}, {to: S04, label: Receivables Default Options}, {to: S05, label: Withholding Tax Options}]}
+      - {id: S03, name: Configure Payables default tax options, type: userTask, lane: FIN_APP_ADMIN, page: 195, notes: "Options include Regime Determination Set, Enforcement from account/reference document, Allow entry of manual lines, and Tolerance Percentage/Range Amount. Receipt tax options are only for Payables: Standard Invoices.", next: [E01]}
+      - {id: S04, name: Configure Receivables default tax options, type: userTask, lane: FIN_APP_ADMIN, page: 198, notes: "Options include Allow exemptions, Regime Determination Set, Enforce tax from account, and Allow tax applicability.", next: [E02]}
+      - {id: S05, name: Configure withholding tax options, type: userTask, lane: FIN_APP_ADMIN, page: 199, notes: "Options include Event Class (Standard/Prepayment), Apply Withholding, Process Transaction Taxes, Allow Manual Withholding, Regime Determination Set, Calculation Point, Tax Invoice Creation Point, Include Discount, Rounding Level, and Tax Determination Date.", next: [E03]}
+      - {id: E01, name: Payables tax options configured, type: endEvent, lane: FIN_APP_ADMIN, page: 195}
+      - {id: E02, name: Receivables tax options configured, type: endEvent, lane: FIN_APP_ADMIN, page: 198}
+      - {id: E03, name: Withholding tax options configured, type: endEvent, lane: FIN_APP_ADMIN, page: 200}
+  - id: TAX-TAC-28
+    name: Manage Simulator Transactions
+    page: 201
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not specify which lane performs the simulation; a general administrator role is used. The process ends at the last supported step before the FAQ section."
+    steps:
+      - {id: S01, name: Start tax simulator management, type: startEvent, lane: FIN_APP_ADMIN, page: 201, next: [S02]}
+      - {id: S02, name: Choose simulation method, type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 207, next: [{to: S03, label: Create simulated transaction}, {to: S04, label: Copy subledger transaction}]}
+      - {id: S03, name: Enter manual transaction data, type: userTask, lane: FIN_APP_ADMIN, page: 204, notes: "Used when testing new regimes or specific attribute variations. Required fields: Document Event Class, Date, Legal Entity, Business Unit, Currency, Supplier/Customer, Line Amount, Line Type, and Line Level details.", next: [S05]}
+      - {id: S04, name: Copy transaction from subledger, type: userTask, lane: FIN_APP_ADMIN, page: 207, notes: "Copies header, line-level tax attributes, discounts/exceptions (Receivables), and ship-to info. Does not copy referencing/adjusted documents or canceled lines.", next: [S05]}
+      - {id: S05, name: Update transaction attributes, type: userTask, lane: FIN_APP_ADMIN, page: 203, notes: "Modify lines and attributes as needed; document event class and source document number are read-only.", next: [S06]}
+      - {id: S06, name: Set Evaluate Taxes option, type: userTask, lane: FIN_APP_ADMIN, page: 208, notes: "Choose which taxes to evaluate: Enabled for simulation, Enabled for transactions, or both.", next: [S07]}
+      - {id: S07, name: Save and view tax lines, type: userTask, lane: FIN_APP_ADMIN, page: 210, next: [S08]}
+      - {id: S08, name: Review tax line details, type: userTask, lane: FIN_APP_ADMIN, page: 213, notes: "Verify regime determination (STCC vs TAXREGIME), rounding levels, and the two Allow Tax Applicability flags.", next: [S09]}
+      - {id: S09, name: Analyze rule results, type: userTask, lane: FIN_APP_ADMIN, page: 216, notes: "Check Rule Results table for processed result (Failed/Successful/Not evaluated) and drill down to Rule Conditions.", next: [E01]}
+      - {id: E01, name: Simulation review complete, type: endEvent, lane: FIN_APP_ADMIN, page: 218}
+  - id: TAX-TAC-29
+    name: FAQs for Manage Simulator Transactions
+    page: 219
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-ATC
+  name: Advanced Tax Configuration
+  chapter: 9
+  page: 221
+  doc: impl_tax
+  processes:
+  - id: TAX-ATC-01
+    name: Manage Tax Geographies
+    page: 221
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three distinct configuration paths: Country Information (inherent in all addresses), Geography Elements (levels like city/province), and Tax Zones (groupings of elements). The guide does not specify a single sequence; each path is an independent setup for different tax determination needs. Per the rules, these are modeled as parallel branches from one gateway."
+    steps:
+      - {id: S01, name: Start managing tax geographies, type: startEvent, lane: TAX_ADMIN, page: 221, next: [S02]}
+      - {id: S02, name: "Which geography feature to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 221, next: [{to: S03, label: Country Information}, {to: S04, label: Geography Elements}, {to: S05, label: Tax Zones}]}
+      - {id: S03, name: Configure country information, type: userTask, lane: TAX_ADMIN, page: 221, notes: "Use ISO 3166 codes. Country is not a geography level in Trading Community Model; it is inherent to all tax-related address locations.", next: [E01]}
+      - {id: S04, name: Configure geography elements, type: userTask, lane: TAX_ADMIN, page: 222, notes: "Define levels (city, county, province). Set relevant address levels as mandatory in Trading Community Model to ensure validation.", next: [E01]}
+      - {id: S05, name: Configure tax zones, type: userTask, lane: TAX_ADMIN, page: 223, notes: "Use for grouping geography elements (e.g., EC membership) or postal codes into higher-level regions.", next: [E01]}
+      - {id: E01, name: Geography configuration complete, type: endEvent, lane: TAX_ADMIN, page: 226}
+  - id: TAX-ATC-02
+    name: Manage Tax Zones
+    page: 226
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide presents two distinct setup paths: one using standard 'Geography' determining factors and another using 'User-defined geography' with specific economic community checks for EU/UK scenarios."
+    steps:
+      - {id: S01, name: Select tax zone configuration path, type: startEvent, lane: TAX_ADMIN, page: 226, next: [{to: S02, label: "Standard Geography (e.g. Ohio)"}, {to: S04, label: "User-defined geography (EC/UK scenario)"}]}
+      - {id: S02, name: Create a tax determining factor set with Geography class, type: userTask, lane: TAX_ADMIN, page: 226, notes: "Use Determining Factor Class: Geography; Class Qualifier: Ship to; Name: State", next: [S03]}
+      - {id: S03, name: Create a condition set for specific state value, type: userTask, lane: TAX_ADMIN, page: 226, notes: "Set Determining Factor Class: Geography; Qualifier: Ship to; Name: State; Operator: Equal to; Value: Ohio", next: [E01]}
+      - {id: S04, name: Create a tax determining factor set with User-defined geography class, type: userTask, lane: TAX_ADMIN, page: 227, notes: "Use Determining Factor Class: User-defined geography; Qualifier: Ship-to; Name: Economic Regions or Country (see tables on p.227 and p.228)", next: [S05]}
+      - {id: S05, name: Create the multi-factor condition set for EC/UK deliveries, type: userTask, lane: TAX_ADMIN, page: 228, notes: "Requires three factors: Economic Regions (Equal to European Economic Community), Country (Not equal to United Kingdom), and Ship-from Country (Equal to United Kingdom)", next: [E01]}
+      - {id: E01, name: Tax zones configured for use in tax rules, type: endEvent, lane: TAX_ADMIN, page: 228}
+  - id: TAX-ATC-03
+    name: Manage Tax Statuses
+    page: 228
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide includes an example condition set (Economic Regions / Ship-to) which is a sample scenario and not part of the configuration procedure; it is omitted from the flow in favor of the tax status setup steps. The 'Set as default tax status' field is treated as a choice during setup."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Statuses", type: startEvent, lane: TAX_ADMIN, page: 228, next: [S01]}
+      - {id: S01, name: Identify required tax statuses per regime and owner, type: userTask, lane: TAX_ADMIN, page: 228, next: [S02]}
+      - {id: S02, name: Define tax status and applicable rates, type: userTask, lane: TAX_ADMIN, page: 228, notes: Includes defining the tax rate and effective periods for each tax status., next: [S03]}
+      - {id: S03, name: Set default tax status, type: exclusiveGateway, lane: TAX_ADMIN, page: 228, next: [{to: S04, label: "Yes"}, {to: S05, label: "No"}]}
+      - {id: S04, name: Set as default tax status, type: userTask, lane: TAX_ADMIN, page: 228, notes: If selected then this tax status is defined as the default tax status for this tax., next: [S06]}
+      - {id: S05, name: Skip default designation, type: userTask, lane: TAX_ADMIN, page: 228, next: [S06]}
+      - {id: S06, name: Configure tax settlement and exception controls, type: userTask, lane: TAX_ADMIN, page: 229, notes: "Includes Default Settlement Option (lookup code), Allow tax exceptions, Allow tax exemptions, and Allow tax rate override.", next: [E01]}
+      - {id: E01, name: Tax statuses configured, type: endEvent, lane: TAX_ADMIN, page: 229}
+  - id: TAX-ATC-04
+    name: Manage Tax Formulas
+    page: 229
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes two distinct types of formulas (Taxable Basis and Tax Calculation) with multiple configuration options each; these are modeled as a choice between the two formula categories, then specific configuration steps for each."
+    steps:
+      - {id: S01, name: Determine which tax formula type to configure, type: startEvent, lane: TAX_ADMIN, page: 230, next: [{to: S02, label: Taxable Basis Tax Formula}, {to: S04, label: Tax Calculation Tax Formula}]}
+      - {id: S02, name: Configure taxable basis parameters, type: userTask, lane: TAX_ADMIN, page: 231, notes: "Set the taxable basis type (Assessable value, Line amount, Prior tax, or Quantity). For 'Line amount', configure Subtract cash discount, Base rate modifier, and Tax formula compounding.", next: [S03]}
+      - {id: S03, name: Select standard taxable basis formula, type: userTask, lane: TAX_ADMIN, page: 231, notes: "Choose from STANDARD_QUANTITY, STANDARD_TB, or STANDARD_TB_DISCOUNT.", next: [E01]}
+      - {id: S04, name: Configure tax calculation methodology, type: userTask, lane: TAX_ADMIN, page: 231, notes: Use a formula with compounding criteria when the tax amount needs to be altered by adding other applicable taxes., next: [E02]}
+      - {id: E01, name: Taxable Basis Formula configured, type: endEvent, lane: TAX_ADMIN, page: 233}
+      - {id: E02, name: Tax Calculation Formula configured, type: endEvent, lane: TAX_ADMIN, page: 234}
+  - id: TAX-ATC-05
+    name: Manage Transaction Fiscal Classifications
+    page: 234
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide recommends setting the start date to the earliest tax regime start date and using different levels so all necessary rules are defined at the highest level possible. The Brazil scenario is used as an example of how a single classification can link both sales and purchase transactions."
+    steps:
+      - {id: S00, name: "Start: Manage Transaction Fiscal Classifications", type: startEvent, lane: TAX_ADMIN, page: 234, next: [S01]}
+      - {id: S01, name: Create transaction fiscal classification types, type: userTask, lane: TAX_ADMIN, page: 234, notes: "On the Create Transaction Fiscal Classification Types page: save current values, create codes, associate business categories, and specify tax reporting codes.", next: [S02]}
+      - {id: S02, name: Create level 1 fiscal classification code nodes, type: userTask, lane: TAX_ADMIN, page: 234, notes: Use the Edit Transaction Fiscal Classification Codes page to create the level 1 node and then use Create Child Node for subordinate levels up to the maximum defined., next: [S03]}
+      - {id: S03, name: Associate fiscal classification type with codes, type: userTask, lane: TAX_ADMIN, page: 234, notes: "Link the type record to one or more codes; these are used in tax rules as the condition set value.", next: [S04]}
+      - {id: S04, name: "Define relationships between codes, business categories, and reporting codes", type: userTask, lane: TAX_ADMIN, page: 235, notes: "Use the Associated Codes Details region (Transaction Business Category Codes and Tax Reporting Codes tabs) to define these relationships.", next: [E01]}
+      - {id: E01, name: Classification ready for use in tax rules, type: endEvent, lane: TAX_ADMIN, page: 235}
+  - id: TAX-ATC-06
+    name: Manage Tax Determining Factor Sets and Tax Condition Sets
+    page: 237
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide defines four conceptual groups (party, product, place, process) and provides two setup scenarios as examples of how to configure determining factor sets and condition sets."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Determining Factor Sets and Tax Condition Sets", type: startEvent, lane: TAX_ADMIN, page: 243, next: [S01]}
+      - {id: S01, name: Identify the tax driver group, type: userTask, lane: TAX_ADMIN, page: 243, notes: "Choose from party (legal entity/registration), product (inventory/non-inventory classification), place (geography location type), or process (transaction event class/business category).", next: [S02]}
+      - {id: S02, name: Define the determining factor set, type: userTask, lane: TAX_ADMIN, page: 245, notes: "Create a grouping of factors (e.g., Geography class with Ship from/Ship to names; Party fiscal classification with Type Code).", next: [S03]}
+      - {id: S03, name: "Define the condition set(s)", type: userTask, lane: TAX_ADMIN, page: 246, notes: "Map each factor to an operator (Equal to, Not equal to, Is blank, Is not blank) and a value. Multiple sets provide OR logic; order matters for evaluation sequence.", next: [S04]}
+      - {id: S04, name: Set the condition set result, type: userTask, lane: TAX_ADMIN, page: 246, notes: "Assign a result (e.g., Applicable) for each condition set; if no match is found, the default is Not Applicable.", next: [S05]}
+      - {id: S05, name: Order tax rules and condition sets, type: userTask, lane: TAX_ADMIN, page: 247, notes: "Numerically order the condition sets (sequence of OR evaluation) and the tax rules for that rule type.", next: [E01]}
+      - {id: E01, name: Tax determining factor and condition sets configured, type: endEvent, lane: TAX_ADMIN, page: 247}
+  - id: TAX-ATC-07
+    name: FAQs for Manage Tax Determining Factor Sets and Tax Condition Sets
+    page: 247
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-ATC-08
+    name: Manage Tax Reporting Types
+    page: 248
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three distinct configuration paths: general reporting types, legal justification messages (which use Process Result and Tax Rate uses), and a reference table of predefined codes for Italy/Spain."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: FIN_APP_ADMIN, page: 248, next: [S02]}
+      - {id: S02, name: "Which reporting type to configure?", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 248, next: [{to: S03, label: General}, {to: S04, label: Legal justification}]}
+      - {id: S03, name: Define general reporting type, type: userTask, lane: FIN_APP_ADMIN, page: 248, notes: "Set scope (generic, regime, or tax level), validation (data type: Date, Numeric, Text, Yes/No; min/max length), and associate with entity in Reporting Type Uses.", next: [E01]}
+      - {id: S04, name: Define legal justification message type, type: userTask, lane: FIN_APP_ADMIN, page: 250, notes: "Set reporting purpose to Legal justification message; use Process Result and Tax Rate uses; enter legislation-defined text.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: FIN_APP_ADMIN, page: 250}
+  - id: TAX-ATC-09
+    name: Manage Location of Final Discharge
+    page: 250
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section includes a detailed explanation of tax reporting types (legal justification messages) which is not modeled as a procedure; only the configuration steps and the tax point basis setup are included."
+    steps:
+      - {id: S00, name: "Start: Manage Location of Final Discharge", type: startEvent, lane: TAX_ADMIN, page: 250, next: [S01]}
+      - {id: S01, name: Configure legal justification messages, type: userTask, lane: TAX_ADMIN, page: 250, notes: "Use the Create Tax Reporting Types page. Set reporting purpose to Legal justification message type; applicable uses are Process Result and Tax Rate.", next: [S02]}
+      - {id: S02, name: Select tax point basis for the tax, type: userTask, lane: TAX_ADMIN, page: 251, notes: "Choose from Payment (report on payment date), Invoice (default; report on invoice date), Accounting (mandated by authorities), or Delivery (requires 'Allow delivery-based tax calculation' enabled and 'Report Delivery-Based Taxes' set to Receipt).", next: [S03]}
+      - {id: S03, name: "Configure exception overrides (if required)", type: userTask, lane: TAX_ADMIN, page: 251, notes: "If regulations require basis to vary by party registration, specify at tax registration rule, tax rate, or party tax registration.", next: [S04]}
+      - {id: S04, name: "Set global basis in owner tax options (optional)", type: userTask, lane: TAX_ADMIN, page: 252, notes: "To apply a tax point basis across all transactions within an event class for a specific business unit or legal entity, define it in the configuration owner tax options.", next: [E01]}
+      - {id: E01, name: Tax point basis configured, type: endEvent, lane: TAX_ADMIN, page: 252}
+  - id: TAX-ATC-10
+    name: Manage Tax Profile Options
+    page: 253
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The section describes three distinct override options at the tax profile level: Transaction Tax Line Override, Tax Classification Code Override, and Tax Exemption Override."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Profile Options", type: startEvent, lane: TAX_ADMIN, page: 253, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 253, next: [{to: S02, label: Transaction Tax Line Override}, {to: S03, label: Tax Classification Code Override}, {to: S04, label: Tax Exemption Override}]}
+      - {id: S02, name: Set Transaction Tax Line Override, type: userTask, lane: TAX_ADMIN, page: 253, notes: "Controls whether you can update automatically calculated tax lines at transaction time. Use with ALLOW_TAX_OVERRIDE_FLAG to allow overrides; excludes updating Inclusive option and tax rate on the tax line.", next: [E01]}
+      - {id: S03, name: Set Tax Classification Code Override, type: userTask, lane: TAX_ADMIN, page: 253, notes: Controls whether you can override the tax classification on the tax line at transaction time., next: [E01]}
+      - {id: S04, name: Set Tax Exemption Override, type: userTask, lane: TAX_ADMIN, page: 253, notes: Controls whether you can override tax exemptions at transaction time where tax exemptions are allowed., next: [E01]}
+      - {id: E01, name: Tax profile options configured, type: endEvent, lane: TAX_ADMIN, page: 253}
+  - id: TAX-ATC-11
+    name: Manage Tax Box Allocation Rules
+    page: 254
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes a multi-step configuration process: defining tax reporting types (codes), then determining factor sets, then condition sets, and finally the allocation rules themselves. The 'Tax Allocation Process' is an automated system step that runs after Tax Reporting Selection."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Box Allocation Rules", type: startEvent, lane: TAX_ADMIN, page: 259, next: [S01]}
+      - {id: S01, name: Define tax reporting type, type: userTask, lane: TAX_ADMIN, page: 259, notes: "Set purpose to 'Tax box allocation'. Define codes (e.g., 11 - Recoverable taxable amount) with Amount Sign and Box Type.", next: [S02]}
+      - {id: S02, name: Define tax determining factor set, type: userTask, lane: TAX_ADMIN, page: 259, notes: "Set Set Usage to 'Tax box allocation rule'. Associate factors like Geography (Ship from/to), Derived (Tax Rate Name), and Registration.", next: [S03]}
+      - {id: S03, name: Define tax condition set, type: userTask, lane: TAX_ADMIN, page: 260, notes: "Map the determining factor set with specific values (e.g., Ship to Country = Italy, Tax Rate Name = IT VAT STANDARD RATE).", next: [S04]}
+      - {id: S04, name: Create tax box allocation rules, type: userTask, lane: TAX_ADMIN, page: 261, notes: "Associate the reporting type and condition set. Set Rule Code (e.g., TBA Domestic purchase rate), Report Periodicity (Periodic/Annual), and select Enabled.", next: [S05]}
+      - {id: S05, name: Run Tax Allocation Process, type: serviceTask, lane: SYS_FIN, page: 255, app_service: Tax Box Allocation Engine, notes: System checks conditions and assigns tax box numbers to transaction lines. Must run after Tax Reporting Selection Process., next: [E01]}
+      - {id: E01, name: Allocation complete, type: endEvent, lane: SYS_FIN, page: 262}
+  - id: TAX-ATC-12
+    name: Manage Tax Exemption Limits for Italy
+    page: 262
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Step S04 combines the two Letter of Intent creation paths (single site vs all sites) as both use the same task and search criteria; Step S05 covers registration for either a single or all sites per the guide. The 'Adjust Exemption Limit' dialog is not modeled because it falls under the excluded FAQ section."
+    steps:
+      - {id: S00, name: "Start: Manage Tax Exemption Limits for Italy", type: startEvent, lane: TAX_ADMIN, page: 263, next: [S01]}
+      - {id: S01, name: Define exemption type and limit, type: userTask, lane: TAX_ADMIN, page: 263, next: [S02]}
+      - {id: S02, name: Choose exemption limit type, type: exclusiveGateway, lane: TAX_ADMIN, page: 263, next: [{to: S03, label: Annual}, {to: S04, label: Monthly}]}
+      - {id: S03, name: Set annual exemption limit, type: userTask, lane: TAX_ADMIN, page: 263, notes: "Calculated at the beginning of the year from previous year's export invoices.", next: [S05]}
+      - {id: S04, name: Set monthly exemption limit, type: userTask, lane: TAX_ADMIN, page: 263, notes: Calculated at the beginning of each month based on operations in the previous 12 months., next: [S05]}
+      - {id: S05, name: Create and print Letter of Intent, type: userTask, lane: TAX_ADMIN, page: 263, notes: "Performed via Manage Tax Exemptions task; can be created for a particular supplier site or all sites.", next: [S06]}
+      - {id: S06, name: Register Letter of Intent, type: userTask, lane: CUSTOMER, page: 263, notes: "Can be registered on a particular site or all sites; status can be active, revoked, suspended, or inactive.", next: [S07]}
+      - {id: S07, name: Generate tracking reports, type: serviceTask, lane: SYS_FIN, page: 263, app_service: Letter of Intent Reporting, next: [E01]}
+      - {id: E01, name: Exemption limits managed, type: endEvent, lane: TAX_ADMIN, page: 263}
+  - id: TAX-ATC-13
+    name: FAQs for Tax Exemption Limits for Italy
+    page: 263
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-ETP
+  name: External Tax Partner Integrations
+  chapter: 10
+  page: 265
+  doc: impl_tax
+  processes:
+  - id: TAX-ETP-01
+    name: Overview of External Tax Partner Integrations
+    page: 265
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-ETP-02
+    name: Oracle Fusion Tax Configuration for External Tax Partner Calculation
+    page: 266
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which business unit to subscribe or which specific tax partner name/endpoint to use; these are provided by the external tax partner."
+    steps:
+      - {id: S00, name: "Start: Oracle Fusion Tax Configuration for External Tax Partner Calculation", type: startEvent, lane: FIN_APP_ADMIN, page: 266, next: [S01]}
+      - {id: S01, name: Obtain master geography data from the selected external tax partner, type: userTask, lane: FIN_APP_ADMIN, page: 266, next: [S02]}
+      - {id: S02, name: Upload geography data into the TCA geography hierarchy, type: userTask, lane: FIN_APP_ADMIN, page: 266, next: [S03]}
+      - {id: S03, name: Upload tax regime-to-rate flow content, type: userTask, lane: FIN_APP_ADMIN, page: 267, notes: "Includes Tax Regime, Tax, Tax Status, Tax Jurisdiction, and Tax Rates.", next: [S04]}
+      - {id: S04, name: "Subscribe business unit(s) to the relevant country tax regime", type: userTask, lane: FIN_APP_ADMIN, page: 267, next: [S05]}
+      - {id: S05, name: Enable all taxes under the relevant country tax regime for Simulation and Transaction, type: userTask, lane: FIN_APP_ADMIN, page: 267, next: [S06]}
+      - {id: S06, name: Register the tax partner via Partner Tax Profile Service or Manage Tax Regimes page, type: userTask, lane: FIN_APP_ADMIN, page: 267, next: [S07]}
+      - {id: S07, name: Open the Manage Tax Partner Integration ADFdi spreadsheet and enter connection details, type: userTask, lane: FIN_APP_ADMIN, page: 268, next: [S08]}
+      - {id: S08, name: Upload the ADFdi settings via MyWorkbook, type: userTask, lane: FIN_APP_ADMIN, page: 268, next: [S09]}
+      - {id: S09, name: Create a new Configuration Owner tax option, type: userTask, lane: FIN_APP_ADMIN, page: 268, next: [S10]}
+      - {id: S10, name: Set Regime Determination Set to Calculate tax by tax provider, type: userTask, lane: FIN_APP_ADMIN, page: 268, next: [S11]}
+      - {id: S11, name: Enable the Tax Partner link and select Enabled for the registered partner, type: userTask, lane: FIN_APP_ADMIN, page: 268, next: [E01]}
+      - {id: E01, name: Configuration complete, type: endEvent, lane: FIN_APP_ADMIN, page: 268}
+  - id: TAX-ETP-03
+    name: Automatic Invoice Validation for Partner Tax Calculation
+    page: 268
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide describes two distinct setup paths: a configuration flow via an ADFdi spreadsheet and a lookup-based opt-in. The process combines these into one path where the administrator first configures the integration (spreadsheet steps), then activates the automatic validation feature in Manage Standard Lookups."
+    steps:
+      - {id: S00, name: "Start: Automatic Invoice Validation for Partner Tax Calculation", type: startEvent, lane: FIN_APP_ADMIN, page: 268, next: [S01]}
+      - {id: S01, name: Open and populate the Manage Tax Partner Integration ADFdi spreadsheet, type: userTask, lane: FIN_APP_ADMIN, page: 268, notes: "Enter tax partner name, connection user, password, and endpoint URL. If it won't open, reinstall the ADFdi plug-in from Tools.", next: [S02]}
+      - {id: S02, name: Upload settings via MyWorkbook menu, type: userTask, lane: FIN_APP_ADMIN, page: 268, next: [S03]}
+      - {id: S03, name: Create Configuration Owner tax options, type: userTask, lane: FIN_APP_ADMIN, page: 268, notes: "Populate Configuration Owner, Application Name, Event Class, and Start Date.", next: [S04]}
+      - {id: S04, name: Set Regime Determination Set to Calculate tax by tax provider, type: userTask, lane: FIN_APP_ADMIN, page: 268, notes: This activates the Enable Tax Partner link. Supported applications and event classes must be obtained from the specific tax partner., next: [S05]}
+      - {id: S05, name: Enable Tax Partner in Configuration window, type: userTask, lane: FIN_APP_ADMIN, page: 268, notes: Select the Enabled checkbox for the registered tax partner and click OK., next: [S06]}
+      - {id: S06, name: Save and close configuration, type: userTask, lane: FIN_APP_ADMIN, page: 268, next: [S07]}
+      - {id: S07, name: Define lookup code ZX_35388055 in Manage Standard Lookups, type: userTask, lane: FIN_APP_ADMIN, page: 269, notes: "Lookup type: ORA_ERP_CONTROLLED_CONFIG. Set Display Sequence to a number (e.g., 1), Enabled checked, and provide a valid Start Date.", next: [E01]}
+      - {id: E01, name: Automatic validation enabled for partner tax calculation, type: endEvent, lane: SYS_FIN, page: 269}
+- id: TAX-CAT
+  name: Catalogs
+  chapter: 11
+  page: 271
+  doc: impl_tax
+  processes:
+  - id: TAX-CAT-01
+    name: Overview
+    page: 271
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-CAT-02
+    name: Manage Catalogs
+    page: 275
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The guide does not state which specific functional area rules a catalog must meet before assignment; it only notes that failure to meet them prevents assignment."
+    steps:
+      - {id: S00, name: "Start: Manage Catalogs", type: startEvent, lane: FIN_APP_ADMIN, page: 275, next: [S01]}
+      - {id: S01, name: Create the catalog, type: userTask, lane: FIN_APP_ADMIN, page: 275, next: [S02]}
+      - {id: S02, name: Set the default category for the catalog, type: userTask, lane: FIN_APP_ADMIN, page: 276, next: [S03]}
+      - {id: S03, name: Assign the catalog to a functional area, type: userTask, lane: FIN_APP_ADMIN, page: 287, next: [E01]}
+      - {id: E01, name: Catalog assigned to functional area, type: endEvent, lane: FIN_APP_ADMIN, page: 287}
+  - id: TAX-CAT-03
+    name: FAQs for Manage Catalogs
+    page: 288
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TAX-TRN
+  name: Tax Registration Number Validation Logic
+  chapter: 12
+  page: 291
+  doc: impl_tax
+  processes:
+  - id: TAX-TRN-01
+    name: Overview of Tax Registration Number Validation Logic
+    page: 291
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-TRN-02
+    name: Argentina
+    page: 291
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide lists eight distinct validation types (ORA_AR_80:DOMESTIC, ORA_AR_80:FOREIGN, ORA_AR_82:DOMESTIC, ORA_AR_82:FOREIGN, ORA_AR_96:DOMESTIC, ORA_AR_96:FOREIGN, ORA_AR_CUIL, and ORA_AR_DNI). These are modeled as a configuration flow where the administrator selects which validation rule to apply. The system then automatically validates against that chosen logic."
+    steps:
+      - {id: S00, name: "Start: Argentina", type: startEvent, lane: FIN_APP_ADMIN, page: 291, next: [S01]}
+      - {id: S01, name: Select Argentina tax registration validation type, type: userTask, lane: FIN_APP_ADMIN, page: 291, notes: "Options include ORA_AR_80:DOMESTIC (coeff-modulo 11), ORA_AR_80:FOREIGN (coeff-modulo 11), ORA_AR_82:DOMESTIC (coeff-modulo 11), ORA_AR_82:FOREIGN (coeff-modulo 11), ORA_AR_96:DOMESTIC (no check digit, max 9 digits), ORA_AR_96:FOREIGN (free text with no check digit), ORA_AR_CUIL (no check digit), and ORA_AR_DNI (no check digit).", next: [S02]}
+      - {id: S02, name: Validate tax registration number, type: serviceTask, lane: SYS_FIN, page: 291, app_service: Tax Registration Validation, next: [E01]}
+      - {id: E01, name: Validation complete, type: endEvent, lane: SYS_FIN, page: 291}
+  - id: TAX-TRN-03
+    name: Australia
+    page: 295
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The section describes a configuration of validation rules rather than an operational procedure; therefore, it is modeled as a configuration flow where each branch corresponds to one of the two valid ABN examples provided in the 'Good' list."
+    steps:
+      - {id: S00, name: "Start: Australia", type: startEvent, lane: TAX_ADMIN, page: 295, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 295, next: [{to: S02, label: "11223491505"}, {to: S03, label: "20561300000"}]}
+      - {id: S02, name: "Configure ABN rule (11223491505)", type: userTask, lane: TAX_ADMIN, page: 295, notes: "Set Validation Type: ORA_AU_ABN; Description: Australian Business Number; Number of digits: 11; Format: Only numeric characters; Check digits: No; Check Digit Validation: Modulus 89 (subtract 1 from first digit, multiply by coefficients [10,1,3,5,7,9,11,13,15,17,19], sum products, remainder of division by 89 must be 0)", next: [E01]}
+      - {id: S03, name: "Configure ABN rule (20561300000)", type: userTask, lane: TAX_ADMIN, page: 295, notes: "Set Validation Type: ORA_AU_ABN; Description: Australian Business Number; Number of digits: 11; Format: Only numeric characters; Check digits: No; Check Digit Validation: Modulus 89 (subtract 1 from first digit, multiply by coefficients [10,1,3,5,7,9,11,13,15,17,19], sum products, remainder of division by 89 must be 0)", next: [E02]}
+      - {id: E01, name: Rule configured successfully, type: endEvent, lane: TAX_ADMIN, page: 295}
+      - {id: E02, name: Rule configured successfully, type: endEvent, lane: TAX_ADMIN, page: 295}
+  - id: TAX-TRN-04
+    name: Austria
+    page: 295
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The Australia section is included in this process despite the title 'Austria' on page 295; it describes ABN validation (Modulus 89). The Belgium section starts at the bottom of page 296 and is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Austria", type: startEvent, lane: TAX_ADMIN, page: 295, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 295, next: [{to: S02, label: "Australia (ABN)"}, {to: S03, label: Austria AT VAT}]}
+      - {id: S02, name: "Configure Australian Business Number (ABN)", type: userTask, lane: TAX_ADMIN, page: 295, notes: "Validation Type: ORA_AU_ABN; Description: Australian Business Number; Digits: 11; Format: Only numeric; Check digits: No; Validation: Modulus 89 (subtract 1 from first digit, multiply by coefficients [10,1,3,5,7,9,11,13,15,17,19], sum and divide by 89 — remainder must be zero).", next: [E01]}
+      - {id: S03, name: Configure Austria AT VAT, type: userTask, lane: TAX_ADMIN, page: 296, notes: "Validation Type: ORA_AT_VAT; Description: Austria AT VAT; Digits: 11; Format: Two character Country code(AT) + U + 8 digit numeric (ATU99999999); Check digits: Yes, 11th Digit; Validation: Coefficient -1212121, Modulo 10.", next: [E02]}
+      - {id: E01, name: ABN validation configured, type: endEvent, lane: SYS_FIN, page: 295}
+      - {id: E02, name: Austria AT VAT validated, type: endEvent, lane: SYS_FIN, page: 296}
+  - id: TAX-TRN-05
+    name: Belgium
+    page: 296
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The Austria section is excluded as it precedes the Belgium process; Brazil and subsequent sections are also excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Belgium", type: startEvent, lane: TAX_ADMIN, page: 296, next: [S01]}
+      - {id: S01, name: Validate tax registration numbers for Belgium BE VAT, type: userTask, lane: TAX_ADMIN, page: 296, notes: "Ensure the following details are correct: Validation Type ORA_BE_VAT; Description Belgium BE VAT; Number of digits 12; Format BE + 10 digit numeric (BE0999999999); Check digits Yes, 11th and 12th digits combined; Check Digit Validation 97-N(1-8)%97 97-Modulo 97 of the Number; Default Validation ORA_BE_VAT", next: [E01]}
+      - {id: E01, name: Belgium BE VAT validation configured, type: endEvent, lane: TAX_ADMIN, page: 296}
+  - id: TAX-TRN-06
+    name: Brazil
+    page: 297
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The section describes a configuration table of validation rules rather than a procedure to follow; therefore, it is modeled as a configuration flow where each branch represents one rule in the table."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: TAX_ADMIN, page: 297, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 297, next: [{to: S03, label: ORA_BR_SUFRAMA}, {to: S04, label: ORA_BR_CNPJ}, {to: S05, label: ORA_BR_CPF}, {to: S06, label: ORA_BR_IM}, {to: S07, label: ORA_BR_IE}, {to: S08, label: ORA_BR_NIRE}, {to: S09, label: ORA_BR_OTHER}]}
+      - {id: S03, name: Configure ORA_BR_SUFRAMA, type: userTask, lane: TAX_ADMIN, page: 297, notes: "Validation Type: ORA_BR_SUFRAMA; Name: Brazil SUFRAMA; Digits: 9; Format Check: Yes (9th digit); Validation Default: S1=9*N(1)+8*N(2)...S2=S1%11...", next: [E01]}
+      - {id: S04, name: Configure ORA_BR_CNPJ, type: userTask, lane: TAX_ADMIN, page: 298, notes: "Validation Type: ORA_BR_CNPJ; Name: Brazil CNPJ; Digits: 14; Format Check: Yes (13th and 14th digits); Validation Default: S2=S1%11...", next: [E01]}
+      - {id: S05, name: Configure ORA_BR_CPF, type: userTask, lane: TAX_ADMIN, page: 298, notes: "Validation Type: ORA_BR_CPF; Name: Brazil CPF; Digits: 11; Format Check: Yes (10th and 11th digits); Validation Default: S1=10*N(1)...S4=S3%11...", next: [E01]}
+      - {id: S06, name: Configure ORA_BR_IM, type: userTask, lane: TAX_ADMIN, page: 299, notes: "Validation Type: ORA_BR_IM; Name: Brazil Municipal Inscription IM; No validation due to many municipal regions; enter as text field with special characters.", next: [E01]}
+      - {id: S07, name: Configure ORA_BR_IE, type: userTask, lane: TAX_ADMIN, page: 300, notes: "Validation Type: ORA_BR_IE; Name: Brazil State Inscription IE; No validation documented due to numerous complex state algorithms.", next: [E01]}
+      - {id: S08, name: Configure ORA_BR_NIRE, type: userTask, lane: TAX_ADMIN, page: 300, notes: "Validation Type: ORA_BR_NIRE; Name: Brazil NIRE; Default CNPJ validation used.", next: [E01]}
+      - {id: S09, name: Configure ORA_BR_OTHER, type: userTask, lane: TAX_ADMIN, page: 300, notes: "Validation Type: ORA_BR_OTHER; Name: Brazil Other; Digits: 11; No check digit or format validation; CNPJ validation used as default.", next: [E01]}
+      - {id: E01, name: "End: Brazil validation rules configured", type: endEvent, lane: TAX_ADMIN, page: 300}
+  - id: TAX-TRN-07
+    name: Bulgaria
+    page: 300
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The section describes a configuration of validation rules rather than an operational procedure; therefore, it is modeled as a configuration flow where each branch corresponds to one of the four registration types listed in the guide."
+    steps:
+      - {id: S00, name: "Start: Bulgaria", type: startEvent, lane: TAX_ADMIN, page: 300, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 300, next: [{to: S02, label: ORA_BR_IE}, {to: S04, label: ORA_BR_NIRE}, {to: S06, label: ORA_BR_OTHER}, {to: S08, label: Bulgaria BG VAT}]}
+      - {id: S02, name: Configure Brazil State Inscription IE, type: userTask, lane: TAX_ADMIN, page: 300, notes: "Validation Type: ORA_BR_IE; No of Digits: Not possible to document; Format Check Digit: Not possible to document; Check Digit Validation: Not possible to document", next: [E01]}
+      - {id: S04, name: Configure Brazil NIRE, type: userTask, lane: TAX_ADMIN, page: 300, notes: "Validation Type: ORA_BR_NIRE; No of Digits: Default CNPJ validation; Format Check Digit: Default CNPJ validation; Check Digit Validation: Not possible to document", next: [E02]}
+      - {id: S06, name: Configure Brazil Other, type: userTask, lane: TAX_ADMIN, page: 300, notes: "Validation Type: ORA_BR_OTHER; No of Digits: 11; Format Check Digit: None; Check Digit Validation: None. Uniqueness checks still apply.", next: [E03]}
+      - {id: S08, name: Configure Bulgaria BG VAT, type: userTask, lane: TAX_ADMIN, page: 301, notes: "Country Code: BG; Validation Type: ORA_BG_VAT; Description: Bulgaria BG VAT; No. of Digits: 11 or 12; Format: BG + 9 digits (for 11) or BG + 10 digits (for 12); Check Digit Validation: No", next: [E04]}
+      - {id: E01, name: End Brazil State Inscription IE, type: endEvent, lane: TAX_ADMIN, page: 300}
+      - {id: E02, name: End Brazil NIRE, type: endEvent, lane: TAX_ADMIN, page: 300}
+      - {id: E03, name: End Brazil Other, type: endEvent, lane: TAX_ADMIN, page: 300}
+      - {id: E04, name: End Bulgaria BG VAT, type: endEvent, lane: TAX_ADMIN, page: 301}
+  - id: TAX-TRN-08
+    name: Chile
+    page: 301
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The section describes two distinct validation rules: a legacy/alternative format (BG prefix with 11 or 12 digits) and the current Chile VAT standard (13 digits, numeric only). The process is modeled as a choice between these two configurations. For the 13-digit rule, the system automatically pads shorter inputs with leading zeros before validation."
+    steps:
+      - {id: S01, name: Validate tax registration numbers for Chile, type: startEvent, lane: TAX_ADMIN, page: 301, next: [S02]}
+      - {id: S02, name: "Which validation rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 301, next: [{to: S03, label: Legacy BG format}, {to: S04, label: "Chile VAT (current)"}]}
+      - {id: S03, name: Configure legacy validation, type: userTask, lane: TAX_ADMIN, page: 301, notes: "Set Country Code: BG; Validation Type: ORA_BG_VAT. Supports 11 digits (BG+9) or 12 digits (BG+10). No check digit validation.", next: [E01]}
+      - {id: S04, name: Configure Chile VAT validation, type: userTask, lane: TAX_ADMIN, page: 302, notes: "Set Country Code: CL; Validation Type: ORA_CL_VAT. Number of digits: 13. Format: numeric only. Check digit validation enabled (coefficient -765432765432, Modulo 11).", next: [E01]}
+      - {id: E01, name: Validation rule configured, type: endEvent, lane: TAX_ADMIN, page: 302}
+  - id: TAX-TRN-09
+    name: Colombia
+    page: 302
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The Chile VAT section is not part of this process and was excluded per instructions."
+    steps:
+      - {id: S01, name: Determine which Colombia validation rule to configure, type: startEvent, lane: FIN_APP_ADMIN, page: 302, next: [{to: S02, label: MERCHANT}, {to: S03, label: LEGAL_ENTITY}, {to: S04, label: INDIVIDUAL}, {to: S05, label: FOREIGN_ENTITY}, {to: S06, label: NIT}]}
+      - {id: S02, name: Configure ORA_CO_MERCHANT validation, type: userTask, lane: FIN_APP_ADMIN, page: 302, notes: "No check digit; numeric characters only; max 16 digits.", next: [E01]}
+      - {id: S03, name: Configure ORA_CO_LEGAL_ENTITY validation, type: userTask, lane: FIN_APP_ADMIN, page: 302, notes: "16 or less digits; numeric only; last digit check via 11-Modulo 11.", next: [E01]}
+      - {id: S04, name: Configure ORA_CO_INDIVIDUAL validation, type: userTask, lane: FIN_APP_ADMIN, page: 302, notes: "14 or less digits; numeric only; no check digit.", next: [E01]}
+      - {id: S05, name: Configure ORA_CO_FOREIGN_ENTITY validation, type: userTask, lane: FIN_APP_ADMIN, page: 303, notes: "16 or less digits; numeric only; last digit check via 11-Modulo 11.", next: [E01]}
+      - {id: S06, name: Configure ORA_CO_NIT validation, type: userTask, lane: FIN_APP_ADMIN, page: 304, notes: "16 or less digits; numeric only; prefix 0 if < 15 digits; check digit via right-to-left multiplication by sequence [71...3] then modulo 11 with remainder adjustment.", next: [E02]}
+      - {id: E01, name: Validation rule configured, type: endEvent, lane: FIN_APP_ADMIN, page: 305}
+      - {id: E02, name: NIT validation rule configured, type: endEvent, lane: FIN_APP_ADMIN, page: 305}
+  - id: TAX-TRN-10
+    name: Cyprus
+    page: 305
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The section describes a configuration of validation rules rather than an operational procedure; therefore, it is modeled as a configuration flow where each branch corresponds to one of the two distinct validation types defined in the table."
+    steps:
+      - {id: S00, name: "Start: Cyprus", type: startEvent, lane: TAX_ADMIN, page: 305, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 305, next: [{to: S02, label: "ORA_CO_NIT:FOREIGN"}, {to: S04, label: ORA_CY_VAT}]}
+      - {id: S02, name: "Configure ORA_CO_NIT:FOREIGN", type: userTask, lane: TAX_ADMIN, page: 305, notes: "Set Country Code to Colombia; Validation Type to ORA_CO_NIT:FOREIGN; Description to Foreign Business Unit Entity for Colombia with Foreign Origin; Number of digits to 20 or less; Format to No restrictions on characters; Check Digit and Check Digit Validation both set to No.", next: [E01]}
+      - {id: S04, name: Configure ORA_CY_VAT, type: userTask, lane: TAX_ADMIN, page: 305, notes: "Set Country Code to CY; Validation Type to ORA_CY_VAT; Description to Cyprus CY VAT; Number of digits to 9 or 11; Format to 11 characters: A(1-2)+ N(1-8)+C(1) A(1-2) = {CY}; Check Digit and Check Digit Validation both set to No.", next: [E02]}
+      - {id: E01, name: "Rule ORA_CO_NIT:FOREIGN configured", type: endEvent, lane: TAX_ADMIN, page: 305}
+      - {id: E02, name: Rule ORA_CY_VAT configured, type: endEvent, lane: TAX_ADMIN, page: 305}
+  - id: TAX-TRN-11
+    name: Czech Republic
+    page: 306
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists several validation rules and examples of valid/invalid formats rather than a procedural setup flow; this is modeled as a configuration task where the administrator ensures all listed fields match the Czech Republic CZ VAT specification."
+    steps:
+      - {id: S00, name: "Start: Czech Republic", type: startEvent, lane: TAX_ADMIN, page: 306, next: [S01]}
+      - {id: S01, name: Validate tax registration number settings, type: userTask, lane: TAX_ADMIN, page: 306, notes: "Verify the following fields: Country Code (CZ), Validation Type (ORA_CZ_VAT), Description (Czech Republic CZ VAT), Number of digits (10, 11 or 12), Format (CZ + 8/9/10 numeric digits depending on length), Check digits (No), Check Digit Validation (No), Default Validation (ORA_CZ_VAT).", next: [E01]}
+      - {id: E01, name: Validation rules verified, type: endEvent, lane: TAX_ADMIN, page: 306}
+  - id: TAX-TRN-12
+    name: Denmark
+    page: 307
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists a set of configuration parameters (Country Code, Validation Type, Description, Number of digits, Format, Check digits, Check Digit Validation, Default Validation) for the Denmark DK VAT rule. These are modeled as one configuration step with all details in the notes."
+    steps:
+      - {id: S00, name: "Start: Denmark", type: startEvent, lane: TAX_ADMIN, page: 307, next: [S01]}
+      - {id: S01, name: Configure Denmark DK VAT validation rules, type: userTask, lane: TAX_ADMIN, page: 307, notes: "Set the following values: Country Code = DK; Validation Type = ORA_DK_VAT; Description = Denmark DK VAT; Number of digits = 10; Format = Two character Country code (DK)+ 8 digit numeric DK99999999 (A(1-2)=DK, N(1-8)); Check digits = No; Check Digit Validation = No; Default Validation = ORA_DK_VAT", next: [E01]}
+      - {id: E01, name: Denmark DK VAT validation rules configured, type: endEvent, lane: TAX_ADMIN, page: 307}
+  - id: TAX-TRN-13
+    name: Estonia
+    page: 308
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide describes a configuration of validation parameters rather than an operational procedure; therefore, the process is modeled as a configuration flow where each branch represents one setting from the Estonia EE VAT specification."
+    steps:
+      - {id: S00, name: "Start: Estonia", type: startEvent, lane: TAX_ADMIN, page: 308, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 308, next: [{to: S02, label: Country Code}, {to: S03, label: Validation Type}, {to: S04, label: Description}, {to: S05, label: Number of digits}, {to: S06, label: Format}, {to: S07, label: Check digits}, {to: S08, label: Check Digit Validation}]}
+      - {id: S02, name: Set Country Code to EE, type: userTask, lane: TAX_ADMIN, page: 308, notes: "Country Code: EE", next: [E01]}
+      - {id: S03, name: Set Validation Type to ORA_EE_VAT, type: userTask, lane: TAX_ADMIN, page: 308, notes: "Validation Type: ORA_EE_VAT", next: [E01]}
+      - {id: S04, name: Set Description to Estonia EE VAT, type: userTask, lane: TAX_ADMIN, page: 308, notes: "Description: Estonia EE VAT", next: [E01]}
+      - {id: S05, name: Set Number of digits to 11, type: userTask, lane: TAX_ADMIN, page: 308, notes: "Number of digits: 11", next: [E01]}
+      - {id: S06, name: Set Format to EE999999999, type: userTask, lane: TAX_ADMIN, page: 308, notes: "Format: Two character Country code(EE)+ 9 digit numeric EE999999999; also described as A(1-2)+ N(1-8)+C(1) where A={EE}", next: [E01]}
+      - {id: S07, name: Set Check digits to No, type: userTask, lane: TAX_ADMIN, page: 308, notes: "Check digits: No", next: [E01]}
+      - {id: S08, name: Set Check Digit Validation to No, type: userTask, lane: TAX_ADMIN, page: 308, notes: "Check Digit Validation: No", next: [E01]}
+      - {id: E01, name: Validation rule configured, type: endEvent, lane: TAX_ADMIN, page: 308}
+  - id: TAX-TRN-14
+    name: Ecuador
+    page: 308
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The Finland section is excluded as it belongs to a different process."
+    steps:
+      - {id: S01, name: Determine entity type for Ecuador validation, type: startEvent, lane: TAX_ADMIN, page: 308, next: [{to: S02, label: COMPANY}, {to: S04, label: INDIVIDUAL}, {to: S06, label: FOREIGN}]}
+      - {id: S02, name: "Configure Ecuador RUC:COMPANY validation", type: userTask, lane: TAX_ADMIN, page: 309, notes: "Validation Type: ORA_EC_RUC:COMPANY; Digits: 13; Format: Numeric Characters Only; Check Digit: No. Rule uses coefficients 4.3.2.7.6.5.4.3.2 with remainder-based verification.", next: [E01]}
+      - {id: S04, name: "Configure Ecuador RUC:INDIVIDUAL validation", type: userTask, lane: TAX_ADMIN, page: 309, notes: "Validation Type: ORA_EC_RUC:INDIVIDUAL; Digits: 13; Format: Numeric Characters Only; Check Digit: Yes (10th digit). DNI validated via Module 10.", next: [E02]}
+      - {id: S06, name: "Configure Ecuador RUC:FOREIGN validation", type: userTask, lane: TAX_ADMIN, page: 310, notes: "Validation Type: ORA_EC_RUC:FOREIGN; Digits: 20 or less; Format: No restriction on characters; Check Digit: No.", next: [E03]}
+      - {id: E01, name: End - COMPANY configuration complete, type: endEvent, lane: TAX_ADMIN, page: 309}
+      - {id: E02, name: End - INDIVIDUAL configuration complete, type: endEvent, lane: TAX_ADMIN, page: 310}
+      - {id: E03, name: End - FOREIGN configuration complete, type: endEvent, lane: TAX_ADMIN, page: 310}
+  - id: TAX-TRN-15
+    name: Finland
+    page: 310
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide specifies that Finland FI VAT must have a 2-character country code (FI) followed by an 8-digit numeric string, totaling 10 digits; no check digit validation is performed."
+    steps:
+      - {id: S00, name: "Start: Finland", type: startEvent, lane: TAX_ADMIN, page: 310, next: [S01]}
+      - {id: S01, name: Set Finland TRN configuration, type: userTask, lane: TAX_ADMIN, page: 310, notes: "Configure Country Code: FI; Validation Type: ORA_FI_VAT; Description: Finland FI VAT; Number of digits: 10; Format: Two character Country code(FI)+ 8 digit numeric FI999999999; Check digits: No; Check Digit Validation: No; Default Validation: ORA_FI_VAT", next: [S02]}
+      - {id: S02, name: "Validate tax registration numbers as per Finland's validation rule", type: serviceTask, lane: SYS_FIN, page: 310, app_service: Tax Registration Number Validation, next: [E01]}
+      - {id: E01, name: Validation complete for Finland FI VAT, type: endEvent, lane: SYS_FIN, page: 311}
+  - id: TAX-TRN-16
+    name: France
+    page: 311
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide describes a configuration of validation rules rather than an operational procedure; therefore, it is modeled as a configuration flow where each branch represents one of the three listed invalid examples."
+    steps:
+      - {id: S00, name: "Start: France", type: startEvent, lane: TAX_ADMIN, page: 311, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 311, next: [{to: S02, label: Missing country code}, {to: S03, label: Invalid format - too short}, {to: S04, label: Invalid format - too long}]}
+      - {id: S02, name: Configure Missing country code, type: userTask, lane: TAX_ADMIN, page: 311, notes: "Example: 12345671 (Missing country code)", next: [E01]}
+      - {id: S03, name: Configure Invalid format - too short, type: userTask, lane: TAX_ADMIN, page: 311, notes: "Example: FI1234567 (Invalid format - too short)", next: [E01]}
+      - {id: S04, name: Configure Invalid format - too long, type: userTask, lane: TAX_ADMIN, page: 311, notes: "Example: FI123456711 (Invalid format - too long)", next: [E01]}
+      - {id: E01, name: Validation rule configured, type: endEvent, lane: TAX_ADMIN, page: 311}
+  - id: TAX-TRN-17
+    name: Germany
+    page: 311
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The section describes a configuration of validation rules rather than an operational procedure; therefore, it is modeled as a configuration flow where each branch corresponds to one of the two countries defined in the guide."
+    steps:
+      - {id: S00, name: "Start: Germany", type: startEvent, lane: TAX_ADMIN, page: 311, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 311, next: [{to: S02, label: France FR VAT}, {to: S04, label: Germany DE VAT}]}
+      - {id: S02, name: Configure France FR VAT, type: userTask, lane: TAX_ADMIN, page: 311, notes: "Set Country Code: FR; Validation Type: ORA_FR_VAT; Description: France FR VAT; Number of digits: 13; Format: FRXX999999999; Default Validation: ORA_FR_VAT", next: [E01]}
+      - {id: S04, name: Configure Germany DE VAT, type: userTask, lane: TAX_ADMIN, page: 312, notes: "Set Country Code: DE; Validation Type: ORA_DE_VAT; Description: Germany DE VAT; Number of digits: 11; Format: DE999999999 (two character country code + 9 digit numeric); Check digits: No; Check Digit Validation: No; Default Validation: ORA_DE_VAT", next: [E02]}
+      - {id: E01, name: France configuration complete, type: endEvent, lane: TAX_ADMIN, page: 311}
+      - {id: E02, name: Germany configuration complete, type: endEvent, lane: TAX_ADMIN, page: 312}
+  - id: TAX-TRN-18
+    name: Greece
+    page: 312
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The Germany section is omitted as it precedes the Greece process; the Hungary section is excluded per instructions."
+    steps:
+      - {id: S00, name: "Start: Greece", type: startEvent, lane: TAX_ADMIN, page: 312, next: [S01]}
+      - {id: S01, name: "Which validation rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 312, next: [{to: S02, label: "ORA_GR_VAT (Greece VAT)"}, {to: S04, label: "ORA_EL_VAT (Greece EL VAT)"}]}
+      - {id: S02, name: Configure Greece VAT validation, type: userTask, lane: TAX_ADMIN, page: 312, notes: "Set Country Code: GR; Validation Type: ORA_GR_VAT; Description: Greece VAT; No of Digits: 11; Format: Two character country code(GR) + 9 digit numeric GR999999999; Check Digit: Yes, 11th digit (last digit); Check Digit Validation: S=256*N(1)+128*N(2)+64*N(3)+32*N(4)+16*N(5)+8*N(6)+4*N(7)+2*N(8), C(1)=S%11; if C(1)=10, C(1)=0", next: [E01]}
+      - {id: S04, name: Configure Greece EL VAT validation, type: userTask, lane: TAX_ADMIN, page: 313, notes: "Set Country Code: EL; Validation Type: ORA_EL_VAT; Description: Greece EL VAT; No of Digits: 11; Format: Two character country code(EL) + 9 digit numeric EL999999999; Check Digit: Yes, 11th digit (last digit); Check Digit Validation: S=256*N(1)+128*N(2)+64*N(3)+32*N(4)+16*N(5)+8*N(6)+4*N(7)+2*N(8), C(1)=S%11; if C(1)=10, C(1)=0", next: [E02]}
+      - {id: E01, name: Greece VAT validation configured, type: endEvent, lane: TAX_ADMIN, page: 312}
+      - {id: E02, name: Greece EL VAT validation configured, type: endEvent, lane: TAX_ADMIN, page: 313}
+  - id: TAX-TRN-19
+    name: Hungary
+    page: 313
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists a table of validation rules (ORA_EL_VAT, ORA_HU_VAT) and specific configuration values for the Hungary HU VAT rule; these are modeled as a configuration flow."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: TAX_ADMIN, page: 313, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 313, next: [{to: S03, label: "EL VAT (Greece)"}, {to: S04, label: "HU VAT (Hungary)"}]}
+      - {id: S03, name: Configure ORA_EL_VAT, type: userTask, lane: TAX_ADMIN, page: 313, notes: "Validation Type: ORA_EL_VAT; Description: Greece EL VAT; Number of Digits: 11; Format: Two character Country code(EL)+9 digit numeric; Check digits: Yes (formula S=256*N(1)...); Default Validation: ORA_EL_VAT", next: [E01]}
+      - {id: S04, name: Configure ORA_HU_VAT, type: userTask, lane: TAX_ADMIN, page: 314, notes: "Validation Type: ORA_HU_VAT; Description: Hungary HU VAT; Number of digits: 10; Format: Two character Country code(HU)+8 digit numeric; Check digits: No; Default Validation: ORA_HU_VAT", next: [E02]}
+      - {id: E01, name: EL VAT configured, type: endEvent, lane: TAX_ADMIN, page: 314}
+      - {id: E02, name: HU VAT configured, type: endEvent, lane: TAX_ADMIN, page: 314}
+  - id: TAX-TRN-20
+    name: Ireland
+    page: 314
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists two distinct validation formats under Ireland IE VAT: a 10-character 'new' format and an 11-character 'old' format, both with the same default validation rule."
+    steps:
+      - {id: S01, name: "Validate tax registration numbers as per Ireland's validation rule", type: startEvent, lane: TAX_ADMIN, page: 314, next: [S02]}
+      - {id: S02, name: "Which validation format to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 314, next: [{to: S03, label: "new (10 characters)"}, {to: S04, label: "old (11 characters)"}]}
+      - {id: S03, name: Configure new validation format, type: userTask, lane: TAX_ADMIN, page: 314, notes: "Set Country Code: IE; Validation Type: ORA_IE_VAT; Description: Ireland IE VAT; Number of digits: 10; Format: A(1-2)+N(1-7)+C(1); Check digits: No; Check Digit Validation: No; Default Validation: ORA_IE_VAT", next: [E01]}
+      - {id: S04, name: Configure old validation format, type: userTask, lane: TAX_ADMIN, page: 315, notes: "Set Country Code: IE; Validation Type: ORA_IE_VAT; Description: Ireland IE VAT; Number of digits: 11; Format: A(1-2)+N(1)+A(1)+N(2-6)+C(1); Check digits: No; Check Digit Validation: No; Default Validation: ORA_IE_VAT", next: [E01]}
+      - {id: E01, name: Ireland IE VAT validation configured, type: endEvent, lane: TAX_ADMIN, page: 315}
+  - id: TAX-TRN-21
+    name: Italy
+    page: 315
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists a single validation rule (Italy IT VAT) with specific configuration parameters rather than multiple options or a procedure; therefore, the process is modeled as a configuration flow for that rule."
+    steps:
+      - {id: S01, name: Start Italy tax registration number validation setup, type: startEvent, lane: TAX_ADMIN, page: 315, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 315, next: [{to: S03, label: Italy IT VAT}, {to: E02, label: No rule selected}]}
+      - {id: S03, name: Configure Italy IT VAT validation rule, type: userTask, lane: TAX_ADMIN, page: 315, notes: "Set Country Code: IT; Validation Type: ORA_IT_VAT; Description: Italy IT VAT; Number of digits: 13; Format: A(1-2)+N(1-10)+C(1) where N is {1-100,120,121,888,999}; Check digits: Yes (13th digit); Check Digit Validation: Coefficient - 1212121212 Modulo 10; Default Validation: ORA_IT_VAT", next: [E01]}
+      - {id: E01, name: Italy IT VAT validation rule configured, type: endEvent, lane: TAX_ADMIN, page: 315}
+      - {id: E02, name: No rule selected, type: endEvent, lane: TAX_ADMIN, page: 315}
+  - id: TAX-TRN-22
+    name: India
+    page: 316
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists three distinct validation types (TAN, GST, PAN) each with its own digit count and format rules; all three are modeled as branches from a single gateway."
+    steps:
+      - {id: S01, name: Start tax registration number validation for India, type: startEvent, lane: SYS_FIN, page: 316, next: [S02]}
+      - {id: S02, name: "Which validation type to configure?", type: exclusiveGateway, lane: SYS_FIN, page: 316, next: [{to: S03, label: ORA_IN_TAN}, {to: S04, label: ORA_IN_GST}, {to: S05, label: ORA_IN_PAN}]}
+      - {id: S03, name: Configure TAN validation, type: userTask, lane: FIN_APP_ADMIN, page: 316, notes: "No check digit; format is 4 letters + 5 numbers + 1 letter (10 digits total). Examples: ABCD12345A (Good), ABCD43 (too short), ABCD12345A6 (too long)", next: [E01]}
+      - {id: S04, name: Configure GST validation, type: userTask, lane: FIN_APP_ADMIN, page: 316, notes: "No check digit; up to 20 digits. Examples: AC6556973V, 123AC64197501, 654AC9676268U, AC6355354U4546", next: [E01]}
+      - {id: S05, name: Configure PAN validation, type: userTask, lane: FIN_APP_ADMIN, page: 316, notes: "No check digit; format is 5 letters + 4 numbers + 1 letter (10 digits total). Examples: ABCDE2345A, ABCD43 (too short), ABCD12345A6 (too long)", next: [E01]}
+      - {id: E01, name: Validation configuration complete, type: endEvent, lane: SYS_FIN, page: 316}
+  - id: TAX-TRN-23
+    name: Latvia
+    page: 316
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide specifies that Latvia uses a single validation rule (ORA_LT_VAT). The complex regex and multiple examples are part of the internal implementation detail for that one rule, not separate configuration choices."
+    steps:
+      - {id: S01, name: "Validate tax registration numbers as per Latvia's validation rule", type: startEvent, lane: TAX_ADMIN, page: 316, next: [S02]}
+      - {id: S02, name: Configure Latvia LV VAT validation details, type: userTask, lane: TAX_ADMIN, page: 316, notes: "Set Country Code: LV; Validation Type: ORA_LT_VAT; Description: Latvia LV VAT; Number of digits: 11 or 13; Format: If 13 digits entered, first 2 are country code and next eleven must be numeric. If 11 digits, all must be numeric.", next: [E01]}
+      - {id: E01, name: Validation rules applied for Latvia LV VAT, type: endEvent, lane: TAX_ADMIN, page: 317}
+  - id: TAX-TRN-24
+    name: Lithuania
+    page: 317
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide contains two conflicting sets of validation rules for Lithuania (one referencing Latvia/LV and another with LT). The process uses the second set as it is explicitly labeled 'Lithuania' on page 317. Check digit validation is disabled per the specification."
+    steps:
+      - {id: S01, name: Start tax registration number validation setup, type: startEvent, lane: TAX_ADMIN, page: 317, next: [S02]}
+      - {id: S02, name: "Which validation rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 317, next: [{to: S03, label: LT999999999}, {to: S04, label: Legal Person}, {to: S05, label: Natural person}]}
+      - {id: S03, name: Configure LT999999999 format, type: userTask, lane: TAX_ADMIN, page: 317, notes: "Set Country Code to LT; Validation Type ORA_LT_VAT; Description 'Lithuania LT VAT'; Number of digits 11 or 14.", next: [S06]}
+      - {id: S04, name: Configure Legal Person format, type: userTask, lane: TAX_ADMIN, page: 318, notes: "Set Country Code to LT; Validation Type ORA_LT_VAT; Description 'Lithuania LT VAT'; Number of digits 14.", next: [S06]}
+      - {id: S05, name: Configure Natural person format, type: userTask, lane: TAX_ADMIN, page: 318, notes: "Set Country Code to LT; Validation Type ORA_LT_VAT; Description 'Lithuania LT VAT'; Number of digits 14.", next: [S06]}
+      - {id: S06, name: Disable check digit validation, type: userTask, lane: TAX_ADMIN, page: 318, notes: "Set Check digits to No; Set Check Digit Validation to No.", next: [E01]}
+      - {id: E01, name: Validation logic configured for Lithuania LT VAT, type: endEvent, lane: TAX_ADMIN, page: 318}
+  - id: TAX-TRN-25
+    name: Luxembourg
+    page: 318
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists specific configuration values (country code, validation type, description, digit count, and format) that must be correct for the Luxembourg LU VAT rule."
+    steps:
+      - {id: S00, name: "Start: Luxembourg", type: startEvent, lane: TAX_ADMIN, page: 318, next: [S01]}
+      - {id: S01, name: Validate Luxembourg LU VAT details, type: userTask, lane: TAX_ADMIN, page: 318, notes: "Ensure Country Code is LU; Validation Type is ORA_LU_VAT; Description is Luxembourg LU VAT; Number of digits is 10; Format is two-character country code plus 8 numeric characters.", next: [E01]}
+      - {id: E01, name: Luxembourg validation rule configured, type: endEvent, lane: TAX_ADMIN, page: 318}
+  - id: TAX-TRN-26
+    name: Malta
+    page: 319
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists a set of configuration parameters rather than a procedural workflow; therefore, this is modeled as a configuration flow where each branch represents one setting to be applied."
+    steps:
+      - {id: S00, name: "Start: Malta", type: startEvent, lane: TAX_ADMIN, page: 319, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 319, next: [{to: S02, label: Country Code}, {to: S03, label: Validation Type}, {to: S04, label: Description}, {to: S05, label: Number of digits}, {to: S06, label: Format}, {to: S07, label: Check digits}, {to: S08, label: Check Digit Validation}, {to: S09, label: Default Validation}]}
+      - {id: S02, name: Set Country Code, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Value: MT", next: [E01]}
+      - {id: S03, name: Set Validation Type, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Value: ORA_MT_VAT", next: [E02]}
+      - {id: S04, name: Set Description, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Value: Malta MT VAT", next: [E03]}
+      - {id: S05, name: Set Number of digits, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Value: 10", next: [E04]}
+      - {id: S06, name: Set Format, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Two character Country code(MT) + 8 digit numeric MT999999999 Two character Country code then 12345678 (8 characters)", next: [E05]}
+      - {id: S07, name: Set Check digits, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Value: No", next: [E06]}
+      - {id: S08, name: Set Check Digit Validation, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Value: No", next: [E07]}
+      - {id: S09, name: Set Default Validation, type: userTask, lane: TAX_ADMIN, page: 319, notes: "Value: ORA_MT_VAT", next: [E08]}
+      - {id: E01, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+      - {id: E02, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+      - {id: E03, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+      - {id: E04, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+      - {id: E05, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+      - {id: E06, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+      - {id: E07, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+      - {id: E08, name: End, type: endEvent, lane: TAX_ADMIN, page: 319}
+  - id: TAX-TRN-27
+    name: Mexico
+    page: 319
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide lists four distinct validation types for Mexico: ORA_MX_RFC:COMPANY, ORA_MX_RFC:INDIVIDUAL, ORA_MX_RFC:SAT, and ORA_MX_RFC:CURP. Each has specific segment definitions (e.g., CURP's 9-segment structure) and examples of valid/invalid formats."
+    steps:
+      - {id: S01, name: Select validation type for Mexico, type: startEvent, lane: TAX_ADMIN, page: 320, next: [{to: S02, label: "ORA_MX_RFC:COMPANY"}, {to: S03, label: "ORA_MX_RFC:INDIVIDUAL"}, {to: S04, label: "ORA_MX_RFC:SAT"}, {to: S05, label: "ORA_MX_RFC:CURP"}]}
+      - {id: S02, name: "Configure ORA_MX_RFC:COMPANY", type: userTask, lane: TAX_ADMIN, page: 320, notes: "12 digits; segments: 3-letter name, 6-digit yymmdd date, 3-character Homoclave.", next: [E01]}
+      - {id: S03, name: "Configure ORA_MX_RFC:INDIVIDUAL", type: userTask, lane: TAX_ADMIN, page: 321, notes: "13 digits; segments: 4-letter name/last names, 6-digit yymmdd birth date, 3-character Homoclave.", next: [E01]}
+      - {id: S04, name: "Configure ORA_MX_RFC:SAT", type: userTask, lane: TAX_ADMIN, page: 321, notes: "20 or fewer digits; no character restrictions.", next: [E01]}
+      - {id: S05, name: "Configure ORA_MX_RFC:CURP", type: userTask, lane: TAX_ADMIN, page: 322, notes: "18 digits; 9 segments including gender (H/M), birth year encoding, and internal consonant codes.", next: [E01]}
+      - {id: E01, name: Validation rules set for Mexico, type: endEvent, lane: TAX_ADMIN, page: 323}
+  - id: TAX-TRN-28
+    name: Netherlands
+    page: 323
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide does not state which validation type to use; both ORA_NL_VAT and ORA_MX_RFC:FOREIGN are listed in the table, but only ORA_NL_VAT is described with specific rules for Netherlands. The process assumes configuration of the applicable rule."
+    steps:
+      - {id: S00, name: "Start: Netherlands", type: startEvent, lane: TAX_ADMIN, page: 323, next: [S01]}
+      - {id: S01, name: "Which validation rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 323, next: [{to: S02, label: ORA_NL_VAT}, {to: S03, label: "ORA_MX_RFC:FOREIGN"}]}
+      - {id: S02, name: Configure Netherlands NL VAT rule, type: userTask, lane: TAX_ADMIN, page: 323, notes: "Set Country Code: NL; Validation Type: ORA_NL_VAT; Description: Netherlands NL VAT; Number of digits: 14; Format: Two character Country code + 12 digit numeric (e.g., NL999999999B99); Check digits: Yes, 9th digit", next: [E01]}
+      - {id: S03, name: Configure Mexico with Foreign Origin rule, type: userTask, lane: TAX_ADMIN, page: 323, notes: "Set Validation Type: ORA_MX_RFC:FOREIGN; Number of digits: 20 or less; Format: No restriction on characters; Check digit: No", next: [E01]}
+      - {id: E01, name: Validation rule configured, type: endEvent, lane: TAX_ADMIN, page: 324}
+  - id: TAX-TRN-29
+    name: New Zealand
+    page: 324
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide describes two distinct validation types: ORA_NZ_BN and ORA_NZ_GST, each with its own multi-step algorithm for check digit calculation."
+    steps:
+      - {id: S00, name: "Start: New Zealand", type: startEvent, lane: TAX_ADMIN, page: 324, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 324, next: [{to: S02, label: "ORA_NZ_BN (Business Number)"}, {to: S05, label: "ORA_NZ_GST (Goods and Services Tax)"}]}
+      - {id: S02, name: Configure ORA_NZ_BN validation, type: userTask, lane: TAX_ADMIN, page: 324, notes: "13 digits; all numeric; check digit is the 13th digit. Validation: multiply first 12 digits by alternating weights (1,3,1,3...), sum products, subtract from nearest equal or higher multiple of ten.", next: [S03]}
+      - {id: S03, name: Validate ORA_NZ_BN format and length, type: serviceTask, lane: SYS_FIN, page: 324, app_service: Tax Registration Validation, notes: "Rejects non-numeric characters; rejects lengths other than 13.", next: [S04]}
+      - {id: S04, name: Validate ORA_NZ_BN check digit, type: serviceTask, lane: SYS_FIN, page: 325, app_service: Tax Registration Validation, notes: Validates the 13th digit against the calculated sum from step S03., next: [E01]}
+      - {id: S05, name: Configure ORA_NZ_GST validation, type: userTask, lane: TAX_ADMIN, page: 324, notes: "8 or 9 digits; all numeric. Validation: check IRD range (<10M and >150M), remove trailing digit (pad to 8 with leading zero if needed), apply weighting factors (3,2,7,6,5,4,3,2) and remainder-based check digit logic.", next: [S06]}
+      - {id: S06, name: Validate ORA_NZ_GST range, type: serviceTask, lane: SYS_FIN, page: 325, app_service: Tax Registration Validation, notes: Validates IRD number is between 10-000-000 and 150-000-000., next: [S07]}
+      - {id: S07, name: Validate ORA_NZ_GST check digit, type: serviceTask, lane: SYS_FIN, page: 326, app_service: Tax Registration Validation, notes: "Applies weighting factors (3,2,7,6,5,4,3,2) and remainder-based check digit logic.", next: [E02]}
+      - {id: E01, name: ORA_NZ_BN configuration complete, type: endEvent, lane: TAX_ADMIN, page: 325}
+      - {id: E02, name: ORA_NZ_GST configuration complete, type: endEvent, lane: TAX_ADMIN, page: 327}
+  - id: TAX-TRN-30
+    name: Poland
+    page: 327
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide specifies that Poland PL VAT uses a 12-digit format (PL + 10 digits) with no check digit validation; the default validation is ORA_PL_VAT."
+    steps:
+      - {id: S00, name: "Start: Poland", type: startEvent, lane: TAX_ADMIN, page: 327, next: [S01]}
+      - {id: S01, name: "Validate tax registration numbers as per Poland's validation rule", type: userTask, lane: TAX_ADMIN, page: 327, next: [S02]}
+      - {id: S02, name: Ensure the following details are correct for Poland PL VAT, type: userTask, lane: TAX_ADMIN, page: 327, notes: "Validation Type: ORA_PL_VAT; Description: Poland PL VAT; Number of digits: 12; Format: Two character Country code(PL) + 10 digit numeric PL9999999999", next: [E01]}
+      - {id: E01, name: Validation complete for Poland, type: endEvent, lane: TAX_ADMIN, page: 327}
+  - id: TAX-TRN-31
+    name: Portugal
+    page: 328
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide describes two distinct validation rules (Portugal and Peru) with different configurations: Portugal uses ORA_PT_VAT with a 98765432 Modulo 11 check digit, while Peru uses ORA_PE_RUC with a standard Module 11 rule. The process is represented as two parallel configuration paths from the same start point."
+    steps:
+      - {id: S01, name: Start tax registration validation setup, type: startEvent, lane: TAX_ADMIN, page: 328, next: [S02, S04]}
+      - {id: S02, name: Configure Portugal PT VAT validation, type: userTask, lane: TAX_ADMIN, page: 328, notes: "Set Validation Type to ORA_PT_VAT; Description: Portugal PT VAT; Number of digits: 14; Format: Two character Country code(PT) + 9 digit numeric PT999999999; Check digits: Yes, 14th Digit (last digit); Check Digit Validation: Coefficient - 98765432 Modulo 11", next: [E01]}
+      - {id: S04, name: Configure Peru RUC validation, type: userTask, lane: TAX_ADMIN, page: 329, notes: "Set Validation Type to ORA_PE_RUC; Description: Peru RUC Validation for Company, Regular Person, and Foreigner; Number of digits: 11; Format: Only numeric characters allowed (first 2 digits determine entity type); Check digits: Yes, 11th digit (last digit); Check Digit Validation: Module 11 rule", next: [E02]}
+      - {id: E01, name: Portugal validation configured, type: endEvent, lane: TAX_ADMIN, page: 328}
+      - {id: E02, name: Peru validation configured, type: endEvent, lane: TAX_ADMIN, page: 329}
+  - id: TAX-TRN-32
+    name: Peru
+    page: 329
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The guide defines a set of validation rules rather than a procedure to follow; the steps below represent those configuration branches."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: TAX_ADMIN, page: 329, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 329, next: [{to: S03, label: ORA_PE_RUC}, {to: S04, label: Default Validation}]}
+      - {id: S03, name: Configure Peru RUC validation, type: userTask, lane: TAX_ADMIN, page: 329, notes: "Set Validation Type: ORA_PE_RUC; Description: Peru RUC Validation for Company, Regular Person, and Foreigner; Number of digits: 11; Format: Only numeric characters allowed (first two digits determine entity type); Check digits: Yes (11th digit using Module 11 rule)", next: [E01]}
+      - {id: S04, name: Configure default validation, type: userTask, lane: TAX_ADMIN, page: 329, notes: "Set Default Validation: ORA_PE_RUC", next: [E01]}
+      - {id: E01, name: Peru validation configured, type: endEvent, lane: TAX_ADMIN, page: 329}
+  - id: TAX-TRN-33
+    name: Russia
+    page: 330
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists several validation settings (Validation Type, Description, Number of digits, Format, Check digits, Check Digit Validation, Default Validation) rather than a procedure to follow; these are modeled as configuration steps."
+    steps:
+      - {id: S01, name: "Validate tax registration numbers as per Russia's validation rule", type: startEvent, lane: SYS_FIN, page: 330, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: SYS_FIN, page: 330, next: [{to: S03, label: Validation Type}, {to: S04, label: Description}, {to: S05, label: Number of digits}, {to: S06, label: Format}, {to: S07, label: Check digits}, {to: S08, label: Check Digit Validation}, {to: S09, label: Default Validation}]}
+      - {id: S03, name: Set Validation Type to ORA_RU_VAT, type: userTask, lane: SYS_FIN, page: 330, notes: The validation type for Russia is ORA_RU_VAT., next: [E01]}
+      - {id: S04, name: Set Description to Russian VAT, type: userTask, lane: SYS_FIN, page: 330, notes: "The description is 'Russian VAT'.", next: [E01]}
+      - {id: S05, name: "Set Number of digits to 9, 10, or 12", type: userTask, lane: SYS_FIN, page: 330, notes: "Valid lengths are 9, 10, and 12 digits.", next: [E01]}
+      - {id: S06, name: "Set Format to just 9, 10 or 12 characters", type: userTask, lane: SYS_FIN, page: 330, notes: "No country format or any other validations; the format is simply a length check of 9, 10, or 12.", next: [E01]}
+      - {id: S07, name: Set Check digits to No, type: userTask, lane: SYS_FIN, page: 330, notes: Check digits are not used for Russia., next: [E01]}
+      - {id: S08, name: Set Check Digit Validation to No, type: userTask, lane: SYS_FIN, page: 330, notes: Check digit validation is disabled., next: [E01]}
+      - {id: S09, name: Set Default Validation to ORA_RU_VAT, type: userTask, lane: SYS_FIN, page: 330, notes: The default validation rule is set to ORA_RU_VAT., next: [E01]}
+      - {id: E01, name: Russian VAT configuration complete, type: endEvent, lane: SYS_FIN, page: 330}
+  - id: TAX-TRN-34
+    name: Romania
+    page: 330
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The section describes a configuration of validation rules rather than an operational procedure; therefore, it is modeled as a configuration flow where each branch corresponds to one of the two valid Romanian tax registration number formats defined in the table."
+    steps:
+      - {id: S00, name: "Start: Romania", type: startEvent, lane: TAX_ADMIN, page: 330, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 330, next: [{to: S02, label: "RO + 2-10 digits"}, {to: S03, label: Other valid format}]}
+      - {id: S02, name: Set RO with 2 to 10 digit numeric, type: userTask, lane: TAX_ADMIN, page: 331, notes: "Country Code: RO; Validation Type: ORA_RO_VAT; Description: Romania RO VAT; Number of digits: Between 4 and 12; Format: Two character Country code (RO) + 2 to 10 digit numeric; Check digits: No; Check Digit Validation: No; Default Validation: ORA_RO_VAT", next: [E01]}
+      - {id: S03, name: Set other valid format, type: userTask, lane: TAX_ADMIN, page: 331, notes: "The guide lists two good examples for Romania (RO45 and RO1234567890); this branch covers the second valid format not explicitly detailed in a separate table cell.", next: [E01]}
+      - {id: E01, name: Validation rule configured, type: endEvent, lane: TAX_ADMIN, page: 331}
+  - id: TAX-TRN-35
+    name: Slovakia
+    page: 331
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide specifies four configuration points to verify: Validation Type, Description, Number of digits, and Format (which includes the regex pattern). The default validation is also listed as ORA_SK_VAT."
+    steps:
+      - {id: S00, name: "Start: Slovakia", type: startEvent, lane: TAX_ADMIN, page: 331, next: [S01]}
+      - {id: S01, name: Validate Slovakia SK VAT configuration, type: userTask, lane: TAX_ADMIN, page: 331, notes: "Verify the following details: Validation Type (ORA_SK_VAT), Description (Slovak Republic SK VAT), Number of digits (12), Format (Two character Country code(SK) + 10 digit numeric SK9999999999). Default Validation is ORA_SK_VAT.", next: [E01]}
+      - {id: E01, name: Slovakia SK VAT configuration verified, type: endEvent, lane: TAX_ADMIN, page: 331}
+  - id: TAX-TRN-36
+    name: Slovenia
+    page: 332
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide describes configuration parameters rather than an operational procedure; therefore, the process is modeled as a configuration flow where each branch represents one of the validation settings defined for Slovenia SI VAT."
+    steps:
+      - {id: S00, name: "Start: Slovenia", type: startEvent, lane: TAX_ADMIN, page: 332, next: [S01]}
+      - {id: S01, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 332, next: [{to: S02, label: Validation Type}, {to: S03, label: Description}, {to: S04, label: Number of digits}, {to: S05, label: Format}, {to: S06, label: Check digits}, {to: S07, label: Check Digit Validation}, {to: S08, label: Default Validation}]}
+      - {id: S02, name: Set Validation Type, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Validation Type: ORA_SI_VAT", next: [E01]}
+      - {id: S03, name: Set Description, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Description: Slovenia SI VAT", next: [E01]}
+      - {id: S04, name: Set Number of digits, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Number of digits: 10", next: [E01]}
+      - {id: S05, name: Set Format, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Format: Two character Country code(SI) + 8 digit numeric SI99999999; a block of 8 digits after the prefix must be numeric.", next: [E01]}
+      - {id: S06, name: Set Check digits, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Check digits: No", next: [E01]}
+      - {id: S07, name: Set Check Digit Validation, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Check Digit Validation: No", next: [E01]}
+      - {id: S08, name: Set Default Validation, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Default Validation: ORA_SI_VAT", next: [E01]}
+      - {id: E01, name: Slovenia SI VAT configuration complete, type: endEvent, lane: TAX_ADMIN, page: 332}
+  - id: TAX-TRN-37
+    name: Spain
+    page: 332
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The section describes configuration details (Validation Type, Description, Number of digits, Format, Check Digits, Default Validation) rather than a procedure to follow; therefore it is modeled as a configuration flow."
+    steps:
+      - {id: S01, name: Start, type: startEvent, lane: TAX_ADMIN, page: 332, next: [S02]}
+      - {id: S02, name: "Which rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 332, next: [{to: S03, label: Spain ES VAT}, {to: S04, label: Slovenia SI VAT}]}
+      - {id: S03, name: Configure Spain ES VAT, type: userTask, lane: TAX_ADMIN, page: 333, notes: "Set Validation Type: ORA_ES_VAT; Description: Spain ES VAT; Number of digits: 11; Format: 'ES'+9 digits (first or last can be a character); Check digits: Yes (11th digit); Default Validation: ORA_ES_VAT", next: [E01]}
+      - {id: S04, name: Configure Slovenia SI VAT, type: userTask, lane: TAX_ADMIN, page: 332, notes: "Set Validation Type: ORA_SI_VAT; Description: Slovenia SI VAT; Number of digits: 10; Format: Two character Country code(SI) + 8 digit nACumeric SI99999999; Check digits: No; Default Validation: ORA_SI_VAT", next: [E02]}
+      - {id: E01, name: "End (Spain)", type: endEvent, lane: TAX_ADMIN, page: 334}
+      - {id: E02, name: "End (Slovenia)", type: endEvent, lane: TAX_ADMIN, page: 334}
+  - id: TAX-TRN-38
+    name: Sweden
+    page: 334
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The guide lists several invalid examples (wrong country code, missing country code, too short/long, and an incorrect check digit example) which are not modeled as steps but inform the validation logic. The valid format is defined as SE + 12 digits where the last two of that block are 01."
+    steps:
+      - {id: S00, name: "Start: Sweden", type: startEvent, lane: SYS_FIN, page: 334, next: [S01]}
+      - {id: S01, name: "Validate tax registration numbers as per Sweden's validation rule", type: serviceTask, lane: SYS_FIN, page: 334, app_service: Tax Registration Number Validation Logic, next: [E01]}
+      - {id: E01, name: Validation complete, type: endEvent, lane: SYS_FIN, page: 334}
+  - id: TAX-TRN-39
+    name: Switzerland
+    page: 334
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The Taiwan section is excluded per instructions; only Switzerland validation rules are modeled."
+    steps:
+      - {id: S01, name: "Validate tax registration numbers as per Switzerland's validation rule", type: startEvent, lane: SYS_FIN, page: 335, next: [S02]}
+      - {id: S02, name: Ensure Switzerland VAT details are correct, type: userTask, lane: FIN_APP_ADMIN, page: 335, notes: "Validate: Country Code = CH; Validation Type = ORA_CH_VAT; Description = Switzerland VAT; Number of digits = 8 or 15 or 16; Check digits = No; Check Digit Validation = No; Default Validation = ORA_CH_VAT", next: [S03]}
+      - {id: S03, name: "Verify format for 8, 15 (German), and 15 (French/Italian) characters", type: userTask, lane: FIN_APP_ADMIN, page: 335, notes: "8 chars: CH + 6 digit number; 16 chars: CHE + MWST suffix; 15 German: CHE + TVA suffix; 15 Italian: CHE + IVA suffix", next: [E01]}
+      - {id: E01, name: Switzerland VAT validation configured, type: endEvent, lane: SYS_FIN, page: 335}
+  - id: TAX-TRN-40
+    name: Taiwan
+    page: 336
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: 'Country-specific tax registration number validation. Canada has no row in Oracle''s list, so GST/HST
+      and QST number checks may need custom validation. Non-Canadian countries: feature-level deferral.'
+    notes: "The section contains a table of three distinct validation types (ORA_TW_VAT, ORA_TW_TPID, and two BAN variants). Each is modeled as a configuration branch with the specific digit count, format rules, check digit logic, and valid/invalid examples included in the notes."
+    steps:
+      - {id: S00, name: "Start: Taiwan", type: startEvent, lane: TAX_ADMIN, page: 336, next: [S01]}
+      - {id: S01, name: "Which validation type to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 336, next: [{to: S02, label: "ORA_TW_VAT (Taiwan VAT)"}, {to: S04, label: "ORA_TW_TPID (Taxpayer ID for Taiwan)"}, {to: S06, label: "ORA_TW_BAN:COMPANY (Taiwan Business Administration Number - Company)"}, {to: S08, label: "ORA_TW_BAN:INDIVIDUAL (Taiwan Business Administration Number - Individual)"}]}
+      - {id: S02, name: Configure ORA_TW_VAT, type: userTask, lane: TAX_ADMIN, page: 336, notes: "9 digits; Format: Numeric Characters Only; Check Digit: No; Validation Default: length as 8 or 9 digits. Good: 236397812. Bad: 1234567 (too short), 12345678912 (too long).", next: [E01]}
+      - {id: S04, name: Configure ORA_TW_TPID, type: userTask, lane: TAX_ADMIN, page: 336, notes: "8 digits; Format: Numeric Characters Only; Check Digit: No; Validation Default: length as 8 or 9 digits. Good: 23639781. Bad: 1234567 (too short), 12345678912 (too long).", next: [E01]}
+      - {id: S06, name: "Configure ORA_TW_BAN:COMPANY", type: userTask, lane: TAX_ADMIN, page: 336, notes: "8 digits; Format: Numeric Characters Only; Check Digit: No. Good: 35701598. Bad: ARF$34567 (only numbers allowed), 39292217.", next: [E01]}
+      - {id: S08, name: "Configure ORA_TW_BAN:INDIVIDUAL", type: userTask, lane: TAX_ADMIN, page: 337, notes: "9 digits; Format: First letter alphabet, others numeric. Check Digit: No. Validation Default: two-step check (multiply by [1,2,1,2,4,1], sum divided by 10 must have remainder 0). Good: A35701598. Bad: AR945$34567 (non-numeric), A39292217 (remainder not 0).", next: [E01]}
+      - {id: E01, name: Validation rules configured, type: endEvent, lane: TAX_ADMIN, page: 337}
+  - id: TAX-TRN-41
+    name: United Kingdom
+    page: 337
+    node_type: process
+    primary_role: TAX_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "The section describes a configuration of validation rules rather than an operational procedure; it is modeled as a configuration flow with branches per rule type."
+    steps:
+      - {id: S00, name: "Start: United Kingdom", type: startEvent, lane: TAX_ADMIN, page: 337, next: [S01]}
+      - {id: S01, name: "Which validation rule to configure?", type: exclusiveGateway, lane: TAX_ADMIN, page: 337, next: [{to: S02, label: "ORA_TW_BAN:INDIVIDUAL"}, {to: S03, label: ORA_GB_VAT}]}
+      - {id: S02, name: "Configure ORA_TW_BAN:INDIVIDUAL", type: userTask, lane: TAX_ADMIN, page: 337, notes: "Validation Type: ORA_TW_BAN:INDIVIDUAL; Validation Default: No; Check Digit: remainder is not 0 (sum of digits multiplied by [1,2,1,2,1,2,4,1] divided by 10 must have no remainder)", next: [E01]}
+      - {id: S03, name: Configure ORA_GB_VAT, type: userTask, lane: TAX_ADMIN, page: 338, notes: "Validation Type: ORA_GB_VAT; Default Validation: ORA_GB_VAT; Number of digits: 5, 9, or 12; Format: GB + numeric suffix (length varies by type); Check Digit: Yes for all lengths with specific weighted sum modulo 97 validation", next: [E01]}
+      - {id: E01, name: Validation rules configured, type: endEvent, lane: TAX_ADMIN, page: 338}
+- id: TAX-FRA
+  name: Frequently Asked Questions
+  chapter: 13
+  page: 339
+  doc: impl_tax
+  processes:
+  - id: TAX-FRA-01
+    name: Why isn't the link to Tax Authority Invoice enabled for the AP invoice?
+    page: 339
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-02
+    name: Why are decimal values eliminated from the total tax amount and shown as an integer?
+    page: 339
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-03
+    name: Why isn't Edit Taxes enabled for the AP invoice?
+    page: 339
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-04
+    name: Why is the Calculate Tax button missing from the Create Invoice page on the supplier portal?
+    page: 340
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-05
+    name: Why isn't the tax applied to a transaction?
+    page: 340
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-06
+    name: Why are there no values in the Product Fiscal Classification LOV while creating an AR transaction?
+    page: 340
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-07
+    name: Why is the Tax Classification Code (TCC) not displayed as a default value on the purchase order?
+    page: 340
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-08
+    name: Why isn't the tax getting applied per the Product Fiscal Classification (PFC) rules?
+    page: 341
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-09
+    name: Why is the Inclusive option disabled from detail tax lines for the AP invoice?
+    page: 341
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-10
+    name: How to create a new postal code range in a tax zone?
+    page: 342
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-11
+    name: How to have a different tax on specific item categories?
+    page: 342
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-12
+    name: How to stop a tax from applying in Procurement but still run in other modules?
+    page: 342
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TAX-FRA-13
+    name: How is the tax coming on Purchase Order based on the Purchasing Category?
+    page: 343
+    node_type: reference
+    primary_role: TAX_ADMIN
+    relevance: standard
+    status: skeleton

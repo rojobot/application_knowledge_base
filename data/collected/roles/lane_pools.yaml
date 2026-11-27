@@ -1,0 +1,33 @@
+# Lanes (role keys from oracle_roles.yaml) offered to the local model when it drafts L4 flows.
+# A model offered every role picks unrelated ones (a payroll processor running a scheduling flow), so each
+# pillar gets a short list, and a module can add extras. A module's own proposed roles (primary_role in its
+# catalog) are always offered too; external parties (customers, suppliers, banks, processors) only if listed
+# here. A pillar with no entry falls back to the lanes used by its already-built catalogs. Edit freely; the
+# runner re-reads this file on every start.
+pillars:
+  HCM:
+    - HR_APP_ADMIN
+    - HR_SPEC
+    - HR_MGR
+    - LINE_MGR
+    - EMPLOYEE
+    - NEW_WORKER
+    - APP_IMPL
+    - IT_SEC_MGR
+    - UNION_REP
+    - SYS_HCM
+    - SYS_HDL
+    - SYS_BPM
+    - SYS_IDM
+  GOV: [DATA_GOV, DATA_STEWARD, FABRIC_ADMIN, SYS_PURVIEW, SYS_FABRIC]
+  ANA: [FABRIC_ADMIN, DATA_ENG, BI_DEV, REPORT_OWNER, DATA_GOV, SYS_FABRIC, SYS_PURVIEW]
+  SVM: [SERVICE_DESK, SUPPORT_ANALYST, PROBLEM_MGR, CHANGE_MGR, DEVOPS_ENG, PROCESS_OWNER, EMPLOYEE, SYS_ITSM, SYS_ADO, REX]
+  PJD: [PROJ_MANAGER, PMO_ANALYST, PROCESS_OWNER, CHANGE_MGR, DEVOPS_ENG, SYS_PROJ, SYS_PPM, SYS_ADO, SYS_IT, SYS_ITSM]
+  IAM: [SYS_ENTRA, SYS_APPS, SYS_IDM, SYS_HCM, SYS_IT, SYS_ITSM, EMPLOYEE, HR_SPEC, LINE_MGR, IT_SEC_MGR, SECURITY_ADMIN, SERVICE_DESK, PROCESS_OWNER, CUSTOMER]
+  RPT: [FABRIC_ADMIN, DATA_ENG, BI_DEV, REPORT_OWNER, DATA_STEWARD, DATA_GOV, SYS_FABRIC, SYS_PURVIEW, SYS_IT, SYS_GL, SYS_EAM, SYS_UKG, SYS_D365, SYS_POSSE]
+modules:
+  WFS: [SCHEDULER, SCHEDULE_MGR]
+  # payroll modules also touch pay processing, banks and the general ledger
+  PYC: [PAYROLL_MGR, PAY_PROC, SYS_PYR, CASH_MGR, BANK, GL_MGR, SYS_GL]
+  PCS: [PAYROLL_MGR, PAY_PROC, SYS_PYR, CASH_MGR, BANK, GL_MGR, SYS_GL]
+  OPI: [PAYROLL_MGR, PAY_PROC, SYS_PYR, BANK]

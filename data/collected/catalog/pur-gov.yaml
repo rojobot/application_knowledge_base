@@ -1,0 +1,777 @@
+# Process catalog -- Microsoft Purview governance and compliance (PUR-GOV). Skeleton, started 2026-11-07.
+# Microsoft Purview only: Unified Catalog, Data Map, classification and sensitivity labels, data loss
+# prevention, access policies, data quality and audit. Typed from the Microsoft Learn table of contents
+# retrieved 2026-11-07. Developer guides, what's new, trials, troubleshooting, Data Security Posture
+# Management, security and compliance for AI, and the Microsoft 365-only workloads (eDiscovery,
+# Communication Compliance, Insider Risk Management, Information Barriers, Privileged Access Management,
+# Data lifecycle and records management, Compliance management, Data Security Investigations,
+# Encryption and Priva) are omitted. No steps are modelled.
+# The Purview tenant, licences and enabled solutions are unrecorded.
+# TOC used (saved in data/collected/source/purview_web/): purview_toc.json = https://learn.microsoft.com/en-us/purview/toc.json
+# (the single main TOC covers every area; no sibling TOC files were used).
+# Levels: L1 guide > L2 area > L3 process > L4 step
+guide:
+  id: PUR-GOV
+  name: Microsoft Purview
+  product: Microsoft Purview
+  title: Microsoft Purview
+  target_release: unrecorded
+  source_release: Microsoft Learn outline, 2026-11-07
+  source_doc: https://learn.microsoft.com/en-us/purview/toc.json
+  source_part_no: not-applicable
+  source_file: data/collected/source/purview_web/purview_toc.json
+  target_index: https://learn.microsoft.com/en-us/purview/toc.json
+  version_note: Skeleton, 2026-11-07. Titles taken from the public Learn table of contents; no Purview
+    tenant was available. Up to 10 L3 per area (owner, 2026-11-07). DQ and AUD follow TOC order within
+    their branches (DQ skips the runtime, connector and incremental-scan articles); CAT, CLS, DLP and ACC are
+    selected across branches. ACC includes classic-portal policy and workflow articles.
+refs:
+  ms_learn:
+    title: Microsoft Purview documentation table of contents
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/toc.json
+  art_pur_cat_01:
+    title: "Learn about Unified Catalog"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog
+  art_pur_cat_02:
+    title: "Create and manage governance domains"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-governance-domains-create-manage
+  art_pur_cat_03:
+    title: "Create and manage data products"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-products-create-manage
+  art_pur_cat_04:
+    title: "Learn about Data Map"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-map
+  art_pur_cat_05:
+    title: "Register and manage data sources"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-map-data-sources-register-manage
+  art_pur_cat_06:
+    title: "Learn about scans and ingestion"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-map-scan-ingestion
+  art_pur_cat_07:
+    title: "Scan a registered source"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-map-scan-data-sources
+  art_pur_cat_08:
+    title: "Monitor scan runs"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-map-scan-run-monitor-population
+  art_pur_cat_09:
+    title: "Learn about data lineage"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-gov-classic-lineage
+  art_pur_cat_10:
+    title: "Lineage user guide"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-gov-classic-lineage-user-guide
+  art_pur_cls_01:
+    title: "Classifiers overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-classification-overview
+  art_pur_cls_02:
+    title: "Learn about sensitive information types"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/sit-sensitive-information-type-learn-about
+  art_pur_cls_03:
+    title: "Create a custom sensitive information type"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/sit-create-a-custom-sensitive-information-type
+  art_pur_cls_04:
+    title: "Learn about trainable classifiers"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/trainable-classifiers-learn-about
+  art_pur_cls_05:
+    title: "Learn about sensitivity labels"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/sensitivity-labels
+  art_pur_cls_06:
+    title: "Get started with sensitivity labels"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels
+  art_pur_cls_07:
+    title: "Create and publish sensitivity labels"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/create-sensitivity-labels
+  art_pur_cls_08:
+    title: "Automatically apply a sensitivity label to content stored in Microsoft 365"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically
+  art_pur_cls_09:
+    title: "Learn about classification"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-map-classification
+  art_pur_cls_10:
+    title: "Apply sensitivity labels"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-map-sensitivity-labels-apply
+  art_pur_dlp_01:
+    title: "Learn about data loss prevention"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+  art_pur_dlp_02:
+    title: "Plan for data loss prevention"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-overview-plan-for-dlp
+  art_pur_dlp_03:
+    title: "Design a DLP policy"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-policy-design
+  art_pur_dlp_04:
+    title: "Create and deploy data loss prevention policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy
+  art_pur_dlp_05:
+    title: "Test your DLP policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-test-dlp-policies
+  art_pur_dlp_06:
+    title: "Learn about data loss prevention simulation mode"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-learn
+  art_pur_dlp_07:
+    title: "Use notifications and policy tips in DLP policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-use-notifications-and-policy-tips
+  art_pur_dlp_08:
+    title: "Learn about Endpoint data loss prevention"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about
+  art_pur_dlp_09:
+    title: "Get started with data loss prevention policies for Fabric and Power BI"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-powerbi-get-started
+  art_pur_dlp_10:
+    title: "Learn about investigating data loss prevention alerts"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/dlp-alert-investigation-learn
+  art_pur_acc_01:
+    title: "Manage data product access policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-product-access-policies
+  art_pur_acc_02:
+    title: "Request access to data products"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-product-access-requests
+  art_pur_acc_03:
+    title: "Automate processes with workflows"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-workflows
+  art_pur_acc_04:
+    title: "Data owner policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/legacy/concept-policies-data-owner
+  art_pur_acc_05:
+    title: "DevOps policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/legacy/concept-policies-devops
+  art_pur_acc_06:
+    title: "Self-service data access policy"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/legacy/concept-self-service-data-access-policy
+  art_pur_acc_07:
+    title: "Request access to data asset"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/legacy/how-to-request-access
+  art_pur_acc_08:
+    title: "Data owner policies - Author and publish policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/legacy/how-to-policies-data-owner-authoring-generic
+  art_pur_acc_09:
+    title: "Self-service hybrid data access"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/legacy/how-to-workflow-self-service-data-access-hybrid
+  art_pur_acc_10:
+    title: "Protection policy Azure sources (preview)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/data-gov-protection-policy-azure-sources
+  art_pur_dq_01:
+    title: "Data quality overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality
+  art_pur_dq_02:
+    title: "Data quality: Supported data sources"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-supported-sources-file-formats
+  art_pur_dq_03:
+    title: "Set up data source connection"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-supported-sources-connection
+  art_pur_dq_04:
+    title: "Data profiling"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-profiling
+  art_pur_dq_05:
+    title: "Data quality rules"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-rules
+  art_pur_dq_06:
+    title: "Data quality thresholds"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-threshold
+  art_pur_dq_07:
+    title: "Data product quality scan"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-scan
+  art_pur_dq_08:
+    title: "Data asset quality scan"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-scan-asset
+  art_pur_dq_09:
+    title: "Data quality error records"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-error-records
+  art_pur_dq_10:
+    title: "Monitor quality jobs"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-job-monitor
+  art_pur_aud_01:
+    title: "Learn about auditing solutions"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
+  art_pur_aud_02:
+    title: "Get started with auditing solutions"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-get-started
+  art_pur_aud_03:
+    title: "Turn auditing on or off"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-log-enable-disable
+  art_pur_aud_04:
+    title: "Search the audit log"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-search
+  art_pur_aud_05:
+    title: "Export, configure, and view audit log records"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-log-export-records
+  art_pur_aud_06:
+    title: "Use a PowerShell script to search the audit log"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-log-search-script
+  art_pur_aud_07:
+    title: "Manage mailbox auditing"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-mailboxes
+  art_pur_aud_08:
+    title: "Manage audit log retention policies"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-log-retention-policies
+  art_pur_aud_09:
+    title: "Audit logs for Copilot and AI applications"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-copilot
+  art_pur_aud_10:
+    title: "Audit log activities"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/purview/audit-log-activities
+areas:
+- id: PUR-GOV-CAT
+  name: Unified Catalog, Data Map, scanning and lineage
+  chapter: 1
+  processes:
+  - id: PUR-GOV-CAT-01
+    name: "Learn about Unified Catalog"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_01. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-02
+    name: "Create and manage governance domains"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_02. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-03
+    name: "Create and manage data products"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_03. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-04
+    name: "Learn about Data Map"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_04. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-05
+    name: "Register and manage data sources"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_05. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-06
+    name: "Learn about scans and ingestion"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_06. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-07
+    name: "Scan a registered source"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_07. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-08
+    name: "Monitor scan runs"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_08. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-09
+    name: "Learn about data lineage"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_09. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+  - id: PUR-GOV-CAT-10
+    name: "Lineage user guide"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cat_10. The flows that use these settings are XAP-RPT-GOV-01 to -06.
+- id: PUR-GOV-CLS
+  name: Classification and sensitivity labels
+  chapter: 2
+  processes:
+  - id: PUR-GOV-CLS-01
+    name: "Classifiers overview"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_01.
+  - id: PUR-GOV-CLS-02
+    name: "Learn about sensitive information types"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_02.
+  - id: PUR-GOV-CLS-03
+    name: "Create a custom sensitive information type"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_03.
+  - id: PUR-GOV-CLS-04
+    name: "Learn about trainable classifiers"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_04.
+  - id: PUR-GOV-CLS-05
+    name: "Learn about sensitivity labels"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_05.
+  - id: PUR-GOV-CLS-06
+    name: "Get started with sensitivity labels"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_06.
+  - id: PUR-GOV-CLS-07
+    name: "Create and publish sensitivity labels"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_07.
+  - id: PUR-GOV-CLS-08
+    name: "Automatically apply a sensitivity label to content stored in Microsoft 365"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_08.
+  - id: PUR-GOV-CLS-09
+    name: "Learn about classification"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_09.
+  - id: PUR-GOV-CLS-10
+    name: "Apply sensitivity labels"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_cls_10.
+- id: PUR-GOV-DLP
+  name: Data loss prevention
+  chapter: 3
+  processes:
+  - id: PUR-GOV-DLP-01
+    name: "Learn about data loss prevention"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_01.
+  - id: PUR-GOV-DLP-02
+    name: "Plan for data loss prevention"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_02.
+  - id: PUR-GOV-DLP-03
+    name: "Design a DLP policy"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_03.
+  - id: PUR-GOV-DLP-04
+    name: "Create and deploy data loss prevention policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_04.
+  - id: PUR-GOV-DLP-05
+    name: "Test your DLP policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_05.
+  - id: PUR-GOV-DLP-06
+    name: "Learn about data loss prevention simulation mode"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_06.
+  - id: PUR-GOV-DLP-07
+    name: "Use notifications and policy tips in DLP policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_07.
+  - id: PUR-GOV-DLP-08
+    name: "Learn about Endpoint data loss prevention"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_08.
+  - id: PUR-GOV-DLP-09
+    name: "Get started with data loss prevention policies for Fabric and Power BI"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_09.
+  - id: PUR-GOV-DLP-10
+    name: "Learn about investigating data loss prevention alerts"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dlp_10.
+- id: PUR-GOV-ACC
+  name: Access policies and data product access requests
+  chapter: 4
+  processes:
+  - id: PUR-GOV-ACC-01
+    name: "Manage data product access policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_01.
+  - id: PUR-GOV-ACC-02
+    name: "Request access to data products"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_02.
+  - id: PUR-GOV-ACC-03
+    name: "Automate processes with workflows"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_03.
+  - id: PUR-GOV-ACC-04
+    name: "Data owner policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_04.
+  - id: PUR-GOV-ACC-05
+    name: "DevOps policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_05.
+  - id: PUR-GOV-ACC-06
+    name: "Self-service data access policy"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_06.
+  - id: PUR-GOV-ACC-07
+    name: "Request access to data asset"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_07.
+  - id: PUR-GOV-ACC-08
+    name: "Data owner policies - Author and publish policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_08.
+  - id: PUR-GOV-ACC-09
+    name: "Self-service hybrid data access"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_09.
+  - id: PUR-GOV-ACC-10
+    name: "Protection policy Azure sources (preview)"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_acc_10.
+- id: PUR-GOV-DQ
+  name: Data quality
+  chapter: 5
+  processes:
+  - id: PUR-GOV-DQ-01
+    name: "Data quality overview"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_01.
+  - id: PUR-GOV-DQ-02
+    name: "Data quality: Supported data sources"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_02.
+  - id: PUR-GOV-DQ-03
+    name: "Set up data source connection"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_03.
+  - id: PUR-GOV-DQ-04
+    name: "Data profiling"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_04.
+  - id: PUR-GOV-DQ-05
+    name: "Data quality rules"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_05.
+  - id: PUR-GOV-DQ-06
+    name: "Data quality thresholds"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_06.
+  - id: PUR-GOV-DQ-07
+    name: "Data product quality scan"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_07.
+  - id: PUR-GOV-DQ-08
+    name: "Data asset quality scan"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_08.
+  - id: PUR-GOV-DQ-09
+    name: "Data quality error records"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_09.
+  - id: PUR-GOV-DQ-10
+    name: "Monitor quality jobs"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_dq_10.
+- id: PUR-GOV-AUD
+  name: Audit and compliance
+  chapter: 6
+  processes:
+  - id: PUR-GOV-AUD-01
+    name: "Learn about auditing solutions"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_01.
+  - id: PUR-GOV-AUD-02
+    name: "Get started with auditing solutions"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_02.
+  - id: PUR-GOV-AUD-03
+    name: "Turn auditing on or off"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_03.
+  - id: PUR-GOV-AUD-04
+    name: "Search the audit log"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_04.
+  - id: PUR-GOV-AUD-05
+    name: "Export, configure, and view audit log records"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_05.
+  - id: PUR-GOV-AUD-06
+    name: "Use a PowerShell script to search the audit log"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_06.
+  - id: PUR-GOV-AUD-07
+    name: "Manage mailbox auditing"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_07.
+  - id: PUR-GOV-AUD-08
+    name: "Manage audit log retention policies"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_08.
+  - id: PUR-GOV-AUD-09
+    name: "Audit logs for Copilot and AI applications"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_09.
+  - id: PUR-GOV-AUD-10
+    name: "Audit log activities"
+    node_type: process
+    relevance: standard
+    status: skeleton
+    primary_role: DATA_GOV
+    notes: >-
+      Typed from the title only; no steps modelled. Cited: art_pur_aud_10.

@@ -1,0 +1,838 @@
+# Process catalog -- Oracle Fusion General Ledger (GLG). Skeleton built in Sprint 9 after the 26D source validation.
+# The direct 26D PDF endpoint resolves cleanly; 27A still resolves to a docs landing page rather than the full PDF.
+# The catalog starts at L1-L3 only; L4 flows are added after the process owner confirms the business-specific close and approval model.
+
+guide:
+  id: GLG
+  name: General Ledger
+  product: Oracle Fusion Cloud Financials
+  title: Using General Ledger
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/financials/26d/faugl/using-general-ledger.pdf
+  source_part_no: G562? (to confirm in PDF header)
+  source_file: faugl_26d_using-general-ledger.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/financials/26d/faugl/index.html
+  version_note: >-
+    The direct 26D PDF endpoint resolves successfully (HTTP 200, application/pdf) and is the latest valid source baseline.
+    27A still resolves to a docs landing page rather than a retrievable full guide, so the catalog does not carry a 27A
+    assumption. Setup detail is cross-checked against the 26C Implementing Enterprise Structures and General Ledger guide
+    (faigl), which is already downloaded in source/oracle_pdf/ and is the source for the chart-of-accounts, legal-entity,
+    security and close setup sections.
+
+refs:
+  gl_impl: {title: "Implementing Enterprise Structures and General Ledger (704pp)", release: 26C, part_no: G56247-01, guide: "Implementing Enterprise Structures and General Ledger", file: "faigl_26c_implementing-enterprise-structures-and-general-ledger.pdf", url: "https://docs.oracle.com/en/cloud/saas/financials/26c/faigl/implementing-enterprise-structures-and-general-ledger.pdf"}
+  sg_glg_jnl_04: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Approve Journal (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_cls_04: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Close General Ledger Period (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_05: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Copy Journal (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_06: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Delete Journal (login required)", release: "May update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_07: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Edit Journal (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_08: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Enter Journal Manually (login required)", release: "26B June update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_09: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Enter Journal via Spreadsheet (login required)", release: "26B June update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_int_03: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Generate Financial Reports from Reporting Center (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_10: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Generate Reversal Journal Batches Using Auto Reverse (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_cls_05: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Generate and Post Receipt Accounting Accruals (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_glg_cls_06: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Open General Ledger Period (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_cls_07: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Perform Accrual Reversal (login required)", release: "v2, 2024", url: "https://navigator.oracle.com"}
+  sg_glg_cls_08: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Perform Month End Period Close (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_11: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Post Journal Batch Automatically (login required)", release: "Sept, 2025", url: "https://navigator.oracle.com"}
+  sg_glg_int_04: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Post Journal From Subledger (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_12: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Post Journal (login required)", release: "26B June update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_13: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Reject Journal (login required)", release: "26B June update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_jnl_14: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Reverse Journal Entry (login required)", release: "May update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_int_05: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Review Journal from Accounts Payable (login required)", release: "June update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_int_06: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Review Journal from Various Subledgers (login required)", release: "2026", url: "https://navigator.oracle.com"}
+  sg_glg_int_07: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Review Receipt Accounting Journal (login required)", release: "June update, 2026", url: "https://navigator.oracle.com"}
+  sg_glg_cls_09: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Submit Trial Balance Report (login required)", release: "2024", url: "https://navigator.oracle.com"}
+  sg_glg_cls_10: {title: "Oracle Navigator step guide, Period Close to Financial Reports: Upload Budget Through Worksheets (login required)", release: "2024", url: "https://navigator.oracle.com"}
+
+areas:
+  - id: GLG-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: GLG-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: GLG-ENT
+    name: Enterprise Structure and Ledgers
+    chapter: 1
+    page: 1
+    processes:
+      - id: GLG-ENT-01
+        name: Model the Enterprise and Ledger Structure
+        page: 1
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "High-level ledger, legal entity and reporting structure in the General Ledger guide; confirm whether the business keeps a single-entity or multi-entity design in the target state."
+        steps:
+          - {id: S01, name: "Confirm legal entities, business units and reporting units", type: startEvent, lane: FIN_APP_ADMIN, page: 1, next: [S02]}
+          - {id: S02, name: "Review primary and secondary ledger requirements", type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [S03]}
+          - {id: S03, name: "Confirm currency, calendar and balancing rules", type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [S04]}
+          - {id: S04, name: "Determine target-state entity model and governance", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 1, next: [{to: E01, label: "Ready to configure"}]}
+          - {id: E01, name: "Ledger structure agreed", type: endEvent, lane: FIN_APP_ADMIN, page: 1}
+      - id: GLG-ENT-02
+        name: Configure Accounting Calendars and Currencies
+        page: 12
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "Accounting calendars, periods, rate types and currency rules are the setup basis for all journal and close processing; connect to the CFG-ENT calendar and ledger design decisions."
+        steps:
+          - {id: S01, name: "Define fiscal year and period structure", type: startEvent, lane: FIN_APP_ADMIN, page: 12, next: [S02]}
+          - {id: S02, name: "Confirm currency and rate type settings", type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [S03]}
+          - {id: S03, name: "Review period close and open/close controls", type: userTask, lane: FIN_APP_ADMIN, page: 12, next: [E01]}
+          - {id: E01, name: "Calendar and currency model ready", type: endEvent, lane: FIN_APP_ADMIN, page: 12}
+      - id: GLG-ENT-03
+        name: Define Account Structures, Hierarchies and Security
+        page: 28
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "Chart of accounts, hierarchies, cross-validation and security are the main client design points; confirm segment names, security rules and account hierarchies before L4 flow work."
+        steps:
+          - {id: S01, name: "Define segments and account structure", type: startEvent, lane: FIN_APP_ADMIN, page: 28, next: [S02]}
+          - {id: S02, name: "Confirm hierarchies and reporting rollups", type: userTask, lane: FIN_APP_ADMIN, page: 28, next: [S03]}
+          - {id: S03, name: "Set security and segment value controls", type: userTask, lane: FIN_APP_ADMIN, page: 28, next: [E01]}
+          - {id: E01, name: "Account structure approved for configuration", type: endEvent, lane: FIN_APP_ADMIN, page: 28}
+
+  - id: GLG-JNL
+    name: Journals and Approvals
+    chapter: 2
+    page: 42
+    processes:
+      - id: GLG-JNL-01
+        name: Create and Post Journals
+        page: 42
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Standard accounting entry creation, journal source and posting flow; confirm whether the business uses spreadsheet, SSL or integration uploads for recurring and batch journals."
+        steps:
+          - {id: S01, name: "Open journal and select source and category", type: startEvent, lane: GL_MGR, page: 42, next: [S02]}
+          - {id: S02, name: "Enter journal lines and account information", type: userTask, lane: GL_MGR, page: 42, next: [S03]}
+          - {id: S03, name: "Check balances and supporting detail", type: userTask, lane: GL_MGR, page: 42, next: [S04]}
+          - {id: S04, name: "Approval required?", type: exclusiveGateway, lane: GL_MGR, page: 55, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+          - {id: S05, name: "Submit for approval and record approver path", type: userTask, lane: GL_MGR, page: 55, next: [S06]}
+          - {id: S06, name: "Post or hold based on validation outcome", type: serviceTask, lane: SYS_GL, page: 42, app_service: Journal Posting, next: [E01]}
+          - {id: E01, name: "Journal posted or returned for correction", type: endEvent, lane: SYS_GL, page: 42}
+      - id: GLG-JNL-02
+        name: Manage Journal Approval Rules
+        page: 55
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Approval matrix and review controls for postings; the business must confirm whether journal approvals are required and who owns them across Finance and AP/AR."
+        steps:
+          - {id: S01, name: "Identify standard approval matrix for journals", type: startEvent, lane: GL_MGR, page: 55, next: [S02]}
+          - {id: S02, name: "Assign approvers by amount, budget centre or source", type: userTask, lane: GL_MGR, page: 55, next: [S03]}
+          - {id: S03, name: "Test exception routing and delegation rules", type: userTask, lane: GL_MGR, page: 55, next: [E01]}
+          - {id: E01, name: "Approval rules designed", type: endEvent, lane: GL_MGR, page: 55}
+      - id: GLG-JNL-03
+        name: Review and Correct Journal Errors
+        page: 68
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Unposted, rejected or suspended journals are corrected by Finance controls; confirm what the business's tolerance and exception process is for balancing issues."
+        steps:
+          - {id: S01, name: "Identify rejected, unposted or suspended journal", type: startEvent, lane: GL_MGR, page: 68, next: [S02]}
+          - {id: S02, name: "Determine root cause and required correction", type: userTask, lane: GL_MGR, page: 68, next: [S03]}
+          - {id: S03, name: "Reverse or adjust and resubmit for posting", type: userTask, lane: GL_MGR, page: 68, next: [E01]}
+          - {id: E01, name: "Journal corrected and supported", type: endEvent, lane: GL_MGR, page: 68}
+      - id: GLG-JNL-04
+        name: "Approve Journal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_04
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Approve Journal", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S02]}
+          - {id: S02, name: "Select Bell Icon.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S03]}
+          - {id: S03, name: "Select on the notification link to view Journal information.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S04]}
+          - {id: S04, name: "Select on \"Approve\" button to.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S05]}
+          - {id: S05, name: "s-Request Additional Information", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S06]}
+          - {id: S06, name: "Select Bell Icon to see pending notification. s - Request Additional Information", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S07]}
+          - {id: S07, name: "Select the Notification Link to view journal information. Review Journal Information. Once done, click on \"Actions\" button > Request Information. Tick the box for the applicable options in requesting more information. Select 'OK'. s - Request Additional Information", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S08]}
+          - {id: S08, name: "s - Request Additional Information s-Provide Additional Information", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S09]}
+          - {id: S09, name: "Select Bell Icon. s - Provide Additional Information", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S10]}
+          - {id: S10, name: "Select the Notification Link related to the request for additional information. Attach supporting documents by clicking on the (+) Add Attachment icon beside Attachment. Select the Attachment Type and populate the necessary fields. Select 'OK' Add comments by clicking on the (+) Add Comment icon beside Comments. Type the comment on the text box then select 'OK'. Select on 'Actions' > Submit Information s - Provide Additional Information", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S11]}
+          - {id: S11, name: "s - Provide Additional Information", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S12]}
+          - {id: S12, name: "Select Bell Icon.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S13]}
+          - {id: S13, name: "Select on the notification link to view Journal information.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [S14]}
+          - {id: S14, name: "Select on \"Approve\" button to.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_04, next: [E01]}
+          - {id: E01, name: "Approve Journal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_04}
+      - id: GLG-JNL-05
+        name: "Copy Journal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_05
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Copy Journal", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Task Panel > Manage Journals", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S03]}
+          - {id: S03, name: "Enter the Journal Name or Journal Batch Name and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S04]}
+          - {id: S04, name: "Select the Journal Name Link.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S05]}
+          - {id: S05, name: "Select Batch Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S06]}
+          - {id: S06, name: "Select Copy.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S07]}
+          - {id: S07, name: "The Journal Batch Name defaults to an system-generated Batch Name. Change the Batch Name with the desired name. Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S08]}
+          - {id: S08, name: "Add attachment to Journal header and Review The Journal.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S09]}
+          - {id: S09, name: "Select Complete.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S10]}
+          - {id: S10, name: "Select Batch Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S11]}
+          - {id: S11, name: "Select Request Approval.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S12]}
+          - {id: S12, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [S13]}
+          - {id: S13, name: "Select Post. Note: If the post is not enabled wait for the journal to get approved.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_05, next: [E01]}
+          - {id: E01, name: "Copy Journal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_05}
+      - id: GLG-JNL-06
+        name: "Delete Journal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (May update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_06
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Delete Journal", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Tasks > Create Journal", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S03]}
+          - {id: S03, name: "Fill the Mandatory details.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S04]}
+          - {id: S04, name: "Select Save.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S05]}
+          - {id: S05, name: "Select the specific journal to be deleted.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S06]}
+          - {id: S06, name: "Select Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S07]}
+          - {id: S07, name: "Select Delete.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S08]}
+          - {id: S08, name: "Select Yes.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S09]}
+          - {id: S09, name: "Select Save.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S10]}
+          - {id: S10, name: "Select Batch Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S11]}
+          - {id: S11, name: "Select Delete.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [S12]}
+          - {id: S12, name: "Select Yes.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_06, next: [E01]}
+          - {id: E01, name: "Delete Journal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_06}
+      - id: GLG-JNL-07
+        name: "Edit Journal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_07
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Edit Journal", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S02]}
+          - {id: S02, name: "Pre-requisite Unposted Journals and unapproved are eligible for editing.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S04]}
+          - {id: S04, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S05]}
+          - {id: S05, name: "Select Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S06]}
+          - {id: S06, name: "Select Task Panel.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S07]}
+          - {id: S07, name: "Select Manage Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S08]}
+          - {id: S08, name: "In the search Region, enter the Journal Name or Journal Batch Name of the journal to be copied and then select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S09]}
+          - {id: S09, name: "Select the Journal Name Link.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S10]}
+          - {id: S10, name: "Review the Journal Batch, Journal and Journal Line details.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S11]}
+          - {id: S11, name: "Do the necessary updates to the Journal. Accounting period can also be updated.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S12]}
+          - {id: S12, name: "Add attachment to Journal Header and Review the Journal.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S13]}
+          - {id: S13, name: "Select the \"Choose File\" button to browse and add supporting documents and then select \"OK\".", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [S14]}
+          - {id: S14, name: "Select Save.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_07, next: [E01]}
+          - {id: E01, name: "Edit Journal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_07}
+      - id: GLG-JNL-08
+        name: "Enter Journal Manually"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (26B June update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_08
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Enter Journal Manually", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Tasks > Create Journal", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S03]}
+          - {id: S03, name: "Enter Journal Batch fields.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S04]}
+          - {id: S04, name: "Enter Journal Batch.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S05]}
+          - {id: S05, name: "Enter the Description.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S06]}
+          - {id: S06, name: "Select an Accounting Period.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S07]}
+          - {id: S07, name: "In Journal header section, select a value for Ledger field, Accounting Date field, and Category field, if required fill up the other necessary fields.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S08]}
+          - {id: S08, name: "Select Show More.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S09]}
+          - {id: S09, name: "Select icon to add an Attachments.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S10]}
+          - {id: S10, name: "Select Choose File to add an attachment and then select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S11]}
+          - {id: S11, name: "Enter Journal Line 1.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S12]}
+          - {id: S12, name: "Enter Journal Line 2. Note: Credit and Debit amounts should be same.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S13]}
+          - {id: S13, name: "Select Save.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S14]}
+          - {id: S14, name: "Select Journal Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S15]}
+          - {id: S15, name: "Select Add.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S16]}
+          - {id: S16, name: "In Journal header section, select a value for Ledger field, Accounting Date field, Category field, and add the Attachments, then if required fill up the other necessary fields.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S17]}
+          - {id: S17, name: "Enter Journal Line 1.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S18]}
+          - {id: S18, name: "Enter Journal Line 2. Note: Credit and Debit amounts should be same.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S19]}
+          - {id: S19, name: "Select Save.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S20]}
+          - {id: S20, name: "Select Complete.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S21]}
+          - {id: S21, name: "Select Batch Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S22]}
+          - {id: S22, name: "Select Request Approval.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [S23]}
+          - {id: S23, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_08, next: [E01]}
+          - {id: E01, name: "Enter Journal Manually complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_08}
+      - id: GLG-JNL-09
+        name: "Enter Journal via Spreadsheet"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (26B June update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_09
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Enter Journal via Spreadsheet", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S02]}
+          - {id: S02, name: "To install the Oracle ADF Desktop Integration add-in for excel, you must have the appropriate excel and windows version Close All Excel files Select Navigator > Tools > Download Desktop Integration to download the installer file. Run the adfdi-excel-addin-installer-current-user.msi installer just like you would run any program that you install on your computer. Run Excel once to complete the installation.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S04]}
+          - {id: S04, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S05]}
+          - {id: S05, name: "Select Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S06]}
+          - {id: S06, name: "Select Task.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S07]}
+          - {id: S07, name: "Select Create Journal in Spreadsheet.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S08]}
+          - {id: S08, name: "Open the downloaded excel template. Application will prompt you again for re-login Select Yes then populate fields with login credentials.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S09]}
+          - {id: S09, name: "Create Single Journal To create a single journal in a journal batch, populate tab Single Journal. This will only require journal header and journal line information. Populate required and optional fields. Note: For fields with LOV, double-click the blank cell and a pop-up window appears where you can search for the available values for the specific field.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S10]}
+          - {id: S10, name: "Create Multiple Journals To create multiple journals in a journal batch, populate tab Multiple Journal. This requires journal batch, journal and journal line information. Populate required and optional fields. Note: For fields with LOV, double-click the blank cell and a pop-up window appears where you can search for the available values for the specific field Submit The Journal Import From The Excel File Under the create journal tab, select Submit from the Spreadsheet. Submission options pop-up window appears. Select appropriate options in uploading the journals. Select Submit once done.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S11]}
+          - {id: S11, name: "Verify that the import process is successful. Navigator > Tools > Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [S12]}
+          - {id: S12, name: "Expand the Search section. Type in the Request ID displayed from the previous step to the process id field then select Search. Verify that the status of the process Import Journals: Child is tagged as Succeeded.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_09, next: [E01]}
+          - {id: E01, name: "Enter Journal via Spreadsheet complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_09}
+      - id: GLG-JNL-10
+        name: "Generate Reversal Journal Batches Using Auto Reverse"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_10
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Generate Reversal Journal Batches Using Auto Reverse", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S02]}
+          - {id: S02, name: "Ensure there is a journal which is posted, category as accrual. Also ensure the reversal period in the journal (from reversal tab in journal header section after clicking Show More, and reversal period parameter given in ESS job (Auto reverse) are same. Note: Log in to fusion applications with user having the required role.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S04]}
+          - {id: S04, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S05]}
+          - {id: S05, name: "Select Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S06]}
+          - {id: S06, name: "Select Task Panel.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S07]}
+          - {id: S07, name: "Select Run AutoReverse.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S08]}
+          - {id: S08, name: "Populate the Parameters for running the auto reverse program.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S09]}
+          - {id: S09, name: "Select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S10]}
+          - {id: S10, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S11]}
+          - {id: S11, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S12]}
+          - {id: S12, name: "Select Tools.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S13]}
+          - {id: S13, name: "Select Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S14]}
+          - {id: S14, name: "Verify that process AutoReverse Journals has been completed successfully.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S15]}
+          - {id: S15, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S16]}
+          - {id: S16, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S17]}
+          - {id: S17, name: "Select Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S18]}
+          - {id: S18, name: "Select Task Panel.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S19]}
+          - {id: S19, name: "Select Manage Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [S20]}
+          - {id: S20, name: "Enter the mandatory fields, then Select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_10, next: [E01]}
+          - {id: E01, name: "Generate Reversal Journal Batches Using Auto Reverse complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_10}
+      - id: GLG-JNL-11
+        name: "Post Journal Batch Automatically"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Sept, 2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_11
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Post Journal Batch Automatically", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Task Panel > Run AutoPost > AutoPost Criteria Set > Mode", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S03]}
+          - {id: S03, name: "Select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S04]}
+          - {id: S04, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S05]}
+          - {id: S05, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S06]}
+          - {id: S06, name: "Select Tools.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S07]}
+          - {id: S07, name: "Select Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S08]}
+          - {id: S08, name: "Select Refresh Icon.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S09]}
+          - {id: S09, name: "Under the search results section, verify that process AutoPost Journals has been completed successfully.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S10]}
+          - {id: S10, name: "Select the AutoPost Journals process line.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [S11]}
+          - {id: S11, name: "Select Attachment to download.txt file.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_11, next: [E01]}
+          - {id: E01, name: "Post Journal Batch Automatically complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_11}
+      - id: GLG-JNL-12
+        name: "Post Journal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (26B June update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_12
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Post Journal", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_12, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Tasks > Manage Journals", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_12, next: [S03]}
+          - {id: S03, name: "Enter the Journal Name or Journal Batch Name, then select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_12, next: [S04]}
+          - {id: S04, name: "Select a Journal Name link.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_12, next: [S05]}
+          - {id: S05, name: "Review Edit Journal page and then select Post.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_12, next: [S06]}
+          - {id: S06, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_12, next: [E01]}
+          - {id: E01, name: "Post Journal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_12}
+      - id: GLG-JNL-13
+        name: "Reject Journal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (26B June update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_13
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Reject Journal", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S02]}
+          - {id: S02, name: "Select the Bell icon. - Approve Journal", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S03]}
+          - {id: S03, name: "Select Notification Link, review Journal Information, then select Approve. - Approve Journal", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S04]}
+          - {id: S04, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S05]}
+          - {id: S05, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S06]}
+          - {id: S06, name: "Select Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S07]}
+          - {id: S07, name: "Select Task Panel.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S08]}
+          - {id: S08, name: "Select Manage Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S09]}
+          - {id: S09, name: "Enter the Journal Name or Journal Batch Name, then select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S10]}
+          - {id: S10, name: "Select Journal Name Link.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S11]}
+          - {id: S11, name: "Update the necessary information under the Journal Batch, Journal and Journal Line sections.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S12]}
+          - {id: S12, name: "Select Batch Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S13]}
+          - {id: S13, name: "Select Request Approval.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S14]}
+          - {id: S14, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S15]}
+          - {id: S15, name: "Select the Bell icon. -", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [S16]}
+          - {id: S16, name: "Select Notification link to view journal information. Review journal information and select Reject button, then in the popup window select Submit to reject journal. -", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_13, next: [E01]}
+          - {id: E01, name: "Reject Journal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_13}
+      - id: GLG-JNL-14
+        name: "Reverse Journal Entry"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (May update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_jnl_14
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Reverse Journal Entry", type: startEvent, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S02]}
+          - {id: S02, name: "This case tests the creation of a reversing journal entry for the oracle general ledger system. Entries can be reversed to either the current or a subsequent period. Note: Only posted journals can be reversed.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S04]}
+          - {id: S04, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S05]}
+          - {id: S05, name: "Select Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S06]}
+          - {id: S06, name: "Select Task Panel.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S07]}
+          - {id: S07, name: "Select Manage Journals.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S08]}
+          - {id: S08, name: "Enter the Journal Name and Journal Batch Name, then select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S09]}
+          - {id: S09, name: "Select Journal Name Link.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S10]}
+          - {id: S10, name: "Select Show More. Following tabs will appear: Journal Control Total Sequencing Reversal", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S11]}
+          - {id: S11, name: "Select Reversal.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S12]}
+          - {id: S12, name: "Verify Reversal Period. Change the Reversal Period and Reversal Method as applicable.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S13]}
+          - {id: S13, name: "Select Save.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S14]}
+          - {id: S14, name: "Select Batch Actions.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S15]}
+          - {id: S15, name: "Select Reverse.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S16]}
+          - {id: S16, name: "Enter Reversal Period and Method, then select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S17]}
+          - {id: S17, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [S18]}
+          - {id: S18, name: "Select Cancel.", type: userTask, lane: GL_MGR, ref: sg_glg_jnl_14, next: [E01]}
+          - {id: E01, name: "Reverse Journal Entry complete", type: endEvent, lane: GL_MGR, ref: sg_glg_jnl_14}
+
+  - id: GLG-CLS
+    name: Close and Reconciliation
+    chapter: 3
+    page: 90
+    processes:
+      - id: GLG-CLS-01
+        name: Prepare and Run the Close Cycle
+        page: 90
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Close checklist, period readiness, review of open items and posting controls; confirm the business close calendar and who owns the sign-off steps from AP, AR and Payroll."
+        steps:
+          - {id: S01, name: "Check dependencies from AP, AR, payroll and assets", type: startEvent, lane: GL_MGR, page: 90, next: [S02]}
+          - {id: S02, name: "Confirm period ready status and open items", type: userTask, lane: GL_MGR, page: 90, next: [S03]}
+          - {id: S03, name: "Run close and review control checklist", type: serviceTask, lane: SYS_GL, page: 90, app_service: Period Close, next: [S04]}
+          - {id: S04, name: "Approve close and lock the period", type: userTask, lane: GL_MGR, page: 90, next: [E01]}
+          - {id: E01, name: "Close cycle completed", type: endEvent, lane: GL_MGR, page: 90}
+      - id: GLG-CLS-02
+        name: Reconcile General Ledger Balances
+        page: 115
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Daily and month-end balancing, reconciliation control and posting to summary totals; this is the main control point for processes feeding the ledger from payroll, AP and AR."
+        steps:
+          - {id: S01, name: "Pull subledger and ledger balances for review", type: startEvent, lane: GL_MGR, page: 115, next: [S02]}
+          - {id: S02, name: "Match balances and identify variances", type: userTask, lane: GL_MGR, page: 115, next: [S03]}
+          - {id: S03, name: "Investigate and clear variances", type: userTask, lane: GL_MGR, page: 115, next: [E01]}
+          - {id: E01, name: "Reconciliations approved and balanced", type: endEvent, lane: GL_MGR, page: 115}
+      - id: GLG-CLS-03
+        name: Maintain Period-End Adjustments
+        page: 122
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Manual period-end entries and corrections after close; confirm whether the business uses recurring journals or a strict month-end adjustment workflow."
+        steps:
+          - {id: S01, name: "Identify required period-end adjustment", type: startEvent, lane: GL_MGR, page: 122, next: [S02]}
+          - {id: S02, name: "Prepare recurring or one-off journal entry", type: userTask, lane: GL_MGR, page: 122, next: [S03]}
+          - {id: S03, name: "Approve and post adjustment", type: userTask, lane: GL_MGR, page: 122, next: [E01]}
+          - {id: E01, name: "Adjustment posted and retained for audit trail", type: endEvent, lane: GL_MGR, page: 122}
+      - id: GLG-CLS-04
+        name: "Close General Ledger Period"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_cls_04
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. For the Month End Close that also covers Dynamics 365 Commerce, Octave EAM and POSSE as subledgers, see XAP-FIN-MEC-01 (proposal, 2026-10-19); this row is not changed."
+        steps:
+          - {id: S01, name: "Start: Close General Ledger Period", type: startEvent, lane: GL_MGR, ref: sg_glg_cls_04, next: [S02]}
+          - {id: S02, name: "All subledgers must be closed before attempting GL period close.IF the period close exception reports completes in Success status, open the output file and check for any exceptions. IF there are no exceptions, then the report will be blank and it is good to proceed for period close. IF the program completes in warning or error, then verify both the log file and output file to determine the exception and take action to correct the exception. Once correction actions are completed, run the exception report until all the exception are cleared from the report before the period can be closed. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S03]}
+          - {id: S03, name: "Select Navigator. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S04]}
+          - {id: S04, name: "Select General Accounting. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S05]}
+          - {id: S05, name: "Select Period Close. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S06]}
+          - {id: S06, name: "Select Task Panel. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S07]}
+          - {id: S07, name: "Select Manage Accounting Periods. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S08]}
+          - {id: S08, name: "Select the Ledger that is to be modified. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S09]}
+          - {id: S09, name: "Highlight the period, then select Close Period button. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S10]}
+          - {id: S10, name: "Select Refresh Icon to verify that the period status changed. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S11]}
+          - {id: S11, name: "Select Done. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S12]}
+          - {id: S12, name: "To Close Multiple Periods, select below next button. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S13]}
+          - {id: S13, name: "Select the Ledger that is to be modified. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S14]}
+          - {id: S14, name: "Highlight the periods using Ctrl or Shift to multi-select, then select the Close Period button. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S15]}
+          - {id: S15, name: "To verify that the period status changed, select the Refresh button. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S16]}
+          - {id: S16, name: "Select Done. Close Period", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S17]}
+          - {id: S17, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S18]}
+          - {id: S18, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S19]}
+          - {id: S19, name: "Select Period Close.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S20]}
+          - {id: S20, name: "Select Task Panel.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S21]}
+          - {id: S21, name: "Select Manage Accounting Periods.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S22]}
+          - {id: S22, name: "Highlight all the ledgers under the Ledger, then select the Close Current Period button.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S23]}
+          - {id: S23, name: "To verify that the period status changed, select the Refresh button.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [S24]}
+          - {id: S24, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_04, next: [E01]}
+          - {id: E01, name: "Close General Ledger Period complete", type: endEvent, lane: GL_MGR, ref: sg_glg_cls_04}
+      - id: GLG-CLS-05
+        name: "Generate and Post Receipt Accounting Accruals"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_cls_05
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Generate and Post Receipt Accounting Accruals", type: startEvent, lane: GL_MGR, ref: sg_glg_cls_05, next: [S02]}
+          - {id: S02, name: "1. PO with receipt that is not fully invoiced must be available, 2. PO matched invoice in validated, approved and accounted status must be available, 3. Un invoiced PO Receipts must be available, As part of business process - this will be run as part of GL closure activity (these can be run at any point in time but one last final run to be executed after Ap period closure), However for testing it can be run anytime.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S04]}
+          - {id: S04, name: "Select Tools.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S05]}
+          - {id: S05, name: "Select Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S06]}
+          - {id: S06, name: "Select Schedule New Process.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S07]}
+          - {id: S07, name: "Enter Name as Transfer Transactions from Receiving to Costing and then press Enter from your keyborad.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S08]}
+          - {id: S08, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S09]}
+          - {id: S09, name: "Select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S10]}
+          - {id: S10, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S11]}
+          - {id: S11, name: "Select Schedule New Process.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S12]}
+          - {id: S12, name: "Enter Name as Transfer Costs to Cost Management and then press Enter from your keyboard.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S13]}
+          - {id: S13, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S14]}
+          - {id: S14, name: "Select the Business Unit and choose the last date of the current month for Cutoff Date field.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S15]}
+          - {id: S15, name: "Select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S16]}
+          - {id: S16, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S17]}
+          - {id: S17, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S18]}
+          - {id: S18, name: "Select Supply Chain Execution.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S19]}
+          - {id: S19, name: "Select Receipt Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S20]}
+          - {id: S20, name: "Select Create Uninvoiced Receipt Accruals.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S21]}
+          - {id: S21, name: "Select a value for Bill to Business Unit field.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S22]}
+          - {id: S22, name: "Select Accrual Run Mode as Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S23]}
+          - {id: S23, name: "Select the current month for Accounting Period field.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S24]}
+          - {id: S24, name: "Select the last date of the current month and then select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S25]}
+          - {id: S25, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S26]}
+          - {id: S26, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S27]}
+          - {id: S27, name: "Select Tools.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S28]}
+          - {id: S28, name: "Select Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S29]}
+          - {id: S29, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S30]}
+          - {id: S30, name: "Select Supply Chain Execution.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S31]}
+          - {id: S31, name: "Select Receipt Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S32]}
+          - {id: S32, name: "Select Create Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S33]}
+          - {id: S33, name: "Enter the parameters as mentioned below: Select Subledger Application as Receipt Accounting, Select Ledge as US USD PRIMARY, Select the last date of your current month in End Date field, Select Accounting Mode as Final, Select Process Events as All, Select Report Style as Summary.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S34]}
+          - {id: S34, name: "Select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S35]}
+          - {id: S35, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S36]}
+          - {id: S36, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S37]}
+          - {id: S37, name: "Select Tools.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S38]}
+          - {id: S38, name: "Select Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S39]}
+          - {id: S39, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S40]}
+          - {id: S40, name: "Select Supply Chain Execution.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S41]}
+          - {id: S41, name: "Select Receipt Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S42]}
+          - {id: S42, name: "Select Receipt Accounting Distributions.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S43]}
+          - {id: S43, name: "Select Period End Accrual Purchases.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S44]}
+          - {id: S44, name: "Select Final accounted.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S45]}
+          - {id: S45, name: "Search and find your Source Document Number.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S46]}
+          - {id: S46, name: "Enable the checkbox for your document number and then select View Details.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S47]}
+          - {id: S47, name: "Here you can review all the details of your purchase order. And then select Close (X).", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [S48]}
+          - {id: S48, name: "Enable the checkbox for your document number and then select Export icon.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_05, next: [E01]}
+          - {id: E01, name: "Generate and Post Receipt Accounting Accruals complete", type: endEvent, lane: GL_MGR, ref: sg_glg_cls_05}
+      - id: GLG-CLS-06
+        name: "Open General Ledger Period"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_cls_06
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Open General Ledger Period", type: startEvent, lane: GL_MGR, ref: sg_glg_cls_06, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Period Close > Tasks > Manage Accounting Periods", type: userTask, lane: GL_MGR, ref: sg_glg_cls_06, next: [S03]}
+          - {id: S03, name: "Select on the Ledger that is to be modified.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_06, next: [S04]}
+          - {id: S04, name: "Select the Period.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_06, next: [S05]}
+          - {id: S05, name: "Select Open Period.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_06, next: [S06]}
+          - {id: S06, name: "Select Refresh Icon to verify that the period status changed.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_06, next: [S07]}
+          - {id: S07, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_06, next: [E01]}
+          - {id: E01, name: "Open General Ledger Period complete", type: endEvent, lane: GL_MGR, ref: sg_glg_cls_06}
+      - id: GLG-CLS-07
+        name: "Perform Accrual Reversal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (v2, 2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_cls_07
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Perform Accrual Reversal", type: startEvent, lane: GL_MGR, ref: sg_glg_cls_07, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process > Dropdown", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S03]}
+          - {id: S03, name: "Select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S04]}
+          - {id: S04, name: "Enter Create accrual reversal accounting and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S05]}
+          - {id: S05, name: "Select Create Accrual Reversal Accounting and then select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S06]}
+          - {id: S06, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S07]}
+          - {id: S07, name: "Enter the required parameters. Enter optional parameters to restrict the selection. Select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S08]}
+          - {id: S08, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S09]}
+          - {id: S09, name: "Select Refresh icon to see updated status of the process. Create Accrual Reversal Accounting Report process should be tagged as 'Succeeded'.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S10]}
+          - {id: S10, name: "Select the Create Accrual Reversal Accounting Report.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [S11]}
+          - {id: S11, name: "Select Republish Button. Select the Gear Icon then select Export > PDF or Excel (*.xlsx).", type: userTask, lane: GL_MGR, ref: sg_glg_cls_07, next: [E01]}
+          - {id: E01, name: "Perform Accrual Reversal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_cls_07}
+      - id: GLG-CLS-08
+        name: "Perform Month End Period Close"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_cls_08
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. For the Month End Close that also covers Dynamics 365 Commerce, Octave EAM and POSSE as subledgers, see XAP-FIN-MEC-01 (proposal, 2026-10-19); this row is not changed."
+        steps:
+          - {id: S01, name: "Start: Perform Month End Period Close", type: startEvent, lane: GL_MGR, ref: sg_glg_cls_08, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Task Panel > Manage Journals", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S03]}
+          - {id: S03, name: "In the search Region, populate the necessary parameters. For Batch Status, select 'Unposted', then select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S04]}
+          - {id: S04, name: "Select the journal batch line to be posted and select 'Post Batch' button.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S05]}
+          - {id: S05, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S06]}
+          - {id: S06, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S07]}
+          - {id: S07, name: "Select Tools.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S08]}
+          - {id: S08, name: "Select Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S09]}
+          - {id: S09, name: "Select Schedule New Process.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S10]}
+          - {id: S10, name: "Search \"Subledger Period Close Exceptions Report\" then select enter button in keyboard and select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S11]}
+          - {id: S11, name: "Populate process detail parameters, then select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S12]}
+          - {id: S12, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S13]}
+          - {id: S13, name: "Select the Refresh Icon to see updated status.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S14]}
+          - {id: S14, name: "Select the Subledger Period Close Exceptions Report process.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S15]}
+          - {id: S15, name: "Select Republish button.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S16]}
+          - {id: S16, name: "Select the gear icon then select \"Export\" > PDF or Excel (*.xlsx).", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S17]}
+          - {id: S17, name: "Review the report and check whether there Unprocessed or Invalid journals under the Report Summary. Do the necessary actions to process or correct said transactions for posting to GL then repeat steps 8 to 15 until all transactions have been processed to GL.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [S18]}
+          - {id: S18, name: "This competes the guide.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_08, next: [E01]}
+          - {id: E01, name: "Perform Month End Period Close complete", type: endEvent, lane: GL_MGR, ref: sg_glg_cls_08}
+      - id: GLG-CLS-09
+        name: "Submit Trial Balance Report"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_cls_09
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Submit Trial Balance Report", type: startEvent, lane: GL_MGR, ref: sg_glg_cls_09, next: [S02]}
+          - {id: S02, name: "List of Standard General Ledger Reports - Account Analysis R eport - G eneral Ledger Account Details Report - Journals Da y Book Report - T rial Balance Report - Journals R eport - Journals Da y Book Report - Sub ledger Period Close Exceptions Report", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S04]}
+          - {id: S04, name: "Select Tools.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S05]}
+          - {id: S05, name: "Select Scheduled Processes.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S06]}
+          - {id: S06, name: "Select Schedule New Process.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S07]}
+          - {id: S07, name: "Select Dropdown.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S08]}
+          - {id: S08, name: "Select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S09]}
+          - {id: S09, name: "Enter Standard Reports Name and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S10]}
+          - {id: S10, name: "Select appropriate standard report line then select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S11]}
+          - {id: S11, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S12]}
+          - {id: S12, name: "Enter the required parameters. Enter optional parameters to restrict the selection. Select Submit.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S13]}
+          - {id: S13, name: "Select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S14]}
+          - {id: S14, name: "Select Refresh Icon to see updated status of the process. Standard Report process should be tagged as 'Succeeded'.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S15]}
+          - {id: S15, name: "Select the Standard Report process line.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S16]}
+          - {id: S16, name: "Select Republish Button.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [S17]}
+          - {id: S17, name: "Click the Gear Icon then select Export > PDF or Excel (*.xlsx).", type: userTask, lane: GL_MGR, ref: sg_glg_cls_09, next: [E01]}
+          - {id: E01, name: "Submit Trial Balance Report complete", type: endEvent, lane: GL_MGR, ref: sg_glg_cls_09}
+      - id: GLG-CLS-10
+        name: "Upload Budget Through Worksheets"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_cls_10
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Upload Budget Through Worksheets", type: startEvent, lane: GL_MGR, ref: sg_glg_cls_10, next: [S02]}
+          - {id: S02, name: "To install the Oracle ADF Desktop Integration Add-In for Excel, you must have the appropriate Excel and Windows version Close ALL Excel files Click Navigator > Tools > Download Desktop Integration to download the installer file. Run the adfdi-excel-addin-installer-current-user.msi installer just like you would run any program that you install on your computer. Run Excel once to complete the installation.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S04]}
+          - {id: S04, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S05]}
+          - {id: S05, name: "Select General Accounting Dashboard.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S06]}
+          - {id: S06, name: "Select Tasks.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S07]}
+          - {id: S07, name: "Select Create Budgets in Spreadsheet.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S08]}
+          - {id: S08, name: "\"Yes (B). The program will log into Oracle to determine the data access for the user. A dialogue box opens to connect to the server which helps user to Login Click Yes to connect.\" \"Save Spreadsheet. File > Save Upon logging into the system, ADFDI will create a journal spreadsheet ready for entry. Save the spreadsheet for current or future use.\" \"Process Header Journal Information. Enter the header information for the journal. \" \"Process Line Budget Information. Enter the Budget line information, i.e. journal entry.\" Upload. Click on Submit (B) to upload the Budgets", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S09]}
+          - {id: S09, name: "Select Tasks.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [S10]}
+          - {id: S10, name: "Select Inquire on Detail Balances.", type: userTask, lane: GL_MGR, ref: sg_glg_cls_10, next: [E01]}
+          - {id: E01, name: "Upload Budget Through Worksheets complete", type: endEvent, lane: GL_MGR, ref: sg_glg_cls_10}
+
+  - id: GLG-INT
+    name: Subledger and Reporting Integration
+    chapter: 4
+    page: 130
+    processes:
+      - id: GLG-INT-01
+        name: Synchronise Subledger Accounting and Reporting
+        page: 130
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "General Ledger and subledger accounting handoffs during posting, summarisation and reporting; confirm the business's reporting model and any custom drill-down requirements."
+        steps:
+          - {id: S01, name: "Confirm source subledger transactions are complete", type: startEvent, lane: GL_MGR, page: 130, next: [S02]}
+          - {id: S02, name: "Run accounting and summarisation process", type: serviceTask, lane: SYS_GL, page: 130, app_service: Subledger Accounting, next: [S03]}
+          - {id: S03, name: "Review posted balances and drill-down detail", type: userTask, lane: GL_MGR, page: 130, next: [E01]}
+          - {id: E01, name: "Data synchronized for reporting", type: endEvent, lane: GL_MGR, page: 130}
+      - id: GLG-INT-02
+        name: Manage Financial Reporting and Drill-Down
+        page: 147
+        node_type: process
+        primary_role: GL_MGR
+        relevance: standard
+        status: l4-draft
+        notes: "Reporting requirements, financial statement roll-ups and account analysis; connect to the business reporting packs and statutory summary obligations."
+        steps:
+          - {id: S01, name: "Select reporting period, ledgers and segments", type: startEvent, lane: GL_MGR, page: 147, next: [S02]}
+          - {id: S02, name: "Generate reports and review balances by segment", type: userTask, lane: GL_MGR, page: 147, next: [S03]}
+          - {id: S03, name: "Approve or adjust the financial pack and distribute it", type: userTask, lane: GL_MGR, page: 147, next: [E01]}
+          - {id: E01, name: "Reporting pack approved", type: endEvent, lane: GL_MGR, page: 147}
+      - id: GLG-INT-03
+        name: "Generate Financial Reports from Reporting Center"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_int_03
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Generate Financial Reports from Reporting Center", type: startEvent, lane: GL_MGR, ref: sg_glg_int_03, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Others > Financial Reporting Center > All", type: userTask, lane: GL_MGR, ref: sg_glg_int_03, next: [S03]}
+          - {id: S03, name: "Search the report: 'Balance Sheet and Income Statement' on the list.", type: userTask, lane: GL_MGR, ref: sg_glg_int_03, next: [S04]}
+          - {id: S04, name: "Select the Balance Sheet Report link.", type: userTask, lane: GL_MGR, ref: sg_glg_int_03, next: [S05]}
+          - {id: S05, name: "Select the AccountingPeriod button, In the new popup window you can expand Year and Qtr, and select respective accounting period (Ex: May-26) and then select OK.", type: userTask, lane: GL_MGR, ref: sg_glg_int_03, next: [S06]}
+          - {id: S06, name: "At the top left corner, select the drop-down field and select Export to Excel.", type: userTask, lane: GL_MGR, ref: sg_glg_int_03, next: [S07]}
+          - {id: S07, name: "Repeat the same steps for Profit & Loss report.", type: userTask, lane: GL_MGR, ref: sg_glg_int_03, next: [E01]}
+          - {id: E01, name: "Generate Financial Reports from Reporting Center complete", type: endEvent, lane: GL_MGR, ref: sg_glg_int_03}
+      - id: GLG-INT-04
+        name: "Post Journal From Subledger"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2024); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_int_04
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Post Journal From Subledger", type: startEvent, lane: GL_MGR, ref: sg_glg_int_04, next: [S02]}
+          - {id: S02, name: "There must be journals from subledgers in GL with unposted status. IF not this uscases may be skipped.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [S03]}
+          - {id: S03, name: "Select Navigator.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [S04]}
+          - {id: S04, name: "Select General Accounting.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [S05]}
+          - {id: S05, name: "Select Period Close.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [S06]}
+          - {id: S06, name: "Select Refresh for querying.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [S07]}
+          - {id: S07, name: "Select Outstanding Subledger transactions.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [S08]}
+          - {id: S08, name: "Select ledger, Acc period, Source and Submit Subledger Period close report.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [S09]}
+          - {id: S09, name: "If unaccounted and not transferred records exists submit post subledger journal program.", type: userTask, lane: GL_MGR, ref: sg_glg_int_04, next: [E01]}
+          - {id: E01, name: "Post Journal From Subledger complete", type: endEvent, lane: GL_MGR, ref: sg_glg_int_04}
+      - id: GLG-INT-05
+        name: "Review Journal from Accounts Payable"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (June update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_int_05
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Journal from Accounts Payable", type: startEvent, lane: GL_MGR, ref: sg_glg_int_05, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Task Panel > Manage Journals", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S03]}
+          - {id: S03, name: "Enter the Journal name or Journal Batch name and select Search. Note: Select Source as Payables.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S04]}
+          - {id: S04, name: "Select Journal Name Link, journal batch should be payables.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S05]}
+          - {id: S05, name: "Select Amount Link under journal lines section.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S06]}
+          - {id: S06, name: "Select View Transaction button.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S07]}
+          - {id: S07, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S08]}
+          - {id: S08, name: "Select View Journal Entry.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S09]}
+          - {id: S09, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S10]}
+          - {id: S10, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S11]}
+          - {id: S11, name: "Select Cancel.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S12]}
+          - {id: S12, name: "Select Expand Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S13]}
+          - {id: S13, name: "In Source dropdown, select Receivables and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S14]}
+          - {id: S14, name: "Review Journal batch Receivables.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S15]}
+          - {id: S15, name: "Select Expand Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S16]}
+          - {id: S16, name: "In Source dropdown, select Projects and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S17]}
+          - {id: S17, name: "Review Journal batch Projects.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S18]}
+          - {id: S18, name: "Select Expand Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S19]}
+          - {id: S19, name: "In Source dropdown, select Cash Management and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [S20]}
+          - {id: S20, name: "Review Journal batch Cash Management.", type: userTask, lane: GL_MGR, ref: sg_glg_int_05, next: [E01]}
+          - {id: E01, name: "Review Journal from Accounts Payable complete", type: endEvent, lane: GL_MGR, ref: sg_glg_int_05}
+      - id: GLG-INT-06
+        name: "Review Journal from Various Subledgers"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_int_06
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Journal from Various Subledgers", type: startEvent, lane: GL_MGR, ref: sg_glg_int_06, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Task Panel > Manage Journals", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S03]}
+          - {id: S03, name: "Enter the Journal name or Journal Batch name and select Search. Note: Select Source as Payables.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S04]}
+          - {id: S04, name: "Select Journal Name Link, journal batch should be payables.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S05]}
+          - {id: S05, name: "Select Amount Link under journal lines section.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S06]}
+          - {id: S06, name: "Select View Transaction button.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S07]}
+          - {id: S07, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S08]}
+          - {id: S08, name: "Select View Journal Entry.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S09]}
+          - {id: S09, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S10]}
+          - {id: S10, name: "Select Done.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S11]}
+          - {id: S11, name: "Select Cancel.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S12]}
+          - {id: S12, name: "Select Expand Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S13]}
+          - {id: S13, name: "In Source dropdown, select Receivables and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S14]}
+          - {id: S14, name: "Review Journal batch Receivables.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S15]}
+          - {id: S15, name: "Select Expand Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S16]}
+          - {id: S16, name: "In Source dropdown, select Projects and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S17]}
+          - {id: S17, name: "Review Journal batch Projects.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S18]}
+          - {id: S18, name: "Select Expand Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S19]}
+          - {id: S19, name: "In Source dropdown, select Cash Management and select Search.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [S20]}
+          - {id: S20, name: "Review Journal batch Cash Management.", type: userTask, lane: GL_MGR, ref: sg_glg_int_06, next: [E01]}
+          - {id: E01, name: "Review Journal from Various Subledgers complete", type: endEvent, lane: GL_MGR, ref: sg_glg_int_06}
+      - id: GLG-INT-07
+        name: "Review Receipt Accounting Journal"
+        node_type: process
+        primary_role: GL_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (June update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_glg_int_07
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Receipt Accounting Journal", type: startEvent, lane: GL_MGR, ref: sg_glg_int_07, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > General Accounting > Journals > Task Panel > Manage Journals", type: userTask, lane: GL_MGR, ref: sg_glg_int_07, next: [S03]}
+          - {id: S03, name: "Enter the Journal name or Journal Batch name, and then select Search. Note: Select Receipt Accounting from Source drop-down.", type: userTask, lane: GL_MGR, ref: sg_glg_int_07, next: [S04]}
+          - {id: S04, name: "Select the Journal name link.", type: userTask, lane: GL_MGR, ref: sg_glg_int_07, next: [S05]}
+          - {id: S05, name: "Review the Journal Batch, Journal and Journal Lines details. For reviewing the batches created as part of \"generate post receipt accrual\", search for journals both in the current and next period.", type: userTask, lane: GL_MGR, ref: sg_glg_int_07, next: [E01]}
+          - {id: E01, name: "Review Receipt Accounting Journal complete", type: endEvent, lane: GL_MGR, ref: sg_glg_int_07}

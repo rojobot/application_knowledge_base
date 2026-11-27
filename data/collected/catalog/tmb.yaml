@@ -1,0 +1,1610 @@
+# Process catalog -- Talent Management Base (TMB). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: TMB
+  name: Talent Management Base
+  product: Oracle Fusion Cloud Talent Management
+  title: Implementing Talent Management Base
+  target_release: unversioned
+  source_release: unversioned
+  source_doc: https://docs.oracle.com/en/cloud/saas/talent-management/faitm/implementing-talent-management-base.pdf
+  source_part_no: G34432-02
+  source_file: faitm_implementing-talent-management-base.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/talent-management/faitm/index.html
+  version_note: 'Skeleton built 2026-10-20 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Release assumption: latest available at build
+    time (the 27A URLs return the docs landing page, so unversioned). Configuring and Extending Applications is cited as ref
+    cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: TMB-OVE
+  name: Overview
+  chapter: 1
+  page: 1
+  processes:
+  - id: TMB-OVE-01
+    name: 'Implementing Talent Management Base: Guide Overview'
+    page: 1
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The overview is a table of setup tasks grouped by task list; the order shown follows the table and the source does not state it as a mandatory sequence. Where-to-find-information references are not modelled."
+    steps:
+      - {id: S01, name: Implementation of Talent Management Base begins, type: startEvent, lane: APP_IMPL, page: 1, notes: Sign in as a user with the Application Implementation Consultant role and opt into the offerings that apply. Other users need the Functional Setup User role plus the roles for specific setup activities, next: [S02]}
+      - {id: S02, name: "Complete the prerequisite tasks: Manage Geographies, Select Address Style and Address Validation, Manage Currencies", type: userTask, lane: APP_IMPL, page: 1, notes: Done in the Setup and Maintenance work area. Geographies can be loaded from Loqate where data exists for the country, next: [S03]}
+      - {id: S03, name: "Set up enterprise structures: Manage Enterprise HCM Information, Manage Legal Addresses, Manage Legislative Data Groups, Manage Legal Entity, Manage Legal Entity HCM Information, Manage Legal Jurisdictions", type: userTask, lane: APP_IMPL, page: 2, notes: Legal addresses must exist before legal entities. Define at least one legislative data group for each country the enterprise operates in, next: [S04]}
+      - {id: S04, name: "Define enterprise structures for HCM: Manage Legal Reporting Units and create reference data sets and business units", type: userTask, lane: APP_IMPL, page: 2, next: [S05]}
+      - {id: S05, name: "Define reference data sharing: Manage Reference Data Sets, Manage Business Units, Manage Business Unit Set Assignment", type: userTask, lane: APP_IMPL, page: 3, next: [S06]}
+      - {id: S06, name: "Set up workforce structures: Manage Location, Manage Departments, Manage Jobs, Manage Actions", type: userTask, lane: APP_IMPL, page: 3, next: [S07]}
+      - {id: S07, name: "Define person and employment record values: Manage Action Reasons, Person Types, Person Name Formats, Person Name Styles, Assignment Statuses, Common Lookups", type: userTask, lane: APP_IMPL, page: 3, notes: Common lookups are the employment-related ones with user or extensible configuration levels, next: [E01]}
+      - {id: E01, name: Talent Management Base setup tasks completed, type: endEvent, lane: APP_IMPL, page: 4, notes: "Security setup is covered by Securing HCM and Securing Reference for HCM, not in this guide"}
+  - id: TMB-OVE-02
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields,
+      page layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: TMB-ENS
+  name: Enterprise Structures
+  chapter: 2
+  page: 5
+  processes:
+  - id: TMB-ENS-01
+    name: Overview of Enterprise Structures
+    page: 5
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-ENS-02
+    name: Model Your Enterprise Management Structure
+    page: 8
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: worked scenario of enterprise modelling decisions, no task sequence. Confirm at review."
+  - id: TMB-ENS-03
+    name: Guidelines for Configuring Global Enterprises
+    page: 11
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-ENS-04
+    name: Design an Enterprise Configuration
+    page: 12
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: worked scenario of enterprise configuration analysis, no task sequence. Confirm at review."
+  - id: TMB-ENS-05
+    name: Enterprise Information for Non-HCM Users
+    page: 13
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: one-sentence note on what the Manage Enterprise HCM Information task contains for non-HCM users. Confirm at review."
+- id: TMB-LEB
+  name: Legal Entities, Business Units, and Reference Data Sets
+  chapter: 3
+  page: 15
+  processes:
+  - id: TMB-LEB-01
+    name: Overview of Legal Entities, Business Units, and Divisions
+    page: 15
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-LEB-02
+    name: Overview
+    page: 15
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-LEB-03
+    name: Model Legal Entities
+    page: 16
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: considerations for modelling legal entities, no task sequence. Confirm at review."
+  - id: TMB-LEB-04
+    name: Overview of Legal Jurisdiction and Authorities
+    page: 19
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-LEB-05
+    name: Jurisdictions
+    page: 19
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: definition of jurisdiction types, steps are in TMB-LEB-07. Confirm at review."
+  - id: TMB-LEB-06
+    name: Legal Authorities
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: definition of legal authorities, steps are in TMB-LEB-07. Confirm at review."
+  - id: TMB-LEB-07
+    name: Create Legal Jurisdictions, Addresses and Authorities
+    page: 20
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Legal jurisdictions, addresses and authorities are needed for legal entity registrations", type: startEvent, lane: HR_APP_ADMIN, page: 20, notes: Used by Oracle Fusion Tax and Oracle Fusion Payroll, next: [S02]}
+      - {id: S02, name: Create the legal jurisdiction in Manage Legal Jurisdictions, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: "Name, Territory, Legislative Category, Identifying (the first jurisdiction a legal entity must register with), optional start and end dates, Legal Entity Registration Code, Legal Reporting Unit Registration Code, optional Legal Functions", next: [S03]}
+      - {id: S03, name: Create the legal address in Manage Legal Address, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: "Country, address lines, postal code, geography, optional time zone. Legal addresses must exist before legal entities are created (p.38)", next: [S04]}
+      - {id: S04, name: Create the legal authority in Manage Legal Authorities, type: userTask, lane: HR_APP_ADMIN, page: 21, notes: "Name and Tax Authority Type, then the authority's address (site number is assigned automatically) and optional address purposes with from and to dates (p.21-22). Authorities are not mandatory in HCM but are recommended and referenced on statutory reports (p.20)", next: [E01]}
+      - {id: E01, name: "Jurisdictions, addresses and authorities defined", type: endEvent, lane: HR_APP_ADMIN, page: 22}
+  - id: TMB-LEB-08
+    name: Create Legal Entities, Registrations, and Reporting Units
+    page: 22
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A registered company must be recorded as a legal entity, type: startEvent, lane: HR_APP_ADMIN, page: 22, notes: "Prerequisite: the legal address and identifying jurisdiction already exist (LEB-07)", next: [S02]}
+      - {id: S02, name: Create the legal entity in Manage Legal Entity, type: userTask, lane: HR_APP_ADMIN, page: 22, notes: "Country, Name, Legal Entity Identifier, optional dates. Tick Payroll statutory unit and/or Legal employer where they apply; if it is not a PSU, select the PSU that reports payroll tax on its behalf", next: [S03]}
+      - {id: S03, name: "Enter registration information: jurisdiction, legal address, place of registration, EIN or TIN and registration number", type: userTask, lane: HR_APP_ADMIN, page: 23, next: [S04]}
+      - {id: S04, name: Set the task scope to the new legal entity, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Select the scope on the Manage Legal Entity page, Select and Add, Apply and Go to Task", next: [S05]}
+      - {id: S05, name: "Add a further registration?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 23, notes: "A registration with the legal entity's name is created by default", next: [{to: S06, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S06, name: Create the registration in Manage Legal Entity Registrations, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Jurisdiction, registered address and name, optional alternate name, registration number, issuing authority and dates", next: [S07]}
+      - {id: S07, name: "Add or change legal reporting units?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 23, notes: "A legal reporting unit with the entity's name is created automatically", next: [{to: S08, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S08, name: Create the legal reporting unit in Manage Legal Reporting Unit, type: userTask, lane: HR_APP_ADMIN, page: 23, notes: "Territory, name, registration information, jurisdiction, Main Legal Reporting Unit Yes only for a new main unit, and the main effective start date", next: [E01]}
+      - {id: E01, name: "Legal entity, registrations and reporting units recorded", type: endEvent, lane: HR_APP_ADMIN, page: 24}
+  - id: TMB-LEB-09
+    name: Legislative Data Groups
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: definition of legislative data groups, no task sequence. Confirm at review."
+  - id: TMB-LEB-10
+    name: How Legal Employers Work with Payroll Statutory Units and Tax Reporting Units
+    page: 24
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: relationships between legal employers, PSUs and tax reporting units. Confirm at review."
+  - id: TMB-LEB-11
+    name: Examples of HCM Organization Models
+    page: 25
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: model descriptions with figures, no task sequence. Confirm at review."
+  - id: TMB-LEB-12
+    name: Examples of Creating Calculation Cards for Deductions at Different Levels
+    page: 31
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: examples of where to hold calculation cards, no task sequence. Confirm at review."
+  - id: TMB-LEB-13
+    name: Business Units
+    page: 32
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: business unit definition and uses, no task sequence. Confirm at review."
+  - id: TMB-LEB-14
+    name: How Business Units Work with Reference Data Sets
+    page: 33
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept with worked example of reference data set assignment, no task sequence. Confirm at review."
+  - id: TMB-LEB-15
+    name: Associate Business Unit with Legal Employer
+    page: 36
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Business units must be filtered by legal employer, type: startEvent, lane: HR_APP_ADMIN, page: 36, notes: "Applies to responsive pages that have implemented the feature. Prerequisite: the business units already exist", next: [S02]}
+      - {id: S02, name: Add the Associated Business Units context to the Legal Employer page in Manage Extensible Flexfields, type: userTask, lane: HR_APP_ADMIN, page: 36, notes: "Edit Organization Information EFF, Organization category, Legal Employer, select the Associated Business Units context, Pages tab, Select and Add the context, Save and Close", next: [S03]}
+      - {id: S03, name: Deploy the Organization Information flexfield, type: userTask, lane: HR_APP_ADMIN, page: 36, next: [S04]}
+      - {id: S04, name: Open Manage Legal Entity HCM Information and select the legal employer, type: userTask, lane: HR_APP_ADMIN, page: 37, notes: "My Client Groups > Quick Actions > Workforce Structures", next: [S05]}
+      - {id: S05, name: "Choose Edit > Update or Correct and add each business unit with Add Row", type: userTask, lane: HR_APP_ADMIN, page: 37, notes: "The same business unit cannot be added twice to one legal employer, but can be associated with several. The list shows active and inactive units in name order", next: [S06]}
+      - {id: S06, name: Submit, type: userTask, lane: HR_APP_ADMIN, page: 37, next: [E01]}
+      - {id: E01, name: Business units associated with the legal employer, type: endEvent, lane: HR_APP_ADMIN, page: 37, notes: A legal employer needs at least one associated business unit for the filter to work}
+  - id: TMB-LEB-16
+    name: FAQs for Legal Entities, Business Units, and Reference Data Sets
+    page: 37
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TMB-ESC
+  name: Enterprise Structures Configurator (ESC)
+  chapter: 4
+  page: 43
+  processes:
+  - id: TMB-ESC-01
+    name: How You Establish Enterprise Structures Using the Enterprise Structures Configurator
+    page: 43
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: An enterprise structure must be established with the guided interview, type: startEvent, lane: HR_APP_ADMIN, page: 43, notes: "Requires the Enterprise Structures Guided Flow feature selected for the offering on Configure Offerings. Without it, set up the structure with the individual tasks and no scenarios can be compared", next: [S02]}
+      - {id: S02, name: "Establish Enterprise Structures: enter the primary industry, then create divisions, legal entities, business units and reference data sets", type: userTask, lane: HR_APP_ADMIN, page: 44, notes: Several configurations can be created and compared until one is loaded, next: [S03]}
+      - {id: S03, name: "Establish Job and Position Structures: jobs only, or jobs and positions", type: userTask, lane: HR_APP_ADMIN, page: 44, notes: The industry gives an initial recommendation that can be accepted or refined by answering questions. Then set up the descriptive flexfield structure for jobs and positions, next: [S04]}
+      - {id: S04, name: Review the configuration, type: userTask, lane: HR_APP_ADMIN, page: 44, notes: "Shows the divisions, legal entities, business units, reference data sets and management reporting structure that loading will create", next: [S05]}
+      - {id: S05, name: Load the configuration, type: userTask, lane: HR_APP_ADMIN, page: 44, notes: "Only one configuration can be loaded. Objects are created in order: location, division, business unit, set assignment override, legislative data group, enterprise, job and position flexfields, legal entity, organization tree (p.44-45)", next: [S06]}
+      - {id: S06, name: "Did loading fail or is the loaded configuration unwanted?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 50, next: [{to: S07, label: Unwanted after load}, {to: S08, label: Error during load}, {to: E01, label: Accept}]}
+      - {id: S07, name: Click Roll Back Configuration on Manage Enterprise Configuration, type: userTask, lane: HR_APP_ADMIN, page: 50, notes: Rolls back all structures created by the load, next: [E01]}
+      - {id: S08, name: The application rolls back the structures created before the error, type: serviceTask, lane: SYS_HCM, page: 51, next: [E01]}
+      - {id: E01, name: Enterprise structure loaded or rolled back, type: endEvent, lane: HR_APP_ADMIN, page: 51, notes: "After loading, edit, add and delete structures with the individual tasks (p.44)"}
+  - id: TMB-ESC-02
+    name: Configuration Workbench
+    page: 45
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: description of the interview approach of the configurator, no task sequence beyond TMB-ESC-01. Confirm at review."
+  - id: TMB-ESC-03
+    name: How You Create Legal Entities in the Enterprise Structures Configurator
+    page: 45
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Legal entities must be created in the configurator, type: startEvent, lane: HR_APP_ADMIN, page: 45, next: [S02]}
+      - {id: S02, name: "Create automatically or from a spreadsheet?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 45, next: [{to: S03, label: Automatically}, {to: S05, label: Spreadsheet}]}
+      - {id: S03, name: Identify the countries and tick the enterprise and division intersections on Map Divisions by Country, type: userTask, lane: HR_APP_ADMIN, page: 45, notes: Ticking the enterprise for a country creates a country holding company, next: [S04]}
+      - {id: S04, name: "The application creates the legal entities as payroll statutory units and legal employers, and a legislative data group per country", type: serviceTask, lane: SYS_HCM, page: 45, notes: "Automatically created entities can only be removed by deselecting them on Map Divisions by Country, not on Create Legal Entities", next: [E01]}
+      - {id: S05, name: "Download the spreadsheet template, add the legal entities and upload to the configuration", type: userTask, lane: HR_APP_ADMIN, page: 46, notes: Export and import can be repeated for revisions, next: [E01]}
+      - {id: E01, name: Legal entities created in the configuration, type: endEvent, lane: HR_APP_ADMIN, page: 46}
+  - id: TMB-ESC-04
+    name: Considerations for Creating Business Units in the Enterprise Structures Configurator
+    page: 47
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-ESC-05
+    name: How You Create Reference Data Sets in the Enterprise Structures Configurator
+    page: 50
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Business units have been created in the configurator, type: startEvent, lane: HR_APP_ADMIN, page: 50, next: [S02]}
+      - {id: S02, name: "Were the business units created automatically?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 50, next: [{to: S03, label: Automatically}, {to: S04, label: Manually}]}
+      - {id: S03, name: The configurator creates one reference data set per business unit, type: serviceTask, lane: SYS_HCM, page: 50, notes: "Additional sets can be added; automatically created sets cannot be deleted. The Enterprise set is predefined", next: [E01]}
+      - {id: S04, name: Create the reference data sets manually, type: userTask, lane: HR_APP_ADMIN, page: 49, notes: No sets are created automatically for manually created business units, next: [E01]}
+      - {id: E01, name: Reference data sets in place, type: endEvent, lane: HR_APP_ADMIN, page: 50, notes: "The predefined Common set makes data available to every business unit alongside the unit's own set"}
+  - id: TMB-ESC-06
+    name: How You Roll Back an Enterprise Structure Configuration
+    page: 50
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A loaded enterprise configuration is not wanted, type: startEvent, lane: HR_APP_ADMIN, page: 50, next: [S02]}
+      - {id: S02, name: Click Roll Back Configuration on Manage Enterprise Configuration, type: userTask, lane: HR_APP_ADMIN, page: 50, next: [S03]}
+      - {id: S03, name: Enterprise structures created by the load are rolled back, type: serviceTask, lane: SYS_HCM, page: 50, notes: "The same happens automatically when an error occurs while loading (p.51)", next: [E01]}
+      - {id: E01, name: Configuration rolled back, type: endEvent, lane: HR_APP_ADMIN, page: 51}
+  - id: TMB-ESC-07
+    name: FAQs for Enterprise Structures Configurator
+    page: 51
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TMB-DDW
+  name: Divisions, Departments, Worker Unions, Locations, and Trees
+  chapter: 5
+  page: 53
+  processes:
+  - id: TMB-DDW-01
+    name: Guidelines for Using Single or Multiple Classifications for an Organization
+    page: 53
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-DDW-02
+    name: How You Configure Your Enterprise Structure After an Acquisition
+    page: 53
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A company has been acquired and its organizations must be added to the enterprise, type: startEvent, lane: HR_APP_ADMIN, page: 53, notes: "Example: InFusion acquires a Financial Services business in Germany and keeps it as a separate line of business", next: [S02]}
+      - {id: S02, name: "Decide the structure: separate division, departments, cost centers, legal entity, legislative data group, location", type: userTask, lane: HR_APP_ADMIN, page: 54, notes: "In the example: one division, one location, three departments, three cost centers, one legal entity (legal employer and PSU) and one legislative data group, because no one is employed or paid in Germany yet (p.54-55, 60-61). The related example (DDW-04) also adds a business unit for the new jobs", next: [S03]}
+      - {id: S03, name: Create the location in Manage Locations, type: userTask, lane: HR_APP_ADMIN, page: 55, notes: "Name, code, country, address, postal code, city; Submit", next: [S04]}
+      - {id: S04, name: Create the division in Manage Divisions, type: userTask, lane: HR_APP_ADMIN, page: 56, notes: "Create New for a single classification, name and location, then details, review and Submit", next: [S05]}
+      - {id: S05, name: Create each department in Manage Departments and associate a cost center, type: userTask, lane: HR_APP_ADMIN, page: 56, notes: "Repeat for sales, accounting and marketing", next: [S06]}
+      - {id: S06, name: Create the legislative data group in Manage Legislative Data Groups, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "Name, country and currency; Submit", next: [S07]}
+      - {id: S07, name: Create the legal entity in Manage Legal Entity, type: userTask, lane: HR_APP_ADMIN, page: 57, notes: "Select Payroll Statutory Unit and Legal Employer; enter legal address, EIN or TIN and registration number. See LEB-08", next: [S08]}
+      - {id: S08, name: Enter the PSU and legal employer details and associate the legislative data group in Manage Legal Entity HCM Information, type: userTask, lane: HR_APP_ADMIN, page: 58, next: [E01]}
+      - {id: E01, name: "Acquired company's structure created", type: endEvent, lane: HR_APP_ADMIN, page: 58}
+  - id: TMB-DDW-03
+    name: Divisions
+    page: 58
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: divisions, no task sequence. Confirm at review."
+  - id: TMB-DDW-04
+    name: Example of Adding a New Division After Acquiring a Company
+    page: 59
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-DDW-05
+    name: Departments
+    page: 61
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: departments; spreadsheet upload is one sentence, see TMB-JOP-26. Confirm at review."
+  - id: TMB-DDW-06
+    name: How You Create a Chart of Account to Create a Department
+    page: 63
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A department needs General Ledger cost center information, type: startEvent, lane: HR_APP_ADMIN, page: 63, notes: "Minimal chart of accounts for HCM only; more detail is in the Financials documentation. The value set validation type must be Independent, and the segment labels must be Primary Balancing Segment first and Cost Center Segment second", next: [S02]}
+      - {id: S02, name: Create the chart of accounts value set and its values, type: userTask, lane: HR_APP_ADMIN, page: 63, notes: "Workforce Deployment > Financial Reporting Structures > Manage Chart of Accounts Value Sets. Independent, character, text, maximum length; add a value for each company, for example AZ and CA", next: [S03]}
+      - {id: S03, name: Create the cost center value set and its values, type: userTask, lane: HR_APP_ADMIN, page: 65, next: [S04]}
+      - {id: S04, name: Create the chart of accounts structure with its two segments, type: userTask, lane: HR_APP_ADMIN, page: 66, notes: "Manage Chart of Accounts Structures, GL# key flexfield. Segment 1 uses SEGMENT1 with the company value set and the Primary Balancing Segment label; segment 2 uses SEGMENT2 with the cost center value set and the Cost Center Segment label", next: [S05]}
+      - {id: S05, name: Create the structure instance, type: userTask, lane: HR_APP_ADMIN, page: 68, notes: Manage Chart of Accounts Structure Instances, next: [S06]}
+      - {id: S06, name: Enter the GL cost center information when creating the department, type: userTask, lane: HR_APP_ADMIN, page: 69, notes: "Manage Departments > Create: record identifier, company value set and company, cost center value set and cost center; Next, review, Submit", next: [E01]}
+      - {id: E01, name: Department associated with a company and cost center, type: endEvent, lane: HR_APP_ADMIN, page: 69}
+  - id: TMB-DDW-07
+    name: Cost Centers and Departments
+    page: 69
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: cost centers and departments, no task sequence. Confirm at review."
+  - id: TMB-DDW-08
+    name: Department Classifications
+    page: 70
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: department classifications, no task sequence. Confirm at review."
+  - id: TMB-DDW-09
+    name: How You Configure the Department Title
+    page: 72
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: The department Title field must be shown and mandatory, type: startEvent, lane: HR_APP_ADMIN, page: 72, notes: "Title is hidden and optional by default on responsive pages; on Redwood department pages it always appears and is not controlled by the profile option", next: [S02]}
+      - {id: S02, name: Set profile option ORA_PER_ENABLE_DEPARTMENT_TITLE to Y in Manage Administrator Profile Values, type: userTask, lane: HR_APP_ADMIN, page: 72, notes: "The Title field then shows on the Create, Update, Correct and Review pages", next: [S03]}
+      - {id: S03, name: "Make the field mandatory too?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 72, next: [{to: S04, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S04, name: "In a sandbox with Page Composer, edit the Title field and set Required and Show Required to the expression #{pageFlowScope.makeTitleMandatory eq 'Y'}", type: userTask, lane: HR_APP_ADMIN, page: 72, notes: "Prerequisites: create a sandbox, add the Page Composer tool, create a department from Workforce Structures. Edit Pages from Settings and Actions, Structure, select the Title field, find InputText:Title", next: [E01]}
+      - {id: E01, name: Department Title shown or mandatory, type: endEvent, lane: HR_APP_ADMIN, page: 73, notes: "On responsive employment flows the title is not shown in the Departments list of values unless enabled with Search Configuration in HCM Experience Design Studio (p.72)"}
+  - id: TMB-DDW-10
+    name: Disability Organizations
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: External organizations that disabled employees register with must be recorded, type: startEvent, lane: HR_APP_ADMIN, page: 73, next: [S02]}
+      - {id: S02, name: Create the disability organization as a Trading Community Architecture party in Manage Integration of Additional Applications, type: userTask, lane: HR_APP_ADMIN, page: 73, notes: Select the disability organization party usage code. Disability organizations are managed through Manage Disability Organizations in Workforce Structures, next: [S03]}
+      - {id: S03, name: "Select the organization in the employee's person record with registration and expiration dates", type: userTask, lane: HR_APP_ADMIN, page: 73, notes: Other descriptive or legislative information can be entered, next: [E01]}
+      - {id: E01, name: Disability organization available to person records, type: endEvent, lane: HR_APP_ADMIN, page: 73}
+  - id: TMB-DDW-11
+    name: Worker Union Management
+    page: 73
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: worker unions, bargaining units and collective agreements, with LOV filter table. Confirm at review."
+  - id: TMB-DDW-12
+    name: Collective Agreement Flexfields
+    page: 79
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: table of flexfields, no task sequence. Confirm at review."
+  - id: TMB-DDW-13
+    name: Locations
+    page: 80
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A location must be created or maintained, type: startEvent, lane: HR_APP_ADMIN, page: 80, notes: "Locations are created with the Location Details quick action in Workforce Structures; external organizations such as agencies and carriers can also have locations", next: [S02]}
+      - {id: S02, name: "Single location or many?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 81, next: [{to: S03, label: Single}, {to: S04, label: "Many (spreadsheet)"}, {to: S05, label: Change existing}]}
+      - {id: S03, name: Create the location and associate it with a set, type: userTask, lane: HR_APP_ADMIN, page: 80, notes: "Only users with access to the set's business unit see the location. Use the Common set for enterprise-wide access. A default country can be configured on Manage Enterprise HCM Information, otherwise it is United States", next: [E01]}
+      - {id: S04, name: "Download the template, add the locations and upload", type: userTask, lane: HR_APP_ADMIN, page: 81, notes: Can be repeated for revisions, next: [E01]}
+      - {id: S05, name: "Go to My Client Groups > Location Details, filter, select the location, Actions > Update or Correct, change and Submit", type: userTask, lane: HR_APP_ADMIN, page: 81, next: [E01]}
+      - {id: E01, name: Location available to workforce structures, type: endEvent, lane: HR_APP_ADMIN, page: 81, notes: "The shipping fields (ship-to, bill-to, receiving site and so on) are informational only. An inactivated location stays available where already used (p.91)"}
+  - id: TMB-DDW-14
+    name: Associate Legal Employers with Locations
+    page: 82
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Locations must be filtered by legal employer, type: startEvent, lane: HR_APP_ADMIN, page: 82, notes: "Prerequisite: the legal employer exists. Uses the Legal Employers Operating At This Location EFF context", next: [S02]}
+      - {id: S02, name: "Go to My Client Groups > Quick Actions > Workforce Structures > Location Details and click Add", type: userTask, lane: HR_APP_ADMIN, page: 82, next: [S03]}
+      - {id: S03, name: "Select Additional Info on the questionnaire page, Continue, and enter the start date, name, code and main address", type: userTask, lane: HR_APP_ADMIN, page: 82, next: [S04]}
+      - {id: S04, name: In Legal Employers Operating At this Location click Add and select the legal employer, type: userTask, lane: HR_APP_ADMIN, page: 83, notes: "The same legal employer cannot be added twice to a location but can be on several. The list shows active and inactive employers, in name order", next: [S05]}
+      - {id: S05, name: Click OK and Submit, type: userTask, lane: HR_APP_ADMIN, page: 83, next: [E01]}
+      - {id: E01, name: Location associated with the legal employer, type: endEvent, lane: HR_APP_ADMIN, page: 83, notes: "Locations are filtered by set first, then by legal employer if an association exists. A location needs at least one associated legal employer for the filter to apply"}
+  - id: TMB-DDW-15
+    name: HCM Trees
+    page: 83
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: HCM tree types and uses, no task sequence. Confirm at review."
+  - id: TMB-DDW-16
+    name: FAQs for Divisions, Departments, Worker Unions, Locations, and Trees
+    page: 88
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TMB-JOP
+  name: Jobs and Positions
+  chapter: 6
+  page: 93
+  processes:
+  - id: TMB-JOP-01
+    name: Jobs
+    page: 93
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: job attributes, no task sequence. Confirm at review."
+  - id: TMB-JOP-02
+    name: Examples of Jobs
+    page: 93
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: industry examples, no task sequence. Confirm at review."
+  - id: TMB-JOP-03
+    name: Examples of Positions
+    page: 94
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: industry examples, no task sequence. Confirm at review."
+  - id: TMB-JOP-04
+    name: Considerations for Using Jobs and Positions
+    page: 96
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-JOP-05
+    name: Job and Position Structures
+    page: 98
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: job and position structure attributes, no task sequence. Confirm at review."
+  - id: TMB-JOP-06
+    name: Workforce Structures Code Generation Methods
+    page: 100
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: choice of code generation method, no task sequence. Confirm at review."
+  - id: TMB-JOP-07
+    name: Evaluation Criteria for Jobs and Positions
+    page: 101
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "In the Request a New Position and Request a Position Change flows the section is under Show or Hide Regions. Defining the criteria values of the custom system is not described."
+    steps:
+      - {id: S01, name: Evaluation criteria are needed on jobs or positions, type: startEvent, lane: HR_APP_ADMIN, page: 101, notes: "Hay is a predefined evaluation system; a second custom system needs its own criteria and values", next: [S02]}
+      - {id: S02, name: Open HCM Experience Design Studio and select the Position Details action, type: userTask, lane: HR_APP_ADMIN, page: 102, notes: "My Client Groups > HCM Experience Design Studio. Select Job Details instead to enable it on the job page", next: [S03]}
+      - {id: S03, name: Add a rule with a name and description, type: userTask, lane: HR_APP_ADMIN, page: 102, next: [S04]}
+      - {id: S04, name: Select Configure Save Options and Regions and make the Evaluation Criteria region Visible, type: userTask, lane: HR_APP_ADMIN, page: 102, notes: Select Evaluation Criteria from the Region list so the Evaluation System field is enabled, next: [S05]}
+      - {id: S05, name: Save and Close, type: userTask, lane: HR_APP_ADMIN, page: 102, next: [S06]}
+      - {id: S06, name: "Set a default evaluation system?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 102, notes: A default applies to both jobs and positions and can be changed in each flow, next: [{to: S07, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S07, name: Specify the default evaluation system on the Manage Enterprise HCM Information page, type: userTask, lane: HR_APP_ADMIN, page: 102, notes: Not date effective. It is defaulted when an evaluation date is entered, next: [E01]}
+      - {id: E01, name: Evaluation criteria available on job and position pages, type: endEvent, lane: HR_APP_ADMIN, page: 102}
+  - id: TMB-JOP-08
+    name: How FTE is Calculated in Positions
+    page: 103
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-JOP-09
+    name: Work Hours and Duration
+    page: 103
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: FTE and working hours definitions, no task sequence. Confirm at review."
+  - id: TMB-JOP-10
+    name: Workday Information Defaults
+    page: 104
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source also allows entering own values instead of defaulting. The check is made attribute by attribute; the flow shows the order of precedence only."
+    steps:
+      - {id: S01, name: "A position needs standard working hours, annual working duration and units of measure", type: startEvent, lane: HR_APP_ADMIN, page: 104, notes: "The values drive the full-time equivalent (FTE) calculation", next: [S02]}
+      - {id: S02, name: "Are the values specified on the job in the position?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 105, next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: Default the values from the job, type: serviceTask, lane: SYS_HCM, page: 105, next: [E01]}
+      - {id: S04, name: "Are the values specified on the location in the position?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 105, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: Default the values from the location, type: serviceTask, lane: SYS_HCM, page: 105, next: [E01]}
+      - {id: S06, name: "Are the values specified on the department in the position?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 105, next: [{to: S07, label: "Yes"}, {to: S08, label: "No"}]}
+      - {id: S07, name: Default the values from the department, type: serviceTask, lane: SYS_HCM, page: 105, next: [E01]}
+      - {id: S08, name: "Default the values from the enterprise, if specified there", type: serviceTask, lane: SYS_HCM, page: 106, next: [E01]}
+      - {id: E01, name: Workday information defaulted on the position, type: endEvent, lane: HR_APP_ADMIN, page: 106, notes: "Changing the business unit, department, location or job removes values defaulted from them, except when duplicating a position. A newly entered value on any entity recalibrates the hierarchy"}
+  - id: TMB-JOP-11
+    name: How You Match Position Valid Grades with Job Grades
+    page: 106
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: single profile option setting, no task sequence. Confirm at review."
+  - id: TMB-JOP-12
+    name: Position Synchronization
+    page: 106
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: attributes and effects of position synchronization; set-up is TMB-JOP-13. Confirm at review."
+  - id: TMB-JOP-13
+    name: Set Up Position Synchronization
+    page: 108
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Steps 5 and 6 of the source are worded for the post-setup case; the gateway at S08 reflects that. Other attribute effects are covered in the neighbouring topics."
+    steps:
+      - {id: S01, name: Assignments should inherit values from their position, type: startEvent, lane: HR_APP_ADMIN, page: 108, notes: Position synchronization is off by default, next: [S02]}
+      - {id: S02, name: Open Manage Enterprise HCM Information or Manage Legal Entity HCM Information, type: userTask, lane: HR_APP_ADMIN, page: 108, notes: "My Client Groups > Show More > Workforce Structures, or the Setup and Maintenance work area", next: [S03]}
+      - {id: S03, name: "Enable at the enterprise or the legal employer level?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 108, notes: Legal employer settings take precedence over enterprise settings, next: [{to: S04, label: Enterprise}, {to: S05, label: Legal employer}]}
+      - {id: S04, name: Select Enable Position Synchronization on the Edit Enterprise page, type: userTask, lane: HR_APP_ADMIN, page: 108, next: [S06]}
+      - {id: S05, name: "On the Position Synchronization page set Enable Position Synchronization to Yes, or No to exclude the employer, or Use Enterprise (the default)", type: userTask, lane: HR_APP_ADMIN, page: 108, next: [S06]}
+      - {id: S06, name: Select the attributes to synchronize in Position Synchronization Configuration, type: userTask, lane: HR_APP_ADMIN, page: 108, next: [S07]}
+      - {id: S07, name: Select Allow Override at the Assignment if assignments may be excluded, type: userTask, lane: HR_APP_ADMIN, page: 108, notes: Optional, next: [S08]}
+      - {id: S08, name: "Do existing assignments need to be synchronized?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 109, next: [{to: S09, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S09, name: "Update the assignments with HCM Data Loader, setting Synchronize from Position to Y", type: userTask, lane: HR_APP_ADMIN, page: 109, notes: Needed even when override at the assignment is not allowed. Enabling after assignments exist applies to the current and future dates only, next: [S10]}
+      - {id: S10, name: Run the Synchronize Person Assignments from Position process, type: userTask, lane: HR_APP_ADMIN, page: 109, next: [E01]}
+      - {id: E01, name: Position synchronization enabled, type: endEvent, lane: HR_APP_ADMIN, page: 109}
+  - id: TMB-JOP-14
+    name: How Assignment Values Are Inherited from Position
+    page: 109
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-JOP-15
+    name: HCM Position Hierarchy
+    page: 111
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: HCM position hierarchy, no task sequence. Confirm at review."
+  - id: TMB-JOP-16
+    name: Graphical Position Hierarchy
+    page: 111
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: feature list of the graphical hierarchy; steps are in TMB-JOP-17. Confirm at review."
+  - id: TMB-JOP-17
+    name: How You Create a Graphical Position Hierarchy
+    page: 112
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source is a worked example; the actions at S05 to S09 are those the example uses and are not a fixed sequence."
+    steps:
+      - {id: S01, name: Positions must be arranged in a hierarchy, type: startEvent, lane: HR_APP_ADMIN, page: 112, notes: "Scenario: Vision Corporation reorganizes its positions in business unit Vision Corp. US, with manual position code generation", next: [S02]}
+      - {id: S02, name: Enable HCM Position Hierarchy on the Manage Enterprise HCM Information page, type: userTask, lane: HR_APP_ADMIN, page: 113, next: [S03]}
+      - {id: S03, name: Ensure the user has the Manage HCM Position Hierarchy privilege, type: userTask, lane: HR_APP_ADMIN, page: 114, next: [S04]}
+      - {id: S04, name: Create the positions that will form the hierarchy, type: userTask, lane: HR_APP_ADMIN, page: 114, notes: "Example: Executive Vice President, Vice President, Senior Sales Manager, Senior Operations Manager. Display extra fields on the Create and Edit Position pages with personalization if required", next: [S05]}
+      - {id: S05, name: "Add a parent position to an existing position with Edit > Update > Reorganization", type: userTask, lane: HR_APP_ADMIN, page: 114, notes: "Example: the Vice President position gets Executive Vice President as parent. Review, Submit, Yes, OK", next: [S06]}
+      - {id: S06, name: Create new child positions from a node with Create Child Position, type: userTask, lane: HR_APP_ADMIN, page: 114, notes: "Name, Code, Job, Type, FTE and Headcount", next: [S07]}
+      - {id: S07, name: Add existing positions as children of a node with Add Existing Position as a Child, type: userTask, lane: HR_APP_ADMIN, page: 115, next: [S08]}
+      - {id: S08, name: Create duplicate positions from a node with Duplicate Position, type: userTask, lane: HR_APP_ADMIN, page: 115, notes: "New name, code, type, FTE and headcount", next: [S09]}
+      - {id: S09, name: Drag and drop any node that was created in the wrong place, type: userTask, lane: HR_APP_ADMIN, page: 116, notes: The hierarchy adjusts automatically, next: [S10]}
+      - {id: S10, name: Review the hierarchy changes on the HCM Position Hierarchy page and Submit, type: userTask, lane: HR_APP_ADMIN, page: 116, notes: With approval rules in place the changes show after approval, next: [E01]}
+      - {id: E01, name: Position hierarchy created, type: endEvent, lane: HR_APP_ADMIN, page: 116}
+  - id: TMB-JOP-18
+    name: Considerations for Using Position or Position Hierarchy for Synchronizing Assignment Manager
+    page: 116
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-JOP-19
+    name: Synchronize Assignment Action Reason From Position
+    page: 117
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Setup steps only; the example on pages 118 and 119 illustrates outcomes and is not modelled as steps."
+    steps:
+      - {id: S01, name: Assignment action reasons should follow the position update, type: startEvent, lane: HR_APP_ADMIN, page: 117, notes: "The reason is synchronized only if position synchronization is enabled at the legal entity level, the action reason attribute is selected, the position has a reason associated with both actions below, and at least one other synchronized attribute changed", next: [S02]}
+      - {id: S02, name: "Open Manage Enterprise HCM Information and choose Edit > Update", type: userTask, lane: HR_APP_ADMIN, page: 118, notes: "My Client Groups > Workforce Structures", next: [S03]}
+      - {id: S03, name: "Select Enable Position Synchronization and Action Reason, plus any other attributes to synchronize", type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S04]}
+      - {id: S04, name: Review and Submit the enterprise changes, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S05]}
+      - {id: S05, name: "In Configure Actions open the Synchronization from Position action (ORA_POS_SYNC) and associate the action reasons", type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S06]}
+      - {id: S06, name: Submit, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [S07]}
+      - {id: S07, name: "In Configure Actions open the Update action (PER_POS_UPD) and associate the same action reasons", type: userTask, lane: HR_APP_ADMIN, page: 118, notes: For example Promotion, next: [S08]}
+      - {id: S08, name: Submit, type: userTask, lane: HR_APP_ADMIN, page: 118, next: [E01]}
+      - {id: E01, name: Action reason synchronization enabled, type: endEvent, lane: HR_APP_ADMIN, page: 118, notes: "The reason is synchronized only when the first position synchronization record is created in the assignment, not for corrections"}
+  - id: TMB-JOP-20
+    name: Example of Action Reason Synchronization in Assignments
+    page: 118
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-JOP-21
+    name: Synchronize Assignment Flexfields From Position Flexfields
+    page: 120
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Assignment flexfields should take their values from position flexfields, type: startEvent, lane: HR_APP_ADMIN, page: 120, next: [S02]}
+      - {id: S02, name: Define the flexfield mapping in Manage Assignment Flexfields Mapping in Functional Setup Manager, type: userTask, lane: HR_APP_ADMIN, page: 120, notes: "Source and destination context and segment (blank context means the global segment), and whether the mapping applies to the enterprise or to selected legal employers. Segments must be the same type, precision and value set", next: [S03]}
+      - {id: S03, name: Save the mapping, type: userTask, lane: HR_APP_ADMIN, page: 121, notes: Add more mappings as required first, next: [S04]}
+      - {id: S04, name: Select Enable Position Synchronization and Synchronize Mapped Flexfields on Manage Enterprise HCM Information or Manage Legal Entity HCM Information, type: userTask, lane: HR_APP_ADMIN, page: 121, notes: "Edit > Update, then Submit", next: [S05]}
+      - {id: S05, name: Run the Synchronize Person Assignments from Positions process from Scheduled Processes, type: userTask, lane: HR_APP_ADMIN, page: 121, next: [E01]}
+      - {id: E01, name: Assignment flexfields synchronized from position flexfields, type: endEvent, lane: HR_APP_ADMIN, page: 121}
+  - id: TMB-JOP-22
+    name: Considerations for Flexfield Mapping in Position Synchronization
+    page: 121
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-JOP-23
+    name: Synchronize Person Assignment from Position Process
+    page: 122
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The text lists triggers and uses of the process; the schedule steps come from the neighbouring flexfield topic. Parameter list beyond Past Period is not given."
+    steps:
+      - {id: S01, name: "Position, assignment or configuration changes need to reach the affected assignments", type: startEvent, lane: HR_APP_ADMIN, page: 122, notes: "The process also runs when an assignment update or position update causes a date-effective split, when a direct report assignment changes, or when a parent position changes. Changing the synchronization configuration after assignments exist requires it to be run (p.107)", next: [S02]}
+      - {id: S02, name: Schedule the Synchronize Person Assignments from Position process from Scheduled Processes, type: userTask, lane: HR_APP_ADMIN, page: 121, next: [S03]}
+      - {id: S03, name: Set the Past Period to Be Considered in Days parameter, type: userTask, lane: HR_APP_ADMIN, page: 107, notes: Default 30 days. Assignment records with start dates in that period are synchronized, next: [S04]}
+      - {id: S04, name: Submit the process, type: userTask, lane: HR_APP_ADMIN, page: 121, notes: "After loading assignments with HCM Data Loader or the Workers REST API, and after the Transfer Workforce Compensation Data to HR process, the process must be run", next: [E01]}
+      - {id: E01, name: Affected assignments synchronized from positions, type: endEvent, lane: HR_APP_ADMIN, page: 122, notes: The Initialize Position Synchronization process is incorporated into this process}
+  - id: TMB-JOP-24
+    name: Create a Position Profile
+    page: 124
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A position needs a profile of its requirements and competencies, type: startEvent, lane: HR_APP_ADMIN, page: 124, notes: A profile can also be associated from the Position Change and Request a New Position pages, next: [S02]}
+      - {id: S02, name: "Open Position Details under Workforce Structures in My Client Groups quick actions, Show More", type: userTask, lane: HR_APP_ADMIN, page: 124, next: [S03]}
+      - {id: S03, name: Search for and select the position, type: userTask, lane: HR_APP_ADMIN, page: 124, next: [S04]}
+      - {id: S04, name: Choose Create Profile from the Actions menu, type: userTask, lane: HR_APP_ADMIN, page: 124, next: [S05]}
+      - {id: S05, name: Enter the Position Responsibility and Position Qualifications, type: userTask, lane: HR_APP_ADMIN, page: 124, next: [S06]}
+      - {id: S06, name: Save, type: userTask, lane: HR_APP_ADMIN, page: 124, next: [E01]}
+      - {id: E01, name: Position profile created and associated, type: endEvent, lane: HR_APP_ADMIN, page: 124}
+  - id: TMB-JOP-25
+    name: Associate Action Reasons in Position with Role
+    page: 124
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Actions and action reasons on position pages should depend on the user role, type: startEvent, lane: HR_APP_ADMIN, page: 124, notes: "Applies to Request a New Position, Request a Position Change and Update, Correct and Duplicate Position", next: [S02]}
+      - {id: S02, name: "Add an action reason under My Client Groups > Workforce Structures > Action Reasons with name, code and description", type: userTask, lane: HR_APP_ADMIN, page: 124, next: [S03]}
+      - {id: S03, name: Submit, type: userTask, lane: HR_APP_ADMIN, page: 124, next: [S04]}
+      - {id: S04, name: "Open Configure Actions and select the action to associate, Create (PER_POS_NEW) or Update (PER_POS_UPD)", type: userTask, lane: HR_APP_ADMIN, page: 125, notes: "Create applies to Request a New Position and Duplicate Position; Update applies to Update Position, Correct Position and Request a Position Change", next: [S05]}
+      - {id: S05, name: "On Edit Action choose Continue and Associate, then select the action reason", type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S06]}
+      - {id: S06, name: Enter a start date for the association and select the roles, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S07]}
+      - {id: S07, name: Submit, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [E01]}
+      - {id: E01, name: Action reason associated with the roles, type: endEvent, lane: HR_APP_ADMIN, page: 125, notes: Users also see action reasons not associated with any role}
+  - id: TMB-JOP-26
+    name: Upload Workforce Structures Using a Spreadsheet
+    page: 125
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: "Many jobs, locations or departments must be loaded at once", type: startEvent, lane: HR_APP_ADMIN, page: 125, notes: "Spreadsheet upload is available for jobs, locations and departments", next: [S02]}
+      - {id: S02, name: "Open the workforce structure task, for example Manage Jobs, and choose Create > Create in Spreadsheet", type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S03]}
+      - {id: S03, name: Download the predefined spreadsheet template, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S04]}
+      - {id: S04, name: Complete the spreadsheet offline, type: userTask, lane: HR_APP_ADMIN, page: 126, notes: "Effective start date should be the same as or earlier than the hire date of related persons. Descriptive flexfield values go in the Attribute columns, with the DFF Reference sheet as a guide. For jobs, only an existing job profile can be named; a new one cannot be created", next: [S05]}
+      - {id: S05, name: Upload the spreadsheet, type: userTask, lane: HR_APP_ADMIN, page: 125, next: [S06]}
+      - {id: S06, name: "Are further revisions needed?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 125, notes: The spreadsheet can be uploaded multiple times, next: [{to: S04, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: E01, name: Workforce structures uploaded, type: endEvent, lane: HR_APP_ADMIN, page: 126}
+  - id: TMB-JOP-27
+    name: FAQs for Jobs and Positions
+    page: 126
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TMB-GGR
+  name: Grades, Grade Rates, and Grade Ladders
+  chapter: 7
+  page: 129
+  processes:
+  - id: TMB-GGR-01
+    name: Grades
+    page: 129
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: grades, no task sequence. Confirm at review."
+  - id: TMB-GGR-02
+    name: Grade Rates
+    page: 131
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: grade rates, no task sequence. Confirm at review."
+  - id: TMB-GGR-03
+    name: Grade Ladders
+    page: 132
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: grade ladders, no task sequence. Confirm at review."
+  - id: TMB-GGR-04
+    name: Lookup Types for Grades
+    page: 133
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: single lookup type, review values; no task sequence. Confirm at review."
+  - id: TMB-GGR-05
+    name: Grade Ladder on Worker Assignment
+    page: 133
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Grade step progression itself, which evaluates eligibility and updates the salary rate, is only described, not modelled."
+    steps:
+      - {id: S01, name: An assignment is created or updated and needs a grade ladder, type: startEvent, lane: HR_SPEC, page: 133, next: [S02]}
+      - {id: S02, name: "Does the transaction create a new assignment?", type: exclusiveGateway, lane: HR_SPEC, page: 133, notes: "New Hire, Add Assignment and Create Work Relationship create a new assignment; promotion and transfer update one", next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: The grade ladder is populated automatically from the selected job or position, type: serviceTask, lane: SYS_HCM, page: 133, next: [S05]}
+      - {id: S04, name: Select the grade ladder manually on the assignment, type: userTask, lane: HR_SPEC, page: 133, next: [S05]}
+      - {id: S05, name: Select the grade from the grades of the ladder, type: userTask, lane: HR_SPEC, page: 133, notes: Click the Grade Details icon to see the steps and the salary rates. The step rate shown follows the legislative data group of the assignment business unit, next: [S06]}
+      - {id: S06, name: "Is the ladder tied to an automatic grade step progression process?", type: exclusiveGateway, lane: HR_SPEC, page: 134, next: [{to: S07, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S07, name: Deselect Include in grade step progression if the worker is to be excluded, type: userTask, lane: HR_SPEC, page: 134, notes: Optional, next: [E01]}
+      - {id: E01, name: Grade ladder and grade recorded on the assignment, type: endEvent, lane: HR_SPEC, page: 134, notes: The Grade Ladder field and the check box are not shown if no grade ladder is defined for the worker organization}
+  - id: TMB-GGR-06
+    name: How Grades, Grade Rates, and Sets Work with Legislative Data Groups
+    page: 134
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: sets and legislative data groups, no task sequence. Confirm at review."
+  - id: TMB-GGR-07
+    name: How Grades and Grade Rates Work with Jobs, Positions, Assignments, Compensation, and Payroll
+    page: 136
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept: how grades are used in jobs, assignments, compensation and payroll. Confirm at review."
+  - id: TMB-GGR-08
+    name: Examples of Grades, Grade Rates, and Grade Ladders
+    page: 137
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: worked examples of grade structures, summary of tasks only, no ordered steps. Confirm at review."
+  - id: TMB-GGR-09
+    name: How You Set Up Grade Ladders for Pay Scale Requirements
+    page: 140
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "The source example table shows the same value, 2,143.92, for Technicians 06 Step 4 and Technicians 03 Step 4, which looks like a typing error in the guide."
+    steps:
+      - {id: S01, name: A pay scale with grades and steps is needed, type: startEvent, lane: HR_APP_ADMIN, page: 140, notes: "Scenario: metal industry technicians in Germany, four grades of four steps, last step is the ceiling, salary rates only", next: [S02]}
+      - {id: S02, name: "Under My Client Groups > Workforce Structures choose Manage Grades and Create", type: userTask, lane: HR_APP_ADMIN, page: 140, next: [S03]}
+      - {id: S03, name: "Enter the grade details: Grade Set, Name and Code", type: userTask, lane: HR_APP_ADMIN, page: 141, notes: "Example uses the Common set, Technicians 03, Tech03", next: [S04]}
+      - {id: S04, name: "Click Next, add one row per step and name the steps, then verify the last step is the ceiling step", type: userTask, lane: HR_APP_ADMIN, page: 141, notes: "Example: Year 1 to Year 4. Click Add Row after each step", next: [S05]}
+      - {id: S05, name: Submit and confirm the Warning and Confirmation dialogs, type: userTask, lane: HR_APP_ADMIN, page: 141, notes: "Grade rates are added later, when the grade ladder is created", next: [S06]}
+      - {id: S06, name: "Are more grades to be created?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 141, notes: "The example repeats the steps for Tech04, Tech05 and Tech06", next: [{to: S02, label: "Yes"}, {to: S07, label: "No"}]}
+      - {id: S07, name: Choose Manage Grade Ladders and Create, type: userTask, lane: HR_APP_ADMIN, page: 142, next: [S08]}
+      - {id: S08, name: "Enter the grade ladder details: Grade Set, Name and Grade Type of Grade with steps", type: userTask, lane: HR_APP_ADMIN, page: 142, next: [S09]}
+      - {id: S09, name: "Search the grades by code and add each to the ladder, positioning each new grade At the top", type: userTask, lane: HR_APP_ADMIN, page: 142, notes: "Check the order: Tech06 first and Tech03 last", next: [S10]}
+      - {id: S10, name: "On Rate Values select the legislative data group and add the grade step rate with name, rate type, frequency, annualization factor and currency", type: userTask, lane: HR_APP_ADMIN, page: 142, notes: "Example: Technician Ladder Rates, Salary, Monthly, 12, EUR, legislative data group for Germany", next: [S11]}
+      - {id: S11, name: Enter the rate value for every step of every grade, type: userTask, lane: HR_APP_ADMIN, page: 143, next: [S12]}
+      - {id: S12, name: "Review the ladder hierarchy and rates, then Submit and confirm the dialogs", type: userTask, lane: HR_APP_ADMIN, page: 144, next: [E01]}
+      - {id: E01, name: Grades and grade ladder created, type: endEvent, lane: HR_APP_ADMIN, page: 144}
+  - id: TMB-GGR-10
+    name: Example of Setting Up Grade Ladders for Spine Point Requirements
+    page: 144
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-GGR-11
+    name: FAQs for Grades, Grade Rates, and Grade Ladders
+    page: 147
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TMB-WSC
+  name: Workforce Structures - Configuration Options
+  chapter: 8
+  page: 149
+  processes:
+  - id: TMB-WSC-01
+    name: Workforce Structures Enterprise-Level Configuration
+    page: 149
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is an option table; it gives no task order beyond using Manage Enterprise HCM Information. The order of S02 to S04 is a modelling choice."
+    steps:
+      - {id: S01, name: Workforce structure options need enterprise-level configuration, type: startEvent, lane: HR_APP_ADMIN, page: 149, next: [S02]}
+      - {id: S02, name: Set the workforce structure configuration options in Manage Enterprise HCM Information, type: userTask, lane: HR_APP_ADMIN, page: 149, notes: "Options: Default Effective Start Date, Default Location Country, Default Evaluation System, Guided Flows Future-Dated Records Validation (None, Error or Warning), Initial Position Code, Initial Job Code, Job Code Generation Method and Position Code Generation Method (Manually, Automatically prior to submission, or Automatically upon final save)", next: [S03]}
+      - {id: S03, name: Define the minimum search characters for each workforce structure object, type: userTask, lane: HR_APP_ADMIN, page: 150, notes: "Used for the name and code search of each object. Minimum value is 1. Suggested: Grade, Grade Ladder, Grade Rate, Job Family and Location 1; Job and Position 2; Organization 3", next: [S04]}
+      - {id: S04, name: Set the default effective start date if it should differ from the page default, type: userTask, lane: HR_APP_ADMIN, page: 151, notes: "If blank, responsive pages default the current date and classic pages default 1-Jan-1951 (or the effective date used on the search page)", next: [E01]}
+      - {id: E01, name: Enterprise-level workforce structure options configured, type: endEvent, lane: HR_APP_ADMIN, page: 151}
+  - id: TMB-WSC-02
+    name: Workforce Structures Profile Options
+    page: 152
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is a table of profile options with defaults; it lists no further sequence."
+    steps:
+      - {id: S01, name: Workforce structure profile options need review, type: startEvent, lane: HR_APP_ADMIN, page: 152, next: [S02]}
+      - {id: S02, name: Open Manage Administrator Profile Values in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 152, next: [S03]}
+      - {id: S03, name: Set the workforce structure profile options to meet enterprise requirements, type: userTask, lane: HR_APP_ADMIN, page: 152, notes: "Includes the Starts With row count thresholds (default 10000) for department, department tree, grade, grade step, job, location, organization tree, position and position tree searches; the compact search options; title attribute in departments; position hiring status filter; number of valid grades on a position; position and job valid grade matching; global collective agreements on positions", next: [E01]}
+      - {id: E01, name: Profile options set, type: endEvent, lane: HR_APP_ADMIN, page: 154, notes: "The scheduled process Optimize Workforce Structures LOV to Use Starts With runs daily and switches large list searches from contains to starts with once the threshold is exceeded. A value of 0 or less, or a non-numeric value, stops it changing the search"}
+  - id: TMB-WSC-03
+    name: Workforce Structures Lookups
+    page: 154
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is a lookup table; it describes review and update only."
+    steps:
+      - {id: S01, name: Work structure lookups need review, type: startEvent, lane: HR_APP_ADMIN, page: 154, next: [S02]}
+      - {id: S02, name: Review the work structure lookups in Manage Common Lookups, type: userTask, lane: HR_APP_ADMIN, page: 154, notes: "BARGAINING_UNIT_CODE, JOB_FUNCTION_CODE and MANAGER_LEVEL are User level; EVAL_SYSTEM, EVAL_SYSTEM_MEAS, GRADE_PAY_RATE_TYPE, PROBATION_PERIOD and SECURITY_CLEARANCE are Extensible", next: [S03]}
+      - {id: S03, name: Update the lookup codes to suit enterprise requirements, type: userTask, lane: HR_APP_ADMIN, page: 154, next: [E01]}
+      - {id: E01, name: Work structure lookups reviewed, type: endEvent, lane: HR_APP_ADMIN, page: 154}
+  - id: TMB-WSC-04
+    name: Workforce Structures Flexfields
+    page: 154
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is a table of delivered flexfields with availability; it gives no step detail for the flexfield tasks."
+    steps:
+      - {id: S01, name: Work structure flexfields need configuration, type: startEvent, lane: HR_APP_ADMIN, page: 154, next: [S02]}
+      - {id: S02, name: Choose the flexfield type to manage, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 154, next: [{to: S03, label: Descriptive flexfield}, {to: S04, label: Extensible flexfield}]}
+      - {id: S03, name: Configure the flexfield in Manage Descriptive Flexfields, type: userTask, lane: HR_APP_ADMIN, page: 154, notes: "Delivered DFFs include Organization Attributes, Grade Additional Details, Grade Ladder Additional Details, Rate Additional Details, Evaluation Criteria Attributes, Job Attributes and Position Attributes. Those marked for Oracle localization use only are not available for use", next: [E01]}
+      - {id: S04, name: Configure the flexfield in Manage Extensible Flexfields, type: userTask, lane: HR_APP_ADMIN, page: 155, notes: "Delivered EFFs include Organization Information, Job EIT Information and Position EIT Information. Legislative EFFs (grade, location, position) are available only for Oracle localization use", next: [E01]}
+      - {id: E01, name: Work structure flexfields configured, type: endEvent, lane: HR_APP_ADMIN, page: 156}
+  - id: TMB-WSC-05
+    name: Parameters for Work Structure Extensible and Descriptive Flexfields
+    page: 156
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source lists the parameter codes per flexfield; it does not describe how to create value sets or segments."
+    steps:
+      - {id: S01, name: A flexfield segment list of values depends on a standard attribute, type: startEvent, lane: HR_APP_ADMIN, page: 156, next: [S02]}
+      - {id: S02, name: Choose the parameter from the workforce structure attributes listed for the flexfield, type: userTask, lane: HR_APP_ADMIN, page: 157, notes: "Tables list parameters per flexfield for jobs, locations, organizations and positions, for example EFFECTIVE_START_DATE and SET_ID", next: [S03]}
+      - {id: S03, name: Use the attribute as a flexfield parameter or as an input parameter of the segment value set, type: userTask, lane: HR_APP_ADMIN, page: 156, notes: Applies to workforce structure DFFs and EFFs, next: [E01]}
+      - {id: E01, name: Flexfield segment depends on the workforce structure attribute, type: endEvent, lane: HR_APP_ADMIN, page: 156}
+- id: TMB-PER
+  name: Person
+  chapter: 9
+  page: 163
+  processes:
+  - id: TMB-PER-01
+    name: Person Number Generation Methods
+    page: 163
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source describes the three methods; it does not name the setup page beyond Edit Enterprise in Manage Enterprise HCM Information."
+    steps:
+      - {id: S01, name: A person number generation method must be chosen for the enterprise, type: startEvent, lane: HR_APP_ADMIN, page: 163, next: [S02]}
+      - {id: S02, name: Select the method on the Edit Enterprise page of Manage Enterprise HCM Information, type: userTask, lane: HR_APP_ADMIN, page: 163, next: [S03]}
+      - {id: S03, name: "Which generation method?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 163, next: [{to: S04, label: Manual}, {to: S05, label: Automatic prior to submission}, {to: S06, label: Automatic upon final save}]}
+      - {id: S04, name: Enter the person number manually when creating the person record, type: userTask, lane: HR_APP_ADMIN, page: 163, notes: "Person numbers can be updated in the Manage Person page, including those of contacts", next: [E01]}
+      - {id: S05, name: The application creates the person number when the person record is created, type: serviceTask, lane: SYS_HCM, page: 163, notes: Default method. Gaps in the sequence can occur if the transaction is cancelled after the number is generated. Contacts created in the Add Person transaction take the next numbers, next: [E01]}
+      - {id: S06, name: The application creates the person number after the Add Person transaction is approved, type: serviceTask, lane: SYS_HCM, page: 163, notes: "The number is not visible while creating the record, only on the Person page after approval. No gaps in the sequence", next: [E01]}
+      - {id: E01, name: Person numbers generated by the chosen method, type: endEvent, lane: HR_APP_ADMIN, page: 164, notes: Workers and contacts share one number sequence when the method is automatic}
+  - id: TMB-PER-02
+    name: Person Types
+    page: 164
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source explains system and user person types; it names no task for maintaining user person types."
+    steps:
+      - {id: S01, name: Groups of people must be identified by person type, type: startEvent, lane: HR_APP_ADMIN, page: 164, next: [S02]}
+      - {id: S02, name: Review the predefined system person types, type: userTask, lane: HR_APP_ADMIN, page: 164, notes: "System person types cannot be changed, deleted or added to", next: [S03]}
+      - {id: S03, name: Review person security profiles for the Not Managed by HR system person type, type: userTask, lane: HR_APP_ADMIN, page: 164, notes: "Create a person security profile with custom SQL, or use the delivered View All People profile, so those people can be searched and viewed", next: [S04]}
+      - {id: S04, name: "Change, remove or add user person types under each system person type", type: userTask, lane: HR_APP_ADMIN, page: 165, notes: "Example: rename Employee to Associate, or add equity partner, nonequity partner and associate under Employee", next: [E01]}
+      - {id: E01, name: User person types configured, type: endEvent, lane: HR_APP_ADMIN, page: 165}
+  - id: TMB-PER-03
+    name: Person Names and Languages
+    page: 165
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: concept description of name styles, formats and languages with no task sequence (tasks are in PER-04 and PER-05). Confirm at review."
+  - id: TMB-PER-04
+    name: Person Name Styles
+    page: 166
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source describes what can be changed on a name style; it does not name the setup task, so the step names stay generic."
+    steps:
+      - {id: S01, name: A country needs a person name style, type: startEvent, lane: HR_APP_ADMIN, page: 166, next: [S02]}
+      - {id: S02, name: "Does the country have a predefined name style?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 166, notes: Only one style can exist for a country. Without a predefined style the universal name style applies, next: [{to: S03, label: "Yes"}, {to: S04, label: "No"}]}
+      - {id: S03, name: Edit the predefined name style, type: userTask, lane: HR_APP_ADMIN, page: 166, notes: "Create additional components, select mandatory components, change the order of components, select lists of values. Oracle-delivered required components such as Last Name cannot be made inactive or optional, and predefined components cannot be deleted", next: [S05]}
+      - {id: S04, name: "Create a name style, optionally by copying an existing style", type: userTask, lane: HR_APP_ADMIN, page: 166, next: [S05]}
+      - {id: S05, name: Set name components active or inactive and mark the mandatory ones, type: userTask, lane: HR_APP_ADMIN, page: 167, notes: "Last Name is mandatory in every style. Name Information 15 to 30 can hold country-specific components; 1 to 14 are reserved for localization. Inactive attributes disappear from pages such as Hire an Employee and Personal Details", next: [E01]}
+      - {id: E01, name: Person name style defined, type: endEvent, lane: HR_APP_ADMIN, page: 167, notes: "User-defined styles can be edited and deleted at any time. If one is deleted after names were created with it, the universal style applies"}
+  - id: TMB-PER-05
+    name: Person Name Formats
+    page: 167
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source does not name the setup task for formats here (PER-07 mentions Manage Person Name Formats in the search topic); steps stay generic."
+    steps:
+      - {id: S01, name: A person name format must be created or changed, type: startEvent, lane: HR_APP_ADMIN, page: 167, next: [S02]}
+      - {id: S02, name: Create a format based on an existing format type, type: userTask, lane: HR_APP_ADMIN, page: 169, notes: "Predefined types are Full Name, Display Name, List Name and Order Name. Include at least one component that is never blank to avoid blank names", next: [S03]}
+      - {id: S03, name: Identify the format as local or global, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 169, next: [{to: S04, label: Local}, {to: S05, label: Global}]}
+      - {id: S04, name: Select the legislation the local format applies to, type: userTask, lane: HR_APP_ADMIN, page: 169, notes: Suits users in a single legislation who want names in a local character set, next: [S06]}
+      - {id: S05, name: Use the global format for a single character set across countries, type: userTask, lane: HR_APP_ADMIN, page: 169, next: [S06]}
+      - {id: S06, name: Add conditional name components if needed, type: userTask, lane: HR_APP_ADMIN, page: 169, notes: "Two core attributes only, several allowed but not nested, no punctuation or separators inside", next: [S07]}
+      - {id: S07, name: "Run the Apply Name Formats to Person Names, Keywords and LDAP job set with Country and Format Type", type: userTask, lane: HR_APP_ADMIN, page: 169, notes: "The change does not reach person records until the job set runs (see PER-07)", next: [E01]}
+      - {id: E01, name: Person name format applied, type: endEvent, lane: HR_APP_ADMIN, page: 169}
+  - id: TMB-PER-06
+    name: How You Specify Work Phones
+    page: 169
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: rules for primary and work phones and phone lookup codes, no task sequence. Confirm at review."
+  - id: TMB-PER-07
+    name: Apply Name Formats to Person Names, Keywords, and LDAP
+    page: 170
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: A person name format has changed, type: startEvent, lane: HR_APP_ADMIN, page: 170, notes: "Also run after a new language is installed or after P2T and data masking. Run only manually, do not schedule it", next: [S02]}
+      - {id: S02, name: "Open Tools > Scheduled Processes and choose Schedule a Process", type: userTask, lane: HR_APP_ADMIN, page: 171, next: [S03]}
+      - {id: S03, name: "Select Job set and search for Apply Name Formats to Person Names, Keywords and LDAP", type: userTask, lane: HR_APP_ADMIN, page: 171, next: [S04]}
+      - {id: S04, name: "Select each job and enter the parameters, then submit", type: userTask, lane: HR_APP_ADMIN, page: 171, notes: "Apply Name Formats to Person Names takes Format Type (Display, Full, List or Order Name) and Country", next: [S05]}
+      - {id: S05, name: Apply Name Formats to Person Names runs first, type: serviceTask, lane: SYS_HCM, page: 170, next: [S06]}
+      - {id: S06, name: Run the keyword and LDAP updates in parallel, type: parallelGateway, lane: SYS_HCM, page: 170, next: [S07, S08]}
+      - {id: S07, name: Update Search Person Keywords runs, type: serviceTask, lane: SYS_HCM, page: 170, next: [E01]}
+      - {id: S08, name: Send Personal Data for Multiple Users to LDAP runs, type: serviceTask, lane: SYS_HCM, page: 170, next: [E01]}
+      - {id: E01, name: "Name formats applied to names, keywords and LDAP", type: endEvent, lane: HR_APP_ADMIN, page: 171, notes: "If either second-step process fails, the parent and the failed child are marked failed, the successful ones are kept and the failed ones are not implemented. The three processes cannot be run independently while the job set runs"}
+  - id: TMB-PER-08
+    name: How You Update Person Search Keywords
+    page: 172
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Person search keywords must be kept in step with person records, type: startEvent, lane: HR_APP_ADMIN, page: 172, notes: "Most changes reach PER_KEYWORDS automatically; future-dated changes and temporary failures need this process", next: [S02]}
+      - {id: S02, name: Choose what to refresh, type: exclusiveGateway, lane: HR_APP_ADMIN, page: 172, next: [{to: S03, label: A specific batch}, {to: S04, label: A specific person}, {to: S05, label: Delta population}, {to: S06, label: All persons}]}
+      - {id: S03, name: Submit with the Batch ID, type: userTask, lane: HR_APP_ADMIN, page: 172, notes: "If post-processing was disabled during the HDL worker load, run the HCM Data Loader Worker Post processing job with the UCM content ID. Do not use Batch ID -100 or -200", next: [E01]}
+      - {id: S04, name: Submit with the person Name parameter, type: userTask, lane: HR_APP_ADMIN, page: 172, notes: About 30 seconds to 1 minute, next: [E01]}
+      - {id: S05, name: "Submit with only After Batch Load = Y", type: userTask, lane: HR_APP_ADMIN, page: 173, notes: "Use when fewer than 20,000 person records changed; about 20 minutes per 20,000. Best practice: schedule daily off peak", next: [E01]}
+      - {id: S06, name: Submit with all parameters null, type: userTask, lane: HR_APP_ADMIN, page: 173, notes: "Only when a new language is installed or more than 20,000 records changed. Do not schedule this frequently. Refreshes the whole PER_KEYWORDS table, so run at low activity", next: [E01]}
+      - {id: E01, name: Person search keywords refreshed, type: endEvent, lane: HR_APP_ADMIN, page: 173, notes: "Run manually or schedule by volume: frequently for high change volume, about monthly for low. Not needed for changes made through the UI other than Work Structures or CRM Resource Information"}
+  - id: TMB-PER-09
+    name: Person-Record Keyword Searches
+    page: 174
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: describes how keyword search behaves (searched attributes, wildcards, date-effective results), no task sequence. Confirm at review."
+  - id: TMB-PER-10
+    name: How You Optimize Person Search Keywords
+    page: 176
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: The person keyword index may be fragmented and slow searches, type: startEvent, lane: HR_APP_ADMIN, page: 176, next: [S02]}
+      - {id: S02, name: Run Update Person Search Keywords first, type: userTask, lane: HR_APP_ADMIN, page: 176, notes: "The two processes cannot be scheduled at the same time; the second waits for the first to finish", next: [S03]}
+      - {id: S03, name: "Schedule Optimize Person Search Keywords Index from Navigator > Tools > Scheduled Processes in Full mode with a maximum time", type: userTask, lane: HR_APP_ADMIN, page: 176, notes: "Run daily at low activity; default maximum time 180 minutes, though a consistent daily run takes about 10 to 30 minutes. Do not run more than once daily", next: [E01]}
+      - {id: E01, name: Person search index optimized, type: endEvent, lane: HR_APP_ADMIN, page: 176, notes: The index serves person searches in My Client Groups and the Directory}
+  - id: TMB-PER-11
+    name: How You Communicate Person and Assignment Changes to Consumer Applications
+    page: 177
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Person or assignment changes must reach consumer applications, type: startEvent, lane: HR_APP_ADMIN, page: 177, next: [S02]}
+      - {id: S02, name: "Is this the first run or a run after a data load?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 178, next: [{to: S03, label: First run}, {to: S04, label: After a data load}, {to: S05, label: Daily run}]}
+      - {id: S03, name: Run Synchronize Person Records with From Date and To Date, type: userTask, lane: HR_APP_ADMIN, page: 178, notes: "From Date is the creation date of the oldest record for the person; To Date is the application date. Keep each range to 7 days or less", next: [S06]}
+      - {id: S04, name: "Run Synchronize Person Records with the load start and end dates and After Batch Load = Yes", type: userTask, lane: HR_APP_ADMIN, page: 179, notes: "The ChangedPersonDetails event is suppressed during HDL and HSDL loads. Range must be under 7 days or the process ends with a warning. In Coexistence for HCM, run it after the first upload of person records", next: [S06]}
+      - {id: S05, name: "Run Synchronize Person Records with both dates null and After Batch Load = No", type: userTask, lane: HR_APP_ADMIN, page: 179, notes: "Picks up changes effective on the application date, such as future-dated hires and converted pending workers. Schedule once daily at the end of the day, not several times a day", next: [S06]}
+      - {id: S06, name: The process generates the ChangedPersonDetails event for Employee and Contingent Worker types, type: serviceTask, lane: SYS_HCM, page: 177, notes: "Changes notified: name, work email, work phones, service dates, job, position, department, work location and address, manager, work type", next: [E01]}
+      - {id: E01, name: Consumer applications notified of person and assignment changes, type: endEvent, lane: HR_APP_ADMIN, page: 179}
+  - id: TMB-PER-12
+    name: Guidelines for Synchronizing Person Records
+    page: 180
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-PER-13
+    name: Guidelines for Batch Loading Workers
+    page: 181
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-PER-14
+    name: Person Lookups
+    page: 185
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is a lookup table plus mapping rules."
+    steps:
+      - {id: S01, name: Person lookups need review, type: startEvent, lane: HR_APP_ADMIN, page: 185, next: [S02]}
+      - {id: S02, name: "Review the person, document and disability lookups in Manage Common Lookups", type: userTask, lane: HR_APP_ADMIN, page: 185, notes: Lookups with User or Extensible configuration level, next: [S03]}
+      - {id: S03, name: Add or modify lookup codes to suit enterprise requirements, type: userTask, lane: HR_APP_ADMIN, page: 186, next: [S04]}
+      - {id: S04, name: "Is the lookup type one with an Oracle-delivered system lookup type?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 186, notes: "CONTACT, MAR_STATUS, PER_HIGHEST_EDUCATION_LEVEL, PER_NATIONAL_IDENTIFIER_TYPE, PER_ETHNICITY, PER_VISA_PERMIT_TYPE and SEX", next: [{to: S05, label: "Yes"}, {to: E01, label: "No"}]}
+      - {id: S05, name: Map the new or modified codes to the system lookup codes in Manage Extended Lookup Codes, type: userTask, lane: HR_APP_ADMIN, page: 186, notes: "Without the mapping, Oracle-delivered reports are incorrect. Changing a delivered code means you own it and Oracle updates no longer apply; deleting it restores it on the next update. Country-specific codes get one entry per country", next: [E01]}
+      - {id: E01, name: Person lookups configured, type: endEvent, lane: HR_APP_ADMIN, page: 187}
+  - id: TMB-PER-15
+    name: Use Gender Lookup Type in the EEO Report
+    page: 188
+    node_type: report
+    primary_role: HR_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Names a non-Canadian jurisdiction. Feature-level deferral decision for the workshop; record the target
+      jurisdiction and reason.
+    notes: "Worked example in the source: adds an Undeclared gender code and maps it so the US EEO report treats it as Male. The source states Oracle does not recommend always mapping Undeclared to Male."
+    steps:
+      - {id: S01, name: US employees must be able to select a gender of Undeclared, type: startEvent, lane: HR_APP_ADMIN, page: 188, next: [S02]}
+      - {id: S02, name: Open Manage Common Lookups and search for lookup type SEX, type: userTask, lane: HR_APP_ADMIN, page: 188, next: [S03]}
+      - {id: S03, name: "Add lookup code UNDECLARED, enabled, with meaning Undeclared and tag +US, and save", type: userTask, lane: HR_APP_ADMIN, page: 188, notes: Start date 01/01/2000 in the example, next: [S04]}
+      - {id: S04, name: "Open Manage Extended Lookup Codes and select Gender of a person (System Lookup)", type: userTask, lane: HR_APP_ADMIN, page: 189, next: [S05]}
+      - {id: S05, name: "Add the extended code: country United States, lookup code Male, extended code UNDECLARED, extended name Undeclared, All Enterprises Yes", type: userTask, lane: HR_APP_ADMIN, page: 189, next: [E01]}
+      - {id: E01, name: EEO report shows Undeclared employees as Male, type: endEvent, lane: HR_APP_ADMIN, page: 189}
+  - id: TMB-PER-16
+    name: Considerations for Duplicate Checks When Importing Person Records
+    page: 190
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-PER-17
+    name: Considerations for Loading Person Photos
+    page: 191
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-PER-18
+    name: How You Cache Person Photos
+    page: 191
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Pages that show many person photos need better performance, type: startEvent, lane: HR_APP_ADMIN, page: 191, notes: For example the organization chart. Do not cache if people use kiosks to access the application, next: [S02]}
+      - {id: S02, name: Create profile option PER_IMAGE_ENABLE_CACHING in Manage Profile Options, type: userTask, lane: HR_APP_ADMIN, page: 192, notes: "Display name Per Image Enable Caching; application and module Global Human Resources; site level with Enabled and Updatable selected", next: [S03]}
+      - {id: S03, name: Set the profile value to Y in Manage Administrator Profile Values, type: userTask, lane: HR_APP_ADMIN, page: 192, next: [E01]}
+      - {id: E01, name: Person photos cached, type: endEvent, lane: HR_APP_ADMIN, page: 192}
+  - id: TMB-PER-19
+    name: How National Identifiers are Validated
+    page: 192
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-PER-20
+    name: User and Role-Provisioning Setup Options
+    page: 193
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source lists the options and what they control; it does not give the value choices."
+    steps:
+      - {id: S01, name: Default user account and role provisioning behavior must be set, type: startEvent, lane: HR_APP_ADMIN, page: 193, next: [S02]}
+      - {id: S02, name: Open Manage Enterprise HCM Information in the Workforce Structures functional area, type: userTask, lane: HR_APP_ADMIN, page: 193, notes: Edit the values and give an effective start date, next: [S03]}
+      - {id: S03, name: Set User Account Creation and User Account Role Provisioning, type: userTask, lane: HR_APP_ADMIN, page: 193, notes: "Creation controls automatic account creation and automatic role provisioning at creation (accounts without roles are suspended). Role provisioning follows current rules; roles granted directly in the Security Console are not affected", next: [S04]}
+      - {id: S04, name: Set User Account Maintenance and User Account Creation for Terminated Workers, type: userTask, lane: HR_APP_ADMIN, page: 194, notes: By default accounts are suspended on termination and reactivated on rehire. The terminated-worker option applies when the Send Pending LDAP Requests process runs, next: [E01]}
+      - {id: E01, name: User and role-provisioning options set, type: endEvent, lane: HR_APP_ADMIN, page: 194}
+  - id: TMB-PER-21
+    name: Considerations for Configuring the Personal Info Pages in the Transaction Design Studio
+    page: 194
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-PER-22
+    name: Considerations for Deleting Tags from Lookup Codes
+    page: 195
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-PER-23
+    name: FAQs for Person
+    page: 195
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TMB-DOR
+  name: Document Records
+  chapter: 10
+  page: 199
+  processes:
+  - id: TMB-DOR-01
+    name: Document Types and Categories
+    page: 199
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is mainly an attribute table of a document type; the creation path comes from DOR-10 (Document Types task, Create)."
+    steps:
+      - {id: S01, name: A document type is needed to supplement the predefined types, type: startEvent, lane: HR_APP_ADMIN, page: 199, next: [S02]}
+      - {id: S02, name: Open the Document Types task in Setup and Maintenance and choose Create, type: userTask, lane: HR_APP_ADMIN, page: 199, next: [S03]}
+      - {id: S03, name: "Enter the document type, level, description, country, category and subcategory", type: userTask, lane: HR_APP_ADMIN, page: 199, notes: "Level is Person (default) or Assignment. Description is rich text up to 4000 characters. Country defaults to All Countries and cannot be changed after creation; category and subcategory come from the DOCUMENT_CATEGORY lookup and cannot be edited on the classic page after creation", next: [S04]}
+      - {id: S04, name: "Set the expiration notification period, minimum attachments and report path where needed", type: userTask, lane: HR_APP_ADMIN, page: 199, notes: The expiration period is information only and sends no notification. Minimum Attachments -1 makes the Attachments section read-only. The report path is a BI Publisher template that generates a letter, next: [S05]}
+      - {id: S05, name: Submit the document type, type: userTask, lane: HR_APP_ADMIN, page: 200, notes: The system document type is shown after saving, next: [E01]}
+      - {id: E01, name: Document type available for document records, type: endEvent, lane: HR_APP_ADMIN, page: 203}
+  - id: TMB-DOR-02
+    name: Restrict Management of Document Records
+    page: 203
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Management of document records for a type must be restricted, type: startEvent, lane: HR_APP_ADMIN, page: 203, next: [S02]}
+      - {id: S02, name: Open the Document Types task in Setup and Maintenance and the document record preferences, type: userTask, lane: HR_APP_ADMIN, page: 203, notes: By default nothing is restricted, next: [S03]}
+      - {id: S03, name: "Set Restrict Create, Restrict Update and Restrict Delete to Yes or No", type: userTask, lane: HR_APP_ADMIN, page: 203, notes: "Restrict Create Yes hides the document type from the list of values when adding a record. Restrict Update Yes hides Edit; Restrict Delete Yes hides Delete. Do not set Restrict Create to Yes, or enable approvals, for types tied to journey tasks; add those types to the performer's Document Type Security Profile", next: [E01]}
+      - {id: E01, name: Document record restrictions set, type: endEvent, lane: HR_APP_ADMIN, page: 204}
+  - id: TMB-DOR-03
+    name: Configure Labels for Standard Document Type Attributes
+    page: 206
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Standard document record attributes need type-specific labels, type: startEvent, lane: HR_APP_ADMIN, page: 206, notes: "Example: passport labels such as Passport Number and Passport Issuing Country", next: [S02]}
+      - {id: S02, name: Open the Document Types task in Setup and Maintenance and search for the document type, type: userTask, lane: HR_APP_ADMIN, page: 206, next: [S03]}
+      - {id: S03, name: Open the document type and click the Translation Editor icon, type: userTask, lane: HR_APP_ADMIN, page: 206, notes: On the Redwood page use the New Label field in Basic details, next: [S04]}
+      - {id: S04, name: Enter the new labels for the source language and click OK, type: userTask, lane: HR_APP_ADMIN, page: 206, next: [S05]}
+      - {id: S05, name: Submit and confirm, type: userTask, lane: HR_APP_ADMIN, page: 206, next: [E01]}
+      - {id: E01, name: "New labels shown when viewing, adding or editing document records of the type", type: endEvent, lane: HR_APP_ADMIN, page: 207, notes: "Labels can be exported and imported with Functional Setup Manager, and created or updated with HDL and HSDL. Use the translation editor instead of page composer changes where applicable"}
+  - id: TMB-DOR-04
+    name: Document Type Lookups
+    page: 207
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is a three-row lookup table."
+    steps:
+      - {id: S01, name: Document lookups need review, type: startEvent, lane: HR_APP_ADMIN, page: 207, next: [S02]}
+      - {id: S02, name: "Review DOCUMENT_CATEGORY, DOCUMENT_STATUS and ORA_PER_DOC_TYPE_TAGS in Setup and Maintenance", type: userTask, lane: HR_APP_ADMIN, page: 207, notes: DOCUMENT_STATUS is not available for use, next: [S03]}
+      - {id: S03, name: Update the lookup codes to suit enterprise requirements, type: userTask, lane: HR_APP_ADMIN, page: 207, next: [E01]}
+      - {id: E01, name: Document type lookups reviewed, type: endEvent, lane: HR_APP_ADMIN, page: 207}
+  - id: TMB-DOR-05
+    name: Document Records Profile Options
+    page: 207
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is a table of profile options with defaults."
+    steps:
+      - {id: S01, name: Document record profile options need review, type: startEvent, lane: HR_APP_ADMIN, page: 207, next: [S02]}
+      - {id: S02, name: Open Manage Administrator Profile Values in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 207, next: [S03]}
+      - {id: S03, name: Set the document record profile options to meet enterprise requirements, type: userTask, lane: HR_APP_ADMIN, page: 208, notes: "Sensitive data view audit; deleting or moving assignment-level records on cancel of non-global transfer, delete assignment and change of legal employer; attachment scan (Add from Attachment); file download maximum size (default 5 MB); post-approval commit wait time (1 to 59 minutes)", next: [E01]}
+      - {id: E01, name: Document record profile options set, type: endEvent, lane: HR_APP_ADMIN, page: 209}
+  - id: TMB-DOR-06
+    name: Document Type Descriptive Flexfields
+    page: 209
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source lists the delivered flexfields and parameters only."
+    steps:
+      - {id: S01, name: Document type attributes need organization-specific fields, type: startEvent, lane: HR_APP_ADMIN, page: 209, next: [S02]}
+      - {id: S02, name: Open the Document Type Descriptive Flexfields task in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 209, next: [S03]}
+      - {id: S03, name: Create and manage the flexfield for the document type DFF, type: userTask, lane: HR_APP_ADMIN, page: 209, notes: "PER_DOCUMENT_TYPE_DFF is available for use; PER_DOCUMENT_TYPE_LEG_DDF is for Oracle Localization. Parameters for both: CATEGORY_CODE, LEGISLATION_CODE, SYSTEM_DOCUMENT_TYPE", next: [E01]}
+      - {id: E01, name: Document type flexfield configured, type: endEvent, lane: HR_APP_ADMIN, page: 210}
+  - id: TMB-DOR-07
+    name: Document Record Descriptive Flexfields
+    page: 210
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source lists the delivered flexfields and parameters only."
+    steps:
+      - {id: S01, name: Document records need organization-specific fields, type: startEvent, lane: HR_APP_ADMIN, page: 210, next: [S02]}
+      - {id: S02, name: Open the Document Records Descriptive Flexfields task in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 210, next: [S03]}
+      - {id: S03, name: Create and manage the flexfield for the document record DFF, type: userTask, lane: HR_APP_ADMIN, page: 210, notes: "PER_DOCUMENTS_OF_RECORD_DFF is available for use; PER_DOC_OF_RECORD_LEG_DDF is for Oracle Localization only. Parameters: PERSONID, ASSIGNMENTID, SYSDOCTYPEDFF (DFF) and SYSDOCTYPE (DDF)", next: [E01]}
+      - {id: E01, name: Document record flexfield configured, type: endEvent, lane: HR_APP_ADMIN, page: 211}
+  - id: TMB-DOR-08
+    name: Configure Flexfield Parameters in Value Sets for Document Records
+    page: 211
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Worked example in the source (contacts of the employee as a list of values using the person ID parameter)."
+    steps:
+      - {id: S01, name: "A document record segment must list the employee's contacts", type: startEvent, lane: HR_APP_ADMIN, page: 211, next: [S02]}
+      - {id: S02, name: Open Document Records Descriptive Flexfields and edit Documents of Record Attributes, type: userTask, lane: HR_APP_ADMIN, page: 211, notes: Functional area Workforce Information, next: [S03]}
+      - {id: S03, name: Create a global segment Contact with data type Number under the GLB_BIRTH context, type: userTask, lane: HR_APP_ADMIN, page: 212, next: [S04]}
+      - {id: S04, name: Create value set EMP_CONTACT with validation type Table, type: userTask, lane: HR_APP_ADMIN, page: 212, notes: "FROM clause PER_CONTACT_RELSHIPS_F CR, per_person_names_f_v ppnf; value column ppnf.display_name; ID column ppnf.person_id; WHERE clause filters on CR.PERSON_ID = :{PARAMETER.PERSONID} and effective dates", next: [S05]}
+      - {id: S05, name: "Save and close, then click Deploy Flexfield", type: userTask, lane: HR_APP_ADMIN, page: 212, next: [S06]}
+      - {id: S06, name: Sign in as the employee and create a Birth document record to confirm the contact list appears, type: userTask, lane: HR_APP_ADMIN, page: 212, notes: "To default a single value instead of a list, use a SQL default; the example defaults the logged-in user's person number", next: [E01]}
+      - {id: E01, name: "Segment lists the employee's contacts", type: endEvent, lane: HR_APP_ADMIN, page: 212}
+  - id: TMB-DOR-09
+    name: Create and Default Context for Descriptive Flexfield Based on Document Type
+    page: 213
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Worked example in the source (Loan Request for India)."
+    steps:
+      - {id: S01, name: The flexfield context must default from the document type, type: startEvent, lane: HR_APP_ADMIN, page: 213, notes: "The context code must exactly match the system document type: country code_NAME for a country-specific type, or GLB_NAME for a global type, upper case with spaces and hyphens as underscores", next: [S02]}
+      - {id: S02, name: "Create the document type (Loan Request, India, category Benefits) in the Document Types task", type: userTask, lane: HR_APP_ADMIN, page: 214, notes: "Submit, then Yes and OK", next: [S03]}
+      - {id: S03, name: Open Document Records Descriptive Flexfields and check the context segment derivation value is SYSDOCTYPEDFF, type: userTask, lane: HR_APP_ADMIN, page: 214, next: [S04]}
+      - {id: S04, name: Create the context with display name Loan Request and context code IN_LOAN_REQUEST in Manage Contexts, type: userTask, lane: HR_APP_ADMIN, page: 214, notes: The code must equal the system document type, next: [S05]}
+      - {id: S05, name: Create the context segments the form needs, type: userTask, lane: HR_APP_ADMIN, page: 215, notes: "Example: loan start date, type, reason, value and employee guarantees", next: [S06]}
+      - {id: S06, name: "Save and close, then deploy the flexfield and check the messages", type: userTask, lane: HR_APP_ADMIN, page: 216, next: [S07]}
+      - {id: S07, name: Create a Loan Request document record as an employee to confirm the context defaults, type: userTask, lane: HR_APP_ADMIN, page: 216, notes: Changing the document type defaults the matching context again, next: [E01]}
+      - {id: E01, name: Flexfield context defaults from the document type, type: endEvent, lane: HR_APP_ADMIN, page: 216}
+  - id: TMB-DOR-10
+    name: Generate Letter from Document Record for a Specific Document Type
+    page: 216
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Worked example in the source (Visa Application letter). Some field values of the document type table were not read in full."
+    steps:
+      - {id: S01, name: Employees need a letter generated from a document record, type: startEvent, lane: HR_APP_ADMIN, page: 216, notes: "Letters can be generated from the Document Records flow, HDL, HSDL, REST API and plugin sections in the Employment and Salary flows", next: [S02]}
+      - {id: S02, name: Create a BI template for the letter from the seeded DocumentReport.xdm data model and note the report path, type: userTask, lane: HR_APP_ADMIN, page: 216, notes: One template per document type. Create an RTF template and associate it with the data model. Ensure users have access to the report, next: [S03]}
+      - {id: S03, name: Create the document descriptive flexfield context with the fields needed in the letter, type: userTask, lane: HR_APP_ADMIN, page: 217, notes: "Document Records Descriptive Flexfields, PER_DOCUMENTS_OF_RECORD_DFF, Manage Contexts, then context sensitive segments", next: [S04]}
+      - {id: S04, name: "Deploy the flexfield, then sign out and sign in", type: userTask, lane: HR_APP_ADMIN, page: 217, next: [S05]}
+      - {id: S05, name: Create the document type in the Document Types task with the report path, type: userTask, lane: HR_APP_ADMIN, page: 217, notes: "Example: type Visa Application, category Employment, Approval Required Yes, Allow Multiple Occurrences Yes. When the seeded data model and report are added, grant the Web Services Application Identity for HCM and the Batch Loader Enterprise Scheduler Job Application Identity for HCM roles. Restrict Update and Restrict Delete default to Yes and cannot be edited", next: [S06]}
+      - {id: S06, name: "Specify whether each attribute is relevant or required, then submit", type: userTask, lane: HR_APP_ADMIN, page: 218, next: [S07]}
+      - {id: S07, name: Worker enters the document record details and clicks View Document for a draft letter, type: userTask, lane: HR_APP_ADMIN, page: 218, notes: Required values and minimum attachments must be entered first. View Document is hidden without a report path. Only PDF is supported, next: [S08]}
+      - {id: S08, name: "Submit for approval; the final letter is generated and stored in the worker's document records", type: serviceTask, lane: SYS_HCM, page: 218, notes: View Document is no longer available once the letter is approved and generated, next: [E01]}
+      - {id: E01, name: Letter generated from the document record, type: endEvent, lane: HR_APP_ADMIN, page: 218}
+  - id: TMB-DOR-11
+    name: Move Deleted Document Records to Archive Table
+    page: 219
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Deleted document records of a type must be kept in an archive table, type: startEvent, lane: HR_APP_ADMIN, page: 219, next: [S02]}
+      - {id: S02, name: Create the document type in the Document Types task and select the category, type: userTask, lane: HR_APP_ADMIN, page: 220, next: [S03]}
+      - {id: S03, name: On the Document Record Preferences tab select the Archive Criteria Basis and enter Archive After Days, type: userTask, lane: HR_APP_ADMIN, page: 220, notes: "Basis: Creation Date, From Date, Issued On or To Date. The matching attributes must be selected in the Attributes area or a validation error occurs. Not selected by default, so deleted records are not archived", next: [S04]}
+      - {id: S04, name: Submit the document type, type: userTask, lane: HR_APP_ADMIN, page: 220, next: [S05]}
+      - {id: S05, name: Run the Archive Document Records process from Scheduled Processes for the document type, type: userTask, lane: HR_APP_ADMIN, page: 220, notes: "Navigator > Tools > Scheduled Processes > Schedule New Process; note the process ID", next: [S06]}
+      - {id: S06, name: Deleted records move from HR_DOCUMENTS_OF_RECORD to HR_DOCUMENTS_OF_RECORD_ARCHIVE, type: serviceTask, lane: SYS_HCM, page: 220, notes: "Attachments stay in FND_ATTACHMENTS. Applies to deletes from the Document Records page, HDL, HSDL and REST API", next: [E01]}
+      - {id: E01, name: Deleted document records archived, type: endEvent, lane: HR_APP_ADMIN, page: 220}
+  - id: TMB-DOR-12
+    name: How You Configure Archiving and Purging for Document Records
+    page: 221
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Archived document records must also be purged after a period, type: startEvent, lane: HR_APP_ADMIN, page: 221, next: [S02]}
+      - {id: S02, name: Create the document type in the Document Types task and select the category, type: userTask, lane: HR_APP_ADMIN, page: 221, next: [S03]}
+      - {id: S03, name: "On the Document Record Preferences tab set Archive Criteria Basis, Archive After Days and Purge After Days", type: userTask, lane: HR_APP_ADMIN, page: 221, notes: "Both day values are mandatory, greater than 0 and up to 18000. Purge counts from the archive date. Matching basis attributes must be selected in the Attributes area", next: [S04]}
+      - {id: S04, name: Run the Archive Document Records process, type: userTask, lane: HR_APP_ADMIN, page: 221, notes: Records matching the archive criteria move to HR_DOCUMENTS_OF_RECORD_ARCHIVE and are removed from it per the purge setting. Only archived records can be purged, next: [E01]}
+      - {id: E01, name: Document records archived and purged, type: endEvent, lane: HR_APP_ADMIN, page: 222, notes: The Remove Person Information process removes records from both tables and ignores the archive settings}
+  - id: TMB-DOR-13
+    name: Set Document Record Availability
+    page: 222
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Document records of a type should become visible only from a set date, type: startEvent, lane: HR_APP_ADMIN, page: 222, next: [S02]}
+      - {id: S02, name: Create the document type in the Document Types task, type: userTask, lane: HR_APP_ADMIN, page: 222, next: [S03]}
+      - {id: S03, name: Set Publish Required to Yes so Publish Date is required on Add Document Record, type: userTask, lane: HR_APP_ADMIN, page: 222, notes: An existing type can be changed to Publish Required Yes only when all its records already have a publish date, next: [S04]}
+      - {id: S04, name: "Select the restrict options and attachment preferences, then submit", type: userTask, lane: HR_APP_ADMIN, page: 222, next: [S05]}
+      - {id: S05, name: "When loading with HCM Data Loader, set Publish to Y and enter the Publish Date", type: userTask, lane: HR_APP_ADMIN, page: 223, notes: The publish date must be loaded with HDL before Publish is changed to Yes. Values can be updated through HSDL and REST, next: [E01]}
+      - {id: E01, name: Document records availability date set, type: endEvent, lane: HR_APP_ADMIN, page: 223}
+  - id: TMB-DOR-14
+    name: Document Type Attributes You Can Change
+    page: 223
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: table of which document type attribute changes are allowed and their conditions, no task sequence. Confirm at review."
+  - id: TMB-DOR-15
+    name: Control Access to Document Records
+    page: 224
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Worked example in the source (view all, manage adoption and birth); role creation steps are not detailed."
+    steps:
+      - {id: S01, name: A worker must view all document records but manage only some types, type: startEvent, lane: HR_APP_ADMIN, page: 224, notes: Access is view or manage per document type, next: [S02]}
+      - {id: S02, name: Create a document security profile that includes the types needing manage access, type: userTask, lane: HR_APP_ADMIN, page: 225, notes: "Example: adoption and birth", next: [S03]}
+      - {id: S03, name: Create a custom role for the worker with the View Person Documentation aggregate privilege, type: userTask, lane: HR_APP_ADMIN, page: 225, next: [S04]}
+      - {id: S04, name: Assign the document security profile to the delivered employee role that has the Manage Person Documentation by Worker aggregate privilege, type: userTask, lane: HR_APP_ADMIN, page: 225, next: [S05]}
+      - {id: S05, name: Assign the delivered and custom employee roles to the user, type: userTask, lane: HR_APP_ADMIN, page: 225, next: [E01]}
+      - {id: E01, name: Worker views all records and manages only the selected types, type: endEvent, lane: HR_APP_ADMIN, page: 225}
+  - id: TMB-DOR-16
+    name: Methods of Creating Document Records
+    page: 225
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: describes a read-only creation-method attribute and its values, no task sequence. Confirm at review."
+  - id: TMB-DOR-17
+    name: Document Records Available in Other HCM Flows
+    page: 226
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives the options and the effect of the plug-in section; the enabling task is only named (HCM Experience Design Studio)."
+    steps:
+      - {id: S01, name: Attachments are needed in a responsive employment flow, type: startEvent, lane: HR_APP_ADMIN, page: 226, next: [S02]}
+      - {id: S02, name: "Where should attachments be kept?", type: exclusiveGateway, lane: HR_APP_ADMIN, page: 226, next: [{to: S03, label: "In the worker's document records"}, {to: S04, label: Temporarily with the approval}, {to: S05, label: No attachments}]}
+      - {id: S03, name: Enable the Document Records plug-in section in the flow using HCM Experience Design Studio, type: userTask, lane: HR_APP_ADMIN, page: 226, notes: "Hidden out of the box. Available in Edit Pending Worker, Hire an Employee, Local and Global Transfer, Promote, Resignation, Termination, Transfer and Work Relationship. Records are not archived or purged automatically; the effective date of the transaction becomes the publish date", next: [E01]}
+      - {id: S04, name: Use the Comments and Attachments section, type: userTask, lane: HR_APP_ADMIN, page: 226, notes: Attachments follow the approval workflow lifecycle of archive and purge, next: [E01]}
+      - {id: S05, name: Disable both sections using HCM Experience Design Studio, type: userTask, lane: HR_APP_ADMIN, page: 226, next: [E01]}
+      - {id: E01, name: Attachment handling set for the employment flow, type: endEvent, lane: HR_APP_ADMIN, page: 229, notes: "Document records approval flow does not apply to the plug-in section, and attributes cannot be added to the approval payload"}
+  - id: TMB-DOR-18
+    name: Restrict Document Types During Mass Download of Document Records
+    page: 229
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    steps:
+      - {id: S01, name: Mass download must be limited to some document types, type: startEvent, lane: HR_APP_ADMIN, page: 229, notes: "By default all types in the user's document type security profile are offered", next: [S02]}
+      - {id: S02, name: "Open Manage Enterprise HCM Information, click Edit and then Correct", type: userTask, lane: HR_APP_ADMIN, page: 229, next: [S03]}
+      - {id: S03, name: "In HCM Flow and Document Type Mapping, add a row for the Mass download document records flow and a document type", type: userTask, lane: HR_APP_ADMIN, page: 229, notes: Repeat for further mappings. Applies only to the Mass Download of Document Records page, next: [S04]}
+      - {id: S04, name: Submit and confirm the warning and confirmation dialogs, type: userTask, lane: HR_APP_ADMIN, page: 229, next: [E01]}
+      - {id: E01, name: Mass download limited to the mapped document types, type: endEvent, lane: HR_APP_ADMIN, page: 229}
+  - id: TMB-DOR-19
+    name: Deep Links for Document Records
+    page: 229
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: catalogue of deep links and their parameters and security, no task sequence beyond using the Deep Links work area. Confirm at review."
+  - id: TMB-DOR-20
+    name: How You Set Preferences for Document Delivery
+    page: 241
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source gives the attributes; it does not state the full value list for every attribute."
+    steps:
+      - {id: S01, name: Delivery preferences are needed for periodically delivered documents, type: startEvent, lane: HR_APP_ADMIN, page: 241, notes: For example payslips or year-end tax statements, next: [S02]}
+      - {id: S02, name: Open the Document Types task in Setup and Maintenance, type: userTask, lane: HR_APP_ADMIN, page: 241, next: [S03]}
+      - {id: S03, name: "Select the default delivery methods (online, paper) for the document type", type: userTask, lane: HR_APP_ADMIN, page: 241, notes: "If Online Delivery Consent Required is Yes and Initial Consent Granted is No, the method is set to Paper and cannot be edited", next: [S04]}
+      - {id: S04, name: Set Allow Person Level Overrides and Document Delivery Default Overrides, type: userTask, lane: HR_APP_ADMIN, page: 242, notes: "Without person-level overrides, workers see the type preferences read-only. Precedence from lowest: document type, payroll statutory unit or legal employer, department, location, person", next: [E01]}
+      - {id: E01, name: Document delivery preferences set, type: endEvent, lane: HR_APP_ADMIN, page: 242}
+  - id: TMB-DOR-21
+    name: FAQs for Document Records
+    page: 242
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+- id: TMB-WOR
+  name: Workforce Records
+  chapter: 11
+  page: 245
+  processes:
+  - id: TMB-WOR-01
+    name: Overview of Workforce Records
+    page: 245
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-WOR-02
+    name: Directory and Organization Chart Lookups
+    page: 245
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Source is a lookup table; it describes review and update only."
+    steps:
+      - {id: S01, name: Directory and My Team lookups need review, type: startEvent, lane: HR_APP_ADMIN, page: 245, next: [S02]}
+      - {id: S02, name: "Review the Directory, organization chart and My Team lookups in Manage Common Lookups", type: userTask, lane: HR_APP_ADMIN, page: 245, notes: "All User level: sort options for directory advanced search, organization chart and My Team overview and positions; organization chart print attributes and administrator file formats", next: [S03]}
+      - {id: S03, name: Update the lookup codes to suit enterprise requirements, type: userTask, lane: HR_APP_ADMIN, page: 246, next: [E01]}
+      - {id: E01, name: Directory and organization chart lookups reviewed, type: endEvent, lane: HR_APP_ADMIN, page: 246}
+  - id: TMB-WOR-03
+    name: Overview of Work Schedules
+    page: 246
+    node_type: reference
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+  - id: TMB-WOR-04
+    name: Calendar Events and Geographic Hierarchy
+    page: 250
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Basic process plus worked examples (India and UK). The geographic tree steps use the example data; the organization-hierarchy route is only described, not stepped."
+    steps:
+      - {id: S01, name: Calendar events must cover people by geographic hierarchy, type: startEvent, lane: HR_APP_ADMIN, page: 251, notes: "Coverage uses a geographic or an organization hierarchy, set as the event Hierarchy Type", next: [S02]}
+      - {id: S02, name: "Add the country, state and city nodes to the ORA_PER_GEOGRAPHIC_TREE_NODES lookup in Manage Availability Lookups", type: userTask, lane: HR_APP_ADMIN, page: 251, notes: Only needed for state and city level events. Each lookup code is a unique short code, next: [S03]}
+      - {id: S03, name: Create a geography tree based on the HCM Geography Tree Structure and a tree version in Manage Geography Trees, type: userTask, lane: HR_APP_ADMIN, page: 252, notes: "Example: tree Enterprise Locations, version Enterprise Locations Version 1", next: [S04]}
+      - {id: S04, name: "Add the root, country, state and city nodes to the tree version", type: userTask, lane: HR_APP_ADMIN, page: 253, notes: "Root Global first, then countries, states, cities, each with its own data source", next: [S05]}
+      - {id: S05, name: "Audit, activate and row-flatten the tree version", type: userTask, lane: HR_APP_ADMIN, page: 254, notes: "Online Audit, Actions > Set Status Active, then Actions > Flatten > Row Flattening and Online Flattening", next: [S06]}
+      - {id: S06, name: Create the calendar events in Manage Calendar Events with Hierarchy Type Geographic and include the nodes covered, type: userTask, lane: HR_APP_ADMIN, page: 255, notes: "Example: May Day, category Public Holiday, hierarchy Enterprise Locations, India nodes included. Include a whole hierarchy and exclude exceptions where that is simpler", next: [S07]}
+      - {id: S07, name: Override the default geography hierarchy for a location where needed, type: userTask, lane: HR_APP_ADMIN, page: 256, notes: "Manage Locations, Edit > Update, select an action reason, save and submit. Optional", next: [S08]}
+      - {id: S08, name: Sign in as a covered individual to confirm the events appear in their schedule, type: userTask, lane: HR_APP_ADMIN, page: 251, notes: People on a work schedule are covered only if the event or its category is added as a schedule exception, next: [E01]}
+      - {id: E01, name: Calendar events cover the intended people, type: endEvent, lane: HR_APP_ADMIN, page: 256}
+  - id: TMB-WOR-05
+    name: Calendar Event Setup Examples
+    page: 257
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: "No L4 flow built: illustrative examples of coverage and name or category overrides, no single task sequence (override steps are partly in WOR-04). Confirm at review."
+  - id: TMB-WOR-06
+    name: Work Schedules
+    page: 259
+    node_type: process
+    primary_role: HR_APP_ADMIN
+    relevance: standard
+    status: l4-draft
+    notes: "Basic process plus the India support team example. The slice stops where the source's schedule FAQs begin and the exception options section was not modelled."
+    steps:
+      - {id: S01, name: A work schedule is needed to define availability for a period, type: startEvent, lane: HR_APP_ADMIN, page: 259, notes: Only time and elapsed work schedule types are supported. Assign schedules of the same type to the assignments of people with multiple assignments, next: [S02]}
+      - {id: S02, name: Create the calendar events, type: userTask, lane: HR_APP_ADMIN, page: 261, notes: See WOR-04, next: [S03]}
+      - {id: S03, name: Create the shifts in Work Shifts, type: userTask, lane: HR_APP_ADMIN, page: 261, notes: "Example: Day Office (Monday to Wednesday, 9:00a, 8 hours) and Night Home (Thursday and Friday, 5:00p, 8 hours) time shifts", next: [S04]}
+      - {id: S04, name: Create a weekly work pattern made up of one or more shifts, type: userTask, lane: HR_APP_ADMIN, page: 262, next: [S05]}
+      - {id: S05, name: Create the work schedule from the work pattern with calendar event or event category exceptions in Work Schedules, type: userTask, lane: HR_APP_ADMIN, page: 263, notes: "Created in Workforce Scheduling > Work Schedules. The example uses public holiday exceptions and an eligibility profile for the department", next: [S06]}
+      - {id: S06, name: Assign the work schedule in Work Schedule Assignment Administration, type: userTask, lane: HR_APP_ADMIN, page: 264, notes: "Add a resource assignment row (for example resource type Department, with start and end dates and Primary Yes) and submit", next: [S07]}
+      - {id: S07, name: "Change an individual's schedule where an exception applies", type: userTask, lane: HR_APP_ADMIN, page: 265, notes: "Person Management > Work Schedule Assignment > Add Row, for example to show a worker unavailable on a training day", next: [E01]}
+      - {id: E01, name: Work schedule created and assigned, type: endEvent, lane: HR_APP_ADMIN, page: 265}

@@ -1,0 +1,626 @@
+# Process catalog -- Oracle Fusion Cloud Supply Chain Cost Management (SCC).
+# This is the next active backlog item after Product Master Data Management. It covers the cost and valuation
+# model that supports inventory valuation, landed cost, and accounting for inventory transfers and adjustments.
+
+guide:
+  id: SCC
+  name: Supply Chain Cost Management
+  product: Oracle Fusion Cloud Supply Chain Cost Management
+  title: Using Supply Chain Cost Management
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fapma/using-supply-chain-cost-management.pdf
+  source_part_no: not-recorded
+  source_file: fapma_26d_using-supply-chain-cost-management.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fapma/index.html
+  version_note: >-
+    This catalog is intentionally limited to the business’s active backlog item for inventory costing and valuation.
+    It captures the valuation structure, landed-cost rules, and adjustment controls needed to support internal stores.
+
+refs:
+  sg_scc_val_02: {title: "Oracle Navigator step guide, Production Order to Costing: Review Item Costs (login required)", release: "Jan Update, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_03: {title: "Oracle Navigator step guide, Production Order to Costing: Review Production Cost Accounting Details (login required)", release: "March Release, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_04: {title: "Oracle Navigator step guide, Production Order to Costing: Review and Validate Production Costs (login required)", release: "May Release, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_05: {title: "Oracle Navigator step guide, Production Order to Costing: Transfer Production Cost Information (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_scc_val_06: {title: "Oracle Navigator step guide, Production Order to Costing: Transfer Transactions from Inventory to Costing (login required)", release: "2025", url: "https://navigator.oracle.com"}
+  sg_scc_val_07: {title: "Oracle Navigator step guide, Material Request to Delivery: Create Accounting and Journal Entries (login required)", release: "Jan Release, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_08: {title: "Oracle Navigator step guide, Material Request to Delivery: Create Accounting and Journal Entries (login required)", release: "Sep 26C, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_09: {title: "Oracle Navigator step guide, Material Request to Delivery: Create Accounting for Receipt Distributions (login required)", release: "Jan Update, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_10: {title: "Oracle Navigator step guide, Material Request to Delivery: Create Cost Distributions (login required)", release: "Sep 26C, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_11: {title: "Oracle Navigator step guide, Material Request to Delivery: Create Cost Distributions (login required)", release: "Sep 26C, 2026", url: "https://navigator.oracle.com"}
+  sg_scc_val_12: {title: "Oracle Navigator step guide, Material Request to Delivery: Create Receipt Accounting Distributions (login required)", release: "v2, 2025", url: "https://navigator.oracle.com"}
+
+areas:
+  - id: SCC-OVW
+    name: Overview
+    chapter: 0
+    processes:
+      - id: SCC-OVW-00
+        name: Overview
+        node_type: process
+        relevance: standard
+        status: skeleton
+        notes: Generated files for this module. Open this process to reach them.
+  - id: SCC-VAL
+    name: Costing and Valuation
+    chapter: 1
+    page: 1
+    processes:
+      - id: SCC-VAL-01
+        name: Define valuation, cost books, landed cost, and inventory adjustments
+        page: 1
+        node_type: process
+        primary_role: FIN_APP_ADMIN
+        relevance: standard
+        status: l4-draft
+        notes: "This process covers the primary valuation method, secondary cost books, landed cost, and adjustment rules used for inventory and transfer accounting."
+        steps:
+          - {id: S01, name: "Costing requirement or inventory valuation need is identified", type: startEvent, lane: FIN_APP_ADMIN, page: 1, next: [S02]}
+          - {id: S02, name: "Set primary valuation method and cost organization defaults", type: userTask, lane: FIN_APP_ADMIN, page: 1, next: [S03]}
+          - {id: S03, name: "Configure secondary reporting books and statutory costing needs", type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S04]}
+          - {id: S04, name: "Capture landed cost, overhead, and allocation rules", type: userTask, lane: FIN_APP_ADMIN, page: 2, next: [S05]}
+          - {id: S05, name: "Review inter-org transfer and adjustment accounting rules", type: exclusiveGateway, lane: FIN_APP_ADMIN, page: 3, next: [{to: E01, label: "Approved"}, {to: S06, label: "Needs correction"}]}
+          - {id: S06, name: "Resolve variance, correction, or write-off requirement", type: userTask, lane: FIN_APP_ADMIN, page: 3, next: [E01]}
+          - {id: E01, name: "Valuation and cost model approved for use", type: endEvent, lane: SYS_PO, page: 3}
+      - id: SCC-VAL-02
+        name: "Review Item Costs"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Jan Update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_02
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Item Costs", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S02]}
+          - {id: S02, name: "Navigate: Supply Chain Execution > Cost Accounting > Item Costs", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S03]}
+          - {id: S03, name: "Select the three dots for the required Item.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S04]}
+          - {id: S04, name: "Select Cost Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S05]}
+          - {id: S05, name: "Select the Period as per requirement.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S06]}
+          - {id: S06, name: "Select all the Item checkboxes and select View Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S07]}
+          - {id: S07, name: "Review the Distribution Lines details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S08]}
+          - {id: S08, name: "Select Go Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S09]}
+          - {id: S09, name: "Select one or more Item checkboxes as per requirement and select More Actions drop-down", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S10]}
+          - {id: S10, name: "Select View Transaction Details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S11]}
+          - {id: S11, name: "Select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S12]}
+          - {id: S12, name: "Select Home icon.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S13]}
+          - {id: S13, name: "Select Supply Chain Execution.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S14]}
+          - {id: S14, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S15]}
+          - {id: S15, name: "Select Item Costs.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S16]}
+          - {id: S16, name: "Select the Effective Cost Date.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S17]}
+          - {id: S17, name: "Select Export All.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [S18]}
+          - {id: S18, name: "An Excel sheet will be downloaded in your system and review the Excel sheet.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_02, next: [E01]}
+          - {id: E01, name: "Review Item Costs complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_02}
+      - id: SCC-VAL-03
+        name: "Review Production Cost Accounting Details"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (March Release, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_03
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review Production Cost Accounting Details", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S02]}
+          - {id: S02, name: "Navigate: Cost Accounting > Cost Processing Run Control > Create", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S03]}
+          - {id: S03, name: "Enter a value for Run Control, enable all the checkboxes and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S04]}
+          - {id: S04, name: "Expand Process Specifications, review the details and then select Create.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S05]}
+          - {id: S05, name: "Select Add.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S06]}
+          - {id: S06, name: "Select the Cost Organization, Cost Book, Cutoff Date and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S07]}
+          - {id: S07, name: "Select Save and Next dropdown.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S08]}
+          - {id: S08, name: "Select Save and Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S09]}
+          - {id: S09, name: "Select Go Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S10]}
+          - {id: S10, name: "Enable the check box for created Run Control and then select Run Now.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S11]}
+          - {id: S11, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S12]}
+          - {id: S12, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S13]}
+          - {id: S13, name: "Select Scheduled Processes", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S14]}
+          - {id: S14, name: "Select the Refresh icon until all the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S15]}
+          - {id: S15, name: "Select and review the Create Cost Accounting Distributions process and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S16]}
+          - {id: S16, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S17]}
+          - {id: S17, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S18]}
+          - {id: S18, name: "Select Costing Transactions and Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S19]}
+          - {id: S19, name: "Select Costing Status as Fully Costed, Cost Organization as Country specific Cost Organization, Cost Book as Country specific Cost Book and other Filters then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S20]}
+          - {id: S20, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S21]}
+          - {id: S21, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S22]}
+          - {id: S22, name: "Select Create Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S23]}
+          - {id: S23, name: "Select the Subledger Application as Cost Management, End Date, Report Style as Detail, other required and mandatory fields and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S24]}
+          - {id: S24, name: "Select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S25]}
+          - {id: S25, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S26]}
+          - {id: S26, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S27]}
+          - {id: S27, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S28]}
+          - {id: S28, name: "Select Scheduled Processes.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S29]}
+          - {id: S29, name: "Select the Refresh icon until all the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S30]}
+          - {id: S30, name: "Select and review the Create Accounting process and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S31]}
+          - {id: S31, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S32]}
+          - {id: S32, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S33]}
+          - {id: S33, name: "Select Review Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S34]}
+          - {id: S34, name: "Select the Ledger, Journal Source, Date, Status, other required details and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S35]}
+          - {id: S35, name: "Select the required Journal Entries and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S36]}
+          - {id: S36, name: "Select Journal Summary.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S37]}
+          - {id: S37, name: "Review the Journal Summary details and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S38]}
+          - {id: S38, name: "Select Transaction Summary.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S39]}
+          - {id: S39, name: "Select View Transaction.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S40]}
+          - {id: S40, name: "Review the cost transactions, select the row and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S41]}
+          - {id: S41, name: "Select View Details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S42]}
+          - {id: S42, name: "Review all the details and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S43]}
+          - {id: S43, name: "Review the details of Cost Information tab, Cost Distributions tab, Transaction Errors tab, Journal Entries tab and then select next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S44]}
+          - {id: S44, name: "Select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S45]}
+          - {id: S45, name: "Select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S46]}
+          - {id: S46, name: "Select Journal Summary.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S47]}
+          - {id: S47, name: "Review the Journal Summary details and then select View Journal Entry.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S48]}
+          - {id: S48, name: "Review the details of General tab, Transaction Details tab, Ledger Attributes tab, Sequences tab, Additional Information tab and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S49]}
+          - {id: S49, name: "Select Actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S50]}
+          - {id: S50, name: "Select View T-Accounts.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S51]}
+          - {id: S51, name: "Review the details and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S52]}
+          - {id: S52, name: "Select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S53]}
+          - {id: S53, name: "Select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S54]}
+          - {id: S54, name: "Select Journal Entry Lines.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S55]}
+          - {id: S55, name: "Select the Ledger, Journal Source, Date, and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S56]}
+          - {id: S56, name: "Review the details of Journal Entry Lines and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [S57]}
+          - {id: S57, name: "Select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_03, next: [E01]}
+          - {id: E01, name: "Review Production Cost Accounting Details complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_03}
+      - id: SCC-VAL-04
+        name: "Review and Validate Production Costs"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (May Release, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_04
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Review and Validate Production Costs", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S02]}
+          - {id: S02, name: "Navigate: Supply Chain Execution > Cost Accounting", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S03]}
+          - {id: S03, name: "Select Costing Transactions and Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S04]}
+          - {id: S04, name: "Select the Costing Status as Fully costed, Cost Organization as US Cost Organzation, Cost Book as US Cost Book, Released Date.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S05]}
+          - {id: S05, name: "Select Work Order Transactions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S06]}
+          - {id: S06, name: "Select More Actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S07]}
+          - {id: S07, name: "Select View Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S08]}
+          - {id: S08, name: "Select View under Journal Entries and Cost Information.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S09]}
+          - {id: S09, name: "Review the Details and then select the Previous tab.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S10]}
+          - {id: S10, name: "Review the details of Cost Information.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S11]}
+          - {id: S11, name: "Select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S12]}
+          - {id: S12, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S13]}
+          - {id: S13, name: "Select More Actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S14]}
+          - {id: S14, name: "Select View Error Details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S15]}
+          - {id: S15, name: "Review the Error details(if any).", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S16]}
+          - {id: S16, name: "Select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S17]}
+          - {id: S17, name: "Select More Actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S18]}
+          - {id: S18, name: "Select View Transaction Details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S19]}
+          - {id: S19, name: "Review the Transaction details and then select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S20]}
+          - {id: S20, name: "Enable the Checkbox for two or more Item and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S21]}
+          - {id: S21, name: "Select Export All.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [S22]}
+          - {id: S22, name: "Review the downloaded Excel-Sheet.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_04, next: [E01]}
+          - {id: E01, name: "Review and Validate Production Costs complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_04}
+      - id: SCC-VAL-05
+        name: "Transfer Production Cost Information"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_05
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Transfer Production Cost Information", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [S03]}
+          - {id: S03, name: "Enter Transfer Transactions from Production to Costing in the Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [S04]}
+          - {id: S04, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [S05]}
+          - {id: S05, name: "Select the Organization, Source System and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [S06]}
+          - {id: S06, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [S07]}
+          - {id: S07, name: "Select the Refresh icon until the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [S08]}
+          - {id: S08, name: "Select and review the Transfer Transactions from Production to Costing process and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_05, next: [E01]}
+          - {id: E01, name: "Transfer Production Cost Information complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_05}
+      - id: SCC-VAL-06
+        name: "Transfer Transactions from Inventory to Costing"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_06
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Transfer Transactions from Inventory to Costing", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [S02]}
+          - {id: S02, name: "Navigate: Navigator > Tools > Scheduled Processes > Schedule New Process", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [S03]}
+          - {id: S03, name: "Enter in the Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [S04]}
+          - {id: S04, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [S05]}
+          - {id: S05, name: "Select the Cost Organization, enter the Commit Limit and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [S06]}
+          - {id: S06, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [S07]}
+          - {id: S07, name: "Select the Refresh icon until the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [S08]}
+          - {id: S08, name: "Select and review the process and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_06, next: [E01]}
+          - {id: E01, name: "Transfer Transactions from Inventory to Costing complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_06}
+      - id: SCC-VAL-07
+        name: "Create Accounting and Journal Entries (Jan Release, 2026)"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Jan Release, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_07
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Create Accounting and Journal Entries", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S02]}
+          - {id: S02, name: "Select Supply Chain Execution.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S03]}
+          - {id: S03, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S04]}
+          - {id: S04, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S05]}
+          - {id: S05, name: "Search and select Create Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S06]}
+          - {id: S06, name: "Enter the required fields and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S07]}
+          - {id: S07, name: "Select Cost Mangement from the Subledger Application dropdown.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S08]}
+          - {id: S08, name: "Select US USD PRIMARY from the Ledger dropdown.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S09]}
+          - {id: S09, name: "Select Inventory Transactions from the Process Category dropdown.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S10]}
+          - {id: S10, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S11]}
+          - {id: S11, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S12]}
+          - {id: S12, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S13]}
+          - {id: S13, name: "Select Scheduled Processes.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S14]}
+          - {id: S14, name: "Select Refresh until the process is succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S15]}
+          - {id: S15, name: "Review the Create Accounting processes are completed.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S16]}
+          - {id: S16, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S17]}
+          - {id: S17, name: "Select Supply Chain Execution.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S18]}
+          - {id: S18, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S19]}
+          - {id: S19, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S20]}
+          - {id: S20, name: "Search and select Review Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S21]}
+          - {id: S21, name: "Enter the Ledger, Journal Source, Date and Status details and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S22]}
+          - {id: S22, name: "Select and review the required Journal Entries and then select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S23]}
+          - {id: S23, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S24]}
+          - {id: S24, name: "Search and select Costing Transactions and Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S25]}
+          - {id: S25, name: "Select Search By as Reference Number, Reference Number as Sales Order Number from the Filters.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S26]}
+          - {id: S26, name: "Checkbox the required transaction and then select More Actions drop-down.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S27]}
+          - {id: S27, name: "Select View Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S28]}
+          - {id: S28, name: "Review the Cost Distributions details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S29]}
+          - {id: S29, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S30]}
+          - {id: S30, name: "Checkbox the required transaction and then select More Actions drop-down.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S31]}
+          - {id: S31, name: "Select View Transaction Details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S32]}
+          - {id: S32, name: "Review the Transaction Details and then select the Close button.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S33]}
+          - {id: S33, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S34]}
+          - {id: S34, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S35]}
+          - {id: S35, name: "Select Scheduled Processes.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S36]}
+          - {id: S36, name: "Select Schedule New Process.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S37]}
+          - {id: S37, name: "Enter Create Accounting in Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S38]}
+          - {id: S38, name: "Select Create Accounting and then select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S39]}
+          - {id: S39, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S40]}
+          - {id: S40, name: "Select Subledger Application as Receipt Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S41]}
+          - {id: S41, name: "Select the Ledger, End Date and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S42]}
+          - {id: S42, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S43]}
+          - {id: S43, name: "Select Schedule New Process.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S44]}
+          - {id: S44, name: "Enter Create Accounting in Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S45]}
+          - {id: S45, name: "Select Create Accounting and then select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S46]}
+          - {id: S46, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S47]}
+          - {id: S47, name: "Select Subledger Application as Cost Management.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S48]}
+          - {id: S48, name: "Select the Ledger, End Date and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S49]}
+          - {id: S49, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S50]}
+          - {id: S50, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S51]}
+          - {id: S51, name: "Select Supply Chain Execution.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S52]}
+          - {id: S52, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S53]}
+          - {id: S53, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S54]}
+          - {id: S54, name: "Search and select Review Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S55]}
+          - {id: S55, name: "Select the Ledger, Date Range and other required fields and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S56]}
+          - {id: S56, name: "Review the Journal Entries, the Status should show Final.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [S57]}
+          - {id: S57, name: "Select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_07, next: [E01]}
+          - {id: E01, name: "Create Accounting and Journal Entries complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_07}
+      - id: SCC-VAL-08
+        name: "Create Accounting and Journal Entries (Sep 26C, 2026)"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Sep 26C, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_08
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Create Accounting and Journal Entries", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S02]}
+          - {id: S02, name: "Navigate: Cost Accounting > Create Accounting > View all actions", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S03]}
+          - {id: S03, name: "Search and select Create Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S04]}
+          - {id: S04, name: "Enter the required fields and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S05]}
+          - {id: S05, name: "Select Cost Mangement from the Subledger Application dropdown.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S06]}
+          - {id: S06, name: "Select US USD PRIMARY from the Ledger dropdown.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S07]}
+          - {id: S07, name: "Select Inventory Transactions from the Process Category dropdown.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S08]}
+          - {id: S08, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S09]}
+          - {id: S09, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S10]}
+          - {id: S10, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S11]}
+          - {id: S11, name: "Select Scheduled Processes.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S12]}
+          - {id: S12, name: "Select Refresh until the process is succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S13]}
+          - {id: S13, name: "Review the Create Accounting processes are completed.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S14]}
+          - {id: S14, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S15]}
+          - {id: S15, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S16]}
+          - {id: S16, name: "Select Cost Accounting Periods.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S17]}
+          - {id: S17, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S18]}
+          - {id: S18, name: "Search and select Cost Accounting Periods.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S19]}
+          - {id: S19, name: "Select Ask Oracle.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S20]}
+          - {id: S20, name: "Select Period Close Checklist.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S21]}
+          - {id: S21, name: "Wait for an appropriate response by the Agent, once the response is generated, review the response and then select Close Chat.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S22]}
+          - {id: S22, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S23]}
+          - {id: S23, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S24]}
+          - {id: S24, name: "Select Review Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S25]}
+          - {id: S25, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S26]}
+          - {id: S26, name: "Search and select Review Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S27]}
+          - {id: S27, name: "Enter the Ledger, Journal Source, Date and Status details and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S28]}
+          - {id: S28, name: "Review that it should display the Purchase Order Number in Transaction Number and Journal Category as PO Delivery and then select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S29]}
+          - {id: S29, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S30]}
+          - {id: S30, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S31]}
+          - {id: S31, name: "Select Cost Accounting Close Workspace.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S32]}
+          - {id: S32, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S33]}
+          - {id: S33, name: "Search and select Cost Accounting Close Workspace.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [S34]}
+          - {id: S34, name: "Review the details of Inventory Valuations, Cost Processing, Gross Margins, Period Close Validation Exceptions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_08, next: [E01]}
+          - {id: E01, name: "Create Accounting and Journal Entries complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_08}
+      - id: SCC-VAL-09
+        name: "Create Accounting for Receipt Distributions"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Jan Update, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_09
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Create Accounting for Receipt Distributions", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S02]}
+          - {id: S02, name: "Navigate: Supply Chain Execution > Receipt Accounting > Create Accounting > View all actions", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S03]}
+          - {id: S03, name: "Search and select Create Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S04]}
+          - {id: S04, name: "Enter the required fields and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S05]}
+          - {id: S05, name: "Select Subledger Application dropdown and then select Receipt Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S06]}
+          - {id: S06, name: "Select Ledger dropdown and select US USD PRIMARY.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S07]}
+          - {id: S07, name: "Select Process Category and select Receiving Transactions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S08]}
+          - {id: S08, name: "Type Populate Journal Batch in Journal Batch.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S09]}
+          - {id: S09, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S10]}
+          - {id: S10, name: "Select Review Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S11]}
+          - {id: S11, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S12]}
+          - {id: S12, name: "Search and select Review Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S13]}
+          - {id: S13, name: "Enter the Ledger, Journal Source, Date and Status details and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S14]}
+          - {id: S14, name: "Select the required Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S15]}
+          - {id: S15, name: "Select Journal Summary.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S16]}
+          - {id: S16, name: "Select View Journal Entry.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S17]}
+          - {id: S17, name: "Review the Journal details and then select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S18]}
+          - {id: S18, name: "Select Transaction Summary.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S19]}
+          - {id: S19, name: "Select View Transaction.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [S20]}
+          - {id: S20, name: "Review the Transaction Details and then select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_09, next: [E01]}
+          - {id: E01, name: "Create Accounting for Receipt Distributions complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_09}
+      - id: SCC-VAL-10
+        name: "Create Cost Distributions (Sep 26C, 2026)"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Sep 26C, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_10
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. Guide notes: Note: If any Error Record is available then select the Message Hyperlink if not then select Next. - Cost Management Inventory - AI Assist Note: If any Error Record is available then select the Message Hyperlink if not then select Next."
+        steps:
+          - {id: S01, name: "Start: Create Cost Distributions", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S02]}
+          - {id: S02, name: "Navigate: Cost Accounting > Ask Oracle", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S03]}
+          - {id: S03, name: "Type a query (e.g: What are the levels at which I can maintain costs?) then select press Enter key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S04]}
+          - {id: S04, name: "Type a query (e.g: Does Fusion Costing have a restriction on number of cost elements?) then select press Enter key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S05]}
+          - {id: S05, name: "Type a query (e.g: Can a inventory organization span across profit center business units?) then select press Enter key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S06]}
+          - {id: S06, name: "Review the details then select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S07]}
+          - {id: S07, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S08]}
+          - {id: S08, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S09]}
+          - {id: S09, name: "Enter Transfer Transactions from Receiving To Costing and press Enter in the Keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S10]}
+          - {id: S10, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S11]}
+          - {id: S11, name: "Select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S12]}
+          - {id: S12, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S13]}
+          - {id: S13, name: "Enter Transfer Transactions from Inventory To Costing and press Enter in the Keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S14]}
+          - {id: S14, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S15]}
+          - {id: S15, name: "Select the Cost Organization and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S16]}
+          - {id: S16, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S17]}
+          - {id: S17, name: "Select Refresh until all the Transfer Transaction processes are succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S18]}
+          - {id: S18, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S19]}
+          - {id: S19, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S20]}
+          - {id: S20, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S21]}
+          - {id: S21, name: "Search and select Cost Processing Run Control.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S22]}
+          - {id: S22, name: "Select Create.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S23]}
+          - {id: S23, name: "Enter the Name and then select Create.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S24]}
+          - {id: S24, name: "Select Add.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S25]}
+          - {id: S25, name: "Select the Cost Organization, Cost Book, Cutoff Date Option as User Defined, any Future Date and then select Save and Next drop-down.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S26]}
+          - {id: S26, name: "Select Save and Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S27]}
+          - {id: S27, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S28]}
+          - {id: S28, name: "Enter the newly created Cost Processing Run Control and then select the Search icon.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S29]}
+          - {id: S29, name: "Select Run Now button for the newly created Cost Processing Run Control.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S30]}
+          - {id: S30, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S31]}
+          - {id: S31, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S32]}
+          - {id: S32, name: "Select Refresh until the Create Cost Accounting Distributions process Status is Succeeded or Warning.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S33]}
+          - {id: S33, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S34]}
+          - {id: S34, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S35]}
+          - {id: S35, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S36]}
+          - {id: S36, name: "Search and select Cost Accounting Process Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S37]}
+          - {id: S37, name: "Select Cost Processing Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S38]}
+          - {id: S38, name: "Check If any Error Record is available or not.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S39]}
+          - {id: S39, name: "Select the AI Assist button, It will display the steps to resolve the Costing Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S40]}
+          - {id: S40, name: "Make a note of the steps that are generated by the AI Assist to resolve the errors and then select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S41]}
+          - {id: S41, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S42]}
+          - {id: S42, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S43]}
+          - {id: S43, name: "Search and select Costing Transactions and Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S44]}
+          - {id: S44, name: "Select Search By as Costing Status, Costing Status as Fully Costed, Cost Organization as US Cost Organization, Cost Book as US Cost Book and Transaction Date from the Filters.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S45]}
+          - {id: S45, name: "Verify the Costing Status is Fully Costed for the required Purchase Orders.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S46]}
+          - {id: S46, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S47]}
+          - {id: S47, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S48]}
+          - {id: S48, name: "Enter Transfer Transactions from Receiving to Costing in Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S49]}
+          - {id: S49, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S50]}
+          - {id: S50, name: "Select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S51]}
+          - {id: S51, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S52]}
+          - {id: S52, name: "Select Refresh until the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S53]}
+          - {id: S53, name: "Enter Create Receipt Accounting Distributions in Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S54]}
+          - {id: S54, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S55]}
+          - {id: S55, name: "Select Bill to Business Unit as Supremo Fitness BR BU and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S56]}
+          - {id: S56, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S57]}
+          - {id: S57, name: "Select Refresh until the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S58]}
+          - {id: S58, name: "Enter Create Accounting in Name field then press Enter or Tab key from your keyboard, highlight Create Accounting and select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S59]}
+          - {id: S59, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S60]}
+          - {id: S60, name: "Select Subledger Application as Receipt Accounting, select the Ledger then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S61]}
+          - {id: S61, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S62]}
+          - {id: S62, name: "Select Refresh until the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S63]}
+          - {id: S63, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S64]}
+          - {id: S64, name: "Select Receipt Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S65]}
+          - {id: S65, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S66]}
+          - {id: S66, name: "Search and select Receipt Accounting Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S67]}
+          - {id: S67, name: "Select Final accounted.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S68]}
+          - {id: S68, name: "Clear the Filters, enter the PO number and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S69]}
+          - {id: S69, name: "Select the required checkbox then select View Details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S70]}
+          - {id: S70, name: "Select Journal Lines.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S71]}
+          - {id: S71, name: "Review the Journal Entries.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S72]}
+          - {id: S72, name: "Now the Create Receipt Accounting process is completed, log in as Accounts Payable Specialist (Roberto.Fernandes) and perform the Brazil - - Initiate Invoice process.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S73]}
+          - {id: S73, name: "Select Payables.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S74]}
+          - {id: S74, name: "Select Invoices.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S75]}
+          - {id: S75, name: "Select Tasks.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S76]}
+          - {id: S76, name: "Select Manage Invoices.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S77]}
+          - {id: S77, name: "Enter the Invoice Number (The invoice number available in PO) and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S78]}
+          - {id: S78, name: "Select the Invoice Number link.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S79]}
+          - {id: S79, name: "Select Actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S80]}
+          - {id: S80, name: "Select Validate.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S81]}
+          - {id: S81, name: "Check the Status of the invoice, it should have turned to Validated state.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S82]}
+          - {id: S82, name: "Select Actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S83]}
+          - {id: S83, name: "Select Approval.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S84]}
+          - {id: S84, name: "Select Initiate.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S85]}
+          - {id: S85, name: "Select Validated.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S86]}
+          - {id: S86, name: "Ensure that Approval is shown as Initiated and then select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S87]}
+          - {id: S87, name: "Now the Initiate Invoice process is completed, log in as Accounts Payable Supervisor (Beatriz.Duarte) and perform the Brazil - - Review Accounting process.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S88]}
+          - {id: S88, name: "Select Payables.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S89]}
+          - {id: S89, name: "Select Invoices.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S90]}
+          - {id: S90, name: "Select Tasks.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S91]}
+          - {id: S91, name: "Select Manage Invoices.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S92]}
+          - {id: S92, name: "Enter the Invoice Number (The invoice number available in PO) and then select Search.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S93]}
+          - {id: S93, name: "Select Invoice Number link.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S94]}
+          - {id: S94, name: "Select Holds and Approvals.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S95]}
+          - {id: S95, name: "You can review the Invoice which is auto approved.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S96]}
+          - {id: S96, name: "Select Actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S97]}
+          - {id: S97, name: "Select Post to Ledger.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S98]}
+          - {id: S98, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S99]}
+          - {id: S99, name: "Select Validated.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S100]}
+          - {id: S100, name: "Ensure that the Accounting status shows as Accounted and then select Done.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S101]}
+          - {id: S101, name: "Now the Review Accounting process is done, log in as Cost Accountant (Joao.Silva) and perform the Brazil - - Create Cost Accounting - AI Assist process.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S102]}
+          - {id: S102, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S103]}
+          - {id: S103, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S104]}
+          - {id: S104, name: "Enter Transfer Transactions from Receiving to Costing in Name field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S105]}
+          - {id: S105, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S106]}
+          - {id: S106, name: "Select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S107]}
+          - {id: S107, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S108]}
+          - {id: S108, name: "Select Refresh until the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S109]}
+          - {id: S109, name: "Enter Transfer Costs to Cost Management field and then press Enter or Tab key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S110]}
+          - {id: S110, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S111]}
+          - {id: S111, name: "Select Bill to Business Unit as Supremo Fitness BR BU, Cutoff Date as the last date of the month and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S112]}
+          - {id: S112, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S113]}
+          - {id: S113, name: "Select Refresh until the Status shows Succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S114]}
+          - {id: S114, name: "Select Home.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S115]}
+          - {id: S115, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S116]}
+          - {id: S116, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S117]}
+          - {id: S117, name: "Search and select Cost Processing Run Control.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S118]}
+          - {id: S118, name: "Select Create.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S119]}
+          - {id: S119, name: "Enter the Name and then select Create.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S120]}
+          - {id: S120, name: "Select Add.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S121]}
+          - {id: S121, name: "Select the Cost Organization, Cost Book, Cutoff Date Option as User Defined, any Future Date and then select Save and Next drop-down.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S122]}
+          - {id: S122, name: "Select Save and Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S123]}
+          - {id: S123, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S124]}
+          - {id: S124, name: "Enter the newly created Cost Processing Run Control and then select the Search icon.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S125]}
+          - {id: S125, name: "Select Run Now button for the newly created Cost Processing Run Control.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S126]}
+          - {id: S126, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S127]}
+          - {id: S127, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S128]}
+          - {id: S128, name: "Select Refresh until the Create Cost Accounting Distributions process Status is Succeeded or Warning.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S129]}
+          - {id: S129, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S130]}
+          - {id: S130, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S131]}
+          - {id: S131, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S132]}
+          - {id: S132, name: "Search and select Cost Accounting Process Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S133]}
+          - {id: S133, name: "Select Cost Processing Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S134]}
+          - {id: S134, name: "Check If any Error Record is available or not.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S135]}
+          - {id: S135, name: "Select the AI Assist button, It will display the steps to resolve the Costing Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S136]}
+          - {id: S136, name: "Make a note of the steps that are generated by the AI Assist to resolve the errors and then select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S137]}
+          - {id: S137, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S138]}
+          - {id: S138, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S139]}
+          - {id: S139, name: "Search and select Costing Transactions and Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S140]}
+          - {id: S140, name: "Select Search By as Costing Status, Costing Status as Fully Costed, Cost Organization as BR - Organização de Custo, Cost Book as Livro de custo BR and Transaction Date from the Filters.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S141]}
+          - {id: S141, name: "Verify the Costing Status is Fully Costed for the required Purchase Orders.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [S142]}
+          - {id: S142, name: "All the processes are now completed under Brazil - use case.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_10, next: [E01]}
+          - {id: E01, name: "Create Cost Distributions complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_10}
+      - id: SCC-VAL-11
+        name: "Create Cost Distributions (Sep 26C, 2026)"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (Sep 26C, 2026); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_11
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed. Guide notes: Note: If any Error Record is available then select the Message Hyperlink if not then select Next. - Cost Management - AI Assist"
+        steps:
+          - {id: S01, name: "Start: Create Cost Distributions", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S02]}
+          - {id: S02, name: "Navigate: Supply Chain Execution > Cost Accounting > Ask Oracle", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S03]}
+          - {id: S03, name: "Type a query (e.g: What are the levels at which I can maintain costs?) then select press Enter key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S04]}
+          - {id: S04, name: "Type a query (e.g: Does Fusion Costing have a restriction on number of cost elements?) then select press Enter key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S05]}
+          - {id: S05, name: "Type a query (e.g: Can a inventory organizaton span across profit center business units?) then select press Enter key from your keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S06]}
+          - {id: S06, name: "Review the details then select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S07]}
+          - {id: S07, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S08]}
+          - {id: S08, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S09]}
+          - {id: S09, name: "Select Scheduled Processes.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S10]}
+          - {id: S10, name: "Select Schedule New Process.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S11]}
+          - {id: S11, name: "Enter Transfer Transactions from Receiving To Costing and press Enter in the Keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S12]}
+          - {id: S12, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S13]}
+          - {id: S13, name: "Select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S14]}
+          - {id: S14, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S15]}
+          - {id: S15, name: "Select Schedule New Process.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S16]}
+          - {id: S16, name: "Enter Transfer Transactions from Inventory To Costing and press Enter in the Keyboard.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S17]}
+          - {id: S17, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S18]}
+          - {id: S18, name: "Select the Cost Organization and then select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S19]}
+          - {id: S19, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S20]}
+          - {id: S20, name: "Select Refresh until all the Transfer Transaction processes are succeeded.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S21]}
+          - {id: S21, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S22]}
+          - {id: S22, name: "Select Supply Chain Execution.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S23]}
+          - {id: S23, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S24]}
+          - {id: S24, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S25]}
+          - {id: S25, name: "Search and select Cost Processing Run Control.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S26]}
+          - {id: S26, name: "Select Create.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S27]}
+          - {id: S27, name: "Enter the Name and then select Create.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S28]}
+          - {id: S28, name: "Select Add.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S29]}
+          - {id: S29, name: "Select the Cost Organization, Cost Book, Cutoff Date Option as User Defined, any Future Date and then select Save and Next drop-down.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S30]}
+          - {id: S30, name: "Select Save and Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S31]}
+          - {id: S31, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S32]}
+          - {id: S32, name: "Enter the newly created Cost Processing Run Control and then select the Search icon.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S33]}
+          - {id: S33, name: "Select Run Now button for the newly created Cost Processing Run Control.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S34]}
+          - {id: S34, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S35]}
+          - {id: S35, name: "Select Tools.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S36]}
+          - {id: S36, name: "Select Scheduled Processes.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S37]}
+          - {id: S37, name: "Select Refresh until the Create Cost Accounting Distributions process Status is Succeeded or Warning.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S38]}
+          - {id: S38, name: "Select Navigator.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S39]}
+          - {id: S39, name: "Select Supply Chain Execution.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S40]}
+          - {id: S40, name: "Select Cost Accounting.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S41]}
+          - {id: S41, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S42]}
+          - {id: S42, name: "Search and select Cost Accounting Process Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S43]}
+          - {id: S43, name: "Select Cost Processing Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S44]}
+          - {id: S44, name: "Check If any Error Record is available or not.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S45]}
+          - {id: S45, name: "Select the AI Assist button, It will display the steps to resolve the Costing Errors.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S46]}
+          - {id: S46, name: "Make a note of the steps that are generated by the AI Assist to resolve the errors and then select Close.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S47]}
+          - {id: S47, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S48]}
+          - {id: S48, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S49]}
+          - {id: S49, name: "Search and select Cost Accounting Periods.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S50]}
+          - {id: S50, name: "Highlight the default record and then select Run Validations drop-down.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S51]}
+          - {id: S51, name: "Select Period Close Summary.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S52]}
+          - {id: S52, name: "Select the Add Note button, If it is not available, then select Edit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S53]}
+          - {id: S53, name: "Select AI Assist.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S54]}
+          - {id: S54, name: "Wait for the AI Assistant to respond, It will generate the details of the period selected, review the details and then select Next.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S55]}
+          - {id: S55, name: "Select Save.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S56]}
+          - {id: S56, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S57]}
+          - {id: S57, name: "Select Back.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S58]}
+          - {id: S58, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S59]}
+          - {id: S59, name: "Search and select Costing Transactions and Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S60]}
+          - {id: S60, name: "Select Search By as Costing Status, Costing Status as Fully Costed, Cost Organization as US Cost Organization, Cost Book as US Cost Book and Transaction Date from the Filters.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [S61]}
+          - {id: S61, name: "Verify the Costing Status is Fully Costed for the required Sales Orders.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_11, next: [E01]}
+          - {id: E01, name: "Create Cost Distributions complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_11}
+      - id: SCC-VAL-12
+        name: "Create Receipt Accounting Distributions"
+        node_type: process
+        primary_role: SCM_OPS_MGR
+        relevance: review
+        relevance_note: "Oracle Navigator step guide (v2, 2025); release may differ from the 26D guide; unreviewed."
+        status: l4-draft
+        doc: sg_scc_val_12
+        notes: "Drafted from the Oracle Navigator step guide (login required; the PDF is kept in this module's Training folder). It is a click-path walkthrough, converted step by step with a leading run of menu clicks merged into one Navigate step; no branches or outcomes are added beyond what the guide states. The guide release may differ from the 26D catalog guide. Unreviewed."
+        steps:
+          - {id: S01, name: "Start: Create Receipt Accounting Distributions", type: startEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S02]}
+          - {id: S02, name: "Navigate: Supply Chain Execution > Receipt Accounting", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S03]}
+          - {id: S03, name: "Select.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S04]}
+          - {id: S04, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S05]}
+          - {id: S05, name: "Search and select.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S06]}
+          - {id: S06, name: "Enter the details Bill to Business Unit etc and select Submit.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S07]}
+          - {id: S07, name: "Select OK.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S08]}
+          - {id: S08, name: "Select View all actions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S09]}
+          - {id: S09, name: "Search and select Receipt Accounting Distributions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S10]}
+          - {id: S10, name: "Select All Transactions.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S11]}
+          - {id: S11, name: "Select All.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S12]}
+          - {id: S12, name: "Enter the required details and then select the Search icon or select the required Filters under the search bar to get the transaction.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S13]}
+          - {id: S13, name: "Select the required transaction checkbox and then select View Details.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [S14]}
+          - {id: S14, name: "Review the Distribution for the selected transaction and the select the Close button.", type: userTask, lane: SCM_OPS_MGR, ref: sg_scc_val_12, next: [E01]}
+          - {id: E01, name: "Create Receipt Accounting Distributions complete", type: endEvent, lane: SCM_OPS_MGR, ref: sg_scc_val_12}

@@ -1,0 +1,130 @@
+# Process catalog -- PeopleSoft ePerformance (PS-EPF). LEGACY.
+# Added 2026-11-12: PeopleSoft HCM 9.2 is being replaced by Oracle Fusion Cloud HCM. Its performance processes map to
+# the replacement processes in Oracle Performance Management (PRF, data/collected/catalog/prf.yaml).
+# Drafted from Oracle's public PeopleSoft HCM 9.2 PeopleBooks, not from the business's configuration: no current-state
+# document has been supplied, and whether ePerformance is licensed and in use is to confirm. Every process is
+# l4-draft with relevance review until the business confirms it.
+#
+# The PRF catalog is drawn from Implementing Performance Management, so it has document creation, approval and
+# administration steps but no transactional self or manager evaluation step. A legacy step maps only to a
+# replacement step that does the same business action; otherwise maps_to is empty and the notes say why. The
+# ePerformance HR administrator has no lane of its own: it uses HR_SPEC.
+#
+# Legacy mapping (rexflow.py PROCESS_KEYS / STEP_KEYS, checked across catalogs by the viewer):
+#   replaced_by: on an L3, the replacement L3 process IDs.
+#   maps_to:     on an L4 step, the replacement steps as <process ID>/<step ID>. An empty list means the step has no
+#                equivalent in the replacement (the notes say why). A replacement step no legacy step maps to is new.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: PS-EPF
+  name: PeopleSoft ePerformance (legacy)
+  product: Oracle PeopleSoft HCM 9.2 ePerformance (legacy)
+  title: Performance document creation to completed evaluation in PeopleSoft ePerformance
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: PeopleSoft HCM 9.2 PeopleBooks, ePerformance
+  source_part_no: not-applicable
+  source_file: none (public documentation)
+  target_index: not-applicable
+  version_note: >-
+    Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks. Whether the module is in use, the templates,
+    which review and approval process each template uses, and the approvers are not confirmed for this business.
+    Unreviewed.
+
+refs:
+  epf_overview:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, ePerformance Overview"
+    release: "HCM 9.2 PeopleBooks image 29"
+    url: https://docs.oracle.com/cd/F13810_02/hcm92pbr29/eng/hcm/hepf/concept_ePerformanceOverview-e36f50.html
+  epf_generate:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Generating Documents as an Administrator (Mass Create Documents, View Document Creation Results)"
+    release: "HCM 9.2 PeopleBooks image 29"
+    url: https://docs.oracle.com/cd/F13810_02/hcm92pbr29/eng/hcm/hepf/task_GeneratingDocumentsasanAdministrator-e36ed2.html
+  epf_review:
+    title: "PeopleSoft HCM 9.2 PeopleBooks, Understanding Review and Approval Processes"
+    release: "HCM 9.2 PeopleBooks image 51"
+    url: https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/hepf/UnderstandingReviewandApprovalProcesses-e36e71.html
+  replacement:
+    title: PRF, Oracle Performance Management (the replacement processes)
+    release: not-applicable
+    url: data/collected/catalog/prf.yaml
+
+areas:
+- id: PS-EPF-DOC
+  name: Performance documents
+  chapter: 1
+  processes:
+  - id: PS-EPF-DOC-01
+    name: "Generate performance documents for a review period"
+    node_type: process
+    primary_role: HR_SPEC
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Whether documents are generated in batch by HR or created by managers is not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRF-PEE-04, PRF-EBP-07]
+    notes: >-
+      The ePerformance HR administrator schedules the Mass Create Documents process (EP_MGRDOC) for one or more
+      employee groups; the process assigns each document to the employee's manager as defined in PeopleSoft HR, and
+      the results are checked on View Document Creation Results. Documents created one at a time by a manager or an
+      administrator are not modelled: the pages read do not describe them. In the replacement, standard performance
+      documents are created for the eligible population (PRF-PEE-04), with eligibility set by the eligibility batch
+      process (PRF-EBP-07). Unreviewed.
+    steps:
+      - {id: S01, name: "A review period starts for a group of employees", type: startEvent, lane: HR_SPEC, ref: epf_generate,
+         maps_to: [PRF-PEE-04/S01], next: [S02]}
+      - {id: S02, name: "Check the prerequisites: the template and review period exist, and employees are linked to their managers in PeopleSoft HR", type: userTask, lane: HR_SPEC, ref: epf_generate,
+         maps_to: [PRF-EBP-07/S01, PRF-EBP-07/S02, PRF-EBP-07/S03, PRF-EBP-07/S04], notes: "Oracle decides who gets a document by eligibility profiles evaluated in a batch process; ePerformance uses employee groups.", next: [S03]}
+      - {id: S03, name: "Schedule the Mass Create Documents process (EP_MGRDOC) for one or more employee groups", type: userTask, lane: HR_SPEC, ref: epf_generate,
+         maps_to: [PRF-PEE-04/S02], next: [S04]}
+      - {id: S04, name: "Create a document for each employee and assign it to the employee's manager from PeopleSoft HR", type: serviceTask, lane: SYS_PEOPLESOFT, ref: epf_generate,
+         maps_to: [PRF-PEE-04/S03], next: [S05]}
+      - {id: S05, name: "Review the results on View Document Creation Results and resolve employees left out", type: userTask, lane: HR_SPEC, ref: epf_generate,
+         maps_to: [PRF-PEE-04/S04], next: [E01]}
+      - {id: E01, name: "Performance documents ready for evaluation: to PS-EPF-EVL-01", type: endEvent, lane: HR_SPEC, ref: epf_generate,
+         maps_to: [PRF-PEE-04/E01]}
+
+- id: PS-EPF-EVL
+  name: Evaluation and review
+  chapter: 2
+  processes:
+  - id: PS-EPF-EVL-01
+    name: "Evaluate, approve, share and acknowledge a performance document"
+    node_type: process
+    primary_role: LINE_MGR
+    relevance: review
+    relevance_note: "Legacy, drafted 2026-11-12 from PeopleSoft HCM 9.2 PeopleBooks; not this business's configuration, and use of this module is to confirm. Modelled on the Approval Before Employee Review process; which process and approval rule the templates use is not known. Unreviewed."
+    status: l4-draft
+    replaced_by: [PRF-X01-02, PRF-PEE-22, PRF-ADT-07]
+    notes: >-
+      The employee completes a self evaluation, the manager writes the manager evaluation and submits it for
+      approval, the approved document is shared with the employee and discussed, the employee acknowledges it (or
+      the manager overrides) and the manager completes it. PeopleBooks also delivers processes with approval after
+      the review, without approval and without employee review; they are not drawn. Managers can cancel a document
+      before approval; HR administrators can cancel at any time (PRF-ADT-12 in the replacement). How ratings reach
+      the talent profile or compensation was not confirmed from PeopleBooks; in the replacement talent ratings are
+      updated as in TPR-PTR-04. The PRF catalog has no transactional evaluation steps (PRF-PPF-01 configures the
+      evaluation tasks), so those steps have empty maps_to. Unreviewed.
+    steps:
+      - {id: S01, name: "The performance document is open for evaluation", type: startEvent, lane: EMPLOYEE, ref: epf_review,
+         maps_to: [], notes: "No transactional equivalent in PRF; the evaluation tasks are configured in PRF-PPF-01.", next: [S02]}
+      - {id: S02, name: "Complete the self evaluation; its status becomes Completed", type: userTask, lane: EMPLOYEE, ref: epf_review,
+         maps_to: [], notes: "No transactional self-evaluation step in PRF (setup only, PRF-PPF-01).", next: [S03]}
+      - {id: S03, name: "Review the self evaluation and feedback from other participants, reopening a completed self or peer evaluation if needed", type: userTask, lane: LINE_MGR, ref: epf_review,
+         maps_to: [PRF-X01-02/S04], next: [S04]}
+      - {id: S04, name: "Enter ratings and comments in the manager evaluation and Submit for Approval (Approval - Submitted)", type: userTask, lane: LINE_MGR, ref: epf_review,
+         maps_to: [], notes: "No transactional manager-evaluation step in PRF (setup only, PRF-PPF-01).", next: [S05]}
+      - {id: S05, name: "Approved by the approval chain (the manager's manager and or the ePerformance HR administrator, by the template's approval rule)?", type: exclusiveGateway, lane: LINE_MGR, ref: epf_review,
+         maps_to: [PRF-PEE-22/S02, PRF-PEE-22/S03], next: [{to: S04, label: "Denied, back to Evaluation in Progress"}, {to: S06, label: "Approved"}]}
+      - {id: S06, name: "Share with Employee and hold the review meeting; the employee may add comments", type: userTask, lane: LINE_MGR, ref: epf_review,
+         maps_to: [], notes: "No transactional equivalent in PRF; when employees see ratings is configured in PRF-PPF-05.", next: [S07]}
+      - {id: S07, name: "Request Acknowledgement (Pending Acknowledgement)", type: userTask, lane: LINE_MGR, ref: epf_review,
+         maps_to: [], next: [S08]}
+      - {id: S08, name: "Employee acknowledges?", type: exclusiveGateway, lane: EMPLOYEE, ref: epf_review,
+         maps_to: [], next: [{to: S10, label: "Acknowledged"}, {to: S09, label: "Unavailable or refuses"}]}
+      - {id: S09, name: "Override Acknowledgement; the manager's signature is recorded for the employee", type: userTask, lane: LINE_MGR, ref: epf_review,
+         maps_to: [], next: [S10]}
+      - {id: S10, name: "Complete the document (Completed); only administrators can reopen it", type: userTask, lane: LINE_MGR, ref: epf_review,
+         maps_to: [PRF-ADT-07/S03, PRF-ADT-07/S04], next: [E01]}
+      - {id: E01, name: "Performance document completed", type: endEvent, lane: LINE_MGR, ref: epf_review,
+         maps_to: [PRF-ADT-07/E01]}

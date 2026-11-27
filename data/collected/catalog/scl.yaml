@@ -1,0 +1,450 @@
+# Process catalog -- Supply Chain Collaboration (SCL). Skeleton: L1 to L3 only, built from the guide outlines.
+# Same schema as catalog/c2c.yaml; see README. Do not renumber IDs once questions point at them.
+
+guide:
+  id: SCL
+  name: Supply Chain Collaboration
+  product: Oracle Fusion Cloud SCM
+  title: Using Supply Chain Collaboration
+  target_release: 26D
+  source_release: 26D
+  source_doc: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faucc/using-supply-chain-collaboration.pdf
+  source_part_no: G59775-01
+  source_file: faucc_26d_using-supply-chain-collaboration.pdf
+  target_index: https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faucc/index.html
+  version_note: 'Skeleton built 2026-10-06 by generator/build_guide_skeleton.py from the PDF outlines of the main guide and
+    the guides in refs. L2 is a guide chapter and L3 a chapter section; pages are PRINTED pages. node_type and relevance are
+    proposals from title patterns, for workshop validation. No L4 steps yet. Replaces the questionnaire-shaped catalog archived
+    in archive/catalog_legacy_2026-10-05/; see catalog/crosswalk/scl_legacy_crosswalk.yaml. Release assumption: latest available
+    at build time (the 27A URLs return the docs landing page, so 26D). Configuring and Extending Applications is cited as
+    ref cfx.'
+refs:
+  cfx:
+    title: Configuring and Extending Applications
+    guide: Configuring and Extending Applications
+    release: 26D
+    part_no: G59634-02
+    file: oaext_26d_configuring-and-extending-applications.pdf
+    url: https://docs.oracle.com/en/cloud/saas/applications-common/26d/oaext/configuring-and-extending-applications.pdf
+areas:
+- id: SCL-OVW
+  name: Overview
+  chapter: 0
+  processes:
+  - id: SCL-OVW-00
+    name: Overview
+    node_type: process
+    relevance: standard
+    status: skeleton
+    notes: Generated files for this module. Open this process to reach them.
+- id: SCL-INT
+  name: Introduction
+  chapter: 1
+  page: 1
+  processes:
+  - id: SCL-INT-01
+    name: Supply Chain Collaboration Introduction
+    page: 1
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: skeleton
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Retyped from process to reference 2026-10-15: Introduction listing the processes Supply Chain Collaboration supports; the supply collaboration steps are SCL-INT-02. No process steps in the text. Left without an L4 flow."
+  - id: SCL-INT-02
+    name: Supply Collaboration
+    page: 1
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Supply Collaboration Flow on printed pages 5-6. Order forecasts can be published through Supplier Portal, B2B messaging, or web services."
+    steps:
+      - {id: S01, name: A supply plan is ready to collaborate, type: startEvent, lane: SUPPLY_PLANNER, page: 5, next: [S02]}
+      - {id: S02, name: Create the supply plan in Supply Planning or Planning Central, type: userTask, lane: SUPPLY_PLANNER, page: 5, next: [S03]}
+      - {id: S03, name: Choose the supply plan data to send, type: userTask, lane: SUPPLY_PLANNER, page: 5, next: [S04]}
+      - {id: S04, name: Store the supply plan in the interface tables, type: serviceTask, lane: SYS_PO, page: 5, app_service: Supply Chain Collaboration interface, next: [S05]}
+      - {id: S05, name: Decompose the supply plan into order forecasts, type: serviceTask, lane: SYS_PO, page: 5, app_service: Supply Collaboration Decomposition, next: [S06]}
+      - {id: S06, name: Publish the order forecasts, type: serviceTask, lane: SYS_PO, page: 5, app_service: Order forecast orchestration, next: [S07]}
+      - {id: S07, name: Review the open collaboration cycle and its exceptions, type: userTask, lane: SCC_PLANNER, page: 5, next: [S08]}
+      - {id: S08, name: Commit to the requested quantity in each time bucket, type: userTask, lane: SUPPLIER_DEMAND_PLANNER, page: 5, next: [S09]}
+      - {id: S09, name: Decompose the order commits and store them, type: serviceTask, lane: SYS_PO, page: 5, app_service: Order commit decomposition, next: [S10]}
+      - {id: S10, name: Pull the supplier commits back as supplier capacity, type: userTask, lane: SUPPLY_PLANNER, page: 5, next: [E01]}
+      - {id: E01, name: Supplier commits are available as supplier capacity, type: endEvent, lane: SUPPLY_PLANNER, page: 5}
+  - id: SCL-INT-03
+    name: Contract Manufacturing Collaboration
+    page: 6
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Contract Manufacturing Collaboration Flow. Uploaded production reports are submitted to manufacturing. The supplier uses Supplier Portal. The operations manager can use Supply Chain Collaboration or Supply Chain Orchestration."
+    steps:
+      - {id: S01, name: A contract manufacturer submitted a production report, type: startEvent, lane: SCM_OPS_MGR, page: 7, next: [S02]}
+      - {id: S02, name: Review the production reports, type: userTask, lane: SCM_OPS_MGR, page: 7, next: [S03]}
+      - {id: S03, name: Review supply orders in jeopardy, type: userTask, lane: SCM_OPS_MGR, page: 7, next: [S04]}
+      - {id: S04, name: Contact the supplier about a supply order in jeopardy, type: userTask, lane: SCM_OPS_MGR, page: 7, next: [S05]}
+      - {id: S05, name: Upload the production report from Manage Production Reports, type: userTask, lane: SUPPLIER_INV_MGR, page: 7, next: [S06]}
+      - {id: S06, name: Review the updated production report, type: userTask, lane: SCM_OPS_MGR, page: 7, next: [E01]}
+      - {id: E01, name: The production report is updated, type: endEvent, lane: SCM_OPS_MGR, page: 7}
+  - id: SCL-INT-04
+    name: Vendor-Managed Inventory
+    page: 8
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Two ownership flows. Supplier-owned planning is on printed page 11. Enterprise-owned planning is on printed pages 13-14. Purchase-order creation from a blanket agreement can be automatic or manual. An advanced shipment notice is optional. The supplier may create the invoice, or it can be generated automatically."
+    steps:
+      - {id: S01, name: Vendor-managed inventory needs replenishment, type: startEvent, lane: SCM_APP_ADMIN, page: 11, next: [S02]}
+      - {id: S02, name: "Who owns inventory planning?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 11, next: [{to: S03, label: Supplier}, {to: S08, label: Enterprise}]}
+      - {id: S03, name: Set the minimum and maximum quantities, type: userTask, lane: SUPPLIER_INV_MGR, page: 11, next: [S04]}
+      - {id: S04, name: Monitor replenishment status and submit a replenishment request, type: userTask, lane: SUPPLIER_INV_MGR, page: 11, next: [S05]}
+      - {id: S05, name: Create the purchase order from the blanket agreement, type: serviceTask, lane: SYS_PO, page: 11, app_service: Blanket purchase agreement, next: [S06]}
+      - {id: S06, name: Ship the product, type: userTask, lane: SUPPLIER_INV_MGR, page: 11, next: [S07]}
+      - {id: S07, name: Receive and deliver the item, type: userTask, lane: INVENTORY_USER, page: 11, next: [S12]}
+      - {id: S08, name: Set or calculate the minimum and maximum quantities, type: userTask, lane: SCM_APP_ADMIN, page: 13, next: [S09]}
+      - {id: S09, name: Fulfill and ship the purchase order, type: userTask, lane: SUPPLIER_INV_MGR, page: 13, next: [S10]}
+      - {id: S10, name: Receive and deliver the item, type: userTask, lane: INVENTORY_USER, page: 14, next: [S12]}
+      - {id: S12, name: Create the invoice and pay the supplier, type: userTask, lane: AP_SPEC, page: 11, next: [E01]}
+      - {id: E01, name: The supplier is paid, type: endEvent, lane: AP_SPEC, page: 11}
+  - id: SCL-INT-05
+    name: B2B Messaging
+    page: 15
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Collaboration Messaging business processes must already be enabled. Trading partner and document setup details are in the Configuring and Managing B2B Messaging guide. The collaboration planner reviews failed and undelivered messages."
+    steps:
+      - {id: S01, name: A supplier site needs B2B messaging, type: startEvent, lane: SCM_APP_ADMIN, page: 15, next: [S02]}
+      - {id: S02, name: Open Manage Supply Collaboration Network and select the supplier site, type: userTask, lane: SCM_APP_ADMIN, page: 15, next: [S03]}
+      - {id: S03, name: "Click Actions, then Edit Collaboration Configuration", type: userTask, lane: SCM_APP_ADMIN, page: 15, next: [S04]}
+      - {id: S04, name: Set the trading partners and the documents they exchange, type: userTask, lane: SCM_APP_ADMIN, page: 15, next: [S05]}
+      - {id: S05, name: Review failed and undelivered messages, type: userTask, lane: SCC_PLANNER, page: 15, next: [S06]}
+      - {id: S06, name: "Are there failed or undelivered messages?", type: exclusiveGateway, lane: SCC_PLANNER, page: 15, next: [{to: S07, label: failed or undelivered}, {to: E01, label: none}]}
+      - {id: S07, name: Ask the B2B administrator to investigate and reprocess the messages, type: userTask, lane: B2B_ADMIN, page: 15, next: [E02]}
+      - {id: E01, name: B2B messaging is configured, type: endEvent, lane: SCM_APP_ADMIN, page: 15}
+      - {id: E02, name: Failed messages are sent for reprocessing, type: endEvent, lane: B2B_ADMIN, page: 15}
+  - id: SCL-INT-06
+    name: Configure and extend the application (shared Oracle reference)
+    page: 109
+    doc: cfx
+    node_type: reference
+    primary_role: PROC_APP_ADMIN
+    relevance: standard
+    status: skeleton
+    notes: 'Reference row. Configuring and Extending Applications (26D) applies to every module on the common platform: Sandboxes
+      p.19; Page Content and Layout p.59; User Interface Text p.95; Flexfields p.109; Configure Navigation p.235; Help Content
+      p.251; Oracle Fusion Cloud Applications Identity Domain p.263. Record which extensions the business needs (flexfields, page
+      layout, UI text, navigation, sandboxes) in this module''s questionnaire.'
+- id: SCL-CSC
+  name: Configure Supply Collaboration
+  chapter: 2
+  page: 17
+  processes:
+  - id: SCL-CSC-01
+    name: Types of Supply Collaboration
+    page: 17
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: List of supported supply collaboration types. No procedure. Confirm at review."
+    steps:
+      - {id: S01, name: Determine collaboration type, type: startEvent, lane: SCM_APP_ADMIN, page: 17, next: [S02]}
+      - {id: S02, name: "Which collaboration type to configure?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 17, next: [{to: S03, label: Managed collaboration}, {to: S04, label: B2B Only collaboration}]}
+      - {id: S03, name: Configure Managed collaboration, type: userTask, lane: SCM_APP_ADMIN, page: 17, notes: Collaboration plan and relationship are defined in Oracle Supply Chain Collaboration., next: [E01]}
+      - {id: S04, name: Configure B2B Only collaboration, type: userTask, lane: SCM_APP_ADMIN, page: 17, notes: "Collaboration plan and relationship are not defined in Supply Chain Collaboration; data passes through to Oracle Collaboration Messaging Framework. Supplier site must be enabled for Collaboration Messaging Framework forecast or commit collaboration.", next: [E02]}
+      - {id: E01, name: Managed collaboration configured, type: endEvent, lane: SCM_APP_ADMIN, page: 17}
+      - {id: E02, name: B2B Only collaboration configured, type: endEvent, lane: SCM_APP_ADMIN, page: 17}
+  - id: SCL-CSC-02
+    name: Manage Supply Collaboration Network
+    page: 17
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Create is the procedure on printed pages 18-19. Modify is page 19, duplicate is page 20, and delete is page 21. Mass update, multi-tier contract-manufacturer relationships, collaboration configuration, and automatic commits on later pages are not in this flow. A relationship sourced from an external system cannot be created on this page. A drop-ship relationship uses the same ship-from supplier site and ship-to supplier site."
+    steps:
+      - {id: S01, name: A collaboration relationship needs to be maintained, type: startEvent, lane: SCM_APP_ADMIN, page: 18, next: [S02]}
+      - {id: S02, name: Open Manage Supply Collaboration Network, type: userTask, lane: SCM_APP_ADMIN, page: 18, next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 18, next: [{to: S04, label: Create}, {to: S07, label: Modify}, {to: S08, label: Duplicate}, {to: S09, label: Delete}]}
+      - {id: S04, name: "Click Actions, then Create", type: userTask, lane: SCM_APP_ADMIN, page: 18, next: [S05]}
+      - {id: S05, name: "Select the ship-from supplier site, ship-to organization, item, and effective dates", type: userTask, lane: SCM_APP_ADMIN, page: 18, next: [S06]}
+      - {id: S06, name: "Click Save and Continue, enter the remaining relationship values, and click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 18, next: [E01]}
+      - {id: S07, name: "Select the relationship and click Actions, then Edit", type: userTask, lane: SCM_APP_ADMIN, page: 19, next: [E01]}
+      - {id: S08, name: "Select the relationship and click Actions, then Duplicate", type: userTask, lane: SCM_APP_ADMIN, page: 20, next: [E01]}
+      - {id: S09, name: "Select the relationship and click Actions, then Delete", type: userTask, lane: SCM_APP_ADMIN, page: 21, next: [E02]}
+      - {id: E01, name: The collaboration relationship is saved, type: endEvent, lane: SCM_APP_ADMIN, page: 18}
+      - {id: E02, name: The collaboration relationship is deleted, type: endEvent, lane: SCM_APP_ADMIN, page: 21}
+  - id: SCL-CSC-03
+    name: Manage Collaboration Plans
+    page: 27
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "The source system is Oracle when the supply plan's organizations and items were collected from Fusion, and it cannot be changed after it is set. A plan that is partly Fusion and partly external is not supported. Only the collaboration plan name is shown to suppliers in Supplier Portal."
+    steps:
+      - {id: S01, name: A collaboration plan is needed, type: startEvent, lane: SCM_APP_ADMIN, page: 28, next: [S02]}
+      - {id: S02, name: Open Manage Collaboration Plans, type: userTask, lane: SCM_APP_ADMIN, page: 28, next: [S03]}
+      - {id: S03, name: "How is the plan created?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 28, next: [{to: S04, label: Create}, {to: S07, label: Modify}, {to: S08, label: Convert to Collaboration Plan}]}
+      - {id: S04, name: "Click Actions, then Create, and select the supply plan source", type: userTask, lane: SCM_APP_ADMIN, page: 28, next: [S05]}
+      - {id: S05, name: Planning frequency, type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 29, next: [{to: S06, label: weekly}, {to: S06, label: monthly}]}
+      - {id: S06, name: "Select the supply plan, status, and frequency, then click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 29, next: [E01]}
+      - {id: S07, name: "Search for the plan, click Actions, then Edit, and click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 29, next: [E01]}
+      - {id: S08, name: "Select Plan candidates and click Actions, then Convert to Collaboration Plan", type: userTask, lane: SCM_APP_ADMIN, page: 29, next: [E01]}
+      - {id: E01, name: The collaboration plan is saved, type: endEvent, lane: SCM_APP_ADMIN, page: 29}
+  - id: SCL-CSC-04
+    name: Manage Aggregation Schedules
+    page: 30
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "If no active schedule is selected, or the selected schedule has expired, time buckets use the Supply Chain Collaboration Default schedule. A change takes effect on the next planning cycle."
+    steps:
+      - {id: S01, name: An aggregation schedule is needed, type: startEvent, lane: SCM_APP_ADMIN, page: 31, next: [S02]}
+      - {id: S02, name: Open Define Aggregation Schedule and select an active schedule, type: userTask, lane: SCM_APP_ADMIN, page: 31, next: [S03]}
+      - {id: S03, name: Aggregation level, type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 31, next: [{to: S04, label: Week and day}, {to: S04, label: Period and day}]}
+      - {id: S04, name: Click Save and Close, type: userTask, lane: SCM_APP_ADMIN, page: 31, next: [E01]}
+      - {id: E01, name: The aggregation schedule is saved, type: endEvent, lane: SCM_APP_ADMIN, page: 31}
+  - id: SCL-CSC-05
+    name: Manage Collaboration Planners
+    page: 31
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Create is on printed pages 32-33. Modify, duplicate, and delete follow on pages 33-34. Full Access Yes allows every supplier and supplier site. Full Access No limits access to the security rows. Status is Active or Inactive. Security context is Supplier or Supplier Site."
+    steps:
+      - {id: S01, name: A collaboration planner profile is needed, type: startEvent, lane: SCM_APP_ADMIN, page: 32, next: [S02]}
+      - {id: S02, name: Open Manage Collaboration Planners, type: userTask, lane: SCM_APP_ADMIN, page: 32, next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 32, next: [{to: S04, label: Create}, {to: S07, label: Modify}, {to: S08, label: Duplicate}, {to: S09, label: Delete}]}
+      - {id: S04, name: "Click Actions, then Create, and select the user", type: userTask, lane: SCM_APP_ADMIN, page: 32, next: [S05]}
+      - {id: S05, name: "Full access to every supplier?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 32, next: [{to: S06, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S06, name: "Set the status and security context, then click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 33, next: [E01]}
+      - {id: S07, name: "Search for the planner and click Actions, then Edit", type: userTask, lane: SCM_APP_ADMIN, page: 33, next: [E01]}
+      - {id: S08, name: "Search for the planner and click Actions, then Duplicate", type: userTask, lane: SCM_APP_ADMIN, page: 34, next: [E01]}
+      - {id: S09, name: "Search for the planner and click Actions, then Delete", type: userTask, lane: SCM_APP_ADMIN, page: 34, next: [E02]}
+      - {id: E01, name: The collaboration planner is saved, type: endEvent, lane: SCM_APP_ADMIN, page: 33}
+      - {id: E02, name: The collaboration planner is deleted, type: endEvent, lane: SCM_APP_ADMIN, page: 34}
+  - id: SCL-CSC-06
+    name: Manage Scheduled Processes
+    page: 34
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: Parameter catalog for Publish Order Forecast, Purge Supply Chain Collaboration Historical Data, Export Collaboration Order Forecasts, and the drop-ship enablement process on printed pages 34-41. It must be split before an L4 flow is drafted. Confirm at review."
+    steps:
+      - {id: S01, name: Choose collaboration management task, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 34, next: [{to: S02, label: Duplicate or Delete a Collaboration Planner}, {to: S10, label: Manage Scheduled Processes}]}
+      - {id: S02, name: Select action for collaboration planner, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 34, next: [{to: S03, label: Duplicate}, {to: S08, label: Delete}]}
+      - {id: S03, name: Duplicate collaboration planner, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 34, notes: "Steps include: search for the planner; select row and click Actions > Duplicate; on Create dialog, fields are pre-populated from existing record; set Full Access and Status; add a new row in Data Access Security table.", next: [{to: S04, label: Choose security context}]}
+      - {id: S04, name: Select Security Context and Value, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 34, next: [{to: S05, label: Supplier}, {to: S06, label: Supplier Site}]}
+      - {id: S05, name: Set Security Context to suppliers, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 34, notes: "Sets Security Context Value to suppliers; Ship-from Supplier and Ship-from Supplier Site are auto-populated.", next: [S07]}
+      - {id: S06, name: Set Security Context to supplier sites, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 34, notes: "Sets Security Context Value to supplier sites; Ship-from Supplier and Ship-from Supplier Site are auto-populated.", next: [S07]}
+      - {id: S07, name: Save new collaboration planner, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 34, notes: Choose either Save or Save and Close., next: [E01]}
+      - {id: S08, name: Delete collaboration planner, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 34, notes: "Search for the planner; select row and click Actions > Delete; confirm on warning dialog.", next: [E02]}
+      - {id: S10, name: Choose scheduled process management task, type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 38, next: [{to: S11, label: Run manually}, {to: S14, label: Set reoccurring schedule}]}
+      - {id: S11, name: Manually run scheduled process, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: "Go to Scheduled Processes; select Actions > Schedule New Process; search for the process (e.g., Publish Order Forecast or Supply Collaboration Decomposition); on Process Details select plan and submit.", next: [E03]}
+      - {id: S14, name: Set up reoccurring schedule, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 38, notes: "Go to Scheduled Processes; select Actions > Schedule New Process; search for process; on Process Details click Advanced and go to Schedule tab; set frequency and end date.", next: [E04]}
+      - {id: E01, name: Collaboration planner saved, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 34}
+      - {id: E02, name: Collaboration planner deleted, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 34}
+      - {id: E03, name: Process run manually, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 38}
+      - {id: E04, name: Reoccurring schedule set, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 38}
+- id: SCL-CVM
+  name: Configure Vendor-Managed Inventory
+  chapter: 3
+  page: 41
+  processes:
+  - id: SCL-CVM-01
+    name: Manage VMI Network
+    page: 41
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Create is on printed page 41. Edit, delete, and the file-based import follow in the same section. Scope Subinventory requires at least one subinventory. The default min-max quantity source decides whether the enterprise or the supplier owns the thresholds."
+    steps:
+      - {id: S01, name: A VMI relationship is needed, type: startEvent, lane: SCM_APP_ADMIN, page: 41, next: [S02]}
+      - {id: S02, name: Open Manage VMI Network, type: userTask, lane: SCM_APP_ADMIN, page: 41, next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 41, next: [{to: S04, label: Create}, {to: S06, label: Edit}, {to: S07, label: Delete}, {to: S08, label: Load Interface File for Import}]}
+      - {id: S04, name: "Click Actions, then Create, and select organization, supplier, scope, and item", type: userTask, lane: SCM_APP_ADMIN, page: 41, next: [S05]}
+      - {id: S05, name: Select the min-max quantity source and click Save and Continue, type: userTask, lane: SCM_APP_ADMIN, page: 41, next: [E01]}
+      - {id: S06, name: "Search for the relationship, click Actions, then Edit, and click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 41, next: [E01]}
+      - {id: S07, name: "Search for the relationship and click Actions, then Delete", type: userTask, lane: SCM_APP_ADMIN, page: 41, next: [E02]}
+      - {id: S08, name: Load the VMI Relationships CSV with Load Interface File for Import, type: serviceTask, lane: SYS_PO, page: 41, app_service: Load Interface File for Import, next: [E01]}
+      - {id: E01, name: The VMI relationship is saved, type: endEvent, lane: SCM_APP_ADMIN, page: 41}
+      - {id: E02, name: The VMI relationship is deleted, type: endEvent, lane: SCM_APP_ADMIN, page: 41}
+  - id: SCL-CVM-02
+    name: Manage VMI Analysts
+    page: 44
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Full Access Yes or No. Status is set on the analyst. When Full Access is No, a security row is required. Security context is a supplier or an organization. Delete asks for confirmation."
+    steps:
+      - {id: S01, name: A VMI analyst assignment is needed, type: startEvent, lane: SCM_APP_ADMIN, page: 44, next: [S02]}
+      - {id: S02, name: Open Manage VMI Analysts, type: userTask, lane: SCM_APP_ADMIN, page: 44, next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: SCM_APP_ADMIN, page: 44, next: [{to: S04, label: Create}, {to: S06, label: Duplicate}, {to: S07, label: Edit}, {to: S08, label: Delete}]}
+      - {id: S04, name: "Click Actions, then Create, and select the user, full access, and status", type: userTask, lane: SCM_APP_ADMIN, page: 44, next: [S05]}
+      - {id: S05, name: "Add security context when full access is No, then click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 44, next: [E01]}
+      - {id: S06, name: "Click Actions, then Duplicate, and click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 44, next: [E01]}
+      - {id: S07, name: "Click Actions, then Edit, and click Save and Close", type: userTask, lane: SCM_APP_ADMIN, page: 44, next: [E01]}
+      - {id: S08, name: "Click Actions, then Delete, and click Yes", type: userTask, lane: SCM_APP_ADMIN, page: 46, next: [E02]}
+      - {id: E01, name: The VMI analyst is saved, type: endEvent, lane: SCM_APP_ADMIN, page: 44}
+      - {id: E02, name: The VMI analyst is deleted, type: endEvent, lane: SCM_APP_ADMIN, page: 46}
+  - id: SCL-CVM-03
+    name: Manage Scheduled Processes
+    page: 46
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Refresh can be filtered by organization, supplier, or item. Undefined parameters refresh all data. Item details and item transactions do not need a refresh. Purge requires a request creation date, a from date, and a status such as Closed."
+    steps:
+      - {id: S01, name: VMI summarized data or old requests need processing, type: startEvent, lane: VMI_ANALYST, page: 46, next: [S02]}
+      - {id: S02, name: "Which process?", type: exclusiveGateway, lane: VMI_ANALYST, page: 46, next: [{to: S03, label: Refresh VMI Replenishment Data}, {to: S04, label: Purge Vendor-Managed Inventory Replenishment Requests}]}
+      - {id: S03, name: Run Refresh VMI Replenishment Data, type: serviceTask, lane: SYS_PO, page: 46, app_service: Refresh VMI Replenishment Data, next: [E01]}
+      - {id: S04, name: Run Purge Vendor-Managed Inventory Replenishment Requests, type: serviceTask, lane: SYS_PO, page: 47, app_service: Purge Vendor-Managed Inventory Replenishment Requests, next: [E02]}
+      - {id: E01, name: Replenishment data is refreshed, type: endEvent, lane: VMI_ANALYST, page: 46}
+      - {id: E02, name: Historical replenishment requests are purged, type: endEvent, lane: VMI_ANALYST, page: 47}
+- id: SCL-MSC
+  name: Manage Supply Collaboration
+  chapter: 4
+  page: 49
+  processes:
+  - id: SCL-MSC-01
+    name: Manage with Oracle Fusion Supply Chain Collaboration
+    page: 49
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "No L4 flow built: Collection of separate procedures on printed pages 49-63, including edit, download, upload, publish, commit, export, purchasing measures, on-hand quantities, and supply-data upload. It must be split before an L4 flow is drafted. Confirm at review."
+    steps:
+      - {id: S01, name: Start managing supply collaboration, type: startEvent, lane: SUPPLY_CHAIN_MGR, page: 49, next: [S02]}
+      - {id: S02, name: "Which task?", type: exclusiveGateway, lane: SUPPLY_CHAIN_MGR, page: 49, next: [{to: S03, label: Edit Order Forecasts}, {to: S04, label: Edit Inline}, {to: S05, label: Edit Multiple}, {to: S06, label: Flat File Import}, {to: S07, label: Publish}, {to: S08, label: Commit}, {to: S09, label: Delete On-Hand}, {to: S10, label: Upload Supply Data}]}
+      - {id: S03, name: Edit Order Forecasts, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 50, notes: Navigate to Edit Order Forecast Details after searching and selecting a row., next: [E01]}
+      - {id: S04, name: Edit Inline, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 50, notes: Double-click a cell in the Order Forecast Details table and enter a numeric value., next: [E01]}
+      - {id: S05, name: Edit Multiple, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 51, notes: Use the Edit Current Forecasts or Edit Current Commits dialog box with actions like Set to previous forecast/commit., next: [E01]}
+      - {id: S06, name: Flat File Import, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 52, notes: "Download as CSV (optionally zip), update in a spreadsheet editor, and upload via Actions > Upload.", next: [E01]}
+      - {id: S07, name: Publish, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 55, notes: "Click Actions > Publish on the Edit Order Forecast Details page to send changes to Supplier Portal.", next: [E01]}
+      - {id: S08, name: Commit, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 55, notes: "Click Actions > Commit on the Edit Order Forecast Details page.", next: [E01]}
+      - {id: S09, name: Delete On-Hand, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 60, notes: "Search for the supplier on-hand quantity and select Actions > Delete.", next: [E01]}
+      - {id: S10, name: Upload Supply Data, type: userTask, lane: SUPPLY_CHAIN_MGR, page: 63, notes: "Prepare a zipped file from the provided templates and upload via Actions > Upload on the Upload Supply Data page.", next: [E01]}
+      - {id: E01, name: End, type: endEvent, lane: SUPPLY_CHAIN_MGR, page: 63}
+  - id: SCL-MSC-02
+    name: Manage with Oracle Fusion Supplier Portal
+    page: 63
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Supplier Portal access is on printed page 63. Commit and upstream-supplier review are on page 64. A contract manufacturer can adjust forecast quantities or provide commits for an upstream supplier only when the relationship allows it. The upload click path for external supply data is the related Upload Externally Managed Supply Data topic, not repeated here."
+    steps:
+      - {id: S01, name: A supplier needs to work an order forecast, type: startEvent, lane: SUPPLIER_DEMAND_PLANNER, page: 63, next: [S02]}
+      - {id: S02, name: Select Supplier Portal in the Navigator, type: userTask, lane: SUPPLIER_DEMAND_PLANNER, page: 63, next: [S03]}
+      - {id: S03, name: "Whose forecast?", type: exclusiveGateway, lane: SUPPLIER_DEMAND_PLANNER, page: 64, next: [{to: S04, label: own order forecasts}, {to: S05, label: upstream supplier}]}
+      - {id: S04, name: Search the forecast and edit the commit quantities, type: userTask, lane: SUPPLIER_DEMAND_PLANNER, page: 64, next: [E01]}
+      - {id: S05, name: "Search by the upstream supplier and view, adjust, or commit", type: userTask, lane: SUPPLIER_INV_MGR, page: 64, next: [E02]}
+      - {id: E01, name: The supplier commit is entered, type: endEvent, lane: SUPPLIER_DEMAND_PLANNER, page: 64}
+      - {id: E02, name: The upstream supplier forecast is updated, type: endEvent, lane: SUPPLIER_INV_MGR, page: 64}
+  - id: SCL-MSC-03
+    name: Reports
+    page: 65
+    node_type: report
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Waterfall report names on printed pages 65-68 are report contents, not steps. Setup and view are on pages 68. The OTBI agent for Supplier Commit Mismatch Notification is on the following pages and is a separate path."
+    steps:
+      - {id: S01, name: A Supply Chain Collaboration report is needed, type: startEvent, lane: SCC_PLANNER, page: 68, next: [S02]}
+      - {id: S02, name: "Which action?", type: exclusiveGateway, lane: SCC_PLANNER, page: 68, next: [{to: S03, label: Set up reports}, {to: S04, label: View reports}, {to: S05, label: Supplier Commit Mismatch Notification}]}
+      - {id: S03, name: "Edit Settings, select the report, click Apply, and click Save and Close", type: userTask, lane: SCC_PLANNER, page: 68, next: [E01]}
+      - {id: S04, name: "Open Shared Reports and Analytics, select View, and click Apply", type: userTask, lane: SCC_PLANNER, page: 68, next: [E02]}
+      - {id: S05, name: "In OTBI, create an agent that runs every 60 minutes for the mismatch condition", type: userTask, lane: SCC_PLANNER, page: 69, next: [E03]}
+      - {id: E01, name: The report is available in Shared Reports and Analytics, type: endEvent, lane: SCC_PLANNER, page: 68}
+      - {id: E02, name: The report is displayed, type: endEvent, lane: SCC_PLANNER, page: 68}
+      - {id: E03, name: The mismatch agent is scheduled, type: endEvent, lane: SCC_PLANNER, page: 69}
+- id: SCL-MVM
+  name: Manage Vendor-Managed Inventory
+  chapter: 5
+  page: 71
+  processes:
+  - id: SCL-MVM-01
+    name: Manage with Oracle Fusion Supply Chain Collaboration
+    page: 71
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Replenishment-required rules are a decision table, not clicks. Null minimum means unknown. Zero minimum means not required. Projected on-hand above the minimum means not required. Projected on-hand below the minimum means required. Refresh, view, and review are the click paths on the Manage Inventory page."
+    steps:
+      - {id: S01, name: VMI inventory needs to be reviewed, type: startEvent, lane: VMI_ANALYST, page: 71, next: [S02]}
+      - {id: S02, name: Open Manage Inventory and search for the item, type: userTask, lane: VMI_ANALYST, page: 71, next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: VMI_ANALYST, page: 71, next: [{to: S04, label: Refresh Replenishment Data}, {to: S05, label: View Item Details}, {to: S06, label: Review Item Transactions}]}
+      - {id: S04, name: "Click Actions, then Refresh Replenishment Data", type: userTask, lane: VMI_ANALYST, page: 75, next: [E01]}
+      - {id: S05, name: "Click Actions, then View Item Details", type: userTask, lane: VMI_ANALYST, page: 76, next: [E02]}
+      - {id: S06, name: "Click Actions, then Review Item Transactions", type: userTask, lane: VMI_ANALYST, page: 76, next: [E03]}
+      - {id: E01, name: Replenishment data is refreshed, type: endEvent, lane: VMI_ANALYST, page: 75}
+      - {id: E02, name: Item details are displayed, type: endEvent, lane: VMI_ANALYST, page: 76}
+      - {id: E03, name: Item transactions are displayed, type: endEvent, lane: VMI_ANALYST, page: 76}
+  - id: SCL-MVM-02
+    name: Manage with Oracle Fusion Supplier Portal
+    page: 78
+    node_type: process
+    primary_role: PROC_APP_ADMIN
+    relevance: review
+    status: l4-draft
+    relevance_note: Commercial or manufacturing functionality. Business use is unconfirmed; the first question in this module
+      decides whether any of it is in scope.
+    notes: "Supplier Portal procedures. Create from Manage Inventory is on printed page 78. Upload replenishment requests, set min-max, upload min-max, and create from Manage Replenishment Requests follow on the next pages. Notes become the note to buyer on the requisition."
+    steps:
+      - {id: S01, name: The supplier needs to replenish or set thresholds, type: startEvent, lane: SUPPLIER_INV_MGR, page: 78, next: [S02]}
+      - {id: S02, name: Open Supplier Portal Manage Inventory or Manage Replenishment Requests, type: userTask, lane: SUPPLIER_INV_MGR, page: 78, next: [S03]}
+      - {id: S03, name: "Which action?", type: exclusiveGateway, lane: SUPPLIER_INV_MGR, page: 78, next: [{to: S04, label: Create Replenishment Request}, {to: S05, label: Upload Replenishment Requests}, {to: S06, label: set minimum and maximum quantities}, {to: S07, label: Upload Min-Max Quantities}]}
+      - {id: S04, name: Enter quantity and delivery date and click Submit, type: userTask, lane: SUPPLIER_INV_MGR, page: 78, next: [E01]}
+      - {id: S05, name: "Download the seed template, update it, and click Submit", type: userTask, lane: SUPPLIER_INV_MGR, page: 79, next: [E01]}
+      - {id: S06, name: Enter minimum or maximum quantity and click Save, type: userTask, lane: SUPPLIER_INV_MGR, page: 81, next: [E02]}
+      - {id: S07, name: "Download the min-max template, update it, and click Submit", type: userTask, lane: SUPPLIER_INV_MGR, page: 81, next: [E02]}
+      - {id: E01, name: The replenishment request is submitted, type: endEvent, lane: SUPPLIER_INV_MGR, page: 78}
+      - {id: E02, name: The minimum and maximum quantities are saved, type: endEvent, lane: SUPPLIER_INV_MGR, page: 78}

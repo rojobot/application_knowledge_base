@@ -1,0 +1,88 @@
+# Layout
+#   data/collected/   discovery working data (catalog, questionnaires, facts, answers, source ...)
+#   data/uploaded/    documents users upload through the server (never committed)
+#   local/            local tooling: generator, viewer, prefill builders, tests
+#   server/           the multi-user server project (own pyproject, Dockerfile, migrations, tests)
+#   docs/, reports/   documentation and reports
+#   output/           generated artifacts (BPMN, Archi, fit-gap workbooks, archives)
+
+# --- Private discovery data (Privileged & Confidential): stays local ---
+/data/collected/answers/
+/data/collected/facts/
+/data/collected/prefill/
+/data/collected/source/
+/data/collected/policy/
+/data/collected/reviews/
+# Questionnaires: track only the question YAML at the top level (rendered editions,
+# workbooks, archive/ and source/ stay local)
+/data/collected/questionnaires/*
+!/data/collected/questionnaires/*.yaml
+
+# --- Uploaded documents (the server's inbox) ---
+/data/uploaded/*
+!/data/uploaded/.gitkeep
+
+# --- Generated output ---
+/output/
+
+# --- Internal planning that stays local ---
+/docs/sprints/
+
+# --- Python / server build artifacts ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+/server/build/
+/server/dist/
+erp.db
+.backup/
+
+# --- Office files and PDFs ---
+*.xlsx
+*.xlsm
+*.docx
+*.pdf
+
+# --- Secrets ---
+.env
+.env.*
+
+# --- Tool and editor config (keep .github/ visible) ---
+/.claude/worktrees/
+/.claude/settings.local.json
+/.superpowers/
+.vscode/
+.cursor/
+*.code-workspace
+
+# --- Legacy root layout (older branches and tooling that still write to the repo root) ---
+# Keeps private data out of git if the pre-reorganisation folders reappear.
+/answers/
+/facts/
+/prefill/
+/source/
+/dist/
+/archive/
+/reviews/
+/sprints/
+/policy/
+/uploads/
+/questionnaires/*
+!/questionnaires/*.yaml
+
+# --- Local scratch (runner output, extracted guide text) ---
+/scratch/
+*.lock
+
+# --- Local-only: scratch work, sync-conflict copies, a nested repo, loose media ---
+/.scratch/
+/rex_archivalist/
+/data/collected/scope/process_flags-*.yaml
+/data/collected/scope/scope_changes-*.jsonl
+/MapView.png
+/REX_saying_hi.mp4
+/rex-trying-hard.mp4
+
+# Oracle guide PDFs: exported by REX, kept out of git like media/ (BPH content/pdf/; absent in REX)
+/content/pdf/

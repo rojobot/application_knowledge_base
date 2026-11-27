@@ -1,0 +1,574 @@
+# catalog links: to be added when this module is scoped against its Oracle guide(s).
+# Reorganized by business process on 2026-10-04. Sections are processes (`process:` holds the code) and every
+# question ID is <process code>-Q<n>, for example C2C-PAY-Q4. `was:` holds the pre-reorganization ID;
+# questionnaires/id_map.yaml lists every old -> new pair.
+# IDs are FROZEN once a questionnaire has gone out: never renumber or reuse one. A new question needs no id;
+# the renderer gives it the next free number in its section. Retired questions: delete them; their answers
+# move to the Archive sheet and the number is not reused.
+
+prefix: FIN
+title: Finance Assessment
+version: v1
+business_intro: This questionnaire helps us understand how your area works today, so we can compare it with how the new Oracle system works. Please
+  answer in your own words; approximate numbers are fine. If a question doesn't apply to your area, say so.
+sections:
+- name: Enterprise and Legal Structure
+  process: GLG-ENT
+  shared: [SHARED-ORG-Q1, SHARED-ORG-Q2, SHARED-ORG-Q3, SHARED-ORG-Q4, SHARED-ORG-Q5]
+  questions: []
+- name: Ledger Configuration
+  process: GLG-LED
+  analyst_note: Secondary ledgers / reporting currencies → SHARED-ORG-Q4
+  questions:
+  - id: GLG-LED-Q1
+    text: What is your primary ledger configuration (currency, calendar, chart of accounts, accounting method)?
+    catalog: [CFG-ENT-07]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    confirms_facts: [legal_entities, currencies, accounting_calendar, coa_structure]
+    was: FIN-01
+  - id: GLG-LED-Q2
+    text: Describe current challenges with ledger close and reconciliation.
+    catalog: [GLG-CLS-01, GLG-CLS-02]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-02
+- name: Chart of Accounts Design
+  process: GLG-COA
+  questions:
+  - id: GLG-COA-Q1
+    text: Provide your current chart of accounts structure.
+    catalog: [CFG-ENT-02]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    confirms_facts: [coa_structure]
+    was: FIN-03
+  - id: GLG-COA-Q2
+    text: Do you plan a redesign or a lift-and-shift?
+    catalog: [CFG-ENT-02]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-04
+  - id: GLG-COA-Q3
+    text: List required segments (Company, Cost Center, Account, Project, Product, etc.).
+    catalog: [CFG-ENT-02]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    confirms_facts: [coa_structure]
+    was: FIN-05
+  - id: GLG-COA-Q4
+    text: Do you require segment value security or data access sets?
+    catalog: [CFG-ENT-03]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-06
+  - id: GLG-COA-Q5
+    text: Do you need hierarchies for reporting (value sets, parent-child relationships)?
+    catalog: [CFG-ENT-05]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-07
+  - id: GLG-COA-Q6
+    text: Are there account combinations that must never be used together (for example, a capital account with an operating department, or a grant-funded
+      project with a non-grant account)? Please give examples.
+    catalog: [CFG-ENT-04]
+    note: Cross-validation rules stop invalid combinations at entry (Implementing Enterprise Structures and General Ledger 26C, p.192). Examples
+      decide how many rules the business needs.
+- name: Accounting Calendar
+  process: GLG-CAL
+  questions:
+  - id: GLG-CAL-Q1
+    text: Fiscal year start/end dates.
+    catalog: [CFG-ENT-06]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    confirms_facts: [accounting_calendar]
+    was: FIN-08
+  - id: GLG-CAL-Q2
+    text: Number of periods (including adjusting periods).
+    catalog: [CFG-ENT-06]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    confirms_facts: [accounting_calendar]
+    was: FIN-09
+  - id: GLG-CAL-Q3
+    text: Do all business units follow the same calendar?
+    catalog: [CFG-ENT-06]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    confirms_facts: [accounting_calendar, business_units]
+    was: FIN-10
+  - id: GLG-CAL-Q4
+    text: Describe period open/close procedures.
+    catalog: [GLG-CLS-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-11
+  - id: GLG-CAL-Q5
+    text: List company holidays that affect the close schedule.
+    catalog: [GLG-CLS-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-12
+- name: Multi-Currency
+  process: GLG-FX
+  shared: [SHARED-FX-Q1, SHARED-FX-Q2, SHARED-FX-Q3, SHARED-FX-Q4]
+  questions: []
+- name: Subledger Accounting (SLA)
+  process: SLA-ACC
+  questions:
+  - id: SLA-ACC-Q1
+    text: Do you require custom accounting rules or mapping sets for any source transaction types?
+    catalog: [SLA-RUL-01]
+    was: FIN-13
+  - id: SLA-ACC-Q2
+    text: Which transaction types require special account derivation today (for example procurement, AP invoices, AR receipts, projects, assets, grants, interfund transfers, or construction holdbacks)?
+    catalog: [SLA-SRC-01, SLA-RUL-01]
+    was: FIN-14
+  - id: SLA-ACC-Q3
+    text: Do you distinguish accounting by legal entity, business unit, project, fund, grant, or asset class? Please describe any exceptions.
+    catalog: [SLA-RUL-01]
+    was: FIN-15
+  - id: SLA-ACC-Q4
+    text: What source-to-account mapping rules do you use today for taxes, withholding, retainage, accruals, or other non-standard accounting treatments?
+    catalog: [SLA-SRC-01, SLA-RUL-01]
+  - id: SLA-ACC-Q5
+    text: Are there any transactions that must post to a different account or different cost center than the standard natural account rule would infer?
+    catalog: [SLA-RUL-01, SLA-JRN-02]
+  - id: SLA-ACC-Q6
+    text: Which reports, journals, and audit processes rely on subledger drill-down or transaction-level traceability for close and reconciliation?
+    catalog: [SLA-JRN-01, SLA-RPT-01]
+  - id: SLA-ACC-Q7
+    text: How often do you run accounting for subledger transactions, and which ledgers, categories, event dates, and draft or final modes do you use?
+    catalog: [SLA-ACC-01]
+  - id: SLA-ACC-Q8
+    text: How are final subledger journals transferred to General Ledger, and who is authorized to post them?
+    catalog: [SLA-ACC-03]
+  - id: SLA-ACC-Q9
+    text: How do you diagnose accounting errors, decide corrective actions, and confirm failed entries have been reprocessed?
+    catalog: [SLA-ACC-04, SLA-ACC-05, SLA-ACC-06]
+  - id: SLA-ACC-Q10
+    text: Do you use accrual reversals, and what events, dates, review controls, or exceptions govern them?
+    catalog: [SLA-ACC-02, SLA-OPT-01]
+  - id: SLA-ACC-Q11
+    text: What controls govern creating, changing, completing, reversing, and posting manual subledger adjustments or journals?
+    catalog: [SLA-ADJ-01, SLA-ADJ-02, SLA-SEC-01]
+  - id: SLA-ACC-Q12
+    text: When accounting for a transaction is incorrect or cancelled, how do you correct or reverse its accounting impact?
+    catalog: [SLA-JRN-02]
+  - id: SLA-ACC-Q13
+    text: Do you initialize or adjust supporting-reference balances, control balances, or third-party balances as part of conversion or operations?
+    catalog: [SLA-BAL-01, SLA-ADV-02]
+  - id: SLA-ACC-Q14
+    text: Do you use multiperiod accounting, and which transaction types or recognition schedules require it?
+    catalog: [SLA-ADV-01]
+  - id: SLA-ACC-Q15
+    text: How do you move Subledger Accounting configuration between environments, and do you use Transaction Account Builder?
+    catalog: [SLA-RUL-02]
+- name: Journals and Approvals
+  process: GLG-JNL
+  questions:
+  - id: GLG-JNL-Q1
+    text: Do you use journal workflow approvals?
+    catalog: [GLG-JNL-02]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-16
+  - id: GLG-JNL-Q2
+    text: Do you require journal templates or recurring journals?
+    catalog: [GLG-JNL-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-17
+  - id: GLG-JNL-Q3
+    text: Do you upload journals via spreadsheets?
+    catalog: [GLG-JNL-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-18
+  - id: GLG-JNL-Q4
+    text: Do you use suspense accounts or reject unbalanced journals?
+    catalog: [GLG-JNL-03]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-19
+  - id: GLG-JNL-Q5
+    text: Do you require journal attachments or supporting documentation?
+    catalog: [GLG-JNL-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-20
+  - id: GLG-JNL-Q9
+    text: "How are journals created today: manual entry, spreadsheet upload, copying and editing existing journals? Give volumes, who may create and delete journals, and which controls apply."
+    catalog: [GLG-JNL-05, GLG-JNL-06, GLG-JNL-07, GLG-JNL-08, GLG-JNL-09]
+  - id: GLG-JNL-Q10
+    text: "How are journals approved or rejected, who approves, and what limits and delegation rules apply?"
+    catalog: [GLG-JNL-04, GLG-JNL-13]
+  - id: GLG-JNL-Q11
+    text: "How are reversals, auto-reversing journals and the automatic posting of journal batches used today, and who runs or monitors them?"
+    catalog: [GLG-JNL-10, GLG-JNL-11, GLG-JNL-12, GLG-JNL-14]
+- name: Allocations and Automations
+  process: GLG-ALC
+  questions:
+  - id: GLG-ALC-Q1
+    text: Do you use allocation rules? Step-down allocations?
+    catalog_note: 'No catalog row yet: allocations are in Using General Ledger but outside the 11-row GLG catalog. Gap recorded 6 October 2026.'
+    was: FIN-25
+  - id: GLG-ALC-Q2
+    text: What basis drivers do you use (headcount, revenue, square footage)?
+    catalog_note: 'No catalog row yet: allocations are in Using General Ledger but outside the 11-row GLG catalog. Gap recorded 6 October 2026.'
+    was: FIN-26
+  - id: GLG-ALC-Q3
+    text: Do you require automated or scheduled allocations?
+    catalog_note: 'No catalog row yet: allocations are in Using General Ledger but outside the 11-row GLG catalog. Gap recorded 6 October 2026.'
+    was: FIN-27
+- name: Procurement and Payables Integration
+  process: GLG-AP
+  shared: [SHARED-P2P-Q1 (matching), SHARED-P2P-Q2 (payment methods), SHARED-P2P-Q3 (supplier portal)]
+  questions:
+  - id: GLG-AP-Q1
+    text: Describe purchasing processes (POs, approvals, receiving).
+    catalog: [PRO-INT-02, I2P-INV-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-32
+- name: Receivables and Billing Integration
+  process: GLG-AR
+  questions:
+  - id: GLG-AR-Q1
+    text: Describe AR invoicing and customer management.
+    catalog: [C2C-BIL-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-33
+  - id: GLG-AR-Q2
+    text: Do you require lockbox, auto-cash, or revenue recognition?
+    catalog: [C2C-PAY-04, C2C-PAY-01, C2C-REV-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-34
+  - id: GLG-AR-Q3
+    text: Do you manage customer contracts or subscription billing?
+    catalog: [C2C-BIL-06, CCT-CCC-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-35
+- name: Tax Configuration
+  process: CFG-TAX
+  questions:
+  - id: CFG-TAX-Q1
+    text: Who maintains tax rates and tax codes today (GST/HST and any other taxes), how often do they change, and would you prefer to load the
+      tax setup from a spreadsheet template or have it set up screen by screen?
+    catalog: [CFG-TAX-01, CFG-TAX-02]
+    note: Rapid implementation loads regimes, taxes, rates and recovery from a workbook (Implementing Tax 26C, p.8-26). Interim tax solution is
+      described in the Tax Solution document (Dec 18 2024).
+  - id: CFG-TAX-Q2
+    text: How do you classify what you buy and sell for tax purposes (for example taxable, zero-rated or exempt goods and services), and which
+      customers or suppliers get different tax treatment (for example other municipalities, school boards, hospitals, First Nations)?
+    catalog: [CFG-TAX-05, CFG-TAX-04]
+    note: Product, party and transaction fiscal classifications drive tax determination (Implementing Tax 26C, p.135-158).
+  - id: CFG-TAX-Q3
+    text: Does the tax charged ever depend on where goods are delivered or services are performed, or on other details of the transaction (for
+      example the type of supplier or the funding source)? Please describe any special cases.
+    catalog: [CFG-TAX-06, CFG-TAX-09]
+    note: 'Place of supply, determining factors and condition sets (Implementing Tax 26C, p.158-200 and p.220-247). Real branching decision: candidate
+      for an L4 flow.'
+  - id: CFG-TAX-Q4
+    text: Who will test the tax setup before go-live, and which sample transactions (for example a typical invoice, credit memo, purchase order
+      and an exempt sale) must produce the right tax?
+    catalog: [CFG-TAX-07]
+    note: The tax simulator tests setup without posting transactions (Implementing Tax 26C, p.200-218).
+- name: Projects and Grants
+  process: GLG-PRJ
+  questions:
+  - id: GLG-PRJ-Q1
+    text: Do you manage capital or operational projects?
+    catalog: [PFP-ORG-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-28
+  - id: GLG-PRJ-Q2
+    text: How are projects created and maintained?
+    catalog: [PEM-STR-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-29
+  - id: GLG-PRJ-Q3
+    text: Do you require project costing, billing, or asset capitalization?
+    catalog: [PJC-CST-01, PJB-BIL-01, PJC-CAP-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-30
+  - id: GLG-PRJ-Q4
+    text: Do you require integration with Procurement or Time & Labor?
+    catalog: [PFP-INT-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-31
+  - text: "The business uses Oracle Grants Management. Which grant programs and roles apply: receiving/administering external awards, issuing grants or contributions, or both? For each, describe applications, award setup, eligible-cost tracking, reimbursement claims, reporting, and closeout."
+    catalog: [GRM-AWD-01]
+- name: Fixed Assets
+  process: AST-FA
+  analyst_note: AST-FA-Q2, AST-FA-Q3, AST-FA-Q4, AST-FA-Q5, AST-FA-Q6, AST-FA-Q7, AST-FA-Q8, AST-FA-Q9, AST-FA-Q10, AST-FA-Q11, AST-FA-Q12, AST-FA-Q13,
+    AST-FA-Q14, AST-FA-Q15, AST-FA-Q16, AST-FA-Q17, AST-FA-Q18, AST-FA-Q19 were added 2026-10-03 for the depreciation walkthrough with Financial
+    Analysts in Finance. Working assumption is straight-line by asset class; the business's classes, lives and first-year convention are still to
+    be confirmed.
+  shared:
+  - SHARED-FAP-Q1 (capitalization/CIP, depreciation books)
+  questions:
+  - id: AST-FA-Q1
+    text: Describe asset acquisition, depreciation, and retirement processes.
+    catalog: [AST-ACQ-01, AST-TRX-08, AST-RET-01]
+    was: FIN-36
+  - id: AST-FA-Q2
+    text: Who calculates depreciation today (which team), how often (monthly, quarterly or annually), and in what tool or file? Where is the capital
+      asset register kept?
+    catalog: [AST-TRX-08]
+    note: Financial Analysts in Finance calculate it today; the tool is not documented. Ask for a walkthrough of one real calculation.
+    was: FIN-38
+  - id: AST-FA-Q3
+    text: List the asset classes you use for capital assets (for example land, buildings, vehicles, roads, water and sewer). For each class, give
+      the useful life in years and say whether the class is depreciated.
+    catalog: [AST-CAT-01, AST-CAT-02]
+    note: Working assumption (2026-10-03) is straight-line with useful life set by asset class, using standard municipal classes. Take the business's
+      own class list and lives; do not fill in assumed lives. Oracle defaults method and life from the asset category (Using Assets 26C, printed
+      p.48).
+    was: FIN-39
+  - id: AST-FA-Q4
+    text: We are assuming straight-line depreciation for every class that is depreciated. Is that right? Does any class or individual asset use
+      a different method?
+    catalog: [AST-DEP-01, AST-DEP-04]
+    note: Oracle supports straight-line and other methods (Using Assets 26C, printed p.89).
+    was: FIN-40
+  - id: AST-FA-Q5
+    text: 'In the year an asset is bought or put in service, how much depreciation do you take: a full year, a half year, a share by month, or
+      a share by day? Is it the same for every class?'
+    catalog: [AST-BOK-12]
+    note: The first-year (prorate) convention changes the first-year amount (Using Assets 26C, printed p.147).
+    was: FIN-41
+  - id: AST-FA-Q6
+    text: Does depreciation start when the asset is bought, when it is put in service, or when construction is complete? How are assets under
+      construction handled until then?
+    catalog: [AST-BOK-12, AST-ACQ-01]
+    note: Ties to capital project costs held as construction in progress (SHARED-FAP-Q1, PRJ section on capitalization).
+    was: FIN-42
+  - id: AST-FA-Q7
+    text: Do you use a residual (salvage) value for any class? If so, which classes and how is it set?
+    catalog: [AST-CAT-02, AST-DEP-01]
+    was: FIN-43
+  - id: AST-FA-Q8
+    text: Can the useful life of one asset differ from its class life (for example after a major renewal or for an unusual asset)? Who approves
+      a change, and is the change applied going forward only?
+    catalog: [AST-CAT-02, AST-TRX-01]
+    note: Oracle does not re-default method and life if an asset's category is changed later (Using Assets 26C, printed p.74).
+    was: FIN-44
+  - id: AST-FA-Q9
+    text: Do you split large assets into components with different lives (for example a building's roof, heating and structure)? For which classes?
+    catalog: [AST-ACQ-02, AST-ACQ-13]
+    was: FIN-45
+  - id: AST-FA-Q10
+    text: What dollar threshold decides whether a purchase is capitalized or expensed? Does it differ by class?
+    catalog: [AST-BOK-13, AST-BOK-15]
+    note: Overlaps SHARED-FAP-Q1; ask once and record against both.
+    was: FIN-46
+  - id: AST-FA-Q11
+    text: 'Which assets should the new system depreciate: all tangible capital assets, or only some? Include leased assets, donated or contributed
+      assets (and how they are valued), and assets held by trusts and other entities.'
+    catalog: [AST-CAT-02, AST-CAT-03, AST-ACQ-03]
+    note: Decision recorded 2026-10-03 says Oracle depreciates "applicable assets"; this question defines the term.
+    was: FIN-47
+  - id: AST-FA-Q12
+    text: 'How are assets added today: from supplier invoices, capital projects, purchase orders, donations or transfers? Who approves an addition,
+      and who creates the asset record?'
+    catalog: [AST-ACQ-01, AST-ACQ-02, AST-BOK-17]
+    was: FIN-48
+  - id: AST-FA-Q13
+    text: How do you record disposals, retirements, write-downs and transfers between departments or entities? How do you work out and record
+      the gain or loss?
+    catalog: [AST-RET-01, AST-TRX-01, AST-TRX-13]
+    was: FIN-49
+  - id: AST-FA-Q14
+    text: Which expense and accumulated depreciation accounts are used, and do they differ by class, department or function?
+    catalog: [AST-CAT-02, AST-BOK-05]
+    was: FIN-50
+  - id: AST-FA-Q15
+    text: Do you need more than one depreciation book (for example one for the financial statements and another for provincial reporting or funding)?
+    catalog: [AST-BOK-01, AST-BOK-02, AST-BOK-03]
+    note: SHARED-FAP-Q1 also asks about depreciation books.
+    was: FIN-51
+  - id: AST-FA-Q16
+    text: What asset and depreciation reports do you produce (for example tangible capital asset schedules for the financial statements and for
+      provincial returns)? Who receives them and when?
+    catalog: [AST-RPT-01, AST-RPT-02]
+    was: FIN-52
+  - id: AST-FA-Q17
+    text: When is depreciation run relative to month-end close? Is it monthly, or annual with a monthly estimate? Can entries be backdated into
+      a closed period?
+    catalog: [AST-TRX-08, AST-TRX-10]
+    was: FIN-53
+  - id: AST-FA-Q18
+    text: How many assets are in the register today? For conversion, what must we bring across (cost, accumulated depreciation, in-service date
+      and class for each asset), and how many years of history?
+    catalog: [AST-ACQ-02]
+    was: FIN-54
+  - id: AST-FA-Q19
+    text: Which assets are also tracked in Octave EAM for maintenance? Is there an asset number common to Octave and the financial register? Who
+      creates an asset first, and how do Octave's asset classes line up with your financial classes?
+    catalog: [AST-TRX-04]
+    note: Decision recorded 2026-10-03 - Octave keeps work orders and Oracle serves maintenance stores and depreciation. Repeat in the Octave
+      meeting (see the EAM questionnaire, section on assets).
+    was: FIN-55
+  - id: AST-FA-Q20
+    text: Who approves asset additions, transfers and retirements today, and does the approval depend on the dollar amount or the type of asset?
+    catalog: [AST-TRX-03]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q21
+    text: How are assets tagged and identified (tag or barcode number), and who is the custodian when an asset moves between departments?
+    catalog: [AST-TRX-04, AST-FLX-02]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q22
+    text: How are the costs of unfinished capital projects (construction in progress) collected today, and what event turns them into an asset that is depreciated?
+    catalog: [AST-TRX-06]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q23
+    text: How and how often are assets physically verified, and what happens to an asset that cannot be found?
+    catalog: [AST-TRX-12]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q24
+    text: When an asset is damaged or loses value, how is it partly written down, who decides, and how is the reason recorded?
+    catalog: [AST-TRX-13, AST-TRX-14]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q25
+    text: Does the business ever revalue assets or apply an inflation index to the original cost, or is original cost always the basis?
+    catalog: [AST-TRX-15]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q26
+    text: Are parts of an asset ever retired (for example one section of a pipe network), and are retired assets ever put back in service?
+    catalog: [AST-RET-04, AST-RET-05]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q27
+    text: Do you dispose of many assets at once (for example a surplus vehicle auction or a year-end clean-up), and in what form is that list kept?
+    catalog: [AST-RET-08, AST-RET-10, AST-RET-13]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q28
+    text: What identifying and descriptive details must each asset carry beyond class and cost (for example GIS ID, road or pipe segment, funding source, Octave asset number)?
+    catalog: [AST-FLX-02, AST-FLX-04, AST-FLX-10]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q29
+    text: How are asset locations structured (facility, address, geographic zone), and are they reused from purchasing or maintained separately for assets?
+    catalog: [AST-FLX-03, AST-FLX-07, AST-FLX-08]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q30
+    text: Does the asset calendar follow the calendar year, and how are year-end and part-year periods handled for depreciation?
+    catalog: [AST-BOK-09, AST-BOK-11]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q31
+    text: Should the person who enters an asset transaction be prevented from posting it, and are there other separation-of-duties rules for assets?
+    catalog: [AST-OPT-05, AST-OPT-06]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q32
+    text: Does the business lease equipment or buildings as the lessee, who accounts for those leases today, and should they be handled with assets or in a separate lease module?
+    catalog: [AST-ACQ-03, AST-ACQ-05, AST-ACQ-09, AST-ACQ-10, AST-CAT-03]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q33
+    text: Do you assess groups of assets that earn their own revenue (for example water or transit) for loss of value, or use price indexes on asset costs?
+    catalog: [AST-OPT-01, AST-OPT-03]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q34
+    text: When maintenance retires or replaces an asset in Octave, how does the asset register find out today?
+    catalog: [AST-RET-14, AST-RET-15]
+    note: Added 2026-10-05 from a scan of the Using Assets and Implementing Assets sections not yet covered by a question.
+  - id: AST-FA-Q35
+    text: "Should leased-asset handling (creating leased assets, converting lease payments to reporting currency, ending leases) sit in Fixed Assets or in the Lease Accounting module?"
+    catalog: [AST-ACQ-04, AST-ACQ-07, AST-ACQ-11]
+    note: "Scope confirmation for the workshop: the guide sections linked here are marked review. Added 2026-10-06."
+  - id: AST-FA-Q36
+    text: "How are retirement and reinstatement journal entries reviewed, and are mass retirements done from spreadsheets or from a list of assets?"
+    catalog: [AST-RET-03, AST-RET-07, AST-RET-11, AST-RET-12]
+    note: "Added 2026-10-06 to close guide sections that no question covered."
+  - id: AST-FA-Q37
+    text: "Which asset reports are needed beyond the schedules already named: mass additions, reconciliation, asset groups, other asset reports and reporting subject areas? Are any United States reports needed?"
+    catalog: [AST-RPT-03, AST-RPT-04, AST-RPT-05, AST-RPT-06, AST-RPT-07, AST-RPT-08]
+    note: "Added 2026-10-06 to close guide sections that no question covered."
+  - id: AST-FA-Q38
+    text: "Who will set up asset category and key fields, assignment attributes, location mapping and system controls, and will the business use the rapid implementation approach?"
+    catalog: [AST-IOV-02, AST-FLX-01, AST-FLX-05, AST-FLX-06, AST-FLX-09, AST-FLX-11]
+    note: "Added 2026-10-06 to close guide sections that no question covered."
+  - id: AST-FA-Q39
+    text: "How should group assets and capitalization thresholds be enabled and validated before go-live?"
+    catalog: [AST-BOK-06, AST-BOK-08, AST-BOK-14, AST-BOK-16]
+    note: "Added 2026-10-06 to close guide sections that no question covered."
+  - id: AST-FA-Q40
+    text: "Are life-in-periods or annuity depreciation methods needed for any asset class?"
+    catalog: [AST-DEP-02, AST-DEP-03, AST-DEP-05, AST-DEP-06, AST-DEP-07, AST-DEP-08]
+    note: "Scope confirmation for the workshop: the guide sections linked here are marked review. Added 2026-10-06."
+  - id: AST-FA-Q41
+    text: "Does the business need cash-generating units, price indexes, depreciation override or revaluation permissions, or aliases for asset keys?"
+    catalog: [AST-OPT-02, AST-OPT-04, AST-OPT-07, AST-OPT-08, AST-OPT-09]
+    note: "Scope confirmation for the workshop: the guide sections linked here are marked review. Added 2026-10-06."
+- name: Budgetary Control and Encumbrances
+  process: GLG-BUD
+  shared: [SHARED-BUD-Q1, SHARED-BUD-Q3, SHARED-BUD-Q5]
+  questions:
+  - id: GLG-BUD-Q1
+    text: Describe the budget preparation and approval cycle.
+    catalog: [FPS-BUC-06, FPS-SBI-02]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-21
+- name: Close Process and Orchestration
+  process: GLG-CLS
+  shared: [SHARED-CLS-Q1, SHARED-CLS-Q2, SHARED-CLS-Q3, SHARED-CLS-Q4]
+  questions:
+  - id: GLG-CLS-Q1
+    text: List all dependent processes (AP, AR, Assets, Projects).
+    catalog: [GLG-CLS-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-37
+  - id: GLG-CLS-Q5
+    text: "Who opens and closes ledger periods and runs the month-end close? Describe the close calendar, the checklist, and the steps that most often delay close."
+    catalog: [GLG-CLS-04, GLG-CLS-06, GLG-CLS-08]
+  - id: GLG-CLS-Q6
+    text: "Which accruals, receipt accruals and accrual reversals are posted at period end, how are they calculated, and who reviews them?"
+    catalog: [GLG-CLS-05, GLG-CLS-07]
+  - id: GLG-CLS-Q7
+    text: "How is the trial balance produced and reviewed, and who signs it off?"
+    catalog: [GLG-CLS-09]
+  - id: GLG-CLS-Q8
+    text: "How are budgets loaded or changed today (worksheets, spreadsheets, other systems), and who approves the upload?"
+    catalog: [GLG-CLS-10]
+- name: Financial Reporting and Analytics
+  process: GLG-RPT
+  shared: [SHARED-RPT-Q1, SHARED-RPT-Q2]
+  questions:
+  - id: GLG-RPT-Q1
+    text: Do you require consolidated or segment-level reporting?
+    catalog: [GLG-INT-02, FAR-GEL-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-22
+  - id: GLG-RPT-Q2
+    text: List all statutory, management, and operational reports.
+    catalog: [GLG-INT-02, FAR-GEL-02]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-23
+  - id: GLG-RPT-Q3
+    text: Do business units run their own reports?
+    catalog: [FAR-GEL-01]
+    catalog_note: 'Linked 6 October 2026 to the catalogs built since this questionnaire was imported (GLG, PRJ, FPS, FAR).'
+    was: FIN-24
+- name: "Subledger and Reporting Integration"
+  process: GLG-INT
+  questions:
+  - id: GLG-INT-Q4
+    text: "How do subledger journals (Payables, Receivables, receipt accounting and others) reach the ledger and get reviewed, and who investigates differences?"
+    catalog: [GLG-INT-04, GLG-INT-05, GLG-INT-06, GLG-INT-07]
+  - id: GLG-INT-Q5
+    text: "Which financial reports are produced from a reporting centre today, for whom, and how often?"
+    catalog: [GLG-INT-03]
+- name: "Asset Acquisitions"
+  process: AST-ACQ
+  questions:
+  - id: AST-ACQ-Q1
+    text: "How are assets added today: manually, as construction-in-progress, or from source lines? Give volumes, who adds assets and what approvals apply."
+    catalog: [AST-ACQ-15, AST-ACQ-16]
+  - id: AST-ACQ-Q2
+    text: "How do invoice lines from Payables or Projects become assets (preparing, merging, splitting source lines, reviewing auto-prepared additions, posting the addition)? Who does this, how often, and where are the problems?"
+    catalog: [AST-ACQ-17, AST-ACQ-18, AST-ACQ-19, AST-ACQ-20, AST-ACQ-21]
+- name: "Asset Transactions"
+  process: AST-TRX
+  questions:
+  - id: AST-TRX-Q1
+    text: "How is construction-in-progress capitalized and, when needed, reversed? Describe triggers, who approves, and how cost is allocated to assets."
+    catalog: [AST-TRX-17, AST-TRX-20]
+  - id: AST-TRX-Q2
+    text: "Which single-asset financial adjustments and unit transfers occur, how often, and who authorizes them?"
+    catalog: [AST-TRX-18, AST-TRX-19]
+  - id: AST-TRX-Q3
+    text: "How do users look up assets today and what information do they need from the lookup?"
+    catalog: [AST-TRX-21]
+- name: "Retirements"
+  process: AST-RET
+  questions:
+  - id: AST-RET-Q1
+    text: "How are asset retirements, mass retirements and reinstatements handled today? Describe disposal approvals, proceeds, volumes and who posts them."
+    catalog: [AST-RET-17, AST-RET-18, AST-RET-19, AST-RET-20]
+- name: "Assets Reports"
+  process: AST-RPT
+  questions:
+  - id: AST-RPT-Q1
+    text: "Which asset reports are submitted regularly (period end, audit, tax), by whom, and to whom are they delivered?"
+    catalog: [AST-RPT-09]
