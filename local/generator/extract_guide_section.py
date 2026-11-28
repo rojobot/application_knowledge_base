@@ -27,42 +27,18 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rag.parsers.page_map import (WINDOW, build_page_map, clean_page, common_lines,  # noqa: E402,F401
+                                  pdf_index_for, printed_candidates, read_pdf_texts)
+
 REPO = Path(__file__).resolve().parents[2]
 PDF_DIR = REPO / "data" / "collected" / "source" / "oracle_pdf"
 TASKS = REPO / "docs" / "sprints" / "L4_Build_Tasks.yaml"
 MAX_TAIL = 12          # pages read when no later L3 bounds the last section
 LONG_SLICE = 40        # warn above this many pages
-WINDOW = 15
 
 
 # ---------------------------------------------------------------- page text and map
-
-def read_pdf_texts(pdf: Path) -> list[str]:
-    from pypdf import PdfReader
-    return [(p.extract_text() or "") for p in PdfReader(str(pdf)).pages]
-
-
-def printed_candidates(text: str) -> list[int]:
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    edge = lines[:3] + lines[-3:]
-    return [int(x) for x in edge if re.fullmatch(r"\d{1,4}", x)]
-
-
-def build_page_map(texts: list[str]) -> list[int | None]:
-    cands = [printed_candidates(t) for t in texts]
-    offs = [[i + 1 - c for c in cs] for i, cs in enumerate(cands)]
-    out: list[int | None] = []
-    for i in range(len(texts)):
-        window = collections.Counter()
-        for j in range(max(0, i - WINDOW), min(len(texts), i + WINDOW + 1)):
-            window.update(offs[j])
-        if not window:
-            out.append(None)
-            continue
-        best = window.most_common(1)[0][0]
-        out.append(i + 1 - best if best in offs[i] else None)
-    return out
-
 
 def load_pdf(pdf: Path, cache_dir: Path) -> dict:
     cache = cache_dir / (pdf.stem + ".json")
@@ -73,40 +49,6 @@ def load_pdf(pdf: Path, cache_dir: Path) -> dict:
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(data), encoding="utf-8")
     return data
-
-
-def pdf_index_for(printed: list[int | None], page: int) -> tuple[int | None, bool]:
-    """PDF page index (0-based) for a printed page. Second value: True when estimated."""
-    for i, p in enumerate(printed):
-        if p == page:
-            return i, False
-    known = [(i, p) for i, p in enumerate(printed) if p is not None]
-    if not known:
-        return None, True
-    i, p = min(known, key=lambda kp: abs(kp[1] - page))
-    est = i + (page - p)
-    return (est if 0 <= est < len(printed) else None), True
-
-
-def common_lines(texts: list[str]) -> set[str]:
-    """Short lines that repeat on many pages are running headers and footers."""
-    n = len(texts)
-    if n < 6:
-        return set()
-    cnt = collections.Counter()
-    for t in texts:
-        cnt.update({ln.strip() for ln in t.splitlines() if ln.strip() and len(ln.strip()) < 100})
-    return {ln for ln, c in cnt.items() if c > max(5, 0.3 * n)}
-
-
-def clean_page(text: str, commons: set[str]) -> str:
-    lines = [ln for ln in text.splitlines() if ln.strip() and ln.strip() not in commons]
-    # the page number is the first or last remaining line; lone numbers elsewhere belong to the body
-    if lines and re.fullmatch(r"\d{1,4}", lines[-1].strip()):
-        lines = lines[:-1]
-    elif lines and re.fullmatch(r"\d{1,4}", lines[0].strip()):
-        lines = lines[1:]
-    return "\n".join(ln.rstrip() for ln in lines).strip()
 
 
 # ---------------------------------------------------------------- catalog side
