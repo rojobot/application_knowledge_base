@@ -56,8 +56,8 @@ def public_sources(export_root: Path, data_root: Path = DATA) -> list[SourceFile
     if not man.is_file():
         raise SourceError(f"{root} has no manifest.json; build it with local/generator/rex_export.py --out <folder>")
     try:
-        files = json.loads(man.read_text(encoding="utf-8")).get("files", [])
-    except (json.JSONDecodeError, UnicodeDecodeError, AttributeError) as exc:
+        files = json.loads(man.read_text(encoding="utf-8"))["files"]
+    except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError) as exc:
         raise SourceError(f"{man} is not a valid export manifest: {exc}") from exc
     if not isinstance(files, list):
         raise SourceError(f"{man}: 'files' is not a list")
@@ -80,7 +80,7 @@ def _check_rel(rel, root: Path) -> str:
     parts = rel.split("/")
     if any(p in ("", ".", "..") for p in parts):
         raise SourceError(f"the export manifest lists an unsafe path ({rel}); refusing to index it")
-    low = [p.lower() for p in parts]
+    low = [p.lower().rstrip(". ") for p in parts]  # Windows drops trailing dots and spaces
     if any(p in PRIVATE_TOPS or p in ("collected", "uploaded") for p in low):
         raise SourceError(f"the export manifest lists a working paper ({rel}); refusing to index it")
     if low[-1] == ".env" or low[-1].startswith(".env."):

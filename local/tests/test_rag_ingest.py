@@ -89,14 +89,15 @@ class PublicSources(Base):
         good = {"path": "catalog/xyz.yaml", "sha256": "s"}
         bad_paths = ["../x.md", "Answers/a.md", "collected/answers/a.md", "answers\\a.md", "/abs.md", "",
                      "C:/x.md", "catalog/./x.yaml", "catalog/../x.yaml", "catalog/Uploaded/x.md", ".env",
-                     "catalog/.ENV.local", None, 5]
+                     "catalog/.ENV.local", "answers./a.md", "Facts /a.md", None, 5]
         for rel in bad_paths:
             with self.subTest(rel=rel), self.assertRaises(sources.SourceError):
                 self._manifest([good, {"path": rel, "sha256": "s"}])
                 sources.public_sources(self.export, data_root=self.data)
-        with self.assertRaises(sources.SourceError):
-            self._manifest(None, raw="{not json")
-            sources.public_sources(self.export, data_root=self.data)
+        for raw in ("{not json", "{}", "[]"):
+            with self.subTest(raw=raw), self.assertRaises(sources.SourceError):
+                self._manifest(None, raw=raw)
+                sources.public_sources(self.export, data_root=self.data)
         for entry in ({"path": "a.md"}, {"sha256": "s"}, "a.md"):
             with self.subTest(entry=entry), self.assertRaises(sources.SourceError):
                 self._manifest([entry])
