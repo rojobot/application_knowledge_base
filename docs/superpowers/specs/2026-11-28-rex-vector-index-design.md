@@ -77,7 +77,7 @@ implementation.
 |---|---|
 | `id` | Stable: `<source path>#<locator>` (bookmark path, item ID, heading slug or row) |
 | `index` | `public` or `private` |
-| `kind` | `guide_topic`, `l3_process`, `l4_flow`, `question`, `role`, `scope`, `reference`, `config_item`, `fscr`, `generated_section`, `answer`, `fact`, `policy`, `review`, `prefill`, `upload` |
+| `kind` | `guide_topic`, `l3_process`, `l4_flow`, `question`, `role`, `scope`, `reference`, `config_item`, `fscr`, `generated_section`, `answer`, `questionnaire` (rendered editions), `fact`, `policy`, `review`, `prefill`, `upload` |
 | `source_path`, `source_sha` | File and its sha256 |
 | `item_ids` | Frozen process, step, question, fact and configuration-item IDs the chunk belongs to or names. Steps as `<process ID>/<step ID>` |
 | `heading_path` | e.g. `Chapter 3 > Absence Plans > Accrual Rules` |
@@ -104,8 +104,9 @@ only.
 
 ### Oracle guide PDFs (`guide_pdf.py`)
 
-1. **Outline.** Walk the bookmarks into (level, title, PDF page). A topic runs to the next bookmark at the same level
-   or a higher one. Skip front matter (copyright, preface, "Get Help").
+1. **Outline.** Walk the bookmarks into (level, title, PDF page). A topic's own text runs to the next bookmark at
+   any level, so a chapter chunk holds only its introduction and never repeats its sections; the heading path
+   carries the ancestors. Skip front matter (copyright, preface, "Get Help").
 2. **Page map.** Build the printed-to-PDF map with `page_map.py`; cache it per PDF sha256.
 3. **Text.** Extract with `pypdf`. Remove running headers and footers (lines repeated on more than half the pages,
    and page numbers), rejoin hyphenated words and wrapped lines, keep list markers. Tables are flattened text.
@@ -166,6 +167,10 @@ A configured embedder whose model ID or dimension differs from `meta` is refused
   `manifest.json`; its sha256 values decide which files to re-parse.
 - Private: `python local/rag/rex_ingest.py --index private`. Hashes the source files itself.
 - A changed file's chunks are deleted and rebuilt in one transaction. Removed files lose their chunks.
+- Item links and generated-markdown de-duplication depend on the catalogs, so the index stores a fingerprint of the
+  catalog files. When it changes, every file is re-parsed. Vectors are reused for any chunk whose embedded text is
+  unchanged (matched by its sha256), so only new or changed text is embedded again.
+- The LM Studio backend refuses any endpoint that is not on this machine (`localhost`, `127.0.0.1`, `::1`).
 - Embeddings go in batches (default 32). An embedder failure stops the run; finished files stay committed. A parse
   failure skips that file and the run continues.
 - Each run writes a report: counts by kind, flagged chunks, skipped files, time taken.
@@ -173,7 +178,9 @@ A configured embedder whose model ID or dimension differs from `meta` is refused
 ## Search (`search.py`)
 
 - Vector top 50 and BM25 top 50, merged by reciprocal rank fusion.
-- Filters: `kind`, module, `item_id` prefix, release (default: latest per guide).
+- Filters: `kind`, module (a chunk matches module `ABS` when one of its item IDs is `ABS` or starts with `ABS-`),
+  `item_id` prefix, release (default: the latest lettered release per guide code, such as 26D over 26C; an
+  `unversioned` guide is always kept, because the source does not say which release it is).
 - An exact item ID in the query matches `chunk_items` directly and ranks first.
 - Each result: text, heading path, citation (guide, part number, printed pages, URL), `item_ids`, and the artifacts
   linked to those IDs.
