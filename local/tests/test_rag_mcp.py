@@ -1,0 +1,62 @@
+"""rag.mcp_server: the read-only Service behind the MCP tools, and the tool list."""
+import asyncio
+import importlib.util
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+LOCAL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(LOCAL))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from rag import mcp_server, sources  # noqa: E402
+from rag.chunk import Artifact  # noqa: E402
+from rag.context import build_context  # noqa: E402
+from rag.embed import FakeEmbedder  # noqa: E402
+from rag.ingest import ingest  # noqa: E402
+from rag.store import Store  # noqa: E402
+from rag_fixtures import CATALOG, write_export  # noqa: E402
+
+
+class ServiceTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        export = write_export(base / "export", {"catalog/xyz.yaml": CATALOG})
+        (base / "data").mkdir()
+        self.e = FakeEmbedder()
+        with Store("public", root=base / "index") as s:
+            ingest(s, self.e, sources.public_sources(export, data_root=base / "data"),
+                   build_context("public", export / "catalog", base / "cache"))
+            s.replace_file("output/x.bpmn", "s", [], [], [Artifact("XYZ-ABS-01", "output/x.bpmn", "bpmn")])
+        self.store = Store("public", root=base / "index", readonly=True)
+        self.svc = mcp_server.Service(self.store, self.e)
+
+    def tearDown(self):
+        self.store.close()
+        self.tmp.cleanup()
+
+    def test_search_clamps_k_and_returns_dicts(self):
+        rows = self.svc.search("XYZ-ABS-01", k=500)
+        self.assertLessEqual(len(rows), 50)
+        self.assertIn("XYZ-ABS-01", rows[0]["item_ids"])
+        self.assertEqual(self.svc.search("accrual", kinds=["l4_flow"])[0]["kind"], "l4_flow")
+
+    def test_get_chunk_and_get_item(self):
+        row = self.svc.get_chunk("catalog/xyz.yaml#XYZ-ABS-01")
+        self.assertEqual(row["kind"], "l3_process")
+        self.assertIn("error", self.svc.get_chunk("nope"))
+        item = self.svc.get_item("XYZ-ABS-01")
+        self.assertEqual(sorted(c["kind"] for c in item["chunks"]), ["l3_process", "l4_flow"])
+        self.assertEqual(item["artifacts"], [{"item_id": "XYZ-ABS-01", "path": "output/x.bpmn", "kind": "bpmn"}])
+
+    @unittest.skipUnless(importlib.util.find_spec("mcp"), "mcp not installed")
+    def test_server_exposes_three_read_only_tools(self):
+        server = mcp_server.build_server(self.svc)
+        names = sorted(t.name for t in asyncio.run(server.list_tools()))
+        self.assertEqual(names, ["get_chunk", "get_item", "search"])
+
+
+if __name__ == "__main__":
+    unittest.main()
