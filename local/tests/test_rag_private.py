@@ -84,6 +84,56 @@ class Parsers(Base):
         self.assertIn("XYZ-ABS-01", chunks[0].item_ids)
         self.assertIn("Five days carry over.", chunks[0].text)
 
+    def test_xlsx_extra_cells_get_col_labels_and_integer_floats_drop_point_zero(self):
+        p = self.base / "extra.xlsx"
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "S"
+        ws.append(["question_id", "answer"])
+        ws.append(["XYZ-ABS-01", "Yes", "spill over", 5.0, 2.5])
+        wb.save(p)
+        chunks, _ = private.parse_xlsx(SourceFile("private", p, "data/collected/answers/extra.xlsx", "s", "xlsx",
+                                                  "answer"), self.ctx)
+        self.assertEqual(chunks[0].text,
+                         "question_id: XYZ-ABS-01\nanswer: Yes\ncol3: spill over\ncol4: 5\ncol5: 2.5")
+
+    def test_cell_text_renders_integer_floats_without_point_zero(self):
+        self.assertEqual([private._cell_text(v) for v in (5.0, 2.5, 7, None, " x ", True)],
+                         ["5", "2.5", "7", "", "x", "True"])
+
+    def test_docx_table_stays_under_its_heading_as_markdown_table(self):
+        p = self.base / "t.docx"
+        d = docx.Document()
+        d.add_heading("First", level=1)
+        d.add_paragraph("Intro.")
+        t = d.add_table(rows=2, cols=2)
+        for i, v in enumerate(["Rule", "Days", "Carry", "5"]):
+            t.cell(i // 2, i % 2).text = v
+        d.add_heading("Second", level=1)
+        d.add_paragraph("After the table.")
+        d.add_paragraph("Title text", style="Title")
+        d.save(p)
+        md = private.docx_to_markdown(p).splitlines()
+        i_first, i_tab, i_second = md.index("# First"), md.index("| Rule | Days |"), md.index("# Second")
+        self.assertLess(i_first, i_tab)
+        self.assertLess(i_tab, i_second)
+        self.assertEqual(md[i_tab + 1], "| --- | --- |")
+        self.assertEqual(md[i_tab + 2], "| Carry | 5 |")
+        self.assertIn("# Title text", md)
+
+    def test_docx_merged_cells_collapse_and_heading_levels_cap_at_six(self):
+        p = self.base / "m.docx"
+        d = docx.Document()
+        t = d.add_table(rows=2, cols=3)
+        t.cell(0, 0).merge(t.cell(0, 1)).text = "Wide"
+        t.cell(0, 2).text = "C"
+        for i, v in enumerate(["a", "b", "c"]):
+            t.cell(1, i).text = v
+        d.save(p)
+        md = private.docx_to_markdown(p).splitlines()
+        self.assertIn("| Wide | C |", md)
+        self.assertIn("| a | b | c |", md)
+
 
 class Selection(Base):
     def test_private_sources_skip_tracked_question_yaml_and_unknown_files(self):
@@ -104,21 +154,50 @@ class Selection(Base):
 
 
 class Separation(Base):
+    PRIV = ("PRIVXLSXSENT", "PRIVDOCXSENT", "PRIVEDITIONSENT")
+    PUB = "PUBEXPORTSENT"
+
+    def _chunk_texts(self, store):
+        return [store.chunk(r).text for (r,) in store.db.execute("SELECT rid FROM chunks")]
+
     def test_both_indexes_end_to_end_stay_apart(self):
+        col, up = self.data / "collected", self.data / "uploaded"
+        wb = Workbook()
+        ws = wb.active
+        ws.append(["question_id", "answer"])
+        ws.append(["XYZ-ABS-01", "Answer mentions PRIVXLSXSENT"])
+        wb.save(col / "answers" / "w.xlsx")
+        d = docx.Document()
+        d.add_heading("Memo", level=1)
+        d.add_paragraph("Memo mentions PRIVDOCXSENT")
+        d.save(up / "note.docx")
+        (col / "questionnaires" / "q_business.md").write_text("# Q\n\nEdition PRIVEDITIONSENT\n", encoding="utf-8")
         cfg = fake_config(self.base / "config.yaml")
-        export = write_export(self.base / "export", {"catalog/xyz.yaml": CATALOG})
+        export = write_export(self.base / "export", {
+            "catalog/xyz.yaml": CATALOG.replace("Accrual rules set the rate.", f"Accrual rules set the rate {self.PUB}.")})
         common = ["--config", str(cfg), "--index-root", str(self.root), "--data-root", str(self.data)]
         self.assertEqual(rex_ingest.main(["--index", "private"] + common), 0)
         self.assertEqual(rex_ingest.main(["--index", "public", "--from", str(export)] + common), 0)
         with Store("public", root=self.root, readonly=True) as pub:
             self.assertTrue(pub.source_paths())
             self.assertFalse([p for p in pub.source_paths() if p.startswith("data/")])
+            texts = self._chunk_texts(pub)
+            self.assertTrue(any(self.PUB in t for t in texts))
+            for sent in self.PRIV:
+                self.assertFalse([t for t in texts if sent in t], sent)
+                self.assertEqual(pub.keyword_search(sent, 10), [], sent)
         with self.assertRaises(StoreError):
             Store("private", root=self.root)
         with Store("private", root=self.root, private_ok=True, readonly=True) as priv:
             paths = priv.source_paths()
             self.assertIn("data/collected/answers/w.xlsx", paths)
             self.assertTrue(all(p.startswith("data/") for p in paths))
+            texts = self._chunk_texts(priv)
+            for sent in self.PRIV:
+                self.assertTrue([t for t in texts if sent in t], sent)
+                self.assertTrue(priv.keyword_search(sent, 10), sent)
+            self.assertFalse([t for t in texts if self.PUB in t])
+            self.assertEqual(priv.keyword_search(self.PUB, 10), [])
         self.assertTrue((self.root / "private" / "private.db").exists())
 
 
