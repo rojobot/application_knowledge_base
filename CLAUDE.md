@@ -2,6 +2,10 @@
 
 These rules apply to every change in this repository.
 
+## Builds
+- Use subagents for builds, reviews and multi-file investigations; do small edits and checks directly. A subagent
+  cannot ask the user, so any gate that needs an answer stays with the parent agent.
+
 ## IDs are frozen
 
 - Process, step, question, fact and configuration-item IDs never change once published. Renaming an item changes its
