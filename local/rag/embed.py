@@ -5,7 +5,6 @@ import hashlib
 import json
 import math
 import re
-import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Protocol
@@ -58,6 +57,9 @@ class FakeEmbedder:
         return self._vec(text)
 
 
+_NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 class LMStudioEmbedder:
     """LM Studio's OpenAI-compatible /v1/embeddings endpoint on this machine."""
     backend = "lmstudio"
@@ -77,7 +79,8 @@ class LMStudioEmbedder:
         req = urllib.request.Request(self.url, data=json.dumps({"model": self.model_id, "input": inputs}).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            # no proxy: a system proxy could carry the text off this machine
+            with _NO_PROXY.open(req, timeout=self.timeout) as r:
                 data = json.load(r)
             rows = sorted(data["data"], key=lambda d: d["index"])
             vecs = [[float(x) for x in d["embedding"]] for d in rows]
