@@ -1175,6 +1175,7 @@ refs:
   imu05_s01: {title: "Using the utility / Processing Excel files [s89cGJb5~e71A4i5HQFB2Q]", release: "12.3.1", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Import-Utility/12.3.1/1271826"}
   imu05_s02: {title: "Using the utility / Working with logs [EgSBqTQluYUBZNfyD_nWrA]", release: "12.3.1", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Import-Utility/12.3.1/1271829"}
   upu01: {title: "Octave Attune EAM Upload Utility 12.3.1 / Installing Attune EAM Upload Utility [_jPiSJSvnKXA9xJNITbh1Q]", release: "12.3.1", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Upload-Utility/12.3.1/1409861"}
+  upu01_s01: {title: "Installing Attune EAM Upload Utility / Uploading files using Attune EAM Upload Utility [DutKl5Z1YAhgAqu5jB2F2w]", release: "12.3.1", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Upload-Utility/12.3.1/1409862"}
   upu01_s02: {title: "Installing Attune EAM Upload Utility / Setting up the web service connection [xXg~YsGIMKUyZzC4ZmKc6Q]", release: "12.3.1", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Upload-Utility/12.3.1/1409863"}
   upu01_s03: {title: "Installing Attune EAM Upload Utility / Uploading files [DEhBFaP~XxPIaW4pas05pw]", release: "12.3.1", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Upload-Utility/12.3.1/1409864"}
   upu01_s04: {title: "Uploading files / Uploading files using saved mappings [YSveGLq4ewHAXGx3p4g~LA]", release: "12.3.1", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Upload-Utility/12.3.1/1409865"}
@@ -12603,7 +12604,7 @@ areas:
         relevance: standard
         status: l4-draft
         doc: upu01
-        notes: "Installs the Attune EAM Upload Utility from SETUP.EXE (language, licence, folder, Install, Finish; .NET Framework 4.8.1 required), sets up the web service connection (Web Service URL, User ID, Tenant when multi-tenant, Password or an API key) and uploads an Excel or delimited file (.XLS, .TAB, .CSV, .TXT) into an Attune EAM table: choose the file and sheet or delimiter, the Upload To table, Read First Row as Field Names and Update Existing Records options, map fields by pairing, Auto Map or a saved mapping, Upload Data, retry failed records, and save the mapping. Only management or responsible technical staff should upload, as improper use may corrupt data. Not modelled: View/Edit Upload File, Refresh, Un-map Pairing, and the Delete and Clear buttons for saved mappings. Analyst reading: the Help nests connection set-up and uploading under the installation topic with no stated order; the flow runs install, connection, then upload, and treats a saved mapping as an alternative to manual mapping. The L3 name covers only installation; a person may want to rename it or split connection and upload into their own L3s."
+        notes: "Installs the Attune EAM Upload Utility from SETUP.EXE: select the language, accept the licence, choose the folder, click Install and then Finish. .NET Framework 4.8.1 must be installed first. Source: the Octave Attune EAM Upload Utility guide, release 12.3.1. This L3 covers installation only. Connection set-up, uploading and saved mappings moved to ATN-EAM-UPU-02, ATN-EAM-UPU-03 and ATN-EAM-UPU-04 on 2026-11-28, and step IDs S08 to S22 and E02 are retired in this L3. Not modelled: nothing."
         steps:
           - {id: S01, name: "Attune EAM Upload Utility must be installed (.NET Framework 4.8.1 is installed)", type: startEvent, lane: EAM_SYS_ADMIN, ref: upu01, next: [S02]}
           - {id: S02, name: "Select Start > Run and enter D:\\SETUP.EXE, then OK (substitute the drive if not D:)", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S03]}
@@ -12611,20 +12612,66 @@ areas:
           - {id: S04, name: "Click Next, accept the license agreement and click Next", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S05]}
           - {id: S05, name: Specify the installation folder and click Next, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S06]}
           - {id: S06, name: Click Install and wait for it to finish, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S07]}
-          - {id: S07, name: Click Finish, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S08]}
-          - {id: S08, name: "Open the application, click Setup and specify Web Service URL, User ID, Tenant and Password (or select Use API Key Authentication and enter the API Key)", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s02, notes: Leave Tenant blank when a single tenant is configured., next: [S09]}
-          - {id: S09, name: Click OK to save the connection information, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s02, notes: Test Connection tests the web service connection., next: [S10]}
-          - {id: S10, name: "Open the Upload Utility and specify Upload From, browsing to the Excel or delimited file", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: ".XLS, .TAB, .CSV and .TXT files are accepted. Format Excel columns as Text, or quote values in a delimited file, to keep mapping values. Use * for the organization when the screen has none. The utility cannot null a populated field. Only management or responsible technical staff should upload.", next: [S11]}
-          - {id: S11, name: "Excel or delimited file?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [{to: S12, label: Excel}, {to: S13, label: Delimited}]}
-          - {id: S12, name: Select the Excel sheet to upload, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [S14]}
-          - {id: S13, name: Select a delimiter and click OK, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [S14]}
-          - {id: S14, name: Select the Upload To table and optionally Read First Row as Field Names and Update Existing Records, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: "Without Update Existing Records, duplicate records are not uploaded.", next: [S15]}
-          - {id: S15, name: "Use a saved mapping?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s04, next: [{to: S16, label: "Yes"}, {to: S17, label: "No"}]}
-          - {id: S16, name: Select the mapping in Saved Mappings, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s04, notes: "The new file is assumed to have the same columns; missing columns are un-mapped.", next: [S18]}
-          - {id: S17, name: Map fields between Fields in Upload File and Fields in Destination Table with Map Pairing or Auto Map, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [S18]}
-          - {id: S18, name: Click Upload Data, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: A confirmation is shown when the upload completes., next: [S19]}
-          - {id: S19, name: "Did the upload finish with errors?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [{to: S20, label: "Yes"}, {to: S21, label: "No"}]}
-          - {id: S20, name: Replace the upload file with a new file containing the failed records, type: serviceTask, lane: SYS_EAM, ref: upu01_s03, notes: Correct the failed records and try the upload again., next: [S18]}
-          - {id: S21, name: "Save the mapping?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [{to: S22, label: "Yes"}, {to: E02, label: "No"}]}
-          - {id: S22, name: "Click Save, specify the mapping Name and optionally Default, and click Save", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [E02]}
-          - {id: E02, name: File uploaded to Attune EAM, type: endEvent, lane: EAM_SYS_ADMIN, ref: upu01_s03}
+          - {id: S07, name: Click Finish, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [E03]}
+          - {id: E03, name: Upload Utility installed, type: endEvent, lane: EAM_SYS_ADMIN, ref: upu01}
+
+      - id: ATN-EAM-UPU-02
+        name: "Setting up the web service connection"
+        node_type: process
+        primary_role: EAM_SYS_ADMIN
+        relevance: standard
+        status: l4-draft
+        doc: upu01_s02
+        notes: "Sets up the web service connection from the Upload Utility to Attune EAM: open the application, click Setup, specify Web Service URL, User ID and Tenant (blank when a single tenant is configured), then either specify the Password or select Use API Key Authentication and enter the API Key, and click OK to save. Source: the Octave Attune EAM Upload Utility guide, release 12.3.1. Not modelled: when to use Test Connection, as the Help names the button but does not place it in the sequence."
+        steps:
+          - {id: S01, name: Web service connection is to be set up, type: startEvent, lane: EAM_SYS_ADMIN, ref: upu01_s02, next: [S02]}
+          - {id: S02, name: Open the application and click Setup, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s02, next: [S03]}
+          - {id: S03, name: "Specify Web Service URL, User ID and Tenant", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s02, notes: Leave Tenant blank when a single tenant is configured., next: [S04]}
+          - {id: S04, name: "Use API key authentication?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s02, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+          - {id: S05, name: Select Use API Key Authentication and enter the API Key, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s02, next: [S07]}
+          - {id: S06, name: Specify the Password, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s02, next: [S07]}
+          - {id: S07, name: Click OK to save the connection information, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s02, notes: "Test Connection tests the connection; the Help does not say when in the sequence to use it.", next: [E01]}
+          - {id: E01, name: Web service connection saved, type: endEvent, lane: EAM_SYS_ADMIN, ref: upu01_s02}
+
+      - id: ATN-EAM-UPU-03
+        name: "Uploading files"
+        node_type: process
+        primary_role: EAM_SYS_ADMIN
+        relevance: standard
+        status: l4-draft
+        doc: upu01_s03
+        notes: "Uploads an Excel or delimited file (.XLS, .TAB, .CSV, .TXT) into an Attune EAM table with the Upload Utility: specify Upload From, select the sheet or a delimiter, choose the Upload To table and the Read First Row as Field Names and Update Existing Records options, map fields with Map Pairing or Auto Map, click Upload Data, retry failed records, and optionally save the mapping. The utility must be installed first, and only management or responsible technical staff should upload, as improper use may corrupt data. Source: the Octave Attune EAM Upload Utility guide, release 12.3.1. Uploading with a saved mapping is ATN-EAM-UPU-04. Not modelled: View/Edit Upload File, Refresh and Un-map Pairing."
+        steps:
+          - {id: S01, name: A file is ready to upload into Attune EAM, type: startEvent, lane: EAM_SYS_ADMIN, ref: upu01_s01, notes: "The utility must be installed; only management or responsible technical staff should upload, as improper use may corrupt data.", next: [S02]}
+          - {id: S02, name: "Open the Upload Utility and specify Upload From, browsing to the Excel or delimited file", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: ".XLS, .TAB, .CSV and .TXT files are accepted. Format Excel columns as Text, or quote values in a delimited file, to keep mapping values. Use * for the organization when the screen has none. The utility cannot null a populated field.", next: [S03]}
+          - {id: S03, name: "Excel or delimited file?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [{to: S04, label: Excel}, {to: S05, label: Delimited}]}
+          - {id: S04, name: Select the Excel sheet to upload, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [S06]}
+          - {id: S05, name: Select a delimiter and click OK, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [S06]}
+          - {id: S06, name: Select the Upload To table and optionally Read First Row as Field Names and Update Existing Records, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: "Without Update Existing Records, duplicate records are not uploaded.", next: [S07]}
+          - {id: S07, name: Map fields between Fields in Upload File and Fields in Destination Table with Map Pairing or Auto Map, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: "To use a saved mapping instead, see ATN-EAM-UPU-04.", next: [S08]}
+          - {id: S08, name: Click Upload Data, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: A confirmation is shown when the upload completes., next: [S09]}
+          - {id: S09, name: "Did the upload finish with errors?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [{to: S10, label: "Yes"}, {to: S11, label: "No"}]}
+          - {id: S10, name: Replace the upload file with a new file containing the failed records, type: serviceTask, lane: SYS_EAM, ref: upu01_s03, notes: Correct the failed records and try the upload again., next: [S08]}
+          - {id: S11, name: "Save the mapping?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [{to: S12, label: "Yes"}, {to: E01, label: "No"}]}
+          - {id: S12, name: "Click Save, specify the mapping Name and optionally Default, and click Save", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, next: [E01]}
+          - {id: E01, name: File uploaded to Attune EAM, type: endEvent, lane: EAM_SYS_ADMIN, ref: upu01_s03}
+
+      - id: ATN-EAM-UPU-04
+        name: "Uploading files using saved mappings"
+        node_type: process
+        primary_role: EAM_SYS_ADMIN
+        relevance: standard
+        status: l4-draft
+        doc: upu01_s04
+        notes: "Opens the Upload Utility and selects a saved mapping to show its settings, then uses it to upload, deletes it, or clears Saved Mapping and the screen. The new file is assumed to have the same columns as when the mapping was saved; missing columns are un-mapped. Source: the Octave Attune EAM Upload Utility guide, release 12.3.1. Analyst reading: the Help does not repeat the upload steps under this topic, so the use branch follows the upload steps in ATN-EAM-UPU-03. Not modelled: the detailed upload steps, which are in ATN-EAM-UPU-03."
+        steps:
+          - {id: S01, name: A file is to be uploaded using a saved mapping, type: startEvent, lane: EAM_SYS_ADMIN, ref: upu01_s04, next: [S02]}
+          - {id: S02, name: Open Attune EAM Upload Utility, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s04, next: [S03]}
+          - {id: S03, name: Select a mapping in Saved Mappings, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s04, notes: "The same columns are assumed; columns that are missing are un-mapped.", next: [S04]}
+          - {id: S04, name: "Use, delete or clear the saved mapping?", type: exclusiveGateway, lane: EAM_SYS_ADMIN, ref: upu01_s04, next: [{to: S05, label: Use}, {to: S06, label: Delete}, {to: S07, label: Clear}]}
+          - {id: S05, name: "Specify Upload From and Upload To, then click Upload Data", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s03, notes: "Analyst reading: the Help does not repeat the upload steps under this topic; they follow ATN-EAM-UPU-03.", next: [E01]}
+          - {id: S06, name: Click Delete, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s04, notes: Deletes the selected mapping., next: [E02]}
+          - {id: S07, name: Click Clear, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01_s04, notes: Clears Saved Mapping and clears the screen., next: [E03]}
+          - {id: E01, name: File uploaded using the saved mapping, type: endEvent, lane: EAM_SYS_ADMIN, ref: upu01_s04}
+          - {id: E02, name: Saved mapping deleted, type: endEvent, lane: EAM_SYS_ADMIN, ref: upu01_s04}
+          - {id: E03, name: Screen cleared, type: endEvent, lane: EAM_SYS_ADMIN, ref: upu01_s04}
