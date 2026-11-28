@@ -70,6 +70,7 @@ def ingest(store: Store, embedder: Embedder, sources: list[SourceFile], ctx: Par
             chunks, artifacts = parser(src, ctx)
         except Exception as exc:  # one broken file must not stop the run; the report lists it
             rep.skipped.append((src.rel, f"{type(exc).__name__}: {exc}"))
+            store.remove_file(src.rel)  # no stale chunks; the missing row makes the next run retry it
             continue
         shas = [embed_sha(c) for c in chunks]
         have = store.vectors_by_embed_sha(shas)
@@ -78,7 +79,10 @@ def ingest(store: Store, embedder: Embedder, sources: list[SourceFile], ctx: Par
             fresh: list[list[float]] = []
             for i in range(0, len(missing), batch_size):
                 batch = missing[i:i + batch_size]
-                fresh.extend(embedder.embed_documents([chunks[j].embed_text() for j in batch]))
+                got = embedder.embed_documents([chunks[j].embed_text() for j in batch])
+                if len(got) != len(batch):
+                    raise EmbedderError(f"embedder returned {len(got)} vectors for {len(batch)} texts")
+                fresh.extend(got)
         except EmbedderError as exc:
             rep.stopped = f"embedder failed on {src.rel}: {exc}"
             break

@@ -55,15 +55,39 @@ def public_sources(export_root: Path, data_root: Path = DATA) -> list[SourceFile
     man = root / "manifest.json"
     if not man.is_file():
         raise SourceError(f"{root} has no manifest.json; build it with local/generator/rex_export.py --out <folder>")
+    try:
+        files = json.loads(man.read_text(encoding="utf-8")).get("files", [])
+    except (json.JSONDecodeError, UnicodeDecodeError, AttributeError) as exc:
+        raise SourceError(f"{man} is not a valid export manifest: {exc}") from exc
+    if not isinstance(files, list):
+        raise SourceError(f"{man}: 'files' is not a list")
     out: list[SourceFile] = []
-    for f in json.loads(man.read_text(encoding="utf-8")).get("files", []):
-        rel = f["path"]
-        if PurePosixPath(rel).parts[0] in PRIVATE_TOPS:
-            raise SourceError(f"the export manifest lists a working paper ({rel}); refusing to index it")
+    for f in files:
+        if not isinstance(f, dict) or "path" not in f or "sha256" not in f:
+            raise SourceError(f"{man} has an entry without 'path' and 'sha256': {f!r}")
+        rel = _check_rel(f["path"], root)
         cls = classify_public(rel)
         if cls:
             out.append(SourceFile("public", root / rel, rel, f["sha256"], *cls))
     return out
+
+
+def _check_rel(rel, root: Path) -> str:
+    if not isinstance(rel, str) or not rel:
+        raise SourceError(f"the export manifest has a path that is missing or not text: {rel!r}")
+    if "\\" in rel or ":" in rel or rel.startswith("/"):
+        raise SourceError(f"the export manifest lists an unsafe path ({rel}); refusing to index it")
+    parts = rel.split("/")
+    if any(p in ("", ".", "..") for p in parts):
+        raise SourceError(f"the export manifest lists an unsafe path ({rel}); refusing to index it")
+    low = [p.lower() for p in parts]
+    if any(p in PRIVATE_TOPS or p in ("collected", "uploaded") for p in low):
+        raise SourceError(f"the export manifest lists a working paper ({rel}); refusing to index it")
+    if low[-1] == ".env" or low[-1].startswith(".env."):
+        raise SourceError(f"the export manifest lists an .env file ({rel}); refusing to index it")
+    if not _inside(root / rel, root):
+        raise SourceError(f"the export manifest lists a path outside the export ({rel}); refusing to index it")
+    return rel
 
 
 def private_parser(suffix: str) -> str | None:
@@ -80,7 +104,7 @@ def private_sources(data_root: Path = DATA) -> list[SourceFile]:
         for p in sorted(base.rglob("*")):
             if not p.is_file():
                 continue
-            if p.name == "manifest.json":
+            if p.name.lower() == "manifest.json":
                 raise SourceError(f"{p} looks like an export manifest; the private index reads working papers only")
             if sub == "collected/questionnaires" and p.parent == base and p.suffix.lower() == ".yaml":
                 continue  # tracked question YAML is not a working paper

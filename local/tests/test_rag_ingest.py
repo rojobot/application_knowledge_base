@@ -31,6 +31,11 @@ class FlakyEmbedder(FakeEmbedder):
         return super().embed_documents(texts)
 
 
+class ShortEmbedder(FakeEmbedder):
+    def embed_documents(self, texts):
+        return super().embed_documents(texts)[:-1]
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -75,11 +80,74 @@ class PublicSources(Base):
         with self.assertRaises(sources.SourceError):
             sources.public_sources(self.export, data_root=self.data)
 
+    def _manifest(self, entries, raw=None):
+        self.export.mkdir(parents=True, exist_ok=True)
+        text = raw if raw is not None else json.dumps({"files": entries})
+        (self.export / "manifest.json").write_text(text, encoding="utf-8")
+
+    def test_bad_manifest_entries_refuse_the_whole_run(self):
+        good = {"path": "catalog/xyz.yaml", "sha256": "s"}
+        bad_paths = ["../x.md", "Answers/a.md", "collected/answers/a.md", "answers\\a.md", "/abs.md", "",
+                     "C:/x.md", "catalog/./x.yaml", "catalog/../x.yaml", "catalog/Uploaded/x.md", ".env",
+                     "catalog/.ENV.local", None, 5]
+        for rel in bad_paths:
+            with self.subTest(rel=rel), self.assertRaises(sources.SourceError):
+                self._manifest([good, {"path": rel, "sha256": "s"}])
+                sources.public_sources(self.export, data_root=self.data)
+        with self.assertRaises(sources.SourceError):
+            self._manifest(None, raw="{not json")
+            sources.public_sources(self.export, data_root=self.data)
+        for entry in ({"path": "a.md"}, {"sha256": "s"}, "a.md"):
+            with self.subTest(entry=entry), self.assertRaises(sources.SourceError):
+                self._manifest([entry])
+                sources.public_sources(self.export, data_root=self.data)
+
+    def test_symlink_out_of_the_export_is_refused(self):
+        outside = self.base / "outside.md"
+        outside.write_text("x", encoding="utf-8")
+        self.export.mkdir()
+        try:
+            (self.export / "link.md").symlink_to(outside)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks not available")
+        self._manifest([{"path": "link.md", "sha256": "s"}])
+        with self.assertRaises(sources.SourceError):
+            sources.public_sources(self.export, data_root=self.data)
+
+    def test_export_nested_under_a_data_root_is_refused(self):
+        nested = self.data / "x" / "export"
+        write_export(nested, {"catalog/xyz.yaml": CATALOG})
+        with self.assertRaises(sources.SourceError):
+            sources.public_sources(nested, data_root=self.data)
+
     def test_sha_comes_from_the_manifest(self):
         write_export(self.export, {"catalog/xyz.yaml": CATALOG})
         man = json.loads((self.export / "manifest.json").read_text(encoding="utf-8"))
         [src] = sources.public_sources(self.export, data_root=self.data)
         self.assertEqual((src.index, src.rel, src.sha), ("public", "catalog/xyz.yaml", man["files"][0]["sha256"]))
+
+
+class PrivateSources(Base):
+    def test_refuses_an_export_manifest(self):
+        for name in ("manifest.json", "MANIFEST.json"):
+            with self.subTest(name=name):
+                folder = self.data / "collected" / "answers"
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / name).write_text("{}", encoding="utf-8")
+                with self.assertRaises(sources.SourceError):
+                    sources.private_sources(self.data)
+                (folder / name).unlink()
+
+    def test_happy_path_yields_private_sources_only(self):
+        (self.data / "collected" / "answers").mkdir(parents=True)
+        (self.data / "uploaded").mkdir()
+        (self.data / "collected" / "catalog").mkdir()
+        (self.data / "collected" / "answers" / "a.md").write_text("answer", encoding="utf-8")
+        (self.data / "uploaded" / "u.md").write_text("upload", encoding="utf-8")
+        (self.data / "collected" / "catalog" / "c.yaml").write_text("x: 1", encoding="utf-8")
+        got = sources.private_sources(self.data)
+        self.assertEqual({s.index for s in got}, {"private"})
+        self.assertEqual(sorted(s.rel for s in got), ["data/collected/answers/a.md", "data/uploaded/u.md"])
 
 
 class Incremental(Base):
@@ -112,6 +180,18 @@ class Incremental(Base):
         rep, count, paths = self.run_ingest(embedder=FlakyEmbedder(fail_after=2), files=files)
         self.assertIn("LM Studio went away", rep.stopped)
         self.assertEqual((rep.parsed, paths, count), (["catalog/abc.yaml"], ["catalog/abc.yaml"], 3))
+
+    def test_failed_reparse_removes_the_old_chunks(self):
+        rep, count, paths = self.run_ingest()
+        self.assertEqual((count, paths), (3, ["catalog/xyz.yaml"]))
+        rep, count, paths = self.run_ingest(files={"catalog/xyz.yaml": "guide: [unclosed"})
+        self.assertEqual([p for p, _ in rep.skipped], ["catalog/xyz.yaml"])
+        self.assertEqual((count, paths), (0, []))
+
+    def test_short_embedder_output_stops_the_run(self):
+        rep, count, _ = self.run_ingest(embedder=ShortEmbedder())
+        self.assertIn("embedder failed on catalog/xyz.yaml", rep.stopped)
+        self.assertEqual((rep.parsed, count), ([], 0))
 
     def test_unknown_parser_is_skipped_and_wrong_index_refused(self):
         ctx = build_context("public", self.base, self.base / "cache")
