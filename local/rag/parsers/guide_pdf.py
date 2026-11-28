@@ -9,7 +9,8 @@ from rag.context import GuideMeta, ParseContext
 from rag.parsers.common import Part, file_code, finalise, ids_in_text, is_placeholder, merge_small
 from rag.parsers.page_map import clean_page, common_lines, load_pdf_cached
 
-FRONT_MATTER = ("title and copyright", "copyright", "get help", "preface", "contents", "about this guide")
+FRONT_MATTER = frozenset({"title and copyright information", "title and copyright", "copyright", "get help",
+                          "preface", "contents", "about this guide"})
 WINDOW_PAGES = 3
 LIST_MARK = re.compile(r"^([\u2022\u2013*-]|\d+[.)])\s")
 SENTENCE_END = (".", ":", ";", "?", "!")
@@ -51,6 +52,11 @@ def read_outline(reader) -> list[OutlineItem]:
     return out
 
 
+def _is_front_matter(title: str) -> bool:
+    """Exact title match, ignoring case, spacing and trailing punctuation; "Preface Rules" is body text."""
+    return re.sub(r"\s+", " ", title).strip().rstrip(".:;,!? ").lower() in FRONT_MATTER
+
+
 def drop_front_matter(items: list[OutlineItem]) -> list[OutlineItem]:
     out: list[OutlineItem] = []
     skip: int | None = None
@@ -58,7 +64,7 @@ def drop_front_matter(items: list[OutlineItem]) -> list[OutlineItem]:
         if skip is not None and it.level > skip:
             continue
         skip = None
-        if it.title.lower().startswith(FRONT_MATTER):
+        if _is_front_matter(it.title):
             skip = it.level
             continue
         out.append(it)
@@ -119,8 +125,9 @@ def page_windows(clean: list[str], size: int = WINDOW_PAGES) -> list[Topic]:
 
 
 def rejoin(text: str) -> str:
-    """Rejoin hyphenated words and wrapped lines; keep list items and sentence ends on their own lines."""
-    text = re.sub(r"([a-z])-\n([a-z])", r"\1\2", text)
+    """Rejoin wrapped lines and hyphenated words (hyphen kept); keep list items and sentence ends on their own lines."""
+    # ragged-right text: a hyphen at a line end is usually a real hyphen, so keep it and drop only the newline
+    text = re.sub(r"([a-z])-\n([a-z])", r"\1-\2", text)
     out: list[str] = []
     for line in text.split("\n"):
         s = line.strip()
