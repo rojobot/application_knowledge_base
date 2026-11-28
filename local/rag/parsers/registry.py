@@ -1,5 +1,5 @@
 """Parser name (from sources.py) -> parse function. Each returns (chunks, artifacts) for one SourceFile."""
-from rag.parsers import artifacts, catalog_yaml, guide_pdf, markdown, other_yaml
+from rag.parsers import artifacts, catalog_yaml, guide_pdf, markdown, other_yaml, private
 
 PARSERS = {
     "catalog": catalog_yaml.parse,
@@ -9,4 +9,6 @@ PARSERS = {
     "markdown": markdown.parse,
     "generated_md": markdown.parse_generated,
     "artifact": artifacts.parse,
+    "xlsx": private.parse_xlsx,
+    "docx": private.parse_docx,
 }
