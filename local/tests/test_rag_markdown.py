@@ -9,7 +9,8 @@ sys.path.insert(0, str(LOCAL))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rag.chunk import Artifact, SourceFile  # noqa: E402
-from rag.context import build_context  # noqa: E402
+from rag.context import ParseContext, build_context  # noqa: E402
+from rag.parsers.common import Part  # noqa: E402
 from rag.parsers import artifacts, markdown  # noqa: E402
 from rag_fixtures import CATALOG  # noqa: E402
 
@@ -42,6 +43,18 @@ Finding: the union agreement caps carryover at five days.
 """
 
 
+FENCED = """# Notes
+
+### XYZ-ABS-01 Real heading
+
+Body text.
+
+```text
+# XYZ-ABS-02
+```
+"""
+
+
 class Sections(unittest.TestCase):
     def test_heading_paths_anchors_fences_and_placeholders(self):
         parts = markdown.sections(SOP, "x_sop")
@@ -52,6 +65,36 @@ class Sections(unittest.TestCase):
         review = markdown.sections(REVIEW, "x_review")
         self.assertIn("# not a heading", review[0].text)
         self.assertEqual(len(review), 1)
+
+
+class IsRepeat(unittest.TestCase):
+    REF = "apple berry cherry damson elder fig grape hazel iris jade".split()
+
+    def ctx(self):
+        return ParseContext("public", Path("."), known_ids={"A-1", "B-2"},
+                            catalog_words={"A-1": set(self.REF[:5]), "B-2": set(self.REF[5:])})
+
+    def part(self, text, ids):
+        return Part("h", text, ids)
+
+    def test_ninety_percent_is_a_repeat_and_eighty_five_is_not(self):
+        c = self.ctx()
+        nine = " ".join(self.REF[:9] + ["zebra"])   # 9 of 10 words are catalog words
+        self.assertTrue(markdown.is_repeat(self.part(nine, ["A-1", "B-2"]), c))
+        seventeen = " ".join((self.REF * 2)[:17] + ["x1y", "x2y", "x3y"])   # 17 of 20
+        self.assertFalse(markdown.is_repeat(self.part(seventeen, ["A-1", "B-2"]), c))
+
+    def test_reference_set_is_the_union_of_the_items_catalog_words(self):
+        c = self.ctx()
+        text = "apple jade iris berry"
+        self.assertTrue(markdown.is_repeat(self.part(text, ["A-1", "B-2"]), c))
+        self.assertFalse(markdown.is_repeat(self.part(text, ["A-1"]), c))
+
+    def test_numbers_only_section_is_not_a_repeat(self):
+        self.assertFalse(markdown.is_repeat(self.part("12 345 S01 S02 6.5", ["A-1"]), self.ctx()))
+
+    def test_section_without_item_ids_is_not_a_repeat(self):
+        self.assertFalse(markdown.is_repeat(self.part("apple berry cherry", []), self.ctx()))
 
 
 class Generated(unittest.TestCase):
@@ -90,6 +133,17 @@ class Generated(unittest.TestCase):
         chunks, arts = markdown.parse(self.src("docs/notes.md", REVIEW, "markdown", "reference"), self.ctx)
         self.assertEqual((len(chunks), arts), (1, []))
         self.assertEqual(chunks[0].item_ids, ["XYZ-ABS-01"])
+
+    def test_heading_inside_a_code_fence_creates_no_artifact_link(self):
+        text = FENCED
+        _, arts = markdown.parse_generated(self.src("output/notes.md", text), self.ctx)
+        self.assertEqual({a.item_id for a in arts}, {"XYZ-ABS-01"})
+
+    def test_path_ids_ignore_lowercase_longer_tokens_and_paths_without_ids(self):
+        known = {"XYZ-ABS-01"}
+        self.assertEqual(artifacts.item_ids_for_path("output/xyz-abs-01.bpmn", known), [])
+        self.assertEqual(artifacts.item_ids_for_path("output/XYZ-ABS-010.bpmn", known), [])
+        self.assertEqual(artifacts.item_ids_for_path("output/notes.txt", known), [])
 
     def test_artifact_ids_come_from_the_path(self):
         self.assertEqual(artifacts.item_ids_for_path("output/bpmn/XYZ-ABS-01.bpmn", self.ctx.known_ids),
