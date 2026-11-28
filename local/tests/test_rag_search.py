@@ -66,6 +66,13 @@ class Search(unittest.TestCase):
         r = search("balances", self.store, self.e, item_prefix="XYZ-ABS-02")
         self.assertTrue(r and all(any(i.startswith("XYZ-ABS-02") for i in x.chunk.item_ids) for x in r))
 
+    def test_filters_still_fill_k_when_the_pool_is_small(self):
+        full = search("accrual", self.store, self.e, kinds={"l4_flow"})
+        self.assertTrue(full)
+        small = search("accrual", self.store, self.e, kinds={"l4_flow"}, pool=1)
+        self.assertEqual([x.chunk.id for x in small], [x.chunk.id for x in full])
+        self.assertEqual(search("accrual", self.store, self.e, k=0), [])
+
     def test_latest_release_by_default_and_explicit_release(self):
         ids = [x.chunk.id for x in search("accrual rules carry over balances", self.store, self.e,
                                           kinds={"guide_topic"})]

@@ -68,25 +68,33 @@ def _keep(c: Chunk, kinds, module, item_prefix, release, latest: dict[str, str])
 
 def search(query: str, store: Store, embedder: Embedder, *, k: int = 10, kinds=None, module: str | None = None,
            item_prefix: str | None = None, release: str | None = None, pool: int = POOL) -> list[Result]:
+    """Fused vector and keyword search. Filters run after fusion, so the pool grows until k results pass them."""
+    if k <= 0:
+        return []
+    qvec = embedder.embed_query(query)
     exact = list(dict.fromkeys(rid for tok in ITEM_REF.findall(query) for rid in store.rids_for_item(tok)))
-    fused: dict[int, float] = {}
-    for hits in (store.vector_search(embedder.embed_query(query), pool), store.keyword_search(query, pool)):
-        for rank, (rid, _) in enumerate(hits):
-            fused[rid] = fused.get(rid, 0.0) + 1.0 / (RRF_K + rank + 1)
     exact_set = set(exact)
-    order = exact + [rid for rid, _ in sorted(fused.items(), key=lambda kv: -kv[1]) if rid not in exact_set]
-    prefix = item_prefix or (f"{module}-" if module else None)
-    if prefix:
-        seen = set(order)
-        order += [rid for rid in store.rids_for_prefix(prefix) if rid not in seen]
     latest = latest_releases(store.guide_releases())
-    results: list[Result] = []
-    for rid in order:
-        c = store.chunk(rid)
-        if not _keep(c, kinds, module, item_prefix, release, latest):
-            continue
-        score = fused.get(rid, 0.0) + (1.0 if rid in exact_set else 0.0)
-        results.append(Result(c, score, store.artifacts_for(c.item_ids)))
-        if len(results) >= k:
-            break
-    return results
+    total = store.count()
+    while True:
+        fused: dict[int, float] = {}
+        for hits in (store.vector_search(qvec, pool), store.keyword_search(query, pool)):
+            for rank, (rid, _) in enumerate(hits):
+                fused[rid] = fused.get(rid, 0.0) + 1.0 / (RRF_K + rank + 1)
+        order = exact + [rid for rid, _ in sorted(fused.items(), key=lambda kv: -kv[1]) if rid not in exact_set]
+        prefix = item_prefix or (f"{module}-" if module else None)
+        if prefix:
+            seen = set(order)
+            order += [rid for rid in store.rids_for_prefix(prefix) if rid not in seen]
+        results: list[Result] = []
+        for rid in order:
+            c = store.chunk(rid)
+            if not _keep(c, kinds, module, item_prefix, release, latest):
+                continue
+            score = fused.get(rid, 0.0) + (1.0 if rid in exact_set else 0.0)
+            results.append(Result(c, score, store.artifacts_for(c.item_ids)))
+            if len(results) >= k:
+                return results
+        if pool >= total:
+            return results
+        pool *= 4

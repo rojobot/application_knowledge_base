@@ -23,6 +23,8 @@ HERE = Path(__file__).resolve().parent
 
 
 def main(argv=None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # guide text is not all cp1252
     ap = argparse.ArgumentParser(description="Query a REX vector index.")
     ap.add_argument("query")
     ap.add_argument("--index", choices=("public", "private"), default="public")
