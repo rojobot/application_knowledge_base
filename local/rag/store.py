@@ -6,6 +6,7 @@ import json
 import re
 import sqlite3
 import struct
+import subprocess
 from pathlib import Path
 
 import sqlite_vec
@@ -66,13 +67,28 @@ def _check_ignored(root: Path) -> None:
         raise StoreError(f"{IGNORE_LINE} is not in .gitignore; refusing to write an index git could pick up")
 
 
+def _git_ignored(path: Path) -> bool:
+    """True only when git says the path is ignored; any failure (outside the repo, no git) counts as not ignored."""
+    try:
+        r = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", str(Path(path).resolve())],
+                           capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.returncode == 0
+
+
 class Store:
-    def __init__(self, index: str, *, root: Path = INDEX_ROOT, private_ok: bool = False, readonly: bool = False):
+    def __init__(self, index: str, *, root: Path = INDEX_ROOT, private_ok: bool = False, readonly: bool = False,
+                 _allow_any_root: bool = False):
         if index not in ("public", "private"):
             raise StoreError(f"unknown index {index!r}")
         if index == "private" and not private_ok:
             raise StoreError("the private index opens only in private mode")
         _check_ignored(root)
+        if (index == "private" and not _allow_any_root and Path(root).resolve() != INDEX_ROOT.resolve()
+                and not _git_ignored(index_path(index, root))):
+            raise StoreError(f"the private index may live only in {INDEX_ROOT} or a git-ignored folder; "
+                             f"{index_path(index, root)} is not git-ignored")
         self.index = index
         self.path = index_path(index, root)
         if readonly:

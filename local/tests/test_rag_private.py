@@ -2,6 +2,7 @@
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import docx
@@ -160,7 +161,8 @@ class Separation(Base):
     def _chunk_texts(self, store):
         return [store.chunk(r).text for (r,) in store.db.execute("SELECT rid FROM chunks")]
 
-    def test_both_indexes_end_to_end_stay_apart(self):
+    @mock.patch("rag.store._git_ignored", return_value=True)  # the temp folder stands in for data/index
+    def test_both_indexes_end_to_end_stay_apart(self, _ignored):
         col, up = self.data / "collected", self.data / "uploaded"
         wb = Workbook()
         ws = wb.active
@@ -188,7 +190,7 @@ class Separation(Base):
                 self.assertEqual(pub.keyword_search(sent, 10), [], sent)
         with self.assertRaises(StoreError):
             Store("private", root=self.root)
-        with Store("private", root=self.root, private_ok=True, readonly=True) as priv:
+        with Store("private", root=self.root, private_ok=True, readonly=True, _allow_any_root=True) as priv:
             paths = priv.source_paths()
             self.assertIn("data/collected/answers/w.xlsx", paths)
             self.assertTrue(all(p.startswith("data/") for p in paths))

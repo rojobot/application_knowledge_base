@@ -100,9 +100,15 @@ class StoreTests(unittest.TestCase):
     def test_private_needs_private_mode(self):
         with self.assertRaises(StoreError):
             Store("private", root=self.root)
-        s = Store("private", root=self.root, private_ok=True)
+        s = Store("private", root=self.root, private_ok=True, _allow_any_root=True)
         self.addCleanup(s.close)
         self.assertEqual(s.path, self.root / "private" / "private.db")
+
+    def test_private_refuses_a_root_that_is_not_git_ignored(self):
+        with self.assertRaises(StoreError):
+            Store("private", root=self.root, private_ok=True)
+        self.assertFalse((self.root / "private").exists())
+        Store("public", root=self.root).close()  # the public index has no such rule
 
     def test_readonly_needs_an_existing_index(self):
         with self.assertRaises(StoreError):
