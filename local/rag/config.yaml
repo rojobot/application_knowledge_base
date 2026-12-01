@@ -1,0 +1,13 @@
+# Embedder for the REX vector index. Both backends run on this machine; no text leaves it.
+# Changing the model or its dimension needs `rex_ingest.py --rebuild` for each index.
+backend: lmstudio            # lmstudio | sentence_transformers | fake (tests only)
+batch_size: 32
+lmstudio:
+  base_url: http://localhost:1234/v1
+  model: text-embedding-nomic-embed-text-v1.5   # the id LM Studio shows for the loaded embedding model
+  document_prefix: "search_document: "
+  query_prefix: "search_query: "
+sentence_transformers:
+  model: BAAI/bge-small-en-v1.5
+  document_prefix: ""
+  query_prefix: "Represent this sentence for searching relevant passages: "
