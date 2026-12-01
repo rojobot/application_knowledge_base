@@ -73,6 +73,19 @@ class Search(unittest.TestCase):
         self.assertEqual([x.chunk.id for x in small], [x.chunk.id for x in full])
         self.assertEqual(search("accrual", self.store, self.e, k=0), [])
 
+    def test_vector_k_is_capped_but_filtered_search_still_fills_k(self):
+        from unittest import mock
+        import rag.search as rs
+        seen = []
+        real = self.store.vector_search
+        self.store.vector_search = lambda v, n: (seen.append(n), real(v, n))[1]
+        with mock.patch.object(rs, "VEC_K_MAX", 3):
+            r = search("accrual", self.store, self.e, module="XYZ", pool=1, k=3)
+        self.assertTrue(seen and max(seen) <= 3)
+        full = search("accrual", self.store, self.e, module="XYZ", k=3)
+        self.assertEqual(len(full), 3)
+        self.assertEqual([x.chunk.id for x in r], [x.chunk.id for x in full])
+
     def test_latest_release_by_default_and_explicit_release(self):
         ids = [x.chunk.id for x in search("accrual rules carry over balances", self.store, self.e,
                                           kinds={"guide_topic"})]

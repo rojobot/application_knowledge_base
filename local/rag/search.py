@@ -11,6 +11,7 @@ from rag.store import Store
 
 RRF_K = 60
 POOL = 50
+VEC_K_MAX = 4096  # sqlite-vec 0.1.9 refuses k above this
 
 
 def release_key(release: str) -> tuple[int, str] | None:
@@ -78,7 +79,7 @@ def search(query: str, store: Store, embedder: Embedder, *, k: int = 10, kinds=N
     total = store.count()
     while True:
         fused: dict[int, float] = {}
-        for hits in (store.vector_search(qvec, pool), store.keyword_search(query, pool)):
+        for hits in (store.vector_search(qvec, min(pool, VEC_K_MAX)), store.keyword_search(query, pool)):
             for rank, (rid, _) in enumerate(hits):
                 fused[rid] = fused.get(rid, 0.0) + 1.0 / (RRF_K + rank + 1)
         order = exact + [rid for rid, _ in sorted(fused.items(), key=lambda kv: -kv[1]) if rid not in exact_set]
