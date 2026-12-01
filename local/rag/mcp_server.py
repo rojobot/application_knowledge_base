@@ -9,6 +9,7 @@ Register with Claude Code:  claude mcp add rex-index -- python local/rag/mcp_ser
 from __future__ import annotations
 
 import argparse
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -32,11 +33,14 @@ class Service:
         self.embedder = embedder
 
     def search(self, query: str, kinds: list[str] | None = None, module: str | None = None,
-               item_prefix: str | None = None, release: str | None = None, k: int = 10) -> list[dict]:
+               item_prefix: str | None = None, release: str | None = None, k: int = 10) -> list[dict] | dict:
         k = max(1, min(int(k), MAX_K))
-        return [r.to_dict() for r in search(query, self.store, self.embedder, k=k,
-                                            kinds=set(kinds) if kinds else None, module=module,
-                                            item_prefix=item_prefix, release=release)]
+        try:
+            return [r.to_dict() for r in search(query, self.store, self.embedder, k=k,
+                                                kinds=set(kinds) if kinds else None, module=module,
+                                                item_prefix=item_prefix, release=release)]
+        except (EmbedderError, StoreError, sqlite3.Error) as exc:
+            return {"error": str(exc)}
 
     def get_chunk(self, chunk_id: str) -> dict:
         c = self.store.chunk_by_id(chunk_id)
@@ -46,6 +50,8 @@ class Service:
 
     def get_item(self, item_id: str) -> dict:
         chunks = [Result(self.store.chunk(rid), 0.0).to_dict() for rid in self.store.rids_for_item(item_id)]
+        if not chunks and not self.store.artifacts_for([item_id]):
+            return {"error": f"no item {item_id!r}"}
         return {"item_id": item_id, "chunks": chunks,
                 "artifacts": group_artifacts(self.store.artifacts_for([item_id]))}
 
@@ -57,7 +63,7 @@ def build_server(service: Service):
 
     @mcp.tool()
     def search(query: str, kinds: list[str] | None = None, module: str | None = None,
-               item_prefix: str | None = None, release: str | None = None, k: int = 10) -> list[dict]:
+               item_prefix: str | None = None, release: str | None = None, k: int = 10) -> list[dict] | dict:
         """Search the REX knowledge base. Returns cited chunks (guide, part number, printed pages, URL), the item
         IDs they belong to and the generated files linked to those IDs. kinds: guide_topic, l3_process, l4_flow,
         question, role, scope, reference, generated_section and others. module: e.g. ABS. release: e.g. 26C."""

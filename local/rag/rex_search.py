@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -43,7 +44,7 @@ def main(argv=None) -> int:
             store.check_embedder(embedder.model_id, embedder.dim)
             results = search(a.query, store, embedder, k=a.k, kinds=set(a.kind) if a.kind else None,
                              module=a.module, item_prefix=a.item, release=a.release)
-    except (StoreError, EmbedderError) as exc:
+    except (StoreError, EmbedderError, sqlite3.Error) as exc:
         print(f"rex_search: {exc}", file=sys.stderr)
         return 2
     if a.json:

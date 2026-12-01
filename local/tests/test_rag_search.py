@@ -124,6 +124,19 @@ class Search(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertIn("XYZ-ABS-01", rows[0]["item_ids"])
 
+    def test_cli_database_error_is_exit_2_on_stderr(self):
+        import sqlite3
+        from unittest import mock
+        self.store.close()
+        cfg = fake_config(Path(self.tmp.name) / "config.yaml")
+        err, out = io.StringIO(), io.StringIO()
+        with mock.patch.object(rex_search, "search", side_effect=sqlite3.OperationalError("disk I/O error")),                 contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+            code = rex_search.main(["XYZ-ABS-01", "--config", str(cfg), "--index-root", str(self.root)])
+        self.store = Store("public", root=self.root)
+        self.assertEqual(code, 2)
+        self.assertIn("disk I/O error", err.getvalue())
+        self.assertEqual(out.getvalue(), "")
+
 
 if __name__ == "__main__":
     unittest.main()

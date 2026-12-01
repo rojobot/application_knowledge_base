@@ -51,6 +51,19 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(sorted(c["kind"] for c in item["chunks"]), ["l3_process", "l4_flow"])
         self.assertEqual(item["artifacts"], [{"path": "output/x.bpmn", "kind": "bpmn", "item_ids": ["XYZ-ABS-01"]}])
 
+    def test_search_returns_shaped_errors(self):
+        import sqlite3
+        from unittest import mock
+        from rag.embed import EmbedderError
+        from rag.store import StoreError
+        for exc in (EmbedderError("embedder down"), StoreError("index changed"), sqlite3.DatabaseError("corrupt")):
+            with mock.patch.object(mcp_server, "search", side_effect=exc):
+                out = self.svc.search("accrual")
+            self.assertEqual(out, {"error": str(exc)})
+
+    def test_get_item_unknown_id_is_an_error(self):
+        self.assertEqual(self.svc.get_item("NOPE-99"), {"error": "no item 'NOPE-99'"})
+
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "mcp not installed")
     def test_server_exposes_three_read_only_tools(self):
         server = mcp_server.build_server(self.svc)
