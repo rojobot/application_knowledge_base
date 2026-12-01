@@ -80,18 +80,39 @@ def _groups(steps: list[dict], max_tokens: int) -> list[list[dict]]:
     return groups
 
 
-def _pages(steps: list[dict], fallback) -> str:
+def _pages(steps: list[dict]) -> tuple[str, bool]:
+    """(page range from the numeric step pages, whether any step page is present but not a number)."""
     pages = sorted(int(s["page"]) for s in steps if str(s.get("page", "")).isdigit())
+    odd = any(str(s.get("page", "")).strip() and not str(s.get("page", "")).isdigit() for s in steps)
     if not pages:
-        return str(fallback) if fallback else ""
-    return str(pages[0]) if pages[0] == pages[-1] else f"{pages[0]}-{pages[-1]}"
+        return "", odd
+    return (str(pages[0]) if pages[0] == pages[-1] else f"{pages[0]}-{pages[-1]}"), odd
 
 
-def _flow_chunks(cat: dict, proc: dict, rel: str, sha: str, index: str, head: str, doc: Doc,
+def _citation(group: list[dict], used: list[dict], doc: Doc, doc_pdf: str) -> tuple[Doc, str, list[str]]:
+    """Cite one flow chunk from one source only: step pages belong to the L3 doc, so never pair them with another
+    release; a chunk with no numeric page gets none (never the L3 page) and the flag page:none."""
+    pages, odd = _pages(group)
+    flags: list[str] = []
+    mixed = any(r.get("file") and r["file"] != doc_pdf for r in used)
+    if mixed:
+        flags.append("cite:mixed-doc")
+    if odd or not pages:
+        flags.append("page:none")
+    if mixed:
+        return doc, "", flags
+    if pages or not used:
+        return doc, pages, flags
+    first = used[0]  # help topics only: cite the first one, with no guide, part number or pages
+    return Doc("", "", str(first.get("release", "")), str(first.get("url", ""))), "", flags
+
+
+def _flow_chunks(cat: dict, area: dict, proc: dict, rel: str, sha: str, index: str, head: str, doc: Doc,
                  max_tokens: int) -> list[Chunk]:
     pid = proc["id"]
     refs = cat.get("refs") or {}
     groups = _groups(proc["steps"], max_tokens)
+    doc_pdf = doc_file(cat, area, proc)
     out: list[Chunk] = []
     for n, group in enumerate(groups, 1):
         used = [refs[s["ref"]] for s in group if isinstance(refs.get(s.get("ref")), dict)]
@@ -100,15 +121,14 @@ def _flow_chunks(cat: dict, proc: dict, rel: str, sha: str, index: str, head: st
         if used:
             lines.append("Sources: " + "; ".join(f"{r.get('title', '')} ({r.get('url', '')})" for r in used))
         split = len(groups) > 1
+        cite, pages, cflags = _citation(group, used, doc, doc_pdf)
         out.append(Chunk(
             id=f"{rel}#{pid}/flow" + (f"-{n}" if split else ""), index=index, kind="l4_flow", source_path=rel,
             source_sha=sha, text="\n".join(lines),
             item_ids=[pid] + [f"{pid}/{s['id']}" for s in group if s.get("id")],
-            heading_path=f"{head} > L4 flow", guide=doc.code, part_no=doc.part_no,
-            release=next((str(r["release"]) for r in used if r.get("release")), "") or doc.release,
-            printed_pages=_pages(group, proc.get("page")),
-            url=next((r["url"] for r in used if r.get("url")), "") or doc.url,
-            flags=[f"split:{n}/{len(groups)}"] if split else []))
+            heading_path=f"{head} > L4 flow", guide=cite.code, part_no=cite.part_no,
+            release=cite.release, printed_pages=pages, url=cite.url,
+            flags=cflags + ([f"split:{n}/{len(groups)}"] if split else [])))
     return out
 
 
@@ -129,7 +149,7 @@ def parse_catalog(cat, rel: str, sha: str, index: str, max_tokens: int = MAX_TOK
                              guide=doc.code, part_no=doc.part_no, release=doc.release,
                              printed_pages=str(proc["page"]) if proc.get("page") else "", url=doc.url))
             if proc.get("steps"):
-                out.extend(_flow_chunks(cat, proc, rel, sha, index, head, doc, max_tokens))
+                out.extend(_flow_chunks(cat, area, proc, rel, sha, index, head, doc, max_tokens))
     return out
 
 

@@ -40,8 +40,53 @@ class CatalogChunks(unittest.TestCase):
         self.assertIn("Sources: Things / Defining things (https://help.example.com/things/1)", f.text)
         self.assertEqual(f.item_ids, ["XYZ-ABS-01", "XYZ-ABS-01/S01", "XYZ-ABS-01/S02", "XYZ-ABS-01/S03",
                                       "XYZ-ABS-01/S04", "XYZ-ABS-01/E01"])
-        self.assertEqual((f.printed_pages, f.url, f.release), ("2-4", "https://help.example.com/things/1", "12.4"))
+        # numeric step pages: cite the L3 doc (never the help topic's release); the help topic stays in Sources
+        self.assertEqual((f.guide, f.part_no, f.release, f.printed_pages, f.url),
+                         ("faxyz", "G00000-01", "26D", "2-4", "https://docs.oracle.com/xyz/implementing-things.pdf"))
+        self.assertEqual(f.flags, [])
         self.assertNotIn("catalog/xyz.yaml#XYZ-ABS-02/flow", self.by_id)
+
+    def _flow(self, mutate):
+        cat = yaml.safe_load(CATALOG)
+        mutate(cat["areas"][0]["processes"][0]["steps"], cat)
+        flows = [c for c in parse_catalog(cat, "catalog/xyz.yaml", "sha", "public") if c.kind == "l4_flow"]
+        self.assertEqual(len(flows), 1)
+        return flows[0]
+
+    def test_help_topic_only_flow_cites_the_first_ref_with_no_guide_or_pages(self):
+        def m(steps, cat):
+            for st in steps:
+                st.pop("page", None)
+            steps[0]["ref"] = "help_topic"
+        f = self._flow(m)
+        self.assertEqual((f.guide, f.part_no, f.printed_pages, f.release, f.url),
+                         ("", "", "", "12.4", "https://help.example.com/things/1"))
+        self.assertEqual(f.flags, ["page:none"])
+        self.assertIn("Sources: Things / Defining things", f.text)
+
+    def test_no_numeric_page_and_no_ref_leaves_the_pages_empty_and_flags_page_none(self):
+        def m(steps, cat):
+            for st in steps:
+                st.pop("page", None)
+                st.pop("ref", None)
+        f = self._flow(m)
+        self.assertEqual((f.printed_pages, f.guide, f.flags), ("", "faxyz", ["page:none"]))  # never the L3 page 2
+
+    def test_non_numeric_step_page_adds_page_none(self):
+        def m(steps, cat):
+            steps[1]["page"] = "see chapter"
+        f = self._flow(m)
+        self.assertEqual(f.printed_pages, "2-4")
+        self.assertEqual(f.flags, ["page:none"])
+
+    def test_step_ref_naming_another_pdf_leaves_pages_empty_and_flags_mixed_doc(self):
+        def m(steps, cat):
+            steps[1]["ref"] = "using"
+        f = self._flow(m)
+        self.assertEqual(f.printed_pages, "")
+        self.assertEqual(f.flags, ["cite:mixed-doc"])
+        self.assertEqual(f.guide, "faxyz")
+        self.assertIn("Using Things (https://docs.oracle.com/xyz/using-things.pdf)", f.text)
 
     def test_long_flow_splits_by_step_ranges(self):
         chunks = parse_catalog(yaml.safe_load(CATALOG), "catalog/xyz.yaml", "sha", "public", max_tokens=12)
