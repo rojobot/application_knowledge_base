@@ -1,0 +1,12 @@
+# Query synonyms for the REX vector index. A person reviews and extends this list; keep entries short and exact.
+# When a query contains a member (a whole word or phrase, any case), the other members are added to the search.
+# Item IDs in a query are never changed.
+
+# groups: two-way. A query with any member gains all the others.
+groups:
+  - [worker, employee, person]
+  - [enter, record]
+
+# one_way: a query with `from` gains the `add` terms, but a query with an `add` term does not gain `from`.
+one_way:
+  - {from: "on behalf of", add: [for]}

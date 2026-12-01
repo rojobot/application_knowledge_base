@@ -48,8 +48,18 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(row["kind"], "l3_process")
         self.assertIn("error", self.svc.get_chunk("nope"))
         item = self.svc.get_item("XYZ-ABS-01")
-        self.assertEqual(sorted(c["kind"] for c in item["chunks"]), ["l3_process", "l4_flow"])
+        self.assertEqual(sorted(c["kind"] for c in item["chunks"]), ["l3_process", "l4_flow", "l4_step", "l4_step"])
+        step = self.svc.get_item("XYZ-ABS-01/S04")
+        self.assertEqual(sorted(c["kind"] for c in step["chunks"]), ["l4_flow", "l4_step"])
+        self.assertEqual(self.svc.get_chunk("catalog/xyz.yaml#XYZ-ABS-01/S04")["kind"], "l4_step")
         self.assertEqual(item["artifacts"], [{"path": "output/x.bpmn", "kind": "bpmn", "item_ids": ["XYZ-ABS-01"]}])
+
+    def test_search_passes_the_synonyms_switch(self):
+        from unittest import mock
+        with mock.patch.object(mcp_server, "search", return_value=[]) as m:
+            self.svc.search("accrual")
+            self.svc.search("accrual", synonyms=False)
+        self.assertEqual([c.kwargs["synonyms"] for c in m.call_args_list], [True, False])
 
     def test_search_returns_shaped_errors(self):
         import sqlite3

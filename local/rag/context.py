@@ -11,6 +11,10 @@ from rag.parsers.catalog_yaml import doc_file, parse_catalog
 from rag.parsers.common import file_code, normalise, sha256_file
 
 
+# Bump when a parser changes what it emits, so the next normal ingest re-parses every file (no --rebuild needed).
+PARSER_VERSION = "2-l4-step"
+
+
 @dataclass(frozen=True)
 class GuideMeta:
     code: str
@@ -57,6 +61,7 @@ def _question_ids(path: Path) -> set[str]:
 def build_context(index: str, catalog_dir: Path, cache_dir: Path) -> ParseContext:
     ctx = ParseContext(index, Path(cache_dir))
     fp = hashlib.sha256()
+    fp.update(f"parser-version:{PARSER_VERSION}\n".encode("utf-8"))
     for path in sorted(Path(catalog_dir).glob("*.yaml")):
         fp.update(f"{path.name}:{sha256_file(path)}\n".encode("utf-8"))
         try:
@@ -89,6 +94,8 @@ def build_context(index: str, catalog_dir: Path, cache_dir: Path) -> ParseContex
                 if str(proc.get("page", "")).isdigit():
                     ctx.l3_pages.setdefault(doc_file(cat, area, proc), []).append((int(proc["page"]), pid))
         for c in parse_catalog(cat, path.name, "", index):
+            if c.kind == "l4_step":
+                continue  # restates the flow chunk with structure words; it must not widen the repeat check
             words = set(normalise(c.text).split())
             for item in c.item_ids:
                 ctx.catalog_words.setdefault(item, set()).update(words)

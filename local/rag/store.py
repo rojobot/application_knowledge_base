@@ -221,14 +221,30 @@ class Store:
             "SELECT rowid, distance FROM vec_chunks WHERE embedding MATCH ? AND k = ? ORDER BY distance",
             (sqlite_vec.serialize_float32(vector), int(k)))]
 
-    def keyword_search(self, query: str, k: int) -> list[tuple[int, float]]:
-        terms = re.findall(r"\w+", query)
+    def keyword_search(self, query: str, k: int, extra: tuple[str, ...] | list[str] = ()) -> list[tuple[int, float]]:
+        """BM25 over the words of the query, OR the `extra` words or phrases (synonyms; a phrase must match whole)."""
+        terms = [f'"{t}"' for t in re.findall(r"\w+", query)]
+        for phrase in extra:
+            words = re.findall(r"\w+", phrase)
+            if words:
+                terms.append('"' + " ".join(words) + '"')
+        terms = list(dict.fromkeys(terms))
         if not terms:
             return []
-        match = " OR ".join(f'"{t}"' for t in terms)
+        match = " OR ".join(terms)
         return [(rid, score) for rid, score in self.db.execute(
             "SELECT rowid, bm25(fts_chunks) FROM fts_chunks WHERE fts_chunks MATCH ? "
             "ORDER BY bm25(fts_chunks) LIMIT ?", (match, int(k)))]
+
+    def rids_of_kind(self, rids, kind: str) -> set[int]:
+        """The rids among `rids` whose chunk has this kind."""
+        rids = list(rids)
+        out: set[int] = set()
+        for i in range(0, len(rids), 500):
+            batch = rids[i:i + 500]
+            out.update(r for (r,) in self.db.execute(
+                f"SELECT rid FROM chunks WHERE kind = ? AND rid IN ({', '.join('?' * len(batch))})", [kind, *batch]))
+        return out
 
     def rids_for_item(self, item_id: str) -> list[int]:
         return [r for (r,) in self.db.execute(

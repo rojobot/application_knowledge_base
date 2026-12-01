@@ -6,7 +6,8 @@ from pathlib import Path
 
 INDEXES = ("public", "private")
 KINDS = frozenset({
-    "guide_topic", "l3_process", "l4_flow", "question", "role", "scope", "reference", "config_item", "fscr",
+    "guide_topic", "l3_process", "l4_flow", "l4_step", "question", "role", "scope", "reference", "config_item",
+    "fscr",
     "generated_section", "answer", "questionnaire", "fact", "policy", "review", "prefill", "upload",
 })
 

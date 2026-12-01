@@ -1,4 +1,5 @@
-"""Catalog YAML: one chunk per L3 process and one per L4 flow, cited from the guide, its refs or the step refs."""
+"""Catalog YAML: one chunk per L3 process, per L4 flow and per L4 task step, cited from the guide, its refs or the
+step refs."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -132,6 +133,63 @@ def _flow_chunks(cat: dict, area: dict, proc: dict, rel: str, sha: str, index: s
     return out
 
 
+def is_task(step: dict) -> bool:
+    """A step with no type counts as a task; gateways and events are recognised by the type's ending."""
+    t = str(step.get("type") or "")
+    return not (t.endswith("Event") or t.endswith("Gateway"))
+
+
+def _edges(step: dict) -> list[tuple[str, str]]:
+    """(target step ID, edge label) for each entry of the step's `next`."""
+    out: list[tuple[str, str]] = []
+    for n in step.get("next") or []:
+        if isinstance(n, dict) and n.get("to"):
+            out.append((str(n["to"]), str(n.get("label") or "")))
+        elif isinstance(n, (str, int)):
+            out.append((str(n), ""))
+    return out
+
+
+def _step_chunks(cat: dict, area: dict, proc: dict, rel: str, sha: str, index: str, head: str, doc: Doc) -> list[Chunk]:
+    """One chunk per task step, so a step's own wording is not lost among the other steps of its flow."""
+    pid = proc["id"]
+    refs = cat.get("refs") or {}
+    steps = [s for s in proc["steps"] if isinstance(s, dict)]
+    names = {str(s["id"]): str(s.get("name", "")) for s in steps if s.get("id")}
+    reached: dict[str, list[str]] = {}
+    for s in steps:
+        for to, label in _edges(s):
+            who = names.get(str(s.get("id")), "") or str(s.get("id", ""))
+            reached.setdefault(to, []).append(f"{who} ({label})" if label else who)
+    doc_pdf = doc_file(cat, area, proc)
+    out: list[Chunk] = []
+    for s in steps:
+        if not s.get("id") or not is_task(s):
+            continue
+        sid = str(s["id"])
+        name = str(s.get("name", ""))
+        used = [refs[s["ref"]]] if isinstance(refs.get(s.get("ref")), dict) else []
+        kind_line = f"Type: {s.get('type') or 'task'}" + (f"; lane {s['lane']}" if s.get("lane") else "")
+        lines = [f"{pid}/{sid} {name}".strip(), kind_line, f"Process: {pid} {proc.get('name', '')}".strip(),
+                 f"Area: {area.get('id', '')} {area.get('name', '')}".strip()]
+        if reached.get(sid):
+            lines.append("Reached from: " + "; ".join(reached[sid]))
+        nxt = [names.get(to, "") or to for to, _ in _edges(s)]
+        if nxt:
+            lines.append("Next: " + "; ".join(nxt))
+        if s.get("notes"):
+            lines.append(str(s["notes"]).strip())
+        if used:
+            lines.append("Sources: " + "; ".join(f"{r.get('title', '')} ({r.get('url', '')})" for r in used))
+        cite, pages, cflags = _citation([s], used, doc, doc_pdf)
+        out.append(Chunk(
+            id=f"{rel}#{pid}/{sid}", index=index, kind="l4_step", source_path=rel, source_sha=sha,
+            text="\n".join(lines), item_ids=[pid, f"{pid}/{sid}"], heading_path=f"{head} > {sid} {name}".strip(),
+            guide=cite.code, part_no=cite.part_no, release=cite.release, printed_pages=pages, url=cite.url,
+            flags=cflags))
+    return out
+
+
 def parse_catalog(cat, rel: str, sha: str, index: str, max_tokens: int = MAX_TOKENS) -> list[Chunk]:
     if not isinstance(cat, dict):
         return []
@@ -150,6 +208,7 @@ def parse_catalog(cat, rel: str, sha: str, index: str, max_tokens: int = MAX_TOK
                              printed_pages=str(proc["page"]) if proc.get("page") else "", url=doc.url))
             if proc.get("steps"):
                 out.extend(_flow_chunks(cat, area, proc, rel, sha, index, head, doc, max_tokens))
+                out.extend(_step_chunks(cat, area, proc, rel, sha, index, head, doc))
     return out
 
 

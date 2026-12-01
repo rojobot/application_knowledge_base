@@ -2,7 +2,7 @@
 """rex_search -- query a REX vector index.
 
     python local/rag/rex_search.py "how are accrual rules set up" [--index public|private] [--kind l4_flow]
-        [--module ABS] [--item ABS-PLN] [--release 26D] [-k 10] [--json]
+        [--module ABS] [--item ABS-PLN] [--release 26D] [-k 10] [--json] [--no-synonyms]
 """
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ def main(argv=None) -> int:
     ap.add_argument("--release", help="guide release, e.g. 26C (default: latest per guide)")
     ap.add_argument("-k", type=int, default=10)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-synonyms", action="store_true", help="do not widen the query with rag/synonyms.yaml")
     ap.add_argument("--config", type=Path, default=HERE / "config.yaml")
     ap.add_argument("--index-root", type=Path, default=INDEX_ROOT)
     a = ap.parse_args(argv)
@@ -43,7 +44,8 @@ def main(argv=None) -> int:
         with Store(a.index, root=a.index_root, private_ok=a.index == "private", readonly=True) as store:
             store.check_embedder(embedder.model_id, embedder.dim)
             results = search(a.query, store, embedder, k=a.k, kinds=set(a.kind) if a.kind else None,
-                             module=a.module, item_prefix=a.item, release=a.release)
+                             module=a.module, item_prefix=a.item, release=a.release,
+                             synonyms=not a.no_synonyms)
     except (StoreError, EmbedderError, sqlite3.Error) as exc:
         print(f"rex_search: {exc}", file=sys.stderr)
         return 2

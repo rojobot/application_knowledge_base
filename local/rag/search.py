@@ -8,9 +8,12 @@ from rag.chunk import Artifact, Chunk
 from rag.embed import Embedder
 from rag.parsers.common import ITEM_REF
 from rag.store import Store
+from rag.synonyms import expand, load_groups
 
 RRF_K = 60
 POOL = 50
+EMBED_FORM = "inline"  # how synonyms enter the embedded text: "inline" (X or Y) or "appended"
+STEP_WEIGHT = 0.7  # fused score multiplier for l4_step chunks, so 657 steps do not crowd out L3 and guide chunks
 VEC_K_MAX = 4096  # sqlite-vec 0.1.9 refuses k above this
 
 
@@ -77,21 +80,45 @@ def _keep(c: Chunk, kinds, module, item_prefix, release, latest: dict[str, str])
     return True
 
 
+def _exact(query: str, store: Store) -> list[int]:
+    """Chunks for the item IDs the query names. A step chunk counts only for its own PROCESS/STEP ID, and comes
+    first there; a process ID gives its L3 and flow chunks, not every step chunk of the process."""
+    out: list[int] = []
+    for tok in dict.fromkeys(ITEM_REF.findall(query)):
+        steps, rest = [], []
+        for rid in store.rids_for_item(tok):
+            if store.chunk(rid).kind == "l4_step":
+                if "/" in tok:
+                    steps.append(rid)
+            else:
+                rest.append(rid)
+        out += steps + rest
+    return list(dict.fromkeys(out))
+
+
 def search(query: str, store: Store, embedder: Embedder, *, k: int = 10, kinds=None, module: str | None = None,
-           item_prefix: str | None = None, release: str | None = None, pool: int = POOL) -> list[Result]:
-    """Fused vector and keyword search. Filters run after fusion, so the pool grows until k results pass them."""
+           item_prefix: str | None = None, release: str | None = None, pool: int = POOL,
+           synonyms: bool = True) -> list[Result]:
+    """Fused vector and keyword search. Filters run after fusion, so the pool grows until k results pass them.
+    With `synonyms`, the query is widened with the groups in synonyms.yaml before it is embedded and searched."""
     if k <= 0:
         return []
-    qvec = embedder.embed_query(query)
-    exact = list(dict.fromkeys(rid for tok in ITEM_REF.findall(query) for rid in store.rids_for_item(tok)))
+    embed_text, extra = query, []
+    if synonyms:
+        ex = expand(query, load_groups())
+        embed_text, extra = (ex.inline if EMBED_FORM == "inline" else ex.appended), ex.extra
+    qvec = embedder.embed_query(embed_text)
+    exact = _exact(query, store)
     exact_set = set(exact)
     latest = latest_releases(store.guide_releases())
     total = store.count()
     while True:
         fused: dict[int, float] = {}
-        for hits in (store.vector_search(qvec, min(pool, VEC_K_MAX)), store.keyword_search(query, pool)):
+        for hits in (store.vector_search(qvec, min(pool, VEC_K_MAX)), store.keyword_search(query, pool, extra)):
             for rank, (rid, _) in enumerate(hits):
                 fused[rid] = fused.get(rid, 0.0) + 1.0 / (RRF_K + rank + 1)
+        for rid in store.rids_of_kind(fused, "l4_step"):
+            fused[rid] *= STEP_WEIGHT
         order = exact + [rid for rid, _ in sorted(fused.items(), key=lambda kv: -kv[1]) if rid not in exact_set]
         prefix = item_prefix or (f"{module}-" if module else None)
         if prefix:

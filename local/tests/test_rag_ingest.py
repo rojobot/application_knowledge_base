@@ -154,37 +154,38 @@ class PrivateSources(Base):
 class Incremental(Base):
     def test_first_run_then_unchanged(self):
         rep, count, paths = self.run_ingest()
-        self.assertEqual((rep.parsed, rep.counts["l3_process"], rep.counts["l4_flow"]), (["catalog/xyz.yaml"], 2, 1))
-        self.assertEqual((count, paths), (3, ["catalog/xyz.yaml"]))
+        self.assertEqual((rep.parsed, rep.counts["l3_process"], rep.counts["l4_flow"], rep.counts["l4_step"]),
+                         (["catalog/xyz.yaml"], 2, 1, 2))
+        self.assertEqual((count, paths), (5, ["catalog/xyz.yaml"]))
         rep2, count2, _ = self.run_ingest()
-        self.assertEqual((rep2.parsed, rep2.unchanged, count2), ([], 1, 3))
+        self.assertEqual((rep2.parsed, rep2.unchanged, count2), ([], 1, 5))
 
     def test_changed_file_is_reparsed_and_unchanged_text_reuses_vectors(self):
         self.run_ingest()
         rep, count, _ = self.run_ingest(files={"catalog/xyz.yaml": CATALOG.replace("Review balances",
                                                                                   "Review all balances")})
-        self.assertEqual((rep.parsed, count), (["catalog/xyz.yaml"], 3))
-        self.assertEqual(rep.reused, 2)
+        self.assertEqual((rep.parsed, count), (["catalog/xyz.yaml"], 5))
+        self.assertEqual(rep.reused, 4)
 
     def test_removed_file_loses_its_chunks(self):
         self.run_ingest(files={"catalog/xyz.yaml": CATALOG, "catalog/abc.yaml": CATALOG.replace("XYZ", "ABC")})
         rep, count, paths = self.run_ingest()
-        self.assertEqual((rep.removed, paths, count), (["catalog/abc.yaml"], ["catalog/xyz.yaml"], 3))
+        self.assertEqual((rep.removed, paths, count), (["catalog/abc.yaml"], ["catalog/xyz.yaml"], 5))
 
     def test_broken_file_is_skipped_and_the_run_continues(self):
         rep, count, _ = self.run_ingest(files={"catalog/bad.yaml": "guide: [unclosed", "catalog/xyz.yaml": CATALOG})
         self.assertEqual([p for p, _ in rep.skipped], ["catalog/bad.yaml"])
-        self.assertEqual((rep.parsed, count), (["catalog/xyz.yaml"], 3))
+        self.assertEqual((rep.parsed, count), (["catalog/xyz.yaml"], 5))
 
     def test_embedder_failure_stops_but_finished_files_stay(self):
         files = {"catalog/abc.yaml": CATALOG.replace("XYZ", "ABC"), "catalog/xyz.yaml": CATALOG}
-        rep, count, paths = self.run_ingest(embedder=FlakyEmbedder(fail_after=2), files=files)
+        rep, count, paths = self.run_ingest(embedder=FlakyEmbedder(fail_after=3), files=files)
         self.assertIn("LM Studio went away", rep.stopped)
-        self.assertEqual((rep.parsed, paths, count), (["catalog/abc.yaml"], ["catalog/abc.yaml"], 3))
+        self.assertEqual((rep.parsed, paths, count), (["catalog/abc.yaml"], ["catalog/abc.yaml"], 5))
 
     def test_failed_reparse_removes_the_old_chunks(self):
         rep, count, paths = self.run_ingest()
-        self.assertEqual((count, paths), (3, ["catalog/xyz.yaml"]))
+        self.assertEqual((count, paths), (5, ["catalog/xyz.yaml"]))
         rep, count, paths = self.run_ingest(files={"catalog/xyz.yaml": "guide: [unclosed"})
         self.assertEqual([p for p, _ in rep.skipped], ["catalog/xyz.yaml"])
         self.assertEqual((count, paths), (0, []))
@@ -209,6 +210,19 @@ class Incremental(Base):
         rep, _, _ = self.run_ingest(files={"catalog/xyz.yaml": CATALOG.replace("set the rate", "set it"),
                                            "catalog/abc.yaml": CATALOG.replace("XYZ", "ABC")})
         self.assertEqual(sorted(rep.parsed), ["catalog/abc.yaml", "catalog/xyz.yaml"])
+
+
+    def test_an_index_built_before_step_chunks_is_reparsed_without_rebuild(self):
+        """A new parser version changes the context fingerprint, so the next normal ingest re-parses unchanged files."""
+        import rag.context as rc
+        from unittest import mock
+        with mock.patch.object(rc, "PARSER_VERSION", "old"):
+            self.run_ingest()
+        rep, count, _ = self.run_ingest()
+        self.assertEqual((rep.parsed, rep.unchanged, count), (["catalog/xyz.yaml"], 0, 5))
+        self.assertEqual(rep.counts["l4_step"], 2)
+        rep, _, _ = self.run_ingest()
+        self.assertEqual((rep.parsed, rep.unchanged), ([], 1))
 
 
 class Cli(Base):

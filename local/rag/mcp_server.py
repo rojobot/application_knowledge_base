@@ -33,12 +33,13 @@ class Service:
         self.embedder = embedder
 
     def search(self, query: str, kinds: list[str] | None = None, module: str | None = None,
-               item_prefix: str | None = None, release: str | None = None, k: int = 10) -> list[dict] | dict:
+               item_prefix: str | None = None, release: str | None = None, k: int = 10,
+               synonyms: bool = True) -> list[dict] | dict:
         k = max(1, min(int(k), MAX_K))
         try:
             return [r.to_dict() for r in search(query, self.store, self.embedder, k=k,
                                                 kinds=set(kinds) if kinds else None, module=module,
-                                                item_prefix=item_prefix, release=release)]
+                                                item_prefix=item_prefix, release=release, synonyms=synonyms)]
         except (EmbedderError, StoreError, sqlite3.Error) as exc:
             return {"error": str(exc)}
 
@@ -63,11 +64,13 @@ def build_server(service: Service):
 
     @mcp.tool()
     def search(query: str, kinds: list[str] | None = None, module: str | None = None,
-               item_prefix: str | None = None, release: str | None = None, k: int = 10) -> list[dict] | dict:
+               item_prefix: str | None = None, release: str | None = None, k: int = 10,
+               synonyms: bool = True) -> list[dict] | dict:
         """Search the REX knowledge base. Returns cited chunks (guide, part number, printed pages, URL), the item
         IDs they belong to and the generated files linked to those IDs. kinds: guide_topic, l3_process, l4_flow,
-        question, role, scope, reference, generated_section and others. module: e.g. ABS. release: e.g. 26C."""
-        return service.search(query, kinds, module, item_prefix, release, k)
+        l4_step, question, role, scope, reference, generated_section and others. module: e.g. ABS. release: e.g. 26C.
+        synonyms: false searches the words as typed, without rag/synonyms.yaml."""
+        return service.search(query, kinds, module, item_prefix, release, k, synonyms)
 
     @mcp.tool()
     def get_chunk(chunk_id: str) -> dict:

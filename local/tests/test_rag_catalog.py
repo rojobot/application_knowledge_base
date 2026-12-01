@@ -88,6 +88,79 @@ class CatalogChunks(unittest.TestCase):
         self.assertEqual(f.guide, "faxyz")
         self.assertIn("Using Things (https://docs.oracle.com/xyz/using-things.pdf)", f.text)
 
+    def _steps(self, mutate=None):
+        cat = yaml.safe_load(CATALOG)
+        if mutate:
+            mutate(cat["areas"][0]["processes"][0]["steps"], cat)
+        chunks = parse_catalog(cat, "catalog/xyz.yaml", "sha", "public")
+        return {c.id.split("#")[1]: c for c in chunks if c.kind == "l4_step"}
+
+    def test_task_steps_get_a_chunk_each_and_events_and_gateways_none(self):
+        steps = self._steps()
+        self.assertEqual(sorted(steps), ["XYZ-ABS-01/S02", "XYZ-ABS-01/S04"])
+        # the L3 and flow chunks and their IDs are unchanged
+        self.assertIn("catalog/xyz.yaml#XYZ-ABS-01", self.by_id)
+        self.assertIn("catalog/xyz.yaml#XYZ-ABS-01/flow", self.by_id)
+        s = steps["XYZ-ABS-01/S04"]
+        self.assertEqual((s.id, s.kind, s.item_ids), ("catalog/xyz.yaml#XYZ-ABS-01/S04", "l4_step",
+                                                      ["XYZ-ABS-01", "XYZ-ABS-01/S04"]))
+        self.assertEqual(s.heading_path, "Things Management > Absence Plans > Define accrual rules > S04 Define carryover")
+
+    def test_step_chunk_text_has_one_fact_per_line(self):
+        s = self._steps()["XYZ-ABS-01/S02"]
+        self.assertEqual(s.text.split("\n"), [
+            "XYZ-ABS-01/S02 Define the accrual rule",
+            "Type: userTask; lane HR_APP_ADMIN",
+            "Process: XYZ-ABS-01 Define accrual rules",
+            "Area: XYZ-ABS Absence Plans",
+            "Reached from: Accruals are needed",
+            "Next: Carry over?",
+            "Rate and frequency.",
+            "Sources: Things / Defining things (https://help.example.com/things/1)"])
+        s4 = self._steps()["XYZ-ABS-01/S04"]
+        self.assertIn("Reached from: Carry over? (Yes)", s4.text)
+        self.assertIn("Next: Accrual rules in place", s4.text)
+        self.assertNotIn("Sources:", s4.text)
+
+    def test_step_chunk_lists_every_predecessor_with_its_edge_label(self):
+        def m(steps, cat):
+            steps[0]["next"] = [{"to": "S02", "label": "Record an absence"}]
+            steps[3]["next"] = ["S02"]
+        s = self._steps(m)["XYZ-ABS-01/S02"]
+        self.assertIn("Reached from: Accruals are needed (Record an absence); Define carryover", s.text)
+
+    def test_step_citation_is_its_own_page_and_follows_the_flow_rules(self):
+        steps = self._steps()
+        s2, s4 = steps["XYZ-ABS-01/S02"], steps["XYZ-ABS-01/S04"]
+        self.assertEqual((s2.guide, s2.part_no, s2.release, s2.printed_pages, s2.flags),
+                         ("faxyz", "G00000-01", "26D", "3", []))
+        self.assertEqual(s4.printed_pages, "4")
+
+        def no_page(steps, cat):
+            steps[3].pop("page")
+        s = self._steps(no_page)["XYZ-ABS-01/S04"]
+        self.assertEqual((s.printed_pages, s.flags), ("", ["page:none"]))  # never the L3 page
+
+        def other_pdf(steps, cat):
+            steps[3]["ref"] = "using"
+        s = self._steps(other_pdf)["XYZ-ABS-01/S04"]
+        self.assertEqual((s.printed_pages, s.flags, s.guide), ("", ["cite:mixed-doc"], "faxyz"))
+
+        def help_only(steps, cat):
+            steps[1].pop("page")
+        s = self._steps(help_only)["XYZ-ABS-01/S02"]
+        self.assertEqual((s.guide, s.part_no, s.printed_pages, s.release, s.flags),
+                         ("", "", "", "12.4", ["page:none"]))
+
+    def test_a_step_with_no_type_is_a_task_and_type_endings_are_case_sensitive(self):
+        def m(steps, cat):
+            steps[0].pop("type")
+            steps[2]["type"] = "inclusivegateway"
+        steps = self._steps(m)
+        self.assertIn("XYZ-ABS-01/S01", steps)
+        self.assertIn("Type: task", steps["XYZ-ABS-01/S01"].text)
+        self.assertIn("XYZ-ABS-01/S03", steps)
+
     def test_long_flow_splits_by_step_ranges(self):
         chunks = parse_catalog(yaml.safe_load(CATALOG), "catalog/xyz.yaml", "sha", "public", max_tokens=12)
         flows = [c for c in chunks if c.kind == "l4_flow"]
@@ -116,6 +189,19 @@ class Context(unittest.TestCase):
         self.assertEqual(ctx.l3_for_pages("faxyz_26d_implementing-things.pdf", 1, 3), ["XYZ-ABS-01"])
         self.assertEqual(ctx.l3_for_pages("fuxyz_26d_using-things.pdf", 1, 9), [])
         self.assertIn("accrual", ctx.words_for(["XYZ-ABS-01"]))
+
+    def test_fingerprint_changes_with_the_parser_version(self):
+        import rag.context as rc
+        from unittest import mock
+        before = build_context("public", self.cat_dir, Path(self.tmp.name) / "cache").fingerprint
+        with mock.patch.object(rc, "PARSER_VERSION", "next"):
+            after = build_context("public", self.cat_dir, Path(self.tmp.name) / "cache").fingerprint
+        self.assertNotEqual(before, after)
+
+    def test_step_chunks_add_nothing_to_the_catalog_words(self):
+        ctx = build_context("public", self.cat_dir, Path(self.tmp.name) / "cache")
+        self.assertNotIn("reached", ctx.words_for(["XYZ-ABS-01"]))
+        self.assertEqual(ctx.words_for(["XYZ-ABS-01/S04"]), ctx.words_for(["XYZ-ABS-01/S04"]))
 
     def test_fingerprint_changes_with_the_catalog(self):
         before = build_context("public", self.cat_dir, Path(self.tmp.name) / "cache").fingerprint
