@@ -26,6 +26,7 @@ class Records(unittest.TestCase):
         self.assertEqual(oy.record_id({"id": "A-1", "x_id": "B"}), "A-1")
         self.assertEqual(oy.record_id({"navigation_id": "NAV-1"}), "NAV-1")
         self.assertIsNone(oy.record_id({"name": "x"}))
+        self.assertIsNone(oy.record_id({"a_id": "A", "b_id": "B"}))  # two candidates: never pick the first
 
     def test_keyed_map_records_link_their_ids(self):
         parts = oy.parts_for(yaml.safe_load(SCOPE), "process_flags", KNOWN)

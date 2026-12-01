@@ -13,10 +13,8 @@ from rag.parsers.common import Part, finalise, ids_in_text, merge_small
 def record_id(d: dict) -> str | None:
     if d.get("id") not in (None, ""):
         return str(d["id"])
-    for k, v in d.items():
-        if str(k).endswith("_id") and isinstance(v, (str, int)) and v != "":
-            return str(v)
-    return None
+    found = [v for k, v in d.items() if str(k).endswith("_id") and isinstance(v, (str, int)) and v != ""]
+    return str(found[0]) if len(found) == 1 else None  # two candidates: never pick one
 
 
 def records(node, path: list[str]) -> Iterator[tuple[list[str], str | None, object]]:

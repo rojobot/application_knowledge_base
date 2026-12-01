@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rag import rex_ingest, sources  # noqa: E402
 from rag.chunk import SourceFile  # noqa: E402
-from rag.context import ParseContext  # noqa: E402
+from rag.context import ParseContext, build_context  # noqa: E402
 from rag.parsers import private  # noqa: E402
 from rag.store import Store, StoreError  # noqa: E402
 from rag_fixtures import CATALOG, fake_config, write_export  # noqa: E402
@@ -25,9 +25,9 @@ def make_xlsx(path):
     ws = wb.active
     ws.title = "Answers"
     ws.append(["question_id", "answer"])
-    ws.append(["XYZ-ABS-01", "We accrue monthly."])
+    ws.append(["XYZ-ABS-Q1", "We accrue monthly."])
     ws.append([None, None])
-    ws.append(["XYZ-ABS-02", "Balances are reviewed yearly."])
+    ws.append(["XYZ-ABS-Q2", "Balances are reviewed yearly."])
     wb.save(path)
 
 
@@ -54,12 +54,18 @@ class Base(unittest.TestCase):
         make_xlsx(col / "answers" / "w.xlsx")
         (col / "facts" / "f.yaml").write_text("facts:\n  - id: F-1\n    text: Union rules apply to XYZ-ABS-01\n",
                                               encoding="utf-8")
-        (col / "questionnaires" / "q.yaml").write_text("questions: []\n", encoding="utf-8")
+        (col / "questionnaires" / "xyz_questions.yaml").write_text(
+            "prefix: XYZ\nsections:\n- name: S\n  process: XYZ-ABS\n  questions:\n"
+            "  - id: XYZ-ABS-Q1\n    text: How do you accrue?\n  - id: XYZ-ABS-Q2\n    text: How often reviewed?\n",
+            encoding="utf-8")
+        (col / "questionnaires" / "sub").mkdir()
+        (col / "questionnaires" / "sub" / "x.yaml").write_text(
+            "sections:\n- questions:\n  - id: XYZ-ABS-Q9\n    text: nested file is not top level\n", encoding="utf-8")
         (col / "questionnaires" / "q_business.md").write_text("# Q\n\nRendered edition text.\n", encoding="utf-8")
         make_docx(self.data / "uploaded" / "note.docx")
         (self.data / "uploaded" / ".gitkeep").write_text("", encoding="utf-8")
         self.root = self.base / "index"
-        self.ctx = ParseContext("private", self.base / "cache", known_ids={"XYZ-ABS-01", "XYZ-ABS-02"})
+        self.ctx = build_context("private", col / "catalog", self.base / "cache")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -70,9 +76,19 @@ class Parsers(Base):
         p = self.data / "collected" / "answers" / "w.xlsx"
         chunks, _ = private.parse_xlsx(SourceFile("private", p, "data/collected/answers/w.xlsx", "s", "xlsx",
                                                   "answer"), self.ctx)
-        self.assertEqual([c.item_ids for c in chunks], [["XYZ-ABS-01"], ["XYZ-ABS-02"]])
-        self.assertEqual(chunks[0].text, "question_id: XYZ-ABS-01\nanswer: We accrue monthly.")
+        self.assertEqual([c.item_ids for c in chunks], [["XYZ-ABS-Q1"], ["XYZ-ABS-Q2"]])
+        self.assertEqual(chunks[0].text, "question_id: XYZ-ABS-Q1\nanswer: We accrue monthly.")
         self.assertEqual(chunks[0].heading_path, "w > Answers > row 2")
+
+    def test_question_ids_come_from_top_level_questionnaire_yaml_only(self):
+        self.assertTrue({"XYZ-ABS-Q1", "XYZ-ABS-Q2", "XYZ-ABS-01"} <= self.ctx.known_ids)
+        self.assertNotIn("XYZ-ABS-Q9", self.ctx.known_ids)
+        before = self.ctx.fingerprint
+        (self.data / "collected" / "questionnaires" / "xyz_questions.yaml").write_text(
+            "sections:\n- questions:\n  - id: XYZ-ABS-Q3\n", encoding="utf-8")
+        again = build_context("private", self.data / "collected" / "catalog", self.base / "cache")
+        self.assertIn("XYZ-ABS-Q3", again.known_ids)
+        self.assertNotEqual(again.fingerprint, before)
 
     def test_docx_headings_become_sections(self):
         self.assertEqual(private.docx_to_markdown(self.data / "uploaded" / "note.docx").splitlines()[:2],
@@ -144,6 +160,7 @@ class Selection(Base):
             ("data/collected/answers/w.xlsx", "xlsx", "answer"),
             ("data/collected/facts/f.yaml", "yaml", "fact"),
             ("data/collected/questionnaires/q_business.md", "markdown", "questionnaire"),
+            ("data/collected/questionnaires/sub/x.yaml", "yaml", "questionnaire"),
             ("data/uploaded/note.docx", "docx", "upload"),
         })
         self.assertTrue(all(s.index == "private" for s in sources.private_sources(self.data)))

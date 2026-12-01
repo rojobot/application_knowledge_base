@@ -40,6 +40,20 @@ class ParseContext:
         return out
 
 
+def _question_ids(path: Path) -> set[str]:
+    """IDs of the questions in one tracked questionnaire file (sections > questions > id)."""
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (yaml.YAMLError, UnicodeDecodeError):
+        return set()
+    out: set[str] = set()
+    for sec in (doc.get("sections") if isinstance(doc, dict) else None) or []:
+        for q in (sec.get("questions") if isinstance(sec, dict) else None) or []:
+            if isinstance(q, dict) and q.get("id") not in (None, ""):
+                out.add(str(q["id"]))
+    return out
+
+
 def build_context(index: str, catalog_dir: Path, cache_dir: Path) -> ParseContext:
     ctx = ParseContext(index, Path(cache_dir))
     fp = hashlib.sha256()
@@ -78,5 +92,10 @@ def build_context(index: str, catalog_dir: Path, cache_dir: Path) -> ParseContex
             words = set(normalise(c.text).split())
             for item in c.item_ids:
                 ctx.catalog_words.setdefault(item, set()).update(words)
+    # Tracked top-level question files sit beside the catalog folder (data/collected/ or an export root); rendered
+    # editions, sub-folders and working papers are not read.
+    for path in sorted((Path(catalog_dir).parent / "questionnaires").glob("*.yaml")):
+        fp.update(f"questionnaire:{path.name}:{sha256_file(path)}\n".encode("utf-8"))
+        ctx.known_ids |= _question_ids(path)
     ctx.fingerprint = fp.hexdigest()
     return ctx
