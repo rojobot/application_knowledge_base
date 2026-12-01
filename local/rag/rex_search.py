@@ -58,8 +58,8 @@ def main(argv=None) -> int:
             print(f"   items: {', '.join(c.item_ids[:8])}{' ...' if len(c.item_ids) > 8 else ''}")
         preview = " ".join(c.text.split())
         print(f"   {preview[:300]}{'...' if len(preview) > 300 else ''}")
-        for art in r.artifacts[:5]:
-            print(f"   file: {art.path}")
+        for art in group_artifacts(r.artifacts)[:5]:
+            print(f"   file: {art['path']}")
     return 0
 
 

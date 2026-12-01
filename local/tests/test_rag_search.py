@@ -101,6 +101,16 @@ class Search(unittest.TestCase):
         self.assertEqual(d["artifacts"][0]["path"], "output/x.bpmn")
         self.assertIn("XYZ-ABS-01", d["item_ids"])
 
+    def test_artifacts_are_one_entry_per_path_with_their_item_ids(self):
+        from rag.search import Result, group_artifacts
+        arts = [Artifact("XYZ-ABS-02", "output/x.bpmn", "bpmn"), Artifact("XYZ-ABS-01", "output/x.bpmn", "bpmn"),
+                Artifact("XYZ-ABS-01", "output/y.xlsx", "xlsx")]
+        self.assertEqual(group_artifacts(arts), [
+            {"path": "output/x.bpmn", "kind": "bpmn", "item_ids": ["XYZ-ABS-02", "XYZ-ABS-01"]},
+            {"path": "output/y.xlsx", "kind": "xlsx", "item_ids": ["XYZ-ABS-01"]}])
+        d = Result(topic("c", "26D"), 1.0, arts).to_dict()
+        self.assertEqual([a["path"] for a in d["artifacts"]], ["output/x.bpmn", "output/y.xlsx"])
+
     def test_cli_json(self):
         self.store.close()
         cfg = fake_config(Path(self.tmp.name) / "config.yaml")

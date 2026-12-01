@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-from dataclasses import asdict
 from pathlib import Path
 
 LOCAL = Path(__file__).resolve().parents[1]
@@ -18,7 +17,7 @@ if str(LOCAL) not in sys.path:
     sys.path.insert(0, str(LOCAL))
 
 from rag.embed import Embedder, EmbedderError, load_config, make_embedder  # noqa: E402
-from rag.search import Result, search  # noqa: E402
+from rag.search import Result, group_artifacts, search  # noqa: E402
 from rag.store import INDEX_ROOT, Store, StoreError  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +47,7 @@ class Service:
     def get_item(self, item_id: str) -> dict:
         chunks = [Result(self.store.chunk(rid), 0.0).to_dict() for rid in self.store.rids_for_item(item_id)]
         return {"item_id": item_id, "chunks": chunks,
-                "artifacts": [asdict(a) for a in self.store.artifacts_for([item_id])]}
+                "artifacts": group_artifacts(self.store.artifacts_for([item_id]))}
 
 
 def build_server(service: Service):

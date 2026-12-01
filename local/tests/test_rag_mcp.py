@@ -49,7 +49,7 @@ class ServiceTests(unittest.TestCase):
         self.assertIn("error", self.svc.get_chunk("nope"))
         item = self.svc.get_item("XYZ-ABS-01")
         self.assertEqual(sorted(c["kind"] for c in item["chunks"]), ["l3_process", "l4_flow"])
-        self.assertEqual(item["artifacts"], [{"item_id": "XYZ-ABS-01", "path": "output/x.bpmn", "kind": "bpmn"}])
+        self.assertEqual(item["artifacts"], [{"path": "output/x.bpmn", "kind": "bpmn", "item_ids": ["XYZ-ABS-01"]}])
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "mcp not installed")
     def test_server_exposes_three_read_only_tools(self):

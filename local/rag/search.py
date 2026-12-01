@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 
 from rag.chunk import Artifact, Chunk
 from rag.embed import Embedder
@@ -29,6 +29,16 @@ def latest_releases(pairs: list[tuple[str, str]]) -> dict[str, str]:
     return best
 
 
+def group_artifacts(artifacts: list[Artifact]) -> list[dict]:
+    """One entry per file path, with every item ID the file is linked to."""
+    by_path: dict[str, dict] = {}
+    for a in artifacts:
+        e = by_path.setdefault(a.path, {"path": a.path, "kind": a.kind, "item_ids": []})
+        if a.item_id not in e["item_ids"]:
+            e["item_ids"].append(a.item_id)
+    return list(by_path.values())
+
+
 @dataclass
 class Result:
     chunk: Chunk
@@ -48,7 +58,7 @@ class Result:
         c = self.chunk
         return {"id": c.id, "kind": c.kind, "heading_path": c.heading_path, "citation": self.citation(),
                 "item_ids": c.item_ids, "source_path": c.source_path, "text": c.text, "flags": c.flags,
-                "score": round(self.score, 4), "artifacts": [asdict(a) for a in self.artifacts]}
+                "score": round(self.score, 4), "artifacts": group_artifacts(self.artifacts)}
 
 
 def _keep(c: Chunk, kinds, module, item_prefix, release, latest: dict[str, str]) -> bool:
