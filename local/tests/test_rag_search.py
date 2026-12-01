@@ -124,6 +124,18 @@ class Search(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertIn("XYZ-ABS-01", rows[0]["item_ids"])
 
+    def test_cli_text_output_lists_results_and_files(self):
+        self.store.close()
+        cfg = fake_config(Path(self.tmp.name) / "config.yaml")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = rex_search.main(["XYZ-ABS-01", "-k", "2", "--config", str(cfg),
+                                    "--index-root", str(self.root)])
+        self.store = Store("public", root=self.root)
+        self.assertEqual(code, 0)
+        self.assertIn("1. [", out.getvalue())
+        self.assertIn("items: XYZ-ABS-01", out.getvalue())
+
     def test_cli_database_error_is_exit_2_on_stderr(self):
         import sqlite3
         from unittest import mock

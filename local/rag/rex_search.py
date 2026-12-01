@@ -17,7 +17,7 @@ if str(LOCAL) not in sys.path:
     sys.path.insert(0, str(LOCAL))
 
 from rag.embed import EmbedderError, load_config, make_embedder  # noqa: E402
-from rag.search import search  # noqa: E402
+from rag.search import group_artifacts, search  # noqa: E402
 from rag.store import INDEX_ROOT, Store, StoreError  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
