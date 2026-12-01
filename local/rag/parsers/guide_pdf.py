@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from rag.chunk import Artifact, Chunk, SourceFile
 from rag.context import GuideMeta, ParseContext
-from rag.parsers.common import Part, file_code, finalise, ids_in_text, is_placeholder, merge_small
+from rag.parsers.common import Part, file_code, finalise, ids_in_text, is_placeholder, merge_small, normalise
 from rag.parsers.page_map import clean_page, common_lines, load_pdf_cached
 
 FRONT_MATTER = frozenset({"title and copyright information", "title and copyright", "copyright", "get help",
@@ -176,7 +176,9 @@ def build_chunks(src: SourceFile, ctx: ParseContext, items: list[OutlineItem], t
                 span = (lo, hi)
                 if link_catalog:
                     ids = list(dict.fromkeys(ctx.l3_for_pages(src.path.name, lo, hi) + ids))
-        heading = f"{meta.title} > {t.path}" if meta.title else t.path
+        root = t.path.split(" > ", 1)[0]
+        same_root = normalise(root) == normalise(meta.title)
+        heading = f"{meta.title} > {t.path}" if meta.title and not same_root else t.path
         parts.append(Part(heading, body, ids, flags, span, (t.start, t.end)))
     return finalise(merge_small(parts), src, guide=meta.code, part_no=meta.part_no, release=meta.release,
                     url=meta.url)

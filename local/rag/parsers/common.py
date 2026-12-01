@@ -62,6 +62,12 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:80] or "section"
 
 
+def locator(heading: str) -> str:
+    """Readable slug plus a short hash of the full heading path, so siblings with a shared long prefix never collide
+    and adding a topic does not renumber the others."""
+    return f"{slug(heading)}-{hashlib.sha1(heading.encode('utf-8')).hexdigest()[:8]}"
+
+
 def _hard_split(text: str, max_tokens: int) -> list[str]:
     words = text.split()
     size = max(1, int(max_tokens / 1.3))
@@ -145,7 +151,7 @@ def finalise(parts: list[Part], src: SourceFile, *, kind: str | None = None, max
             continue
         pieces = split_text(p.text, max_tokens)
         for n, piece in enumerate(pieces, 1):
-            base = f"{src.rel}#{slug(p.heading)}"
+            base = f"{src.rel}#{locator(p.heading)}"
             seen[base] += 1
             cid = base if seen[base] == 1 else f"{base}-{seen[base]}"
             flags = list(p.flags) + ([f"split:{n}/{len(pieces)}"] if len(pieces) > 1 else [])

@@ -145,6 +145,15 @@ class Chunks(unittest.TestCase):
         self.assertIn("XYZ-ABS-01", first.item_ids)
         self.assertTrue(all("Oracle Fusion Cloud" not in c.text for c in chunks))
 
+    def test_root_bookmark_equal_to_the_title_is_not_doubled(self):
+        texts = big_pages()
+        for root in ("Implementing Things", " implementing  THINGS "):
+            outline = [g.OutlineItem(0, root, 3), g.OutlineItem(1, "Accrual Rules", 4)]
+            chunks = g.build_chunks(SRC, ctx(self.tmp.name), outline, texts, build_page_map(texts), META)
+            self.assertTrue(chunks)
+            for c in chunks:
+                self.assertEqual(c.heading_path.lower().count("implementing"), 1, c.heading_path)
+
     def test_exact_printed_pages_pdf_pages_and_l3_links_per_chunk(self):
         texts = big_pages()
         cx = ParseContext("public", Path(self.tmp.name), known_ids={"XYZ-ABS-01", "XYZ-ABS-02"},

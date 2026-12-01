@@ -92,8 +92,18 @@ class Finalise(unittest.TestCase):
         parts = [common.Part("x > Same", "one"), common.Part("x > Same", "two"),
                  common.Part("x > Gap", "Steps are to be completed.")]
         chunks = common.finalise(parts, SRC)
-        self.assertEqual([c.id for c in chunks], ["docs/x.md#x-same", "docs/x.md#x-same-2"])
+        self.assertEqual([c.id for c in chunks], [f"docs/x.md#{common.locator('x > Same')}",
+                                                 f"docs/x.md#{common.locator('x > Same')}-2"])
         self.assertTrue(all(c.kind == "reference" and c.index == "public" for c in chunks))
+
+    def test_siblings_with_a_long_shared_prefix_get_distinct_stable_ids(self):
+        prefix = "Configure the very long shared topic name " * 3
+        a, b, c = (common.Part(f"g > {prefix}{t}", f"text {t}") for t in ("alpha", "beta", "gamma"))
+        two = [x.id for x in common.finalise([a, b], SRC)]
+        three = [x.id for x in common.finalise([a, c, b], SRC)]
+        self.assertEqual(len(set(two)), 2)
+        self.assertEqual([two[0], two[1]], [three[0], three[2]])  # inserting a topic renumbers nobody
+        self.assertEqual(len(set(three)), 3)
 
     def test_split_pieces_are_flagged(self):
         chunks = common.finalise([common.Part("x > Long", " ".join(["w"] * 1000))], SRC)
