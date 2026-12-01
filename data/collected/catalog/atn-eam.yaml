@@ -107,6 +107,8 @@ refs:
   m_cond: {title: "Materials Management / Defining part condition templates [1hgWSdXjIO7t_i83L6HLjQ]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261118"}
   m_ghg: {title: "Materials Management / Creating greenhouse gas records [w~q0zfXT2Wn2poHAZ3b5hg]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261121"}
   m_kit: {title: "Materials Management / Defining kit template parts [bur0Rk3uuHlzJnvarf9vKg]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261123"}
+  m_kit_s01: {title: "Defining kit template parts / Building kits [juHESyaCqWhhBCWLpMb2wA]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261124"}
+  m_kit_s02: {title: "Defining kit template parts / Breaking up kits [YYnHOZ6Q4GixITmYFghIkw]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261125"}
   m_sgroup: {title: "Materials Management / Creating store groups [m2xSj9XSUC_I5_c0Ok0FgA]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261126"}
   m_s2sreq: {title: "Materials Management / Creating store-to-store requisitions [9Tqx2EKlAbYIquBoljHe2Q]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261128"}
   m_s2sreq_s01: {title: "Creating store-to-store requisitions / Creating store-to-store requisition headers [tFOi7mWW9p60WYfK8cKbjw]", release: "12.4", url: "https://docs.hexagonppm.com/r/en-US/Octave-Attune-EAM-Help/12.4/1261129"}
@@ -2021,13 +2023,13 @@ areas:
         notes: "Greenhouse gas codes (Materials > Setup > Greenhouse Gases) and the amounts emitted by parts. The source map filed this under Asset energy and environment."
 
       - id: ATN-EAM-MAT-23
-        name: Define kit template parts and build kits
+        name: Define kit template parts
         node_type: process
         primary_role: EAM_STOREKEEPER
         relevance: standard
         status: l4-draft
         doc: m_kit
-        notes: "Defines a kit template on a part kit: Materials > Parts, Kit Template tab, Add Part, Part, Quantity, Condition and Notes, Submit. The part must be Track as Kit on the Parts form. When a kit is built from the template the system requires the template quantity of each part. Not modelled: building kits at Materials > Kits > Build Kit (store, session ID, kit part, kit lot description by KITLDESC, kit bin, number of kits, expiration date, Retrieve Parts, Pulled by KITPPULD, part bin, lot, asset ID, issue quantity, Build Kit assigns a unique kit lot number) (m_kit_s01); breaking up kits at Materials > Kits > Breakup Kit (Retrieve Parts, Qty. Used, Qty. to Store, Qty. to Repair and bins, Breakup Kit creates Issue transactions and deletes the kit lot, Print Restock List) (m_kit_s02)."
+        notes: "Defines a kit template on a part kit: Materials > Parts, Kit Template tab, Add Part, Part, Quantity, Condition and Notes, Submit. The part must be Track as Kit on the Parts form. When a kit is built from the template the system requires the template quantity of each part. Split on 2026-11-28: this process was named Define kit template parts and build kits and now covers the kit template only; building kits is ATN-EAM-MAT-37 and breaking up kits is ATN-EAM-MAT-38. No step moved and no step ID was retired. Not modelled: who maintains kit templates, which the Help does not say."
         steps:
           - {id: S01, name: A kit of parts needs a template, type: startEvent, lane: EAM_STOREKEEPER, ref: m_kit, next: [S02]}
           - {id: S02, name: "Open Materials > Parts, select the part kit and click the Kit Template tab", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit, next: [S03]}
@@ -2035,6 +2037,41 @@ areas:
           - {id: S04, name: "Specify the Part, Quantity, Condition and Notes for the kit component", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit, next: [S05]}
           - {id: S05, name: Click Submit, type: userTask, lane: EAM_STOREKEEPER, ref: m_kit, next: [E01]}
           - {id: E01, name: Kit template defined, type: endEvent, lane: EAM_STOREKEEPER, ref: m_kit}
+
+      - id: ATN-EAM-MAT-37
+        name: Build kits
+        node_type: process
+        primary_role: EAM_STOREKEEPER
+        relevance: standard
+        status: l4-draft
+        doc: m_kit_s01
+        notes: "Builds one or more kits from a stock of parts in a store using a kit template: Materials > Kits > Build Kit, the store, an optional saved session ID, the kit part, kit lot description, kit bin, number of kits to build and kit lot expiration date, Retrieve Parts, then for each part Pulled, Part Bin, Part Lot, Asset ID and Issue Qty., and Build Kit, which assigns a unique kit lot number. Split from ATN-EAM-MAT-23 on 2026-11-28. Not modelled: resuming a saved session (the Help only says to enter its session ID) and what happens when Max Kits Available is less than the number to build, which the Help does not say. The Help names no actor; the storekeeper lane is an analyst reading."
+        steps:
+          - {id: S01, name: A kit needs to be built from a kit template, type: startEvent, lane: EAM_STOREKEEPER, ref: m_kit_s01, next: [S02]}
+          - {id: S02, name: "Select Materials > Kits > Build Kit", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s01, next: [S03]}
+          - {id: S03, name: "Specify Store, Session ID (for a saved session), Kit Part, Kit Lot Description, Kit Bin, Number of Kits to Build and Kit Lot Expiration Date", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s01, notes: "The kit part must be a kit part on the Parts form. The system fills the kit part description, organization, Condition and Max Kits Available from stock in all bins of the store. Kit Lot Description defaults from Organization Option KITLDESC. If any template part is Track by Asset, Number of Kits to Build must be 1.", next: [S04]}
+          - {id: S04, name: Click Retrieve Parts, type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s01, notes: The system creates a Session ID for a new session and fills the Parts list., next: [S05]}
+          - {id: S05, name: "For each part specify Pulled, Part Bin, Part Lot, Asset ID (Track as Asset parts) and Issue Qty.", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s01, notes: Pulled defaults from Organization Option KITPPULD., next: [S06]}
+          - {id: S06, name: Click Build Kit, type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s01, next: [E01]}
+          - {id: E01, name: Kit built with a unique kit lot number, type: endEvent, lane: EAM_STOREKEEPER, ref: m_kit_s01}
+
+      - id: ATN-EAM-MAT-38
+        name: Break up kits
+        node_type: process
+        primary_role: EAM_STOREKEEPER
+        relevance: standard
+        status: l4-draft
+        doc: m_kit_s02
+        notes: "Returns the parts allocated to a kit once the kit comes back: Materials > Kits > Breakup Kit, the store, kit part, kit lot, the work order activity and job it was last issued to, and the options to default the full quantity to Qty. to Store or Qty. Used, Retrieve Parts, then for each part Qty. Used, Qty. to Store, Store Bin, Qty. to Repair and Repair Bin, and Breakup Kit, which returns the parts to inventory, creates an Issue transaction line for each parts line and deletes the kit lot, then Print Restock List. Split from ATN-EAM-MAT-23 on 2026-11-28. Not modelled: the inspection of the returned parts and returning the whole kit to stock, which the Help mentions in its introduction but gives no procedure for. The Help names no actor; the storekeeper lane is an analyst reading."
+        steps:
+          - {id: S01, name: A kit lot comes back and its parts are to be returned, type: startEvent, lane: EAM_STOREKEEPER, ref: m_kit_s02, next: [S02]}
+          - {id: S02, name: "Select Materials > Kits > Breakup Kit", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s02, next: [S03]}
+          - {id: S03, name: "Specify Store, Kit Part, Kit Lot, Work Order - Activity and Job, and the Default Full Qty. to Qty. to Store or Default Full Qty. to Qty. Used options", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s02, notes: Work Order - Activity and Job are the ones the kit lot was last issued to., next: [S04]}
+          - {id: S04, name: Click Retrieve Parts, type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s02, next: [S05]}
+          - {id: S05, name: "Select each part and specify Qty. Used, Qty. to Store, Store Bin, Qty. to Repair and Repair Bin", type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s02, next: [S06]}
+          - {id: S06, name: Click Breakup Kit, type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s02, notes: "The system dismantles the kit, returns the parts to the designated store and repair bins, creates a transaction line of type Issue for each parts line and deletes the kit lot.", next: [S07]}
+          - {id: S07, name: Click Print Restock List, type: userTask, lane: EAM_STOREKEEPER, ref: m_kit_s02, notes: Prints the parts retrieved and returned after the kit was broken up., next: [E01]}
+          - {id: E01, name: Kit broken up and parts returned to store or repair, type: endEvent, lane: EAM_STOREKEEPER, ref: m_kit_s02}
 
       - id: ATN-EAM-MAT-24
         name: Create store groups and transfer fees
@@ -2158,24 +2195,16 @@ areas:
           - {id: E02, name: "Analysis reviewed, no change", type: endEvent, lane: EAM_STOREKEEPER, ref: m_abc}
 
       - id: ATN-EAM-MAT-32
-        name: View and modify materials information
-        node_type: process
+        name: View materials information
+        node_type: inquiry
         primary_role: EAM_STOREKEEPER
         relevance: standard
         status: l4-draft
         doc: m_view
-        notes: "Views and modifies materials information through a 'What to view or modify?' gateway with one step per sub-topic. Modify: part record, store record, store details for a part, stock quantity (the system creates an approved stock transaction for the difference), part prices on the Prices tab under MOS, part inspections (status Approved or rejected) and store-level document links. View: usage and demand, part details, stock levels, contracts, requisitions, open purchase orders, PO history, LIFO/FIFO stock values, where used, stock transactions (last 30 days), stock in transit, reservations, and parts by manufacturer or supplier. Typed as a process because several branches change data. Not modelled: field-by-field column lists of the view lists, price type change transactions (MPTC, CORR) and R5FIFO handling beyond notes, document creation or upload (separate topic), and part and store deletion rules beyond notes. Analyst reading: the Help gives independent view and modify tasks, joined here by one gateway; it is kept as one process so that no step IDs change."
+        notes: "Views materials information through a 'What to view?' gateway with one step per Help sub-topic: usage and demand, part details, stock levels, purchasing contracts, requisitions, open purchase orders, PO history, LIFO/FIFO stock values, where used, stock transactions (last 30 days), stock in transit, part reservations, and parts by manufacturer or supplier. Typed as an inquiry because no branch changes data. Split on 2026-11-28: the modify branches moved to ATN-EAM-MAT-36 (Modify materials information), and steps S03, S04, S05, S06, S07, S08, S09 and S10 were retired here and are not reused; S01, S02 and E01 were renamed to say view only. Not modelled: field-by-field column lists of the view lists, and viewing the part record, store record, store details for a part, stock records, MOS prices, part inspections and store-level documents, because the Help gives each of these as one view-and-modify procedure and they are modelled in ATN-EAM-MAT-36."
         steps:
-          - {id: S01, name: Materials information to view or modify, type: startEvent, lane: EAM_STOREKEEPER, ref: m_view, next: [S02]}
-          - {id: S02, name: "What to view or modify?", type: exclusiveGateway, lane: EAM_STOREKEEPER, ref: m_view, next: [{to: S03, label: Part record}, {to: S04, label: Store-level documents}, {to: S05, label: Store record}, {to: S06, label: Store details for a part}, {to: S07, label: Stock quantity}, {to: S09, label: "Part prices (MOS)"}, {to: S10, label: Part inspection}, {to: S11, label: Usage and demand}, {to: S12, label: Part details}, {to: S13, label: Stock levels}, {to: S14, label: Purchasing contracts}, {to: S15, label: Requisitions}, {to: S16, label: Open purchase orders}, {to: S17, label: PO history}, {to: S18, label: LIFO/FIFO stock values}, {to: S19, label: Where used}, {to: S20, label: Stock transactions}, {to: S21, label: Stock in transit}, {to: S22, label: Part reservations}, {to: S23, label: Parts by manufacturer}, {to: S24, label: Parts by supplier}]}
-          - {id: S03, name: "Select Materials > Parts, open the part, view or modify part information and click Save Record", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s01, notes: "Average, Last and Standard price can be updated here only when PRICELEV is P; updates are copied to Base Price. Track by Asset can be cleared only when no asset or profile is linked. A part cannot be deleted once linked to equipment, stocked, on a pick ticket or requisition, transacted, or reserved.", next: [E01]}
-          - {id: S04, name: "Select Materials > Parts, select the part, click the Stores tab, select a store and click Add/Edit Documents to view, edit, add or remove a document link and set print and copy options", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s02, notes: "Options: Print with Work Order, Copy to Work Order, Print with Purchase Order, Copy to Purchase Order. Click Save.", next: [E01]}
-          - {id: S05, name: "Select Materials > Setup > Stores, open the store, view or modify store details and click Save Record", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s03, notes: Price Type is editable only when PRICELEV is S. Price Code cannot change while store-to-store transactions are outstanding. A store with child stores or quantity on hand cannot be deleted., next: [E01]}
-          - {id: S06, name: "Select Materials > Parts, select the part, click the Stores tab, select the store, modify store information for the part and click Submit", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s04, notes: Price fields are hidden when PRICELEV is P. A price type change that affects Base Price with quantity on hand records an MPTC transaction. Preferred Supplier and Preferred Store are mutually exclusive., next: [E01]}
-          - {id: S07, name: "Select Materials > Parts, select the part, click the Stock tab, specify the new Qty. on Hand and click Submit", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s05, notes: "Only Qty. on Hand can be changed; Store, Bin, Price and Lot are protected.", next: [S08]}
-          - {id: S08, name: Create an approved stock transaction for the difference between the old and new quantity, type: serviceTask, lane: SYS_EAM, ref: m_view_s05, next: [E01]}
-          - {id: S09, name: "Select Materials > Parts, select the part, click the Prices tab, view or modify price information and click Submit", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s06, notes: "Used when multi-organization security (MOS) is on and PRICELEV is P; prices are then set on the Prices tab rather than the Record View (m_view_s01). Average, Last and Standard price can be updated only when PRICELEV is P. Price updates are copied to the part's base price in its organization.", next: [E01]}
-          - {id: S10, name: "Select Materials > Transactions > Part Inspections, open the inspection on the Record View tab, specify Status, Part Location, Inspection Qty., Rejected Qty., Reason for Return, Class, Inspected By and Date Inspected, and click Save Record", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s07, notes: "Status: Unfinished, Fully rejected, Partially Rejected or Approved. System fills Updated By and Date Updated.", next: [E01]}
+          - {id: S01, name: Materials information to view, type: startEvent, lane: EAM_STOREKEEPER, ref: m_view, next: [S02]}
+          - {id: S02, name: "What to view?", type: exclusiveGateway, lane: EAM_STOREKEEPER, ref: m_view, next: [{to: S11, label: Usage and demand}, {to: S12, label: Part details}, {to: S13, label: Stock levels}, {to: S14, label: Purchasing contracts}, {to: S15, label: Requisitions}, {to: S16, label: Open purchase orders}, {to: S17, label: PO history}, {to: S18, label: LIFO/FIFO stock values}, {to: S19, label: Where used}, {to: S20, label: Stock transactions}, {to: S21, label: Stock in transit}, {to: S22, label: Part reservations}, {to: S23, label: Parts by manufacturer}, {to: S24, label: Parts by supplier}]}
           - {id: S11, name: "Select Materials > Parts, select the part, click the Usage tab, click Generate Usage and view usage and demand by store and month", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s08, notes: "Usage = issues minus returns. Demand = outgoing minus incoming parts, adjusted for physical inventory.", next: [E01]}
           - {id: S12, name: "Select Materials > Parts, select the part, right-click the Record View and select View Part Details, specify the Store, view and click Close", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s09, next: [E01]}
           - {id: S13, name: "Select Materials > Parts, select the part and view stock levels on the Overview tab", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s10, next: [E01]}
@@ -2190,7 +2219,27 @@ areas:
           - {id: S22, name: "Select Materials > Parts, select the part, click the Stores tab, select the store, click View Parts Reserved, view work order reservations and click Close", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s19, notes: Reservations come from material lists or from reservations on a work order., next: [E01]}
           - {id: S23, name: "Select Materials > Overview > Manufacturer Part Numbers and view the parts", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s20, next: [E01]}
           - {id: S24, name: "Select Materials > Overview > Supplier Part Numbers and view the parts", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s21, next: [E01]}
-          - {id: E01, name: Materials information viewed or updated, type: endEvent, lane: EAM_STOREKEEPER, ref: m_view}
+          - {id: E01, name: Materials information viewed, type: endEvent, lane: EAM_STOREKEEPER, ref: m_view}
+      - id: ATN-EAM-MAT-36
+        name: Modify materials information
+        node_type: process
+        primary_role: EAM_STOREKEEPER
+        relevance: standard
+        status: l4-draft
+        doc: m_view
+        notes: "Modifies materials information through a 'What to modify?' gateway with one step per Help sub-topic: part record, store-level document links, store record, store details for a part, stock quantity (the system creates an approved stock transaction for the difference), part prices on the Prices tab under MOS, and part inspections (status Unfinished, Fully rejected, Partially Rejected or Approved). Each of these Help topics covers viewing and modifying the record in one procedure, so each step also stands for viewing that record. Split on 2026-11-28 from ATN-EAM-MAT-32, which keeps the view branches; MAT-32 steps S03, S04, S05, S06, S07, S08, S09 and S10 were retired there and their content moved here under the same step numbers. Not modelled: price type change transactions (MPTC, CORR) and R5FIFO handling beyond notes, document creation or upload (separate topic), part, store and stock record deletion rules beyond notes, and what happens to rejected parts after an inspection (the Help does not say)."
+        steps:
+          - {id: S01, name: Materials information to modify, type: startEvent, lane: EAM_STOREKEEPER, ref: m_view, next: [S02]}
+          - {id: S02, name: "What to modify?", type: exclusiveGateway, lane: EAM_STOREKEEPER, ref: m_view, next: [{to: S03, label: Part record}, {to: S04, label: Store-level documents}, {to: S05, label: Store record}, {to: S06, label: Store details for a part}, {to: S07, label: Stock quantity}, {to: S09, label: "Part prices (MOS)"}, {to: S10, label: Part inspection}]}
+          - {id: S03, name: "Select Materials > Parts, open the part, view or modify part information and click Save Record", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s01, notes: "Average, Last and Standard price can be updated here only when PRICELEV is P; updates are copied to Base Price. Track by Asset can be cleared only when no asset or profile is linked. A part cannot be deleted once linked to equipment, stocked, on a pick ticket or requisition, transacted, or reserved.", next: [E01]}
+          - {id: S04, name: "Select Materials > Parts, select the part, click the Stores tab, select a store and click Add/Edit Documents to view, edit, add or remove a document link and set print and copy options", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s02, notes: "Options: Print with Work Order, Copy to Work Order, Print with Purchase Order, Copy to Purchase Order. Click Save.", next: [E01]}
+          - {id: S05, name: "Select Materials > Setup > Stores, open the store, view or modify store details and click Save Record", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s03, notes: Price Type is editable only when PRICELEV is S. Price Code cannot change while store-to-store transactions are outstanding. A store with child stores or quantity on hand cannot be deleted., next: [E01]}
+          - {id: S06, name: "Select Materials > Parts, select the part, click the Stores tab, select the store, modify store information for the part and click Submit", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s04, notes: Price fields are hidden when PRICELEV is P. A price type change that affects Base Price with quantity on hand records an MPTC transaction. Preferred Supplier and Preferred Store are mutually exclusive., next: [E01]}
+          - {id: S07, name: "Select Materials > Parts, select the part, click the Stock tab, specify the new Qty. on Hand and click Submit", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s05, notes: "Only Qty. on Hand can be changed; Store, Bin, Price and Lot are protected.", next: [S08]}
+          - {id: S08, name: Create an approved stock transaction for the difference between the old and new quantity, type: serviceTask, lane: SYS_EAM, ref: m_view_s05, next: [E01]}
+          - {id: S09, name: "Select Materials > Parts, select the part, click the Prices tab, view or modify price information and click Submit", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s06, notes: "Used when multi-organization security (MOS) is on and PRICELEV is P; prices are then set on the Prices tab rather than the Record View (m_view_s01). Average, Last and Standard price can be updated only when PRICELEV is P. Price updates are copied to the part's base price in its organization.", next: [E01]}
+          - {id: S10, name: "Select Materials > Transactions > Part Inspections, open the inspection on the Record View tab, specify Status, Part Location, Inspection Qty., Rejected Qty., Reason for Return, Class, Inspected By and Date Inspected, and click Save Record", type: userTask, lane: EAM_STOREKEEPER, ref: m_view_s07, notes: "Status: Unfinished, Fully rejected, Partially Rejected or Approved. System fills Updated By and Date Updated.", next: [E01]}
+          - {id: E01, name: Materials information updated, type: endEvent, lane: EAM_STOREKEEPER, ref: m_view}
       - id: ATN-EAM-MAT-33
         name: Manage iProcure items
         node_type: process
@@ -12606,7 +12655,7 @@ areas:
         doc: upu01
         notes: "Installs the Attune EAM Upload Utility from SETUP.EXE: select the language, accept the licence, choose the folder, click Install and then Finish. .NET Framework 4.8.1 must be installed first. Source: the Octave Attune EAM Upload Utility guide, release 12.3.1. This L3 covers installation only. Connection set-up, uploading and saved mappings moved to ATN-EAM-UPU-02, ATN-EAM-UPU-03 and ATN-EAM-UPU-04 on 2026-11-28, and step IDs S08 to S22 and E02 are retired in this L3. Not modelled: nothing."
         steps:
-          - {id: S01, name: "Attune EAM Upload Utility must be installed (.NET Framework 4.8.1 is installed)", type: startEvent, lane: EAM_SYS_ADMIN, ref: upu01, next: [S02]}
+          - {id: S01, name: ".NET Framework 4.8.1 is installed", type: startEvent, lane: EAM_SYS_ADMIN, ref: upu01, next: [S02]}
           - {id: S02, name: "Select Start > Run and enter D:\\SETUP.EXE, then OK (substitute the drive if not D:)", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S03]}
           - {id: S03, name: Select the installation language and click OK, type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S04]}
           - {id: S04, name: "Click Next, accept the license agreement and click Next", type: userTask, lane: EAM_SYS_ADMIN, ref: upu01, next: [S05]}
