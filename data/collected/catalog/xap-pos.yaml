@@ -1,0 +1,195 @@
+# Process catalog -- licence sales between POSSE and the Dynamics 365 Commerce point of sale (XAP-POS).
+# Proposed 2026-12-01 from docs/superpowers/specs/2026-12-01-posse-d365-pos-licence-sales-design.md, approved by the owner
+# the same day. A licence applicant selects licence products in POSSE (public portal or counter); POSSE assesses the fees;
+# the Dynamics 365 Commerce Store Commerce app sells the matching products and takes the payment; the confirmation returns
+# to POSSE, which marks the fees paid. The sale reaches the Oracle General Ledger through the Commerce subledger
+# (XAP-FIN-COM-01, decision A7). Owner decisions 2026-12-01: Store Commerce app is the POS; products are selected in the
+# portal or at the counter; a payment confirmation per licence item returns to POSSE; POSSE masters the fee schedule and
+# Commerce headquarters holds a matching product per fee code. Refunds and voids are not modelled.
+# The hub is Azure Integration Services: a Microsoft product at one end and no Oracle end (app_connections.yaml rule).
+# Design proposal: a step is documented behaviour only where its note cites a Microsoft Learn article or a catalog row;
+# every other step is a proposal. Unreviewed.
+# Levels: L1 guide > L2 area > L3 process > L4 step
+
+guide:
+  id: XAP-POS
+  name: "Licence sales: POSSE and Dynamics 365 Commerce POS"
+  product: Cross-application (Computronix POSSE and Microsoft Dynamics 365 Commerce Store Commerce)
+  title: Licence fees assessed in POSSE and paid at the Dynamics 365 Commerce point of sale
+  target_release: unrecorded
+  source_release: unrecorded
+  source_doc: docs/superpowers/specs/2026-12-01-posse-d365-pos-licence-sales-design.md
+  source_part_no: not-applicable
+  source_file: none (design proposal)
+  target_index: not-applicable
+  version_note: >-
+    Proposal, 2026-12-01, with the owner decisions of that day (Store Commerce app as the POS, selection in the portal or
+    at the counter, a payment confirmation per licence item, POSSE masters the fee schedule). Payloads, schedules and the
+    fee-to-product mapping owner are not decided. Unreviewed.
+
+refs:
+  proposal:
+    title: "Licence sales: POSSE and the Dynamics 365 Commerce POS (design proposal, 2026-12-01)"
+    release: not-applicable
+    url: docs/superpowers/specs/2026-12-01-posse-d365-pos-licence-sales-design.md
+  posse_scope:
+    title: "POSSE PLS scope proposal"
+    release: not-applicable
+    url: docs/POSSE_Scope_Proposal.md
+  learn_store_commerce:
+    title: "Dynamics 365 Commerce: Store Commerce app"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/dev-itpro/store-commerce
+  learn_headless:
+    title: "Dynamics 365 Commerce: Get started with Headless Commerce Integration"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/dev-itpro/headless-commerce-integration
+  learn_csu_api:
+    title: "Dynamics 365 Commerce: Commerce Scale Unit customer and consumer APIs"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/dev-itpro/retail-server-customer-consumer-api
+  learn_cust_orders:
+    title: "Dynamics 365 Commerce: Customer orders in point of sale"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/customer-orders-overview
+  learn_pickup:
+    title: "Dynamics 365 Commerce: Process customer order pickups in POS"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/process-order-pickup-pos
+  learn_payments:
+    title: "Dynamics 365 Commerce: Omnichannel payments overview"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/omni-channel-payments
+  learn_cdx:
+    title: "Dynamics 365 Commerce: Commerce Data Exchange and channel communications"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/dev-itpro/define-retail-channel-communications-cdx
+  learn_products:
+    title: "Dynamics 365 Commerce: Assortment management (products, released products and assortments to channels)"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/assortments
+  ais:
+    title: "Azure Integration Services: API Management, Logic Apps, Service Bus, Event Grid, Data Factory"
+    release: unrecorded
+    url: https://learn.microsoft.com/en-us/azure/logic-apps/azure-integration-services-choose-capabilities
+
+areas:
+- id: XAP-POS-PRD
+  name: "Product master: POSSE licence fee types as Commerce products"
+  chapter: 1
+  processes:
+  - id: XAP-POS-PRD-01
+    name: "Publish POSSE licence fee types as Commerce products"
+    node_type: process
+    primary_role: DATA_STEWARD
+    relevance: review
+    relevance_note: "Proposal (owner decisions 2026-12-01). Design only; not documented behaviour of either product unless a step note cites a Learn article or a catalog row."
+    status: l4-draft
+    notes: >-
+      POSSE masters the licence fee schedule (owner decision 2026-12-01); Commerce headquarters holds a matching released
+      product per fee code, priced and assorted to the counter store, so the POS can sell it. Who owns the fee-to-product
+      mapping and where it is kept (question 1), whether non-stocked service products are set up (question 6) and the tax
+      treatment of licence fees in Commerce (question 7) are open. Unreviewed.
+    steps:
+      - {id: S01, name: "A licence fee type is added, repriced or retired in the POSSE fee schedule", type: startEvent, lane: POSSE_USER, ref: posse_scope,
+         notes: "Proposal. POSSE masters the fee schedule (owner decision 2026-12-01); POS-PLS-LIC-01 has no published steps.", next: [S02]}
+      - {id: S02, name: "POSSE publishes the fee code, name, price, tax treatment and effective dates", type: serviceTask, lane: SYS_POSSE, ref: proposal,
+         notes: "Proposal. The tax treatment of licence fees in Commerce, so the POS adds no sales tax to an exempt fee, is question 7.", next: [S03]}
+      - {id: S03, name: "Azure Integration Services looks up the fee code in the fee-to-product mapping", type: serviceTask, lane: SYS_AIS, ref: ais,
+         notes: "Proposal. Who owns the mapping, and whether it is kept in AIS, POSSE or Commerce headquarters, is question 1.", next: [S04]}
+      - {id: S04, name: "Is the fee code mapped to a Commerce product?", type: exclusiveGateway, lane: SYS_AIS, ref: proposal,
+         notes: "Proposal.", next: [{to: S07, label: "No"}, {to: S05, label: "Yes"}]}
+      - {id: S05, name: "Commerce headquarters creates or updates the released product (a service, non-stocked product), its price and its assortment to the counter store", type: serviceTask, lane: SYS_D365, ref: learn_products,
+         notes: "Documented (Learn, Assortment management: a product must be released before it can be sold in the channel, and assortments set which products each store carries). The catalog row is D365-COM-MPS-01. Whether non-stocked service products are set up is question 6.", next: [S06]}
+      - {id: S06, name: "Commerce Data Exchange sends the product and price to the channel database with the next download job", type: serviceTask, lane: SYS_D365, ref: learn_cdx,
+         notes: "Documented (Learn, Commerce Data Exchange: scheduled download jobs send headquarters data to the channel database).", next: [E01]}
+      - {id: S07, name: "Add the fee-to-product mapping, or confirm that a new Commerce product is needed", type: userTask, lane: DATA_STEWARD, ref: proposal,
+         notes: "Proposal. The flow resumes with the mapping lookup once the mapping exists.", next: [S03]}
+      - {id: E01, name: "The licence product can be sold at the POS", type: endEvent, lane: SYS_POS, ref: proposal,
+         notes: "Proposal."}
+
+- id: XAP-POS-SAL
+  name: "Licence sale: fees assessed in POSSE, paid at the Store Commerce POS"
+  chapter: 2
+  processes:
+  - id: XAP-POS-SAL-01
+    name: "Pay for licence products selected in POSSE at the POS"
+    node_type: process
+    primary_role: STORE_CASHIER
+    relevance: review
+    relevance_note: "Proposal (owner decisions 2026-12-01). Design only; not documented behaviour of either product unless a step note cites a Learn article or a catalog row."
+    status: l4-draft
+    notes: >-
+      The fee lines assessed in POSSE become a Commerce customer order for pick-up at the counter store; the cashier recalls
+      it in Store Commerce, takes the payment, and the confirmation per fee line returns to POSSE through Azure Integration
+      Services. The sale posts to the Oracle General Ledger through the Commerce subledger (XAP-FIN-COM-01) and is left out
+      of the POSSE subledger summary (XAP-FIN-POS-01). Whether the Scale Unit order path or a direct sale at the POS is used
+      (question 2), how the confirmation reaches POSSE (question 3) and the licence counter's store, register and tenders
+      (question 5) are open. Refunds and voids are not modelled (question 4). Unreviewed.
+    steps:
+      - {id: S01, name: "A licence application has its fees assessed in POSSE, selected by the applicant in the public portal or by staff at the counter", type: startEvent, lane: POSSE_USER, ref: posse_scope,
+         notes: "Proposal. Paying fees in the portal is named as a capability (POS-PLS-PRT-01); POS-PLS-LIC-01 has no published steps.", next: [S02]}
+      - {id: S02, name: "POSSE sends the fee lines (fee code, quantity, amount), the applicant and the POSSE application reference", type: serviceTask, lane: SYS_POSSE, ref: proposal,
+         notes: "Proposal.", next: [S03]}
+      - {id: S03, name: "Azure Integration Services maps each fee code to its Commerce product and the applicant to a Commerce customer", type: serviceTask, lane: SYS_AIS, ref: ais,
+         notes: "Proposal. The fee-to-product mapping is kept as XAP-POS-PRD-01 publishes it (question 1).", next: [S04]}
+      - {id: S04, name: "Every line mapped and the customer found or created?", type: exclusiveGateway, lane: SYS_AIS, ref: proposal,
+         notes: "Proposal.", next: [{to: S16, label: "No"}, {to: S05, label: "Yes"}]}
+      - {id: S05, name: "Azure Integration Services creates a customer order for pick-up at the counter store through the Commerce Scale Unit headless APIs (cart, lines, customer, pick-up at store, checkout), carrying the POSSE reference", type: serviceTask, lane: SYS_AIS, ref: learn_headless,
+         notes: "The API path is documented (Learn, Headless Commerce integration; the Scale Unit customer and consumer APIs, learn_csu_api). Its use here is a proposal: whether this order path or a direct sale at the POS is used is question 2.", next: [S06]}
+      - {id: S06, name: "The applicant comes to the counter with the POSSE reference", type: manualTask, lane: CUSTOMER, ref: proposal,
+         notes: "Proposal.", next: [S07]}
+      - {id: S07, name: "Recall the order in Store Commerce by reference or customer and select Pickup & checkout", type: userTask, lane: STORE_CASHIER, ref: learn_pickup,
+         notes: "Documented (Learn, Process customer order pickups in POS).", next: [S08]}
+      - {id: S08, name: "Take the payment: card on the payment terminal, cash, or another tender set up for the store", type: userTask, lane: STORE_CASHIER, ref: learn_payments,
+         notes: "Documented (Learn, Omnichannel payments overview). Which store, register and hardware profile the licence counter uses, and whether cash is accepted there, is question 5.", next: [S09]}
+      - {id: S09, name: "Payment approved?", type: exclusiveGateway, lane: STORE_CASHIER, ref: learn_payments,
+         notes: "Documented (Learn, Omnichannel payments overview: the payment is authorised before the transaction completes).", next: [{to: E02, label: "No"}, {to: S10, label: "Yes"}]}
+      - {id: S10, name: "Store Commerce completes the transaction, invoices the picked-up lines and prints or emails the receipt", type: serviceTask, lane: SYS_POS, ref: learn_pickup,
+         notes: "Documented (Learn, Process customer order pickups in POS; Store Commerce app, learn_store_commerce).", next: [S11]}
+      - {id: S11, name: "The transaction is uploaded to Commerce headquarters by the P-job and posts in the statement, to XAP-FIN-COM-01", type: serviceTask, lane: SYS_D365, ref: learn_cdx,
+         notes: "Documented (Learn, Commerce Data Exchange: the P-job uploads channel transactions to headquarters). Statement posting is XAP-FIN-COM-01; fees paid at the POS are left out of the POSSE subledger summary (XAP-FIN-POS-01) so they are not counted twice.", next: [S12]}
+      - {id: S12, name: "Azure Integration Services reads the completed order and sends POSSE a confirmation per fee line: receipt number, amount, tender, date and store", type: serviceTask, lane: SYS_AIS, ref: ais,
+         notes: "Proposal. Whether the confirmation is event-driven from the Scale Unit or read after the P-job uploads it is question 3; it sets the latency the counter staff see.", next: [S13]}
+      - {id: S13, name: "POSSE matches the confirmation to the application's fee lines", type: serviceTask, lane: SYS_POSSE, ref: proposal,
+         notes: "Proposal.", next: [S14]}
+      - {id: S14, name: "Every line matched?", type: exclusiveGateway, lane: SYS_POSSE, ref: proposal,
+         notes: "Proposal.", next: [{to: S17, label: "No"}, {to: S15, label: "Yes"}]}
+      - {id: S15, name: "POSSE marks the fees paid and the licence continues in POSSE", type: serviceTask, lane: SYS_POSSE, ref: posse_scope,
+         notes: "Proposal. POS-PLS-LIC-01 (licence issuance) has no published steps.", next: [E01]}
+      - {id: S16, name: "Correct the application or the fee-to-product mapping from the exception, so the fee lines can be sent again", type: userTask, lane: POSSE_USER, ref: proposal,
+         notes: "Proposal.", next: [S02]}
+      - {id: S17, name: "Reconcile the unmatched confirmation lines to the application by hand", type: userTask, lane: POSSE_USER, ref: proposal,
+         notes: "Proposal.", next: [S15]}
+      - {id: E01, name: "Licence fees paid at the POS and recorded in POSSE", type: endEvent, lane: SYS_POSSE, ref: proposal,
+         notes: "Proposal."}
+      - {id: E02, name: "Licence fees unpaid; the order stays open (XAP-POS-SAL-02 if it expires)", type: endEvent, lane: STORE_CASHIER, ref: proposal,
+         notes: "Proposal. The applicant may pay later; XAP-POS-SAL-02 cancels the order once it passes the POSSE expiry."}
+
+  - id: XAP-POS-SAL-02
+    name: "Cancel an unpaid licence order"
+    node_type: process
+    primary_role: POSSE_USER
+    relevance: review
+    relevance_note: "Proposal (owner decisions 2026-12-01). Design only; not documented behaviour of either product unless a step note cites a Learn article or a catalog row."
+    status: l4-draft
+    notes: >-
+      An order left unpaid past the POSSE expiry, or whose application is withdrawn, is cancelled in Commerce so no order
+      stays open against the applicant. Cancelling through the Scale Unit API is a proposal; cancelling at the POS with Recall
+      order and Cancel is documented. A deposit taken on the order is not refunded here: refunds, voids and deposits are not
+      modelled (question 4). Unreviewed.
+    steps:
+      - {id: S01, name: "A licence order is unpaid past the POSSE expiry, or the application is withdrawn in POSSE", type: startEvent, lane: POSSE_USER, ref: proposal,
+         notes: "Proposal.", next: [S02]}
+      - {id: S02, name: "POSSE sends the cancellation with the POSSE reference", type: serviceTask, lane: SYS_POSSE, ref: proposal,
+         notes: "Proposal.", next: [S03]}
+      - {id: S03, name: "Azure Integration Services cancels the Commerce customer order through the Scale Unit API, or a cashier cancels it with Recall order and Cancel when the API path is not used", type: serviceTask, lane: SYS_AIS, ref: learn_cust_orders,
+         notes: "The POS cancel is documented (Learn, Customer orders in point of sale). The API cancel is a proposal and depends on question 2.", next: [S04]}
+      - {id: S04, name: "Was a deposit taken on the order?", type: exclusiveGateway, lane: SYS_POS, ref: learn_cust_orders,
+         notes: "Documented (Learn, Customer orders in point of sale: a customer order can carry a deposit).", next: [{to: S05, label: "No"}, {to: E02, label: "Yes"}]}
+      - {id: S05, name: "Azure Integration Services confirms the cancellation to POSSE", type: serviceTask, lane: SYS_AIS, ref: ais,
+         notes: "Proposal.", next: [E01]}
+      - {id: E01, name: "The fee stays unpaid in POSSE and no Commerce order remains open", type: endEvent, lane: SYS_POSSE, ref: proposal,
+         notes: "Proposal."}
+      - {id: E02, name: "Deposit refund not modelled: recorded as a gap", type: endEvent, lane: SYS_POS, ref: proposal,
+         notes: "Proposal. Refunds, voids and deposits on cancelled orders are not modelled (question 4) and are needed before go-live."}

@@ -133,9 +133,85 @@ areas:
       - {id: S09, name: "Record the exceptions and the corrective actions with their owners and due dates, then sign and file the attestation", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [E02]}
       - {id: E01, name: "The integration is attested for the month", type: endEvent, lane: PROCESS_OWNER, ref: attest}
       - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
+- id: XAP-ATT-POS
+  name: "Attest the XAP-POS integrations monthly"
+  chapter: 2
+  processes:
+  - id: XAP-ATT-POS-01
+    name: "Attest monthly: Publish POSSE licence fee types as Commerce products"
+    node_type: process
+    primary_role: PROCESS_OWNER
+    relevance: review
+    relevance_note: "Owner direction 2026-11-12: a monthly integration attestation for XAP-POS-PRD-01. Generated; the run report, checks and attesting owner are to confirm. Unreviewed."
+    status: l4-draft
+    attests: XAP-POS-PRD-01
+    notes: >-
+      Validates XAP-POS-PRD-01 Publish POSSE licence fee types as Commerce products (Product master: POSSE licence fee types as Commerce products) each month: Azure Integration Services reports the runs, the records are reconciled
+      between POSSE, Dynamics 365 Commerce and Dynamics 365 Store Commerce POS and Commerce Scale Unit, failures become incidents, and the process owner attests that the
+      integration ran completely and accurately. Unreviewed.
+    steps:
+      - {id: S01, name: "Month end: the attestation of XAP-POS-PRD-01 is due", type: startEvent, lane: SYS_ITSM, ref: attest, next: [S02]}
+      - {id: S02, name: "Produce the month's run report: runs, records sent and received, failures and retries", type: serviceTask, lane: SYS_AIS, ref: attest, next: [S03]}
+      - {id: S03, name: "Reconcile the record counts and control totals between POSSE, Dynamics 365 Commerce and Dynamics 365 Store Commerce POS and Commerce Scale Unit", type: userTask, lane: SUPPORT_ANALYST, ref: attest, next: [S04]}
+      - {id: S04, name: "Are there unresolved failures or differences?", type: exclusiveGateway, lane: SUPPORT_ANALYST, ref: attest, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Raise an incident for each unresolved failure or difference (ITSM-SVM-INC-01) and list it on the attestation", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S06]}
+      - {id: S06, name: "Review the run report, the reconciliation and any open incidents", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [S07]}
+      - {id: S07, name: "Did the integration run completely and accurately for the month?", type: exclusiveGateway, lane: PROCESS_OWNER, ref: attest, next: [{to: S08, label: "Yes"}, {to: S09, label: "No, with exceptions"}]}
+      - {id: S08, name: "Sign the attestation and file it with the month's evidence", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [E01]}
+      - {id: S09, name: "Record the exceptions and the corrective actions with their owners and due dates, then sign and file the attestation", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [E02]}
+      - {id: E01, name: "The integration is attested for the month", type: endEvent, lane: PROCESS_OWNER, ref: attest}
+      - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
+  - id: XAP-ATT-POS-02
+    name: "Attest monthly: Pay for licence products selected in POSSE at the POS"
+    node_type: process
+    primary_role: PROCESS_OWNER
+    relevance: review
+    relevance_note: "Owner direction 2026-11-12: a monthly integration attestation for XAP-POS-SAL-01. Generated; the run report, checks and attesting owner are to confirm. Unreviewed."
+    status: l4-draft
+    attests: XAP-POS-SAL-01
+    notes: >-
+      Validates XAP-POS-SAL-01 Pay for licence products selected in POSSE at the POS (Licence sale: fees assessed in POSSE, paid at the Store Commerce POS) each month: Azure Integration Services reports the runs, the records are reconciled
+      between POSSE, Dynamics 365 Store Commerce POS and Commerce Scale Unit and Dynamics 365 Commerce, failures become incidents, and the process owner attests that the
+      integration ran completely and accurately. Unreviewed.
+    steps:
+      - {id: S01, name: "Month end: the attestation of XAP-POS-SAL-01 is due", type: startEvent, lane: SYS_ITSM, ref: attest, next: [S02]}
+      - {id: S02, name: "Produce the month's run report: runs, records sent and received, failures and retries", type: serviceTask, lane: SYS_AIS, ref: attest, next: [S03]}
+      - {id: S03, name: "Reconcile the record counts and control totals between POSSE, Dynamics 365 Store Commerce POS and Commerce Scale Unit and Dynamics 365 Commerce", type: userTask, lane: SUPPORT_ANALYST, ref: attest, next: [S04]}
+      - {id: S04, name: "Are there unresolved failures or differences?", type: exclusiveGateway, lane: SUPPORT_ANALYST, ref: attest, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Raise an incident for each unresolved failure or difference (ITSM-SVM-INC-01) and list it on the attestation", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S06]}
+      - {id: S06, name: "Review the run report, the reconciliation and any open incidents", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [S07]}
+      - {id: S07, name: "Did the integration run completely and accurately for the month?", type: exclusiveGateway, lane: PROCESS_OWNER, ref: attest, next: [{to: S08, label: "Yes"}, {to: S09, label: "No, with exceptions"}]}
+      - {id: S08, name: "Sign the attestation and file it with the month's evidence", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [E01]}
+      - {id: S09, name: "Record the exceptions and the corrective actions with their owners and due dates, then sign and file the attestation", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [E02]}
+      - {id: E01, name: "The integration is attested for the month", type: endEvent, lane: PROCESS_OWNER, ref: attest}
+      - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
+  - id: XAP-ATT-POS-03
+    name: "Attest monthly: Cancel an unpaid licence order"
+    node_type: process
+    primary_role: PROCESS_OWNER
+    relevance: review
+    relevance_note: "Owner direction 2026-11-12: a monthly integration attestation for XAP-POS-SAL-02. Generated; the run report, checks and attesting owner are to confirm. Unreviewed."
+    status: l4-draft
+    attests: XAP-POS-SAL-02
+    notes: >-
+      Validates XAP-POS-SAL-02 Cancel an unpaid licence order (Licence sale: fees assessed in POSSE, paid at the Store Commerce POS) each month: Azure Integration Services reports the runs, the records are reconciled
+      between POSSE and Dynamics 365 Store Commerce POS and Commerce Scale Unit, failures become incidents, and the process owner attests that the
+      integration ran completely and accurately. Unreviewed.
+    steps:
+      - {id: S01, name: "Month end: the attestation of XAP-POS-SAL-02 is due", type: startEvent, lane: SYS_ITSM, ref: attest, next: [S02]}
+      - {id: S02, name: "Produce the month's run report: runs, records sent and received, failures and retries", type: serviceTask, lane: SYS_AIS, ref: attest, next: [S03]}
+      - {id: S03, name: "Reconcile the record counts and control totals between POSSE and Dynamics 365 Store Commerce POS and Commerce Scale Unit", type: userTask, lane: SUPPORT_ANALYST, ref: attest, next: [S04]}
+      - {id: S04, name: "Are there unresolved failures or differences?", type: exclusiveGateway, lane: SUPPORT_ANALYST, ref: attest, next: [{to: S05, label: "Yes"}, {to: S06, label: "No"}]}
+      - {id: S05, name: "Raise an incident for each unresolved failure or difference (ITSM-SVM-INC-01) and list it on the attestation", type: userTask, lane: SUPPORT_ANALYST, ref: itil18, next: [S06]}
+      - {id: S06, name: "Review the run report, the reconciliation and any open incidents", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [S07]}
+      - {id: S07, name: "Did the integration run completely and accurately for the month?", type: exclusiveGateway, lane: PROCESS_OWNER, ref: attest, next: [{to: S08, label: "Yes"}, {to: S09, label: "No, with exceptions"}]}
+      - {id: S08, name: "Sign the attestation and file it with the month's evidence", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [E01]}
+      - {id: S09, name: "Record the exceptions and the corrective actions with their owners and due dates, then sign and file the attestation", type: userTask, lane: PROCESS_OWNER, ref: attest, next: [E02]}
+      - {id: E01, name: "The integration is attested for the month", type: endEvent, lane: PROCESS_OWNER, ref: attest}
+      - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
 - id: XAP-ATT-EAM
   name: "Attest the XAP-EAM integrations monthly"
-  chapter: 2
+  chapter: 3
   processes:
   - id: XAP-ATT-EAM-01
     name: "Attest monthly: Option A: requisition to paid invoice, received in Oracle"
@@ -211,7 +287,7 @@ areas:
       - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
 - id: XAP-ATT-FIN
   name: "Attest the XAP-FIN integrations monthly"
-  chapter: 3
+  chapter: 4
   processes:
   - id: XAP-ATT-FIN-01
     name: "Attest monthly: Post store and online sales to the Commerce subledger"
@@ -383,7 +459,7 @@ areas:
       - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
 - id: XAP-ATT-UKG
   name: "Attest the XAP-UKG integrations monthly"
-  chapter: 4
+  chapter: 5
   processes:
   - id: XAP-ATT-UKG-01
     name: "Attest monthly: Send worker, assignment and organization changes from Oracle HCM to UKG"
@@ -507,7 +583,7 @@ areas:
       - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
 - id: XAP-ATT-SVC
   name: "Attest the XAP-SVC integrations monthly"
-  chapter: 5
+  chapter: 6
   processes:
   - id: XAP-ATT-SVC-01
     name: "Attest monthly: Create an Octave EAM service request from a Dynamics 365 case"
@@ -583,7 +659,7 @@ areas:
       - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
 - id: XAP-ATT-RPT
   name: "Attest the XAP-RPT integrations monthly"
-  chapter: 6
+  chapter: 7
   processes:
   - id: XAP-ATT-RPT-01
     name: "Attest monthly: Land Oracle Fusion Cloud extracts in Bronze"
@@ -1259,7 +1335,7 @@ areas:
       - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
 - id: XAP-ATT-PPM
   name: "Attest the XAP-PPM integrations monthly"
-  chapter: 7
+  chapter: 8
   processes:
   - id: XAP-ATT-PPM-01
     name: "Attest monthly: Create the project in Oracle and publish it to PPM"
@@ -1431,7 +1507,7 @@ areas:
       - {id: E02, name: "The integration is attested with exceptions to follow up", type: endEvent, lane: PROCESS_OWNER, ref: attest}
 - id: XAP-ATT-IAM
   name: "Attest the XAP-IAM integrations monthly"
-  chapter: 8
+  chapter: 9
   processes:
   - id: XAP-ATT-IAM-01
     name: "Attest monthly: Sign in to an application through Entra ID"
