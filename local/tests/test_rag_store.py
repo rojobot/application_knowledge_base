@@ -58,6 +58,17 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(s.keyword_search("accrual", 5)[0][0], rid)
         self.assertEqual(s.keyword_search("!!!", 5), [])
 
+    def test_keyword_search_ignores_function_words(self):
+        # "how are ... set up" must not outrank the chunk that has the content words
+        s = self.open()
+        s.set_embedder("fake", self.e.model_id, self.e.dim)
+        cs = [mk("a#1", "accrual rules", ["X-1"]),
+              mk("a#2", "how are the plans set up and how are they used once they are up", ["X-2"])]
+        s.replace_file("catalog/a.yaml", "sha1", cs, self.vecs(cs), [])
+        self.assertEqual(s.chunk(s.keyword_search("how are accrual rules set up", 5)[0][0]).id, "a#1")
+        # a query of function words only still searches them
+        self.assertEqual([s.chunk(r).id for r, _ in s.keyword_search("how are they", 5)], ["a#2"])
+
     def test_replacing_a_file_removes_its_old_chunks(self):
         s, _ = self.filled()
         new = [mk("a#3", "carryover", ["X-3"])]

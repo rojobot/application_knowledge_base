@@ -37,6 +37,14 @@ CREATE INDEX IF NOT EXISTS artifacts_item ON artifacts(item_id);
 CREATE INDEX IF NOT EXISTS artifacts_source ON artifacts(source_path);
 CREATE VIRTUAL TABLE IF NOT EXISTS fts_chunks USING fts5(heading_path, text);
 """
+# English function words left out of the keyword query, so "how are accrual rules set up" ranks on its content words.
+# Content words that are common in REX ("set", "plan", "absence") are not listed: they still carry meaning.
+STOPWORDS = frozenset("""
+a an the and or but if of at by for with from in into on onto off out up down over under to as than then so
+is are was were be been being am do does did done doing have has had having can could will would shall should may
+might must how what when where which who whom whose why this that these those there here it its i me my we our
+you your he him his she her they them their not no
+""".split())
 _COLS = ("id", "kind", "source_path", "source_sha", "heading_path", "guide", "part_no", "release",
          "printed_pages", "pdf_pages", "url", "flags", "text")
 
@@ -222,8 +230,11 @@ class Store:
             (sqlite_vec.serialize_float32(vector), int(k)))]
 
     def keyword_search(self, query: str, k: int, extra: tuple[str, ...] | list[str] = ()) -> list[tuple[int, float]]:
-        """BM25 over the words of the query, OR the `extra` words or phrases (synonyms; a phrase must match whole)."""
-        terms = [f'"{t}"' for t in re.findall(r"\w+", query)]
+        """BM25 over the words of the query, OR the `extra` words or phrases (synonyms; a phrase must match whole).
+        Function words (STOPWORDS) are dropped unless the query has nothing else."""
+        words = re.findall(r"\w+", query)
+        words = [w for w in words if w.lower() not in STOPWORDS] or words
+        terms = [f'"{t}"' for t in words]
         for phrase in extra:
             words = re.findall(r"\w+", phrase)
             if words:
