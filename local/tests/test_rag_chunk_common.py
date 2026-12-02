@@ -41,6 +41,11 @@ class Ids(unittest.TestCase):
         text = "See ABS-PLN-01/S02 then ATN-EAM and ABS-PLN-01; ignore G34709-01 and ABS-PLN-01 again"
         self.assertEqual(common.ids_in_text(text, known), ["ABS-PLN-01/S02", "ATN-EAM", "ABS-PLN-01"])
 
+    def test_step_ids_with_a_letter_suffix_are_whole_refs(self):
+        # c2c.yaml has a step S02a; it must match as one step ID, not fall back to its process ID
+        self.assertEqual(common.ITEM_REF.findall("at C2C-ABC-01/S02a and C2C-ABC-01/S02"),
+                         ["C2C-ABC-01/S02a", "C2C-ABC-01/S02"])
+
     def test_placeholder_and_file_code(self):
         self.assertTrue(common.is_placeholder("  Steps are to be  completed. "))
         self.assertTrue(common.is_placeholder("\n"))

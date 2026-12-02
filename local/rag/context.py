@@ -12,7 +12,7 @@ from rag.parsers.common import file_code, normalise, sha256_file
 
 
 # Bump when a parser changes what it emits, so the next normal ingest re-parses every file (no --rebuild needed).
-PARSER_VERSION = "2-l4-step"
+PARSER_VERSION = "3-step-letter-suffix"
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from rag.chunk import Chunk, SourceFile
 
-ITEM_REF = re.compile(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?:/[A-Z]\d+)?\b")
+ITEM_REF = re.compile(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?:/[A-Z]\d+[a-z]?)?\b")  # step IDs may end in a letter (S02a)
 PLACEHOLDERS = frozenset({"steps are to be completed."})
 MIN_TOKENS = 150
 MAX_TOKENS = 800
