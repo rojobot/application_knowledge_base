@@ -1,12 +1,30 @@
 name: ci
 on: [push, pull_request]
 jobs:
-  test:
+  # The server (FastAPI) tests run on in-memory SQLite; the package and its dev extras are defined in server/.
+  server:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install -e ".[dev]"
-      - run: python -m pytest tests/server_api -q
+          cache: pip
+      - run: cd server && python -m pip install -e ".[dev]"
+      - run: cd server && python -m pytest tests -q
+  # A fast local tier that passes on a clean checkout (no git-ignored data folders): ID check, layout, export guard,
+  # YAML loader and the vector-index store and search. The full local suite needs the data folders and runs on the
+  # workstation.
+  local-fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install pytest==8.3.5 PyYAML==6.0.2 openpyxl==3.1.5 pypdf==6.19.0
+      - run: cd local && python generator/id_check.py
+      - run: >-
+          cd local && python -m pytest -q tests/test_layout_placement.py tests/test_rex_export.py
+          tests/test_yaml_loader.py tests/test_rag_store.py tests/test_rag_search.py tests/test_rag_synonyms.py
