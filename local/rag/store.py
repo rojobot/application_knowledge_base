@@ -43,7 +43,7 @@ STOPWORDS = frozenset("""
 a an the and or but if of at by for with from in into on onto off out up down over under to as than then so
 is are was were be been being am do does did done doing have has had having can could will would shall should may
 might must how what when where which who whom whose why this that these those there here it its i me my we our
-you your he him his she her they them their not no
+you your he him his she her they them their
 """.split())
 _COLS = ("id", "kind", "source_path", "source_sha", "heading_path", "guide", "part_no", "release",
          "printed_pages", "pdf_pages", "url", "flags", "text")

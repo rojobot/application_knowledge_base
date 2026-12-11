@@ -69,6 +69,15 @@ class StoreTests(unittest.TestCase):
         # a query of function words only still searches them
         self.assertEqual([s.chunk(r).id for r, _ in s.keyword_search("how are they", 5)], ["a#2"])
 
+    def test_keyword_search_keeps_negation(self):
+        # "no" and "not" change the meaning, so they stay in the query
+        s = self.open()
+        s.set_embedder("fake", self.e.model_id, self.e.dim)
+        cs = [mk("a#1", "invoices matched to receipts", ["X-1"]),
+              mk("a#2", "invoices not matched to receipts", ["X-2"])]
+        s.replace_file("catalog/a.yaml", "sha1", cs, self.vecs(cs), [])
+        self.assertEqual(s.chunk(s.keyword_search("invoices not matched", 5)[0][0]).id, "a#2")
+
     def test_replacing_a_file_removes_its_old_chunks(self):
         s, _ = self.filled()
         new = [mk("a#3", "carryover", ["X-3"])]
