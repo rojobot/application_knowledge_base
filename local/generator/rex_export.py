@@ -323,8 +323,8 @@ def export(out: Path, repo: Path = REPO, commit: str | None = None, check=check_
                     raise ExportError(f"answer columns remain in the fit-gap copy: {rel} ({'; '.join(left)})")
             else:
                 shutil.copyfile(path, target)
-            data = target.read_bytes()
-            files.append({"path": rel.as_posix(), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+            blob = target.read_bytes()
+            files.append({"path": rel.as_posix(), "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()})
         hits = []
         for f in files:
             if PurePosixPath(f["path"]).suffix.lower() in TEXT_TYPES | OFFICE_TYPES:
