@@ -58,9 +58,23 @@ def load_yaml(source):
 UNASSIGNED = "UNASSIGNED"
 
 
+_APPS_CACHE: dict = {}
+
+
+def _applications_doc() -> dict:
+    """data/collected/applications.yaml, parsed once and reused until the file changes (path, size and mtime). The
+    viewer asks for a module's folder once per module and role; parsing the file each time made a reload take minutes.
+    Read-only: callers must not change the returned document."""
+    st = APPLICATIONS.stat()
+    key = (str(APPLICATIONS), st.st_size, st.st_mtime_ns)
+    if _APPS_CACHE.get("key") != key:
+        _APPS_CACHE.update(key=key, doc=load_yaml(APPLICATIONS) or {})
+    return _APPS_CACHE["doc"]
+
+
 def _placement(module_id: str):
     """(application ID, pillar ID) that list the module in data/collected/applications.yaml, or (None, None)."""
-    doc = yaml.safe_load(APPLICATIONS.read_text(encoding="utf-8")) or {}
+    doc = _applications_doc()
     module = module_id.upper()
     for app in doc.get("applications") or []:
         for pillar in app.get("pillars") or []:
@@ -76,7 +90,7 @@ def application_of(module_id: str) -> str:
 
 def application_name(application_id: str) -> str:
     """Display name of an application in data/collected/applications.yaml, or the id when it is not listed."""
-    doc = yaml.safe_load(APPLICATIONS.read_text(encoding="utf-8")) or {}
+    doc = _applications_doc()
     for app in doc.get("applications") or []:
         if app.get("id") == application_id:
             return app.get("name") or application_id
