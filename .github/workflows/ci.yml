@@ -10,7 +10,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: cd server && python -m pip install -e ".[dev]"
+      - run: cd server && python -m pip install -c constraints-ci.txt -e ".[dev]"
       - run: cd server && python -m pytest tests -q
   # A fast local tier that passes on a clean checkout (no git-ignored data folders): ID check, layout, export guard,
   # YAML loader and the vector-index store and search. The full local suite needs the data folders and runs on the
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: python -m pip install pytest==8.3.5 PyYAML==6.0.2 openpyxl==3.1.5 pypdf==6.19.0
+      - run: python -m pip install pytest==8.3.5 PyYAML==6.0.2 openpyxl==3.1.5 pypdf==6.19.0 sqlite-vec==0.1.9
       - run: cd local && python generator/id_check.py
       - run: >-
           cd local && python -m pytest -q tests/test_layout_placement.py tests/test_rex_export.py
