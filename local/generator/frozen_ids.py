@@ -34,7 +34,12 @@ def retired_ids(path: Path = RETIRED) -> set[str]:
     return set(((load_yaml(Path(path)) or {}).get("retired") or {}).keys())
 
 
+def missing_ids(previous: set[str], current: set[str], retired: set[str]) -> list[str]:
+    """Published IDs that are gone from the current set and not in the retirement record."""
+    return sorted(previous - current - retired)
+
+
 def id_problems(previous: set[str], current: set[str], retired: set[str]) -> list[str]:
-    gone = [f"{i}: published before, now missing, and not in {RETIRED_NAME}" for i in previous - current - retired]
+    gone = [f"{i}: published before, now missing, and not in {RETIRED_NAME}" for i in missing_ids(previous, current, retired)]
     reused = [f"{i}: retired in {RETIRED_NAME} and must not be reused" for i in current & retired]
     return sorted(gone + reused)

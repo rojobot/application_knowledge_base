@@ -22,14 +22,38 @@ ROLES = "data/collected/roles/oracle_roles.yaml"
 ID_FILES = ("data/collected/applications.yaml", "data/collected/discovery.yaml", "data/collected/pillars")
 
 
+LEGACY_ROOT = ("answers", "facts", "prefill", "source", "dist", "archive", "reviews", "sprints", "policy",
+               "uploads")   # .gitignore "Legacy root layout"
+
+
+def _private_reason(parts: tuple[str, ...]) -> str | None:
+    """Mirror of .gitignore, on path names only. Top-level question YAMLs under questionnaires/ are tracked."""
+    low = tuple(x.lower() for x in parts)
+    if low[-1] == ".env" or low[-1].startswith(".env."):
+        return ".env files are never committed"
+    why = "working papers stay in git-ignored folders"
+    if low[0] == "questionnaires":
+        return None if len(low) == 2 and low[1].endswith(".yaml") else why
+    if low[0] in LEGACY_ROOT and len(low) > 1:
+        return why
+    if low[:2] == ("data", "uploaded") and len(low) > 2:
+        return None if low[2:] == (".gitkeep",) else why
+    if low[:2] == ("data", "index") and len(low) > 2:
+        return why
+    if low[:2] == ("data", "collected") and len(low) > 3:
+        if low[2].startswith("questionnaires"):
+            return None if len(low) == 4 and low[3].endswith(".yaml") and low[2] == "questionnaires" else why
+        if low[2].startswith(PRIVATE + ("source",)):
+            return why
+    return None
+
+
 def private_problems(paths: list[str]) -> list[str]:
     out = []
     for p in paths:
-        parts = PurePosixPath(p).parts
-        if parts[-1].lower() == ".env" or parts[-1].lower().startswith(".env."):
-            out.append(f"{p}: .env files are never committed")
-        elif parts[:2] == ("data", "collected") and len(parts) > 3 and parts[2].lower().startswith(PRIVATE):
-            out.append(f"{p}: working papers stay in git-ignored folders")
+        reason = _private_reason(PurePosixPath(p).parts)
+        if reason:
+            out.append(f"{p}: {reason}")
     return out
 
 
@@ -40,8 +64,8 @@ def _ids(text: str | None) -> set[str]:
 def removed_id_problems(changed: dict, retired: set[str]) -> list[str]:
     out = []
     for path, (before, after) in sorted(changed.items()):
-        out += [f"{path}: {p}" for p in frozen_ids.id_problems(_ids(before), _ids(after), retired)
-                if "now missing" in p]
+        out += [f"{path}: {i}: published before, now missing, and not in {frozen_ids.RETIRED_NAME}"
+                for i in frozen_ids.missing_ids(_ids(before), _ids(after), retired)]
     return out
 
 
@@ -51,7 +75,11 @@ def _git(*args, run=subprocess.run) -> str | None:
 
 
 def main(argv=None, run=subprocess.run) -> int:
-    staged = (_git("diff", "--cached", "--name-only", "--diff-filter=ACMRD", run=run) or "").splitlines()
+    listing = _git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=ACMRD", run=run)
+    if listing is None:
+        print("pre-commit: could not list the staged files (git failed); refusing to commit", file=sys.stderr)
+        return 1
+    staged = listing.splitlines()
     problems = private_problems(staged)
     catalogs = [p for p in staged if p.startswith(CATALOG) and p.count("/") == 3 and p.endswith(".yaml")]
     for c in catalogs:
