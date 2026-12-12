@@ -1,0 +1,36 @@
+# local/tests/test_precommit_check.py
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
+import precommit_check as pc  # noqa: E402
+
+OLD = "areas: [{id: A-B, processes: [{id: A-B-01, steps: [{id: S00}]}, {id: A-B-02}]}]\n"
+NEW = "areas: [{id: A-B, processes: [{id: A-B-01, steps: [{id: S00}]}]}]\n"
+
+
+class PrivateTests(unittest.TestCase):
+    def test_private_folders_and_env_files_are_refused(self):
+        bad = ["data/collected/answers/c2c.yaml", "data/collected/Facts/x.yaml", "server/.env",
+               ".env.local", "data/collected/uploaded/a.pdf"]
+        self.assertEqual(len(pc.private_problems(bad)), len(bad))
+
+    def test_ordinary_paths_pass(self):
+        self.assertEqual(pc.private_problems(["data/collected/catalog/c2c.yaml", "local/generator/x.py",
+                                              "docs/policy_notes_for_devs.md", ".github/workflows/ci.yml"]), [])
+
+
+class RemovedIdTests(unittest.TestCase):
+    def test_removed_process_is_refused(self):
+        probs = pc.removed_id_problems({"data/collected/catalog/a.yaml": (OLD, NEW)}, set())
+        self.assertEqual(len(probs), 1)
+        self.assertIn("A-B-02", probs[0])
+
+    def test_retired_removal_and_new_files_pass(self):
+        self.assertEqual(pc.removed_id_problems({"data/collected/catalog/a.yaml": (OLD, NEW)}, {"A-B-02"}), [])
+        self.assertEqual(pc.removed_id_problems({"data/collected/catalog/a.yaml": (None, NEW)}, set()), [])
+
+    def test_deleted_catalog_needs_every_id_retired(self):
+        probs = pc.removed_id_problems({"data/collected/catalog/a.yaml": (OLD, None)}, set())
+        self.assertEqual(len(probs), 4)
