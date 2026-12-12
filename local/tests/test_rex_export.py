@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -12,7 +13,7 @@ import rex_export  # noqa: E402
 
 def write_file(path: Path, text: str = "x", header=("ID", "Fit Status")):
     """A real file for its type: an .xlsx workbook (header row, then the text), an Office zip with the text in an XML
-    part, or plain text."""
+    part, a one-page PDF, or plain text."""
     path.parent.mkdir(parents=True, exist_ok=True)
     suffix = path.suffix.lower()
     if suffix == ".xlsx":
@@ -27,6 +28,8 @@ def write_file(path: Path, text: str = "x", header=("ID", "Fit Status")):
         part = {".docx": "word/document.xml", ".pptx": "ppt/slides/slide1.xml", ".vsdx": "visio/pages/page1.xml"}[suffix]
         with zipfile.ZipFile(path, "w") as z:
             z.writestr(part, f'<?xml version="1.0"?><doc><w:p><w:r><w:t>{text}</w:t></w:r></w:p></doc>')
+    elif suffix == ".pdf":
+        _pdf(path.parent, text, path.name)
     else:
         path.write_text(text, encoding="utf-8")
 
@@ -118,8 +121,7 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo = fake_repo(Path(tmp) / "repo")
             pdf = repo / "dist/web/output/by_application/OFC/SCM/PRO/Training/PRO-QUA-12/StepGuide_Provide_External_Questionnaire_Respon.pdf"
-            pdf.parent.mkdir(parents=True)
-            pdf.write_bytes(b"%PDF")
+            write_file(pdf, "Provide an external questionnaire response")
             doc = rex_export.export(Path(tmp) / "out", repo=repo, commit="x", check=None)
             self.assertIn(pdf.relative_to(repo / "dist/web").as_posix(), {f["path"] for f in doc["files"]})
 
@@ -462,6 +464,103 @@ class ExportTests(unittest.TestCase):
             self.assertIn("close programs", str(caught.exception))
             self.assertEqual(json.loads((out / "manifest.json").read_text(encoding="utf-8"))["rex_commit"], "first")
             self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["out", "repo"])
+
+
+
+def _pdf(folder, text, name="guide.pdf"):
+    """A one-page PDF whose extractable text is `text` (synthetic, no real material)."""
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    w = PdfWriter()
+    page = w.add_blank_page(300, 200)
+    font = DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"),
+                             NameObject("/BaseFont"): NameObject("/Helvetica")})
+    page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
+    stream = DecodedStreamObject()
+    stream.set_data(f"BT /F1 12 Tf 10 100 Td ({text}) Tj ET".encode())
+    page[NameObject("/Contents")] = w._add_object(stream)
+    page.compress_content_streams()   # real PDFs are compressed: raw bytes hide the text
+    path = Path(folder) / name
+    with open(path, "wb") as f:
+        w.write(f)
+    return path
+
+
+class BinaryWordingTests(unittest.TestCase):
+    """PDFs and ZIPs staged for the Hub are checked like text; unreadable means unchecked, which fails closed."""
+
+    def test_pdf_banner_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(rex_export.text_problems(_pdf(d, "Privileged and confidential")))
+
+    def test_clean_pdf_passes(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(rex_export.text_problems(_pdf(d, "Create an invoice")), [])
+
+    def test_unreadable_pdf_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "bad.pdf"
+            p.write_bytes(b"not a pdf")
+            self.assertTrue(rex_export.text_problems(p))
+
+    def test_zip_text_member_is_checked(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "course.zip"
+            with zipfile.ZipFile(p, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("readme.txt", "Privileged and confidential")
+                z.writestr("logo.png", b"\x89PNG")
+            self.assertTrue(rex_export.text_problems(p))
+
+    def test_clean_zip_passes(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "course.zip"
+            with zipfile.ZipFile(p, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("readme.txt", "Create an invoice")
+            self.assertEqual(rex_export.text_problems(p), [])
+
+    def test_checked_types_include_pdf_and_zip(self):
+        self.assertIn(".pdf", rex_export.CHECKED_TYPES)
+        self.assertIn(".zip", rex_export.CHECKED_TYPES)
+
+    def test_vendor_guide_pdfs_are_not_checked_other_pdfs_are(self):
+        self.assertFalse(rex_export.wording_checked("pdf/Cited_Guide.pdf"))
+        self.assertTrue(rex_export.wording_checked("output/by_application/OFC/HCM/GHR/Training/GHR-01/StepGuide_Hire.pdf"))
+        self.assertTrue(rex_export.wording_checked("pdf/notes.md"))
+        self.assertTrue(rex_export.wording_checked("output/by_application/OFC/HCM/GHR/Training/course.zip"))
+        self.assertFalse(rex_export.wording_checked("output/by_application/OFC/HCM/GHR/preview/GHR-01.png"))
+
+    def test_client_wording_in_a_training_pdf_fails_the_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, out = fake_repo(Path(tmp) / "repo"), Path(tmp) / "out"
+            write_file(repo / "dist/web/output/by_application/OFC/HCM/GHR/Training/GHR-01/StepGuide_Hire.pdf",
+                       "Confirm with the City before go-live")
+            with self.assertRaises(rex_export.ExportError) as caught:
+                rex_export.export(out, repo=repo, commit="x", check=None)
+            self.assertIn("StepGuide_Hire.pdf", str(caught.exception))
+            self.assertFalse(out.exists())
+
+
+class MarkerTests(unittest.TestCase):
+    REFUSED = ["C2C_answers.xlsx", "x_answer_book.docx", "OFC_questionnaire.docx", "c2c_questions.yaml",
+               "policy.md", "Travel_Policy.docx", "travel-policy.pdf", "workshop_pack.pptx", "Briefing.md",
+               "PolicyDraft.md", "ExpensePolicy.pdf"]
+
+    def test_true_refusals_kept(self):
+        for name in self.REFUSED:
+            with self.subTest(name=name):
+                self.assertIsNotNone(rex_export.refusal(Path("docs") / name))
+
+    def test_no_reviewed_exemption_is_a_true_refusal(self):
+        self.assertFalse(set(self.REFUSED) & rex_export.MARKER_EXEMPT)
+
+    def test_an_exempt_name_passes_only_the_marker_check(self):
+        with mock.patch.object(rex_export, "MARKER_EXEMPT", frozenset({"insurance_policy_types.png"})):
+            self.assertIsNone(rex_export.refusal("output/by_application/OFC/x/insurance_policy_types.png"))
+            self.assertIsNotNone(rex_export.refusal("output/by_application/OFC/x/Insurance_Policy_Types.png"))
+            self.assertIsNotNone(rex_export.refusal("answers/insurance_policy_types.png"))
+            self.assertIsNotNone(rex_export.refusal("output/.backup/insurance_policy_types.png"))
 
 
 if __name__ == "__main__":

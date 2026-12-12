@@ -10,7 +10,9 @@ manifest.json (REX commit, export time, path, size and SHA-256 of every file). W
    walked. Dot-folders (.backup and the like) are never walked.
 2. Guard. Every file that the allowlist yields is checked again (refusal): a private folder, a dot name or a
    working-paper name fails the export.
-3. Wording. Every staged text file is checked against client_wording (and for "Privileged and confidential").
+3. Wording. Every staged text, Office, PDF and ZIP file is checked against client_wording (and for "Privileged and
+   confidential"), except the cited Oracle guide PDFs in pdf/. Images and videos (.png, .mp4) have no text to check and
+   rely on the allowlist and the guard.
 
 The export is staged in a sibling folder of --out and renamed into place; a refusal or a failure leaves the previous
 export as it was."""
@@ -60,9 +62,10 @@ EXPORTED = (                      # (source under the repository, destination un
 # and every dot-folder.
 OUTPUT = ("dist/web/output", "output")
 # Oracle's public guide PDFs (owner 2026-11-19): exported to pdf/ so the Hub can link and publish them; BPH git-ignores
-# content/pdf/. They get the guard like every file but no wording check: PDFs are not in TEXT_TYPES or OFFICE_TYPES, so
-# no text is extracted, and vendor guide text names no client.
+# content/pdf/. They get the guard like every file but no wording check (owner 2026-12-12): vendor guide text names no
+# client, and the cited guides are Oracle's own published PDFs. Every other PDF (training, step guides) is checked.
 GUIDE_PDF_DIR = "data/collected/source/oracle_pdf"
+VENDOR_PDF_DIR = "pdf"
 # Module-level files the Hub reads: export_static.ROOT_DOCS and FIT_GAP, and catalog_index's *_test_scripts.yaml.
 HUB_MODULE_DOCS = re.compile(r"(_review|_sop|_configuration)\.md$|_process_flows\.vsdx$|_test_scripts\.(xlsx|yaml)$"
                              r"|_fit_gap\.xlsx$")
@@ -74,11 +77,18 @@ TRAINING_TYPES = {".pdf", ".html", ".docx", ".pptx", ".xlsx", ".mp4", ".zip"}   
 PRIVATE = ("answers", "questionnaires", "facts", "policy", "reviews", "prefill", "uploaded")
 WORKING_PAPER_MARKERS = ("_answer", "answer_book", "_questionnaire", "_questions.", "policy", "workshop_pack", "briefing")
 # The one exemption from the markers: Oracle step guides are public and some are named "..._Questionnaire_Response_...".
+# Exact file names the owner has reviewed and found to be no working paper although a marker matches part of a word
+# (for example "policy" in an insurance product name). Exact names only, never a pattern: ExpensePolicy.pdf must still
+# be refused. A name here skips only the marker check; private folders, dot names and the wording check still apply.
+MARKER_EXEMPT: frozenset = frozenset()
 STEP_GUIDE = re.compile(r"StepGuide_.*\.pdf", re.I)
 # Text files staged for the Hub are checked for client wording and for the working-paper banner.
 TEXT_TYPES = {".yaml", ".yml", ".md", ".json", ".js", ".html", ".htm", ".css", ".csv", ".txt", ".xml", ".bpmn", ".svg"}
 MARKUP_TYPES = {".html", ".htm", ".xml", ".bpmn", ".svg"}      # tags stripped first, so "the <b>City</b>" is caught
 OFFICE_TYPES = {".xlsx", ".docx", ".pptx", ".vsdx"}           # cell text, or the text of the zip's XML parts
+PDF_TYPES = {".pdf"}                                          # the extracted text of every page
+ZIP_TYPES = {".zip"}                                          # member names, and the text of text members
+CHECKED_TYPES = TEXT_TYPES | OFFICE_TYPES | PDF_TYPES | ZIP_TYPES
 _TAG = re.compile(r"<[^>]*>")
 # In Office XML a word can be split over several runs, so tags are removed without a space, except paragraph, line and
 # shape-text ends (Word w:p, PowerPoint/drawing a:p, Visio Text), which become a space.
@@ -183,6 +193,8 @@ def refusal(rel) -> str | None:
     name = parts[-1].lower()
     if STEP_GUIDE.fullmatch(parts[-1]) and "training" in (p.lower() for p in parts[:-1]):
         return None
+    if parts[-1] in MARKER_EXEMPT:
+        return None
     for marker in WORKING_PAPER_MARKERS:
         if marker in name:
             return f"working-paper name ({marker!r})"
@@ -223,12 +235,41 @@ def _xml_text(xml: str) -> str:
     return "\n".join([html.unescape(_TAG.sub("", _OFFICE_BREAK.sub(" ", xml)))] + attrs)
 
 
+def _pdf_text(path: Path) -> str:
+    """The extracted text of every page of a PDF."""
+    from pypdf import PdfReader
+    return "\n".join(page.extract_text() or "" for page in PdfReader(path).pages)
+
+
+def _zip_text(path: Path) -> str:
+    """The member names of a ZIP, and the text of the members whose type is checked as text."""
+    parts = []
+    with zipfile.ZipFile(path) as z:
+        for info in z.infolist():
+            parts.append(info.filename)
+            if PurePosixPath(info.filename).suffix.lower() in TEXT_TYPES:
+                parts.append(z.read(info).decode("utf-8", errors="replace"))
+    return "\n".join(parts)
+
+
+def wording_checked(rel) -> bool:
+    """Whether the wording check reads this staged file: text, Office, PDF and ZIP files, except the cited Oracle guide
+    PDFs exported to pdf/."""
+    rel = PurePosixPath(str(rel).replace("\\", "/"))
+    suffix = rel.suffix.lower()
+    if suffix in PDF_TYPES and rel.parts[:1] == (VENDOR_PDF_DIR,):
+        return False
+    return suffix in CHECKED_TYPES
+
+
 def text_problems(path: Path) -> list:
-    """Client wording or the working-paper banner in one staged text or Office file."""
+    """Client wording or the working-paper banner in one staged text, Office, PDF or ZIP file."""
     suffix = path.suffix.lower()
-    if suffix in OFFICE_TYPES:
+    readers = {**dict.fromkeys(OFFICE_TYPES, _office_text), **dict.fromkeys(PDF_TYPES, _pdf_text),
+               **dict.fromkeys(ZIP_TYPES, _zip_text)}
+    if suffix in readers:
         try:
-            text = _office_text(path)
+            text = readers[suffix](path)
         except Exception as error:     # unreadable means unchecked: fail closed
             return [f"could not be read to check its wording ({type(error).__name__})"]
     else:
@@ -327,7 +368,7 @@ def export(out: Path, repo: Path = REPO, commit: str | None = None, check=check_
             files.append({"path": rel.as_posix(), "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()})
         hits = []
         for f in files:
-            if PurePosixPath(f["path"]).suffix.lower() in TEXT_TYPES | OFFICE_TYPES:
+            if wording_checked(f["path"]):
                 hits += [f"{f['path']}: {p}" for p in text_problems(stage / f["path"])]
         if hits:
             raise ExportError(f"published text names the client or is marked private ({len(hits)}):\n"
