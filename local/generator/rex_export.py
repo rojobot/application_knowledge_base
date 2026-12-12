@@ -13,6 +13,8 @@ manifest.json (REX commit, export time, path, size and SHA-256 of every file). W
 3. Wording. Every staged text, Office, PDF and ZIP file is checked against client_wording (and for "Privileged and
    confidential"), except the cited Oracle guide PDFs in pdf/. Images and videos (.png, .mp4) have no text to check and
    rely on the allowlist and the guard.
+4. Frozen IDs. Area, process and step IDs in the previous export's manifest (or `--previous`) must still be in the
+   catalogs or be listed in data/collected/retired_ids.yaml; a retired ID must not be reused.
 
 The export is staged in a sibling folder of --out and renamed into place; a refusal or a failure leaves the previous
 export as it was."""
@@ -38,6 +40,7 @@ from client_wording import find_hits  # noqa: E402  (the one list of disallowed 
 from repo_docs import published_docs, published_guide_pdfs  # noqa: E402  (the one list of docs the site publishes; shared with export_static)
 import export_checks  # noqa: E402  (the answer-column check export_static applies to fit-gap workbooks)
 import export_fit_gap  # noqa: E402  (the fit-gap copy without answer columns that export_static publishes)
+import frozen_ids  # noqa: E402  (published IDs and the retirement record; CLAUDE.md "IDs are frozen")
 
 EXPORTED = (                      # (source under the repository, destination under the export)
     ("data/collected/catalog", "catalog"),
@@ -331,8 +334,19 @@ def _remove(folder: Path):
         shutil.rmtree(folder)
 
 
+def frozen_id_problems(repo: Path, previous: Path | None) -> tuple[list[str], list[str]]:
+    """(problems, current IDs). previous is an earlier export's manifest.json; one without "ids" (an export made before
+    this guard) is not compared, but a retired ID in use is still a problem."""
+    current = frozen_ids.published_ids(repo / "data/collected/catalog")
+    retired = frozen_ids.retired_ids(repo / "data/collected/retired_ids.yaml")
+    before = set()
+    if previous is not None and Path(previous).is_file():
+        before = set(json.loads(Path(previous).read_text(encoding="utf-8")).get("ids") or [])
+    return frozen_ids.id_problems(before, current, retired), sorted(current)
+
+
 def export(out: Path, repo: Path = REPO, commit: str | None = None, check=check_catalogs,
-           data: Path | None = None) -> dict:
+           data: Path | None = None, previous: Path | None = None) -> dict:
     """`data` names a checkout whose git-ignored data folders (OUTPUT, GUIDE_PDF_DIR) are used instead of repo's own, so
     the export can run from a git worktree. The export is refused, and nothing written, when they are empty or missing."""
     data = Path(data) if data else repo
@@ -345,6 +359,12 @@ def export(out: Path, repo: Path = REPO, commit: str | None = None, check=check_
     if problems:
         raise ExportError("catalog check failed:\n" + "\n".join(problems))
     out = Path(out)
+    if previous is None and (out / "manifest.json").is_file():
+        previous = out / "manifest.json"
+    id_problems, ids = frozen_id_problems(repo, previous)
+    if id_problems:
+        raise ExportError(f"published IDs changed without a retirement record ({len(id_problems)}):\n"
+                          + "\n".join(id_problems[:200]))
     stage, old = out.with_name(out.name + ".staging"), out.with_name(out.name + ".old")
     _remove(stage)                       # left by an earlier run that was killed
     stage.mkdir(parents=True)
@@ -374,8 +394,11 @@ def export(out: Path, repo: Path = REPO, commit: str | None = None, check=check_
             raise ExportError(f"published text names the client or is marked private ({len(hits)}):\n"
                               + "\n".join(hits[:50]))
         doc = {"rex_commit": commit, "exported": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-               "files": files}
-        (stage / "manifest.json").write_text(json.dumps(doc, indent=1), encoding="utf-8")
+               "files": files, "ids": ids}
+        # indent=1 for the files list; the IDs (about 100,000) stay on one line so the manifest does not grow by a line each
+        head = json.dumps({k: v for k, v in doc.items() if k != "ids"}, indent=1)
+        (stage / "manifest.json").write_text(head[:-2] + ',\n "ids": ' + json.dumps(ids, separators=(",", ":")) + "\n}",
+                                             encoding="utf-8")
     except BaseException:
         _remove(stage)
         raise
@@ -411,9 +434,11 @@ def main(argv=None) -> int:
     ap.add_argument("--data-from", type=Path, default=None,
                     help="a checkout whose git-ignored data folders (dist/web/output, data/collected/source/oracle_pdf) "
                          "are used instead of this repository's own (default: this repository)")
+    ap.add_argument("--previous", type=Path, help="an earlier export's manifest.json to compare published IDs with "
+                    "(default: <out>/manifest.json); the Hub's content/manifest.json is the published state")
     args = ap.parse_args(argv)
     try:
-        doc = export(args.out, data=args.data_from)
+        doc = export(args.out, data=args.data_from, previous=args.previous)
     except ExportError as error:
         print(f"export refused: {error}", file=sys.stderr)
         return 1

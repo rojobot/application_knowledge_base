@@ -465,6 +465,53 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(json.loads((out / "manifest.json").read_text(encoding="utf-8"))["rex_commit"], "first")
             self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["out", "repo"])
 
+    def test_manifest_lists_the_published_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            (repo / "data/collected/catalog/ghr.yaml").write_text(
+                "areas: [{id: GHR-A, processes: [{id: GHR-A-01, steps: [{id: S00}]}]}]\n", encoding="utf-8")
+            doc = rex_export.export(Path(tmp) / "out", repo=repo, commit="x", check=None)
+            self.assertIn("GHR-A-01/S00", doc["ids"])
+            saved = json.loads((Path(tmp) / "out/manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["ids"], sorted(saved["ids"]))
+
+    def test_a_removed_id_refuses_the_export_and_keeps_the_previous_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, out = fake_repo(Path(tmp) / "repo"), Path(tmp) / "out"
+            cat = repo / "data/collected/catalog/ghr.yaml"
+            cat.write_text("areas: [{id: GHR-A, processes: [{id: GHR-A-01}, {id: GHR-A-02}]}]\n", encoding="utf-8")
+            rex_export.export(out, repo=repo, commit="a", check=None)
+            cat.write_text("areas: [{id: GHR-A, processes: [{id: GHR-A-01}]}]\n", encoding="utf-8")
+            with self.assertRaises(rex_export.ExportError) as caught:
+                rex_export.export(out, repo=repo, commit="b", check=None)
+            self.assertIn("GHR-A-02", str(caught.exception))
+            self.assertEqual(json.loads((out / "manifest.json").read_text(encoding="utf-8"))["rex_commit"], "a")
+
+    def test_a_retired_removal_is_exported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, out = fake_repo(Path(tmp) / "repo"), Path(tmp) / "out"
+            cat = repo / "data/collected/catalog/ghr.yaml"
+            cat.write_text("areas: [{id: GHR-A, processes: [{id: GHR-A-01}, {id: GHR-A-02}]}]\n", encoding="utf-8")
+            rex_export.export(out, repo=repo, commit="a", check=None)
+            cat.write_text("areas: [{id: GHR-A, processes: [{id: GHR-A-01}]}]\n", encoding="utf-8")
+            (repo / "data/collected/retired_ids.yaml").write_text(
+                "retired:\n  GHR-A-02: {date: 2026-12-12, note: test}\n", encoding="utf-8")
+            self.assertEqual(rex_export.export(out, repo=repo, commit="b", check=None)["rex_commit"], "b")
+
+    def test_previous_manifest_without_ids_is_not_compared(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, out = fake_repo(Path(tmp) / "repo"), Path(tmp) / "out"
+            out.mkdir()
+            (out / "manifest.json").write_text('{"rex_commit": "old", "exported": "x", "files": []}', encoding="utf-8")
+            self.assertEqual(rex_export.export(out, repo=repo, commit="b", check=None)["rex_commit"], "b")
+
+    def test_previous_can_name_another_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            prev = Path(tmp) / "hub_manifest.json"
+            prev.write_text(json.dumps({"ids": ["GONE-01"]}), encoding="utf-8")
+            with self.assertRaises(rex_export.ExportError):
+                rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None, previous=prev)
 
 
 def _pdf(folder, text, name="guide.pdf"):
