@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 import precommit_check as pc  # noqa: E402
 import frozen_ids  # noqa: E402
+import rex_export  # noqa: E402
 
 OLD = "areas: [{id: A-B, processes: [{id: A-B-01, steps: [{id: S00}]}, {id: A-B-02}]}]\n"
 NEW = "areas: [{id: A-B, processes: [{id: A-B-01, steps: [{id: S00}]}]}]\n"
@@ -35,7 +36,20 @@ class PrivateTests(unittest.TestCase):
                                               "docs/policy_notes_for_devs.md", ".github/workflows/ci.yml"]), [])
 
 
+class SharedTupleTests(unittest.TestCase):
+    def test_private_tuple_matches_the_export_guard(self):
+        self.assertEqual(pc.PRIVATE, rex_export.PRIVATE)
+
+
 class RemovedIdTests(unittest.TestCase):
+    def test_id_moved_between_staged_catalogs_is_not_missing(self):
+        moved = "areas: [{id: A-B, processes: [{id: A-B-01, steps: [{id: S00}]}]}]\n"
+        other_old = "areas: [{id: C-D, processes: [{id: C-D-01}]}]\n"
+        other_new = "areas: [{id: C-D, processes: [{id: C-D-01}, {id: A-B-02}]}]\n"
+        probs = pc.removed_id_problems({"data/collected/catalog/a.yaml": (OLD, moved),
+                                        "data/collected/catalog/c.yaml": (other_old, other_new)}, set())
+        self.assertEqual(probs, [])
+
     def test_removed_process_is_refused(self):
         probs = pc.removed_id_problems({"data/collected/catalog/a.yaml": (OLD, NEW)}, set())
         self.assertEqual(len(probs), 1)
@@ -66,6 +80,19 @@ class MainTests(unittest.TestCase):
                 return _R(OLD)
             return _R("", 128)   # staged copy and retired file absent
         self.assertEqual(pc.main(run=run), 1)
+
+    def test_unstaging_a_working_paper_is_allowed_but_adding_one_is_not(self):
+        def make(filt_files):
+            def run(cmd, **kw):
+                args = cmd[3:]
+                if args[0] == "diff":
+                    return _R(filt_files["ACMR" if "--diff-filter=ACMR" in args else "ACMRD"])
+                return _R("", 128)
+            return run
+        removal = {"ACMR": "", "ACMRD": "data/collected/answers/c2c.yaml\n"}
+        self.assertEqual(pc.main(run=make(removal)), 0)
+        addition = {"ACMR": "data/collected/answers/c2c.yaml\n", "ACMRD": "data/collected/answers/c2c.yaml\n"}
+        self.assertEqual(pc.main(run=make(addition)), 1)
 
     def test_failed_git_listing_exits_1(self):
         self.assertEqual(pc.main(run=lambda cmd, **kw: _R("", 128)), 1)

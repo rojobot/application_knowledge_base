@@ -1,6 +1,8 @@
 # local/tests/test_rex_export.py
 import json
 import sys
+import contextlib
+import io
 import tempfile
 import unittest
 from unittest import mock
@@ -504,6 +506,45 @@ class ExportTests(unittest.TestCase):
             out.mkdir()
             (out / "manifest.json").write_text('{"rex_commit": "old", "exported": "x", "files": []}', encoding="utf-8")
             self.assertEqual(rex_export.export(out, repo=repo, commit="b", check=None)["rex_commit"], "b")
+
+    def test_a_reused_retired_id_refuses_the_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            (repo / "data/collected/catalog/ghr.yaml").write_text(
+                "areas: [{id: GHR-A, processes: [{id: GHR-A-01}]}]\n", encoding="utf-8")
+            (repo / "data/collected/retired_ids.yaml").write_text(
+                "retired:\n  GHR-A-01: {date: 2026-12-12, note: test}\n", encoding="utf-8")
+            with self.assertRaises(rex_export.ExportError) as caught:
+                rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None)
+            self.assertIn("GHR-A-01", str(caught.exception))
+
+    def test_no_previous_manifest_prints_a_notice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None)
+            self.assertIn("published IDs not compared: no previous manifest", err.getvalue())
+
+    def test_previous_manifest_without_ids_prints_a_notice_naming_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, out = fake_repo(Path(tmp) / "repo"), Path(tmp) / "out"
+            out.mkdir()
+            (out / "manifest.json").write_text('{"rex_commit": "old", "files": []}', encoding="utf-8")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rex_export.export(out, repo=repo, commit="b", check=None)
+            self.assertIn("published IDs not compared: previous manifest", err.getvalue())
+            self.assertIn("has no ids", err.getvalue())
+
+    def test_no_notice_when_ids_are_compared(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, out = fake_repo(Path(tmp) / "repo"), Path(tmp) / "out"
+            rex_export.export(out, repo=repo, commit="a", check=None)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rex_export.export(out, repo=repo, commit="b", check=None)
+            self.assertNotIn("not compared", err.getvalue())
 
     def test_previous_can_name_another_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:

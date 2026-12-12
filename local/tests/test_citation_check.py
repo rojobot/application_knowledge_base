@@ -27,7 +27,7 @@ class ScoreTests(unittest.TestCase):
 
 
 class CheckCatalogTests(unittest.TestCase):
-    def test_wrong_page_is_flagged(self):
+    def test_right_page_passes_and_page_outside_the_guide_is_flagged(self):
         rows = cc.check_catalog(cat([{"id": "S01", "name": "Route the request to the line manager", "page": 1}]),
                                 PAGES, PRINTED, 0.34)
         self.assertEqual([(r["step"], r["reason"]) for r in rows], [])   # page 1 + next page 2 covers it

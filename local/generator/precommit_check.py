@@ -62,10 +62,12 @@ def _ids(text: str | None) -> set[str]:
 
 
 def removed_id_problems(changed: dict, retired: set[str]) -> list[str]:
+    """An ID is missing only if it is in no staged catalog's new text (a process moved between catalogs is kept)."""
     out = []
-    for path, (before, after) in sorted(changed.items()):
+    now = set().union(*(_ids(after) for _before, after in changed.values())) if changed else set()
+    for path, (before, _after) in sorted(changed.items()):
         out += [f"{path}: {i}: published before, now missing, and not in {frozen_ids.RETIRED_NAME}"
-                for i in frozen_ids.missing_ids(_ids(before), _ids(after), retired)]
+                for i in frozen_ids.missing_ids(_ids(before), now, retired)]
     return out
 
 
@@ -80,7 +82,11 @@ def main(argv=None, run=subprocess.run) -> int:
         print("pre-commit: could not list the staged files (git failed); refusing to commit", file=sys.stderr)
         return 1
     staged = listing.splitlines()
-    problems = private_problems(staged)
+    added = _git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=ACMR", run=run)
+    if added is None:
+        print("pre-commit: could not list the staged files (git failed); refusing to commit", file=sys.stderr)
+        return 1
+    problems = private_problems(added.splitlines())   # a deletion (git rm --cached) of a working paper is allowed
     catalogs = [p for p in staged if p.startswith(CATALOG) and p.count("/") == 3 and p.endswith(".yaml")]
     for c in catalogs:
         if (REPO / c).is_file():

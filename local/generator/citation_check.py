@@ -18,7 +18,7 @@ from training_step_pages import words  # noqa: E402
 REPO = Path(__file__).resolve().parents[2]
 PDF_DIR = REPO / "data" / "collected" / "source" / "oracle_pdf"
 EVENTS = {"startEvent", "endEvent", "exclusiveGateway", "parallelGateway", "inclusiveGateway"}
-DEFAULT_THRESHOLD = 0.34   # provisional; Step 5 calibrates it on reviewed processes
+DEFAULT_THRESHOLD = 0.34   # provisional; uncalibrated until reviewed processes exist
 
 
 def idf_weights(texts: list[str]) -> dict[str, float]:

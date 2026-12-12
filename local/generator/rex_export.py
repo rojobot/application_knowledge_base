@@ -340,6 +340,7 @@ def frozen_id_problems(repo: Path, previous: Path | None) -> tuple[list[str], li
     current = frozen_ids.published_ids(repo / "data/collected/catalog")
     retired = frozen_ids.retired_ids(repo / "data/collected/retired_ids.yaml")
     before = set()
+    why = "no previous manifest"
     if previous is not None:
         path = Path(previous)
         if not path.is_file():
@@ -354,6 +355,12 @@ def frozen_id_problems(repo: Path, previous: Path | None) -> tuple[list[str], li
         if listed is not None and not (isinstance(listed, list) and all(isinstance(i, str) for i in listed)):
             raise ExportError(f"previous manifest {path} has an \"ids\" value that is not a list of strings")
         before = set(listed or [])
+        if listed is None:
+            why = f"previous manifest {path} has no ids"
+        else:
+            why = ""
+    if why:
+        print(f"published IDs not compared: {why}", file=sys.stderr)
     return frozen_ids.id_problems(before, current, retired), sorted(current)
 
 
