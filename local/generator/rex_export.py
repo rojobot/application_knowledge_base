@@ -340,8 +340,20 @@ def frozen_id_problems(repo: Path, previous: Path | None) -> tuple[list[str], li
     current = frozen_ids.published_ids(repo / "data/collected/catalog")
     retired = frozen_ids.retired_ids(repo / "data/collected/retired_ids.yaml")
     before = set()
-    if previous is not None and Path(previous).is_file():
-        before = set(json.loads(Path(previous).read_text(encoding="utf-8")).get("ids") or [])
+    if previous is not None:
+        path = Path(previous)
+        if not path.is_file():
+            raise ExportError(f"--previous {path} is not a file; the published IDs cannot be compared")
+        try:
+            prior = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise ExportError(f"previous manifest {path} cannot be read ({error})") from error
+        if not isinstance(prior, dict):
+            raise ExportError(f"previous manifest {path} is not a JSON object")
+        listed = prior.get("ids")
+        if listed is not None and not (isinstance(listed, list) and all(isinstance(i, str) for i in listed)):
+            raise ExportError(f"previous manifest {path} has an \"ids\" value that is not a list of strings")
+        before = set(listed or [])
     return frozen_ids.id_problems(before, current, retired), sorted(current)
 
 

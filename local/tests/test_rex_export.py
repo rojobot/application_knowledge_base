@@ -514,6 +514,46 @@ class ExportTests(unittest.TestCase):
                 rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None, previous=prev)
 
 
+    def test_an_explicit_previous_that_is_missing_refuses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            gone = Path(tmp) / "typo_manifest.json"
+            with self.assertRaises(rex_export.ExportError) as caught:
+                rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None, previous=gone)
+            self.assertIn("typo_manifest.json", str(caught.exception))
+
+    def test_a_corrupt_previous_manifest_refuses_with_its_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            prev = Path(tmp) / "bad.json"
+            for text in ("{not json", "[1, 2]"):
+                prev.write_text(text, encoding="utf-8")
+                with self.assertRaises(rex_export.ExportError) as caught:
+                    rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None, previous=prev)
+                self.assertIn("bad.json", str(caught.exception))
+
+    def test_previous_ids_that_are_not_a_list_of_strings_refuse(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            prev = Path(tmp) / "odd.json"
+            for ids in ("GHR-A-01", [1, 2], {"a": 1}):
+                prev.write_text(json.dumps({"ids": ids}), encoding="utf-8")
+                with self.assertRaises(rex_export.ExportError) as caught:
+                    rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None, previous=prev)
+                self.assertIn("odd.json", str(caught.exception))
+
+    def test_written_manifest_parses_and_matches_the_returned_document(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            (repo / "data/collected/catalog/ghr.yaml").write_text(
+                "areas: [{id: GHR-A, processes: [{id: GHR-A-01, steps: [{id: S00}, {id: S01}]}, {id: GHR-A-02}]}]\n",
+                encoding="utf-8")
+            doc = rex_export.export(Path(tmp) / "out", repo=repo, commit="x", check=None)
+            self.assertGreater(len(doc["ids"]), 3)
+            saved = json.loads((Path(tmp) / "out/manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved, doc)
+
+
 def _pdf(folder, text, name="guide.pdf"):
     """A one-page PDF whose extractable text is `text` (synthetic, no real material)."""
     from pypdf import PdfWriter
