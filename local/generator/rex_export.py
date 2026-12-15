@@ -13,8 +13,8 @@ manifest.json (REX commit, export time, path, size and SHA-256 of every file). W
 3. Wording. Every staged text, Office, PDF and ZIP file is checked against client_wording (and for "Privileged and
    confidential"), except the cited Oracle guide PDFs in pdf/. Images and videos (.png, .mp4) have no text to check and
    rely on the allowlist and the guard.
-4. Frozen IDs. Area, process and step IDs in the previous export's manifest (or `--previous`) must still be in the
-   catalogs or be listed in data/collected/retired_ids.yaml; a retired ID must not be reused.
+4. Frozen IDs. Area, process and step IDs in the Hub's content/manifest.json (or `--previous`; without a Hub checkout,
+   the previous export's manifest) must still be in the catalogs or be listed in data/collected/retired_ids.yaml; a retired ID must not be reused.
 
 The export is staged in a sibling folder of --out and renamed into place; a refusal or a failure leaves the previous
 export as it was."""
@@ -33,6 +33,9 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
 REPO = Path(__file__).resolve().parents[2]
+# The published state: the manifest of the export the Hub last synced (its checkout sits beside this one). The CLI
+# compares published IDs with it unless --previous names another manifest.
+HUB_MANIFEST = REPO.parent / "business-process-hub" / "content" / "manifest.json"
 _VIEWER = str(REPO / "local" / "viewer")
 if _VIEWER not in sys.path:
     sys.path.append(_VIEWER)      # appended, so a viewer module never shadows a generator module
@@ -454,10 +457,12 @@ def main(argv=None) -> int:
                     help="a checkout whose git-ignored data folders (dist/web/output, data/collected/source/oracle_pdf) "
                          "are used instead of this repository's own (default: this repository)")
     ap.add_argument("--previous", type=Path, help="an earlier export's manifest.json to compare published IDs with "
-                    "(default: <out>/manifest.json); the Hub's content/manifest.json is the published state")
+                    "(default: the Hub's content/manifest.json, the published state; without a Hub checkout, "
+                    "<out>/manifest.json)")
     args = ap.parse_args(argv)
+    previous = args.previous or (HUB_MANIFEST if HUB_MANIFEST.is_file() else None)
     try:
-        doc = export(args.out, data=args.data_from, previous=args.previous)
+        doc = export(args.out, data=args.data_from, previous=previous)
     except ExportError as error:
         print(f"export refused: {error}", file=sys.stderr)
         return 1

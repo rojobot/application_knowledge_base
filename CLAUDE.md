@@ -34,3 +34,5 @@ These rules apply to every change in this repository.
   `python local/generator/rex_export.py --out <folder>`. The Hub syncs it into its `content/` folder.
 - Do not copy files into the Hub by hand, and do not widen the export's allowlist to reach a working paper.
 - The export checks every text file for disallowed wording. Fix the source when it refuses; never bypass the check.
+- The export compares published IDs with the Hub's `content/manifest.json` (or `--previous <manifest>`) and refuses
+  when one is gone without an entry in `data/collected/retired_ids.yaml`. Retire the ID there; never bypass the check.

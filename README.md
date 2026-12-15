@@ -51,4 +51,6 @@ python local/generator/rex_export.py --out <folder>
 
 `rex export` writes a checked copy of what the Hub publishes (catalogs, roles, applications, scope flags, FSCR knowledge, the generated outputs the Hub reads, the docs the site publishes and the guide PDFs the catalogs cite) with a `manifest.json` that records the REX commit, the export time and the size and SHA-256 of every file. It never includes answers, questionnaires, facts, policy, reviews, prefill or uploads, and it checks every text file against the disallowed wording. A full export takes about 25 minutes.
 
+Published IDs (areas, processes, steps) are frozen. The export compares them with the Hub's `content/manifest.json` (the checkout beside this one) and refuses when an ID is gone without an entry in `data/collected/retired_ids.yaml`, or when a retired ID is used again. Pass `--previous <manifest.json>` to compare with another export; without a Hub checkout it uses `<folder>/manifest.json`, and it says so when there is nothing to compare.
+
 The Business Process Hub syncs the export into its `content/` folder with its `sync_content.py` and builds its site from there.

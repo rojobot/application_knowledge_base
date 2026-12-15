@@ -555,6 +555,45 @@ class ExportTests(unittest.TestCase):
                 rex_export.export(Path(tmp) / "out", repo=repo, commit="b", check=None, previous=prev)
 
 
+    def _cli(self, repo, out, hub, *extra):
+        real_repo, real_hub = rex_export.REPO, rex_export.HUB_MANIFEST
+        rex_export.REPO, rex_export.HUB_MANIFEST = repo, hub
+        try:
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                code = rex_export.main(["--out", str(out), "--data-from", str(repo), *extra])
+        finally:
+            rex_export.REPO, rex_export.HUB_MANIFEST = real_repo, real_hub
+        return code, err.getvalue()
+
+    def test_the_cli_compares_with_the_hub_manifest_by_default(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            hub = Path(tmp) / "hub/content/manifest.json"
+            hub.parent.mkdir(parents=True)
+            hub.write_text(json.dumps({"ids": ["GONE-01"]}), encoding="utf-8")
+            code, err = self._cli(repo, Path(tmp) / "out", hub)
+            self.assertEqual(code, 1)
+            self.assertIn("GONE-01", err)
+
+    def test_previous_overrides_the_hub_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = fake_repo(Path(tmp) / "repo")
+            hub = Path(tmp) / "hub_manifest.json"
+            hub.write_text(json.dumps({"ids": ["GONE-01"]}), encoding="utf-8")
+            prev = Path(tmp) / "prev.json"
+            prev.write_text(json.dumps({"ids": []}), encoding="utf-8")
+            code, err = self._cli(repo, Path(tmp) / "out", hub, "--previous", str(prev))
+            self.assertEqual(code, 0, err)
+
+    def test_without_a_hub_checkout_the_cli_falls_back_to_the_out_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, out = fake_repo(Path(tmp) / "repo"), Path(tmp) / "out"
+            out.mkdir()
+            (out / "manifest.json").write_text(json.dumps({"ids": ["GONE-01"]}), encoding="utf-8")
+            code, err = self._cli(repo, out, Path(tmp) / "no_hub/manifest.json")
+            self.assertEqual(code, 1)
+            self.assertIn("GONE-01", err)
+
     def test_an_explicit_previous_that_is_missing_refuses(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = fake_repo(Path(tmp) / "repo")
