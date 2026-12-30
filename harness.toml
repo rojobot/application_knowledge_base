@@ -1,0 +1,158 @@
+# The guard for this repository, read by harness.py. Each rule says why it exists and since when.
+# Check it with:  python harness.py rules
+# A person lets a finding through with a line in the commit message:  Harness-Allow: <rule id>:<path> <reason>
+
+[private]     # an agent may not open these
+files = ["**/.env", "**/.env.*"]
+except = ["**/.env.example"]
+
+# --- this repository's own rules ---
+
+[[rule]]
+id = "question-ids"
+kind = "frozen_ids"
+level = "block"
+why = "Question IDs are frozen (CLAUDE.md); answers and other systems refer to them."
+added = 2026-12-30
+files = ["data/collected/questionnaires/*_questions.yaml"]
+pattern = '\bid:\s*["\x27]?([A-Z][A-Za-z0-9-]*-Q\w+)'
+retired = "data/collected/retired_ids.yaml"
+
+[[rule]]
+id = "configuration-ids"
+kind = "frozen_ids"
+level = "block"
+why = "Configuration-item IDs are frozen (CLAUDE.md)."
+added = 2026-12-30
+files = ["data/collected/configuration/*.yaml"]
+pattern = '\bid:\s*["\x27]?([A-Z][A-Z0-9-]*-CFG-\d+)'
+retired = "data/collected/retired_ids.yaml"
+
+[[rule]]
+id = "person-reviews"
+kind = "forbid_added"
+level = "block"
+why = "Only a person moves an item to reviewed (CLAUDE.md)."
+added = 2026-12-30
+files = ["data/collected/catalog/*.yaml"]
+pattern = '\bstatus:\s*["\x27]?reviewed\b'
+
+[[rule]]
+id = "outside-service"
+kind = "forbid_added"
+level = "block"
+why = "Working papers never go to an outside service (CLAUDE.md). A person checks each new network call."
+added = 2026-12-30
+files = ["local/**/*.py", "server/**/*.py", "*.py"]
+except = ["**/tests/**"]
+pattern = '\burlopen\(|\burlretrieve\(|\brequests\.(?:get|post|put|patch|delete|request|Session)\(|\bhttpx\.\w+\(|\baiohttp\.|\bHTTPS?Connection\(|\bsmtplib\.|\bsocket\.(?:socket|create_connection)\('
+
+[[rule]]
+id = "merged-migrations"
+kind = "immutable"
+level = "block"
+why = "A database that already ran a migration never runs it again. Add a new migration."
+added = 2026-12-30
+files = ["server/migrations/versions/*.py"]
+
+# --- common agent errors ---
+
+[[rule]]
+id = "guard-files"
+kind = "immutable"
+level = "block"
+why = "These files are the guard. A person agrees to a change in them."
+added = 2026-12-30
+after_adoption = true
+files = ["harness.py", ".githooks/**", ".claude/settings.json", ".github/workflows/guard.yml"]
+
+[[rule]]
+id = "env-files"
+kind = "forbid_path"
+level = "block"
+why = ".env files hold credentials and are never committed (CLAUDE.md)."
+added = 2026-12-30
+files = ["**/.env", "**/.env.*"]
+except = ["**/.env.example"]
+
+[[rule]]
+id = "secrets"
+kind = "secrets"
+level = "block"
+why = "This repository is public, and a pushed key has to be replaced."
+added = 2026-12-30
+
+[[rule]]
+id = "weakened-tests"
+kind = "weakened_test"
+level = "block"
+why = "A test changed to pass hides the fault it was written for."
+added = 2026-12-30
+files = ["**/tests/**/*.py"]
+
+[[rule]]
+id = "swallowed-errors"
+kind = "swallowed_exception"
+level = "block"
+why = "An error that is caught and dropped shows up later as wrong output."
+added = 2026-12-30
+files = ["**/*.py"]
+except = ["**/tests/**"]
+
+[[rule]]
+id = "new-packages"
+kind = "new_dependency"
+level = "block"
+why = "Each package is code that someone else can change. A person approves it."
+added = 2026-12-30
+
+[[rule]]
+id = "copied-functions"
+kind = "copied_function"
+level = "block"
+why = "Two copies of one helper drift apart."
+added = 2026-12-30
+files = ["**/*.py"]
+except = ["**/tests/**"]
+
+# --- commands an agent may not run, or must ask about ---
+# Each single command is judged alone, without `sudo`, `VAR=1` or Git's own leading options.
+
+[[command]]
+id = "skip-checks"
+action = "deny"
+why = "This switches the checks off. Fix the finding, or ask the person."
+pattern = '^git (?:commit|push|merge|rebase|am)\b.*\s--no-verify\b|^git commit\b.*\s-[a-zA-Z]*n[a-zA-Z]*(?:\s|$)|(?i:core\.hookspath)'
+unless = '^git config (?:--get core\.hooksPath|core\.hooksPath \.githooks)$'
+
+[[command]]
+id = "let-through"
+action = "deny"
+raw = true
+why = "Only a person lets a finding through."
+pattern = 'Harness-Allow:|HARNESS_ALLOW='
+
+[[command]]
+id = "rewrite-history"
+action = "deny"
+why = "This can destroy work that exists nowhere else."
+pattern = '^git push\b.*\s(?:-[a-zA-Z]*[fd][a-zA-Z]*|--force\S*|--mirror|--delete|--prune|[+:]\S+)(?:\s|$)|^git filter-(?:branch|repo)\b'
+
+[[command]]
+id = "discard-work"
+action = "ask"
+why = "This throws away work that is not saved anywhere else."
+pattern = '^git (?:reset\b.*\s--hard\b|clean\b.*\s-[a-zA-Z]*f|checkout\b.*\s--\s|checkout \.|branch\b.*\s-[a-zA-Z]*D|stash (?:drop|clear)\b|restore\b(?!.*\s--staged\b))'
+
+[[command]]
+id = "publish"
+action = "ask"
+why = "This changes something outside this computer."
+pattern = '^git push\b|^gh (?:pr merge|release|repo (?:delete|edit))\b'
+
+[[command]]
+id = "quiet-tests"
+action = "deny"
+why = "Run pytest with -q -x: short output, stop at the first error. CI runs the full suite."
+pattern = '^(?:\S*python[\d.]*\s+-m\s+|\S*/)?pytest\b'
+unless = '\s--(?:version|help|collect-only)\b|^(?=.*\s(?:-[a-zA-Z]*q[a-zA-Z]*|--quiet)(?:\s|$))(?=.*\s(?:-[a-zA-Z]*x[a-zA-Z]*|--exitfirst|--maxfail\S*)(?:\s|$))'
