@@ -36,3 +36,10 @@ These rules apply to every change in this repository.
 - The export checks every text file for disallowed wording. Fix the source when it refuses; never bypass the check.
 - The export compares published IDs with the Hub's `content/manifest.json` (or `--previous <manifest>`) and refuses
   when one is gone without an entry in `data/collected/retired_ids.yaml`. Retire the ID there; never bypass the check.
+
+## The guard
+
+- `harness.py` checks every change against `harness.toml`: in the hooks, before a commit and in Continuous Integration.
+  Fix what it reports. If a finding should stand, say so and leave the decision to a person.
+- While you work, run tests with `-q -x`: short output, stop at the first error. CI runs its full tier.
+- Switch the pre-commit check on once per clone: `git config core.hooksPath .githooks`.

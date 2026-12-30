@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python3 python py; do \"$p\" -c \"import tomllib\" >/dev/null 2>&1 && exec \"$p\" \"$CLAUDE_PROJECT_DIR/harness.py\" hook; done; echo \"The guard needs Python 3.11 or newer.\" >&2; exit 2",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python3 python py; do \"$p\" -c \"import tomllib\" >/dev/null 2>&1 && exec \"$p\" \"$CLAUDE_PROJECT_DIR/harness.py\" hook; done; echo \"The guard needs Python 3.11 or newer.\" >&2; exit 2",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python3 python py; do \"$p\" -c \"import tomllib\" >/dev/null 2>&1 && exec \"$p\" \"$CLAUDE_PROJECT_DIR/harness.py\" hook; done; echo \"The guard needs Python 3.11 or newer.\" >&2; exit 2",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
